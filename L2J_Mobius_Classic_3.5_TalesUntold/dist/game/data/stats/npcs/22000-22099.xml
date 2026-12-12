@@ -4,11 +4,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="3939" /> <!-- Monster Only (Bensh) - Not Available -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="20" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -18,24 +17,6 @@
 		</stats>
 		<status attackable="true" />
 		<ai aggroRange="300" />
-		<collision>
-			<radius normal="9" />
-			<height normal="23" />
-		</collision>
-		<skillList>
-			<skill id="4416" level="9" /> <!-- Demons -->
-			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
-			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
-			<skill id="4414" level="2" /> <!-- Standard Type -->
-			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
-			<skill id="48046" level="1" /> <!-- Wind Monster -->
-			<skill id="5620" level="5" /> <!-- Melee Attack Vulnerability -->
-		</skillList>
 		<dropLists>
 			<drop>
 				<group chance="70">
@@ -62,16 +43,33 @@
 				<item id="8708" min="1" max="1" chance="0.0432" /> <!-- Recipe: Cabrio's Hand (60%) -->
 			</spoil>
 		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="23" />
+		</collision>
+		<skillList>
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="14765" level="2" /> <!-- Blood Siphon Resistance -->
+			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapon -->
+			<skill id="48046" level="1" /> <!-- Wind Monster -->
+			<skill id="5620" level="5" /> <!-- Melee Attack Vulnerability -->
+		</skillList>
 	</npc>
 	<npc id="22001" level="87" type="Monster" name="Corrupt Sage">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="210" /> <!-- Staff of Evil Spirits -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="20" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="160" />
@@ -80,6 +78,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2060" max="4816" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1954">
+					<item id="8684" min="1" max="1" chance="0.2286" /> <!-- Shyeed's Bow -->
+					<item id="8718" min="1" max="1" chance="99.7714" /> <!-- Shyeed's Bow Shaft -->
+				</group>
+				<group chance="1.6875">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8718" min="1" max="1" chance="0.3698" /> <!-- Shyeed's Bow Shaft -->
+				<item id="8702" min="1" max="1" chance="0.0647" /> <!-- Recipe: Shyeed's Bow (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="40" />
@@ -103,11 +125,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="78" /> <!-- Great Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="10" critical="4" accuracy="13" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="63" />
 				<run ground="160" />
@@ -116,6 +137,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2060" max="4816" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1954">
+					<item id="8682" min="1" max="1" chance="0.2286" /> <!-- Naga Storm -->
+					<item id="8716" min="1" max="1" chance="99.7714" /> <!-- Naga Storm Piece -->
+				</group>
+				<group chance="1.6875">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8716" min="1" max="1" chance="0.3698" /> <!-- Naga Storm Piece -->
+				<item id="8698" min="1" max="1" chance="0.0647" /> <!-- Recipe: Naga Storm (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="25" />
@@ -139,11 +184,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
-		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) - Not Available -->
+		<equipment rhand="94359" /> <!-- For Monster only (Crossbow) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="5" critical="8" accuracy="13" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="165" />
@@ -152,6 +197,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2060" max="4816" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1954">
+					<item id="8688" min="1" max="1" chance="0.2286" /> <!-- Daimon Crystal -->
+					<item id="8722" min="1" max="1" chance="99.7714" /> <!-- Daimon Crystal Fragment -->
+				</group>
+				<group chance="1.4777">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8722" min="1" max="1" chance="0.3698" /> <!-- Daimon Crystal Fragment -->
+				<item id="8710" min="1" max="1" chance="0.0647" /> <!-- Recipe: Daimon Crystal (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="7" />
 			<height normal="22" />
@@ -178,7 +248,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="20" critical="1" accuracy="13" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="165" />
@@ -214,7 +284,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="10" critical="4" accuracy="15" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="160" />
@@ -223,6 +293,34 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2504" max="5853" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2967">
+					<item id="8678" min="1" max="1" chance="0.0915" /> <!-- Sirra's Blade -->
+					<item id="8712" min="1" max="1" chance="59.8902" /> <!-- Sirra's Blade Edge -->
+					<item id="8679" min="1" max="1" chance="0.0915" /> <!-- Sword of Ipos -->
+					<item id="8713" min="1" max="1" chance="39.9268" /> <!-- Sword of Ipos Blade -->
+				</group>
+				<group chance="2.0509">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8712" min="1" max="1" chance="0.337" /> <!-- Sirra's Blade Edge -->
+				<item id="8690" min="1" max="1" chance="0.0393" /> <!-- Recipe: Sirra's Blade (60%) -->
+				<item id="8713" min="1" max="1" chance="0.2247" /> <!-- Sword of Ipos Blade -->
+				<item id="8692" min="1" max="1" chance="0.0393" /> <!-- Recipe: Sword of Ipos (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -250,7 +348,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="10" critical="4" accuracy="15" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="160" />
@@ -259,6 +357,34 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2504" max="5853" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2375">
+					<item id="8680" min="1" max="1" chance="0.1143" /> <!-- Barakiel's Axe -->
+					<item id="8714" min="1" max="1" chance="49.8857" /> <!-- Barakiel's Axe Piece -->
+					<item id="8681" min="1" max="1" chance="0.1143" /> <!-- Behemoth' Tuning Fork -->
+					<item id="8715" min="1" max="1" chance="49.8857" /> <!-- Behemoth' Tuning Fork Piece -->
+				</group>
+				<group chance="2.0509">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8714" min="1" max="1" chance="0.2247" /> <!-- Barakiel's Axe Piece -->
+				<item id="8694" min="1" max="1" chance="0.0393" /> <!-- Recipe: Barakiel's Axe (60%) -->
+				<item id="8715" min="1" max="1" chance="0.2247" /> <!-- Behemoth' Tuning Fork Piece -->
+				<item id="8696" min="1" max="1" chance="0.0393" /> <!-- Recipe: Behemoth' Tuning Fork (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="29" />
@@ -286,7 +412,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="10" critical="4" accuracy="15" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="40" />
 				<run ground="160" />
@@ -295,6 +421,34 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2504" max="5853" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2375">
+					<item id="8683" min="1" max="1" chance="0.1143" /> <!-- Tiphon's Spear -->
+					<item id="8717" min="1" max="1" chance="49.8857" /> <!-- Tiphon's Spear Edge -->
+					<item id="8685" min="1" max="1" chance="0.1143" /> <!-- Sobekk's Hurricane -->
+					<item id="8719" min="1" max="1" chance="49.8857" /> <!-- Sobekk's Hurricane Edge -->
+				</group>
+				<group chance="2.0509">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8717" min="1" max="1" chance="0.2247" /> <!-- Tiphon's Spear Edge -->
+				<item id="8700" min="1" max="1" chance="0.0393" /> <!-- Recipe: Tiphon's Spear (60%) -->
+				<item id="8719" min="1" max="1" chance="0.2247" /> <!-- Sobekk's Hurricane Edge -->
+				<item id="8704" min="1" max="1" chance="0.0393" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="16.8" />
 			<height normal="31.4" />
@@ -321,7 +475,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="5" critical="8" accuracy="15" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="160" />
@@ -330,6 +484,39 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2504" max="5853" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2887">
+					<item id="8686" min="1" max="1" chance="0.0627" /> <!-- Themis' Tongue -->
+					<item id="8720" min="1" max="1" chance="27.3779" /> <!-- Themis' Tongue Piece -->
+					<item id="90045" min="1" max="1" chance="22.5594" /> <!-- Magical Tablet -->
+					<item id="8687" min="1" max="1" chance="0.0627" /> <!-- Cabrio's Hand -->
+					<item id="8721" min="1" max="1" chance="27.3779" /> <!-- Cabrio's Hand Head -->
+					<item id="90045" min="1" max="1" chance="22.5594" /> <!-- Magical Tablet -->
+				</group>
+				<group chance="1.796">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8720" min="1" max="1" chance="0.1498" /> <!-- Themis' Tongue Piece -->
+				<item id="90045" min="1" max="1" chance="0.1234" /> <!-- Magical Tablet -->
+				<item id="8706" min="1" max="1" chance="0.0262" /> <!-- Recipe: Themis' Tongue (60%) -->
+				<item id="8721" min="1" max="1" chance="0.1498" /> <!-- Cabrio's Hand Head -->
+				<item id="90045" min="1" max="1" chance="0.1234" /> <!-- Magical Tablet -->
+				<item id="8708" min="1" max="1" chance="0.0262" /> <!-- Recipe: Cabrio's Hand (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="40" />
@@ -357,7 +544,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="169642.01655" hpRegen="17" mp="2873.4" mpRegen="6" />
 			<attack physical="103859.9016" magical="41160.58375" random="20" critical="1" accuracy="15" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1724.545541376" magical="876.3524784" />
+			<defence physical="1724.545541376" magical="876.3524784" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="165" />
@@ -389,11 +576,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="5" critical="8" accuracy="17" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -402,6 +588,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2637" max="6164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2123">
+					<item id="6724" min="1" max="1" chance="0.0778" /> <!-- Sealed Tateossian Earring -->
+					<item id="6698" min="1" max="1" chance="99.9222" /> <!-- Sealed Tateossian Earring Part -->
+				</group>
+				<group chance="2.16">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6698" min="1" max="1" chance="2.2981" /> <!-- Sealed Tateossian Earring Part -->
+				<item id="6847" min="1" max="1" chance="0.3162" /> <!-- Recipe: Sealed Tateossian Earring (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
@@ -425,11 +635,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="202" /> <!-- Mace of Underworld -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="20" critical="1" accuracy="17" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -438,6 +647,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2637" max="6164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3461">
+					<item id="6725" min="1" max="1" chance="0.1051" /> <!-- Sealed Tateossian Ring -->
+					<item id="6699" min="1" max="1" chance="99.8949" /> <!-- Sealed Tateossian Ring Gem -->
+				</group>
+				<group chance="2.16">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6699" min="1" max="1" chance="2.5501" /> <!-- Sealed Tateossian Ring Gem -->
+				<item id="6849" min="1" max="1" chance="0.4737" /> <!-- Recipe: Sealed Tateossian Ring (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="25" />
@@ -461,11 +694,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="5" critical="8" accuracy="17" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -474,6 +706,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2637" max="6164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.739">
+					<item id="6726" min="1" max="1" chance="0.0957" /> <!-- Sealed Tateossian Necklace -->
+					<item id="6700" min="1" max="1" chance="99.9043" /> <!-- Sealed Tateossian Necklace Chain -->
+				</group>
+				<group chance="2.16">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6700" min="1" max="1" chance="1.4007" /> <!-- Sealed Tateossian Necklace Chain -->
+				<item id="6851" min="1" max="1" chance="0.2368" /> <!-- Recipe: Sealed Tateossian Necklace (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="28" />
@@ -497,11 +753,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="5" critical="8" accuracy="17" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -510,6 +765,29 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2637" max="6164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.329">
+					<item id="90045" min="1" max="1" chance="62.5" /> <!-- Magical Tablet -->
+					<item id="49756" min="1" max="1" chance="37.5" /> <!-- Cloth Piece -->
+				</group>
+				<group chance="2.16">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="77.9978" /> <!-- Stone of Purity -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
@@ -533,11 +811,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="5" critical="8" accuracy="17" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -546,6 +823,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2637" max="6164" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2365">
+					<item id="959" min="1" max="1" chance="13.0435" /> <!-- Scroll: Enchant Weapon (S-grade) - Exchangeable -->
+					<item id="960" min="1" max="1" chance="86.9565" /> <!-- Scroll: Enchant Armor (S-grade) - Exchangeable -->
+				</group>
+				<group chance="0.8472">
+					<item id="92912" min="1" max="1" chance="53.936" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.968" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9893" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3936" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6968" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8989" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2697" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0771" /> <!-- Blessing Scroll -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0767" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="0.468" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="28" />
@@ -569,11 +880,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="242" /> <!-- Soulfire Dirk -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="10" critical="4" accuracy="19" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -582,6 +892,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3205" max="7492" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3996">
+					<item id="6674" min="1" max="1" chance="0.0734" /> <!-- Sealed Imperial Crusader Breastplate -->
+					<item id="6701" min="1" max="1" chance="99.9266" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+				</group>
+				<group chance="2.6252">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6701" min="1" max="1" chance="0.7571" /> <!-- Sealed Imperial Crusader Breastplate Part -->
+				<item id="6853" min="1" max="1" chance="0.0994" /> <!-- Recipe: Sealed Imperial Crusader Breastplate (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="26" />
@@ -605,11 +939,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="148" /> <!-- Sword of Valhalla -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="10" critical="4" accuracy="19" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -618,6 +951,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3205" max="7492" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5146">
+					<item id="6675" min="1" max="1" chance="0.0912" /> <!-- Sealed Imperial Crusader Gaiters -->
+					<item id="6702" min="1" max="1" chance="99.9088" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+				</group>
+				<group chance="2.6252">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6702" min="1" max="1" chance="0.9745" /> <!-- Sealed Imperial Crusader Gaiter Pattern -->
+				<item id="6855" min="1" max="1" chance="0.1587" /> <!-- Recipe: Sealed Imperial Crusader Gaiters (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="28" />
@@ -641,11 +998,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="284" /> <!-- Dark Elven Longbow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="5" critical="8" accuracy="19" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -654,6 +1011,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3205" max="7492" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0685">
+					<item id="6676" min="1" max="1" chance="0.1098" /> <!-- Sealed Imperial Crusader Gauntlets -->
+					<item id="6703" min="1" max="1" chance="99.8902" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
+				</group>
+				<group chance="1.0894">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6703" min="1" max="1" chance="2.0246" /> <!-- Sealed Imperial Crusader Gauntlet Design -->
+				<item id="6857" min="1" max="1" chance="0.3972" /> <!-- Recipe: Sealed Imperial Crusader Gauntlets (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="27" />
@@ -677,11 +1068,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="10" critical="4" accuracy="19" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -690,6 +1080,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3205" max="7492" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0685">
+					<item id="6677" min="1" max="1" chance="0.1098" /> <!-- Sealed Imperial Crusader Boots -->
+					<item id="6704" min="1" max="1" chance="99.8902" /> <!-- Sealed Imperial Crusader Boot Design -->
+				</group>
+				<group chance="2.6252">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6704" min="1" max="1" chance="2.0246" /> <!-- Sealed Imperial Crusader Boot Design -->
+				<item id="6859" min="1" max="1" chance="0.3972" /> <!-- Recipe: Sealed Imperial Crusader Boots (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="32" />
@@ -713,11 +1127,10 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
-		<equipment rhand="79" /> <!-- Damascus Sword -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="404147.157075" hpRegen="17" mp="2925.15" mpRegen="6" />
 			<attack physical="181754.8278" magical="53508.758875" random="10" critical="4" accuracy="19" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2945.39780703168" magical="1247.28833853" />
+			<defence physical="2945.39780703168" magical="1247.28833853" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -726,6 +1139,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3205" max="7492" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.0472">
+					<item id="6678" min="1" max="1" chance="0.1067" /> <!-- Sealed Imperial Crusader Shield -->
+					<item id="6705" min="1" max="1" chance="99.8933" /> <!-- Sealed Imperial Crusader Shield Fragment -->
+				</group>
+				<group chance="2.2988">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6705" min="1" max="1" chance="1.9831" /> <!-- Sealed Imperial Crusader Shield Fragment -->
+				<item id="6861" min="1" max="1" chance="0.3782" /> <!-- Recipe: Sealed Imperial Crusader Shield (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="32" />
@@ -753,7 +1191,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="10" critical="4" accuracy="21" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="170" />
@@ -762,6 +1200,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3425" max="8007" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.2999">
+					<item id="6679" min="1" max="1" chance="0.0643" /> <!-- Sealed Imperial Crusader Helmet -->
+					<item id="6706" min="1" max="1" chance="99.9357" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+				</group>
+				<group chance="2.8056">
+					<item id="92912" min="1" max="1" chance="54.3971" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1985" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0662" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7199" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9066" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.272" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6706" min="1" max="1" chance="2.4652" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+				<item id="6863" min="1" max="1" chance="0.283" /> <!-- Recipe: Sealed Imperial Crusader Helmet (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="36.5" />
@@ -789,7 +1251,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="21" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -798,6 +1260,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3425" max="8007" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3975">
+					<item id="6680" min="1" max="1" chance="0.0647" /> <!-- Sealed Draconic Leather Armor -->
+					<item id="6707" min="1" max="1" chance="99.9353" /> <!-- Sealed Draconic Leather Armor Part -->
+				</group>
+				<group chance="1.1642">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6707" min="1" max="1" chance="0.753" /> <!-- Sealed Draconic Leather Armor Part -->
+				<item id="6865" min="1" max="1" chance="0.0873" /> <!-- Recipe: Sealed Draconic Leather Armor (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="38.5" />
@@ -825,7 +1321,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="21" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -834,6 +1330,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3425" max="8007" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.142">
+					<item id="6681" min="1" max="1" chance="0.1098" /> <!-- Sealed Draconic Leather Gloves -->
+					<item id="6708" min="1" max="1" chance="99.8902" /> <!-- Sealed Draconic Leather Glove Fabric -->
+				</group>
+				<group chance="1.1642">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6708" min="1" max="1" chance="2.1637" /> <!-- Sealed Draconic Leather Glove Fabric -->
+				<item id="6867" min="1" max="1" chance="0.4245" /> <!-- Recipe: Sealed Draconic Leather Gloves (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="30" />
@@ -861,7 +1391,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="21" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -870,6 +1400,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3425" max="8007" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.142">
+					<item id="6682" min="1" max="1" chance="0.1098" /> <!-- Sealed Draconic Leather Boots -->
+					<item id="6709" min="1" max="1" chance="99.8902" /> <!-- Sealed Draconic Leather Boot Design -->
+				</group>
+				<group chance="2.4568">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6709" min="1" max="1" chance="2.1637" /> <!-- Sealed Draconic Leather Boot Design -->
+				<item id="6869" min="1" max="1" chance="0.4245" /> <!-- Recipe: Sealed Draconic Leather Boots (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="33" />
@@ -897,7 +1452,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="23" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -906,6 +1461,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4152" max="9706" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.5758">
+					<item id="6683" min="1" max="1" chance="0.0643" /> <!-- Sealed Draconic Leather Helmet -->
+					<item id="6710" min="1" max="1" chance="99.9357" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+				</group>
+				<group chance="1.4113">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6710" min="1" max="1" chance="2.9884" /> <!-- Sealed Draconic Leather Helmet Pattern -->
+				<item id="6871" min="1" max="1" chance="0.3431" /> <!-- Recipe: Sealed Draconic Leather Helmet (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="36.5" />
@@ -933,7 +1522,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="23" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -942,6 +1531,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4152" max="9706" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4819">
+					<item id="6684" min="1" max="1" chance="0.0647" /> <!-- Sealed Major Arcana Robe -->
+					<item id="6711" min="1" max="1" chance="99.9353" /> <!-- Sealed Major Arcana Robe Part -->
+				</group>
+				<group chance="1.4113">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6711" min="1" max="1" chance="0.9128" /> <!-- Sealed Major Arcana Robe Part -->
+				<item id="6873" min="1" max="1" chance="0.1059" /> <!-- Recipe: Sealed Major Arcana Robe (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="36.5" />
@@ -969,7 +1592,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="23" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -978,6 +1601,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4152" max="9706" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3844">
+					<item id="6685" min="1" max="1" chance="0.1098" /> <!-- Sealed Major Arcana Gloves -->
+					<item id="6712" min="1" max="1" chance="99.8902" /> <!-- Sealed Major Arcana Glove Fabric -->
+				</group>
+				<group chance="1.4113">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6712" min="1" max="1" chance="2.6229" /> <!-- Sealed Major Arcana Glove Fabric -->
+				<item id="6875" min="1" max="1" chance="0.5146" /> <!-- Recipe: Sealed Major Arcana Gloves (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
@@ -1005,7 +1662,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="875652.1736625" hpRegen="17" mp="2976.9" mpRegen="6" />
 			<attack physical="214211.04705" magical="69561.3865375" random="20" critical="1" accuracy="23" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="3938.087586384" magical="1477.556954874" />
+			<defence physical="3938.087586384" magical="1477.556954874" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1014,6 +1671,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4152" max="9706" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.3844">
+					<item id="6686" min="1" max="1" chance="0.1098" /> <!-- Sealed Major Arcana Boots -->
+					<item id="6713" min="1" max="1" chance="99.8902" /> <!-- Sealed Major Arcana Boot Design -->
+				</group>
+				<group chance="2.9783">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6713" min="1" max="1" chance="2.6229" /> <!-- Sealed Major Arcana Boot Design -->
+				<item id="6877" min="1" max="1" chance="0.5146" /> <!-- Recipe: Sealed Major Arcana Boots (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="33" />
@@ -1041,7 +1723,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="25" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1050,6 +1732,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4985" max="11653" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.8919">
+					<item id="6687" min="1" max="1" chance="0.0643" /> <!-- Sealed Major Arcana Circlet -->
+					<item id="6714" min="1" max="1" chance="99.9357" /> <!-- Sealed Major Arcana Circlet Pattern -->
+				</group>
+				<group chance="1.6944">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6714" min="1" max="1" chance="3.5879" /> <!-- Sealed Major Arcana Circlet Pattern -->
+				<item id="6879" min="1" max="1" chance="0.4119" /> <!-- Recipe: Sealed Major Arcana Circlet (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="38.5" />
@@ -1077,7 +1793,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="25" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1086,6 +1802,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4985" max="11653" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2521">
+					<item id="6364" min="1" max="1" chance="0.0541" /> <!-- Forgotten Blade -->
+					<item id="6688" min="1" max="1" chance="99.9459" /> <!-- Forgotten Blade Edge -->
+				</group>
+				<group chance="1.6944">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6688" min="1" max="1" chance="0.4781" /> <!-- Forgotten Blade Edge -->
+				<item id="6881" min="1" max="1" chance="0.0453" /> <!-- Recipe: Forgotten Blade (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13.5" />
 			<height normal="36.5" />
@@ -1113,7 +1863,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="25" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1122,6 +1872,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4985" max="11653" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2475">
+					<item id="6365" min="1" max="1" chance="0.0551" /> <!-- Basalt Battlehammer -->
+					<item id="6689" min="1" max="1" chance="99.9449" /> <!-- Basalt Battlehammer Head -->
+				</group>
+				<group chance="1.6944">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6689" min="1" max="1" chance="0.4691" /> <!-- Basalt Battlehammer Head -->
+				<item id="6883" min="1" max="1" chance="0.0453" /> <!-- Recipe: Basalt Battlehammer (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
@@ -1149,7 +1933,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="25" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1158,6 +1942,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4985" max="11653" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2525">
+					<item id="6366" min="1" max="1" chance="0.054" /> <!-- Imperial Staff -->
+					<item id="6690" min="1" max="1" chance="99.946" /> <!-- Imperial Staff Head -->
+				</group>
+				<group chance="3.5757">
+					<item id="92912" min="1" max="1" chance="54.3549" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="27.1774" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="9.0591" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.4355" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.7177" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.9059" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2718" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0777" /> <!-- Blessing Scroll -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6690" min="1" max="1" chance="0.479" /> <!-- Imperial Staff Head -->
+				<item id="6885" min="1" max="1" chance="0.0453" /> <!-- Recipe: Imperial Staff (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="33" />
@@ -1185,7 +1994,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="10" critical="4" accuracy="27" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -1194,6 +2003,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5829" max="13627" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.2947">
+					<item id="6367" min="1" max="1" chance="0.0541" /> <!-- Angel Slayer -->
+					<item id="6691" min="1" max="1" chance="99.9459" /> <!-- Angel Slayer Blade -->
+				</group>
+				<group chance="1.9814">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6691" min="1" max="1" chance="0.559" /> <!-- Angel Slayer Blade -->
+				<item id="6887" min="1" max="1" chance="0.053" /> <!-- Recipe: Angel Slayer (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="30" />
@@ -1221,7 +2064,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="10" critical="4" accuracy="27" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -1230,6 +2073,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5829" max="13627" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3003">
+					<item id="6369" min="1" max="1" chance="0.0531" /> <!-- Dragon Hunter Axe -->
+					<item id="6693" min="1" max="1" chance="99.9469" /> <!-- Dragon Hunter Axe Blade -->
+				</group>
+				<group chance="1.9814">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6693" min="1" max="1" chance="0.5692" /> <!-- Dragon Hunter Axe Blade -->
+				<item id="6891" min="1" max="1" chance="0.053" /> <!-- Recipe: Dragon Hunter Axe (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="33" />
@@ -1257,7 +2134,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="10" critical="4" accuracy="27" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -1266,6 +2143,41 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="5829" max="13627" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3003">
+					<item id="6370" min="1" max="1" chance="0.0531" /> <!-- Saint Spear -->
+					<item id="6694" min="1" max="1" chance="99.9469" /> <!-- Saint Spear Blade -->
+				</group>
+				<group chance="1.8727">
+					<item id="92912" min="1" max="1" chance="53.936" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.968" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9893" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3936" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6968" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8989" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2697" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0771" /> <!-- Blessing Scroll -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0767" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6694" min="1" max="1" chance="0.5692" /> <!-- Saint Spear Blade -->
+				<item id="6893" min="1" max="1" chance="0.053" /> <!-- Recipe: Saint Spear (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="33" />
@@ -1293,7 +2205,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="29" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1302,6 +2214,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3906">
+					<item id="6371" min="1" max="1" chance="0.0551" /> <!-- Demon Splinter -->
+					<item id="6695" min="1" max="1" chance="99.9449" /> <!-- Demon Splinter Blade -->
+				</group>
+				<group chance="2.6745">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6695" min="1" max="1" chance="0.7404" /> <!-- Demon Splinter Blade -->
+				<item id="6895" min="1" max="1" chance="0.0715" /> <!-- Recipe: Demon Splinter (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="33" />
@@ -1329,7 +2275,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="5" critical="8" accuracy="29" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1338,6 +2284,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4046">
+					<item id="6372" min="1" max="1" chance="0.0532" /> <!-- Heaven's Divider -->
+					<item id="6696" min="1" max="1" chance="99.9468" /> <!-- Heaven's Divider Edge -->
+				</group>
+				<group chance="2.6745">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6696" min="1" max="1" chance="0.7666" /> <!-- Heaven's Divider Edge -->
+				<item id="6897" min="1" max="1" chance="0.0715" /> <!-- Recipe: Heaven's Divider (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
@@ -1365,7 +2345,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="29" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1374,6 +2354,41 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.3906">
+					<item id="6579" min="1" max="1" chance="0.0551" /> <!-- Arcana Mace -->
+					<item id="6697" min="1" max="1" chance="99.9449" /> <!-- Arcana Mace Head -->
+				</group>
+				<group chance="2.5279">
+					<item id="92912" min="1" max="1" chance="53.936" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.968" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9893" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3936" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6968" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8989" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2697" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0771" /> <!-- Blessing Scroll -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0767" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6697" min="1" max="1" chance="0.7404" /> <!-- Arcana Mace Head -->
+				<item id="6899" min="1" max="1" chance="0.0715" /> <!-- Recipe: Arcana Mace (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="8" />
 			<height normal="30" />
@@ -1401,7 +2416,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="31" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1410,6 +2425,40 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4023">
+					<item id="7575" min="1" max="1" chance="0.0535" /> <!-- Draconic Bow -->
+					<item id="7579" min="1" max="1" chance="99.9465" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="2.6745">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="7579" min="1" max="1" chance="0.7633" /> <!-- Draconic Bow Shaft -->
+				<item id="7580" min="1" max="1" chance="0.0715" /> <!-- Recipe: Draconic Bow (30%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="38.5" />
@@ -1437,7 +2486,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="31" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1446,6 +2495,38 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0086">
+					<item id="91890" min="1" max="1" chance="100" /> <!-- Gram -->
+				</group>
+				<group chance="2.6745">
+					<item id="92912" min="1" max="1" chance="53.9776" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.9888" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9963" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3978" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6989" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8996" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2699" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0772" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="5" chance="77.5793" /> <!-- Stone of Purity -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="47" />
@@ -1473,7 +2554,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1616588.6283" hpRegen="17" mp="3028.65" mpRegen="6" />
 			<attack physical="321316.570575" magical="90429.80249875" random="20" critical="1" accuracy="31" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="5684.27665176" magical="2058.0257585745" />
+			<defence physical="5684.27665176" magical="2058.0257585745" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1482,6 +2563,39 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="7868" max="18394" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0086">
+					<item id="91905" min="1" max="1" chance="100" /> <!-- Laevateinn -->
+				</group>
+				<group chance="2.5279">
+					<item id="92912" min="1" max="1" chance="53.936" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.968" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.9893" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.3936" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.6968" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92917" min="1" max="1" chance="0.8989" /> <!-- Crafting Herb: Metal Ingot -->
+					<item id="92919" min="1" max="1" chance="0.2697" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94184" min="1" max="1" chance="0.0771" /> <!-- Blessing Scroll -->
+					<item id="99046" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Might -->
+					<item id="99047" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Shield -->
+					<item id="99048" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Empower -->
+					<item id="99049" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Magic Barrier -->
+					<item id="99058" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Battle -->
+					<item id="99059" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Shielding -->
+					<item id="99060" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Chant of Fire -->
+					<item id="99061" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Gift -->
+					<item id="99062" min="1" max="1" chance="0.0771" /> <!-- Masterbook - Pa'agrio's Blessing -->
+					<item id="99063" min="1" max="1" chance="0.0767" /> <!-- Masterbook - Pa'agrio's Glory -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="1.3964" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="38.5" />
@@ -1509,7 +2623,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="27" />
 				<run ground="174" />
@@ -1546,7 +2660,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="170" />
@@ -1584,7 +2698,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1620,7 +2734,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="21" />
 				<run ground="150" />
@@ -1653,7 +2767,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="21" />
 				<run ground="150" />
@@ -1686,7 +2800,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="24" />
 				<run ground="165" />
@@ -1720,7 +2834,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="165" />
@@ -1754,7 +2868,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="160" />
@@ -1788,7 +2902,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -1822,7 +2936,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1856,7 +2970,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -1890,7 +3004,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="30" />
 				<run ground="174" />
@@ -1924,7 +3038,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="170" />
@@ -1958,7 +3072,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -1992,7 +3106,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3038.37159811439" hpRegen="8.5" mp="1674.8" mpRegen="3" />
 			<attack physical="1019.06442592984" magical="695.888895585883" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="358.44375" magical="262.2935805" />
+			<defence physical="358.44375" magical="262.2935805" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -2025,7 +3139,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2578.55294197919" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
 			<attack physical="688.86373" magical="470.40463" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="295.91597" magical="216.53847" />
+			<defence physical="295.91597" magical="216.53847" evasion="14" />
 			<speed>
 				<walk ground="33" />
 				<run ground="170" />
@@ -2058,7 +3172,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2823.47946968528" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="319.24623" magical="233.61053" />
+			<defence physical="319.24623" magical="233.61053" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="170" />
@@ -2091,7 +3205,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2679.48661343362" hpRegen="8.5" mp="1410" mpRegen="3" />
 			<attack physical="731.52506" magical="499.53679" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="305.35947" magical="223.44881" />
+			<defence physical="305.35947" magical="223.44881" evasion="14" />
 			<speed>
 				<walk ground="36" />
 				<run ground="160" />
@@ -2124,7 +3238,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2913.59120921392" hpRegen="8.5" mp="1574" mpRegen="3" />
 			<attack physical="856.44055895414" magical="584.837886935576" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="328.27073" magical="240.21427" />
+			<defence physical="328.27073" magical="240.21427" evasion="14" />
 			<speed>
 				<walk ground="54" />
 				<run ground="210" />
@@ -2157,7 +3271,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2190,7 +3304,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2223,7 +3337,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="180" />
@@ -2256,7 +3370,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3646.048" hpRegen="10.2" mp="2512.2" mpRegen="3.6" />
 			<attack physical="1552.864" magical="795.304" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="409.65" magical="258.5499" />
+			<defence physical="409.65" magical="258.5499" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="180" />
@@ -2290,7 +3404,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2299,6 +3413,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="937" max="2192" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1251">
+					<item id="5522" min="1" max="1" chance="49.7511" /> <!-- Sealed Armor of Nightmare Pattern -->
+					<item id="5523" min="1" max="1" chance="49.7511" /> <!-- Sealed Majestic Plate Armor Pattern -->
+					<item id="5316" min="1" max="1" chance="0.2489" /> <!-- Sealed Majestic Plate Armor -->
+					<item id="5311" min="1" max="1" chance="0.2489" /> <!-- Sealed Armor of Nightmare -->
+				</group>
+				<group chance="0.6965">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5480" min="1" max="1" chance="0.3111" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5481" min="1" max="1" chance="0.3111" /> <!-- Sealed Majestic Leather Armor Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -2323,7 +3464,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2332,6 +3473,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="950" max="2221" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0901">
+					<item id="8684" min="1" max="1" chance="0.2286" /> <!-- Shyeed's Bow -->
+					<item id="8718" min="1" max="1" chance="99.7714" /> <!-- Shyeed's Bow Shaft -->
+				</group>
+				<group chance="0.7058">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8718" min="1" max="1" chance="0.1705" /> <!-- Shyeed's Bow Shaft -->
+				<item id="8702" min="1" max="1" chance="0.0299" /> <!-- Recipe: Shyeed's Bow (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="100" />
@@ -2356,7 +3522,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="160" />
@@ -2365,6 +3531,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="990" max="2314" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1235">
+					<item id="90045" min="1" max="1" chance="62.5" /> <!-- Magical Tablet -->
+					<item id="49756" min="1" max="1" chance="37.5" /> <!-- Cloth Piece -->
+				</group>
+				<group chance="0.7355">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="0.1757" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="14" />
 			<height normal="40" />
@@ -2390,7 +3580,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2399,6 +3589,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="975" max="2281" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0925">
+					<item id="8683" min="1" max="1" chance="0.2286" /> <!-- Tiphon's Spear -->
+					<item id="8717" min="1" max="1" chance="99.7714" /> <!-- Tiphon's Spear Edge -->
+				</group>
+				<group chance="0.7248">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8717" min="1" max="1" chance="0.1751" /> <!-- Tiphon's Spear Edge -->
+				<item id="8700" min="1" max="1" chance="0.0307" /> <!-- Recipe: Tiphon's Spear (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="31" />
@@ -2425,7 +3640,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="174" />
@@ -2434,6 +3649,29 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5725">
+					<item id="5315" min="1" max="1" chance="0.6899" /> <!-- Sealed Shield of Nightmare -->
+					<item id="5495" min="1" max="1" chance="99.3101" /> <!-- Sealed Shield of Nightmare Fragment -->
+				</group>
+				<group chance="13.9459">
+					<item id="1884" min="1" max="1" chance="94.4105" /> <!-- Cord -->
+					<item id="92912" min="1" max="1" chance="3.0683" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="1.5342" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="0.5114" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="0.3068" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="0.1534" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.0154" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5495" min="1" max="1" chance="2.1567" /> <!-- Sealed Shield of Nightmare Fragment -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="40" />
@@ -2461,7 +3699,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2470,6 +3708,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6365">
+					<item id="5319" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5314" min="1" max="1" chance="0.3256" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="49.6744" /> <!-- Sealed Boots of Nightmare Lining -->
+				</group>
+				<group chance="0.9681">
+					<item id="1890" min="1" max="1" chance="29.5243" /> <!-- Mithril Alloy -->
+					<item id="92912" min="1" max="1" chance="38.6769" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="19.3384" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="6.4461" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="3.8677" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="1.9338" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.1934" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0194" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5502" min="1" max="1" chance="1.1994" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5503" min="1" max="1" chance="1.1994" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -2493,11 +3758,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="14" /> <!-- Bow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="174" />
@@ -2506,6 +3771,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="854" max="1996" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5658">
+					<item id="5318" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5313" min="1" max="1" chance="0.3256" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="49.6744" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				</group>
+				<group chance="0.6415">
+					<item id="1891" min="1" max="1" chance="5.4613" /> <!-- Artisan's Frame -->
+					<item id="92912" min="1" max="1" chance="51.8826" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="25.9413" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.6471" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.1883" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.5941" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2594" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0259" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.0662" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5515" min="1" max="1" chance="1.0662" /> <!-- Sealed Majestic Gauntlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -2533,7 +3825,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2542,6 +3834,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -2569,7 +3866,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2578,6 +3875,36 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="955" max="2232" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8709">
+					<item id="6342" min="1" max="1" chance="32.271" /> <!-- Sealed Majestic Earring Gemstone -->
+					<item id="6344" min="1" max="1" chance="20.884" /> <!-- Sealed Majestic Necklace Beads -->
+					<item id="6346" min="1" max="1" chance="46.3814" /> <!-- Sealed Majestic Ring Gemstone -->
+					<item id="6327" min="1" max="1" chance="0.1427" /> <!-- Sealed Majestic Earring -->
+					<item id="6328" min="1" max="1" chance="0.2139" /> <!-- Sealed Majestic Ring -->
+					<item id="6326" min="1" max="1" chance="0.107" /> <!-- Sealed Majestic Necklace -->
+				</group>
+				<group chance="0.7092">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6342" min="1" max="1" chance="1.0661" /> <!-- Sealed Majestic Earring Gemstone -->
+				<item id="6344" min="1" max="1" chance="0.6899" /> <!-- Sealed Majestic Necklace Beads -->
+				<item id="6346" min="1" max="1" chance="1.5322" /> <!-- Sealed Majestic Ring Gemstone -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -2605,7 +3932,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -2614,6 +3941,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1014" max="2370" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0962">
+					<item id="8688" min="1" max="1" chance="0.2286" /> <!-- Daimon Crystal -->
+					<item id="8722" min="1" max="1" chance="99.7714" /> <!-- Daimon Crystal Fragment -->
+				</group>
+				<group chance="0.7531">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8722" min="1" max="1" chance="0.1819" /> <!-- Daimon Crystal Fragment -->
+				<item id="8710" min="1" max="1" chance="0.0319" /> <!-- Recipe: Daimon Crystal (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
@@ -2640,7 +3992,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -2649,6 +4001,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -2673,7 +4030,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="174" />
@@ -2682,6 +4039,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="943" max="2205" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4424">
+					<item id="5312" min="1" max="1" chance="0.3068" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="49.6932" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3068" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="49.6932" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="1.0769">
+					<item id="1886" min="1" max="1" chance="28.908" /> <!-- Silver Mold -->
+					<item id="92912" min="1" max="1" chance="39.0258" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="19.5129" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="6.5043" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="3.9026" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="1.9513" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.1951" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5527" min="1" max="1" chance="0.8339" /> <!-- Sealed Helm of Nightmare Design -->
+				<item id="5528" min="1" max="1" chance="0.8339" /> <!-- Sealed Majestic Circlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -2706,7 +4089,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2715,6 +4098,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="945" max="2209" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1662">
+					<item id="5320" min="1" max="1" chance="0.2519" /> <!-- Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="49.7481" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="5323" min="1" max="1" chance="0.2519" /> <!-- Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="49.7481" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="0.729">
+					<item id="1892" min="1" max="1" chance="7.8977" /> <!-- Blacksmith' Frame -->
+					<item id="92912" min="1" max="1" chance="50.5455" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="25.2727" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.4242" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.0545" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.5273" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2527" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0254" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5522" min="1" max="1" chance="0.238" /> <!-- Sealed Armor of Nightmare Pattern -->
+				<item id="5523" min="1" max="1" chance="0.238" /> <!-- Sealed Majestic Plate Armor Pattern -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="72" />
@@ -2739,7 +4149,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2748,6 +4158,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+				<group chance="70">
+					<item id="57" min="581" max="1358" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0551">
+					<item id="8682" min="1" max="1" chance="0.2286" /> <!-- Naga Storm -->
+					<item id="8716" min="1" max="1" chance="99.7714" /> <!-- Naga Storm Piece -->
+				</group>
+				<group chance="0.5048">
+					<item id="1893" min="1" max="1" chance="18.2398" /> <!-- Oriharukon -->
+					<item id="92912" min="1" max="1" chance="44.8698" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="22.4349" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="7.4783" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="4.487" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.2435" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2243" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0224" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8716" min="1" max="1" chance="0.1043" /> <!-- Naga Storm Piece -->
+				<item id="8698" min="1" max="1" chance="0.0183" /> <!-- Recipe: Naga Storm (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
@@ -2772,7 +4208,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -2781,6 +4217,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1694">
+					<item id="5326" min="1" max="1" chance="0.251" /> <!-- Sealed Robe of Nightmare -->
+					<item id="5487" min="1" max="1" chance="49.749" /> <!-- Sealed Robe of Nightmare Fabric -->
+					<item id="5329" min="1" max="1" chance="0.251" /> <!-- Sealed Majestic Robe -->
+					<item id="5488" min="1" max="1" chance="49.749" /> <!-- Sealed Majestic Robe Fabric -->
+				</group>
+				<group chance="1.3391">
+					<item id="1894" min="1" max="1" chance="49.0524" /> <!-- Quality Leather -->
+					<item id="92912" min="1" max="1" chance="27.9599" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="13.9799" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="4.66" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="2.796" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="1.398" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.1398" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.014" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="0.3198" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="0.3198" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
@@ -2806,7 +4269,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="174" />
@@ -2815,6 +4278,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="46" />
@@ -2840,7 +4308,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -2849,6 +4317,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4504">
+					<item id="5312" min="1" max="1" chance="0.3068" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="49.6932" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3068" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="49.6932" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="6.0311">
+					<item id="1895" min="1" max="1" chance="88.6877" /> <!-- Metallic Fiber -->
+					<item id="92912" min="1" max="1" chance="6.2081" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="3.1041" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="1.0347" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="0.6208" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="0.3104" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.031" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0032" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5487" min="1" max="1" chance="0.3198" /> <!-- Sealed Robe of Nightmare Fabric -->
+				<item id="5488" min="1" max="1" chance="0.3198" /> <!-- Sealed Majestic Robe Fabric -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -2872,11 +4367,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>FEMALE</sex>
-		<equipment rhand="275" /> <!-- Longbow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="140" />
@@ -2885,6 +4380,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="854" max="1996" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0472">
+					<item id="729" min="1" max="1" chance="11.7647" /> <!-- Scroll: Enchant Weapon (A-grade) - Exchangeable -->
+					<item id="730" min="1" max="1" chance="88.2353" /> <!-- Scroll: Enchant Armor (A-grade) - Exchangeable -->
+				</group>
+				<group chance="1.9933">
+					<item id="1885" min="1" max="1" chance="69.5739" /> <!-- High-grade Suede -->
+					<item id="92912" min="1" max="1" chance="16.6977" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="8.3489" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="2.783" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="1.6698" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="0.8349" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.0835" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0083" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1875" min="1" max="1" chance="25.2509" /> <!-- Stone of Purity -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -2912,7 +4431,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -2921,6 +4440,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -2948,7 +4472,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="140" />
@@ -2957,6 +4481,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="955" max="2232" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0906">
+					<item id="8679" min="1" max="1" chance="0.2286" /> <!-- Sword of Ipos -->
+					<item id="8713" min="1" max="1" chance="99.7714" /> <!-- Sword of Ipos Blade -->
+				</group>
+				<group chance="0.7092">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8713" min="1" max="1" chance="0.1713" /> <!-- Sword of Ipos Blade -->
+				<item id="8692" min="1" max="1" chance="0.03" /> <!-- Recipe: Sword of Ipos (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -2984,7 +4533,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="120" />
@@ -2993,6 +4542,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1014" max="2370" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0962">
+					<item id="8680" min="1" max="1" chance="0.2286" /> <!-- Barakiel's Axe -->
+					<item id="8714" min="1" max="1" chance="99.7714" /> <!-- Barakiel's Axe Piece -->
+				</group>
+				<group chance="0.7531">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8714" min="1" max="1" chance="0.1819" /> <!-- Barakiel's Axe Piece -->
+				<item id="8694" min="1" max="1" chance="0.0319" /> <!-- Recipe: Barakiel's Axe (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="28.5" />
@@ -3020,7 +4594,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="110" />
@@ -3029,6 +4603,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+				<group chance="70">
+					<item id="57" min="554" max="1296" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0526">
+					<item id="8685" min="1" max="1" chance="0.2286" /> <!-- Sobekk's Hurricane -->
+					<item id="8719" min="1" max="1" chance="99.7714" /> <!-- Sobekk's Hurricane Edge -->
+				</group>
+				<group chance="0.4118">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8719" min="1" max="1" chance="0.0995" /> <!-- Sobekk's Hurricane Edge -->
+				<item id="8704" min="1" max="1" chance="0.0174" /> <!-- Recipe: Sobekk's Hurricane (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="17" />
 			<height normal="46" />
@@ -3053,7 +4653,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="15" />
 				<run ground="120" />
@@ -3062,6 +4662,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6365">
+					<item id="5319" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5314" min="1" max="1" chance="0.3256" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="49.6744" /> <!-- Sealed Boots of Nightmare Lining -->
+				</group>
+				<group chance="1.3078">
+					<item id="1887" min="1" max="1" chance="40.3951" /> <!-- Varnish of Purity -->
+					<item id="92912" min="1" max="1" chance="32.72" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="16.36" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="5.4533" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="3.272" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="1.636" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.1636" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5502" min="1" max="1" chance="1.1994" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5503" min="1" max="1" chance="1.1994" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="40" />
@@ -3089,7 +4715,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="110" />
@@ -3098,6 +4724,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1021" max="2387" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0969">
+					<item id="8686" min="1" max="1" chance="0.2286" /> <!-- Themis' Tongue -->
+					<item id="8720" min="1" max="1" chance="99.7714" /> <!-- Themis' Tongue Piece -->
+				</group>
+				<group chance="0.7587">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8720" min="1" max="1" chance="0.1222" /> <!-- Themis' Tongue Piece -->
+				<item id="90045" min="1" max="1" chance="0.1007" /> <!-- Magical Tablet -->
+				<item id="8706" min="1" max="1" chance="0.0214" /> <!-- Recipe: Themis' Tongue (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="31" />
@@ -3124,7 +4776,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="100" />
@@ -3133,6 +4785,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="932" max="2178" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6176">
+					<item id="5318" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5313" min="1" max="1" chance="0.3256" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="49.6744" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				</group>
+				<group chance="1.3854">
+					<item id="1888" min="1" max="1" chance="45.4071" /> <!-- Synthetic Cokes -->
+					<item id="92912" min="1" max="1" chance="29.9687" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="14.9843" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="4.9948" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="2.9969" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="1.4984" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.1498" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.1637" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5515" min="1" max="1" chance="1.1637" /> <!-- Sealed Majestic Gauntlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -3157,7 +4835,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="70" />
@@ -3166,6 +4844,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="918" max="2147" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0871">
+					<item id="8681" min="1" max="1" chance="0.2286" /> <!-- Behemoth' Tuning Fork -->
+					<item id="8715" min="1" max="1" chance="99.7714" /> <!-- Behemoth' Tuning Fork Piece -->
+				</group>
+				<group chance="1.8461">
+					<item id="1889" min="1" max="1" chance="64.6559" /> <!-- Synthetic Braid -->
+					<item id="92912" min="1" max="1" chance="19.3968" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="9.6984" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="3.2328" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="1.9397" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="0.9698" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.097" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0096" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8715" min="1" max="1" chance="0.1648" /> <!-- Behemoth' Tuning Fork Piece -->
+				<item id="8696" min="1" max="1" chance="0.0289" /> <!-- Recipe: Behemoth' Tuning Fork (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="29" />
 			<height normal="72" />
@@ -3190,7 +4893,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="100" />
@@ -3199,6 +4902,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
@@ -3223,7 +4931,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="100" />
@@ -3232,6 +4940,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="960" max="2245" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4504">
+					<item id="5312" min="1" max="1" chance="0.3068" /> <!-- Sealed Helm of Nightmare -->
+					<item id="5527" min="1" max="1" chance="49.6932" /> <!-- Sealed Helm of Nightmare Design -->
+					<item id="5317" min="1" max="1" chance="0.3068" /> <!-- Sealed Majestic Circlet -->
+					<item id="5528" min="1" max="1" chance="49.6932" /> <!-- Sealed Majestic Circlet Design -->
+				</group>
+				<group chance="0.7135">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5527" min="1" max="1" chance="0.8491" /> <!-- Sealed Helm of Nightmare Design -->
+				<item id="5528" min="1" max="1" chance="0.8491" /> <!-- Sealed Majestic Circlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="36" />
@@ -3256,7 +4991,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="70" />
@@ -3265,6 +5000,32 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="998" max="2334" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.0947">
+					<item id="8687" min="1" max="1" chance="0.2286" /> <!-- Cabrio's Hand -->
+					<item id="8721" min="1" max="1" chance="99.7714" /> <!-- Cabrio's Hand Head -->
+				</group>
+				<group chance="0.7418">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8721" min="1" max="1" chance="0.1195" /> <!-- Cabrio's Hand Head -->
+				<item id="90045" min="1" max="1" chance="0.0984" /> <!-- Magical Tablet -->
+				<item id="8708" min="1" max="1" chance="0.0209" /> <!-- Recipe: Cabrio's Hand (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="100" />
@@ -3289,7 +5050,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="42970.026" hpRegen="17" mp="2614.5" mpRegen="6" />
 			<attack physical="42211.425" magical="21618.7" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1511.0270064" magical="691.065" />
+			<defence physical="1511.0270064" magical="691.065" evasion="14" />
 			<speed>
 				<walk ground="100" />
 				<run ground="100" />
@@ -3298,6 +5059,11 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<item id="91038" min="1" max="1" chance="0.005" /> <!-- Earth Spirit Rough Jewel -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -3323,7 +5089,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="70" />
 				<run ground="120" />
@@ -3332,6 +5098,31 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="964" max="2254" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.1371">
+					<item id="8678" min="1" max="1" chance="0.1525" /> <!-- Sirra's Blade -->
+					<item id="8712" min="1" max="1" chance="99.8475" /> <!-- Sirra's Blade Edge -->
+				</group>
+				<group chance="0.7163">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="8712" min="1" max="1" chance="0.2596" /> <!-- Sirra's Blade Edge -->
+				<item id="8690" min="1" max="1" chance="0.0303" /> <!-- Recipe: Sirra's Blade (60%) -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="25" />
 			<height normal="65" />
@@ -3357,7 +5148,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3366,6 +5157,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="964" max="2253" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6388">
+					<item id="5319" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Boots -->
+					<item id="5503" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Boot Lining -->
+					<item id="5314" min="1" max="1" chance="0.3256" /> <!-- Sealed Boots of Nightmare -->
+					<item id="5502" min="1" max="1" chance="49.6744" /> <!-- Sealed Boots of Nightmare Lining -->
+				</group>
+				<group chance="0.716">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5502" min="1" max="1" chance="1.2037" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5503" min="1" max="1" chance="1.2037" /> <!-- Sealed Majestic Boot Lining -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />
@@ -3393,7 +5211,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="44350.854" hpRegen="17" mp="2770.2" mpRegen="6" />
 			<attack physical="47554.9" magical="24355.375" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1562.9247648" magical="714.800322" />
+			<defence physical="1562.9247648" magical="714.800322" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -3402,6 +5220,30 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="970" max="2267" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.121">
+					<item id="90045" min="1" max="1" chance="62.5" /> <!-- Magical Tablet -->
+					<item id="49756" min="1" max="1" chance="37.5" /> <!-- Cloth Piece -->
+				</group>
+				<group chance="0.7205">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="0.1721" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3427,7 +5269,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="60" />
 				<run ground="174" />
@@ -3436,6 +5278,26 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="900" max="2104" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.6719">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="0.1598" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="25" />
@@ -3457,11 +5319,11 @@
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
-		<equipment rhand="14" /> <!-- Bow -->
+		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43915.74" hpRegen="17" mp="2718" mpRegen="6" />
 			<attack physical="45789.25" magical="23451.1" random="5" critical="8" accuracy="0" attackSpeed="253" type="BOW" range="1100" distance="10" width="0" />
-			<defence physical="1545.9864336" magical="707.053617" />
+			<defence physical="1545.9864336" magical="707.053617" evasion="14" />
 			<speed>
 				<walk ground="45" />
 				<run ground="174" />
@@ -3470,6 +5332,26 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="890" max="2080" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="1.6527">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="49756" min="1" max="1" chance="0.1579" /> <!-- Cloth Piece -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="11" />
 			<height normal="27" />
@@ -3495,7 +5377,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="43455.234" hpRegen="17" mp="2666.1" mpRegen="6" />
 			<attack physical="43976.95" magical="22522.925" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="1528.6814208" magical="699.139215" />
+			<defence physical="1528.6814208" magical="699.139215" evasion="14" />
 			<speed>
 				<walk ground="80" />
 				<run ground="174" />
@@ -3504,6 +5386,33 @@
 			<abnormalResist physical="10" magical="10" />
 		</stats>
 		<status attackable="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="964" max="2253" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.6388">
+					<item id="5318" min="1" max="1" chance="0.3256" /> <!-- Sealed Majestic Gauntlets -->
+					<item id="5515" min="1" max="1" chance="49.6744" /> <!-- Sealed Majestic Gauntlet Design -->
+					<item id="5313" min="1" max="1" chance="0.3256" /> <!-- Sealed Gauntlets of Nightmare -->
+					<item id="5514" min="1" max="1" chance="49.6744" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				</group>
+				<group chance="0.716">
+					<item id="2133" min="1" max="1" chance="4.3733" /> <!-- Gemstone (A-grade) -->
+					<item id="92912" min="1" max="1" chance="52.4797" /> <!-- Crafting Herb: Soft Fabric Piece -->
+					<item id="92913" min="1" max="1" chance="26.2398" /> <!-- Crafting Herb: Unidentifiable Metal Piece -->
+					<item id="92914" min="1" max="1" chance="8.7466" /> <!-- Crafting Herb: Parts Pouch -->
+					<item id="92915" min="1" max="1" chance="5.248" /> <!-- Crafting Herb: Low-grade Crafting Pouch -->
+					<item id="92916" min="1" max="1" chance="2.624" /> <!-- Crafting Herb: Energy of Animals -->
+					<item id="92919" min="1" max="1" chance="0.2624" /> <!-- Crafting Herb: High-grade Blacksmith's Energy -->
+					<item id="94328" min="1" max="1" chance="0.0262" /> <!-- Elixir Powder -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="1.2037" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5515" min="1" max="1" chance="1.2037" /> <!-- Sealed Majestic Gauntlet Design -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="23" />

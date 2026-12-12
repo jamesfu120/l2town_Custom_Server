@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Admin Command Handler for Mammon NPCs
+ * This class handles administrative commands related to {@code Mammon} NPCs.<br>
+ * It allows administrators to manage and interact with these specific entities.
  * @author Tempy, Zoey76
  */
 public class AdminMammon implements IAdminCommandHandler
@@ -38,6 +39,13 @@ public class AdminMammon implements IAdminCommandHandler
 	
 	private final boolean _isSealValidation = SevenSigns.getInstance().isSealValidationPeriod();
 	
+	/**
+	 * Processes admin commands related to the Mammon NPCs.<br>
+	 * This method handles finding NPC locations and checking respawn timers.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -131,6 +139,11 @@ public class AdminMammon implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

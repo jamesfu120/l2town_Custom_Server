@@ -276,7 +276,7 @@
 			<skill name="DDMagic2" id="4002" level="2" /> <!-- NPC HP Drain -->
 			<skill name="DeBuff" id="4038" level="3" /> <!-- Decrease Atk. Spd. -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="712" sp="32" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2161,7 +2161,7 @@
 			<param name="HalfAggressive" value="2" />
 			<skill name="DeBuff" id="4076" level="1" /> <!-- Decrease Speed -->
 		</parameters>
-		<race>ANIMAL</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="499" sp="21" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -2536,7 +2536,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="410.70422" hpRegen="3.5" mp="231.96" mpRegen="1.5" />
 			<attack physical="55.84125" magical="38.13234" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="95.64976" magical="63.6846860642986" />
+			<defence physical="95.64976" magical="63.6846860642986" shield="56" shieldRate="20" />
 			<speed>
 				<walk ground="50" />
 				<run ground="110" />
@@ -3016,7 +3016,7 @@
 			<skill name="SelfBuff3" id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
 			<skill name="SelfBuff4" id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="2585" sp="167" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4133,7 +4133,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2945" sp="205" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4213,7 +4213,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="Buff" id="4028" level="2" /> <!-- NPC Might -->
 		</parameters>
-		<race>GIANT</race>
+		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="3200" sp="227" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
@@ -4285,7 +4285,7 @@
 			<param name="SpiritShotRate" value="10" />
 			<param name="LongRangeGuardRate" value="10" />
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="88" /> <!-- rhand: Morning Star -->
 		<acquire exp="3212" sp="230" />
@@ -4354,7 +4354,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="Buff" id="4074" level="2" /> <!-- NPC Haste -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="169" /> <!-- rhand: Skull Breaker -->
 		<acquire exp="3793" sp="277" />
@@ -4430,7 +4430,7 @@
 			<param name="LongRangeGuardRate" value="10" />
 			<skill name="PhysicalSpecial" id="4032" level="4" /> <!-- NPC Strike -->
 		</parameters>
-		<race>GIANT</race>
+		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="160" /> <!-- rhand: Battle Axe -->
 		<acquire exp="4155" sp="307" />
@@ -5688,6 +5688,7 @@
 			<skill id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
 			<skill id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
 			<skill id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
+			<skill id="4318" level="1" /> <!-- Ultimate Buff -->
 			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
 			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
 			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->

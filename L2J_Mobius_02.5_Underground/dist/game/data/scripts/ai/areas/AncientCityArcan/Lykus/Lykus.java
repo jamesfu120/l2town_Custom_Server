@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Lykus AI.
+ * Defines the artificial intelligence behavior for the {@code Lykus} NPC.<br>
+ * This class handles the specific actions and logic for this entity within its area.
  * @author St3eT
  */
 public class Lykus extends Script
@@ -34,6 +35,10 @@ public class Lykus extends Script
 	private static final int POLISHED_SHIELD = 17723; // Polished Ancient Hero's Shield
 	private static final int OLD_SHIELD = 17724; // Orbis Ancient Hero's Shield
 	
+	/**
+	 * Initializes the {@code Lykus} script.<br>
+	 * Registers the required talk IDs and starting NPC for this entity.
+	 */
 	public Lykus()
 	{
 		addFirstTalkId(LYKUS);
@@ -41,6 +46,15 @@ public class Lykus extends Script
 		addStartNpc(LYKUS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Lykus} NPC.<br>
+	 * This method processes dialogue, trade requests, and item exchanges.<br>
+	 * It returns the name of the HTML file to display to the player.
+	 * @param event The identifier for the current event or dialogue.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -80,18 +94,31 @@ public class Lykus extends Script
 						htmltext = "33521-09.html";
 					}
 				}
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the NPC's response when a player speaks to it for the first time.<br>
+	 * It returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} instance that is being spoken to.
+	 * @param player The {@code Player} instance who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Lykus} class.<br>
+	 * It initializes a new instance of the {@code Lykus} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Lykus();

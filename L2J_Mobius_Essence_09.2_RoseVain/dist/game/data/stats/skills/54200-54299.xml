@@ -195,7 +195,7 @@
 		<hitTime>1000</hitTime>
 		<isMagic>4</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
-			<value level="1">50</value>
+			<value level="1">30</value>
 			<value level="2">60</value>
 		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
@@ -1254,6 +1254,8 @@
 		<hitTime>500</hitTime>
 		<hpConsume>0</hpConsume>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>0</mpConsume>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
@@ -1325,6 +1327,8 @@
 		<hitTime>500</hitTime>
 		<hpConsume>0</hpConsume>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>0</mpConsume>
 		<reuseDelay>7200000</reuseDelay>
 		<conditions>
@@ -1394,6 +1398,8 @@
 		<hitTime>500</hitTime>
 		<hpConsume>0</hpConsume>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>40</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>0</mpConsume>
 		<reuseDelay>3600000</reuseDelay>
 		<conditions>
@@ -1541,6 +1547,8 @@
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
@@ -1674,7 +1682,7 @@
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
-		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeCount>40</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>3600000</reuseDelay>
@@ -1818,6 +1826,8 @@
 		<effectPoint>1</effectPoint>
 		<hitTime>500</hitTime>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<reuseDelay>600000</reuseDelay>
 	</skill>
 	<skill id="54258" toLevel="1" name="Heavy Snowfall Lv. 1">
@@ -1901,47 +1911,304 @@
 	<skill id="54268" toLevel="1" name="Worthy Warrior Transformation">
 		<!-- For adventurers who have taken the 1st-3rd places in rankings among their race. The Warg power grants you a unique appearance. Max HP +300 -->
 		<icon>icon.skill5661</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalVisualEffect>RANKER_DECO_WEREWOLF</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<coolTime>500</coolTime>
 		<effectPoint>1</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
 		<hitTime>500</hitTime>
-		<isMagic>4</isMagic>
+		<irreplaceableBuff>true</irreplaceableBuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>10000</reuseDelay>
+		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="MaxHp">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54269" toLevel="1" name="Enchanted Rose's Weak Magic">
 		<!-- Enchanted roses' powers make you stronger for some time. Max HP +3%. Max MP +3%. P. Atk. +2%. M. Atk. +2%. P. Def. +2%. M. Def. +2%. Atk. Spd. +2%. P. Accuracy +1. M. Accuracy +1. M. Skill Critical Rate +10. Speed +3. <font color="FF8000">Note!</font>. Two types of Enchanted Rose's Magic do not stack. The effect does not stack with White Guardian Transformation. -->
 		<icon>icon.s_rose_lv_reward1</icon>
-		<operateType>A1</operateType>
-		<hitTime>500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>CHANGEBODY</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
+		<canBeDispelled>false</canBeDispelled>
 		<coolTime>500</coolTime>
-		<reuseDelay>7200000</reuseDelay>
 		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>4</isMagic> <!-- Magic Skill -->
+		<isSharedWithSummon>false</isSharedWithSummon>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<reuseDelay>7200000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<stayAfterDeath>true</stayAfterDeath>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54270</skillId> <!-- Enchanted Rose's Gentle Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54271</skillId> <!-- Enchanted Rose's Strong Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54102</skillId> <!-- White Guardian Transformation -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54231</skillId> <!-- Dragon Slayer Appearance -->
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MaxHp">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Accuracy">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicAccuracy">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>3</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54270" toLevel="1" name="Enchanted Rose's Gentle Magic">
 		<!-- Enchanted roses' powers make you stronger for some time. Max HP +5%. Max MP +5%. P. Atk. +2%. M. Atk. +2%. P. Def. +2%. M. Def. +2%. Atk. Spd. +3%. P. Accuracy +1. M. Accuracy +1. M. Skill Critical Rate +10. Speed +4. <font color="FF8000">Note!</font>. Two types of Enchanted Rose's Magic do not stack. The effect does not stack with White Guardian Transformation. -->
 		<icon>icon.s_rose_lv_reward2</icon>
-		<operateType>A1</operateType>
-		<hitTime>500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>CHANGEBODY</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
+		<canBeDispelled>false</canBeDispelled>
 		<coolTime>500</coolTime>
-		<reuseDelay>7200000</reuseDelay>
 		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>4</isMagic> <!-- Magic Skill -->
+		<isSharedWithSummon>false</isSharedWithSummon>
+		<itemConsumeCount>20</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<reuseDelay>7200000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<stayAfterDeath>true</stayAfterDeath>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54269</skillId> <!-- Enchanted Rose's Weak Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54271</skillId> <!-- Enchanted Rose's Strong Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54102</skillId> <!-- White Guardian Transformation -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54231</skillId> <!-- Dragon Slayer Appearance -->
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MaxHp">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>2</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Accuracy">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicAccuracy">
+				<amount>1</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>10</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>4</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54271" toLevel="1" name="Enchanted Rose's Strong Magic">
 		<!-- Enchanted roses' powers make you stronger for some time. Max HP +7%. Max MP +7%. P. Atk. +3%. M. Atk. +3%. P. Def. +3%. M. Def. +3%. Atk. Spd. +5%. P. Accuracy +2. M. Accuracy +2. M. Skill Critical Rate +20. Speed +5. <font color="FF8000">Note!</font>. Two types of Enchanted Rose's Magic do not stack. The effect does not stack with White Guardian Transformation. -->
 		<icon>icon.s_rose_lv_reward3</icon>
-		<operateType>A1</operateType>
-		<hitTime>500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>1200</abnormalTime>
+		<abnormalType>CHANGEBODY</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
+		<canBeDispelled>false</canBeDispelled>
 		<coolTime>500</coolTime>
-		<reuseDelay>3600000</reuseDelay>
 		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>4</isMagic> <!-- Magic Skill -->
+		<isSharedWithSummon>false</isSharedWithSummon>
+		<itemConsumeCount>40</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
+		<reuseDelay>7200000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<stayAfterDeath>true</stayAfterDeath>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54269</skillId> <!-- Enchanted Rose's Weak Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54270</skillId> <!-- Enchanted Rose's Gentle Magic -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54102</skillId> <!-- White Guardian Transformation -->
+			</condition>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>54231</skillId> <!-- Dragon Slayer Appearance -->
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MaxHp">
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>7</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttack">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalAttack">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalDefence">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalDefence">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PhysicalAttackSpeed">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="Accuracy">
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicAccuracy">
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicCriticalRate">
+				<amount>20</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="Speed">
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="54272" toLevel="1" name="Worthy Warrior Transformation">
 		<!-- For adventurers who have taken the 1st-3rd places in rankings among their race. The Blood Rose power grants you a unique appearance. Max HP +300 -->
 		<icon>icon.skill5661</icon>
-		<operateType>A1</operateType>
-		<hitTime>500</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalVisualEffect>RANKER_DECO_ROSEVAIN</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<blockedInOlympiad>true</blockedInOlympiad>
 		<coolTime>500</coolTime>
-		<reuseDelay>10000</reuseDelay>
 		<effectPoint>1</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<hitTime>500</hitTime>
+		<irreplaceableBuff>true</irreplaceableBuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<reuseDelay>10000</reuseDelay>
+		<specialLevel>-1</specialLevel>
+		<effects>
+			<effect name="MaxHp">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 </list>

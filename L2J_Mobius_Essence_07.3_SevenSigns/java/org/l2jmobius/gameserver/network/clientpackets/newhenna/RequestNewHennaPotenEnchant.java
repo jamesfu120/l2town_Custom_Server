@@ -26,6 +26,7 @@ import java.util.Optional;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.HennaPatternPotentialData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.henna.DyePotentialFee;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
@@ -37,6 +38,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.newhenna.NewHennaPotenEnchant;
 
 /**
+ * Handles the client request to enchant a new henna with potential.<br>
+ * This packet triggers the processing of {@code HennaPoten} and updates the player's inventory.
  * @author Index, Serenitty
  */
 public class RequestNewHennaPotenEnchant extends ClientPacket
@@ -65,10 +68,11 @@ public class RequestNewHennaPotenEnchant extends ClientPacket
 			return;
 		}
 		
-		int dailyStep = player.getDyePotentialDailyStep();
-		int dailyCount = player.getDyePotentialDailyCount();
+		final HennaList hennas = player.getHennaList();
+		int dailyStep = hennas.getDyePotentialDailyStep();
+		int dailyCount = hennas.getDyePotentialDailyCount();
 		
-		final HennaPoten hennaPattern = player.getHennaPoten(_slotId);
+		final HennaPoten hennaPattern = hennas.getPoten(_slotId);
 		int enchantExp = hennaPattern.getEnchantExp();
 		final int fullExpNeeded = HennaPatternPotentialData.getInstance().getExpForLevel(hennaPattern.getEnchantLevel());
 		if ((enchantExp >= fullExpNeeded) && (hennaPattern.getEnchantLevel() == 20))
@@ -99,12 +103,12 @@ public class RequestNewHennaPotenEnchant extends ClientPacket
 				dailyCount = 0;
 			}
 			
-			player.setDyePotentialDailyCount(dailyCount);
+			hennas.setDyePotentialDailyCount(dailyCount);
 			// player.setDyePotentialDailyStep(dailyStep);
 		}
 		else
 		{
-			player.setDyePotentialDailyCount(dailyCount);
+			hennas.setDyePotentialDailyCount(dailyCount);
 		}
 		
 		double totalChance = 0;
@@ -114,17 +118,17 @@ public class RequestNewHennaPotenEnchant extends ClientPacket
 			totalChance += entry.getValue();
 			if (random <= totalChance)
 			{
-				
 				final int increase = entry.getKey();
 				int newEnchantExp = hennaPattern.getEnchantExp() + increase;
 				final int PatternExpNeeded = HennaPatternPotentialData.getInstance().getExpForLevel(hennaPattern.getEnchantLevel());
 				if ((newEnchantExp >= PatternExpNeeded) && (hennaPattern.getEnchantLevel() < 20))
 				{
 					newEnchantExp -= PatternExpNeeded;
-					if (hennaPattern.getEnchantLevel() < HennaPatternPotentialData.getInstance().getMaxPotenLevel())
+					final int currentEnchantLevel = hennaPattern.getEnchantLevel();
+					if (currentEnchantLevel < HennaPatternPotentialData.getInstance().getMaxPotenLevel())
 					{
-						hennaPattern.setEnchantLevel(hennaPattern.getEnchantLevel() + 1);
-						player.applyDyePotenSkills();
+						hennaPattern.setEnchantLevel(currentEnchantLevel + 1);
+						hennas.applyDyePotenSkills();
 					}
 				}
 				

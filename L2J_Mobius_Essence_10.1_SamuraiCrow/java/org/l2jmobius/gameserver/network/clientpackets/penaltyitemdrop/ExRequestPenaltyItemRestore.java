@@ -37,6 +37,11 @@ import org.l2jmobius.gameserver.network.serverpackets.penaltyitemdrop.ExPenaltyI
 import org.l2jmobius.gameserver.network.serverpackets.penaltyitemdrop.ExPenaltyItemList;
 import org.l2jmobius.gameserver.network.serverpackets.penaltyitemdrop.ExPenaltyItemRestore;
 
+/**
+ * Handles the client request to restore items lost due to a penalty.<br>
+ * This packet triggers the restoration process for specific {@code Item} instances.<br>
+ * It interacts with {@code MailManager} and {@code ItemManager} to deliver the restored goods.
+ */
 public class ExRequestPenaltyItemRestore extends ClientPacket
 {
 	private int _objectId;
@@ -88,7 +93,7 @@ public class ExRequestPenaltyItemRestore extends ClientPacket
 			player.sendPacket(SystemMessageId.YOUR_INVENTORY_IS_FULL);
 			return;
 		}
-
+		
 		final int price = _isAdena ? FeatureConfig.ITEM_PENALTY_RESTORE_ADENA : FeatureConfig.ITEM_PENALTY_RESTORE_LCOIN;
 		if (_isAdena)
 		{

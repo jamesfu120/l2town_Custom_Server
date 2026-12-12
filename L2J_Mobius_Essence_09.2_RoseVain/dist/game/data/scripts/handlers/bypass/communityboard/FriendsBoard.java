@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 
 /**
- * Friends board.
+ * Handles the logic for the friends community board.<br>
+ * This class manages how players interact with the friends-specific board content.
  * @author Zoey76
  */
 public class FriendsBoard implements IParseBoardHandler
@@ -33,12 +34,25 @@ public class FriendsBoard implements IParseBoardHandler
 		"_friendblocklist"
 	};
 	
+	/**
+	 * Retrieves the list of valid commands for this board.<br>
+	 * These are the strings that {@code onCommand} will check against.
+	 * @return a {@code String[]} containing all supported command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return COMMANDS;
 	}
 	
+	/**
+	 * Processes a command sent by a {@code Player}.<br>
+	 * It handles the {@code _friendlist} and {@code _friendblocklist} commands.<br>
+	 * The method sends the corresponding HTML content to the player.
+	 * @param command The string name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @return {@code true} if the command was handled successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player)
 	{

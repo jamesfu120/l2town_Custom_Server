@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchMakingResult;
 
+/**
+ * Handles the request from a client to cancel their participation in an olympiad matchmaking queue.<br>
+ * This packet informs the server that the player no longer wishes to be matched for an olympiad.
+ */
 public class OlympiadMatchMakingCancel extends ClientPacket
 {
 	private byte _cGameRuleType;

@@ -20,8 +20,13 @@
  */
 package org.l2jmobius.gameserver.mechanics.herobook;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
- * @author Atronic
+ * Defines the different categories for {@code HeroBook} items.<br>
+ * This enumeration is used to group and organize various hero books within the game mechanics.
+ * @author Atronic, Mobius
  */
 public enum HeroBookCategory
 {
@@ -30,27 +35,44 @@ public enum HeroBookCategory
 	
 	private final int id;
 	
+	/**
+	 * Creates a new {@code HeroBookCategory} instance.<br>
+	 * This constructor assigns an internal ID to the category.
+	 * @param id The unique identifier for the category.
+	 */
 	HeroBookCategory(int id)
 	{
 		this.id = id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code HeroBookCategory}.<br>
+	 * This value is used to map categories to their database entries.
+	 * @return The integer {@code id} associated with this category.
+	 */
 	public int getId()
 	{
 		return id;
 	}
 	
-	public static HeroBookCategory of(int id)
+	private static final Map<Integer, HeroBookCategory> BY_ID = new HashMap<>(values().length);
+	static
 	{
 		for (HeroBookCategory c : values())
 		{
-			if (c.id == id)
-			{
-				return c;
-			}
+			BY_ID.put(c.id, c);
 		}
-		
+	}
+	
+	/**
+	 * Creates a {@code HeroBookCategory} based on the provided ID.<br>
+	 * If the ID is not found, it returns {@code TALES_OF_HERO}.
+	 * @param id The unique identifier for the category.
+	 * @return The corresponding {@code HeroBookCategory} or a default value.
+	 */
+	public static HeroBookCategory of(int id)
+	{
 		// Fallback to main category to preserve behavior.
-		return TALES_OF_HERO;
+		return BY_ID.getOrDefault(id, TALES_OF_HERO);
 	}
 }

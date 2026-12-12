@@ -26,12 +26,29 @@ import org.l2jmobius.gameserver.mechanics.skill.ISkillCondition;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Checks if a creature is allowed to perform a transformation skill while inside a Dominion.<br>
+ * This condition ensures that specific transformation rules are respected within the game's dominion zones.
+ */
 public class CanTransformInDominionSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if transformation is allowed in a Dominion.<br>
+	 * This constructor initializes the required stats from the provided set.
+	 * @param params The {@code StatSet} containing the necessary requirements.
+	 */
 	public CanTransformInDominionSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill} on a {@code target}.<br>
+	 * This method validates the requirements for performing an action in the game world.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} that is receiving the action.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

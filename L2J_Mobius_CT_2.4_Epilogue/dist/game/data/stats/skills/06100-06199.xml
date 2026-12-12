@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="6100" levels="3" name="Turkey's Choice - Scissors">
+	<skill id="6100" toLevel="3" name="Turkey's Choice - Scissors">
 		<!-- Level 1: Turkey's Choice - Scissors. -->
 		<!-- Level 2: Turkey's Choice - Rock. -->
 		<!-- Level 3: Turkey's Choice - Paper. -->
@@ -11,28 +11,38 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6103" levels="5" name="Showdown with the Turkey - 1 Win">
+	<skill id="6103" toLevel="5" name="Showdown with the Turkey - 1 Win">
 		<!-- Level 1: 1st win. -->
 		<!-- Level 2: 2nd consecutive win. -->
 		<!-- Level 3: 3rd consecutive win. -->
 		<!-- Level 4: 4th consecutive win. -->
 		<!-- Level 5: 5th consecutive win. -->
-		<table name="#abnormalLevels">1 2 3 4 5</table>
-		<table name="#icons">icon.xmas_pcwin1_i00 icon.xmas_pcwin2_i00 icon.xmas_pcwin3_i00 icon.xmas_pcwin4_i00 icon.xmas_pcwin5_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.xmas_pcwin1_i00</value>
+			<value level="2">icon.xmas_pcwin2_i00</value>
+			<value level="3">icon.xmas_pcwin3_i00</value>
+			<value level="4">icon.xmas_pcwin4_i00</value>
+			<value level="5">icon.xmas_pcwin5_i00</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+			<value level="4">4</value>
+			<value level="5">5</value>
+		</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
 		<abnormalType>EVENT_WIN</abnormalType>
 		<effectPoint>1</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6104" levels="1" name="Event Cancel">
+	<skill id="6104" toLevel="1" name="Event Cancel">
 		<!-- Reset score. -->
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<effectPoint>1</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
@@ -42,11 +52,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6105" levels="1" name="Turkey's Mistake">
+	<skill id="6105" toLevel="1" name="Turkey's Mistake">
 		<!-- The stupid turkey's mistake. For 1 hour, increases Max HP by 10%, Max MP by 10%, Max CP by 10%, moving speed by 15%, P. Atk. by 10%, M. Atk. by 15%, critical rate by 5, critical impact by 15%, and the rate of Prominent Damage occurring through damage magic by 2. -->
 		<icon>icon.turkey_buff_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>EVENT_SANTA_REWARD</abnormalType>
@@ -56,43 +68,57 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.15</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
-			<effect name="Buff">
-				<add stat="critRate">5</add>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
-			<effect name="Buff">
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
-			<effect name="Buff">
-				<mul stat="mAtk">1.15</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MaxCp">
-				<power>10</power>
-				<type>PER</type>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MaxHp">
-				<power>10</power>
-				<type>PER</type>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="ManaHealByLevel">
 				<power>10</power>
 				<type>PER</type>
 			</effect>
-			<effect name="Buff">
-				<mul stat="pAtk">1.1</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
-			<effect name="Buff">
-				<add stat="runSpd">15</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6106" levels="1" name="Winter Holiday Festival">
+	<skill id="6106" toLevel="1" name="Winter Holiday Festival">
 		<!-- Christmas festival. For 1 hour, increases Max HP by 5%, Max MP by 5%, Max CP by 5%, moving speed by 10, P. Atk. by 8%, and M. Atk. by 10%. -->
 		<icon>icon.xmas_miracle_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>EVENT_SANTA_REWARD</abnormalType>
@@ -101,34 +127,40 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.1</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MaxCp">
-				<power>5</power>
-				<type>PER</type>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="MaxHp">
-				<power>5</power>
-				<type>PER</type>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 			<effect name="ManaHealByLevel">
 				<power>5</power>
 				<type>PER</type>
 			</effect>
-			<effect name="Buff">
-				<mul stat="pAtk">1.08</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>8</amount>
+				<mode>PER</mode>
 			</effect>
-			<effect name="Buff">
-				<add stat="runSpd">10</add>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6107" levels="1" name="Winter Holiday Blessing - Gludio">
+	<skill id="6107" toLevel="1" name="Winter Holiday Blessing - Gludio">
 		<!-- Christmas Blessing - Registered in Gludio territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -136,11 +168,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6108" levels="1" name="Winter Holiday Blessing - Dion">
+	<skill id="6108" toLevel="1" name="Winter Holiday Blessing - Dion">
 		<!-- Christmas Blessing - Registered in Dion territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -148,11 +180,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6109" levels="1" name="Winter Holiday Blessing - Giran">
+	<skill id="6109" toLevel="1" name="Winter Holiday Blessing - Giran">
 		<!-- Christmas Blessing - Registered in Giran territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -160,11 +192,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6110" levels="1" name="Winter Holiday Blessing - Oren">
+	<skill id="6110" toLevel="1" name="Winter Holiday Blessing - Oren">
 		<!-- Christmas Blessing - Registered in Oren territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -172,11 +204,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6111" levels="1" name="Winter Holiday Blessing - Aden">
+	<skill id="6111" toLevel="1" name="Winter Holiday Blessing - Aden">
 		<!-- Christmas Blessing - Registered in Aden territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -184,11 +216,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6112" levels="1" name="Winter Holiday Blessing - Innadril">
+	<skill id="6112" toLevel="1" name="Winter Holiday Blessing - Innadril">
 		<!-- Christmas Blessing - Registered in Innadril territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -196,11 +228,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6113" levels="1" name="Winter Holiday Blessing - Goddard">
+	<skill id="6113" toLevel="1" name="Winter Holiday Blessing - Goddard">
 		<!-- Christmas Blessing - Registered in Goddard territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -208,11 +240,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6114" levels="1" name="Winter Holiday Blessing - Rune">
+	<skill id="6114" toLevel="1" name="Winter Holiday Blessing - Rune">
 		<!-- Christmas Blessing - Registered in Rune territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -220,11 +252,11 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6115" levels="1" name="Winter Holiday Blessing - Schuttgart">
+	<skill id="6115" toLevel="1" name="Winter Holiday Blessing - Schuttgart">
 		<!-- Christmas Blessing - Registered in Schuttgart territory. If the corresponding territory Santa is rescued, you get the chance to receive a gift from Santa. -->
 		<icon>icon.skill5762</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>604800</abnormalTime>
 		<abnormalType>EVENT_TERRITORY</abnormalType>
@@ -232,7 +264,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6116" levels="1" name="Attack Turkey">
+	<skill id="6116" toLevel="1" name="Attack Turkey">
 		<!-- Attacks the Turkey -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -241,16 +273,22 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="6117" levels="3" name="Choice - Scissors">
+	<skill id="6117" toLevel="3" name="Choice - Scissors">
 		<!-- Level 1: You have selected Scissors. You cannot move for 30 seconds. -->
 		<!-- Level 2: You have selected Rock. You cannot move for 30 seconds. -->
 		<!-- Level 3: You have selected Paper. You cannot move for 30 seconds. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#icons">icon.xmas_gawi_i00 icon.xmas_bawi_i00 icon.xmas_bo_i00</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.xmas_gawi_i00</value>
+			<value level="2">icon.xmas_bawi_i00</value>
+			<value level="3">icon.xmas_bo_i00</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
 		<abnormalType>EVENT_GAWI</abnormalType>
 		<effectPoint>1</effectPoint>
@@ -260,11 +298,13 @@
 			<effect name="Root" />
 		</effects>
 	</skill>
-	<skill id="6120" levels="1" name="Santa Claus' Reward">
+	<skill id="6120" toLevel="1" name="Santa Claus' Reward">
 		<!-- Santa Claus' reward. For 1 hour, increases Max HP by 10%, Max MP by 10%, Max CP by 10%, moving speed by 15%, P. Atk. by 10%, M. Atk. by 15%, critical rate by 5, critical impact by 15%, and the rate of Prominent Damage occurring through damage magic by 2. -->
 		<icon>icon.etc_pi_gift_box_i04</icon>
 		<operateType>A2</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>EVENT_SANTA_REWARD</abnormalType>
@@ -272,20 +312,54 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.1</mul>
-				<mul stat="maxMp">1.1</mul>
-				<mul stat="maxCp">1.1</mul>
-				<add stat="runSpd">15</add>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="mAtk">1.15</mul>
-				<add stat="critRate">50</add>
-				<mul stat="critDmg">1.15</mul>
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>50</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>15</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6121" levels="1" name="Agathion's New Year's Gift 1">
+	<skill id="6121" toLevel="1" name="Agathion's New Year's Gift 1">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<coolTime>1000</coolTime>
@@ -293,12 +367,6 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="Restoration">
 				<itemId>14676</itemId>
@@ -306,7 +374,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6122" levels="1" name="Agathion's New Year's Gift 2">
+	<skill id="6122" toLevel="1" name="Agathion's New Year's Gift 2">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<coolTime>1000</coolTime>
@@ -314,12 +382,6 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
-		</conditions>
 		<effects>
 			<effect name="Restoration">
 				<itemId>14677</itemId>
@@ -327,7 +389,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6123" levels="1" name="Agathion's New Year's Wish">
+	<skill id="6123" toLevel="1" name="Agathion's New Year's Wish">
 		<!-- Agathion's New Year's Wish - Energy is maintained and not consumed. -->
 		<icon>icon.etc_pi_gift_box_i03</icon>
 		<operateType>A2</operateType>
@@ -342,7 +404,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>86400000</reuseDelay>
 	</skill>
-	<skill id="6124" levels="1" name="Agathion Cute Trick - Saerom">
+	<skill id="6124" toLevel="1" name="Agathion Cute Trick - Saerom">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -350,15 +412,12 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="16063" />
-		</conditions>
 	</skill>
-	<skill id="6125" levels="1" name="Paralysis">
+	<skill id="6125" toLevel="1" name="Paralysis">
 		<!-- A temporary paralysis which prevents movement. -->
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
@@ -371,11 +430,11 @@
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="6126" levels="1" name="Paralysis">
+	<skill id="6126" toLevel="1" name="Paralysis">
 		<!-- A temporary paralysis which prevents movement. -->
 		<icon>icon.skill1170</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>PARALYZE</abnormalType>
@@ -388,7 +447,7 @@
 			<effect name="Paralyze" />
 		</effects>
 	</skill>
-	<skill id="6127" levels="1" name="Anti-limit">
+	<skill id="6127" toLevel="1" name="Anti-limit">
 		<operateType>P</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>80</magicLevel>
@@ -398,13 +457,13 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6128" levels="1" name="Presentation - Cow Rage">
+	<skill id="6128" toLevel="1" name="Presentation - Cow Rage">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<hitTime>3000</hitTime>
 		<magicLevel>76</magicLevel>
 	</skill>
-	<skill id="6129" levels="1" name="Shock">
+	<skill id="6129" toLevel="1" name="Shock">
 		<!-- A state of instant paralysis caused by the shock -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
@@ -421,10 +480,11 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>95</magicLevel>
+		<mpConsume>85</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="6130" levels="1" name="Curse of the Mutant Animal">
+	<skill id="6130" toLevel="1" name="Curse of the Mutant Animal">
 		<!-- Curse of the Mutant Animal: Temporarily in shock and unable to move. -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
@@ -442,10 +502,11 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>95</magicLevel>
+		<mpConsume>43</mpConsume>
 		<reuseDelay>6000</reuseDelay>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="6131" levels="1" name="Decrease Spd">
+	<skill id="6131" toLevel="1" name="Decrease Spd">
 		<!-- Curse of the Mutant Animal: Moving speed is decreased momentarily. Effect 1. -->
 		<icon>icon.skill1160</icon>
 		<operateType>A2</operateType>
@@ -461,9 +522,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>95</magicLevel>
+		<mpConsume>9</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6132" levels="1" name="Decrease Atk. Spd">
+	<skill id="6132" toLevel="1" name="Decrease Atk. Spd">
 		<!-- Curse of the Mutant Animal: Atk. Spd. is decreased momentarily. Effect 1. -->
 		<icon>icon.skill4038</icon>
 		<operateType>A2</operateType>
@@ -479,9 +542,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>95</magicLevel>
+		<mpConsume>10</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6133" levels="1" name="Effect of Doubt">
+	<skill id="6133" toLevel="1" name="Effect of Doubt">
 		<!-- Head is enlarged. -->
 		<icon>icon.skill2513</icon>
 		<operateType>A2</operateType>
@@ -497,7 +562,7 @@
 		<magicLevel>95</magicLevel>
 		<trait>ETC</trait>
 	</skill>
-	<skill id="6134" levels="1" name="Curse of the Mutant Animal">
+	<skill id="6134" toLevel="1" name="Curse of the Mutant Animal">
 		<!-- Curse of the Mutant Animal: Atk. Spd. and moving speed are decreased momentarily. Effect 1. -->
 		<icon>icon.skill4038</icon>
 		<operateType>A2</operateType>
@@ -513,9 +578,11 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>95</magicLevel>
+		<mpConsume>12</mpConsume>
+		<mpInitialConsume>3</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6135" levels="1" name="Cow Basic Attack">
+	<skill id="6135" toLevel="1" name="Cow Basic Attack">
 		<!-- Curse of the Mutant Animal: Temporarily in shock and unable to move. -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
@@ -535,7 +602,7 @@
 		<reuseDelay>6000</reuseDelay>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="6136" levels="1" name="Agathion Cute Trick - Juju">
+	<skill id="6136" toLevel="1" name="Agathion Cute Trick - Juju">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -544,11 +611,8 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
 		<reuseDelay>10000</reuseDelay>
-		<conditions msgId="2292">
-			<player agathionId="16064" />
-		</conditions>
 	</skill>
-	<skill id="6137" levels="1" name="Agathion Juju - Effect of Doubt">
+	<skill id="6137" toLevel="1" name="Agathion Juju - Effect of Doubt">
 		<!-- Makes the head enlarge. -->
 		<icon>icon.skill2513</icon>
 		<operateType>A2</operateType>
@@ -564,7 +628,7 @@
 		<reuseDelay>10000</reuseDelay>
 		<trait>ETC</trait>
 	</skill>
-	<skill id="6138" levels="1" name="Agathion Juju - Large Firework">
+	<skill id="6138" toLevel="1" name="Agathion Juju - Large Firework">
 		<!-- Can set off large firecrackers. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -574,7 +638,7 @@
 		<magicLevel>55</magicLevel>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
-	<skill id="6139" levels="1" name="Fake Tears">
+	<skill id="6139" toLevel="1" name="Fake Tears">
 		<!-- For 10 minutes, weapon appearances change through the effect of the "Fake Tears" that were scattered by "Pierre Baguette." But, weapons don't change their abilities. -->
 		<icon>icon.etc_water_of_silen_i00</icon>
 		<operateType>A2</operateType>
@@ -589,18 +653,34 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 	</skill>
-	<skill id="6140" levels="3" name="Bog Stride">
-		<table name="#abnormalLevels">1 2 3</table>
+	<skill id="6140" toLevel="3" name="Bog Stride">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
+		<mpConsume>60</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
+		<effects>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">-30</value>
+					<value level="2">-60</value>
+					<value level="3">-90</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="6141" levels="1" name="Swamp's Wish">
+	<skill id="6141" toLevel="1" name="Swamp's Wish">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>3</abnormalLevel>
@@ -611,23 +691,31 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>85</magicLevel>
+		<effects>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>-70</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="6142" levels="3" name="Tar Spite">
+	<skill id="6142" toLevel="3" name="Tar Spite">
 		<!-- Level 1: Covered in hot and sticky tar. Movement is impaired. Due to the burning tar, for 5 minbutes, moving speed is decreased 30% and P. Def. and evasion are decreased 10%. -->
 		<!-- Level 2: Covered in hot and sticky tar. Movement is impaired. Due to the burning tar, for 5 minbutes, moving speed is decreased 60% and P. Def. and evasion are decreased 20%. -->
 		<!-- Level 3: Covered in hot and sticky tar. Movement is impaired. Due to the burning tar, for 5 minbutes, moving speed is decreased 90% and P. Def. and evasion are decreased 30%. -->
-		<table name="#abnormalLevels">1 2 3</table>
-		<table name="#pDef">0.9 0.8 0.7</table>
-		<table name="#speed">0.7 0.4 0.1</table>
 		<icon>icon.skill0770</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
-		<abnormalLevel>#abnormalLevels</abnormalLevel>
+		<targetType>TARGET</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+			<value level="3">3</value>
+		</abnormalLevel>
 		<abnormalTime>300</abnormalTime>
 		<abnormalType>SPEED_DOWN</abnormalType>
 		<activateRate>90</activateRate>
 		<basicProperty>MEN</basicProperty>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<castRange>300</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>600</effectRange>
@@ -640,30 +728,56 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="runSpd">#speed</mul>
-				<mul stat="pDef">#pDef</mul>
-				<mul stat="rEvas">#pDef</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>runSpd</stat>
+				<amount>
+					<value level="1">-30</value>
+					<value level="2">-60</value>
+					<value level="3">-90</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">-10</value>
+					<value level="2">-20</value>
+					<value level="3">-30</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="3">
+				<stat>rEvas</stat>
+				<amount>
+					<value level="1">-10</value>
+					<value level="2">-20</value>
+					<value level="3">-30</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6143" levels="1" name="Ancient Beam">
+	<skill id="6143" toLevel="1" name="Ancient Beam">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>-100</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>82</magicLevel>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
-	<skill id="6144" levels="1" name="Ancient Beam">
+	<skill id="6144" toLevel="1" name="Ancient Beam">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>-100</effectPoint>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>82</magicLevel>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
-	<skill id="6145" levels="1" name="Earthworm's Evil Aura">
+	<skill id="6145" toLevel="1" name="Earthworm's Evil Aura">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>3</abnormalLevel>
@@ -671,8 +785,10 @@
 		<abnormalType>PD_UP</abnormalType>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>85</magicLevel>
+		<mpConsume>59</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 	</skill>
-	<skill id="6146" levels="1" name="Forfeiture of Will">
+	<skill id="6146" toLevel="1" name="Forfeiture of Will">
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>3</abnormalLevel>
@@ -683,7 +799,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>4000</reuseDelay>
 	</skill>
-	<skill id="6147" levels="1" name="Kasha's Divine Protection">
+	<skill id="6147" toLevel="1" name="Kasha's Divine Protection">
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>3</abnormalLevel>
@@ -696,18 +812,28 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>4000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<add stat="vengeancePdam">70</add>
-				<add stat="reflectSkillPhysic">70</add>
-				<add stat="reflectDam">70</add>
+			<effect name="StatModify">
+				<stat>vengeancePdam</stat>
+				<amount>70</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectSkillPhysic</stat>
+				<amount>70</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>reflectDam</stat>
+				<amount>70</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6148" levels="1" name="Altar's Curse">
+	<skill id="6148" toLevel="1" name="Altar's Curse">
 		<!-- You have been weakened by the Altar's Curse. You probably can't fight in this condition. -->
 		<icon>icon.skill1064</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
 		<abnormalType>SILENCE</abnormalType>
@@ -724,57 +850,96 @@
 		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="Mute">
-				<sub stat="accCombat">99</sub>
-				<mul stat="pAtkSpd">0.5</mul>
-				<mul stat="pAtk">0.01</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>accCombat</stat>
+				<amount>-99</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>-99</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6149" levels="1" name="Kasha's Betrayal">
+	<skill id="6149" toLevel="1" name="Kasha's Betrayal">
 		<!-- Kasha's Betrayal. For 15 minutes, decreases P. Atk./P. Def./moving speed by 50%. -->
 		<icon>icon.skill0122</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>2000</affectRange>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>900</abnormalTime>
 		<abnormalType>MULTI_DEBUFF</abnormalType>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtk">0.5</mul>
-				<mul stat="pDef">0.5</mul>
-				<mul stat="runSpd">0.5</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-50</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6150" levels="4" name="Kasha's Curse">
+	<skill id="6150" toLevel="4" name="Kasha's Curse">
 		<!-- Kasha's Curse. Atk. Spd. increases. -->
-		<table name="#icons">icon.skill6151_1 icon.skill6151_2 icon.skill6151_3 icon.skill6151_4</table>
-		<table name="#pAtkSpd">1.02 1.04 1.06 1.08</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6151_1</value>
+			<value level="2">icon.skill6151_2</value>
+			<value level="3">icon.skill6151_3</value>
+			<value level="4">icon.skill6151_4</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>3</abnormalLevel>
 		<abnormalTime>11</abnormalTime>
 		<abnormalType>PD_DOWN</abnormalType>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtkSpd">#pAtkSpd</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">7</value>
+					<value level="4">10</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6151" levels="4" name="Kasha's Curse">
+	<skill id="6151" toLevel="4" name="Kasha's Curse">
 		<!-- Kasha's Curse. Atk. Spd. increases and P. Def. decreases. -->
-		<table name="#icons">icon.skill6151_1 icon.skill6151_2 icon.skill6151_3 icon.skill6151_4</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6151_1</value>
+			<value level="2">icon.skill6151_2</value>
+			<value level="3">icon.skill6151_3</value>
+			<value level="4">icon.skill6151_4</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>3</abnormalLevel>
@@ -783,31 +948,67 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
+		<effects>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtkSpd</stat>
+				<amount>
+					<value level="1">2</value>
+					<value level="2">4</value>
+					<value level="3">7</value>
+					<value level="4">10</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">-0.8</value>
+					<value level="2">-3.5</value>
+					<value level="3">-8.5</value>
+					<value level="4">-13</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="6152" levels="4" name="Kasha's Yearning">
+	<skill id="6152" toLevel="4" name="Kasha's Yearning">
 		<!-- Kasha's Yearning. P. Atk. increases. -->
-		<table name="#icons">icon.skill6152_1 icon.skill6152_2 icon.skill6152_3 icon.skill6152_4</table>
-		<table name="#pAtk">1.02 1.04 1.06 1.08</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6152_1</value>
+			<value level="2">icon.skill6152_2</value>
+			<value level="3">icon.skill6152_3</value>
+			<value level="4">icon.skill6152_4</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>2</abnormalLevel>
 		<abnormalTime>11</abnormalTime>
 		<abnormalType>SIGNAL_A</abnormalType>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
 		<effects>
-			<effect name="Debuff">
-				<mul stat="pAtk">#pAtk</mul>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">1.5</value>
+					<value level="2">3</value>
+					<value level="3">5.26</value>
+					<value level="4">7.52</value>
+				</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6153" levels="4" name="Kasha's Yearning">
+	<skill id="6153" toLevel="4" name="Kasha's Yearning">
 		<!-- Kasha's Yearning. P. Atk. increases and P. Def. decreases. -->
-		<table name="#icons">icon.skill6152_1 icon.skill6152_2 icon.skill6152_3 icon.skill6152_4</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6152_1</value>
+			<value level="2">icon.skill6152_2</value>
+			<value level="3">icon.skill6152_3</value>
+			<value level="4">icon.skill6152_4</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>2</abnormalLevel>
@@ -816,33 +1017,69 @@
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
+		<effects>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pAtk</stat>
+				<amount>
+					<value level="1">1.5</value>
+					<value level="2">3</value>
+					<value level="3">5.26</value>
+					<value level="4">7.52</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">-0.8</value>
+					<value level="2">-3.5</value>
+					<value level="3">-8.5</value>
+					<value level="4">-13</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="6154" levels="4" name="Kasha's Despair">
+	<skill id="6154" toLevel="4" name="Kasha's Despair">
 		<!-- Kasha's Despair. Critical rate increases. -->
-		<table name="#icons">icon.skill6154_1 icon.skill6154_2 icon.skill6154_3 icon.skill6154_4</table>
-		<table name="#critRate">150 200 520 750</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6154_1</value>
+			<value level="2">icon.skill6154_2</value>
+			<value level="3">icon.skill6154_3</value>
+			<value level="4">icon.skill6154_4</value>
+		</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>4</abnormalLevel>
 		<abnormalTime>11</abnormalTime>
 		<abnormalType>MAX_HP_DOWN</abnormalType>
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
-		<canBeDispeled>false</canBeDispeled>
+		<canBeDispelled>false</canBeDispelled>
 		<effectPoint>-100</effectPoint>
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
 		<trait>BLEED</trait>
 		<effects>
-			<effect name="Debuff">
-				<add stat="critRate">#critRate</add>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">150</value>
+					<value level="2">200</value>
+					<value level="3">520</value>
+					<value level="4">750</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6155" levels="4" name="Kasha's Despair">
+	<skill id="6155" toLevel="4" name="Kasha's Despair">
 		<!-- Kasha's Despair. Critical rate increases and P. Def. decreases. -->
-		<table name="#icons">icon.skill6154_1 icon.skill6154_2 icon.skill6154_3 icon.skill6154_4</table>
-		<icon>#icons</icon>
+		<icon>
+			<value level="1">icon.skill6154_1</value>
+			<value level="2">icon.skill6154_2</value>
+			<value level="3">icon.skill6154_3</value>
+			<value level="4">icon.skill6154_4</value>
+		</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>4</abnormalLevel>
@@ -853,8 +1090,30 @@
 		<isDebuff>true</isDebuff>
 		<magicLevel>-1</magicLevel>
 		<trait>BLEED</trait>
+		<effects>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>critRate</stat>
+				<amount>
+					<value level="1">100</value>
+					<value level="2">200</value>
+					<value level="3">520</value>
+					<value level="4">750</value>
+				</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify" fromLevel="1" toLevel="4">
+				<stat>pDef</stat>
+				<amount>
+					<value level="1">-0.8</value>
+					<value level="2">-3.5</value>
+					<value level="3">-8.5</value>
+					<value level="4">-13</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</effects>
 	</skill>
-	<skill id="6166" levels="1" name="Hold">
+	<skill id="6166" toLevel="1" name="Hold">
 		<!-- Temporarily immobilized by the hold. -->
 		<icon>icon.skill4047</icon>
 		<operateType>A2</operateType>
@@ -871,10 +1130,12 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicLevel>81</magicLevel>
+		<mpConsume>58</mpConsume>
+		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<trait>HOLD</trait>
 	</skill>
-	<skill id="6167" levels="12" name="Shock">
+	<skill id="6167" toLevel="12" name="Shock">
 		<!-- A state of instant paralysis caused by the shock -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
@@ -890,9 +1151,23 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>10</magicLevel>
+		<mpConsume>
+			<value level="1">13</value>
+			<value level="2">20</value>
+			<value level="3">28</value>
+			<value level="4">38</value>
+			<value level="5">50</value>
+			<value level="6">61</value>
+			<value level="7">71</value>
+			<value level="8">76</value>
+			<value level="9">80</value>
+			<value level="10">83</value>
+			<value level="11">84</value>
+			<value level="12">85</value>
+		</mpConsume>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="6168" levels="12" name="Shock">
+	<skill id="6168" toLevel="12" name="Shock">
 		<!-- A state of instant paralysis caused by the shock -->
 		<icon>icon.skill0100</icon>
 		<operateType>A2</operateType>
@@ -908,13 +1183,27 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>10</magicLevel>
+		<mpConsume>
+			<value level="1">13</value>
+			<value level="2">20</value>
+			<value level="3">28</value>
+			<value level="4">38</value>
+			<value level="5">50</value>
+			<value level="6">61</value>
+			<value level="7">71</value>
+			<value level="8">76</value>
+			<value level="9">80</value>
+			<value level="10">83</value>
+			<value level="11">84</value>
+			<value level="12">85</value>
+		</mpConsume>
 		<trait>SHOCK</trait>
 	</skill>
-	<skill id="6169" levels="1" name="Shyeed's Fury">
+	<skill id="6169" toLevel="1" name="Shyeed's Fury">
 		<!-- Shyeed's cries continue to be heard. Nearby monsters seem to get stronger. -->
 		<icon>icon.skill6169</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>PUBLIC_SLOT</abnormalType>
@@ -925,10 +1214,10 @@
 			<effect name="Debuff" />
 		</effects>
 	</skill>
-	<skill id="6170" levels="1" name="Shyeed's Fury">
+	<skill id="6170" toLevel="1" name="Shyeed's Fury">
 		<icon>icon.skill6169</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
@@ -936,20 +1225,38 @@
 		<magicLevel>83</magicLevel>
 		<effects>
 			<!-- NOTE: Using abnormalLevel 99 instead of 1 due is a irreplaceable buff -->
-			<effect name="Buff">
-				<mul stat="pAtk">1.05</mul>
-				<mul stat="mAtk">1.05</mul>
-				<mul stat="mCritPower">1.05</mul>
-				<mul stat="pAtkSpd">1.05</mul>
-				<mul stat="mAtkSpd">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6171" levels="1" name="Full Authority">
+	<skill id="6171" toLevel="1" name="Full Authority">
 		<!-- It feels like something will escape the mouth. The predecessor's strength is full. Overall abilities are increased. -->
 		<icon>icon.skill6171</icon>
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>60</abnormalTime>
 		<abnormalType>ULTIMATE_BUFF</abnormalType>
@@ -957,18 +1264,36 @@
 		<magicLevel>83</magicLevel>
 		<effects>
 			<!-- NOTE: Using abnormalLevel 99 instead of 1 due is a irreplaceable buff -->
-			<effect name="Buff">
-				<mul stat="pAtk">1.05</mul>
-				<mul stat="mAtk">1.05</mul>
-				<mul stat="mCritPower">1.05</mul>
-				<mul stat="pAtkSpd">1.05</mul>
-				<mul stat="mAtkSpd">1.05</mul>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="6172" levels="1" name="Presentation - Tyranno">
+	<skill id="6172" toLevel="1" name="Presentation - Tyranno">
 		<operateType>A2</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalType>SIGNAL_A</abnormalType>
@@ -983,7 +1308,7 @@
 			<effect name="PhysicalDamage" />
 		</effects>
 	</skill>
-	<skill id="6173" levels="1" name="Presentation - Memorial Service for Repose">
+	<skill id="6173" toLevel="1" name="Presentation - Memorial Service for Repose">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -992,7 +1317,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6174" levels="1" name="Presentation - Incense for Relic">
+	<skill id="6174" toLevel="1" name="Presentation - Incense for Relic">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1000,7 +1325,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6175" levels="1" name="Presentation - High Ranking Dawn Priest's Prayer">
+	<skill id="6175" toLevel="1" name="Presentation - High Ranking Dawn Priest's Prayer">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1009,7 +1334,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6176" levels="1" name="Presentation - Dawn's Seal Stone">
+	<skill id="6176" toLevel="1" name="Presentation - Dawn's Seal Stone">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1017,7 +1342,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6177" levels="1" name="Presentation - Anakim's Message">
+	<skill id="6177" toLevel="1" name="Presentation - Anakim's Message">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1026,7 +1351,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6178" levels="1" name="Presentation - Ultimate Seal Motion1">
+	<skill id="6178" toLevel="1" name="Presentation - Ultimate Seal Motion1">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1034,7 +1359,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6179" levels="1" name="Presentation - Ultimate Seal Motion2">
+	<skill id="6179" toLevel="1" name="Presentation - Ultimate Seal Motion2">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<castRange>600</castRange>
@@ -1042,66 +1367,66 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6180" levels="1" name="Presentation - Lilith Presentation1">
+	<skill id="6180" toLevel="1" name="Presentation - Lilith Presentation1">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<hitTime>12000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6181" levels="1" name="Presentation - Lilith Presentation2">
+	<skill id="6181" toLevel="1" name="Presentation - Lilith Presentation2">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6182" levels="1" name="Presentation - Lilith Presentation3">
+	<skill id="6182" toLevel="1" name="Presentation - Lilith Presentation3">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6183" levels="1" name="Presentation - Lilith Presentation4">
+	<skill id="6183" toLevel="1" name="Presentation - Lilith Presentation4">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6184" levels="1" name="Presentation - Anakim's Presentation1">
+	<skill id="6184" toLevel="1" name="Presentation - Anakim's Presentation1">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6185" levels="1" name="Presentation - Anakim's Presentation2">
+	<skill id="6185" toLevel="1" name="Presentation - Anakim's Presentation2">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6186" levels="1" name="Presentation - Anakim's Presentation3">
+	<skill id="6186" toLevel="1" name="Presentation - Anakim's Presentation3">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>600</castRange>
 		<effectRange>1100</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6187" levels="1" name="Presentation - Lilith Battle">
+	<skill id="6187" toLevel="1" name="Presentation - Lilith Battle">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1109,9 +1434,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6188" levels="1" name="Presentation - Lilith's Steward Battle1">
+	<skill id="6188" toLevel="1" name="Presentation - Lilith's Steward Battle1">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1119,9 +1444,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>80</magicLevel>
 	</skill>
-	<skill id="6189" levels="1" name="Presentation - Lilith's Steward Battle2">
+	<skill id="6189" toLevel="1" name="Presentation - Lilith's Steward Battle2">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1130,9 +1455,9 @@
 		<magicLevel>79</magicLevel>
 		<trait>POISON</trait>
 	</skill>
-	<skill id="6190" levels="1" name="Presentation - Lilith's Bodyguards Battle1">
+	<skill id="6190" toLevel="1" name="Presentation - Lilith's Bodyguards Battle1">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1141,9 +1466,9 @@
 		<magicLevel>84</magicLevel>
 		<trait>HOLD</trait>
 	</skill>
-	<skill id="6191" levels="1" name="Presentation - Anakim Battle">
+	<skill id="6191" toLevel="1" name="Presentation - Anakim Battle">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1151,9 +1476,9 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>84</magicLevel>
 	</skill>
-	<skill id="6192" levels="1" name="Presentation - Anakim's Guardian Battle1">
+	<skill id="6192" toLevel="1" name="Presentation - Anakim's Guardian Battle1">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1162,9 +1487,9 @@
 		<magicLevel>79</magicLevel>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6193" levels="1" name="Presentation - Anakim's Guardian Battle2">
+	<skill id="6193" toLevel="1" name="Presentation - Anakim's Guardian Battle2">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1173,9 +1498,9 @@
 		<magicLevel>79</magicLevel>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6194" levels="1" name="Presentation - Anakim's Guard Battle">
+	<skill id="6194" toLevel="1" name="Presentation - Anakim's Guard Battle">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1184,9 +1509,9 @@
 		<magicLevel>79</magicLevel>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6195" levels="1" name="Presentation - Anakim's Executor Battle">
+	<skill id="6195" toLevel="1" name="Presentation - Anakim's Executor Battle">
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>700</castRange>
 		<effectPoint>-100</effectPoint>
 		<effectRange>1200</effectRange>
@@ -1195,7 +1520,7 @@
 		<magicLevel>79</magicLevel>
 		<reuseDelay>8000</reuseDelay>
 	</skill>
-	<skill id="6196" levels="1" name="Agathion Oink Oink's Ability">
+	<skill id="6196" toLevel="1" name="Agathion Oink Oink's Ability">
 		<!-- Agathion Oink Oink's Ability - Energy is maintained and not consumed. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A2</operateType>
@@ -1209,7 +1534,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>72000000</reuseDelay>
 	</skill>
-	<skill id="6197" levels="1" name="Agathion Cute Trick - Oink Oink">
+	<skill id="6197" toLevel="1" name="Agathion Cute Trick - Oink Oink">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1217,11 +1542,8 @@
 		<hitTime>3000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
-		<conditions msgId="2292">
-			<player agathionId="16065" />
-		</conditions>
 	</skill>
-	<skill id="6198" levels="1" name="Agathion Cute Trick - Light of the Dawn">
+	<skill id="6198" toLevel="1" name="Agathion Cute Trick - Light of the Dawn">
 		<!-- Able to see the summoned spirit perform cute tricks. -->
 		<icon>icon.skill_agathion_cute</icon>
 		<operateType>A1</operateType>
@@ -1229,22 +1551,52 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>55</magicLevel>
 	</skill>
-	<skill id="6199" levels="7" name="Tail Strike">
+	<skill id="6199" toLevel="7" name="Tail Strike">
 		<!-- Tail Strike -->
-		<table name="#effectPoints">-1044 -1130 -1206 -1268 -1315 -1349 -1349</table>
-		<table name="#magicLevel">55 60 65 70 75 80 85</table>
-		<table name="#mpConsume">109 121 131 142 151 159 165</table>
-		<table name="#power">1832 2272 2751 3252 3752 4224 4640</table>
 		<operateType>A1</operateType>
-		<targetType>FRONT_AREA</targetType>
+		<targetType>TARGET</targetType>
+		<affectScope>FAN</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<castRange>150</castRange>
-		<effectPoint>#effectPoints</effectPoint>
+		<effectPoint>
+			<value level="1">-1044</value>
+			<value level="2">-1130</value>
+			<value level="3">-1206</value>
+			<value level="4">-1268</value>
+			<value level="5">-1315</value>
+			<value level="6">-1349</value>
+			<value level="7">-1349</value>
+		</effectPoint>
 		<effectRange>500</effectRange>
-		<fanRange>0,0,150,60</fanRange>
+		<fanRange>0;0;150;60</fanRange>
 		<hitTime>2000</hitTime>
-		<magicLevel>#magicLevel</magicLevel>
-		<mpConsume>#mpConsume</mpConsume>
-		<power>#power</power>
+		<magicLevel>
+			<value level="1">55</value>
+			<value level="2">60</value>
+			<value level="3">65</value>
+			<value level="4">70</value>
+			<value level="5">75</value>
+			<value level="6">80</value>
+			<value level="7">85</value>
+		</magicLevel>
+		<mpConsume>
+			<value level="1">109</value>
+			<value level="2">121</value>
+			<value level="3">131</value>
+			<value level="4">142</value>
+			<value level="5">151</value>
+			<value level="6">159</value>
+			<value level="7">165</value>
+		</mpConsume>
+		<power>
+			<value level="1">1832</value>
+			<value level="2">2272</value>
+			<value level="3">2751</value>
+			<value level="4">3252</value>
+			<value level="5">3752</value>
+			<value level="6">4224</value>
+			<value level="7">4640</value>
+		</power>
 		<reuseDelay>6000</reuseDelay>
 		<effects>
 			<effect name="PhysicalDamage" />

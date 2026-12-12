@@ -130,7 +130,7 @@
 		<isMagic>1</isMagic>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicLevel>108</magicLevel>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>15000</power>
@@ -177,7 +177,7 @@
 		<effectRange>700</effectRange>
 		<hitTime>1000</hitTime>
 		<magicLevel>108</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -304,7 +304,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>104</magicLevel>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -360,7 +360,7 @@
 		<hitTime>800</hitTime>
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>30</lvlBonusRate>
-		<trait>DERANGEMENT</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -505,6 +505,7 @@
 		<effectPoint>-1</effectPoint>
 		<hitTime>3000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32324" toLevel="1" name="Soul Punishment">
 		<!-- Attacks the target with Blood Siphon and decreases received damage for 15 sec. -->
@@ -530,6 +531,7 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32327" toLevel="1" name="Soul Slash">
 		<!-- Inflicts great physical damage on the target and nearby enemies. -->
@@ -599,6 +601,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>5000</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32334" toLevel="2" name="Undead Creature">
 		<!-- Level 1: For 30 sec., recovers HP over time. -->
@@ -697,6 +700,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>PULL</trait>
 	</skill>
 	<skill id="32340" toLevel="2" name="Calamity Explosion">
 		<!-- Inflicts Bleed on nearby enemies. Inflicted status: Infection (Bleed, Poison). -->
@@ -707,6 +711,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="32341" toLevel="1" name="Atelia's Vicious Strike">
 		<!-- A physical attack on a single target. -->
@@ -915,11 +920,11 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>105</magicLevel>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Root" />
 			<effect name="DefenceTrait">
-				<HOLD>100</HOLD>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 		</effects>
 	</skill>
@@ -999,7 +1004,7 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<mpConsume>10</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>
@@ -1049,7 +1054,7 @@
 		<mpConsume>10</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>HOLD</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="Speed">
 				<amount>-80</amount>
@@ -1077,7 +1082,7 @@
 		<hitTime>2000</hitTime>
 		<isDebuff>true</isDebuff>
 		<mpConsume>10</mpConsume>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1154,7 +1159,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1191,7 +1196,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>
@@ -1260,8 +1265,7 @@
 		<hitTime>5000</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>12</mpConsume>
-		<mpInitialConsume>2</mpInitialConsume>
+		<mpInitialConsume>12</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
@@ -1294,7 +1298,7 @@
 		<hitTime>2500</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;30516</allowedSkills>
@@ -1434,6 +1438,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>10000</reuseDelay>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>
@@ -1547,7 +1552,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>999</power>
@@ -1599,7 +1604,7 @@
 		<isMagic>1</isMagic>
 		<mpConsume>10</mpConsume>
 		<reuseDelay>5000</reuseDelay>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>999</power>
@@ -1864,7 +1869,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1894,7 +1899,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1923,7 +1928,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>2000</power> <!-- Fix: Retail Missed -->
@@ -1985,6 +1990,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32394" toLevel="1" name="Mass Howling">
 		<!-- Attacks nearby enemies and knocks them back. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
@@ -1996,6 +2002,7 @@
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<reuseDelay>15000</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="32395" toLevel="1" name="Chain Blaze">
 		<icon>icon.skill11153</icon>
@@ -2025,6 +2032,7 @@
 		<hitTime>1000</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>60000</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="32398" toLevel="1" name="Armor Break">
 		<!-- Removes the target's armor. Inflicted status: Debilitation. -->
@@ -2036,6 +2044,7 @@
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
 		<reuseDelay>30000</reuseDelay>
+		<trait>DEBILITATION</trait>
 	</skill>
 	<skill id="32399" toLevel="1" name="Ultimate Evasion">
 		<!-- Greatly increases P./ M. Def., and Buff Cancel Resistance. -->

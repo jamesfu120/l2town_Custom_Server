@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about the result of crafting an item.<br>
+ * It is sent to the client to display the details of a successfully created recipe.<br>
+ * The {@code RecipeItemMakeInfo} class contains all necessary data for the UI to update.
  * @author Mobius
  */
 public class RecipeItemMakeInfo extends ServerPacket
@@ -38,6 +41,15 @@ public class RecipeItemMakeInfo extends ServerPacket
 	private final Boolean _success;
 	private final long _offeringMaximumAdena;
 	
+	/**
+	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
+	 * This packet provides details about a crafting attempt.<br>
+	 * It includes the result and the amount of currency involved.
+	 * @param id The unique identifier for the crafted item.
+	 * @param player The {@code Player} who performed the action.
+	 * @param success Whether the crafting process was successful.
+	 * @param offeringMaximumAdena The maximum amount of adena offered during the craft.
+	 */
 	public RecipeItemMakeInfo(int id, Player player, boolean success, long offeringMaximumAdena)
 	{
 		_id = id;
@@ -46,6 +58,13 @@ public class RecipeItemMakeInfo extends ServerPacket
 		_offeringMaximumAdena = offeringMaximumAdena;
 	}
 	
+	/**
+	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
+	 * This packet informs the client about the result of crafting an item.
+	 * @param id The unique identifier for the crafted item.
+	 * @param player The {@code Player} who attempted to craft the item.
+	 * @param success Whether the crafting process was successful.
+	 */
 	public RecipeItemMakeInfo(int id, Player player, boolean success)
 	{
 		_id = id;
@@ -54,6 +73,13 @@ public class RecipeItemMakeInfo extends ServerPacket
 		_offeringMaximumAdena = 0;
 	}
 	
+	/**
+	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
+	 * This constructor is used when the success status is unknown.
+	 * @param id The unique identifier for the recipe item.
+	 * @param player The {@code Player} who performed the action.
+	 * @param offeringMaximumAdena The maximum amount of adena offered.
+	 */
 	public RecipeItemMakeInfo(int id, Player player, long offeringMaximumAdena)
 	{
 		_id = id;
@@ -62,6 +88,12 @@ public class RecipeItemMakeInfo extends ServerPacket
 		_offeringMaximumAdena = offeringMaximumAdena;
 	}
 	
+	/**
+	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
+	 * This constructor sets the success status to {@code true}.
+	 * @param id The unique identifier of the recipe item.
+	 * @param player The {@code Player} who performed the action.
+	 */
 	public RecipeItemMakeInfo(int id, Player player)
 	{
 		_id = id;

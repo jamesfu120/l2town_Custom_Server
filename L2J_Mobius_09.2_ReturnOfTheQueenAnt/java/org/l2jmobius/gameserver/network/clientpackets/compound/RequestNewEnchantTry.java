@@ -37,6 +37,8 @@ import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantOneFail;
 import org.l2jmobius.gameserver.network.serverpackets.compound.ExEnchantSucess;
 
 /**
+ * Handles a request from the client to attempt a new enchantment.<br>
+ * This packet triggers the logic for processing combination items and determining success or failure.
  * @author Mobius
  */
 public class RequestNewEnchantTry extends ClientPacket
@@ -88,26 +90,28 @@ public class RequestNewEnchantTry extends ClientPacket
 		}
 		
 		// Lets prevent using same item twice. Also stackable item check.
+		final int itemOneId = itemOne.getId();
+		final int itemTwoId = itemTwo.getId();
 		if ((itemOne.getObjectId() == itemTwo.getObjectId()) && (!itemOne.isStackable() || (player.getInventory().getInventoryItemCount(itemOne.getTemplate().getId(), -1) < 2)))
 		{
-			player.sendPacket(new ExEnchantFail(itemOne.getId(), itemTwo.getId()));
+			player.sendPacket(new ExEnchantFail(itemOneId, itemTwoId));
 			player.removeRequest(request.getClass());
 			return;
 		}
 		
-		final CombinationItem combinationItem = CombinationItemsData.getInstance().getItemsBySlots(itemOne.getId(), itemOne.getEnchantLevel(), itemTwo.getId());
+		final CombinationItem combinationItem = CombinationItemsData.getInstance().getItemsBySlots(itemOneId, itemOne.getEnchantLevel(), itemTwoId);
 		
 		// Not implemented or not able to merge!
 		if (combinationItem == null)
 		{
-			player.sendPacket(new ExEnchantFail(itemOne.getId(), itemTwo.getId()));
+			player.sendPacket(new ExEnchantFail(itemOneId, itemTwoId));
 			player.removeRequest(request.getClass());
 			return;
 		}
 		
 		if (combinationItem.getCommission() > player.getAdena())
 		{
-			player.sendPacket(new ExEnchantFail(itemOne.getId(), itemTwo.getId()));
+			player.sendPacket(new ExEnchantFail(itemOneId, itemTwoId));
 			player.removeRequest(request.getClass());
 			player.sendPacket(SystemMessageId.NOT_ENOUGH_ADENA);
 			return;
@@ -125,7 +129,7 @@ public class RequestNewEnchantTry extends ClientPacket
 			}
 			else
 			{
-				player.sendPacket(new ExEnchantFail(itemOne.getId(), itemTwo.getId()));
+				player.sendPacket(new ExEnchantFail(itemOneId, itemTwoId));
 			}
 		}
 		

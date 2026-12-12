@@ -25,13 +25,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Hp By Level effect implementation.
+ * This class implements the {@code HpByLevel} effect.<br>
+ * It calculates and applies health values based on a creature's level.
  * @author Zoey76
  */
 public class HpByLevel extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code HpByLevel} effect instance.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It extracts the {@code power} value to determine the health scaling.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public HpByLevel(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -42,19 +49,35 @@ public class HpByLevel extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method restores health to the {@code effected} creature based on the power of this effect.<br>
+	 * It also sends a system message to the target showing the amount of health restored.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		// Calculation
 		final double abs = _power;
-		final double absorb = ((effector.getCurrentHp() + abs) > effector.getMaxHp() ? effector.getMaxHp() : (effector.getCurrentHp() + abs));
-		final int restored = (int) (absorb - effector.getCurrentHp());
+		final double currentHp = effector.getCurrentHp();
+		final long maxHp = effector.getMaxHp();
+		final double absorb = ((currentHp + abs) > maxHp ? maxHp : (currentHp + abs));
+		final int restored = (int) (absorb - currentHp);
 		effector.setCurrentHp(absorb);
 		
 		// System message

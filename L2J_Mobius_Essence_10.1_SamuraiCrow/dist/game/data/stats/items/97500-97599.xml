@@ -252,7 +252,6 @@
 		<set name="is_freightable" val="true" />
 		<skills>
 			<skill id="13660" level="9" /> <!-- Brooch Lv. 9 -->
-			<skill id="13661" level="8" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 			<skill id="13648" level="4" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 8 -->
 			<skill id="13649" level="4" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 8 -->
 		</skills>
@@ -270,7 +269,6 @@
 		<set name="is_freightable" val="true" />
 		<skills>
 			<skill id="13660" level="10" /> <!-- Brooch Lv. 10 -->
-			<skill id="13661" level="8" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 			<skill id="13648" level="4" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 8 -->
 			<skill id="13649" level="4" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 8 -->
 		</skills>
@@ -413,7 +411,7 @@
 		<set name="icon" val="icon.etc_ertheia2" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="D" />
 		<set name="material" val="STEEL" />

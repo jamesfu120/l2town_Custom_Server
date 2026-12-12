@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeCrest;
 
 /**
+ * This packet is sent by the client to request a {@code PledgeCrest}.<br>
+ * It allows players to interact with pledge-related crest mechanics.
  * @author Mobius
  */
 public class RequestPledgeCrest extends ClientPacket

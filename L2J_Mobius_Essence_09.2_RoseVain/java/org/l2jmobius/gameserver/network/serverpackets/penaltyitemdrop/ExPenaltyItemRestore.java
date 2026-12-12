@@ -25,8 +25,16 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet is used to notify the client that a penalty item has been restored.<br>
+ * It handles the synchronization of items returned to a player's inventory.
+ */
 public class ExPenaltyItemRestore extends ServerPacket
 {
+	/**
+	 * This constructor initializes a new {@code ExPenaltyItemRestore} packet.<br>
+	 * It is used to notify the client about restored penalty items.
+	 */
 	public ExPenaltyItemRestore()
 	{
 	}

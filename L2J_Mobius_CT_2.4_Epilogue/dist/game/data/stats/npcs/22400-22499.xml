@@ -241,6 +241,8 @@
 			<param name="Threshold_Level_Min" value="0" />
 			<param name="Threshold_Level_Max" value="0" />
 			<param name="FieldCycle_Quantity" value="0" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5299" level="4" /> <!-- NPC(party) - Physical Range Close Range Attack - Dark -->
 		</parameters>
@@ -349,7 +351,7 @@
 		<acquire exp="589351" sp="60722" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="65569.2570829001" hpRegen="111.355378460862" mp="1777.4" mpRegen="3" />
-			<attack physical="5589.57218651355" magical="3816.95321518099" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5589.57218651355" magical="3816.95321518099" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="566.178304" magical="621.45708" />
 			<attribute>
 				<attack type="DARK" value="150" />
@@ -1414,6 +1416,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5390" level="5" /> <!-- NPC(party) -Magic Range Long Range DD - Holy -->
 			<skill name="Skill02_ID" id="5391" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 			<skill name="MagicAfterTeleport01" id="5389" level="2" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
@@ -1519,7 +1523,7 @@
 		<acquire exp="199713" sp="21838" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="65802.611803692" hpRegen="112.40520021868" mp="1743.0" mpRegen="3" />
-			<attack physical="5571.87244121247" magical="3804.86656104545" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5571.87244121247" magical="3804.86656104545" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="559.639632" magical="614.28" />
 			<attribute>
 				<attack type="FIRE" value="80" />
@@ -1603,6 +1607,8 @@
 			<param name="Skill03_Type" value="2" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4593" level="1" /> <!-- Decrease P. Def. -->
 			<skill name="Skill02_ID" id="4160" level="10" /> <!-- NPC Aura Burn - Magic -->
 			<skill name="Skill03_ID" id="4104" level="10" /> <!-- Flame -->
@@ -1612,7 +1618,7 @@
 		<acquire exp="41504" sp="4345" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3643.38976668326" hpRegen="8.5" mp="1743.0" mpRegen="3" />
-			<attack physical="1055.28566004965" magical="720.623302603812" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="1055.28566004965" magical="720.623302603812" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="349.77477" magical="255.95" />
 			<attribute>
 				<attack type="FIRE" value="60" />
@@ -1701,7 +1707,7 @@
 		<acquire exp="28000" sp="2921" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3643.38976668326" hpRegen="8.5" mp="1743.0" mpRegen="3" />
-			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="349.77477" magical="255.95" />
 			<attribute>
 				<attack type="FIRE" value="40" />
@@ -1785,6 +1791,8 @@
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4157" level="10" /> <!-- NPC Blaze - Magic -->
 			<skill name="Skill02_ID" id="4160" level="10" /> <!-- NPC Aura Burn - Magic -->
 		</parameters>
@@ -1793,7 +1801,7 @@
 		<acquire exp="26321" sp="2738" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3643.38976668326" hpRegen="8.5" mp="1743.0" mpRegen="3" />
-			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="349.77477" magical="255.95" />
 			<attribute>
 				<attack type="FIRE" value="40" />
@@ -1886,7 +1894,7 @@
 		<acquire exp="28704" sp="2998" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3643.38976668326" hpRegen="8.5" mp="1743.0" mpRegen="3" />
-			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1055.28566004965" magical="720.623302603812" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="349.77477" magical="255.95" />
 			<attribute>
 				<attack type="FIRE" value="40" />
@@ -1975,7 +1983,7 @@
 		<acquire exp="63484" sp="6856" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="10943.0943982571" hpRegen="111.50705124295" mp="1777.4" mpRegen="3" />
-			<attack physical="6774.50811945968" magical="4626.11085160169" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="6774.50811945968" magical="4626.11085160169" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="566.178304" magical="621.45708" />
 			<attribute>
 				<attack type="DARK" value="150" />
@@ -2063,6 +2071,8 @@
 			</minions>
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill02_Type" value="2" />
+			<param name="Skill01_Probablity" value="0" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 			<skill name="Skill02_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
@@ -2155,6 +2165,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5519" level="1" /> <!-- Chain Buff - Power Up -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2241,6 +2252,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5520" level="1" /> <!-- Chain Buff - Vampiric Shield -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2327,6 +2339,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5521" level="1" /> <!-- Chain Buff - Critical Sense -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2417,6 +2430,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="use_skill" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 		</parameters>
 		<race>UNDEAD</race>
@@ -2505,6 +2519,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="2" />
 			<param name="use_skill" value="2" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2592,6 +2607,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5524" level="1" /> <!-- Chain Buff - Resistance to Bow and Magic attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2681,6 +2697,7 @@
 			<param name="Party_OneShot" value="1" />
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5525" level="1" /> <!-- Chain Buff - Resistance to Melee Attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2778,6 +2795,8 @@
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="Skill02_Type" value="2" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
+			<param name="Skill02_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 			<skill name="Skill02_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
@@ -2867,6 +2886,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5519" level="1" /> <!-- Chain Buff - Power Up -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -2952,6 +2972,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5520" level="1" /> <!-- Chain Buff - Vampiric Shield -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3035,6 +3056,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5521" level="1" /> <!-- Chain Buff - Critical Sense -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3119,6 +3141,7 @@
 			<param name="Skill01_AttackSplash" value="1" />
 			<param name="mode" value="1" />
 			<param name="use_skill" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5522" level="1" /> <!-- Chain Magic - Dark Explosion -->
 		</parameters>
 		<race>UNDEAD</race>
@@ -3207,6 +3230,7 @@
 			<param name="Skill01_Type" value="2" />
 			<param name="mode" value="1" />
 			<param name="use_skill" value="2" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5523" level="1" /> <!-- Chain Magic - Unholy Castle -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3292,6 +3316,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5524" level="1" /> <!-- Chain Buff - Resistance to Bow and Magic attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3378,6 +3403,7 @@
 			<param name="PrivateFollowBoss" value="1" />
 			<param name="Skill01_Type" value="1" />
 			<param name="mode" value="1" />
+			<param name="Skill01_Probablity" value="0" />
 			<skill name="Skill01_ID" id="5525" level="1" /> <!-- Chain Buff - Resistance to Melee Attacks -->
 		</parameters>
 		<race>DEMONIC</race>
@@ -3819,7 +3845,7 @@
 		<acquire exp="3834" sp="266" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1183.80594" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
-			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="234.89829" magical="160.40508" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="177.78746" magical="130.09715" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3896,7 +3922,7 @@
 		<acquire exp="5728" sp="462" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="1673.05473" hpRegen="6.5" mp="889.8" mpRegen="2.4" />
-			<attack physical="388.11142" magical="265.02979" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="388.11142" magical="265.02979" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="223.6362" magical="163.64727" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -3972,7 +3998,7 @@
 		<acquire exp="7797" sp="724" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2193.43142" hpRegen="7.5" mp="1188.8" mpRegen="2.7" />
-			<attack physical="582.81759" magical="397.98887" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="582.81759" magical="397.98887" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="271.89033" magical="198.95754" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -4047,7 +4073,7 @@
 		<acquire exp="9659" sp="1018" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="2676.65854" hpRegen="8.5" mp="1507.8" mpRegen="3" />
-			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="319.24623" magical="233.61053" />
 			<attribute>
 				<defence fire="50" water="50" wind="50" earth="50" holy="50" dark="50" default="50" />
@@ -4125,7 +4151,7 @@
 		<acquire exp="10183" sp="1143" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
-			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="341.375" magical="249.80341" />
 			<attribute>
 				<defence fire="70" water="70" wind="70" earth="70" holy="70" dark="70" default="70" />
@@ -4227,7 +4253,7 @@
 		<acquire exp="944308" sp="93684" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="194672.691398289" hpRegen="108.314129048672" mp="1881.8" mpRegen="3" />
-			<attack physical="4621.00532630405" magical="3155.54759755825" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4621.00532630405" magical="3155.54759755825" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="584.99232" magical="642.108" />
 			<attribute>
 				<attack type="HOLY" value="60" />
@@ -4314,6 +4340,8 @@
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
 			<param name="Skill03_Type" value="2" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5329" level="5" /> <!-- NPC(party) -Magic Range Long Range DD - Holy -->
 			<skill name="Skill02_ID" id="5330" level="5" /> <!-- NPC(party) -Magic Range Close Range DD - Holy -->
 			<skill name="Skill03_ID" id="5254" level="11" /> <!-- Invasion of Spirit -->
@@ -4408,7 +4436,7 @@
 		<acquire exp="9210" sp="959" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4439.74358540587" hpRegen="8.5" mp="1881.8" mpRegen="3" />
-			<attack physical="1233.98508337826" magical="842.651845283929" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1233.98508337826" magical="842.651845283929" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="365.6202" magical="267.545" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" default="20" />
@@ -4485,7 +4513,7 @@
 		<acquire exp="16123" sp="1680" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="4439.74358540587" hpRegen="8.5" mp="1881.8" mpRegen="3" />
-			<attack physical="1233.98508337826" magical="842.651845283929" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1233.98508337826" magical="842.651845283929" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="365.6202" magical="267.545" />
 			<attribute>
 				<attack type="HOLY" value="60" />
@@ -8091,7 +8119,7 @@
 		<equipment rhand="68" /> <!-- rhand: Falchion -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="7316.98928680867" hpRegen="33.3957981429179" mp="463.32" mpRegen="1.8" />
-			<attack physical="953.490662863352" magical="651.110498170522" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="953.490662863352" magical="651.110498170522" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="243.948032" magical="267.765888" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -8450,7 +8478,7 @@
 		<equipment rhand="946" lhand="945" /> <!-- rhand: Skeleton Dagger lhand: Skeleton Buckler -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="29968.5829990193" hpRegen="118.297038154024" mp="1007.0" mpRegen="2.4" />
-			<attack physical="3540.84563545436" magical="2417.93855826416" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3540.84563545436" magical="2417.93855826416" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="388.505488" magical="426.437184" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -8628,7 +8656,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="34683.5592837889" hpRegen="128.24367356764" mp="1314.0" mpRegen="2.7" />
-			<attack physical="5371.9113064698" magical="3668.31908449667" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5371.9113064698" magical="3668.31908449667" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="465.841008" magical="511.323336" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />

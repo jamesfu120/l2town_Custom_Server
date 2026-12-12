@@ -386,7 +386,7 @@
 		</skillList>
 		<shots shotChance="30" spiritChance="30" />
 		<exCrtEffect>false</exCrtEffect>
-		<ai clanHelpRange="300" aggroRange="450" />
+		<ai type="ARCHER" clanHelpRange="300" aggroRange="450" />
 		<dropLists>
 			<drop>
 				<item id="57" min="14" max="32" chance="70" /> <!-- Adena -->
@@ -1936,7 +1936,7 @@
 		<equipment rhand="229" lhand="229" /> <!-- Kris / Kris -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="278980.126182965" hpRegen="6.5" mp="18468.7753446878" mpRegen="2.4" />
-			<attack physical="4817.02405818718" magical="579.175362451943" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="4817.02405818718" magical="579.175362451943" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="318.900700025927" magical="254.361505349972" shield="102" />
 			<speed>
 				<walk ground="36" />
@@ -2016,7 +2016,7 @@
 		<sex>FEMALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="279259.148264984" hpRegen="6.5" mp="28227.0884022709" mpRegen="2.4" />
-			<attack physical="5011.41282959465" magical="605.482695558947" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="5011.41282959465" magical="605.482695558947" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="406.884681583477" magical="221.527053643842" />
 			<speed>
 				<walk ground="50" />
@@ -2096,7 +2096,7 @@
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="287094.006309148" hpRegen="8.5" mp="19170.3163017032" mpRegen="3" />
-			<attack physical="5254.50788880541" magical="632.891817375517" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5254.50788880541" magical="632.891817375517" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="414.666854884246" magical="227.075077571956" shield="131" shieldRate="20" />
 			<speed>
 				<walk ground="56" />
@@ -2175,7 +2175,7 @@
 		<equipment rhand="234" lhand="234" /> <!-- Demon's Dagger / Demon's Dagger -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="279259.148264984" hpRegen="9.5" mp="18818.3292781833" mpRegen="3.3" />
-			<attack physical="5050.50505050505" magical="605.482695558947" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="5050.50505050505" magical="605.482695558947" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="325.11091393079" magical="260.133954206078" shield="121" />
 			<speed>
 				<walk ground="36" />
@@ -2255,7 +2255,7 @@
 		<sex>FEMALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="287094.006309148" hpRegen="9.5" mp="28755.0689375507" mpRegen="3.3" />
-			<attack physical="5254.50788880541" magical="632.891817375517" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="5254.50788880541" magical="632.891817375517" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="414.841182913472" magical="226.719752267198" />
 			<speed>
 				<walk ground="50" />
@@ -2335,7 +2335,7 @@
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="287430.126182965" hpRegen="8.5" mp="19524.7364152474" mpRegen="3" />
-			<attack physical="5509.64187327824" magical="661.354887812054" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5509.64187327824" magical="661.354887812054" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="422.851528231042" magical="232.416876600937" shield="153" shieldRate="20" />
 			<speed>
 				<walk ground="56" />
@@ -2414,7 +2414,7 @@
 		<equipment rhand="236" lhand="236" /> <!-- Soul Separator / Soul Separator -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="287094.006309148" hpRegen="8.5" mp="19170.3163017032" mpRegen="3" />
-			<attack physical="5295.72585357709" magical="632.891817375517" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="5295.72585357709" magical="632.891817375517" random="5" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="331.733483907397" magical="267.147150084654" shield="140" />
 			<speed>
 				<walk ground="36" />
@@ -2489,7 +2489,7 @@
 		<sex>FEMALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="287430.126182965" hpRegen="8.5" mp="29286.2935928629" mpRegen="3" />
-			<attack physical="5509.64187327824" magical="661.354887812054" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="5509.64187327824" magical="661.354887812054" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="423.38846913076" magical="232.311985373967" />
 			<speed>
 				<walk ground="50" />
@@ -2564,8 +2564,8 @@
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="295437.066246057" hpRegen="8.67" mp="19880.7785888078" mpRegen="3.06" />
-			<attack physical="4788.10733158894" magical="471.71239156964" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="475.60412498076" magical="135.442136185882" evasion="2" shield="171" shieldRate="20" />
+			<attack physical="4788.10733158894" magical="471.71239156964" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="475.60412498076" magical="135.442136185882" evasion="0" shield="171" shieldRate="20" />
 			<speed>
 				<walk ground="56" />
 				<run ground="200" />
@@ -2642,7 +2642,7 @@
 		<sex>MALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="295833.123028391" hpRegen="6.5" mp="20238.4428223844" mpRegen="2.4" />
-			<attack physical="6062.91456977084" magical="232.6740281862" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="6062.91456977084" magical="232.6740281862" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="246.566136010417" magical="344.874560500482" />
 			<speed>
 				<walk ground="65" />

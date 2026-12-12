@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Obtaining Ferin's Trust (790)
  * @URL https://l2wiki.com/Obtaining_Ferin%27s_Trust
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00790_ObtainingFerinsTrust extends Quest
 {
@@ -105,6 +105,11 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.UNWORLDLY_VISITORS) >= 1) && (player.getFactionLevel(Faction.UNWORLDLY_VISITORS) < 2))
 				{
@@ -138,18 +143,33 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 			}
 			case "34055-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34055-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -161,7 +181,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 				{
 					case 5:
 					{
-						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) == 200) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) >= 200) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -178,7 +198,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 							
 							addExpAndSp(player, 22_221_427_950L, 22_221_360);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -189,7 +209,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 					}
 					case 6:
 					{
-						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) == 400) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) >= 400) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -206,7 +226,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 							
 							addExpAndSp(player, 44_442_855_900L, 44_442_720);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -217,7 +237,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 					}
 					case 7:
 					{
-						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) == 600) && (player.getLevel() >= MIN_LEVEL))
+						if ((getQuestItemsCount(player, MUTATED_SPIRITS_SOUL) >= 600) && (player.getLevel() >= MIN_LEVEL))
 						{
 							if (chance < 2)
 							{
@@ -234,7 +254,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 							
 							addExpAndSp(player, 66_664_283_850L, 66_664_080);
 							addFactionPoints(player, Faction.UNWORLDLY_VISITORS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -312,7 +332,7 @@ public class Q00790_ObtainingFerinsTrust extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

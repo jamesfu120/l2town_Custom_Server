@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client of the result when a shape-shifting extraction item is used.<br>
+ * It handles the feedback for successful or failed extractions in the appearance system.
  * @author UnAfraid
  */
 public class ExPutShapeShiftingExtractionItemResult extends ServerPacket
@@ -31,6 +33,11 @@ public class ExPutShapeShiftingExtractionItemResult extends ServerPacket
 	
 	private final int _result;
 	
+	/**
+	 * Creates a new instance of {@code ExPutShapeShiftingExtractionItemResult}.<br>
+	 * This constructor sets the internal result code.
+	 * @param result The integer value representing the outcome of the extraction.
+	 */
 	public ExPutShapeShiftingExtractionItemResult(int result)
 	{
 		_result = result;

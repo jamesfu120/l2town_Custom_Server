@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00114_ResurrectionOfAnOldManager;
 
@@ -32,7 +36,7 @@ import quests.Q00121_PavelTheGiant.Q00121_PavelTheGiant;
 
 /**
  * Resurrection of an Old Manager (114)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00114_ResurrectionOfAnOldManager extends Quest
 {
@@ -77,105 +81,150 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "32041-04.htm":
+			case "collecter_yumi_q0114_04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 70))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
-			case "32041-08.html":
+			case "collecter_yumi_q0114_08.html":
 			{
 				qs.set("talk", "1");
 				break;
 			}
-			case "32041-09.html":
+			case "collecter_yumi_q0114_09.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				qs.unset("talk");
 				break;
 			}
-			case "32041-12.html":
+			case "collecter_yumi_q0114_12.html":
 			{
 				switch (qs.getCond())
 				{
 					case 3:
 					{
-						htmltext = "32041-12.html";
+						htmltext = "collecter_yumi_q0114_12.html";
 						break;
 					}
 					case 4:
 					{
-						htmltext = "32041-13.html";
+						htmltext = "collecter_yumi_q0114_13.html";
 						break;
 					}
 					case 5:
 					{
-						htmltext = "32041-14.html";
+						htmltext = "collecter_yumi_q0114_14.html";
 						break;
 					}
 				}
 				break;
 			}
-			case "32041-15.html":
+			case "collecter_yumi_q0114_15.html":
 			{
 				qs.set("talk", "1");
 				break;
 			}
-			case "32041-23.html":
+			case "collecter_yumi_q0114_23.html":
 			{
 				qs.set("talk", "2");
 				break;
 			}
-			case "32041-26.html":
+			case "collecter_yumi_q0114_26.html":
 			{
+				if ((qs.getCond() < 3) || (qs.getCond() > 5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				qs.unset("talk");
 				break;
 			}
-			case "32041-31.html":
+			case "collecter_yumi_q0114_31.html":
 			{
+				if (!qs.isCond(16))
+				{
+					break;
+				}
+				
 				giveItems(player, DETCTOR, 1);
 				qs.setCond(17, true);
 				break;
 			}
-			case "32041-34.html":
+			case "collecter_yumi_q0114_34.html":
 			{
+				if (!qs.isStarted() || !hasQuestItems(player, DETCTOR2))
+				{
+					break;
+				}
+				
 				qs.set("talk", "1");
-				takeItems(player, DETCTOR2, 1);
+				takeItems(player, DETCTOR2, -1);
 				break;
 			}
-			case "32041-38.html":
+			case "collecter_yumi_q0114_38.html":
 			{
+				if (!qs.isCond(19))
+				{
+					break;
+				}
+				
 				if (qs.getInt("choice") == 2)
 				{
-					htmltext = "32041-37.html";
+					htmltext = "collecter_yumi_q0114_37.html";
 				}
 				break;
 			}
-			case "32041-39.html":
+			case "collecter_yumi_q0114_39.html":
 			{
 				qs.unset("talk");
 				qs.setCond(20, true);
 				break;
 			}
-			case "32041-40.html":
+			case "collecter_yumi_q0114_40.html":
 			{
+				if (!qs.isCond(20))
+				{
+					break;
+				}
+				
 				qs.setCond(21, true);
 				qs.unset("talk");
 				giveItems(player, LETTER, 1);
 				break;
 			}
-			case "32046-03.html":
+			case "pavel_atlanta_q0114_03.html":
 			{
+				if (!qs.isCond(18))
+				{
+					break;
+				}
+				
 				qs.setCond(19, true);
 				break;
 			}
-			case "32046-07.html":
+			case "pavel_atlanta_q0114_07.html":
 			{
-				addExpAndSp(player, 1846611, 144270);
+				if (!qs.isCond(27))
+				{
+					return null;
+				}
+				
+				addExpAndSp(player, 2939190, 705);
 				qs.exitQuest(false, true);
 				break;
 			}
-			case "32047-02.html":
+			case "chaos_secretary_wendy_q0114_02.html":
 			{
 				if (qs.getInt("talk") == 0)
 				{
@@ -183,7 +232,7 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 				}
 				break;
 			}
-			case "32047-03.html":
+			case "chaos_secretary_wendy_q0114_03.html":
 			{
 				if (qs.getInt("talk1") == 0)
 				{
@@ -191,102 +240,164 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 				}
 				break;
 			}
-			case "32047-05.html":
+			case "chaos_secretary_wendy_q0114_05.html":
 			{
 				if ((qs.getInt("talk") == 0) || (qs.getInt("talk1") == 0))
 				{
-					htmltext = "32047-04.html";
+					htmltext = "chaos_secretary_wendy_q0114_04.html";
 				}
 				break;
 			}
-			case "32047-06.html":
+			case "chaos_secretary_wendy_q0114_06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.set("choice", "1");
 				qs.setCond(3, true);
 				qs.unset("talk1");
 				qs.unset("talk");
 				break;
 			}
-			case "32047-07.html":
+			case "chaos_secretary_wendy_q0114_07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.set("choice", "2");
 				qs.setCond(4, true);
 				qs.unset("talk1");
 				qs.unset("talk");
 				break;
 			}
-			case "32047-09.html":
+			case "chaos_secretary_wendy_q0114_09.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.set("choice", "3");
 				qs.setCond(5, true);
 				qs.unset("talk1");
 				qs.unset("talk");
 				break;
 			}
-			case "32047-14ab.html":
+			case "chaos_secretary_wendy_q0114_14ab.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				qs.set("choice", "3");
 				qs.setCond(7, true);
 				break;
 			}
-			case "32047-14b.html":
+			case "chaos_secretary_wendy_q0114_14b.html":
 			{
+				if (!qs.isCond(6))
+				{
+					break;
+				}
+				
 				qs.setCond(10, true);
 				break;
 			}
-			case "32047-15b.html":
+			case "chaos_secretary_wendy_q0114_15b.html":
 			{
-				if ((golem == null) || ((golem != null) && golem.isDead()))
+				if ((golem == null) || golem.isDead())
 				{
 					golem = addSpawn(GUARDIAN, 96977, -110625, -3280, 0, false, 0).asAttackable();
 					golem.broadcastPacket(new NpcSay(golem.getObjectId(), ChatType.NPC_GENERAL, golem.getId(), NpcStringId.YOU_S1_YOU_ATTACKED_WENDY_PREPARE_TO_DIE).addStringParameter(player.getName()));
-					addAttackDesire(golem, player);
+					golem.setRunning();
+					golem.addDamageHate(player, 0, 999);
+					golem.getAI().setIntentionAttack(player);
 					qs.set("spawned", "1");
-					startQuestTimer("golem_despawn", 300000, null, player);
+					startScriptTimer("golem_despawn", 300000, player);
 				}
 				else if (qs.getInt("spawned") == 1)
 				{
-					htmltext = "32047-17b.html";
+					htmltext = "chaos_secretary_wendy_q0114_17b.html";
 				}
 				else
 				{
-					htmltext = "32047-16b.html";
+					htmltext = "chaos_secretary_wendy_q0114_16b.html";
 				}
 				break;
 			}
-			case "32047-20a.html":
+			case "chaos_secretary_wendy_q0114_20a.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				qs.setCond(8, true);
 				break;
 			}
-			case "32047-20b.html":
+			case "chaos_secretary_wendy_q0114_20b.html":
 			{
+				if (!qs.isCond(11))
+				{
+					break;
+				}
+				
 				qs.setCond(12, true);
 				break;
 			}
-			case "32047-20c.html":
+			case "chaos_secretary_wendy_q0114_20c.html":
 			{
+				if (!qs.isCond(12))
+				{
+					break;
+				}
+				
 				qs.setCond(13, true);
 				break;
 			}
-			case "32047-21a.html":
+			case "chaos_secretary_wendy_q0114_21a.html":
 			{
+				if (!qs.isCond(8))
+				{
+					break;
+				}
+				
 				qs.setCond(9, true);
 				break;
 			}
-			case "32047-23a.html":
+			case "chaos_secretary_wendy_q0114_23a.html":
 			{
+				if (!qs.isCond(22))
+				{
+					break;
+				}
+				
 				qs.setCond(23, true);
 				break;
 			}
-			case "32047-23c.html":
+			case "chaos_secretary_wendy_q0114_23c.html":
 			{
-				takeItems(player, STARSTONE, 1);
+				if (!qs.isCond(14) || !hasQuestItems(player, STARSTONE))
+				{
+					break;
+				}
+				
+				takeItems(player, STARSTONE, -1);
 				qs.setCond(15, true);
 				break;
 			}
-			case "32047-29c.html":
+			case "chaos_secretary_wendy_q0114_29c.html":
 			{
+				if (!qs.isCond(25))
+				{
+					break;
+				}
+				
 				if (player.getAdena() >= 3000)
 				{
 					giveItems(player, STARSTONE2, 1);
@@ -296,90 +407,96 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 				}
 				else
 				{
-					htmltext = "32047-29ca.html";
+					htmltext = "chaos_secretary_wendy_q0114_29ca.html";
 				}
 				break;
 			}
-			case "32047-30c.html":
+			case "chaos_secretary_wendy_q0114_30c.html":
 			{
 				qs.set("talk", "1");
 				break;
 			}
-			case "32050-01r.html":
+			case "chaos_box2_q0114_01r.html":
 			{
 				qs.set("talk", "1");
 				break;
 			}
-			case "32050-03.html":
+			case "chaos_box2_q0114_03.html":
 			{
+				if (!qs.isCond(13))
+				{
+					break;
+				}
+				
 				giveItems(player, STARSTONE, 1);
 				qs.setCond(14, true);
 				qs.unset("talk");
 				break;
 			}
-			case "32050-05.html":
+			case "chaos_box2_q0114_05.html":
 			{
+				if (!qs.isCond(23))
+				{
+					break;
+				}
+				
 				qs.setCond(24, true);
 				giveItems(player, STARSTONE2, 1);
 				break;
 			}
-			case "31961-02.html":
+			case "head_blacksmith_newyear_q0114_02.html":
 			{
-				takeItems(player, LETTER, 1);
+				if (!qs.isCond(21) || !hasQuestItems(player, LETTER))
+				{
+					break;
+				}
+				
+				takeItems(player, LETTER, -1);
 				giveItems(player, STARSTONE2, 1);
 				qs.setCond(22, true);
 				break;
 			}
-			case "golem_despawn":
-			{
-				qs.unset("spawned");
-				golem.broadcastPacket(new NpcSay(golem.getObjectId(), ChatType.NPC_GENERAL, golem.getId(), NpcStringId.S1_YOUR_ENEMY_WAS_DRIVEN_OUT_I_WILL_NOW_WITHDRAW_AND_AWAIT_YOUR_NEXT_COMMAND).addStringParameter(player.getName()));
-				golem.deleteMe();
-				golem = null;
-				htmltext = null;
-				break;
-			}
-			case "32041-05.html":
-			case "32041-06.html":
-			case "32041-07.html":
-			case "32041-17.html":
-			case "32041-18.html":
-			case "32041-19.html":
-			case "32041-20.html":
-			case "32041-21.html":
-			case "32041-22.html":
-			case "32041-25.html":
-			case "32041-29.html":
-			case "32041-30.html":
-			case "32041-35.html":
-			case "32041-36.html":
-			case "32046-05.html":
-			case "32046-06.html":
-			case "32047-06a.html":
-			case "32047-12a.html":
-			case "32047-12b.html":
-			case "32047-12c.html":
-			case "32047-13a.html":
-			case "32047-14a.html":
-			case "32047-13b.html":
-			case "32047-13c.html":
-			case "32047-14c.html":
-			case "32047-15c.html":
-			case "32047-17c.html":
-			case "32047-13ab.html":
-			case "32047-15a.html":
-			case "32047-16a.html":
-			case "32047-16c.html":
-			case "32047-18a.html":
-			case "32047-19a.html":
-			case "32047-18ab.html":
-			case "32047-19ab.html":
-			case "32047-18c.html":
-			case "32047-17a.html":
-			case "32047-19c.html":
-			case "32047-21b.html":
-			case "32047-27c.html":
-			case "32047-28c.html":
+			case "collecter_yumi_q0114_05.html":
+			case "collecter_yumi_q0114_06.html":
+			case "collecter_yumi_q0114_07.html":
+			case "collecter_yumi_q0114_17.html":
+			case "collecter_yumi_q0114_18.html":
+			case "collecter_yumi_q0114_19.html":
+			case "collecter_yumi_q0114_20.html":
+			case "collecter_yumi_q0114_21.html":
+			case "collecter_yumi_q0114_22.html":
+			case "collecter_yumi_q0114_25.html":
+			case "collecter_yumi_q0114_29.html":
+			case "collecter_yumi_q0114_30.html":
+			case "collecter_yumi_q0114_35.html":
+			case "collecter_yumi_q0114_36.html":
+			case "pavel_atlanta_q0114_05.html":
+			case "pavel_atlanta_q0114_06.html":
+			case "chaos_secretary_wendy_q0114_06a.html":
+			case "chaos_secretary_wendy_q0114_12a.html":
+			case "chaos_secretary_wendy_q0114_12b.html":
+			case "chaos_secretary_wendy_q0114_12c.html":
+			case "chaos_secretary_wendy_q0114_13a.html":
+			case "chaos_secretary_wendy_q0114_14a.html":
+			case "chaos_secretary_wendy_q0114_13b.html":
+			case "chaos_secretary_wendy_q0114_13c.html":
+			case "chaos_secretary_wendy_q0114_14c.html":
+			case "chaos_secretary_wendy_q0114_15c.html":
+			case "chaos_secretary_wendy_q0114_17c.html":
+			case "chaos_secretary_wendy_q0114_13ab.html":
+			case "chaos_secretary_wendy_q0114_15a.html":
+			case "chaos_secretary_wendy_q0114_16a.html":
+			case "chaos_secretary_wendy_q0114_16c.html":
+			case "chaos_secretary_wendy_q0114_18a.html":
+			case "chaos_secretary_wendy_q0114_19a.html":
+			case "chaos_secretary_wendy_q0114_18ab.html":
+			case "chaos_secretary_wendy_q0114_19ab.html":
+			case "chaos_secretary_wendy_q0114_18c.html":
+			case "chaos_secretary_wendy_q0114_17a.html":
+			case "chaos_secretary_wendy_q0114_19c.html":
+			case "chaos_secretary_wendy_q0114_21b.html":
+			case "chaos_secretary_wendy_q0114_27c.html":
+			case "chaos_secretary_wendy_q0114_28c.html":
 			{
 				break;
 			}
@@ -394,32 +511,20 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && qs.isCond(10) && (qs.getInt("spawned") == 1))
+		if (qs == null)
 		{
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THIS_ENEMY_IS_FAR_TOO_POWERFUL_FOR_ME_TO_FIGHT_I_MUST_WITHDRAW));
-			qs.setCond(11, true);
-			qs.unset("spawned");
-			cancelQuestTimers("golem_despawn");
+			return;
 		}
-	}
-	
-	@Override
-	public void onCreatureSee(Npc npc, Creature creature)
-	{
-		if (creature.isPlayer())
+		
+		if (event.equals("golem_despawn"))
 		{
-			final Player player = creature.asPlayer();
-			final QuestState qs = getQuestState(player, false);
-			if ((qs != null) && qs.isCond(17))
-			{
-				takeItems(creature.asPlayer(), DETCTOR, 1);
-				giveItems(creature.asPlayer(), DETCTOR2, 1);
-				qs.setCond(18, true);
-				showOnScreenMsg(player, NpcStringId.THE_RADIO_SIGNAL_DETECTOR_IS_RESPONDING_A_SUSPICIOUS_PILE_OF_STONES_CATCHES_YOUR_EYE, 2, 4500);
-			}
+			qs.unset("spawned");
+			golem.broadcastPacket(new NpcSay(golem.getObjectId(), ChatType.NPC_GENERAL, golem.getId(), NpcStringId.S1_YOUR_ENEMY_WAS_DRIVEN_OUT_I_WILL_NOW_WITHDRAW_AND_AWAIT_YOUR_NEXT_COMMAND).addStringParameter(player.getName()));
+			golem.deleteMe();
+			golem = null;
 		}
 	}
 	
@@ -427,8 +532,9 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		final int talk = qs.getInt("talk");
 		String htmltext = getNoQuestMsg(player);
+		final int talk = qs.getInt("talk");
+		
 		switch (npc.getId())
 		{
 			case YUMI:
@@ -440,11 +546,11 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						final QuestState prev = player.getQuestState(Q00121_PavelTheGiant.class.getSimpleName());
 						if ((prev != null) && prev.isCompleted())
 						{
-							htmltext = (player.getLevel() >= 70) ? "32041-02.htm" : "32041-03.htm";
+							htmltext = (player.getLevel() >= 70) ? "collecter_yumi_q0114_02.htm" : "collecter_yumi_q0114_03.htm";
 						}
 						else
 						{
-							htmltext = "32041-01.htm";
+							htmltext = "collecter_yumi_q0114_01.htm";
 						}
 						break;
 					}
@@ -454,12 +560,12 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						{
 							case 1:
 							{
-								htmltext = (talk == 1) ? "32041-08.html" : "32041-04.htm";
+								htmltext = (talk == 1) ? "collecter_yumi_q0114_08.html" : "collecter_yumi_q0114_04.htm";
 								break;
 							}
 							case 2:
 							{
-								htmltext = "32041-10.html";
+								htmltext = "collecter_yumi_q0114_10.html";
 								break;
 							}
 							case 3:
@@ -470,17 +576,17 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 								{
 									case 0:
 									{
-										htmltext = "32041-11.html";
+										htmltext = "collecter_yumi_q0114_11.html";
 										break;
 									}
 									case 1:
 									{
-										htmltext = "32041-16.html";
+										htmltext = "collecter_yumi_q0114_16.html";
 										break;
 									}
 									case 2:
 									{
-										htmltext = "32041-24.html";
+										htmltext = "collecter_yumi_q0114_24.html";
 										break;
 									}
 								}
@@ -495,35 +601,35 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							case 14:
 							case 15:
 							{
-								htmltext = "32041-27.html";
+								htmltext = "collecter_yumi_q0114_27.html";
 								break;
 							}
 							case 9:
 							case 12:
 							case 16:
 							{
-								htmltext = "32041-28.html";
+								htmltext = "collecter_yumi_q0114_28.html";
 								break;
 							}
 							case 17:
 							case 18:
 							{
-								htmltext = "32041-32.html";
+								htmltext = "collecter_yumi_q0114_32.html";
 								break;
 							}
 							case 19:
 							{
-								htmltext = (talk == 1) ? "32041-34z.html" : "32041-33.html";
+								htmltext = (talk == 1) ? "collecter_yumi_q0114_34z.html" : "collecter_yumi_q0114_33.html";
 								break;
 							}
 							case 20:
 							{
-								htmltext = "32041-39z.html";
+								htmltext = "collecter_yumi_q0114_39z.html";
 								break;
 							}
 							case 21:
 							{
-								htmltext = "32041-40z.html";
+								htmltext = "collecter_yumi_q0114_40z.html";
 								break;
 							}
 							case 22:
@@ -531,12 +637,12 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							case 26:
 							{
 								qs.setCond(27, true);
-								htmltext = "32041-41.html";
+								htmltext = "collecter_yumi_q0114_41.html";
 								break;
 							}
 							case 27:
 							{
-								htmltext = "32041-42.html";
+								htmltext = "collecter_yumi_q0114_42.html";
 								break;
 							}
 						}
@@ -558,22 +664,22 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					{
 						case 2:
 						{
-							htmltext = ((talk == 1) && (qs.getInt("talk1") == 1)) ? "32047-05.html" : "32047-01.html";
+							htmltext = ((talk == 1) && (qs.getInt("talk1") == 1)) ? "chaos_secretary_wendy_q0114_05.html" : "chaos_secretary_wendy_q0114_01.html";
 							break;
 						}
 						case 3:
 						{
-							htmltext = "32047-06b.html";
+							htmltext = "chaos_secretary_wendy_q0114_06b.html";
 							break;
 						}
 						case 4:
 						{
-							htmltext = "32047-08.html";
+							htmltext = "chaos_secretary_wendy_q0114_08.html";
 							break;
 						}
 						case 5:
 						{
-							htmltext = "32047-10.html";
+							htmltext = "chaos_secretary_wendy_q0114_10.html";
 							break;
 						}
 						case 6:
@@ -582,17 +688,17 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 							{
 								case 1:
 								{
-									htmltext = "32047-11a.html";
+									htmltext = "chaos_secretary_wendy_q0114_11a.html";
 									break;
 								}
 								case 2:
 								{
-									htmltext = "32047-11b.html";
+									htmltext = "chaos_secretary_wendy_q0114_11b.html";
 									break;
 								}
 								case 3:
 								{
-									htmltext = "32047-11c.html";
+									htmltext = "chaos_secretary_wendy_q0114_11c.html";
 									break;
 								}
 							}
@@ -600,78 +706,78 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 						}
 						case 7:
 						{
-							htmltext = "32047-11c.html";
+							htmltext = "chaos_secretary_wendy_q0114_11c.html";
 							break;
 						}
 						case 8:
 						{
-							htmltext = "32047-17a.html";
+							htmltext = "chaos_secretary_wendy_q0114_17a.html";
 							break;
 						}
 						case 9:
 						case 12:
 						case 16:
 						{
-							htmltext = "32047-25c.html";
+							htmltext = "chaos_secretary_wendy_q0114_25c.html";
 							break;
 						}
 						case 10:
 						{
-							htmltext = "32047-18b.html";
+							htmltext = "chaos_secretary_wendy_q0114_18b.html";
 							break;
 						}
 						case 11:
 						{
-							htmltext = "32047-19b.html";
+							htmltext = "chaos_secretary_wendy_q0114_19b.html";
 							break;
 						}
 						case 13:
 						{
-							htmltext = "32047-21c.html";
+							htmltext = "chaos_secretary_wendy_q0114_21c.html";
 							break;
 						}
 						case 14:
 						{
-							htmltext = "32047-22c.html";
+							htmltext = "chaos_secretary_wendy_q0114_22c.html";
 							break;
 						}
 						case 15:
 						{
 							qs.setCond(16, true);
-							htmltext = "32047-24c.html";
+							htmltext = "chaos_secretary_wendy_q0114_24c.html";
 							break;
 						}
 						case 20:
 						{
 							if (qs.getInt("choice") == 1)
 							{
-								htmltext = "32047-22a.html";
+								htmltext = "chaos_secretary_wendy_q0114_22a.html";
 							}
 							else
 							{
-								htmltext = (talk == 1) ? "32047-31c.html" : "32047-26c.html";
+								htmltext = (talk == 1) ? "chaos_secretary_wendy_q0114_31c.html" : "chaos_secretary_wendy_q0114_26c.html";
 							}
 							break;
 						}
 						case 23:
 						{
-							htmltext = "32047-23z.html";
+							htmltext = "chaos_secretary_wendy_q0114_23z.html";
 							break;
 						}
 						case 24:
 						{
 							qs.setCond(25, true);
-							htmltext = "32047-24a.html";
+							htmltext = "chaos_secretary_wendy_q0114_24a.html";
 							break;
 						}
 						case 25:
 						{
-							htmltext = "32047-24a.html";
+							htmltext = "chaos_secretary_wendy_q0114_24a.html";
 							break;
 						}
 						case 26:
 						{
-							htmltext = "32047-32c.html";
+							htmltext = "chaos_secretary_wendy_q0114_32c.html";
 							break;
 						}
 					}
@@ -686,12 +792,12 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					{
 						case 21:
 						{
-							htmltext = "31961-01.html";
+							htmltext = "head_blacksmith_newyear_q0114_01.html";
 							break;
 						}
 						case 22:
 						{
-							htmltext = "31961-03.html";
+							htmltext = "head_blacksmith_newyear_q0114_03.html";
 							break;
 						}
 					}
@@ -706,22 +812,22 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					{
 						case 13:
 						{
-							htmltext = (talk == 1) ? "32050-02.html" : "32050-01.html";
+							htmltext = (talk == 1) ? "chaos_box2_q0114_02.html" : "chaos_box2_q0114_01.html";
 							break;
 						}
 						case 14:
 						{
-							htmltext = "32050-04.html";
+							htmltext = "chaos_box2_q0114_04.html";
 							break;
 						}
 						case 23:
 						{
-							htmltext = "32050-04b.html";
+							htmltext = "chaos_box2_q0114_04b.html";
 							break;
 						}
 						case 24:
 						{
-							htmltext = "32050-05z.html";
+							htmltext = "chaos_box2_q0114_05z.html";
 							break;
 						}
 					}
@@ -736,17 +842,17 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 					{
 						case 18:
 						{
-							htmltext = "32046-02.html";
+							htmltext = "pavel_atlanta_q0114_02.html";
 							break;
 						}
 						case 19:
 						{
-							htmltext = "32046-03.html";
+							htmltext = "pavel_atlanta_q0114_03.html";
 							break;
 						}
 						case 27:
 						{
-							htmltext = "32046-04.html";
+							htmltext = "pavel_atlanta_q0114_04.html";
 							break;
 						}
 					}
@@ -756,5 +862,35 @@ public class Q00114_ResurrectionOfAnOldManager extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onCreatureSee(Npc npc, Creature creature)
+	{
+		if (creature.isPlayer())
+		{
+			final Player player = creature.asPlayer();
+			final QuestState qs = getQuestState(player, false);
+			if ((qs != null) && qs.isCond(17))
+			{
+				takeItems(player, DETCTOR, -1);
+				giveItems(player, DETCTOR2, 1);
+				qs.setCond(18, true);
+				showOnScreenMsg(player, NpcStringId.THE_RADIO_SIGNAL_DETECTOR_IS_RESPONDING_A_SUSPICIOUS_PILE_OF_STONES_CATCHES_YOUR_EYE, 2, 4500);
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs != null) && qs.isCond(10) && (qs.getInt("spawned") == 1))
+		{
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THIS_ENEMY_IS_FAR_TOO_POWERFUL_FOR_ME_TO_FIGHT_I_MUST_WITHDRAW));
+			qs.setCond(11, true);
+			qs.unset("spawned");
+			cancelScriptTimers("golem_despawn");
+		}
 	}
 }

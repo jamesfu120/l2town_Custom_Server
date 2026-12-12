@@ -115,6 +115,11 @@ public class Q10423_EmbryoStrongholdRaid extends Quest
 			}
 			case "34319-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.item.enums;
 
+/**
+ * Defines the different types of data used during the item upgrade process.<br>
+ * This enum helps categorize how upgrades are handled by the {@code UpgradeDataType} system.
+ */
 public enum UpgradeDataType
 {
 	MATERIAL,

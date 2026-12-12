@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.holders.PetSkillAcquireHolder;
 import org.l2jmobius.gameserver.network.serverpackets.pet.ExPetSkillList;
 
 /**
+ * This packet is sent by the client to request the acquisition of a specific pet skill.<br>
+ * It allows a {@code Player} to learn new abilities for their {@code Pet}.
  * @author Berezkin Nikolay
  */
 public class RequestExAcquirePetSkill extends ClientPacket
@@ -75,12 +77,13 @@ public class RequestExAcquirePetSkill extends ClientPacket
 		{
 			return;
 		}
-
+		
 		if (reqItem.isPresent())
 		{
-			if (reqItem.get().getItem() != null)
+			final PetSkillAcquireHolder holder = reqItem.get();
+			if (holder.getItem() != null)
 			{
-				if (player.destroyItemByItemId(ItemProcessType.FEE, reqItem.get().getItem().getId(), reqItem.get().getItem().getCount(), null, true))
+				if (player.destroyItemByItemId(ItemProcessType.FEE, holder.getItem().getId(), holder.getItem().getCount(), null, true))
 				{
 					pet.addSkill(skill);
 					pet.storePetSkills(skillId, skillLevel);

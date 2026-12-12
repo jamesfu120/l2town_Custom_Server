@@ -21,6 +21,7 @@
 package ai.areas.FrostCastleZone;
 
 import java.util.Calendar;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
 import org.l2jmobius.commons.util.Rnd;
@@ -45,6 +46,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * Manages the specific logic and behaviors for the {@code FrostLordCastleZone} area.<br>
+ * This class handles zone-specific scripts, events, and NPC interactions within this region.
  * @author Serenitty
  */
 public class FrostLordCastleZone extends Script
@@ -119,6 +122,10 @@ public class FrostLordCastleZone extends Script
 	
 	private static final String SCRIPT_BYPASS = "Script FrostLordCastleZone ";
 	
+	/**
+	 * Private constructor for the {@code FrostLordCastleZone} class.<br>
+	 * This constructor initializes the zone by registering various IDs and scheduling raids.
+	 */
 	private FrostLordCastleZone()
 	{
 		addKillId(REGGIESYS, SLICING, TIRON);
@@ -133,6 +140,14 @@ public class FrostLordCastleZone extends Script
 		scheduleSecondRaid();
 	}
 	
+	/**
+	 * Handles specific zone events for the Frost Lord Castle.<br>
+	 * This method checks for teleport triggers.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -173,6 +188,22 @@ public class FrostLordCastleZone extends Script
 				player.teleToLocation(GLAKIAS_RESIDENCE);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the raid spawn timers of the Frost Lord Castle.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} associated with the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "FIRST_RAID_SPAWN":
 			{
 				int id = Rnd.get(100) < 7 ? SLICING : REGGIESYS;
@@ -185,19 +216,25 @@ public class FrostLordCastleZone extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It returns specific HTML content based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the HTML dialogue or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		if (npc.getId() == CRYSTAL_ENERGY)
+		final int npcId = npc.getId();
+		if (npcId == CRYSTAL_ENERGY)
 		{
 			return getHtm(player, "34232.htm");
 		}
 		
-		if (npc.getId() == UNDERCOVER_AGENT)
+		if (npcId == UNDERCOVER_AGENT)
 		{
 			if ((_teleportchargedCrystal != null) && _teleportchargedCrystal.isSpawned())
 			{
@@ -210,6 +247,12 @@ public class FrostLordCastleZone extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is spawned in the zone.<br>
+	 * This method triggers specific actions based on the NPC ID.<br>
+	 * It can broadcast messages or spawn enhanced mobs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -233,6 +276,11 @@ public class FrostLordCastleZone extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is removed from the world.<br>
+	 * This method schedules specific raids based on the {@code Npc} ID.
+	 * @param npc The {@code Npc} instance that has despawned.
+	 */
 	@Override
 	public void onNpcDespawn(Npc npc)
 	{
@@ -252,6 +300,13 @@ public class FrostLordCastleZone extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method updates spawns and manages specific boss mechanics based on the NPC ID.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -261,16 +316,18 @@ public class FrostLordCastleZone extends Script
 			{
 				addSpawn(REGGIESYS_GLAKIAS[Rnd.get(0, REGGIESYS_GLAKIAS.length - 1)], GLAKIAS_SPAWN_LOC, false, DESPAWN_DELAY);
 				SPAWN_BATTLE_MOBS.set(SpawnData.getInstance().getSpawnByName("glakias_mobs_pretorian"));
-				SPAWN_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::despawnAll);
-				SPAWN_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::spawnAll);
+				final List<SpawnGroup> groups = SPAWN_BATTLE_MOBS.get().getGroups();
+				groups.forEach(SpawnGroup::despawnAll);
+				groups.forEach(SpawnGroup::spawnAll);
 				break;
 			}
 			case SLICING:
 			{
 				addSpawn(SLICING_GLAKIAS[Rnd.get(0, SLICING_GLAKIAS.length - 1)], GLAKIAS_SPAWN_LOC, false, DESPAWN_DELAY);
 				SPAWN_BATTLE_MOBS.set(SpawnData.getInstance().getSpawnByName("glakias_mobs_pretorian"));
-				SPAWN_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::despawnAll);
-				SPAWN_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::spawnAll);
+				final List<SpawnGroup> groups = SPAWN_BATTLE_MOBS.get().getGroups();
+				groups.forEach(SpawnGroup::despawnAll);
+				groups.forEach(SpawnGroup::spawnAll);
 				break;
 			}
 			case TIRON:
@@ -283,6 +340,12 @@ public class FrostLordCastleZone extends Script
 		deleteGlakiasSpawns(npc);
 	}
 	
+	/**
+	 * Handles events when a player uses a bypass command.<br>
+	 * This method checks if the command starts with {@code SCRIPT_BYPASS}.<br>
+	 * If it matches, it triggers the corresponding event for that player.
+	 * @param event The {@code OnPlayerBypass} event containing the player and their command.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_BYPASS)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerBypass(OnPlayerBypass event)
@@ -294,6 +357,10 @@ public class FrostLordCastleZone extends Script
 		}
 	}
 	
+	/**
+	 * Calculates the earliest upcoming raid time based on the weekly schedule.<br>
+	 * It then starts a quest timer to trigger the first raid spawn.
+	 */
 	private void scheduleFirstRaid()
 	{
 		long time = Long.MAX_VALUE;
@@ -306,9 +373,14 @@ public class FrostLordCastleZone extends Script
 			}
 		}
 		
-		startQuestTimer("FIRST_RAID_SPAWN", time - System.currentTimeMillis(), null, null);
+		startScriptTimer("FIRST_RAID_SPAWN", time - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Calculates the timing for the second raid event.<br>
+	 * It finds the earliest upcoming date based on {@code DAYS_OF_WEEK}.<br>
+	 * The method then starts a quest timer to trigger the spawn.
+	 */
 	private void scheduleSecondRaid()
 	{
 		long time = Long.MAX_VALUE;
@@ -321,9 +393,18 @@ public class FrostLordCastleZone extends Script
 			}
 		}
 		
-		startQuestTimer("SECOND_RAID_SPAWN", time - System.currentTimeMillis(), null, null);
+		startScriptTimer("SECOND_RAID_SPAWN", time - System.currentTimeMillis());
 	}
 	
+	/**
+	 * Calculates the timestamp for the next occurrence of a specific day and time.<br>
+	 * It checks the current week to find the nearest future date matching the input.<br>
+	 * If no future date is found in the current week, it returns the time for the following week.
+	 * @param dayOfWeek The day of the week to look for.
+	 * @param hour The hour of the day.
+	 * @param minute The minute of the hour.
+	 * @return The timestamp in milliseconds for the next scheduled date.
+	 */
 	private long getNextDateMilis(int dayOfWeek, int hour, int minute)
 	{
 		final Calendar calendar = Calendar.getInstance();
@@ -343,6 +424,13 @@ public class FrostLordCastleZone extends Script
 		return calendar.getTimeInMillis();
 	}
 	
+	/**
+	 * Checks if a player can teleport to a specific location based on their currency.<br>
+	 * This method validates the required amount of {@code Inventory.ADENA_ID}.<br>
+	 * If successful, it removes the fee and moves the player to the destination.
+	 * @param player The {@code Player} attempting to use the teleport.
+	 * @param locationId The unique identifier for the target teleport location.
+	 */
 	public void teleportCheck(Player player, int locationId)
 	{
 		int requiredMoney = 0;
@@ -400,6 +488,11 @@ public class FrostLordCastleZone extends Script
 		player.teleToLocation(teleportLocation);
 	}
 	
+	/**
+	 * Removes all active spawns from the {@code SPAWN_BATTLE_MOBS} group.<br>
+	 * This action occurs if the provided {@code Npc} matches specific Glakias IDs.
+	 * @param npc The {@code Npc} object to check for its ID.
+	 */
 	private void deleteGlakiasSpawns(Npc npc)
 	{
 		int npcId = npc.getId();
@@ -409,6 +502,11 @@ public class FrostLordCastleZone extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FrostLordCastleZone} class.<br>
+	 * It initializes a new instance of the script to start the zone logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FrostLordCastleZone();

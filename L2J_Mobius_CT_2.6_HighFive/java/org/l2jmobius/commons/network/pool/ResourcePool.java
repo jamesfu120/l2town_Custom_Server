@@ -29,14 +29,8 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import org.l2jmobius.commons.network.ConnectionConfig;
 
 /**
- * Manages multiple {@link BufferPool}s indexed by buffer size for efficient {@link ByteBuffer} reuse.<br>
- * <br>
- * Two concurrent data structures are maintained in parallel:
- * <ul>
- * <li>A {@link ConcurrentSkipListMap} keyed by size for {@code ceiling} lookups (finding the smallest pool whose buffer capacity is &ge; the requested size).</li>
- * <li>A {@link ConcurrentHashMap} keyed by exact capacity for O(1) recycle path (returning a buffer whose capacity exactly matches a known pool).</li>
- * </ul>
- * Both structures are written together in {@link #addBufferPool}, so they are always consistent.
+ * Manages multiple {@code BufferPool} instances indexed by buffer size to facilitate efficient {@code ByteBuffer} reuse.<br>
+ * It maintains parallel data structures to support both ceiling lookups and O(1) recycling for consistent performance.
  * @author JoeAlisson, Mobius
  */
 public class ResourcePool
@@ -52,13 +46,18 @@ public class ResourcePool
 	private volatile float _initBufferPoolFactor = 0;
 	private volatile int _bufferSegmentSize = 64;
 	
+	/**
+	 * Creates a new instance of the {@code ResourcePool}.<br>
+	 * This initializes the internal data structures for buffer management.
+	 */
 	public ResourcePool()
 	{
 	}
 	
 	/**
-	 * Returns a {@link ByteBuffer} sized for the packet header (2 bytes).
-	 * @return a header-sized buffer
+	 * Retrieves a {@code ByteBuffer} for the header data.<br>
+	 * This method uses the size defined in {@code ConnectionConfig}.
+	 * @return A {@code ByteBuffer} with the correct capacity for headers.
 	 */
 	public ByteBuffer getHeaderBuffer()
 	{
@@ -66,9 +65,11 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns a {@link ByteBuffer} with at least {@code size} bytes of capacity.
-	 * @param size the minimum required capacity
-	 * @return a buffer with capacity &ge; {@code size}
+	 * Retrieves a {@code ByteBuffer} from the pool.<br>
+	 * This method finds the smallest available buffer that can fit the requested size.<br>
+	 * It uses internal logic to determine the correct capacity for the buffer.
+	 * @param size The minimum capacity required for the buffer.
+	 * @return A {@code ByteBuffer} ready for use.
 	 */
 	public ByteBuffer getBuffer(int size)
 	{
@@ -76,11 +77,13 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Recycles {@code buffer} (if non-null) and returns a new buffer of {@code newSize}.<br>
-	 * If {@code buffer} already has the right capacity, it is cleared and reused directly.
-	 * @param buffer the buffer to recycle, or {@code null}
-	 * @param newSize the required capacity of the returned buffer
-	 * @return a buffer with capacity exactly matching the pool size for {@code newSize}
+	 * This method recycles an existing {@code ByteBuffer} and provides a new one.<br>
+	 * It checks if the provided {@code buffer} matches the required size for reuse.<br>
+	 * If it does not match, the old {@code buffer} is recycled into the pool.<br>
+	 * A new {@code ByteBuffer} is then returned with the requested limit.
+	 * @param buffer The existing {@code ByteBuffer} to potentially recycle.
+	 * @param newSize The desired size for the resulting {@code ByteBuffer}.
+	 * @return A {@code ByteBuffer} ready for use with the specified limit.
 	 */
 	public ByteBuffer recycleAndGetNew(ByteBuffer buffer, int newSize)
 	{
@@ -99,9 +102,11 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns a buffer of exactly {@code size} bytes from the appropriate pool, expanding or creating pools as needed.
-	 * @param size the exact capacity to serve (must be a pool key)
-	 * @return a direct {@link ByteBuffer} with the requested capacity
+	 * Retrieves a {@code ByteBuffer} from the appropriate pool based on the requested size.<br>
+	 * This method finds the smallest available pool that can accommodate the size.<br>
+	 * It handles buffer expansion and creates new pools if necessary.
+	 * @param size The required capacity for the buffer.
+	 * @return A {@code ByteBuffer} with at least the requested capacity.
 	 */
 	private ByteBuffer getSizedBuffer(int size)
 	{
@@ -149,9 +154,11 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns the pool key (capacity) to use for the given {@code size}.
-	 * @param size the minimum required capacity
-	 * @return the capacity of the smallest pool that can satisfy {@code size}
+	 * Calculates the appropriate buffer size for a given request.<br>
+	 * It looks for the smallest available pool that fits the requested {@code size}.<br>
+	 * If no suitable pool exists, it creates and registers a new one.
+	 * @param size The requested buffer capacity.
+	 * @return The determined buffer size to be used.
 	 */
 	private int determineBufferSize(int size)
 	{
@@ -174,9 +181,10 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns {@code buffer} to its pool using an O(1) exact-capacity lookup.<br>
-	 * Silently ignores {@code null} or buffers whose capacity has no matching pool.
-	 * @param buffer the buffer to recycle
+	 * Returns a {@code ByteBuffer} to its corresponding pool.<br>
+	 * This method checks if the buffer belongs to an existing pool based on its capacity.<br>
+	 * If a matching pool is found, it calls the recycle logic for that pool.
+	 * @param buffer The {@code ByteBuffer} to be returned to the pool.
 	 */
 	public void recycleBuffer(ByteBuffer buffer)
 	{
@@ -193,10 +201,11 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Registers a {@link BufferPool} for the given buffer size.<br>
-	 * If a pool for that size already exists it is not replaced.
-	 * @param bufferSize the capacity (in bytes) of buffers managed by the pool
-	 * @param bufferPool the pool to register
+	 * Adds a new {@code BufferPool} to the internal collections.<br>
+	 * This method registers a pool for both exact and ceiling lookups.<br>
+	 * It uses the provided {@code bufferSize} as the unique key.
+	 * @param bufferSize The capacity of the buffers in this pool.
+	 * @param bufferPool The {@code BufferPool} instance to register.
 	 */
 	public void addBufferPool(int bufferSize, BufferPool bufferPool)
 	{
@@ -205,8 +214,9 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns the number of registered buffer pools.
-	 * @return pool count
+	 * Returns the total number of buffer pools currently managed.<br>
+	 * This count represents the number of entries in the {@code _sizedPools} map.
+	 * @return The current size of the pool collection.
 	 */
 	public int bufferPoolSize()
 	{
@@ -214,9 +224,11 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Finalises pool configuration and optionally pre-allocates buffers.
-	 * @param autoExpandCapacity whether pools should grow automatically when exhausted
-	 * @param initBufferPoolFactor fraction of each pool to pre-allocate (0 = none)
+	 * Sets up the initial state for buffer management.<br>
+	 * This method configures whether capacity expands automatically.<br>
+	 * It also determines if existing pools should be initialized based on the provided factor.
+	 * @param autoExpandCapacity Set to {@code true} to allow automatic expansion of buffers.
+	 * @param initBufferPoolFactor The multiplier used to determine initial pool sizes.
 	 */
 	public void initializeBuffers(boolean autoExpandCapacity, float initBufferPoolFactor)
 	{
@@ -230,8 +242,9 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns the configured buffer segment size (default 64).
-	 * @return segment size in bytes
+	 * Retrieves the current segment size.<br>
+	 * This value represents the size of a single buffer segment.
+	 * @return The current {@code int} value for the buffer segment size.
 	 */
 	public int getSegmentSize()
 	{
@@ -239,8 +252,9 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Sets the buffer segment size used as the default initial size for dynamic packet buffers.
-	 * @param size the new segment size in bytes
+	 * Sets the default segment size for buffers.<br>
+	 * This value determines how data is divided into segments.
+	 * @param size The new segment size to apply.
 	 */
 	public void setBufferSegmentSize(int size)
 	{
@@ -248,8 +262,10 @@ public class ResourcePool
 	}
 	
 	/**
-	 * Returns a diagnostic string listing all registered pools.
-	 * @return multi-line pool statistics
+	 * Retrieves a summary of the current buffer pool statistics.<br>
+	 * This method iterates through all pools in {@code _sizedPools}.<br>
+	 * It returns a formatted string containing information for each pool.
+	 * @return A {@code String} representing the status of all internal buffer pools.
 	 */
 	public String stats()
 	{

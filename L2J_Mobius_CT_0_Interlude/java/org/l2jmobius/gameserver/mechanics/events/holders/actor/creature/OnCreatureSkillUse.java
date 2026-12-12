@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * An instantly executed event when Creature is attacked by Creature.
+ * This event is triggered when a {@code Creature} attempts to use a {@code Skill}.<br>
+ * It provides a hook for handling logic during the skill activation process.
  * @author UnAfraid
  */
 public class OnCreatureSkillUse implements IBaseEvent
@@ -36,60 +37,120 @@ public class OnCreatureSkillUse implements IBaseEvent
 	private Creature _target;
 	private Collection<WorldObject> _targets;
 	
+	/**
+	 * Creates a new instance of the {@code OnCreatureSkillUse} event.<br>
+	 * This event is triggered when a {@code Creature} attempts to use a skill.
+	 */
 	public OnCreatureSkillUse()
 	{
 	}
 	
+	/**
+	 * Retrieves the {@code Creature} that cast the skill.<br>
+	 * This method returns the actor responsible for the event.
+	 * @return the {@code Creature} who performed the action
+	 */
 	public Creature getCaster()
 	{
 		return _caster;
 	}
 	
+	/**
+	 * Sets the {@code Creature} that cast the skill.<br>
+	 * This method updates the internal {@code _caster} field.
+	 * @param caster The {@code Creature} instance to be set as the caster.
+	 */
 	public synchronized void setCaster(Creature caster)
 	{
 		_caster = caster;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this event.<br>
+	 * This method returns the skill used by the creature.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Sets the {@code Skill} associated with this event.<br>
+	 * This method updates the internal {@code _skill} field.
+	 * @param skill The {@code Skill} to be assigned.
+	 */
 	public synchronized void setSkill(Skill skill)
 	{
 		_skill = skill;
 	}
 	
+	/**
+	 * Checks if the skill is executed simultaneously.<br>
+	 * This indicates whether multiple actions happen at once.
+	 * @return {@code true} if the action is simultaneous, {@code false} otherwise.
+	 */
 	public boolean isSimultaneously()
 	{
 		return _simultaneously;
 	}
 	
+	/**
+	 * Sets whether the skill effects occur at the same time.<br>
+	 * This method updates the {@code _simultaneously} flag.
+	 * @param simultaneously The boolean value to set for simultaneous execution.
+	 */
 	public synchronized void setSimultaneously(boolean simultaneously)
 	{
 		_simultaneously = simultaneously;
 	}
 	
+	/**
+	 * Retrieves the target of the skill. <br>
+	 * This returns the {@code Creature} being affected by the event.
+	 * @return the {@code Creature} target or {@code null} if no target exists.
+	 */
 	public Creature getTarget()
 	{
 		return _target;
 	}
 	
+	/**
+	 * Sets the primary {@code Creature} that is being targeted by this event.<br>
+	 * This method is thread-safe because it is synchronized.
+	 * @param target The {@code Creature} to set as the target.
+	 */
 	public synchronized void setTarget(Creature target)
 	{
 		_target = target;
 	}
 	
+	/**
+	 * Retrieves the collection of objects targeted by this skill.<br>
+	 * This method returns all {@code WorldObject} instances involved in the event.
+	 * @return a {@code Collection} of {@code WorldObject} targets.
+	 */
 	public Collection<WorldObject> getTargets()
 	{
 		return _targets;
 	}
 	
+	/**
+	 * Sets the collection of target objects for this event.<br>
+	 * This method is thread-safe because it is synchronized.
+	 * @param targets The {@code Collection} of {@code WorldObject} instances to set.
+	 */
 	public synchronized void setTargets(Collection<WorldObject> targets)
 	{
 		_targets = targets;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with this instance.<br>
+	 * It always returns {@code EventType.ON_CREATURE_SKILL_USE}.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

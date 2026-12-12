@@ -22,20 +22,17 @@ package ai.areas.Gracia.instances.HallOfErosionDefence;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GraciaSeedsConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.instance.QuestGuard;
 import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
@@ -48,21 +45,16 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00697_DefendTheHallOfErosion.Q00697_DefendTheHallOfErosion;
 
+/**
+ * Manages the logic for the Hall of Erosion defense instance.<br>
+ * This script handles the quest mechanics and NPC behaviors for this specific area.
+ */
 public class HallOfErosionDefence extends Script
 {
-	protected class HEDWorld extends InstanceWorld
-	{
-		public List<Attackable> npcList = new ArrayList<>();
-		public List<Npc> alivetumor = new ArrayList<>();
-		public List<Npc> deadTumors = new ArrayList<>();
-		protected Npc deadTumor;
-		public long startTime = 0;
-		public ScheduledFuture<?> finishTask = null;
-	}
-	
 	private static final int INSTANCEID = 120;
 	private static final int MOUTHOFEKIMUS = 32537;
 	private static final int TUMOR_ALIVE = 18708;
@@ -102,9 +94,9 @@ public class HallOfErosionDefence extends Script
 		22532
 	};
 	
-	// @formatter:off
 	private static final int[][] SEEDS_SPAWN =
 	{
+		// @formatter:off
 		{SEED, -178418, 211653, -12029, 49151, 0, 1},
 		{SEED, -178417, 206558, -12029, 16384, 0, 1},
 		{SEED, -180911, 206551, -12029, 16384, 0, 1},
@@ -205,9 +197,14 @@ public class HallOfErosionDefence extends Script
 		{18668, -181310, 209097, -12467, -16408, 120, 1},
 		{18711, -181069, 209698, -12467, -24792, 120, 1},
 		{18668, -180228, 209744, -12467, 25920, 120, 1}
+		// @formatter:on
 	};
-	// @formatter:on
 	
+	/**
+	 * Initializes the default settings for the {@code HallOfErosionDefence} instance.<br>
+	 * This constructor registers the required NPCs, talk IDs, and spawn behaviors.<br>
+	 * It also sets the initial respawn time for tumors.
+	 */
 	public HallOfErosionDefence()
 	{
 		addStartNpc(MOUTHOFEKIMUS);
@@ -227,12 +224,26 @@ public class HallOfErosionDefence extends Script
 		tumorRespawnTime = 180 * 1000;
 	}
 	
-	private void teleportPlayer(Player player, int[] coords, int instanceId)
+	/**
+	 * Moves a {@code Player} to a specific location.<br>
+	 * This method updates the player's instance and coordinates.
+	 * @param player The {@code Player} object to move.
+	 * @param coords An array containing the X, Y, and Z coordinates.
+	 * @param world The target {@code Instance}.
+	 */
+	private void teleportPlayer(Player player, int[] coords, Instance world)
 	{
-		player.setInstanceId(instanceId);
-		player.teleToLocation(coords[0], coords[1], coords[2]);
+		player.teleToLocation(coords[0], coords[1], coords[2], world);
 	}
 	
+	/**
+	 * Verifies if the {@code Player} meets all requirements to enter the instance.<br>
+	 * This method checks for GM status, party leadership, and group size limits.<br>
+	 * It also validates that every member is within the correct level range and location.<br>
+	 * Finally, it ensures all members have completed the required quest conditions.
+	 * @param player The {@code Player} attempting to enter the instance.
+	 * @return {@code true} if all conditions are met; {@code false} otherwise.
+	 */
 	private boolean checkConditions(Player player)
 	{
 		if (player.isGM())
@@ -266,36 +277,37 @@ public class HallOfErosionDefence extends Script
 			return false;
 		}
 		
-		if ((party.getCommandChannel().getMembers().size() < GraciaSeedsConfig.EROSION_DEFENCE_MIN_PLAYERS) || (party.getCommandChannel().getMembers().size() > GraciaSeedsConfig.EROSION_DEFENCE_MAX_PLAYERS))// 18 27
+		final int memberSize = channel.getMembers().size();
+		if ((memberSize < GraciaSeedsConfig.EROSION_DEFENCE_MIN_PLAYERS) || (memberSize > GraciaSeedsConfig.EROSION_DEFENCE_MAX_PLAYERS))// 18 27
 		{
-			party.getCommandChannel().broadcastPacket(new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY));
+			channel.broadcastPacket(new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY));
 			return false;
 		}
 		
-		for (Player partyMember : party.getCommandChannel().getMembers())
+		for (Player partyMember : channel.getMembers())
 		{
-			if ((partyMember.getLevel() < 75) || (partyMember.getLevel() > 85))
+			final int memberLevel = partyMember.getLevel();
+			if ((memberLevel < 75) || (memberLevel > 85))
 			{
-				final SystemMessage sm = new SystemMessage(2097);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_LEVEL_DOES_NOT_CORRESPOND_TO_THE_REQUIREMENTS_FOR_ENTRY);
 				sm.addPcName(partyMember);
-				party.getCommandChannel().broadcastPacket(sm);
+				channel.broadcastPacket(sm);
 				return false;
 			}
 			
 			if (!LocationUtil.checkIfInRange(1000, player, partyMember, true))
 			{
-				final SystemMessage sm = new SystemMessage(2096);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_IN_A_LOCATION_WHICH_CANNOT_BE_ENTERED_THEREFORE_IT_CANNOT_BE_PROCESSED);
 				sm.addPcName(partyMember);
-				party.getCommandChannel().broadcastPacket(sm);
+				channel.broadcastPacket(sm);
 				return false;
 			}
 			
-			final Long reentertime = InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), INSTANCEID);
-			if (System.currentTimeMillis() < reentertime)
+			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, INSTANCEID))
 			{
-				final SystemMessage sm = new SystemMessage(2100);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_MAY_NOT_RE_ENTER_YET);
 				sm.addPcName(partyMember);
-				party.getCommandChannel().broadcastPacket(sm);
+				channel.broadcastPacket(sm);
 				return false;
 			}
 			
@@ -304,7 +316,7 @@ public class HallOfErosionDefence extends Script
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_S_QUEST_REQUIREMENT_IS_NOT_SUFFICIENT_AND_CANNOT_BE_ENTERED);
 				sm.addPcName(partyMember);
-				player.getParty().getCommandChannel().broadcastPacket(sm);
+				channel.broadcastPacket(sm);
 				return false;
 			}
 		}
@@ -312,77 +324,100 @@ public class HallOfErosionDefence extends Script
 		return true;
 	}
 	
+	/**
+	 * Moves a {@code Player} into the instance at the specified coordinates.<br>
+	 * This method checks if the player meets the requirements to start the dungeon.<br>
+	 * It creates a new {@code Instance} and teleports all party members if applicable.<br>
+	 * The instance logic is initialized and tumors are spawned upon entry.
+	 * @param player The {@code Player} who is entering the instance.
+	 * @param coords The {@code int[]} array containing the target coordinates.
+	 */
 	protected void enterInstance(Player player, int[] coords)
 	{
-		InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
+		Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
 		if (world != null)
 		{
-			if (!(world instanceof HEDWorld))
+			if (world.getTemplateId() != INSTANCEID)
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_ENTERED_ANOTHER_INSTANCE_ZONE_THEREFORE_YOU_CANNOT_ENTER_CORRESPONDING_DUNGEON);
 				return;
 			}
 			
-			teleportPlayer(player, coords, world.getInstanceId());
+			teleportPlayer(player, coords, world);
 			return;
 		}
 		
 		if (checkConditions(player))
 		{
-			world = new HEDWorld();
-			world.setInstance(InstanceManager.getInstance().createDynamicInstance(INSTANCEID));
-			((HEDWorld) world).startTime = System.currentTimeMillis();
-			InstanceManager.getInstance().addWorld(world);
-			LOGGER.info("Hall Of Erosion Defence started " + INSTANCEID + " Instance: " + world.getInstanceId() + " created by player: " + player.getName());
-			if (player.isInParty())
+			world = InstanceManager.getInstance().createInstance(InstanceManager.getInstance().getInstanceTemplate(INSTANCEID), player);
+			world.setParameter("npcList", new ArrayList<>());
+			world.setParameter("alivetumor", new ArrayList<>());
+			world.setParameter("deadTumors", new ArrayList<>());
+			world.setParameter("startTime", System.currentTimeMillis());
+			LOGGER.info("Hall Of Erosion Defence started " + INSTANCEID + " Instance: " + world.getId() + " created by player: " + player.getName());
+			final Party party = player.getParty();
+			if (party != null)
 			{
-				for (Player partyMember : player.getParty().isInCommandChannel() ? player.getParty().getCommandChannel().getMembers() : player.getParty().getMembers())
+				for (Player partyMember : party.isInCommandChannel() ? party.getCommandChannel().getMembers() : party.getMembers())
 				{
-					teleportPlayer(partyMember, coords, world.getInstanceId());
+					teleportPlayer(partyMember, coords, world);
 					world.addAllowed(partyMember);
 				}
 			}
 			else
 			{
-				teleportPlayer(player, coords, world.getInstanceId());
+				teleportPlayer(player, coords, world);
 				world.addAllowed(player);
 			}
 			
-			((HEDWorld) world).finishTask = ThreadPool.schedule(new FinishTask((HEDWorld) world), 20 * 60000);
-			runTumors((HEDWorld) world);
+			final StatSet params = new StatSet();
+			params.set("world", world);
+			startScriptTimer("FINISH_TASK_" + world.getId(), params, 20 * 60000, null, player);
+			runTumors(world, player);
 		}
 	}
 	
-	protected void runTumors(HEDWorld world)
+	/**
+	 * This method initializes and spawns various entities within the instance.<br>
+	 * It populates the {@code npcList}, {@code deadTumors}, and {@code alivetumor} parameters.<br>
+	 * It also schedules delayed events for tumor regeneration and revival.
+	 * @param world The {@code Instance} object containing the instance data.
+	 * @param player The {@code Player} the instance timers are bound to.
+	 */
+	protected void runTumors(Instance world, Player player)
 	{
+		final int instanceId = world.getId();
 		for (int[] spawn : ROOMS_MOBS)
 		{
 			for (int i = 0; i < spawn[6]; i++)
 			{
-				world.npcList = new ArrayList<>();
-				final Attackable npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId()).asAttackable();
-				npc.getSpawn().setRespawnDelay(spawn[5]);
-				npc.getSpawn().setAmount(1);
+				final List<Attackable> npcList = new ArrayList<>();
+				world.setParameter("npcList", npcList);
+				final Attackable npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, instanceId).asAttackable();
+				final Spawn npcSpawn = npc.getSpawn();
+				npcSpawn.setRespawnDelay(spawn[5]);
+				npcSpawn.setAmount(1);
 				if (spawn[5] > 0)
 				{
-					npc.getSpawn().startRespawn();
+					npcSpawn.startRespawn();
 				}
 				else
 				{
-					npc.getSpawn().stopRespawn();
+					npcSpawn.stopRespawn();
 				}
 				
-				world.npcList.add(npc);
+				npcList.add(npc);
 			}
 		}
 		
+		final List<Npc> deadTumors = world.getParameters().getList("deadTumors", Npc.class);
 		for (int[] spawn : TUMOR_DEAD_SPAWN)
 		{
 			for (int i = 0; i < spawn[6]; i++)
 			{
-				final Npc npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
-				world.deadTumors.add(npc);
-				ThreadPool.schedule(new RegenerationCoffinSpawn(npc, world), 1000);
+				final Npc npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, instanceId);
+				deadTumors.add(npc);
+				startScriptTimer("COFFIN_SPAWN_" + npc.getObjectId(), 1000, npc, player);
 			}
 		}
 		
@@ -390,35 +425,28 @@ public class HallOfErosionDefence extends Script
 		{
 			for (int i = 0; i < spawn[6]; i++)
 			{
-				addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
+				addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, instanceId);
 			}
 		}
 		
-		ThreadPool.schedule(() ->
-		{
-			if (!conquestEnded)
-			{
-				stopDeadTumors(world);
-				for (int[] spawn : TUMOR_ALIVE_SPAWN)
-				{
-					for (int i = 0; i < spawn[6]; i++)
-					{
-						final Npc npc = addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, world.getInstanceId());
-						world.alivetumor.add(npc);
-					}
-				}
-				
-				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_COMPLETELY_REVIVED_NRECOVERED_NEARBY_UNDEAD_ARE_SWARMING_TOWARD_SEED_OF_LIFE, 2, 8000));
-			}
-		}, 180 * 1000);
+		final StatSet params = new StatSet();
+		params.set("world", world);
+		startScriptTimer("ALIVE_TUMORS_" + instanceId, params, 180 * 1000, null, player);
 		broadCastPacket(world, new ExShowScreenMessage(NpcStringId.YOU_CAN_HEAR_THE_UNDEAD_OF_EKIMUS_RUSHING_TOWARD_YOU_S1_S2_IT_HAS_NOW_BEGUN, 2, 8000));
 	}
 	
-	protected void stopDeadTumors(HEDWorld world)
+	/**
+	 * Removes all dead tumors from the world.<br>
+	 * This method iterates through the {@code deadTumors} list in the {@code Instance} object.<br>
+	 * It deletes each {@code Npc} and then clears the list.
+	 * @param world The {@code Instance} containing the tumors to be removed.
+	 */
+	protected void stopDeadTumors(Instance world)
 	{
-		if (!world.deadTumors.isEmpty())
+		final List<Npc> deadTumors = world.getParameters().getList("deadTumors", Npc.class);
+		if (!deadTumors.isEmpty())
 		{
-			for (Npc npc : world.deadTumors)
+			for (Npc npc : deadTumors)
 			{
 				if (npc != null)
 				{
@@ -427,27 +455,35 @@ public class HallOfErosionDefence extends Script
 			}
 		}
 		
-		world.deadTumors.clear();
+		deadTumors.clear();
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes logic such as warping players through tumors.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A {@code String} representing the result of the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getPlayerWorld(player);
-		if (tmpworld instanceof HEDWorld)
+		final Instance world = InstanceManager.getInstance().getPlayerInstance(player, false);
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
 			if (event.startsWith("warp"))
 			{
-				Npc victim = null;
-				victim = world.deadTumor;
+				final StatSet params = world.getParameters();
+				final List<Npc> deadTumors = params.getList("deadTumors", Npc.class);
+				final Npc victim = params.getObject("deadTumor", Npc.class);
 				if (victim != null)
 				{
-					world.deadTumors.add(victim);
+					deadTumors.add(victim);
 				}
 				
 				player.destroyItemByItemId(ItemProcessType.FEE, 13797, 1, player, true);
-				final Location loc = world.deadTumors.get(getRandom(world.deadTumors.size())).getLocation();
+				final Location loc = deadTumors.get(getRandom(deadTumors.size())).getLocation();
 				if (loc != null)
 				{
 					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.S1_S_PARTY_HAS_MOVED_TO_A_DIFFERENT_LOCATION_THROUGH_THE_CRACK_IN_THE_TUMOR, 2, 8000));
@@ -466,6 +502,84 @@ public class HallOfErosionDefence extends Script
 	}
 	
 	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		final Instance world = params.getObject("world", Instance.class);
+		if (event.startsWith("FINISH_TASK_"))
+		{
+			if (world != null)
+			{
+				conquestEnded = true;
+				final Instance inst = InstanceManager.getInstance().getInstance(world.getId());
+				if (inst != null)
+				{
+					for (Player member : world.getAllowed())
+					{
+						if (member != null)
+						{
+							final QuestState qs = member.getQuestState(Q00697_DefendTheHallOfErosion.class.getSimpleName());
+							if ((qs != null) && qs.isCond(1))
+							{
+								qs.set("defenceDone", 1);
+							}
+						}
+					}
+					
+					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.CONGRATULATIONS_YOU_HAVE_SUCCEEDED_AT_S1_S2_THE_INSTANCE_WILL_SHORTLY_EXPIRE, 2, 8000));
+					inst.removeNpcs();
+					inst.setDuration(5);
+				}
+			}
+		}
+		else if (event.startsWith("COFFIN_SPAWN_"))
+		{
+			if (conquestEnded)
+			{
+				return;
+			}
+			
+			final List<Npc> deadTumors = npc.getInstanceWorld().getParameters().getList("deadTumors", Npc.class);
+			for (int i = 0; i < 4; i++)
+			{
+				deadTumors.add(addSpawn(18709, npc.getLocation(), npc.getInstanceId()));
+			}
+		}
+		else if (event.startsWith("ALIVE_TUMORS_"))
+		{
+			if (!conquestEnded)
+			{
+				stopDeadTumors(world);
+				final int instanceId = world.getId();
+				final List<Npc> alivetumor = world.getParameters().getList("alivetumor", Npc.class);
+				for (int[] spawn : TUMOR_ALIVE_SPAWN)
+				{
+					for (int i = 0; i < spawn[6]; i++)
+					{
+						alivetumor.add(addSpawn(spawn[0], spawn[1], spawn[2], spawn[3], spawn[4], false, 0, false, instanceId));
+					}
+				}
+				
+				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_COMPLETELY_REVIVED_NRECOVERED_NEARBY_UNDEAD_ARE_SWARMING_TOWARD_SEED_OF_LIFE, 2, 8000));
+			}
+		}
+		else if (event.startsWith("TUMOR_REVIVAL_"))
+		{
+			final StatSet worldParams = world.getParameters();
+			final Npc currentTumor = worldParams.getObject("deadTumor", Npc.class);
+			currentTumor.deleteMe();
+			worldParams.getList("alivetumor", Npc.class).add(addSpawn(TUMOR_ALIVE, currentTumor.getLocation(), world.getId()));
+			broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_COMPLETELY_REVIVED_NRECOVERED_NEARBY_UNDEAD_ARE_SWARMING_TOWARD_SEED_OF_LIFE, 2, 8000));
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * This method checks if the NPC is specific to trigger instance entry.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} representing the result of the action.
+	 */
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		if (npc.getId() == MOUTHOFEKIMUS)
@@ -477,18 +591,24 @@ public class HallOfErosionDefence extends Script
 		return "";
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It handles specific logic for spawning monsters and deleting the source NPC.
+	 * @param npc The {@code Npc} that was entered by the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon A boolean indicating if the action was triggered by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
 			if (npc.getId() == 18668)
 			{
 				for (int i = 0; i < getRandom(1, 4); i++)
 				{
-					addSpawn(getRandomEntry(MONSTERS), npc.getLocation(), world.getInstanceId());
+					addSpawn(getRandomEntry(MONSTERS), npc.getLocation(), world.getId());
 				}
 				
 				npc.deleteMe();
@@ -496,69 +616,84 @@ public class HallOfErosionDefence extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures the movement and behavior of specific NPCs based on their IDs.<br>
+	 * It also updates world parameters for certain NPC types.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (ArrayUtil.contains(NOTMOVE, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(NOTMOVE, npcId))
 		{
 			npc.setRandomWalking(false);
 			npc.setImmobilized(true);
 		}
 		
-		if (npc.getId() == SEED)
+		if (npcId == SEED)
 		{
-			((QuestGuard) npc).setPassive(true);
+			npc.disableCoreAI(true);
 		}
 		
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
-			if (npc.getId() == TUMOR_DEAD)
+			if (npcId == TUMOR_DEAD)
 			{
-				final int tag = world.getParameters().getInt("tag", -1);
-				world.setParameter("tag", tag + 1);
+				world.setParameter("tag", world.getParameters().getInt("tag", -1) + 1);
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages item drops and tumor respawn mechanics.<br>
+	 * It also broadcasts messages to the instance world.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
-			if (npc.getId() == TUMOR_ALIVE)
+			final int npcId = npc.getId();
+			if (npcId == TUMOR_ALIVE)
 			{
 				npc.dropItem(player, 13797, getRandom(2, 5));
 				npc.deleteMe();
 				notifyTumorDeath(npc, world);
-				world.deadTumor = addSpawn(TUMOR_DEAD, npc.getLocation(), world.getInstanceId());
-				world.deadTumors.add(world.deadTumor);
+				final Npc deadTumor = addSpawn(TUMOR_DEAD, npc.getLocation(), world.getId());
+				world.setParameter("deadTumor", deadTumor);
+				world.getParameters().getList("deadTumors", Npc.class).add(deadTumor);
 				broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_BEEN_DESTROYED_NTHE_NEARBY_UNDEAD_THAT_WERE_ATTACKING_SEED_OF_LIFE_START_LOSING_THEIR_ENERGY_AND_RUN_AWAY, 2, 8000));
-				ThreadPool.schedule(() ->
-				{
-					world.deadTumor.deleteMe();
-					final Npc tumor = addSpawn(TUMOR_ALIVE, world.deadTumor.getLocation(), world.getInstanceId());
-					world.alivetumor.add(tumor);
-					broadCastPacket(world, new ExShowScreenMessage(NpcStringId.THE_TUMOR_INSIDE_S1_HAS_COMPLETELY_REVIVED_NRECOVERED_NEARBY_UNDEAD_ARE_SWARMING_TOWARD_SEED_OF_LIFE, 2, 8000));
-				}, tumorRespawnTime);
+				final StatSet params = new StatSet();
+				params.set("world", world);
+				startScriptTimer("TUMOR_REVIVAL_" + deadTumor.getObjectId(), params, tumorRespawnTime, null, player);
 			}
 			
-			if (npc.getId() == 18711)
+			if (npcId == 18711)
 			{
 				tumorRespawnTime += 5 * 1000;
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is killed by another {@code Npc}.<br>
+	 * This method increments the seed kill count and checks for conquest completion.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Npc} that performed the kill.
+	 */
 	public void onKillByMob(Npc npc, Npc killer)
 	{
-		final InstanceWorld tmpworld = InstanceManager.getInstance().getWorld(npc);
-		if (tmpworld instanceof HEDWorld)
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (world.getTemplateId() == INSTANCEID))
 		{
-			final HEDWorld world = (HEDWorld) tmpworld;
 			seedKills++;
 			if (seedKills >= 1)
 			{
@@ -567,121 +702,56 @@ public class HallOfErosionDefence extends Script
 		}
 	}
 	
-	private void notifyTumorDeath(Npc npc, HEDWorld world)
+	/**
+	 * Updates the kill count for tumors.<br>
+	 * Spawns a special NPC if four tumors are defeated.<br>
+	 * Sends a shout message to all players when the new NPC appears.
+	 * @param npc The {@code Npc} that was just killed.
+	 * @param world The {@code Instance} where the event occurs.
+	 */
+	private void notifyTumorDeath(Npc npc, Instance world)
 	{
 		tumorKillCount++;
 		if ((tumorKillCount == 4) && !soulwagonSpawned)
 		{
 			soulwagonSpawned = true;
-			final Npc soul = addSpawn(25636, npc.getLocation(), world.getInstanceId());
+			final Npc soul = addSpawn(25636, npc.getLocation(), world.getId());
 			soul.broadcastPacket(new NpcSay(soul.getObjectId(), ChatType.SHOUT, soul.getId(), NpcStringId.HA_HA_HA));
 		}
 	}
 	
-	private class RegenerationCoffinSpawn implements Runnable
+	/**
+	 * Handles the logic for ending a conquest.<br>
+	 * It cancels any active tasks and notifies players of the failure.<br>
+	 * The method also updates the instance duration and removes NPCs.
+	 * @param world The {@code Instance} object containing the current instance data.
+	 */
+	private void conquestConclusion(Instance world)
 	{
-		private final Npc _npc;
-		private final HEDWorld _world;
-		
-		public RegenerationCoffinSpawn(Npc npc, HEDWorld world)
-		{
-			_npc = npc;
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (conquestEnded)
-			{
-				return;
-			}
-			
-			for (int i = 0; i < 4; i++)
-			{
-				final Npc worm = addSpawn(18709, _npc.getLocation(), _world.getInstanceId());
-				_world.deadTumors.add(worm);
-			}
-		}
-	}
-	
-	class FinishTask implements Runnable
-	{
-		private final HEDWorld _world;
-		
-		FinishTask(HEDWorld world)
-		{
-			_world = world;
-		}
-		
-		@Override
-		public void run()
-		{
-			if (_world != null)
-			{
-				conquestEnded = true;
-				final Instance inst = InstanceManager.getInstance().getInstance(_world.getInstanceId());
-				if (inst != null)
-				{
-					for (Player player : _world.getAllowed())
-					{
-						if (player != null)
-						{
-							final QuestState qs = player.getQuestState(Q00697_DefendTheHallOfErosion.class.getSimpleName());
-							if ((qs != null) && qs.isCond(1))
-							{
-								qs.set("defenceDone", 1);
-							}
-						}
-					}
-					
-					broadCastPacket(_world, new ExShowScreenMessage(NpcStringId.CONGRATULATIONS_YOU_HAVE_SUCCEEDED_AT_S1_S2_THE_INSTANCE_WILL_SHORTLY_EXPIRE, 2, 8000));
-					inst.removeNpcs();
-					if (inst.getPlayers().isEmpty())
-					{
-						inst.setDuration(5 * 60000);
-					}
-					else
-					{
-						inst.setDuration(5 * 60000);
-						inst.setEmptyDestroyTime(5 * 60000);
-					}
-				}
-			}
-		}
-	}
-	
-	private void conquestConclusion(HEDWorld world)
-	{
-		if (world.finishTask != null)
-		{
-			world.finishTask.cancel(false);
-			world.finishTask = null;
-		}
+		final int instanceId = world.getId();
+		cancelScriptTimers("FINISH_TASK_" + instanceId);
 		
 		broadCastPacket(world, new ExShowScreenMessage(NpcStringId.YOU_HAVE_FAILED_AT_S1_S2_THE_INSTANCE_WILL_SHORTLY_EXPIRE, 2, 8000));
 		conquestEnded = true;
-		final Instance inst = InstanceManager.getInstance().getInstance(world.getInstanceId());
+		final Instance inst = InstanceManager.getInstance().getInstance(instanceId);
 		if (inst != null)
 		{
 			inst.removeNpcs();
-			if (inst.getPlayers().isEmpty())
-			{
-				inst.setDuration(5 * 60000);
-			}
-			else
-			{
-				inst.setDuration(5 * 60000);
-				inst.setEmptyDestroyTime(5 * 60000);
-			}
+			inst.setDuration(5);
 		}
 	}
 	
-	protected void broadCastPacket(HEDWorld world, ServerPacket packet)
+	/**
+	 * Sends a specific packet to all valid players in the instance.<br>
+	 * It checks if the player is online and belongs to the correct {@code Instance}.
+	 * @param world The current {@code Instance} context.
+	 * @param packet The {@code ServerPacket} to be sent to the players.
+	 */
+	protected void broadCastPacket(Instance world, ServerPacket packet)
 	{
 		for (Player player : world.getAllowed())
 		{
-			if ((player != null) && player.isOnline() && (player.getInstanceId() == world.getInstanceId()))
+			if ((player != null) && player.isOnline() && (player.getInstanceId() == world.getId()))
 			{
 				player.sendPacket(packet);
 			}

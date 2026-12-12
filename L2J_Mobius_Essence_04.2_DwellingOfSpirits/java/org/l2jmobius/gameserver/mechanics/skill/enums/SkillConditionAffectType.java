@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the types of effects that can be applied to a skill condition.<br>
+ * This enum is used by {@code SkillCondition} to determine how specific mechanics influence skills.
  * @author Sdw, Mobius
  */
 public enum SkillConditionAffectType

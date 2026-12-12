@@ -26,11 +26,20 @@ import org.l2jmobius.gameserver.managers.SeedOfInfinityManager;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
+/**
+ * This class defines the AI behavior for the {@code AbyssGaze} NPC.<br>
+ * It handles specific interactions and logic for this entity within the Gracia area.
+ */
 public class AbyssGaze extends Script
 {
 	// NPC
 	private static final int ABYSS_GATEKEEPER = 32539;
 	
+	/**
+	 * Initializes the {@code AbyssGaze} script.<br>
+	 * Registers the NPC IDs for starting and talking events.<br>
+	 * This sets up the required interactions for the gatekeeper.
+	 */
 	public AbyssGaze()
 	{
 		addStartNpc(ABYSS_GATEKEEPER);
@@ -38,6 +47,14 @@ public class AbyssGaze extends Script
 		addTalkId(ABYSS_GATEKEEPER);
 	}
 	
+	/**
+	 * Handles specific events for the {@code AbyssGaze} script.<br>
+	 * It determines which HTML text to display based on the current quest state and game stage.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to be displayed or {@code null} if no response is needed.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -50,11 +67,12 @@ public class AbyssGaze extends Script
 		
 		if (event.equals("request_permission"))
 		{
-			if ((SeedOfInfinityManager.getCurrentStage() == 2) || (SeedOfInfinityManager.getCurrentStage() == 5))
+			final int currentStage = SeedOfInfinityManager.getCurrentStage();
+			if ((currentStage == 2) || (currentStage == 5))
 			{
 				htmltext = "32539-2.htm";
 			}
-			else if ((SeedOfInfinityManager.getCurrentStage() == 3) && SeedOfInfinityManager.isSeedOpen())
+			else if ((currentStage == 3) && SeedOfInfinityManager.isSeedOpen())
 			{
 				htmltext = "32539-3.htm";
 			}
@@ -71,6 +89,14 @@ public class AbyssGaze extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has a quest state and creates one if it is {@code null}.<br>
+	 * This method returns the filename of the dialogue to display.
+	 * @param npc The {@code Npc} entity that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to show.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

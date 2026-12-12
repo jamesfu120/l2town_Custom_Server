@@ -258,6 +258,13 @@
 		<current enchant="8" chance="15" />
 		<current enchant="9" chance="7" />
 	</enchantRateGroup>
+	<enchantRateGroup name="HEAVENLY_CLOAK"> <!-- Heavenly Cloak -->
+		<current enchant="0" chance="50" />
+		<current enchant="1" chance="40" />
+		<current enchant="2" chance="30" />
+		<current enchant="3" chance="20" />
+		<current enchant="4" chance="10" />
+	</enchantRateGroup>
 	<enchantRateGroup name="CLAN_CLOAK"> <!-- Clan Cloak -->
 		<current enchant="0" chance="85" />
 		<current enchant="1" chance="80" />
@@ -291,6 +298,10 @@
 		<current enchant="7" chance="18" />
 		<current enchant="8" chance="14" />
 		<current enchant="9" chance="8" />
+	</enchantRateGroup>
+	<enchantRateGroup name="TRAN_STONE"> <!-- Transcendent -->
+		<current enchant="8" chance="1.5" />
+		<current enchant="9" chance="0.75" />
 	</enchantRateGroup>
 	<!-- Default scrolls enchanting route line -->
 	<enchantScrollGroup id="0">
@@ -366,6 +377,9 @@
 		<enchantRate group="CLOAK_PROTECTION">
 			<item itemId="93301" /> <!-- Cloak of Protection -->
 		</enchantRate>
+		<enchantRate group="HEAVENLY_CLOAK">
+			<item itemId="97452" /> <!-- Heavenly Cloak - Sealed -->
+		</enchantRate>
 		<enchantRate group="CLAN_CLOAK">
 			<item itemId="95636" /> <!-- Clan Cloak -->
 		</enchantRate>
@@ -433,6 +447,30 @@
 			<item itemId="94643" /> <!-- Pet Ring -->
 			<item itemId="98991" /> <!-- Pet Earring -->
 			<item itemId="98992" /> <!-- Pet Ring -->
+		</enchantRate>
+	</enchantScrollGroup>
+	<enchantScrollGroup id="4">
+		<enchantRate group="TRAN_STONE">
+			<item itemId="94166" /> <!-- Circlet of Hero - Sealed -->
+			<item itemId="98205" /> <!-- Blessed Circlet of Hero - Sealed -->
+			<item itemId="97259" /> <!-- Piercing Mask - Sealed -->
+			<item itemId="93301" /> <!-- Cloak of Protection - Sealed -->
+			<item itemId="91862" /> <!-- Dragon Belt - Sealed -->
+			<item itemId="94621" /> <!-- Blessed Dragon Belt - Sealed -->
+			<item itemId="93128" /> <!-- Agathion Ignis - Sealed -->
+			<item itemId="93129" /> <!-- Agathion Nebula - Sealed -->
+			<item itemId="93130" /> <!-- Agathion Procella - Sealed -->
+			<item itemId="93131" /> <!-- Agathion Petram - Sealed -->
+			<item itemId="93132" /> <!-- Agathion Joy - Sealed -->
+			<item itemId="91745" /> <!-- Talisman of Aden - Sealed -->
+			<item itemId="98709" /> <!-- Blessed Talisman of Aden - Sealed -->
+			<item itemId="92403" /> <!-- Talisman of Speed - Sealed -->
+			<item itemId="97558" /> <!-- Blessed Talisman of Speed - Sealed -->
+			<item itemId="91061" /> <!-- Talisman of Authority - Sealed -->
+			<item itemId="98610" /> <!-- Blessed Talisman of Authority - Sealed -->
+			<item itemId="92018" /> <!-- Talisman of Eva - Sealed -->
+			<item itemId="97559" /> <!-- Blessed Talisman of Eva - Sealed -->
+			<item itemId="98235" /> <!-- Agathion Dragon Egg - Sealed -->
 		</enchantRate>
 	</enchantScrollGroup>
 </list>

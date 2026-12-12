@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * An effect that sets the current cp to the given amount.
+ * This effect sets the current {@code cp} of a creature to a specific value.<br>
+ * It is used to override the existing {@code cp} amount with a new given value.
  * @author QuangNguyen
  */
 public class SetCp extends AbstractEffect
@@ -36,18 +37,37 @@ public class SetCp extends AbstractEffect
 	private final double _amount;
 	private final StatModifierType _mode;
 	
+	/**
+	 * Creates a new {@code SetCp} effect.<br>
+	 * This constructor initializes the amount and mode from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public SetCp(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect to a target creature immediately.<br>
+	 * This method checks if the target is alive and not a door before applying changes.<br>
+	 * It calculates the new CP based on the mode and amount defined in the effect.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -57,7 +77,8 @@ public class SetCp extends AbstractEffect
 		}
 		
 		final boolean full = (_mode == StatModifierType.PER) && (_amount == 100.0);
-		final double amount = full ? effected.getMaxCp() : (_mode == StatModifierType.PER) ? ((effected.getMaxCp() * _amount) / 100.0) : _amount;
+		final int maxCp = effected.getMaxCp();
+		final double amount = full ? maxCp : (_mode == StatModifierType.PER) ? ((maxCp * _amount) / 100.0) : _amount;
 		effected.setCurrentCp(amount);
 	}
 }

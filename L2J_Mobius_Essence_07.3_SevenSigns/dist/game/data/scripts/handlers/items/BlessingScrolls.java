@@ -28,8 +28,22 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.blessing.ExOpenBlessOptionScroll;
 
+/**
+ * Handles the logic for blessing scrolls used by players.<br>
+ * This class processes {@code BlessingItemRequest} actions to apply blessings to equipment.<br>
+ * It manages interactions between {@code Item} instances and {@code Player} entities.
+ */
 public class BlessingScrolls implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a blessing scroll.<br>
+	 * It checks if the user is a {@code Player} and not currently busy.<br>
+	 * If successful, it initiates a new blessing request.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the action was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -51,8 +65,9 @@ public class BlessingScrolls implements IItemHandler
 			return false;
 		}
 		
-		player.addRequest(new BlessingItemRequest(player, item.getId()));
-		player.sendPacket(new ExOpenBlessOptionScroll(item.getId()));
+		final int itemId = item.getId();
+		player.addRequest(new BlessingItemRequest(player, itemId));
+		player.sendPacket(new ExOpenBlessOptionScroll(itemId));
 		return true;
 	}
 }

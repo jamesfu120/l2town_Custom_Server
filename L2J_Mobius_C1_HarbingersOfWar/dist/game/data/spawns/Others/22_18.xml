@@ -1,11 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="quest_030919_22_18_001">
+		<territories>
+			<territory name="quest_030919_22_18_001" minZ="-3692" maxZ="-3492">
+				<node x="69732" y="13420" />
+				<node x="69580" y="10224" />
+				<node x="70808" y="10964" />
+				<node x="70736" y="13716" />
+			</territory>
+		</territories>
+		<npc id="27096" count="3" respawnTime="180sec" /> <!-- Singing Flower Nightmare -->
+	</spawn>
+	<spawn name="quest_030919_22_18_002">
+		<territories>
+			<territory name="quest_030919_22_18_002" minZ="-5348" maxZ="-5048">
+				<node x="79892" y="15052" />
+				<node x="82008" y="15024" />
+				<node x="84252" y="20204" />
+				<node x="82604" y="22312" />
+				<node x="80436" y="20496" />
+				<node x="79172" y="18188" />
+			</territory>
+		</territories>
+		<npc id="27098" count="4" respawnTime="180sec" /> <!-- Ghost Fire -->
+	</spawn>
+	<spawn name="quest_030919_22_18_003">
+		<territories>
+			<territory name="quest_030919_22_18_003" minZ="-5396" maxZ="-5096">
+				<node x="88572" y="15016" />
+				<node x="91048" y="15508" />
+				<node x="89376" y="20648" />
+				<node x="86664" y="22120" />
+				<node x="86512" y="20164" />
+			</territory>
+		</territories>
+		<npc id="27098" count="4" respawnTime="180sec" /> <!-- Ghost Fire -->
+	</spawn>
 	<spawn name="22_18">
-		<npc id="27096" x="69580" y="10394" z="-3692" heading="0" respawnDelay="180" /> <!-- Singing Flower Nightmare -->
-		<npc id="27096" x="69781" y="10394" z="-3692" heading="0" respawnDelay="180" /> <!-- Singing Flower Nightmare -->
-		<npc id="27096" x="69883" y="10928" z="-3692" heading="0" respawnDelay="180" /> <!-- Singing Flower Nightmare -->
-		<npc id="30738" x="69836" y="18108" z="-3664" heading="0" respawnDelay="60" /> <!-- Matild -->
-		<npc id="30757" x="95348" y="22298" z="-2882" heading="0" respawnDelay="60" /> <!-- Statue Of Offering -->
-		<npc id="30759" x="95359" y="22208" z="-2879" heading="4096" respawnDelay="60" /> <!-- Kalis -->
+		<npc id="30738" x="69836" y="18108" z="-3664" heading="0" respawnTime="60sec" /> <!-- Matild -->
+		<npc id="30757" x="95348" y="22298" z="-2882" heading="0" respawnTime="60sec" /> <!-- Statue Of Offering -->
+		<npc id="30759" x="95359" y="22208" z="-2879" heading="4096" respawnTime="60sec" /> <!-- Kalis -->
 	</spawn>
 </list>

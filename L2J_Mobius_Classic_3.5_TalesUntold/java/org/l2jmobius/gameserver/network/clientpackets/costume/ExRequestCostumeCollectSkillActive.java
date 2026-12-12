@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.costume.ExCostumeCollectionSkillActive;
 
 /**
+ * Handles the client request to activate a skill from the costume collection.<br>
+ * This packet triggers the activation logic for specific costumes owned by the {@code Player}.
  * @author GolbergSoft
  */
 public class ExRequestCostumeCollectSkillActive extends ClientPacket
@@ -59,6 +61,14 @@ public class ExRequestCostumeCollectSkillActive extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Activates a specific costume collection for the player.<br>
+	 * Checks if the player owns all required costumes and handles cooldowns.<br>
+	 * Updates the active collection and grants the associated skill.
+	 * @param player The {@code Player} attempting to activate the collection.
+	 * @param collectionId The unique identifier of the {@code CostumeCollection}.
+	 * @return {@code true} if the activation was successful, {@code false} otherwise.
+	 */
 	public boolean clickActivateCollection(Player player, int collectionId)
 	{
 		final CostumeCollectionData activeCollection = player.getActiveCostumeCollection();

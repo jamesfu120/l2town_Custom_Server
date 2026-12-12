@@ -74,6 +74,11 @@ public class Q00150_ExtremeChallengePrimalMotherResurrected extends Quest
 			}
 			case "33293-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -82,7 +87,7 @@ public class Q00150_ExtremeChallengePrimalMotherResurrected extends Quest
 			{
 				if (qs.isCond(2) && (getQuestItemsCount(player, SHILENS_MARK) >= 1))
 				{
-					takeItems(player, SHILENS_MARK, 1);
+					takeItems(player, SHILENS_MARK, -1);
 					giveItems(player, BOTTLE_OF_ISTHINAS_SOUL, 1);
 					qs.exitQuest(false, true);
 				}

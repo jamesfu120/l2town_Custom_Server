@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Castle Ambassador AI.
+ * This class handles the artificial intelligence for the {@code CastleAmbassador} NPC.<br>
+ * It manages the behavior and logic of ambassadors during siege events.
  * @author St3eT
  */
 public class CastleAmbassador extends Script
@@ -46,6 +47,10 @@ public class CastleAmbassador extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code CastleAmbassador} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private CastleAmbassador()
 	{
 		addStartNpc(CASTLE_AMBASSADOR);
@@ -55,6 +60,15 @@ public class CastleAmbassador extends Script
 		addSpawnId(CASTLE_AMBASSADOR);
 	}
 	
+	/**
+	 * Handles specific events for the Castle Ambassador NPC.<br>
+	 * This method updates the fort state and manages quest timers based on player actions.<br>
+	 * It returns the name of the HTML file to display to the player.
+	 * @param event The type of event that occurred, such as "signed", "rejected".
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} who interacted with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,8 +84,7 @@ public class CastleAmbassador extends Script
 					if (fortresss.getFortState() == 0)
 					{
 						fortresss.setFortState(2, fortresss.getCastleIdByAmbassador(npc.getId()));
-						cancelQuestTimer("DESPAWN", npc, null);
-						startQuestTimer("DESPAWN", 3000, npc, null);
+						startScriptTimer("DESPAWN", 3000, npc);
 						htmltext = "ambassador-05.html";
 					}
 					else if (fortresss.getFortState() == 1)
@@ -85,26 +98,13 @@ public class CastleAmbassador extends Script
 					if (fortresss.getFortState() == 0)
 					{
 						fortresss.setFortState(1, fortresss.getCastleIdByAmbassador(npc.getId()));
-						cancelQuestTimer("DESPAWN", npc, null);
-						startQuestTimer("DESPAWN", 3000, npc, null);
+						startScriptTimer("DESPAWN", 3000, npc);
 						htmltext = "ambassador-02.html";
 					}
 					else if (fortresss.getFortState() == 2)
 					{
 						htmltext = "ambassador-02.html";
 					}
-					break;
-				}
-				case "DESPAWN":
-				{
-					if (fortresss.getFortState() == 0)
-					{
-						fortresss.setFortState(1, fortresss.getCastleIdByAmbassador(npc.getId()));
-					}
-					
-					cancelQuestTimer("DESPAWN", npc, null);
-					npc.broadcastEvent("DESPAWN", 1000, null);
-					npc.deleteMe();
 					break;
 				}
 			}
@@ -118,9 +118,49 @@ public class CastleAmbassador extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timer events for the Castle Ambassador NPC.<br>
+	 * This method updates the fort state and despawns the ambassador when its timer expires.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} who interacted with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (npc != null)
+		{
+			final Fort fortresss = npc.getFort();
+			switch (event)
+			{
+				case "DESPAWN":
+				{
+					if (fortresss.getFortState() == 0)
+					{
+						fortresss.setFortState(1, fortresss.getCastleIdByAmbassador(npc.getId()));
+					}
+					
+					cancelScriptTimer("DESPAWN", npc);
+					npc.broadcastEvent("DESPAWN", 1000, null);
+					npc.deleteMe();
+					break;
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Handles events received between two {@code Npc} entities.<br>
+	 * This method checks if the event is a {@code DESPAWN} and deletes the receiver if it exists.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} that received the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the base {@code onEventReceived} method.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -132,6 +172,14 @@ public class CastleAmbassador extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * Handles the initial interaction between a player and an ambassador.<br>
+	 * It determines which HTML file to display based on clan ownership.<br>
+	 * The result is formatted with the specific castle name.
+	 * @param npc The {@code Npc} instance of the ambassador.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The formatted HTML string to be displayed to the player.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -155,6 +203,13 @@ public class CastleAmbassador extends Script
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It checks if the {@code Npc} belongs to a valid castle and fort.<br>
+	 * If the requirements are not met, the {@code Npc} will be deleted.<br>
+	 * Otherwise, it starts a despawn timer for the entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -166,10 +221,15 @@ public class CastleAmbassador extends Script
 		}
 		else
 		{
-			startQuestTimer("DESPAWN", 3600000, npc, null);
+			startScriptTimer("DESPAWN", 3600000, npc);
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CastleAmbassador} class.<br>
+	 * It initializes a new instance of the script to start the application.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleAmbassador();

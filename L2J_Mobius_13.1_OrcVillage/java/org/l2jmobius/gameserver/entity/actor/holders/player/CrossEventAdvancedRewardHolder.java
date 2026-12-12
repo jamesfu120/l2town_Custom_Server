@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
+ * This class manages advanced rewards for players participating in cross-server events.<br>
+ * It stores specific data required to process these rewards within the {@code CrossEventAdvancedRewardHolder} context.
  * @author Smoto
  */
 public class CrossEventAdvancedRewardHolder
@@ -29,6 +31,14 @@ public class CrossEventAdvancedRewardHolder
 	private final long _itemCount;
 	private final int _itemChance;
 	
+	/**
+	 * Creates a new instance of {@code CrossEventAdvancedRewardHolder}.<br>
+	 * This constructor initializes the reward data for an event.<br>
+	 * It converts the chance value into a scaled integer format.
+	 * @param itemId The unique identifier for the item to be rewarded.
+	 * @param itemCount The total number of items to give to the player.
+	 * @param itemChance The probability of receiving the item as a double between 0.0 and 1.0.
+	 */
 	public CrossEventAdvancedRewardHolder(int itemId, int itemCount, double itemChance)
 	{
 		_itemId = itemId;
@@ -36,16 +46,31 @@ public class CrossEventAdvancedRewardHolder
 		_itemChance = (int) (itemChance * 1000);
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the reward item.<br>
+	 * This value corresponds to the {@code itemId} provided during initialization.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the total number of items for this reward.<br>
+	 * This value is stored in the {@code _itemCount} field.
+	 * @return The count of items as a {@code long}.
+	 */
 	public long getCount()
 	{
 		return _itemCount;
 	}
 	
+	/**
+	 * Retrieves the chance for a specific reward.<br>
+	 * This value is used to determine if an item is granted.
+	 * @return The chance as an {@code int}.
+	 */
 	public int getChance()
 	{
 		return _itemChance;

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00141_ShadowFoxPart3;
 
@@ -32,7 +36,7 @@ import quests.Q00998_FallenAngelSelect.Q00998_FallenAngelSelect;
 
 /**
  * Shadow Fox - 3 (141)
- * @author Nono
+ * @author Nonom, Mobius
  */
 public class Q00141_ShadowFoxPart3 extends Quest
 {
@@ -74,7 +78,7 @@ public class Q00141_ShadowFoxPart3 extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30894-05.html":
@@ -88,78 +92,72 @@ public class Q00141_ShadowFoxPart3 extends Quest
 			case "30894-19.html":
 			case "30894-20.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30894-03.htm":
 			{
-				qs.startQuest();
+				final QuestState qst = player.getQuestState(Q00140_ShadowFoxPart2.class.getSimpleName());
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL) && (qst != null) && qst.isCompleted())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-06.html":
 			{
-				qs.setCond(2, true);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-15.html":
 			{
-				qs.set("talk", "2");
+				if (qs.isCond(3))
+				{
+					qs.set("talk", "2");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-18.html":
 			{
-				qs.setCond(4, true);
-				qs.unset("talk");
+				if (qs.isCond(3))
+				{
+					qs.setCond(4, true);
+					qs.unset("talk");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-21.html":
 			{
-				giveAdena(player, 88888, true);
-				if (player.getLevel() <= MAX_REWARD_LEVEL)
+				if (qs.isCond(4))
 				{
-					addExpAndSp(player, 278005, 17058);
+					giveAdena(player, 88888, true);
+					if (player.getLevel() <= MAX_REWARD_LEVEL)
+					{
+						addExpAndSp(player, 278005, 17058);
+					}
+					
+					qs.exitQuest(false, true);
+					
+					final Quest q = ScriptManager.getInstance().getScript(Q00998_FallenAngelSelect.class.getSimpleName());
+					if (q != null)
+					{
+						q.newQuestState(player).setState(State.STARTED);
+					}
+					
+					htmltext = event;
 				}
-				
-				qs.exitQuest(false, true);
-				
-				final Quest q = ScriptManager.getInstance().getScript(Q00998_FallenAngelSelect.class.getSimpleName());
-				if (q != null)
-				{
-					q.newQuestState(player).setState(State.STARTED);
-				}
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player member = getRandomPartyMember(player, 2);
-		if (member == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(member, false);
-		if (getRandom(100) < MOBS.get(npc.getId()))
-		{
-			giveItems(member, PREDECESSORS_REPORT, 1);
-			if (getQuestItemsCount(member, PREDECESSORS_REPORT) >= REPORT_COUNT)
-			{
-				qs.setCond(3, true);
-			}
-			else
-			{
-				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -191,11 +189,12 @@ public class Q00141_ShadowFoxPart3 extends Quest
 					}
 					case 3:
 					{
-						if (qs.getInt("talk") == 1)
+						final int talk = qs.getInt("talk");
+						if (talk == 1)
 						{
 							htmltext = "30894-09.html";
 						}
-						else if (qs.getInt("talk") == 2)
+						else if (talk == 2)
 						{
 							htmltext = "30894-16.html";
 						}
@@ -223,5 +222,28 @@ public class Q00141_ShadowFoxPart3 extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 2);
+		if (member == null)
+		{
+			return;
+		}
+		
+		if (getRandom(100) < MOBS.get(npc.getId()))
+		{
+			giveItems(member, PREDECESSORS_REPORT, 1);
+			if (getQuestItemsCount(member, PREDECESSORS_REPORT) >= REPORT_COUNT)
+			{
+				getQuestState(member, false).setCond(3, true);
+			}
+			else
+			{
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
 	}
 }

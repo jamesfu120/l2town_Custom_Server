@@ -25,17 +25,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * TODO: Valakas affect scope implementation.
+ * This class handles the effect scope for the {@code Valakas} skill.<br>
+ * It determines which targets are affected by the skill based on its specific mechanics.
  * @author Nik
  */
 public class ValakasScope implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all objects affected by a specific skill.<br>
+	 * This method applies an action to each target within the scope.
+	 * @param creature The {@code Creature} who cast the skill.
+	 * @param target The primary {@code WorldObject} targeted by the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
 		// TODO Unknown affect scope.
 	}
 	
+	/**
+	 * Returns the specific scope type for this handler.<br>
+	 * This identifies how the effect is applied to targets.
+	 * @return The {@code AffectScope} enum value representing the Valakas scope.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

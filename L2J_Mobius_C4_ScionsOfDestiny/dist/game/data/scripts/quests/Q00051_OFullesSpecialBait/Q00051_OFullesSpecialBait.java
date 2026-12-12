@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * O'Fulle's Special Bait (51)
+ */
 public class Q00051_OFullesSpecialBait extends Quest
 {
 	// Item
@@ -54,11 +57,11 @@ public class Q00051_OFullesSpecialBait extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31572-03.htm"))
+		if (event.equals("31572-03.htm") && st.isCreated() && (player.getLevel() >= 36))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31572-07.htm"))
+		else if (event.equals("31572-07.htm") && st.isCond(2) && hasQuestItems(player, LOST_BAIT))
 		{
 			htmltext = "31572-06.htm";
 			takeItems(player, LOST_BAIT, -1);
@@ -84,7 +87,7 @@ public class Q00051_OFullesSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (getQuestItemsCount(player, LOST_BAIT) == 100) ? "31572-04.htm" : "31572-05.htm";
+				htmltext = (getQuestItemsCount(player, LOST_BAIT) >= 100) ? "31572-04.htm" : "31572-05.htm";
 				break;
 			}
 			case State.COMPLETED:

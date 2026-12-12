@@ -1,5 +1,1007 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_01" minZ="-3544" maxZ="-3144">
+				<node x="-89501" y="107483" />
+				<node x="-89136" y="107652" />
+				<node x="-89039" y="108057" />
+				<node x="-89182" y="108390" />
+				<node x="-89468" y="108447" />
+				<node x="-89837" y="108368" />
+				<node x="-89983" y="107977" />
+				<node x="-89884" y="107614" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_02" minZ="-3416" maxZ="-3016">
+				<node x="-88725" y="108958" />
+				<node x="-88360" y="109127" />
+				<node x="-88264" y="109532" />
+				<node x="-88406" y="109865" />
+				<node x="-88693" y="109922" />
+				<node x="-89061" y="109843" />
+				<node x="-89208" y="109453" />
+				<node x="-89109" y="109090" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_04" minZ="-3523" maxZ="-3123">
+				<node x="-89526" y="111909" />
+				<node x="-89161" y="112078" />
+				<node x="-89065" y="112483" />
+				<node x="-89207" y="112816" />
+				<node x="-89494" y="112873" />
+				<node x="-89862" y="112794" />
+				<node x="-90009" y="112404" />
+				<node x="-89910" y="112041" />
+			</territory>
+		</territories>
+		<npc id="24403" count="5" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_05" minZ="-3477" maxZ="-3077">
+				<node x="-89041" y="110504" />
+				<node x="-88676" y="110673" />
+				<node x="-88579" y="111078" />
+				<node x="-88722" y="111411" />
+				<node x="-89008" y="111468" />
+				<node x="-89377" y="111388" />
+				<node x="-89523" y="110998" />
+				<node x="-89424" y="110635" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_06" minZ="-3049" maxZ="-2449">
+				<node x="-87320" y="111384" />
+				<node x="-86955" y="111553" />
+				<node x="-86859" y="111958" />
+				<node x="-87002" y="112291" />
+				<node x="-87288" y="112348" />
+				<node x="-87657" y="112269" />
+				<node x="-87803" y="111879" />
+				<node x="-87704" y="111515" />
+			</territory>
+		</territories>
+		<npc id="24403" count="1" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_07" minZ="-3391" maxZ="-2791">
+				<node x="-87748" y="113029" />
+				<node x="-87383" y="113198" />
+				<node x="-87287" y="113603" />
+				<node x="-87430" y="113936" />
+				<node x="-87716" y="113993" />
+				<node x="-88085" y="113914" />
+				<node x="-88231" y="113523" />
+				<node x="-88132" y="113160" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_08" minZ="-3111" maxZ="-2511">
+				<node x="-86395" y="112891" />
+				<node x="-86030" y="113060" />
+				<node x="-85933" y="113465" />
+				<node x="-86076" y="113798" />
+				<node x="-86362" y="113855" />
+				<node x="-86731" y="113776" />
+				<node x="-86877" y="113386" />
+				<node x="-86778" y="113023" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_09" minZ="-3501" maxZ="-2901">
+				<node x="-88504" y="114033" />
+				<node x="-88139" y="114202" />
+				<node x="-88042" y="114607" />
+				<node x="-88185" y="114940" />
+				<node x="-88471" y="114997" />
+				<node x="-88840" y="114918" />
+				<node x="-88986" y="114528" />
+				<node x="-88887" y="114165" />
+			</territory>
+		</territories>
+		<npc id="24403" count="1" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_10" minZ="-3616" maxZ="-3016">
+				<node x="-89745" y="113424" />
+				<node x="-89380" y="113592" />
+				<node x="-89283" y="113998" />
+				<node x="-89426" y="114330" />
+				<node x="-89712" y="114387" />
+				<node x="-90081" y="114308" />
+				<node x="-90228" y="113918" />
+				<node x="-90128" y="113555" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_11" minZ="-3887" maxZ="-3287">
+				<node x="-91496" y="109603" />
+				<node x="-91131" y="109772" />
+				<node x="-91035" y="110177" />
+				<node x="-91177" y="110510" />
+				<node x="-91464" y="110567" />
+				<node x="-91832" y="110488" />
+				<node x="-91979" y="110098" />
+				<node x="-91880" y="109734" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_12" minZ="-3546" maxZ="-2946">
+				<node x="-90483" y="110981" />
+				<node x="-90118" y="111150" />
+				<node x="-90022" y="111555" />
+				<node x="-90164" y="111888" />
+				<node x="-90451" y="111945" />
+				<node x="-90819" y="111866" />
+				<node x="-90966" y="111476" />
+				<node x="-90867" y="111113" />
+			</territory>
+		</territories>
+		<npc id="24403" count="6" respawnTime="3sec" chaseRange="1500" /> <!-- Turek War Hound -->
+		<npc id="24404" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_16" minZ="-3672" maxZ="-3272">
+				<node x="-93469" y="117456" />
+				<node x="-93409" y="117736" />
+				<node x="-93614" y="117723" />
+				<node x="-93727" y="117848" />
+				<node x="-93838" y="117878" />
+				<node x="-93946" y="117842" />
+				<node x="-94076" y="117744" />
+				<node x="-94210" y="117945" />
+				<node x="-94325" y="117699" />
+				<node x="-94225" y="117467" />
+				<node x="-94036" y="117305" />
+				<node x="-93704" y="117304" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_17" minZ="-3533" maxZ="-3133">
+				<node x="-93344" y="118865" />
+				<node x="-92979" y="119034" />
+				<node x="-92882" y="119439" />
+				<node x="-93025" y="119772" />
+				<node x="-93311" y="119829" />
+				<node x="-93680" y="119750" />
+				<node x="-93826" y="119360" />
+				<node x="-93727" y="118996" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_18" minZ="-3536" maxZ="-3136">
+				<node x="-92035" y="118933" />
+				<node x="-91713" y="119040" />
+				<node x="-91650" y="119328" />
+				<node x="-91743" y="119556" />
+				<node x="-91968" y="119656" />
+				<node x="-92191" y="119635" />
+				<node x="-92383" y="119395" />
+				<node x="-92347" y="119070" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_19" minZ="-3545" maxZ="-3145">
+				<node x="-92090" y="116842" />
+				<node x="-91725" y="117010" />
+				<node x="-91628" y="117416" />
+				<node x="-91771" y="117748" />
+				<node x="-92057" y="117805" />
+				<node x="-92426" y="117726" />
+				<node x="-92573" y="117336" />
+				<node x="-92474" y="116973" />
+			</territory>
+		</territories>
+		<npc id="24405" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_22" minZ="-3680" maxZ="-3280">
+				<node x="-93166" y="115960" />
+				<node x="-92801" y="116129" />
+				<node x="-92705" y="116534" />
+				<node x="-92848" y="116867" />
+				<node x="-93134" y="116924" />
+				<node x="-93502" y="116845" />
+				<node x="-93649" y="116455" />
+				<node x="-93550" y="116092" />
+			</territory>
+		</territories>
+		<npc id="24405" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_23" minZ="-3648" maxZ="-3248">
+				<node x="-95189" y="117099" />
+				<node x="-94824" y="117267" />
+				<node x="-94727" y="117673" />
+				<node x="-94870" y="118006" />
+				<node x="-95156" y="118062" />
+				<node x="-95525" y="117983" />
+				<node x="-95672" y="117593" />
+				<node x="-95573" y="117230" />
+			</territory>
+		</territories>
+		<npc id="24405" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_24" minZ="-3473" maxZ="-3073">
+				<node x="-93708" y="114399" />
+				<node x="-93343" y="114568" />
+				<node x="-93246" y="114973" />
+				<node x="-93389" y="115306" />
+				<node x="-93675" y="115363" />
+				<node x="-94044" y="115283" />
+				<node x="-94190" y="114893" />
+				<node x="-94091" y="114530" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="5" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_25" minZ="-3607" maxZ="-3207">
+				<node x="-92302" y="115076" />
+				<node x="-91937" y="115245" />
+				<node x="-91840" y="115650" />
+				<node x="-91983" y="115983" />
+				<node x="-92269" y="116040" />
+				<node x="-92638" y="115961" />
+				<node x="-92784" y="115570" />
+				<node x="-92685" y="115207" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_26" minZ="-3609" maxZ="-3209">
+				<node x="-90998" y="115843" />
+				<node x="-90633" y="116012" />
+				<node x="-90536" y="116417" />
+				<node x="-90679" y="116750" />
+				<node x="-90965" y="116807" />
+				<node x="-91334" y="116728" />
+				<node x="-91481" y="116338" />
+				<node x="-91382" y="115974" />
+			</territory>
+		</territories>
+		<npc id="24405" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_27" minZ="-3602" maxZ="-3202">
+				<node x="-90712" y="114270" />
+				<node x="-90685" y="114673" />
+				<node x="-90697" y="114989" />
+				<node x="-90688" y="115552" />
+				<node x="-91011" y="115631" />
+				<node x="-91361" y="115536" />
+				<node x="-91382" y="114803" />
+				<node x="-91357" y="114270" />
+			</territory>
+		</territories>
+		<npc id="24405" count="7" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
+		<npc id="24406" count="8" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_31" minZ="-3730" maxZ="-3330">
+				<node x="-92840" y="113051" />
+				<node x="-92475" y="113220" />
+				<node x="-92378" y="113625" />
+				<node x="-92521" y="113958" />
+				<node x="-92807" y="114015" />
+				<node x="-93176" y="113936" />
+				<node x="-93323" y="113546" />
+				<node x="-93224" y="113182" />
+			</territory>
+		</territories>
+		<npc id="24407" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_32" minZ="-3607" maxZ="-3107">
+				<node x="-95089" y="113893" />
+				<node x="-94724" y="114062" />
+				<node x="-94628" y="114467" />
+				<node x="-94771" y="114800" />
+				<node x="-95057" y="114857" />
+				<node x="-95426" y="114778" />
+				<node x="-95572" y="114387" />
+				<node x="-95473" y="114024" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="5" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_33" minZ="-3795" maxZ="-3395">
+				<node x="-93148" y="112367" />
+				<node x="-93285" y="112743" />
+				<node x="-93067" y="112891" />
+				<node x="-93420" y="113222" />
+				<node x="-94015" y="113266" />
+				<node x="-94385" y="113124" />
+				<node x="-94306" y="112991" />
+				<node x="-94744" y="112530" />
+				<node x="-94693" y="112348" />
+				<node x="-94233" y="112441" />
+				<node x="-94247" y="112637" />
+				<node x="-93468" y="112439" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_34" minZ="-3740" maxZ="-3340">
+				<node x="-93704" y="111544" />
+				<node x="-93300" y="111784" />
+				<node x="-93085" y="112065" />
+				<node x="-93015" y="112283" />
+				<node x="-93495" y="112341" />
+				<node x="-94416" y="112307" />
+				<node x="-94745" y="112189" />
+				<node x="-94567" y="112016" />
+				<node x="-94489" y="111704" />
+				<node x="-94118" y="111538" />
+				<node x="-94089" y="111738" />
+				<node x="-93810" y="111769" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_35" minZ="-3623" maxZ="-3223">
+				<node x="-96999" y="113810" />
+				<node x="-96634" y="113979" />
+				<node x="-96538" y="114384" />
+				<node x="-96681" y="114717" />
+				<node x="-96967" y="114774" />
+				<node x="-97335" y="114694" />
+				<node x="-97482" y="114304" />
+				<node x="-97383" y="113941" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_36" minZ="-3704" maxZ="-3304">
+				<node x="-95639" y="111358" />
+				<node x="-95274" y="111527" />
+				<node x="-95177" y="111932" />
+				<node x="-95320" y="112265" />
+				<node x="-95606" y="112322" />
+				<node x="-95975" y="112242" />
+				<node x="-96121" y="111852" />
+				<node x="-96022" y="111489" />
+			</territory>
+		</territories>
+		<npc id="24408" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_37" minZ="-3735" maxZ="-3335">
+				<node x="-96469" y="112459" />
+				<node x="-96104" y="112628" />
+				<node x="-96007" y="113033" />
+				<node x="-96150" y="113366" />
+				<node x="-96436" y="113423" />
+				<node x="-96805" y="113344" />
+				<node x="-96951" y="112953" />
+				<node x="-96852" y="112590" />
+			</territory>
+		</territories>
+		<npc id="24407" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="5" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_39" minZ="-3843" maxZ="-3443">
+				<node x="-92772" y="110531" />
+				<node x="-92407" y="110699" />
+				<node x="-92311" y="111105" />
+				<node x="-92454" y="111438" />
+				<node x="-92740" y="111494" />
+				<node x="-93109" y="111415" />
+				<node x="-93255" y="111025" />
+				<node x="-93156" y="110662" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_40" minZ="-3796" maxZ="-3396">
+				<node x="-92035" y="111609" />
+				<node x="-91670" y="111778" />
+				<node x="-91574" y="112183" />
+				<node x="-91717" y="112516" />
+				<node x="-92003" y="112573" />
+				<node x="-92372" y="112494" />
+				<node x="-92518" y="112104" />
+				<node x="-92419" y="111741" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_41" minZ="-3782" maxZ="-3382">
+				<node x="-97152" y="110115" />
+				<node x="-96787" y="110284" />
+				<node x="-96690" y="110689" />
+				<node x="-96833" y="111022" />
+				<node x="-97119" y="111079" />
+				<node x="-97488" y="111000" />
+				<node x="-97635" y="110609" />
+				<node x="-97536" y="110246" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_42" minZ="-3441" maxZ="-3041">
+				<node x="-95981" y="114956" />
+				<node x="-95616" y="115124" />
+				<node x="-95519" y="115530" />
+				<node x="-95662" y="115862" />
+				<node x="-95948" y="115919" />
+				<node x="-96317" y="115840" />
+				<node x="-96463" y="115450" />
+				<node x="-96364" y="115087" />
+			</territory>
+		</territories>
+		<npc id="24407" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
+		<npc id="24408" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_46" minZ="-3921" maxZ="-3321">
+				<node x="-93454" y="107494" />
+				<node x="-93089" y="107663" />
+				<node x="-92992" y="108068" />
+				<node x="-93135" y="108401" />
+				<node x="-93422" y="108458" />
+				<node x="-93790" y="108379" />
+				<node x="-93937" y="107989" />
+				<node x="-93838" y="107626" />
+			</territory>
+		</territories>
+		<npc id="24409" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_47" minZ="-3889" maxZ="-3289">
+				<node x="-94986" y="108371" />
+				<node x="-94621" y="108540" />
+				<node x="-94525" y="108945" />
+				<node x="-94668" y="109278" />
+				<node x="-94954" y="109335" />
+				<node x="-95323" y="109256" />
+				<node x="-95469" y="108866" />
+				<node x="-95370" y="108502" />
+			</territory>
+		</territories>
+		<npc id="24409" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_48" minZ="-3935" maxZ="-3335">
+				<node x="-93528" y="108743" />
+				<node x="-93163" y="108911" />
+				<node x="-93067" y="109317" />
+				<node x="-93210" y="109649" />
+				<node x="-93496" y="109706" />
+				<node x="-93864" y="109627" />
+				<node x="-94011" y="109237" />
+				<node x="-93912" y="108874" />
+			</territory>
+		</territories>
+		<npc id="24409" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_49" minZ="-3930" maxZ="-3330">
+				<node x="-92294" y="108239" />
+				<node x="-91929" y="108408" />
+				<node x="-91833" y="108813" />
+				<node x="-91976" y="109146" />
+				<node x="-92262" y="109203" />
+				<node x="-92631" y="109124" />
+				<node x="-92777" y="108733" />
+				<node x="-92678" y="108370" />
+			</territory>
+		</territories>
+		<npc id="24409" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_50" minZ="-3928" maxZ="-3328">
+				<node x="-95140" y="106733" />
+				<node x="-94775" y="106902" />
+				<node x="-94679" y="107307" />
+				<node x="-94821" y="107640" />
+				<node x="-95108" y="107697" />
+				<node x="-95476" y="107618" />
+				<node x="-95623" y="107228" />
+				<node x="-95524" y="106865" />
+			</territory>
+		</territories>
+		<npc id="24409" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_52" minZ="-3915" maxZ="-3315">
+				<node x="-92269" y="106557" />
+				<node x="-91904" y="106725" />
+				<node x="-91807" y="107131" />
+				<node x="-91950" y="107463" />
+				<node x="-92236" y="107520" />
+				<node x="-92605" y="107441" />
+				<node x="-92751" y="107051" />
+				<node x="-92652" y="106688" />
+			</territory>
+		</territories>
+		<npc id="24409" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_54" minZ="-3541" maxZ="-2941">
+				<node x="-96993" y="107763" />
+				<node x="-96628" y="107931" />
+				<node x="-96531" y="108337" />
+				<node x="-96674" y="108669" />
+				<node x="-96960" y="108726" />
+				<node x="-97329" y="108647" />
+				<node x="-97475" y="108257" />
+				<node x="-97376" y="107894" />
+			</territory>
+		</territories>
+		<npc id="24409" count="10" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_55" minZ="-3470" maxZ="-2870">
+				<node x="-97248" y="106223" />
+				<node x="-96883" y="106392" />
+				<node x="-96786" y="106797" />
+				<node x="-96929" y="107130" />
+				<node x="-97215" y="107187" />
+				<node x="-97584" y="107108" />
+				<node x="-97731" y="106717" />
+				<node x="-97632" y="106354" />
+			</territory>
+		</territories>
+		<npc id="24409" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_56" minZ="-3608" maxZ="-3008">
+				<node x="-97060" y="104844" />
+				<node x="-96695" y="105013" />
+				<node x="-96599" y="105418" />
+				<node x="-96741" y="105751" />
+				<node x="-97028" y="105808" />
+				<node x="-97396" y="105729" />
+				<node x="-97543" y="105338" />
+				<node x="-97444" y="104975" />
+			</territory>
+		</territories>
+		<npc id="24409" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_57" minZ="-3502" maxZ="-2902">
+				<node x="-95307" y="104443" />
+				<node x="-94942" y="104612" />
+				<node x="-94845" y="105017" />
+				<node x="-94988" y="105350" />
+				<node x="-95274" y="105407" />
+				<node x="-95643" y="105328" />
+				<node x="-95790" y="104938" />
+				<node x="-95691" y="104575" />
+			</territory>
+		</territories>
+		<npc id="24409" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
+		<npc id="24410" count="5" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_61" minZ="-3626" maxZ="-3026">
+				<node x="-95124" y="101910" />
+				<node x="-94759" y="102079" />
+				<node x="-94662" y="102484" />
+				<node x="-94805" y="102817" />
+				<node x="-95091" y="102874" />
+				<node x="-95460" y="102795" />
+				<node x="-95607" y="102404" />
+				<node x="-95508" y="102041" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_62" minZ="-3604" maxZ="-3004">
+				<node x="-96437" y="102163" />
+				<node x="-96072" y="102331" />
+				<node x="-95976" y="102737" />
+				<node x="-96118" y="103069" />
+				<node x="-96405" y="103126" />
+				<node x="-96773" y="103047" />
+				<node x="-96920" y="102657" />
+				<node x="-96821" y="102294" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_64" minZ="-3577" maxZ="-2977">
+				<node x="-95059" y="100657" />
+				<node x="-94694" y="100826" />
+				<node x="-94598" y="101231" />
+				<node x="-94740" y="101564" />
+				<node x="-95027" y="101621" />
+				<node x="-95395" y="101542" />
+				<node x="-95542" y="101151" />
+				<node x="-95443" y="100788" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_65" minZ="-3605" maxZ="-3005">
+				<node x="-94240" y="99652" />
+				<node x="-93875" y="99820" />
+				<node x="-93779" y="100226" />
+				<node x="-93922" y="100559" />
+				<node x="-94208" y="100615" />
+				<node x="-94577" y="100536" />
+				<node x="-94723" y="100146" />
+				<node x="-94624" y="99783" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_66" minZ="-3702" maxZ="-3102">
+				<node x="-93792" y="100881" />
+				<node x="-93427" y="101050" />
+				<node x="-93331" y="101455" />
+				<node x="-93473" y="101788" />
+				<node x="-93760" y="101845" />
+				<node x="-94128" y="101766" />
+				<node x="-94275" y="101375" />
+				<node x="-94176" y="101012" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_67" minZ="-3637" maxZ="-3037">
+				<node x="-92853" y="101671" />
+				<node x="-92488" y="101840" />
+				<node x="-92392" y="102245" />
+				<node x="-92535" y="102578" />
+				<node x="-92821" y="102634" />
+				<node x="-93190" y="102555" />
+				<node x="-93336" y="102165" />
+				<node x="-93237" y="101802" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_68" minZ="-3676" maxZ="-3076">
+				<node x="-92075" y="100517" />
+				<node x="-91710" y="100686" />
+				<node x="-91613" y="101091" />
+				<node x="-91756" y="101424" />
+				<node x="-92042" y="101481" />
+				<node x="-92411" y="101401" />
+				<node x="-92557" y="101011" />
+				<node x="-92458" y="100648" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_69" minZ="-3616" maxZ="-3016">
+				<node x="-90525" y="99808" />
+				<node x="-90160" y="99976" />
+				<node x="-90063" y="100382" />
+				<node x="-90206" y="100714" />
+				<node x="-90492" y="100771" />
+				<node x="-90861" y="100692" />
+				<node x="-91007" y="100302" />
+				<node x="-90908" y="99939" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_70" minZ="-3671" maxZ="-3071">
+				<node x="-89239" y="99789" />
+				<node x="-88874" y="99958" />
+				<node x="-88777" y="100363" />
+				<node x="-88920" y="100696" />
+				<node x="-89206" y="100753" />
+				<node x="-89575" y="100674" />
+				<node x="-89722" y="100283" />
+				<node x="-89623" y="99920" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_71" minZ="-3639" maxZ="-3039">
+				<node x="-91577" y="101745" />
+				<node x="-91212" y="101913" />
+				<node x="-91116" y="102319" />
+				<node x="-91258" y="102651" />
+				<node x="-91545" y="102708" />
+				<node x="-91913" y="102629" />
+				<node x="-92060" y="102239" />
+				<node x="-91961" y="101876" />
+			</territory>
+		</territories>
+		<npc id="24411" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
+		<npc id="24412" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_76" minZ="-3575" maxZ="-2975">
+				<node x="-88676" y="101168" />
+				<node x="-88311" y="101337" />
+				<node x="-88214" y="101742" />
+				<node x="-88357" y="102075" />
+				<node x="-88643" y="102132" />
+				<node x="-89012" y="102053" />
+				<node x="-89159" y="101663" />
+				<node x="-89060" y="101300" />
+			</territory>
+		</territories>
+		<npc id="24413" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="2" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_77" minZ="-3543" maxZ="-2943">
+				<node x="-88269" y="102606" />
+				<node x="-87904" y="102775" />
+				<node x="-87807" y="103180" />
+				<node x="-87950" y="103513" />
+				<node x="-88236" y="103570" />
+				<node x="-88605" y="103491" />
+				<node x="-88752" y="103101" />
+				<node x="-88653" y="102738" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_78" minZ="-3392" maxZ="-2792">
+				<node x="-88466" y="104690" />
+				<node x="-88101" y="104859" />
+				<node x="-88005" y="105264" />
+				<node x="-88147" y="105597" />
+				<node x="-88434" y="105654" />
+				<node x="-88802" y="105575" />
+				<node x="-88949" y="105184" />
+				<node x="-88850" y="104821" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_79" minZ="-3533" maxZ="-2933">
+				<node x="-90354" y="102475" />
+				<node x="-89989" y="102644" />
+				<node x="-89893" y="103049" />
+				<node x="-90035" y="103382" />
+				<node x="-90322" y="103439" />
+				<node x="-90690" y="103360" />
+				<node x="-90837" y="102970" />
+				<node x="-90738" y="102607" />
+			</territory>
+		</territories>
+		<npc id="24413" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="1" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_80" minZ="-3546" maxZ="-2946">
+				<node x="-89498" y="103658" />
+				<node x="-89133" y="103826" />
+				<node x="-89037" y="104232" />
+				<node x="-89180" y="104564" />
+				<node x="-89466" y="104621" />
+				<node x="-89835" y="104542" />
+				<node x="-89981" y="104152" />
+				<node x="-89882" y="103789" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_81" minZ="-3498" maxZ="-2898">
+				<node x="-87342" y="104058" />
+				<node x="-86977" y="104227" />
+				<node x="-86881" y="104632" />
+				<node x="-87024" y="104965" />
+				<node x="-87310" y="105022" />
+				<node x="-87679" y="104943" />
+				<node x="-87825" y="104552" />
+				<node x="-87726" y="104189" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_83" minZ="-3612" maxZ="-3012">
+				<node x="-88212" y="106302" />
+				<node x="-87847" y="106471" />
+				<node x="-87751" y="106876" />
+				<node x="-87893" y="107209" />
+				<node x="-88180" y="107266" />
+				<node x="-88548" y="107187" />
+				<node x="-88695" y="106796" />
+				<node x="-88596" y="106433" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_85" minZ="-3512" maxZ="-2912">
+				<node x="-86415" y="108131" />
+				<node x="-86050" y="108300" />
+				<node x="-85953" y="108705" />
+				<node x="-86096" y="109038" />
+				<node x="-86383" y="109095" />
+				<node x="-86751" y="109015" />
+				<node x="-86898" y="108625" />
+				<node x="-86799" y="108262" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_86" minZ="-3518" maxZ="-2918">
+				<node x="-85318" y="108875" />
+				<node x="-84953" y="109044" />
+				<node x="-84857" y="109449" />
+				<node x="-84999" y="109782" />
+				<node x="-85286" y="109839" />
+				<node x="-85654" y="109760" />
+				<node x="-85801" y="109370" />
+				<node x="-85702" y="109006" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="3" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_87" minZ="-3674" maxZ="-3074">
+				<node x="-84671" y="107772" />
+				<node x="-84306" y="107940" />
+				<node x="-84210" y="108346" />
+				<node x="-84353" y="108679" />
+				<node x="-84639" y="108735" />
+				<node x="-85008" y="108656" />
+				<node x="-85154" y="108266" />
+				<node x="-85055" y="107903" />
+			</territory>
+		</territories>
+		<npc id="24413" count="6" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
+		<npc id="24414" count="4" respawnTime="3sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
+	</spawn>
 	<spawn name="OrcBarracks">
 		<group>
 			<npc id="30597" x="-85700" y="106591" z="-3552" heading="16384" respawnTime="60sec" /> <!-- Piotur -->
@@ -8,96 +1010,12 @@
 			<npc id="30674" x="-97611" y="106574" z="-3400" respawnTime="60sec" /> <!-- Daurin Hammercrush -->
 			<npc id="33966" x="-85002" y="106076" z="-3592" heading="20840" respawnTime="60sec" /> <!-- Vorbos - Smitten -->
 			<!-- NEW SPAWN MOBS: UPDATE PRELUDE OF WAR -->
-			<npc id="24413" x="-84557" y="108081" z="-3602" heading="400" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-84711" y="107978" z="-3597" heading="39311" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-84844" y="107904" z="-3582" heading="38953" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-84831" y="108006" z="-3579" heading="15061" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-84746" y="108064" z="-3586" heading="6245" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-84614" y="108164" z="-3592" heading="6762" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-84723" y="108210" z="-3576" heading="43284" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-84839" y="108103" z="-3575" heading="40539" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-84736" y="107880" z="-3594" heading="53665" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-84601" y="107907" z="-3607" heading="2058" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-85128" y="109168" z="-3438" heading="41285" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-85220" y="109034" z="-3445" heading="42576" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-85314" y="108904" z="-3446" heading="42717" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-85418" y="109017" z="-3443" heading="25124" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-85328" y="109117" z="-3442" heading="8740" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-85242" y="109225" z="-3434" heading="9369" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-85382" y="109265" z="-3434" heading="37604" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-85451" y="109113" z="-3443" heading="23493" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-85099" y="108948" z="-3464" heading="61011" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-85065" y="109070" z="-3451" heading="13549" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-86522" y="108674" z="-3455" heading="19210" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-86485" y="108574" z="-3455" heading="52848" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-86421" y="108420" z="-3455" heading="53429" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-86498" y="108416" z="-3455" heading="33309" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-86575" y="108560" z="-3458" heading="21505" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-86616" y="108621" z="-3455" heading="22517" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-86671" y="108459" z="-3455" heading="47997" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-86619" y="108432" z="-3455" heading="60540" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-86372" y="108596" z="-3455" heading="6113" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-86444" y="108705" z="-3458" heading="22472" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-88430" y="106474" z="-3498" heading="16383" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88351" y="106566" z="-3498" heading="8700" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88278" y="106667" z="-3499" heading="9137" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88240" y="106615" z="-3497" heading="55734" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88304" y="106505" z="-3496" heading="43655" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88372" y="106411" z="-3493" heading="42619" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-88181" y="106490" z="-3489" heading="5665" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88102" y="106634" z="-3499" heading="11964" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88397" y="106628" z="-3501" heading="32980" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88529" y="106562" z="-3507" heading="37545" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-88602" y="105556" z="-3317" heading="40127" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88807" y="105302" z="-3320" heading="41313" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88853" y="105097" z="-3317" heading="46849" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88692" y="104886" z="-3320" heading="55950" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88508" y="104752" z="-3317" heading="58970" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88235" y="104938" z="-3317" heading="12098" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-88053" y="105189" z="-3317" heading="11125" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88404" y="105538" z="-3318" heading="34366" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88889" y="105214" z="-3320" heading="48191" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88466" y="104719" z="-3319" heading="63798" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-89535" y="103960" z="-3441" heading="36695" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-89358" y="104037" z="-3432" heading="4251" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-89265" y="104066" z="-3428" heading="63125" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-89286" y="103962" z="-3434" heading="47073" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-89361" y="103913" z="-3438" heading="38804" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-89441" y="103874" z="-3440" heading="37499" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-89345" y="103742" z="-3442" heading="60226" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-89239" y="103793" z="-3441" heading="5740" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-89426" y="104156" z="-3433" heading="21345" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-89527" y="104049" z="-3441" heading="41260" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-88419" y="103368" z="-3405" heading="59202" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88498" y="103223" z="-3408" heading="44641" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88364" y="103170" z="-3408" heading="61607" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88414" y="103281" z="-3405" heading="20387" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88265" y="103209" z="-3408" heading="60840" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88260" y="103399" z="-3405" heading="17155" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-88133" y="103331" z="-3405" heading="60408" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88121" y="103112" z="-3408" heading="49511" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88370" y="103067" z="-3408" heading="34632" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88540" y="103175" z="-3408" heading="26864" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-87179" y="104319" z="-3347" heading="14653" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-87110" y="104491" z="-3334" heading="9177" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-87246" y="104482" z="-3346" heading="41049" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-87279" y="104394" z="-3355" heading="45949" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-87350" y="104215" z="-3375" heading="45693" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-87281" y="104175" z="-3367" heading="60056" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-87131" y="104204" z="-3349" heading="1991" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-87021" y="104351" z="-3329" heading="9683" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-87367" y="104349" z="-3370" heading="32828" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-87357" y="104491" z="-3360" heading="15650" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24413" x="-88057" y="101918" z="-3405" heading="40598" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88269" y="101816" z="-3400" heading="34651" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88513" y="101826" z="-3391" heading="29359" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24413" x="-88400" y="101949" z="-3388" heading="7197" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-88249" y="101989" z="-3388" heading="2454" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-88158" y="102038" z="-3393" heading="5151" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24414" x="-88010" y="102047" z="-3400" heading="680" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-88138" y="101918" z="-3396" heading="40795" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88347" y="101851" z="-3395" heading="35043" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24414" x="-88236" y="101740" z="-3404" heading="58469" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24413" x="-87956" y="101052" z="-3474" heading="52901" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-87964" y="100980" z="-3483" heading="47997" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-87970" y="100894" z="-3492" heading="48425" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
@@ -108,36 +1026,14 @@
 			<npc id="24414" x="-88175" y="100737" z="-3517" heading="47291" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-87842" y="100893" z="-3489" heading="32172" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-87876" y="100730" z="-3508" heading="47701" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24413" x="-90010" y="103017" z="-3434" heading="25995" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-89896" y="102922" z="-3426" heading="58289" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-89777" y="102836" z="-3417" heading="59008" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-89683" y="102745" z="-3407" heading="57513" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-89760" y="102650" z="-3403" heading="42047" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
 			<npc id="24413" x="-89869" y="102752" z="-3412" heading="24921" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Officer -->
-			<npc id="24414" x="-90003" y="102815" z="-3425" heading="28184" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-89901" y="102660" z="-3409" heading="55214" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-89534" y="102831" z="-3409" heading="5067" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
 			<npc id="24414" x="-89694" y="102923" z="-3415" heading="27326" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Captain -->
-			<npc id="24411" x="-89290" y="100485" z="-3526" heading="42283" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-89352" y="100360" z="-3533" heading="44349" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-89252" y="100361" z="-3533" heading="104" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-89224" y="100445" z="-3529" heading="23881" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-89107" y="100485" z="-3530" heading="2092" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-89138" y="100376" z="-3534" heading="46261" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-89189" y="100268" z="-3536" heading="44550" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-89313" y="100270" z="-3535" heading="32599" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-89492" y="100356" z="-3536" heading="28096" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-89407" y="100507" z="-3529" heading="11036" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90316" y="100253" z="-3557" heading="24290" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90261" y="100291" z="-3557" heading="6306" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90328" y="100366" z="-3557" heading="23988" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90480" y="100434" z="-3560" heading="28380" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90541" y="100340" z="-3560" heading="43147" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-90576" y="100245" z="-3560" heading="45470" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-90755" y="100296" z="-3557" heading="29872" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-90833" y="100508" z="-3557" heading="18004" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-90626" y="100534" z="-3560" heading="1303" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-90421" y="100270" z="-3557" heading="56046" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24411" x="-89704" y="101707" z="-3389" heading="24542" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24411" x="-89623" y="101672" z="-3391" heading="61281" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24411" x="-89624" y="101578" z="-3400" heading="37159" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
@@ -148,66 +1044,10 @@
 			<npc id="24412" x="-89542" y="101625" z="-3399" heading="52119" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-89579" y="101448" z="-3413" heading="47002" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-89756" y="101436" z="-3416" heading="33474" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-91426" y="102357" z="-3437" heading="29331" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-91463" y="102270" z="-3428" heading="44957" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-91377" y="102196" z="-3427" heading="1508" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-91270" y="102298" z="-3437" heading="7956" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-91304" y="102446" z="-3444" heading="19262" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-91478" y="102492" z="-3441" heading="34248" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-91546" y="102373" z="-3434" heading="43737" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-91573" y="102189" z="-3430" heading="47596" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-91418" y="102049" z="-3431" heading="63205" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-91236" y="102191" z="-3430" heading="4162" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-92344" y="101073" z="-3594" heading="41966" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92275" y="101116" z="-3588" heading="5812" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92340" y="101254" z="-3575" heading="21042" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92397" y="101189" z="-3583" heading="41642" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24412" x="-92532" y="101146" z="-3594" heading="36027" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92445" y="101026" z="-3599" heading="55704" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92305" y="100927" z="-3612" heading="62250" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92099" y="101062" z="-3587" heading="6050" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92200" y="101259" z="-3571" heading="21359" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-92394" y="101414" z="-3557" heading="26662" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-92687" y="102399" z="-3444" heading="19739" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92775" y="102334" z="-3465" heading="39326" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92745" y="102164" z="-3483" heading="52104" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-92616" y="102231" z="-3458" heading="6497" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-92568" y="102321" z="-3443" heading="11273" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92530" y="102180" z="-3455" heading="51813" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92756" y="102258" z="-3472" heading="26042" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92841" y="102266" z="-3481" heading="32132" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92850" y="102388" z="-3469" heading="17152" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-92932" y="102248" z="-3497" heading="23017" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-93642" y="101271" z="-3508" heading="31613" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-93868" y="101247" z="-3495" heading="34375" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-93901" y="101321" z="-3489" heading="17731" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-93852" y="101418" z="-3492" heading="1255" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-93915" y="101452" z="-3487" heading="30321" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94026" y="101381" z="-3481" heading="38703" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94013" y="101274" z="-3485" heading="50413" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-93966" y="101200" z="-3488" heading="55054" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-93891" y="101112" z="-3498" heading="56513" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-93778" y="101233" z="-3499" heading="11351" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-95109" y="102148" z="-3557" heading="21003" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95074" y="102239" z="-3557" heading="12554" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95118" y="102323" z="-3557" heading="21416" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95173" y="102250" z="-3557" heading="42417" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-95224" y="102180" z="-3557" heading="42584" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-95261" y="102305" z="-3560" heading="19385" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-95242" y="102419" z="-3560" heading="14661" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-95148" y="102385" z="-3557" heading="61916" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94993" y="102292" z="-3557" heading="59899" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94890" y="102234" z="-3557" heading="60186" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-95019" y="100910" z="-3438" heading="46539" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95079" y="100779" z="-3433" heading="44672" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95170" y="100814" z="-3425" heading="28938" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-95098" y="100950" z="-3433" heading="11305" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-95170" y="100973" z="-3425" heading="29542" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-95271" y="100918" z="-3414" heading="37969" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-95312" y="100806" z="-3406" heading="45491" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-95244" y="100717" z="-3417" heading="55957" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-95141" y="100651" z="-3430" heading="59592" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94990" y="100735" z="-3438" heading="5295" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-97130" y="101029" z="-3329" heading="48692" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-97256" y="101145" z="-3356" heading="25006" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
 			<npc id="24412" x="-97144" y="101175" z="-3362" heading="2729" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
@@ -218,139 +1058,22 @@
 			<npc id="24411" x="-97311" y="101178" z="-3363" heading="44467" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24411" x="-97223" y="101038" z="-3329" heading="55005" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
 			<npc id="24411" x="-97007" y="101089" z="-3345" heading="2425" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-96405" y="102846" z="-3487" heading="2996" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-96298" y="102795" z="-3496" heading="60896" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-96285" y="102720" z="-3504" heading="50942" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-96447" y="102710" z="-3502" heading="33411" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-96461" y="102660" z="-3503" heading="46304" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-96577" y="102750" z="-3492" heading="25860" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-96482" y="102910" z="-3481" heading="10662" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-96332" y="102965" z="-3477" heading="3461" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-96236" y="102887" z="-3488" heading="58419" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-96304" y="102699" z="-3506" heading="45532" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24411" x="-94138" y="100186" z="-3523" heading="54441" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-94188" y="100085" z="-3526" heading="44357" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-94007" y="100073" z="-3548" heading="64845" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24411" x="-94093" y="99966" z="-3541" heading="42090" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Scout -->
-			<npc id="24412" x="-94197" y="99916" z="-3532" heading="37442" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94306" y="100064" z="-3518" heading="23005" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94310" y="100196" z="-3504" heading="15463" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94211" y="100327" z="-3509" heading="9633" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-94047" y="100281" z="-3533" heading="62683" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24412" x="-93963" y="100147" z="-3549" heading="54992" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Priest -->
-			<npc id="24409" x="-92042" y="106755" z="-3816" heading="11637" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-91908" y="106772" z="-3833" heading="1316" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
 			<npc id="24409" x="-91813" y="106680" z="-3836" heading="45136" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
 			<npc id="24409" x="-92063" y="106649" z="-3812" heading="34054" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
 			<npc id="24410" x="-91916" y="106565" z="-3821" heading="60121" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-91633" y="106638" z="-3844" heading="4184" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-91669" y="106841" z="-3851" heading="23832" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-91871" y="106922" z="-3833" heading="31539" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-92109" y="106846" z="-3812" heading="37720" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-92220" y="106729" z="-3789" heading="42929" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24409" x="-92262" y="108233" z="-3869" heading="16281" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-92337" y="108289" z="-3872" heading="27987" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-92216" y="108427" z="-3847" heading="8948" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-92307" y="108448" z="-3860" heading="37387" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-92449" y="108398" z="-3880" heading="39407" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-92450" y="108177" z="-3877" heading="51210" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-92223" y="108101" z="-3865" heading="63120" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-92056" y="108139" z="-3833" heading="9529" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-92066" y="108449" z="-3805" heading="22195" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-92240" y="108575" z="-3837" heading="28172" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-93504" y="109284" z="-3862" heading="25832" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93572" y="109414" z="-3847" heading="21429" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93415" y="109510" z="-3835" heading="4671" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93359" y="109334" z="-3850" heading="52409" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-93580" y="109182" z="-3870" heading="35745" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93774" y="109388" z="-3854" heading="21580" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93534" y="109520" z="-3830" heading="64656" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93224" y="109453" z="-3835" heading="60319" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93182" y="109191" z="-3856" heading="51115" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93357" y="109024" z="-3876" heading="21377" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-95013" y="108856" z="-3646" heading="24342" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-94873" y="108856" z="-3678" heading="60966" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-94773" y="108667" z="-3682" heading="52119" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-94895" y="108619" z="-3639" heading="31188" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-95129" y="108781" z="-3595" heading="20485" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95081" y="109014" z="-3647" heading="12930" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-94834" y="108967" z="-3700" heading="64489" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-94661" y="108786" z="-3725" heading="54887" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-94619" y="108575" z="-3715" heading="48500" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-94813" y="108477" z="-3642" heading="31153" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-93732" y="107902" z="-3876" heading="6099" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93597" y="107961" z="-3873" heading="4297" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93468" y="108016" z="-3873" heading="4203" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-93390" y="107847" z="-3874" heading="53658" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-93244" y="107961" z="-3876" heading="8306" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93450" y="108100" z="-3873" heading="26701" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93595" y="108183" z="-3876" heading="27345" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93766" y="108023" z="-3873" heading="45613" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93690" y="107774" z="-3873" heading="52241" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-93536" y="107697" z="-3873" heading="60699" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-94947" y="107349" z="-3555" heading="46564" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-95141" y="107348" z="-3551" heading="33542" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-95198" y="107553" z="-3546" heading="15496" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-94989" y="107645" z="-3551" heading="64637" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
 			<npc id="24410" x="-94741" y="107497" z="-3558" heading="56882" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-94821" y="107264" z="-3553" heading="41562" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95283" y="107354" z="-3549" heading="32492" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95007" y="107563" z="-3552" heading="2614" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-95049" y="107761" z="-3548" heading="25213" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-94793" y="107672" z="-3562" heading="61246" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-95296" y="105140" z="-3420" heading="59928" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-95343" y="105319" z="-3416" heading="19083" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-95510" y="105271" z="-3398" heading="53472" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-95414" y="105069" z="-3404" heading="54172" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-95142" y="105176" z="-3438" heading="7181" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95239" y="105375" z="-3427" heading="21121" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-95485" y="105387" z="-3397" heading="44409" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95605" y="105248" z="-3387" heading="41723" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95718" y="105019" z="-3381" heading="46678" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-95343" y="104979" z="-3408" heading="46542" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
 			<npc id="24410" x="-97235" y="105788" z="-3455" heading="1056" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97089" y="105758" z="-3444" heading="63443" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97012" y="105500" z="-3440" heading="48427" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97150" y="105486" z="-3456" heading="27931" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-97153" y="105281" z="-3457" heading="58437" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96962" y="105247" z="-3439" heading="6303" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96862" y="105438" z="-3425" heading="13473" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96859" y="105613" z="-3423" heading="20544" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97128" y="105665" z="-3455" heading="40059" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97281" y="105476" z="-3469" heading="42053" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24410" x="-97356" y="106601" z="-3403" heading="11318" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97400" y="106790" z="-3404" heading="22077" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97304" y="106913" z="-3404" heading="6182" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24410" x="-97176" y="106854" z="-3404" heading="54806" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Warrior -->
-			<npc id="24409" x="-97193" y="106698" z="-3399" heading="42669" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97320" y="106515" z="-3402" heading="36768" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97480" y="106541" z="-3404" heading="23944" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97590" y="106705" z="-3385" heading="16871" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97501" y="106863" z="-3399" heading="8053" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97369" y="106994" z="-3405" heading="8571" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97093" y="108105" z="-3459" heading="20273" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97081" y="108317" z="-3439" heading="15033" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96930" y="108216" z="-3454" heading="56752" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96932" y="108072" z="-3463" heading="47276" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96965" y="107897" z="-3466" heading="44286" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97193" y="107928" z="-3452" heading="28884" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97231" y="108138" z="-3446" heading="15844" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97186" y="108352" z="-3438" heading="12034" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-97037" y="108435" z="-3423" heading="63075" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24409" x="-96776" y="108240" z="-3428" heading="56727" respawnTime="60sec" chaseRange="1200" /> <!-- Ketra Orc Raider -->
-			<npc id="24407" x="-97137" y="110447" z="-3478" heading="14808" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-97088" y="110579" z="-3478" heading="42893" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-97143" y="110614" z="-3478" heading="26856" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-97198" y="110504" z="-3478" heading="44789" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-97292" y="110466" z="-3478" heading="36063" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97220" y="110602" z="-3478" heading="11305" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97216" y="110384" z="-3481" heading="55067" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97048" y="110462" z="-3481" heading="4576" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96976" y="110561" z="-3478" heading="10414" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97105" y="110538" z="-3481" heading="35341" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-96110" y="111388" z="-3447" heading="12379" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-96106" y="111487" z="-3446" heading="16632" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96000" y="111520" z="-3465" heading="3147" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-95984" y="111422" z="-3466" heading="50840" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-95993" y="111341" z="-3463" heading="47997" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-96040" y="111304" z="-3455" heading="39724" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
@@ -358,248 +1081,52 @@
 			<npc id="24407" x="-96064" y="111449" z="-3456" heading="14815" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
 			<npc id="24407" x="-96052" y="111575" z="-3460" heading="15393" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
 			<npc id="24407" x="-96159" y="111514" z="-3444" heading="38172" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93881" y="111810" z="-3701" heading="64079" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93992" y="111814" z="-3701" heading="30946" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93982" y="111885" z="-3701" heading="14924" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93858" y="111869" z="-3704" heading="64197" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-93694" y="111865" z="-3701" heading="65281" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-93728" y="111789" z="-3701" heading="44764" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94105" y="111942" z="-3702" heading="28731" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94142" y="111871" z="-3701" heading="46690" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94144" y="111780" z="-3701" heading="48922" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94026" y="111870" z="-3703" heading="6851" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-94374" y="112807" z="-3704" heading="12862" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-94285" y="112944" z="-3707" heading="10374" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-94168" y="112970" z="-3706" heading="2280" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-94264" y="112885" z="-3704" heading="40326" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-94150" y="112924" z="-3703" heading="3681" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94108" y="113003" z="-3702" heading="11287" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94219" y="113053" z="-3703" heading="28353" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94232" y="112956" z="-3704" heading="47762" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94297" y="112839" z="-3704" heading="43862" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-94392" y="112784" z="-3707" heading="38241" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24407" x="-92422" y="113294" z="-3560" heading="59899" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
 			<npc id="24407" x="-92256" y="113350" z="-3556" heading="3393" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
 			<npc id="24407" x="-92341" y="113453" z="-3542" heading="23580" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92451" y="113424" z="-3543" heading="36991" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-92580" y="113325" z="-3564" heading="40131" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92497" y="113221" z="-3576" heading="59814" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-92412" y="113170" z="-3579" heading="60699" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-92300" y="113243" z="-3568" heading="6623" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-92191" y="113366" z="-3553" heading="8820" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-92231" y="113469" z="-3542" heading="20317" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92201" y="111706" z="-3703" heading="57926" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92092" y="111773" z="-3690" heading="15612" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92200" y="111902" z="-3693" heading="25063" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92249" y="111849" z="-3702" heading="41368" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92167" y="111991" z="-3674" heading="63507" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92091" y="111908" z="-3674" heading="56874" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-92129" y="111850" z="-3684" heading="36442" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92150" y="111787" z="-3694" heading="45796" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92191" y="111847" z="-3695" heading="22636" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92212" y="111972" z="-3686" heading="17864" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93152" y="110682" z="-3784" heading="41626" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92991" y="110695" z="-3790" heading="3105" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-92903" y="110847" z="-3779" heading="13828" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-93011" y="110902" z="-3775" heading="27375" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-93138" y="110848" z="-3778" heading="36961" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-93294" y="110681" z="-3778" heading="45055" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-93134" y="110503" z="-3792" heading="63890" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92910" y="110635" z="-3792" heading="5496" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92784" y="110814" z="-3780" heading="12455" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-92826" y="110901" z="-3775" heading="25553" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-95354" y="114591" z="-3375" heading="23398" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-95439" y="114487" z="-3418" heading="42005" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-95501" y="114556" z="-3392" heading="24019" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-95397" y="114664" z="-3353" heading="6634" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-95326" y="114696" z="-3338" heading="4416" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95236" y="114632" z="-3350" heading="59832" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95248" y="114556" z="-3379" heading="47518" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95316" y="114456" z="-3422" heading="42923" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95465" y="114410" z="-3445" heading="35891" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-95552" y="114499" z="-3416" heading="24457" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-96082" y="115511" z="-3315" heading="21644" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96211" y="115600" z="-3313" heading="26777" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96220" y="115518" z="-3314" heading="51191" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96159" y="115448" z="-3314" heading="56628" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-96037" y="115398" z="-3317" heading="61479" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95960" y="115490" z="-3312" heading="9115" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-95976" y="115591" z="-3311" heading="18022" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96128" y="115696" z="-3311" heading="26429" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96349" y="115701" z="-3314" heading="36771" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96349" y="115589" z="-3314" heading="49060" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-97141" y="114336" z="-3563" heading="48920" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-97146" y="114228" z="-3565" heading="48669" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-97046" y="114241" z="-3563" heading="1348" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96983" y="114333" z="-3562" heading="10121" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-96850" y="114263" z="-3568" heading="60482" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97021" y="114030" z="-3565" heading="40760" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97176" y="114131" z="-3567" heading="26740" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97231" y="114254" z="-3565" heading="20458" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97214" y="114419" z="-3565" heading="15313" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-97028" y="114407" z="-3566" heading="64894" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24407" x="-96376" y="113381" z="-3662" heading="20477" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
 			<npc id="24407" x="-96212" y="113385" z="-3667" heading="62329" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96151" y="113265" z="-3673" heading="53860" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24407" x="-96260" y="113193" z="-3675" heading="33689" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Prefect -->
-			<npc id="24408" x="-96395" y="113206" z="-3672" heading="30092" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96473" y="113329" z="-3665" heading="22278" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96326" y="113046" z="-3674" heading="54148" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96182" y="113083" z="-3673" heading="2687" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24408" x="-96104" y="113150" z="-3672" heading="7517" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
 			<npc id="24408" x="-96101" y="113353" z="-3671" heading="16704" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Priest -->
-			<npc id="24405" x="-93466" y="114600" z="-3312" heading="16383" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93504" y="114644" z="-3312" heading="23814" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93638" y="114481" z="-3317" heading="43430" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93571" y="114483" z="-3313" heading="311" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-93746" y="114470" z="-3315" heading="32767" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93749" y="114616" z="-3311" heading="16598" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93612" y="114743" z="-3311" heading="7797" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93433" y="114733" z="-3316" heading="64953" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93351" y="114603" z="-3313" heading="55021" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-93414" y="114486" z="-3314" heading="44000" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-93871" y="117362" z="-3611" heading="15627" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93840" y="117518" z="-3611" heading="14245" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93942" y="117559" z="-3611" heading="34235" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-94005" y="117420" z="-3611" heading="44928" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-94085" y="117489" z="-3611" heading="25344" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-94028" y="117600" z="-3611" heading="11435" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93899" y="117664" z="-3614" heading="4803" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93763" y="117645" z="-3614" heading="64088" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93712" y="117513" z="-3614" heading="52997" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93732" y="117365" z="-3614" heading="47738" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24405" x="-93012" y="116928" z="-3585" heading="20186" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-92960" y="116908" z="-3581" heading="61706" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92952" y="116817" z="-3582" heading="50066" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93027" y="116781" z="-3591" heading="37435" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-93146" y="116867" z="-3602" heading="26267" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-93083" y="116960" z="-3594" heading="9173" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-92936" y="117024" z="-3576" heading="4282" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-92860" y="116896" z="-3570" heading="54731" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92847" y="116780" z="-3568" heading="50011" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92964" y="116724" z="-3587" heading="37424" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-92285" y="115935" z="-3527" heading="54902" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92228" y="115832" z="-3523" heading="54424" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92180" y="115740" z="-3520" heading="54167" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92305" y="115753" z="-3536" heading="31687" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-92390" y="115843" z="-3539" heading="24278" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92376" y="115695" z="-3539" heading="50069" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92300" y="115607" z="-3534" heading="58008" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92176" y="115616" z="-3527" heading="755" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92099" y="115742" z="-3516" heading="10747" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92111" y="115831" z="-3512" heading="19578" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-91026" y="115469" z="-3552" heading="65221" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91049" y="115401" z="-3551" heading="45477" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91107" y="115399" z="-3551" heading="33127" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91131" y="115483" z="-3551" heading="19286" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-91196" y="115543" z="-3551" heading="24992" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-91058" y="115634" z="-3553" heading="6080" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-90940" y="115564" z="-3551" heading="59951" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-90939" y="115438" z="-3553" heading="49234" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-90913" y="115325" z="-3551" heading="51510" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91045" y="115293" z="-3553" heading="35248" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-91023" y="114276" z="-3551" heading="48851" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-91082" y="114240" z="-3551" heading="38482" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91070" y="114342" z="-3551" heading="14661" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-90998" y="114386" z="-3551" heading="5721" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-90933" y="114337" z="-3551" heading="58798" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-90952" y="114189" z="-3551" heading="47752" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-91024" y="114084" z="-3551" heading="42329" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-91104" y="114159" z="-3551" heading="24912" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91184" y="114292" z="-3553" heading="22032" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91130" y="114389" z="-3552" heading="11189" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-91088" y="116261" z="-3460" heading="20929" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91033" y="116270" z="-3457" heading="1691" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-90939" y="116198" z="-3460" heading="58718" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-91029" y="116176" z="-3457" heading="37710" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-91170" y="116133" z="-3427" heading="36483" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91194" y="116198" z="-3457" heading="20073" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91231" y="116274" z="-3457" heading="21109" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91236" y="116371" z="-3457" heading="16921" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91127" y="116370" z="-3457" heading="65440" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-90987" y="116380" z="-3460" heading="743" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-92204" y="117638" z="-3412" heading="24124" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92326" y="117635" z="-3422" heading="33024" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-92382" y="117767" z="-3421" heading="20568" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-92297" y="117785" z="-3413" heading="2176" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24406" x="-92200" y="117797" z="-3412" heading="1283" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92195" y="117648" z="-3412" heading="49481" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92255" y="117547" z="-3418" heading="43124" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92368" y="117530" z="-3432" heading="34325" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-92460" y="117643" z="-3445" heading="23511" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-92515" y="117758" z="-3449" heading="21037" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-92197" y="119100" z="-3488" heading="11846" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92118" y="119135" z="-3488" heading="3756" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92110" y="119281" z="-3491" heading="15813" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-92256" y="119226" z="-3490" heading="38213" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-92285" y="119102" z="-3488" heading="47429" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92148" y="119044" z="-3488" heading="61358" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92006" y="119042" z="-3491" heading="65389" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-91912" y="119143" z="-3491" heading="8566" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92001" y="119216" z="-3488" heading="25602" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-92226" y="119444" z="-3491" heading="23864" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24405" x="-93251" y="119756" z="-3484" heading="31736" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93394" y="119716" z="-3479" heading="37038" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93291" y="119633" z="-3487" heading="58715" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-93150" y="119678" z="-3490" heading="3285" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24406" x="-93164" y="119832" z="-3485" heading="20003" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-93310" y="119841" z="-3471" heading="32125" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93456" y="119797" z="-3463" heading="35821" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93506" y="119596" z="-3472" heading="46608" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93333" y="119530" z="-3480" heading="61742" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-93182" y="119514" z="-3484" heading="64533" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24405" x="-95162" y="117035" z="-3418" heading="43907" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-95041" y="116988" z="-3429" heading="61671" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
 			<npc id="24405" x="-94991" y="117159" z="-3447" heading="14325" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24405" x="-95095" y="117218" z="-3429" heading="26019" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Archer -->
-			<npc id="24406" x="-95229" y="117155" z="-3422" heading="37658" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-95229" y="116964" z="-3415" heading="50071" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-95125" y="116828" z="-3417" heading="62147" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-95001" y="116909" z="-3428" heading="6066" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
 			<npc id="24406" x="-94906" y="117050" z="-3449" heading="12813" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24406" x="-94987" y="117216" z="-3447" heading="25097" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Skirmisher -->
-			<npc id="24403" x="-89880" y="114014" z="-3525" heading="64607" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89910" y="114203" z="-3529" heading="19950" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89911" y="114308" z="-3523" heading="16483" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89794" y="114330" z="-3507" heading="1938" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89773" y="114194" z="-3516" heading="50749" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89737" y="114096" z="-3519" heading="52823" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-89659" y="114117" z="-3510" heading="2743" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89605" y="114156" z="-3505" heading="6524" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89591" y="114208" z="-3501" heading="13640" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89606" y="114281" z="-3496" heading="18497" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-88163" y="114286" z="-3386" heading="5208" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-88018" y="114390" z="-3394" heading="6755" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-87907" y="114337" z="-3377" heading="57277" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-88031" y="114168" z="-3362" heading="42549" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24404" x="-88250" y="114138" z="-3372" heading="34187" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88326" y="114262" z="-3391" heading="22134" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88286" y="114381" z="-3402" heading="11000" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88102" y="114588" z="-3425" heading="7657" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24403" x="-87973" y="114505" z="-3409" heading="57147" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-87867" y="114436" z="-3391" heading="59541" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87651" y="113546" z="-3235" heading="53736" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87529" y="113537" z="-3200" heading="2718" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87511" y="113406" z="-3171" heading="50576" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87579" y="113432" z="-3193" heading="28958" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87401" y="113457" z="-3147" heading="1487" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87388" y="113560" z="-3164" heading="16074" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24404" x="-87285" y="113493" z="-3118" heading="59520" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-87292" y="113372" z="-3091" heading="48549" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-87424" y="113318" z="-3125" heading="36736" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-87603" y="113299" z="-3190" heading="31557" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-86403" y="113562" z="-2889" heading="62005" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-86365" y="113428" z="-2835" heading="51989" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-86435" y="113431" z="-2853" heading="30517" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-86431" y="113480" z="-2868" heading="15534" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-86294" y="113600" z="-2867" heading="7503" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-86268" y="113479" z="-2820" heading="51359" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-86286" y="113397" z="-2799" heading="46898" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-86375" y="113321" z="-2804" heading="40139" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-86476" y="113366" z="-2851" heading="28396" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-86513" y="113434" z="-2877" heading="21581" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-86916" y="112398" z="-2774" heading="37527" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-87123" y="112302" z="-2814" heading="37268" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-87166" y="112359" z="-2841" heading="15344" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-87094" y="112488" z="-2850" heading="11144" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-87015" y="112451" z="-2816" heading="59272" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
@@ -607,57 +1134,8 @@
 			<npc id="24404" x="-86867" y="112477" z="-2781" heading="53909" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-86823" y="112357" z="-2746" heading="52817" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-86957" y="112242" z="-2751" heading="40165" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-87091" y="112182" z="-2776" heading="37159" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-88822" y="110971" z="-3208" heading="42046" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88763" y="111087" z="-3205" heading="11476" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88894" y="111196" z="-3246" heading="25529" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89022" y="111137" z="-3283" heading="37222" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89069" y="110951" z="-3293" heading="49342" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88907" y="110836" z="-3234" heading="64516" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-88689" y="110857" z="-3168" heading="1647" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88682" y="111020" z="-3172" heading="15936" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88725" y="111220" z="-3203" heading="18592" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88997" y="111288" z="-3276" heading="30198" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24403" x="-89694" y="111893" z="-3401" heading="15576" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89771" y="112075" z="-3397" heading="20949" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89884" y="112222" z="-3410" heading="23809" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89810" y="112307" z="-3409" heading="7342" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89598" y="112300" z="-3381" heading="53885" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89582" y="112156" z="-3371" heading="49199" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-89582" y="112050" z="-3366" heading="49199" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89696" y="112150" z="-3386" heading="25257" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89913" y="112071" z="-3423" heading="36409" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-89819" y="111917" z="-3420" heading="57021" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-90371" y="111782" z="-3456" heading="29907" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-90557" y="111779" z="-3460" heading="35116" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-90723" y="111667" z="-3459" heading="41014" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-90780" y="111497" z="-3459" heading="45777" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-90732" y="111373" z="-3456" heading="53004" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-90585" y="111397" z="-3455" heading="1705" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-90609" y="111458" z="-3456" heading="26572" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-90501" y="111612" z="-3456" heading="10004" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-90435" y="111756" z="-3459" heading="11901" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-90410" y="111609" z="-3457" heading="50853" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-88678" y="109601" z="-3207" heading="49758" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88625" y="109476" z="-3209" heading="53334" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88534" y="109368" z="-3202" heading="56455" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88692" y="109167" z="-3234" heading="42185" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88787" y="109235" z="-3252" heading="22803" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-88732" y="109372" z="-3234" heading="12402" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-88799" y="109518" z="-3244" heading="20871" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88971" y="109428" z="-3298" heading="993" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88974" y="109242" z="-3297" heading="48939" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-88882" y="109046" z="-3276" heading="55999" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-89475" y="107651" z="-3321" heading="44770" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89643" y="107673" z="-3364" heading="28890" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89593" y="107864" z="-3368" heading="12309" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89431" y="107941" z="-3338" heading="2610" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89269" y="107866" z="-3305" heading="59440" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-89343" y="107656" z="-3299" heading="45592" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-89404" y="107592" z="-3299" heading="41047" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89351" y="107806" z="-3312" heading="14061" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89449" y="107846" z="-3334" heading="32172" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-89699" y="107698" z="-3378" heading="38312" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24403" x="-90624" y="107668" z="-3606" heading="32683" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-90854" y="107737" z="-3635" heading="27714" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
 			<npc id="24403" x="-90939" y="107839" z="-3648" heading="23452" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
@@ -668,16 +1146,6 @@
 			<npc id="24404" x="-90735" y="107897" z="-3634" heading="45250" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-90573" y="107805" z="-3616" heading="60934" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 			<npc id="24404" x="-90506" y="107927" z="-3598" heading="18011" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24403" x="-91492" y="109674" z="-3547" heading="18634" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-91453" y="109888" z="-3545" heading="13757" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-91541" y="109959" z="-3544" heading="28201" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-91597" y="109754" z="-3544" heading="46546" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-91413" y="110118" z="-3544" heading="11511" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24403" x="-91513" y="110247" z="-3545" heading="28159" respawnTime="60sec" chaseRange="1500" /> <!-- Turek War Hound -->
-			<npc id="24404" x="-91591" y="110120" z="-3544" heading="44427" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-91502" y="110046" z="-3544" heading="62980" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-91293" y="110153" z="-3547" heading="4935" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
-			<npc id="24404" x="-91227" y="110087" z="-3544" heading="57343" respawnTime="60sec" chaseRange="1200" /> <!-- Turek Orc Footman -->
 		</group>
 	</spawn>
 </list>

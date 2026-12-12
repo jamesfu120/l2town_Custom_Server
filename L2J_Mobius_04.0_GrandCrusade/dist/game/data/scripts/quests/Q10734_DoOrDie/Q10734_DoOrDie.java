@@ -90,6 +90,11 @@ public class Q10734_DoOrDie extends Quest
 			case "33942-03.htm":
 			case "33943-03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				showOnScreenMsg(player, NpcStringId.ATTACK_THE_TRAINING_DUMMY, ExShowScreenMessage.TOP_CENTER, 10000);
 				break;

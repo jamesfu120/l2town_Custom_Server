@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.data.holders;
 import org.l2jmobius.gameserver.data.enums.StatType;
 
 /**
- * This class describes a RecipeList statUse and altStatChange component.
+ * This class represents the {@code statUse} and {@code altStatChange} components for a {@code RecipeList}.<br>
+ * It defines how specific statistics are modified or utilized within a recipe.
  */
 public class RecipeStatHolder
 {
@@ -34,9 +35,10 @@ public class RecipeStatHolder
 	private final int _value;
 	
 	/**
-	 * Constructor of RecipeStatHolder.
-	 * @param type
-	 * @param value
+	 * Creates a new {@code RecipeStatHolder} instance.<br>
+	 * This constructor initializes the stat type and its corresponding value.
+	 * @param type The string name of the {@code StatType}.
+	 * @param value The integer value for the specified stat.
 	 */
 	public RecipeStatHolder(String type, int value)
 	{
@@ -45,7 +47,9 @@ public class RecipeStatHolder
 	}
 	
 	/**
-	 * @return the the type of the RecipeStatHolder.
+	 * Retrieves the type of the statistic.<br>
+	 * This method returns the {@code StatType} associated with this holder.
+	 * @return the {@code StatType} of the statistic.
 	 */
 	public StatType getType()
 	{
@@ -53,7 +57,9 @@ public class RecipeStatHolder
 	}
 	
 	/**
-	 * @return the value of the RecipeStatHolder.
+	 * Retrieves the numerical value of the statistic.<br>
+	 * This method returns the integer stored in the {@code _value} field.
+	 * @return The current value as an {@code int}.
 	 */
 	public int getValue()
 	{

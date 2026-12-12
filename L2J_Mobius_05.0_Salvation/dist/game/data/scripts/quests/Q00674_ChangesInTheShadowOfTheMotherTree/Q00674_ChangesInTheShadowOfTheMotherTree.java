@@ -28,16 +28,16 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
  * Changes in the Shadow of the Mother Tree (674)
  * @URL https://l2wiki.com/Changes_in_the_Shadow_of_the_Mother_Tree
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 {
@@ -104,6 +104,11 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if ((player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) >= 6) && (player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) < 7))
 				{
@@ -137,18 +142,33 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 			}
 			case "34415-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34415-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "34415-07b.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
@@ -177,7 +197,7 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 							
 							addExpAndSp(player, 27_191_624_760L, 27_191_610);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -205,7 +225,7 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 							
 							addExpAndSp(player, 54_383_249_520L, 54_383_220);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -233,7 +253,7 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 							
 							addExpAndSp(player, 81_574_874_280L, 81_574_830);
 							addFactionPoints(player, Faction.MOTHER_TREE_GUARDIANS, 300);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -328,7 +348,7 @@ public class Q00674_ChangesInTheShadowOfTheMotherTree extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

@@ -27,6 +27,11 @@ import org.l2jmobius.gameserver.entity.actor.instance.Servitor;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet sends information about a {@code Pet} to the client.<br>
+ * It is used to synchronize pet data such as stats and appearance.<br>
+ * The {@code PetInfo} class handles the serialization of this data into a network buffer.
+ */
 public class PetInfo extends ServerPacket
 {
 	private final Summon _summon;
@@ -50,9 +55,17 @@ public class PetInfo extends ServerPacket
 	private int _maxFed;
 	private int _curFed;
 	
+	/**
+	 * Creates a new {@code PetInfo} packet from a {@code Summon}.<br>
+	 * This constructor initializes all movement and combat statistics.<br>
+	 * It also handles specific data for pets and servitors.
+	 * @param summon The {@code Summon} entity to extract data from.
+	 * @param value The integer value associated with this packet.
+	 */
 	public PetInfo(Summon summon, int value)
 	{
 		_summon = summon;
+		final boolean isFlying = summon.isFlying();
 		_isSummoned = summon.isShowSummonAnimation();
 		_x = summon.getX();
 		_y = summon.getY();
@@ -65,8 +78,8 @@ public class PetInfo extends ServerPacket
 		_walkSpd = (int) Math.round(summon.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(summon.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(summon.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = summon.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = summon.isFlying() ? _walkSpd : 0;
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 		_maxHp = summon.getMaxHp();
 		_maxMp = summon.getMaxMp();
 		_value = value;
@@ -140,10 +153,11 @@ public class PetInfo extends ServerPacket
 		buffer.writeInt(_maxMp); // max mp
 		buffer.writeInt((int) _summon.getStat().getSp()); // sp
 		buffer.writeInt(_summon.getLevel()); // level
-		buffer.writeInt((int) _summon.getStat().getExp());
-		if (_summon.getExpForThisLevel() > _summon.getStat().getExp())
+		final long statExp = _summon.getStat().getExp();
+		buffer.writeInt((int) statExp);
+		if (_summon.getExpForThisLevel() > statExp)
 		{
-			buffer.writeInt((int) _summon.getStat().getExp()); // 0% absolute value
+			buffer.writeInt((int) statExp); // 0% absolute value
 		}
 		else
 		{

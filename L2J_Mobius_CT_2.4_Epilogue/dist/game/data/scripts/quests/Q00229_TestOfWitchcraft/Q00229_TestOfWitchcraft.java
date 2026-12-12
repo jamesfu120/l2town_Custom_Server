@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00229_TestOfWitchcraft;
 
@@ -32,7 +36,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of Witchcraft (229)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00229_TestOfWitchcraft extends Quest
 {
@@ -178,13 +182,13 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, ALEXANDRIAS_BOOK))
 				{
-					takeItems(player, ALEXANDRIAS_BOOK, 1);
-					takeItems(player, AKLANTOTH_1ST_GEM, 1);
-					takeItems(player, AKLANTOTH_2ND_GEM, 1);
-					takeItems(player, AKLANTOTH_3RD_GEM, 1);
-					takeItems(player, AKLANTOTH_4TH_GEM, 1);
-					takeItems(player, AKLANTOTH_5TH_GEM, 1);
-					takeItems(player, AKLANTOTH_6TH_GEM, 1);
+					takeItems(player, ALEXANDRIAS_BOOK, -1);
+					takeItems(player, AKLANTOTH_1ST_GEM, -1);
+					takeItems(player, AKLANTOTH_2ND_GEM, -1);
+					takeItems(player, AKLANTOTH_3RD_GEM, -1);
+					takeItems(player, AKLANTOTH_4TH_GEM, -1);
+					takeItems(player, AKLANTOTH_5TH_GEM, -1);
+					takeItems(player, AKLANTOTH_6TH_GEM, -1);
 					giveItems(player, BRIMSTONE_1ST, 1);
 					qs.setCond(4, true);
 					addSpawn(DREVANUL_PRINCE_ZERUEL, npc, true, 0, false);
@@ -196,7 +200,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, BRIMSTONE_1ST))
 				{
-					takeItems(player, BRIMSTONE_1ST, 1);
+					takeItems(player, BRIMSTONE_1ST, -1);
 					giveItems(player, ORIMS_INSTRUCTIONS, 1);
 					giveItems(player, ORIMS_1ST_LETTER, 1);
 					giveItems(player, ORIMS_2ND_LETTER, 1);
@@ -211,7 +215,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 				{
 					giveAdena(player, 372154, true);
 					giveItems(player, MARK_OF_WITCHCRAFT, 1);
-					addExpAndSp(player, 2058244, 141240);
+					addExpAndSp(player, 1029122, 70620);
 					qs.exitQuest(false, true);
 					player.sendPacket(new SocialAction(player.getObjectId(), 3));
 					htmltext = event;
@@ -228,7 +232,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, ORIMS_DIAGRAM))
 				{
-					takeItems(player, ORIMS_DIAGRAM, 1);
+					takeItems(player, ORIMS_DIAGRAM, -1);
 					giveItems(player, ALEXANDRIAS_BOOK, 1);
 					qs.setCond(2, true);
 					htmltext = event;
@@ -243,7 +247,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			}
 			case "30110-08.htm":
 			{
-				takeItems(player, ORIMS_2ND_LETTER, 1);
+				takeItems(player, ORIMS_2ND_LETTER, -1);
 				giveItems(player, IKERS_AMULET, 1);
 				giveItems(player, SOULTRAP_CRYSTAL, 1);
 				if (hasQuestItems(player, SWORD_OF_BINDING))
@@ -264,7 +268,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, ORIMS_1ST_LETTER))
 				{
-					takeItems(player, ORIMS_1ST_LETTER, 1);
+					takeItems(player, ORIMS_1ST_LETTER, -1);
 					giveItems(player, SIR_VASPERS_LETTER, 1);
 					htmltext = event;
 				}
@@ -274,7 +278,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 			{
 				if (hasQuestItems(player, NESTLES_MEMO))
 				{
-					takeItems(player, NESTLES_MEMO, 1);
+					takeItems(player, NESTLES_MEMO, -1);
 					giveItems(player, LEOPOLDS_JOURNAL, 1);
 					htmltext = event;
 				}
@@ -435,7 +439,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 				{
 					if (hasQuestItems(killer, ALEXANDRIAS_BOOK, LARAS_MEMO) && !hasQuestItems(killer, AKLANTOTH_3RD_GEM))
 					{
-						takeItems(killer, LARAS_MEMO, 1);
+						takeItems(killer, LARAS_MEMO, -1);
 						giveItems(killer, AKLANTOTH_3RD_GEM, 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						if (hasQuestItems(killer, AKLANTOTH_1ST_GEM, AKLANTOTH_2ND_GEM, AKLANTOTH_4TH_GEM, AKLANTOTH_5TH_GEM, AKLANTOTH_6TH_GEM))
@@ -461,7 +465,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						}
 						else if (!hasQuestItems(killer, AKLANTOTH_6TH_GEM))
 						{
-							takeItems(killer, LEOPOLDS_JOURNAL, 1);
+							takeItems(killer, LEOPOLDS_JOURNAL, -1);
 							giveItems(killer, AKLANTOTH_6TH_GEM, 1);
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 							if (hasQuestItems(killer, AKLANTOTH_1ST_GEM, AKLANTOTH_2ND_GEM, AKLANTOTH_3RD_GEM))
@@ -477,10 +481,10 @@ public class Q00229_TestOfWitchcraft extends Quest
 					if (hasQuestItems(killer, ORIMS_INSTRUCTIONS, BRIMSTONE_2ND, SWORD_OF_BINDING, SOULTRAP_CRYSTAL) && (npc.getKillingBlowWeapon() == SWORD_OF_BINDING))
 					{
 						npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "No! I haven't completely finished the command for destruction and slaughter yet!!!"));
-						takeItems(killer, SOULTRAP_CRYSTAL, 1);
+						takeItems(killer, SOULTRAP_CRYSTAL, -1);
 						giveItems(killer, PURGATORY_KEY, 1);
 						giveItems(killer, ZERUEL_BIND_CRYSTAL, 1);
-						takeItems(killer, BRIMSTONE_2ND, 1);
+						takeItems(killer, BRIMSTONE_2ND, -1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						qs.setCond(10);
 					}
@@ -615,7 +619,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						{
 							if ((getQuestItemsCount(player, DIRE_WYRM_FANG) >= 20) && (getQuestItemsCount(player, LETO_LIZARDMAN_CHARM) >= 20) && (getQuestItemsCount(player, ENCHANTED_STONE_GOLEM_HEARTSTONE) >= 20))
 							{
-								takeItems(player, IKERS_LIST, 1);
+								takeItems(player, IKERS_LIST, -1);
 								takeItems(player, DIRE_WYRM_FANG, -1);
 								takeItems(player, LETO_LIZARDMAN_CHARM, -1);
 								takeItems(player, ENCHANTED_STONE_GOLEM_HEARTSTONE, -1);
@@ -658,7 +662,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 				{
 					if (hasQuestItems(player, ORIMS_INSTRUCTIONS, SIR_VASPERS_LETTER))
 					{
-						takeItems(player, SIR_VASPERS_LETTER, 1);
+						takeItems(player, SIR_VASPERS_LETTER, -1);
 						giveItems(player, VADINS_CRUCIFIX, 1);
 						htmltext = "30188-01.htm";
 					}
@@ -670,7 +674,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						}
 						else
 						{
-							takeItems(player, VADINS_CRUCIFIX, 1);
+							takeItems(player, VADINS_CRUCIFIX, -1);
 							takeItems(player, TAMLIN_ORC_AMULET, -1);
 							giveItems(player, VADINS_SANCTIONS, 1);
 							htmltext = "30188-03.htm";
@@ -723,7 +727,7 @@ public class Q00229_TestOfWitchcraft extends Quest
 						else if (hasQuestItems(player, VADINS_SANCTIONS))
 						{
 							giveItems(player, SWORD_OF_BINDING, 1);
-							takeItems(player, VADINS_SANCTIONS, 1);
+							takeItems(player, VADINS_SANCTIONS, -1);
 							if (hasQuestItems(player, SOULTRAP_CRYSTAL))
 							{
 								qs.setCond(7, true);

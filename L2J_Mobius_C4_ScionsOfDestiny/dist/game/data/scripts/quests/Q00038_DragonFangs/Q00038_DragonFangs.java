@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Dragon Fangs (38)
+ */
 public class Q00038_DragonFangs extends Quest
 {
 	// NPCs
@@ -92,11 +95,21 @@ public class Q00038_DragonFangs extends Quest
 		{
 			case "30386-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 19))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30386-04.htm":
 			{
+				if (!st.isCond(2) || (getQuestItemsCount(player, FEATHER_ORNAMENT) < 100))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, FEATHER_ORNAMENT, 100);
 				giveItems(player, TOOTH_OF_TOTEM, 1);
@@ -104,38 +117,58 @@ public class Q00038_DragonFangs extends Quest
 			}
 			case "30034-02a.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, TOOTH_OF_TOTEM))
 				{
 					htmltext = "30034-02.htm";
 					st.setCond(4, true);
-					takeItems(player, TOOTH_OF_TOTEM, 1);
+					takeItems(player, TOOTH_OF_TOTEM, -1);
 					giveItems(player, LETTER_OF_IRIS, 1);
 				}
 				break;
 			}
 			case "30344-02a.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, LETTER_OF_IRIS))
 				{
 					htmltext = "30344-02.htm";
 					st.setCond(5, true);
-					takeItems(player, LETTER_OF_IRIS, 1);
+					takeItems(player, LETTER_OF_IRIS, -1);
 					giveItems(player, LETTER_OF_ROHMER, 1);
 				}
 				break;
 			}
 			case "30034-04a.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, LETTER_OF_ROHMER))
 				{
 					htmltext = "30034-04.htm";
 					st.setCond(6, true);
-					takeItems(player, LETTER_OF_ROHMER, 1);
+					takeItems(player, LETTER_OF_ROHMER, -1);
 				}
 				break;
 			}
 			case "30034-06a.htm":
 			{
+				if (!st.isCond(7))
+				{
+					break;
+				}
+				
 				if (getQuestItemsCount(player, TOOTH_OF_DRAGON) >= 50)
 				{
 					final int position = getRandom(REWARD.length);

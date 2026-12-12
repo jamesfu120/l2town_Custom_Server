@@ -17,7 +17,9 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
- * Format: (c) ddd d: dx d: dy d: dz
+ * This packet handles movement updates from the client to the server using delta values.<br>
+ * It represents a change in position relative to the previous coordinates.<br>
+ * The data format is {@code (c) ddd d: dx d: dy d: dz}.
  * @author -Wooden-
  */
 public class MoveWithDelta extends ClientPacket

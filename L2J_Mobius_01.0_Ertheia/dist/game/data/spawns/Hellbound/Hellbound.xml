@@ -1,133 +1,485 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL01" minZ="-3415" maxZ="-2615">
+				<node x="-18326" y="250244" />
+				<node x="-16681" y="251387" />
+				<node x="-16856" y="252175" />
+				<node x="-18435" y="252156" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL02" minZ="-3388" maxZ="-2588">
+				<node x="-19391" y="249508" />
+				<node x="-18709" y="250264" />
+				<node x="-18408" y="250443" />
+				<node x="-18484" y="251974" />
+				<node x="-19777" y="251821" />
+			</territory>
+		</territories>
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL03" minZ="-3521" maxZ="-2721">
+				<node x="-18427" y="252169" />
+				<node x="-16856" y="252192" />
+				<node x="-16749" y="252905" />
+				<node x="-17046" y="253748" />
+				<node x="-18447" y="254104" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL04" minZ="-3479" maxZ="-2679">
+				<node x="-19809" y="251852" />
+				<node x="-18470" y="252060" />
+				<node x="-18514" y="254021" />
+				<node x="-18952" y="253569" />
+				<node x="-20003" y="253400" />
+			</territory>
+		</territories>
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL05" minZ="-3294" maxZ="-2494">
+				<node x="-16047" y="254366" />
+				<node x="-14989" y="255322" />
+				<node x="-15477" y="255599" />
+				<node x="-16344" y="256636" />
+				<node x="-17792" y="254661" />
+				<node x="-16668" y="254182" />
+			</territory>
+		</territories>
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL06" minZ="-3267" maxZ="-2467">
+				<node x="-17815" y="254649" />
+				<node x="-16302" y="256739" />
+				<node x="-18370" y="256751" />
+				<node x="-19166" y="255697" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL07" minZ="-3461" maxZ="-2661">
+				<node x="-20709" y="250247" />
+				<node x="-20707" y="248823" />
+				<node x="-19677" y="249496" />
+				<node x="-19633" y="249994" />
+			</territory>
+		</territories>
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL08" minZ="-3473" maxZ="-2673">
+				<node x="-21601" y="248918" />
+				<node x="-20764" y="248813" />
+				<node x="-20754" y="250358" />
+				<node x="-21233" y="250381" />
+				<node x="-22193" y="250070" />
+				<node x="-22331" y="249324" />
+			</territory>
+		</territories>
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL09" minZ="-3411" maxZ="-2611">
+				<node x="-19991" y="250132" />
+				<node x="-19592" y="250316" />
+				<node x="-19880" y="252202" />
+				<node x="-20887" y="251859" />
+				<node x="-20883" y="250464" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL10" minZ="-3391" maxZ="-2591">
+				<node x="-21912" y="250198" />
+				<node x="-20952" y="250518" />
+				<node x="-20912" y="251828" />
+				<node x="-21965" y="251458" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL11" minZ="-3468" maxZ="-2668">
+				<node x="-20898" y="251876" />
+				<node x="-19888" y="252257" />
+				<node x="-20122" y="253828" />
+				<node x="-21258" y="253262" />
+			</territory>
+		</territories>
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL12" minZ="-3434" maxZ="-2634">
+				<node x="-21967" y="251496" />
+				<node x="-20898" y="251859" />
+				<node x="-21273" y="253270" />
+				<node x="-22212" y="252791" />
+			</territory>
+		</territories>
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL13" minZ="-3338" maxZ="-2538">
+				<node x="-21266" y="253292" />
+				<node x="-20109" y="253895" />
+				<node x="-21128" y="254906" />
+				<node x="-21885" y="254273" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL14" minZ="-3372" maxZ="-2572">
+				<node x="-22206" y="252883" />
+				<node x="-21296" y="253310" />
+				<node x="-21901" y="254252" />
+				<node x="-22776" y="253715" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL15" minZ="-3323" maxZ="-2523">
+				<node x="-21908" y="254290" />
+				<node x="-21138" y="254949" />
+				<node x="-22219" y="255970" />
+				<node x="-22550" y="255591" />
+				<node x="-22825" y="255193" />
+			</territory>
+		</territories>
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL16" minZ="-3340" maxZ="-2540">
+				<node x="-22779" y="253722" />
+				<node x="-21926" y="254269" />
+				<node x="-22843" y="255110" />
+				<node x="-22678" y="254450" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL17" minZ="-3378" maxZ="-2578">
+				<node x="-19168" y="255659" />
+				<node x="-18397" y="257084" />
+				<node x="-18704" y="258155" />
+				<node x="-19685" y="258252" />
+				<node x="-20100" y="257518" />
+				<node x="-20600" y="256829" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL18" minZ="-3294" maxZ="-2494">
+				<node x="-20881" y="254740" />
+				<node x="-19557" y="255941" />
+				<node x="-20683" y="256792" />
+				<node x="-22157" y="256026" />
+			</territory>
+		</territories>
+		<npc id="23385" count="1" respawnTime="20sec" /> <!-- Lunatikan -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageL19" minZ="-3369" maxZ="-2569">
+				<node x="-19438" y="253867" />
+				<node x="-18607" y="254496" />
+				<node x="-18399" y="254977" />
+				<node x="-19523" y="255912" />
+				<node x="-20875" y="254702" />
+				<node x="-20096" y="253963" />
+				<node x="-19682" y="254071" />
+			</territory>
+		</territories>
+		<npc id="23384" count="1" respawnTime="20sec" /> <!-- Smaug -->
+		<npc id="23386" count="1" respawnTime="20sec" /> <!-- Jabberwok -->
+		<npc id="23387" count="1" respawnTime="20sec" /> <!-- Kanzaroth -->
+		<npc id="23388" count="1" respawnTime="20sec" /> <!-- Kandiloth -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR01" minZ="-3142" maxZ="-2342">
+				<node x="-11668" y="251089" />
+				<node x="-10902" y="250297" />
+				<node x="-9188" y="250285" />
+				<node x="-9765" y="252566" />
+				<node x="-10606" y="252148" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="2" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="2" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR02" minZ="-3129" maxZ="-2329">
+				<node x="-9154" y="250278" />
+				<node x="-7141" y="250697" />
+				<node x="-6826" y="251358" />
+				<node x="-8463" y="253040" />
+				<node x="-8967" y="252646" />
+				<node x="-9709" y="252665" />
+			</territory>
+		</territories>
+		<npc id="23395" count="2" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="2" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR03" minZ="-3470" maxZ="-2670">
+				<node x="-10918" y="252625" />
+				<node x="-9164" y="253286" />
+				<node x="-10117" y="254634" />
+				<node x="-11325" y="253618" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR04" minZ="-3344" maxZ="-2544">
+				<node x="-9159" y="253347" />
+				<node x="-7661" y="254875" />
+				<node x="-8819" y="255701" />
+				<node x="-10088" y="254680" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR05" minZ="-3461" maxZ="-2661">
+				<node x="-11348" y="253616" />
+				<node x="-10130" y="254655" />
+				<node x="-11057" y="255585" />
+				<node x="-12182" y="254733" />
+			</territory>
+		</territories>
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR06" minZ="-3373" maxZ="-2573">
+				<node x="-10121" y="254697" />
+				<node x="-8827" y="255720" />
+				<node x="-9822" y="256631" />
+				<node x="-11025" y="255623" />
+			</territory>
+		</territories>
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR07" minZ="-3463" maxZ="-2663">
+				<node x="-12190" y="254771" />
+				<node x="-11072" y="255601" />
+				<node x="-12626" y="256853" />
+				<node x="-12963" y="255587" />
+				<node x="-12932" y="255373" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR08" minZ="-3439" maxZ="-2639">
+				<node x="-11072" y="255636" />
+				<node x="-9851" y="256635" />
+				<node x="-10687" y="257337" />
+				<node x="-12616" y="256869" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR09" minZ="-3430" maxZ="-2630">
+				<node x="-7975" y="252594" />
+				<node x="-6565" y="254033" />
+				<node x="-7583" y="254891" />
+				<node x="-8925" y="253534" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR10" minZ="-3384" maxZ="-2584">
+				<node x="-6773" y="251367" />
+				<node x="-5377" y="253021" />
+				<node x="-6524" y="254047" />
+				<node x="-7958" y="252598" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR11" minZ="-3408" maxZ="-2608">
+				<node x="-5664" y="250692" />
+				<node x="-4512" y="250625" />
+				<node x="-4263" y="251969" />
+				<node x="-5319" y="252997" />
+				<node x="-6712" y="251430" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23397" count="2" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR12" minZ="-3399" maxZ="-2599">
+				<node x="-4278" y="252153" />
+				<node x="-3496" y="252111" />
+				<node x="-3567" y="255174" />
+				<node x="-4611" y="255533" />
+				<node x="-6006" y="253664" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="2" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="2" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="2" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR13" minZ="-3425" maxZ="-2625">
+				<node x="-6096" y="253717" />
+				<node x="-4606" y="255585" />
+				<node x="-6156" y="256571" />
+				<node x="-7656" y="255059" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="2" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR14" minZ="-3308" maxZ="-2508">
+				<node x="-7779" y="255024" />
+				<node x="-6229" y="256590" />
+				<node x="-7170" y="257781" />
+				<node x="-9219" y="256227" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="1" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23397" count="1" respawnTime="20sec" /> <!-- Desert Wendigo -->
+		<npc id="23398" count="2" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="1" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio51_1925_mirageR15" minZ="-3345" maxZ="-2545">
+				<node x="-8553" y="259020" />
+				<node x="-9404" y="258767" />
+				<node x="-10371" y="258792" />
+				<node x="-10533" y="258177" />
+				<node x="-10317" y="257618" />
+				<node x="-10691" y="257427" />
+				<node x="-9270" y="256275" />
+				<node x="-7184" y="257820" />
+			</territory>
+		</territories>
+		<npc id="23395" count="1" respawnTime="20sec" /> <!-- Garion -->
+		<npc id="23396" count="2" respawnTime="20sec" /> <!-- Garion Neti -->
+		<npc id="23398" count="1" respawnTime="20sec" /> <!-- Koraza -->
+		<npc id="23399" count="2" respawnTime="20sec" /> <!-- Bend Beetle -->
+	</spawn>
 	<spawn name="Hellbound">
 		<group>
-			<npc id="23384" x="-21007" y="250923" z="-3288" heading="3947" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-22294" y="253272" z="-3312" heading="57345" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-19975" y="250514" z="-3280" heading="54223" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-17992" y="251744" z="-3304" heading="15011" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-17397" y="252474" z="-3416" heading="55955" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-19623" y="254361" z="-3144" heading="30396" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-19537" y="257747" z="-3136" heading="42736" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-17228" y="255920" z="-3184" heading="28393" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-22554" y="254570" z="-3264" heading="23688" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23384" x="-20853" y="253704" z="-3224" heading="43271" respawnTime="60sec" /> <!-- Smaug -->
-			<npc id="23385" x="-22034" y="253586" z="-3296" heading="52827" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-20919" y="253131" z="-3288" heading="32842" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-19812" y="249550" z="-3296" heading="51410" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-19642" y="253437" z="-3400" heading="35050" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-16958" y="252043" z="-3360" heading="30852" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-18211" y="253300" z="-3432" heading="9729" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-15308" y="255422" z="-3168" heading="3834" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-20461" y="255616" z="-3216" heading="63052" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23385" x="-22645" y="254091" z="-3248" heading="37995" respawnTime="60sec" /> <!-- Lunatikan -->
-			<npc id="23386" x="-21847" y="250074" z="-3360" heading="36876" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-21568" y="250477" z="-3320" heading="26712" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-18511" y="250633" z="-3152" heading="13560" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-20172" y="251541" z="-3280" heading="14784" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-18319" y="252385" z="-3376" heading="50896" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-20151" y="255180" z="-3184" heading="62239" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-17607" y="255875" z="-3176" heading="604" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-15916" y="255380" z="-3184" heading="58629" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-19142" y="257656" z="-3144" heading="20410" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23386" x="-21475" y="255811" z="-3216" heading="15387" respawnTime="60sec" /> <!-- Jabberwok -->
-			<npc id="23387" x="-21298" y="249735" z="-3416" heading="57081" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-21556" y="252882" z="-3328" heading="28376" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-19384" y="251089" z="-3232" heading="40496" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-19598" y="252773" z="-3416" heading="40114" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-20681" y="253037" z="-3320" heading="32293" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-20284" y="255844" z="-3208" heading="25685" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-19123" y="255483" z="-3144" heading="42594" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-19306" y="256103" z="-3144" heading="64553" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-17240" y="256376" z="-3160" heading="53740" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-22614" y="255071" z="-3264" heading="26693" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23387" x="-21244" y="254355" z="-3208" heading="11680" respawnTime="60sec" /> <!-- Kanzaroth -->
-			<npc id="23388" x="-20774" y="250057" z="-3360" heading="14018" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-21555" y="252805" z="-3328" heading="2840" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-19991" y="249899" z="-3312" heading="15683" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-19942" y="250855" z="-3264" heading="4719" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-19500" y="252508" z="-3376" heading="2033" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-17186" y="251677" z="-3312" heading="5844" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-20334" y="254951" z="-3176" heading="60530" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-15960" y="255610" z="-3176" heading="13193" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-20327" y="256716" z="-3176" heading="58039" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-20516" y="255230" z="-3216" heading="27401" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-21031" y="254591" z="-3208" heading="26538" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23388" x="-22074" y="254868" z="-3272" heading="44394" respawnTime="60sec" /> <!-- Kandiloth -->
-			<npc id="23395" x="-12141" y="255495" z="-3360" heading="64606" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-11531" y="256987" z="-3288" heading="22975" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-10133" y="253312" z="-3288" heading="42441" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-8447" y="255348" z="-3240" heading="23726" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-9456" y="257189" z="-3240" heading="12219" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-7058" y="252632" z="-3200" heading="60029" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-7248" y="253841" z="-3240" heading="51231" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-8253" y="255711" z="-3240" heading="29078" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-6074" y="254404" z="-3184" heading="39690" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-3914" y="253691" z="-3304" heading="49160" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-5135" y="251347" z="-3264" heading="45376" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-8686" y="250862" z="-2808" heading="27530" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-10056" y="251311" z="-2920" heading="52228" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23395" x="-8845" y="250416" z="-2752" heading="55429" respawnTime="60sec" /> <!-- Garion -->
-			<npc id="23396" x="-11072" y="256256" z="-3296" heading="4291" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-10180" y="252223" z="-3048" heading="13109" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-9170" y="255667" z="-3232" heading="12348" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-9369" y="257157" z="-3232" heading="14602" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-8155" y="256570" z="-3168" heading="45899" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-7309" y="253163" z="-3192" heading="31821" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-8150" y="252046" z="-3032" heading="8935" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-6668" y="254329" z="-3240" heading="29065" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-7455" y="257714" z="-3104" heading="39158" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-4383" y="252399" z="-3312" heading="5357" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-4213" y="253989" z="-3256" heading="18854" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23396" x="-11125" y="251304" z="-2856" heading="44419" respawnTime="60sec" /> <!-- Garion Neti -->
-			<npc id="23397" x="-12493" y="256435" z="-3352" heading="2055" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-10761" y="254323" z="-3320" heading="39627" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-10575" y="253869" z="-3328" heading="54772" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-8265" y="252620" z="-3072" heading="55761" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-9811" y="254753" z="-3240" heading="31774" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-9483" y="255454" z="-3232" heading="6263" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-6971" y="252301" z="-3184" heading="62224" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-6099" y="253989" z="-3240" heading="34402" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-7846" y="256463" z="-3128" heading="16663" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-5619" y="253502" z="-3320" heading="49985" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-6182" y="253899" z="-3248" heading="22612" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-4533" y="251994" z="-3320" heading="64704" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-5253" y="254325" z="-3128" heading="29295" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-6327" y="251350" z="-3120" heading="23933" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23397" x="-10130" y="251902" z="-3008" heading="26525" respawnTime="60sec" /> <!-- Desert Wendigo -->
-			<npc id="23398" x="-10368" y="251857" z="-3000" heading="48435" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-12017" y="254698" z="-3344" heading="24404" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-11672" y="256929" z="-3288" heading="4835" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-9432" y="254711" z="-3240" heading="62406" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-9637" y="256118" z="-3240" heading="56650" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-6453" y="252998" z="-3248" heading="23932" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-6801" y="254563" z="-3232" heading="56968" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-7892" y="254356" z="-3240" heading="34223" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-7383" y="255795" z="-3184" heading="9473" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-7520" y="257751" z="-3112" heading="5481" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-6764" y="257203" z="-3128" heading="26055" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-5428" y="252222" z="-3288" heading="17198" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-3968" y="255267" z="-3120" heading="8276" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-9312" y="250741" z="-2808" heading="36196" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23398" x="-9277" y="251796" z="-2976" heading="58612" respawnTime="60sec" /> <!-- Koraza -->
-			<npc id="23399" x="-12410" y="255629" z="-3384" heading="20775" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-11151" y="253923" z="-3352" heading="42314" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-10551" y="256545" z="-3288" heading="37968" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-9289" y="253907" z="-3200" heading="26891" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-9615" y="255499" z="-3240" heading="20350" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-9776" y="253927" z="-3232" heading="39319" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-8579" y="257110" z="-3128" heading="50001" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-8140" y="257434" z="-2976" heading="17666" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-7472" y="254463" z="-3240" heading="24992" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-7738" y="256907" z="-3000" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-4857" y="252932" z="-3328" heading="63681" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-5604" y="252535" z="-3280" heading="12844" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-6192" y="256409" z="-3128" heading="17863" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-3909" y="252450" z="-3280" heading="29393" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-7549" y="250692" z="-2912" heading="35201" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-6668" y="251635" z="-3120" heading="47527" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-8989" y="251796" z="-2960" heading="45892" respawnTime="60sec" /> <!-- Bend Beetle -->
-			<npc id="23399" x="-11403" y="251023" z="-2808" heading="17048" respawnTime="60sec" /> <!-- Bend Beetle -->
 			<npc id="31590" x="-28198" y="255795" z="-2192" heading="32767" respawnTime="60sec" /> <!-- Devianne -->
 			<npc id="31595" x="-29217" y="257439" z="-2160" heading="53418" respawnTime="60sec" /> <!-- Leona Blackbird -->
 			<npc id="31619" x="-28954" y="257423" z="-2160" heading="47600" respawnTime="60sec" /> <!-- Erica Ken Weber -->

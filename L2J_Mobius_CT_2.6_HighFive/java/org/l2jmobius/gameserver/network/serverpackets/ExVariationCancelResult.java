@@ -24,10 +24,20 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to notify it of the result of an {@code ExVariation} cancellation.<br>
+ * It informs the player whether their attempt to cancel a specific action was successful.
+ */
 public class ExVariationCancelResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new {@code ExVariationCancelResult} object.<br>
+	 * This constructor sets the window close status to {@code 1}.<br>
+	 * It also assigns the provided result value to the internal state.
+	 * @param result The integer result code to be sent to the client.
+	 */
 	public ExVariationCancelResult(int result)
 	{
 		_result = result;

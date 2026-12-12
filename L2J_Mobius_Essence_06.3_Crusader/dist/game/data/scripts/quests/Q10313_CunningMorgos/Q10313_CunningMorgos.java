@@ -82,6 +82,11 @@ public class Q10313_CunningMorgos extends Quest
 		{
 			case "StartCunningMorgos":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

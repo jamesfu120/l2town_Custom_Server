@@ -25,12 +25,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display a specific tutorial ID.<br>
+ * It informs the game client which tutorial sequence should be shown to the player.
  * @author Mobius
  */
 public class ExTutorialShowId extends ServerPacket
 {
 	private final int _id;
 	
+	/**
+	 * Creates a new {@code ExTutorialShowId} packet.<br>
+	 * This constructor sets the unique identifier for the tutorial show.
+	 * @param id The unique identification number for the tutorial show.
+	 */
 	public ExTutorialShowId(int id)
 	{
 		_id = id;

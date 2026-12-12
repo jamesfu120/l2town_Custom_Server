@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a shield defense rate effect to a character.<br>
+ * This class modifies the {@code Stat} values associated with defensive capabilities.
  * @author Sdw
  */
 public class ShieldDefenceRate extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ShieldDefenceRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public ShieldDefenceRate(StatSet params)
 	{
 		super(params, Stat.SHIELD_DEFENCE_RATE);

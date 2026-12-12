@@ -1,35 +1,38 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10284_AcquisitionOfDivineSword;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10283_RequestOfIceMerchant.Q10283_RequestOfIceMerchant;
 
 /**
  * Acquisition of Divine Sword (10284)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q10284_AcquisitionOfDivineSword extends Quest
 {
@@ -39,14 +42,24 @@ public class Q10284_AcquisitionOfDivineSword extends Quest
 	private static final int TARUN = 32654;
 	private static final int JINIA = 32760;
 	
-	// Misc
-	private static final int MIN_LEVEL = 82;
-	
 	// Item
 	private static final int COLD_RESISTANCE_POTION = 15514;
 	
 	// Location
 	private static final Location EXIT_LOC = new Location(113793, -109342, -845, 0);
+	
+	// Jinia names the tales still untold, so her page depends on which of the three she has given.
+	private static final String[] TOLD =
+	{
+		"", // none
+		"a", // the Ice Queen
+		"b", // the guild
+		"f", // the Ice Queen and the guild
+		"c", // the sword
+		"e", // the Ice Queen and the sword
+		"d", // the guild and the sword
+		"g" // all three
+	};
 	
 	public Q10284_AcquisitionOfDivineSword()
 	{
@@ -65,15 +78,18 @@ public class Q10284_AcquisitionOfDivineSword extends Quest
 			return null;
 		}
 		
-		String htmltext = null;
 		switch (event)
 		{
 			case "32020-02.html":
 			{
+				if (!qs.isCreated() || !canStart(player))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				qs.setMemoState(1);
-				htmltext = event;
-				break;
+				return event;
 			}
 			case "32020-03.html":
 			case "32760-02a.html":
@@ -83,97 +99,54 @@ public class Q10284_AcquisitionOfDivineSword extends Quest
 			case "32760-04a.html":
 			case "32760-04b.html":
 			{
-				if (qs.isMemoState(1))
-				{
-					htmltext = event;
-				}
-				break;
+				return qs.isMemoState(1) ? event : null;
 			}
 			case "32760-02c.html":
 			{
-				if (qs.isMemoState(1))
-				{
-					qs.set("ex1", 1);
-					htmltext = event;
-				}
-				break;
-			}
-			case "another_story":
-			{
-				if (qs.isMemoState(1))
-				{
-					if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 0))
-					{
-						htmltext = "32760-05a.html";
-					}
-					else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 0))
-					{
-						htmltext = "32760-05b.html";
-					}
-					else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 1))
-					{
-						htmltext = "32760-05c.html";
-					}
-					else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
-					{
-						htmltext = "32760-05d.html";
-					}
-					else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 1))
-					{
-						htmltext = "32760-05e.html";
-					}
-					else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 0))
-					{
-						htmltext = "32760-05f.html";
-					}
-					else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
-					{
-						htmltext = "32760-05g.html";
-					}
-				}
-				break;
+				return heard(qs, "ex1", event);
 			}
 			case "32760-03c.html":
 			{
-				if (qs.isMemoState(1))
-				{
-					qs.set("ex2", 1);
-					htmltext = event;
-				}
-				break;
+				return heard(qs, "ex2", event);
 			}
 			case "32760-04c.html":
 			{
-				if (qs.isMemoState(1))
+				return heard(qs, "ex3", event);
+			}
+			case "another_story":
+			{
+				if (!qs.isMemoState(1))
 				{
-					qs.set("ex3", 1);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				final int told = story(qs);
+				return told == 0 ? null : "32760-05" + TOLD[told] + ".html";
 			}
 			case "32760-06.html":
 			{
-				if (qs.isMemoState(1) && (qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
-				{
-					htmltext = event;
-				}
-				break;
+				return (qs.isMemoState(1) && (story(qs) == 7)) ? event : null;
 			}
 			case "32760-07.html":
 			{
-				if (qs.isMemoState(1) && (qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
+				if (!qs.isMemoState(1) || (story(qs) != 7))
 				{
-					qs.unset("ex1");
-					qs.unset("ex2");
-					qs.unset("ex3");
-					qs.setCond(3, true);
-					qs.setMemoState(2);
-					final InstanceWorld world = InstanceManager.getInstance().getPlayerWorld(player);
-					world.removeAllowed(player);
-					player.setInstanceId(0);
-					htmltext = event;
+					return null;
 				}
-				break;
+				
+				qs.unset("ex1");
+				qs.unset("ex2");
+				qs.unset("ex3");
+				qs.setCond(3, true);
+				qs.setMemoState(2);
+				
+				final Instance world = InstanceManager.getInstance().getPlayerInstance(player, true);
+				if (world != null)
+				{
+					world.finishInstance(0);
+				}
+				
+				return event;
 			}
 			case "exit_instance":
 			{
@@ -181,153 +154,115 @@ public class Q10284_AcquisitionOfDivineSword extends Quest
 				{
 					player.teleToLocation(EXIT_LOC, 0);
 				}
-				break;
+				
+				return null;
 			}
 			case "32654-02.html":
 			case "32654-03.html":
 			case "32653-02.html":
 			case "32653-03.html":
 			{
-				if (qs.isMemoState(2))
-				{
-					htmltext = event;
-				}
-				break;
+				return qs.isMemoState(2) ? event : null;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		final QuestState qs = getQuestState(player, true);
+		final int npcId = npc.getId();
+		if (qs.isCompleted())
 		{
-			case State.COMPLETED:
+			return npcId == RAFFORTY ? "32020-05.html" : getNoQuestMsg(player);
+		}
+		
+		if (qs.isCreated())
+		{
+			if (npcId != RAFFORTY)
 			{
-				if (npc.getId() == RAFFORTY)
-				{
-					htmltext = "32020-05.html";
-				}
-				break;
+				return getNoQuestMsg(player);
 			}
-			case State.CREATED:
+			
+			return canStart(player) ? "32020-01.htm" : "32020-04.html";
+		}
+		
+		switch (npcId)
+		{
+			case RAFFORTY:
 			{
-				if (npc.getId() == RAFFORTY)
+				if (qs.isMemoState(1))
 				{
-					qs = player.getQuestState(Q10283_RequestOfIceMerchant.class.getSimpleName());
-					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "32020-01.htm" : "32020-04.html";
+					return "32020-06.html";
 				}
-				break;
+				
+				return qs.isMemoState(2) ? "32020-07.html" : getNoQuestMsg(player);
 			}
-			case State.STARTED:
+			case JINIA:
 			{
-				switch (npc.getId())
+				if (!qs.isMemoState(1))
 				{
-					case RAFFORTY:
-					{
-						switch (qs.getMemoState())
-						{
-							case 1:
-							{
-								htmltext = (player.getLevel() >= MIN_LEVEL) ? "32020-06.html" : "32020-08.html";
-								break;
-							}
-							case 2:
-							{
-								htmltext = "32020-07.html";
-								break;
-							}
-						}
-						break;
-					}
-					case JINIA:
-					{
-						if (qs.isMemoState(1))
-						{
-							if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 0))
-							{
-								htmltext = "32760-01.html";
-							}
-							else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 0))
-							{
-								htmltext = "32760-01a.html";
-							}
-							else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 0))
-							{
-								htmltext = "32760-01b.html";
-							}
-							else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 1))
-							{
-								htmltext = "32760-01c.html";
-							}
-							else if ((qs.getInt("ex1") == 0) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
-							{
-								htmltext = "32760-01d.html";
-							}
-							else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 0) && (qs.getInt("ex3") == 1))
-							{
-								htmltext = "32760-01e.html";
-							}
-							else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 0))
-							{
-								htmltext = "32760-01f.html";
-							}
-							else if ((qs.getInt("ex1") == 1) && (qs.getInt("ex2") == 1) && (qs.getInt("ex3") == 1))
-							{
-								htmltext = "32760-01g.html";
-							}
-						}
-						break;
-					}
-					case TARUN:
-					{
-						switch (qs.getMemoState())
-						{
-							case 2:
-							{
-								htmltext = (player.getLevel() >= MIN_LEVEL) ? "32654-01.html" : "32654-05.html";
-								break;
-							}
-							case 3:
-							{
-								giveAdena(player, 296425, true);
-								addExpAndSp(player, 921805, 82230);
-								qs.exitQuest(false, true);
-								htmltext = "32654-04.html";
-								break;
-							}
-						}
-						break;
-					}
-					case KRUN:
-					{
-						switch (qs.getMemoState())
-						{
-							case 2:
-							{
-								htmltext = (player.getLevel() >= MIN_LEVEL) ? "32653-01.html" : "32653-05.html";
-								break;
-							}
-							case 3:
-							{
-								giveAdena(player, 296425, true);
-								addExpAndSp(player, 921805, 82230);
-								qs.exitQuest(false, true);
-								htmltext = "32653-04.html";
-								break;
-							}
-						}
-						break;
-					}
+					return getNoQuestMsg(player);
 				}
-				break;
+				
+				return "32760-01" + TOLD[story(qs)] + ".html";
+			}
+			case KRUN:
+			{
+				return mineGuard(qs, player, "32653-01.html", "32653-04.html");
+			}
+			case TARUN:
+			{
+				return mineGuard(qs, player, "32654-01.html", "32654-04.html");
 			}
 		}
 		
-		return htmltext;
+		return getNoQuestMsg(player);
+	}
+	
+	private String mineGuard(QuestState qs, Player player, String directions, String reward)
+	{
+		if (qs.isMemoState(2))
+		{
+			return directions;
+		}
+		
+		if (!qs.isMemoState(3))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		giveAdena(player, 296425, true);
+		addExpAndSp(player, 921805, 82230);
+		qs.exitQuest(false, true);
+		return reward;
+	}
+	
+	private static String heard(QuestState qs, String tale, String page)
+	{
+		if (!qs.isMemoState(1))
+		{
+			return null;
+		}
+		
+		qs.set(tale, 1);
+		return page;
+	}
+	
+	/**
+	 * @param qs the quest state to read the three tale flags from
+	 * @return an index into {@link #TOLD}, 1 for the Ice Queen, 2 for the guild and 4 for the sword
+	 */
+	private static int story(QuestState qs)
+	{
+		return qs.getInt("ex1") + (qs.getInt("ex2") * 2) + (qs.getInt("ex3") * 4);
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10283_RequestOfIceMerchant.class.getSimpleName());
+		return (player.getLevel() >= 82) && (previous != null) && previous.isCompleted();
 	}
 }

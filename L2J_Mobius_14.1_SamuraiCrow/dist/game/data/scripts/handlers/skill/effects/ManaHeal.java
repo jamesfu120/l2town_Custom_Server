@@ -27,13 +27,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Mana Heal effect implementation.
+ * This class handles the {@code ManaHeal} effect.<br>
+ * It restores mana to a target creature based on defined mechanics.
  * @author UnAfraid
  */
 public class ManaHeal extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code ManaHeal} effect.<br>
+	 * This constructor initializes the healing power from the provided stats.<br>
+	 * It will throw an exception if the {@code amount} key is used instead of {@code power}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public ManaHeal(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -44,12 +51,26 @@ public class ManaHeal extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the mana heal effect immediately to a target.<br>
+	 * This method calculates the restoration amount based on stats and items.<br>
+	 * It updates the {@code effected} creature's current MP and sends a notification.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the mana heal.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} used, if any, which may provide extra mana.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -75,10 +96,11 @@ public class ManaHeal extends AbstractEffect
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - effected.getCurrentMp()), 0);
+		final double currentMp = effected.getCurrentMp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableMp() - currentMp), 0);
 		if (amount != 0)
 		{
-			effected.setCurrentMp(effected.getCurrentMp() + amount);
+			effected.setCurrentMp(currentMp + amount);
 			effected.broadcastStatusUpdate(effector);
 		}
 		

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
- * The Power Of Love
+ * This class handles the logic for "The Power Of Love" event.<br>
+ * It manages the progression and mechanics of this specific {@code LongTimeEvent}.
  * @URL http://www.lineage2.com/en/news/events/02102016-the-power-of-love-part-iii.php
  * @author hlwrave
  */
@@ -43,6 +44,11 @@ public class ThePowerOfLove extends LongTimeEvent
 	// Skill
 	private static final SkillHolder COCO_M = new SkillHolder(55327, 1); // Sweet Chocolate Energy
 	
+	/**
+	 * Initializes the event configuration.<br>
+	 * This constructor sets up the required {@code Npc} and talk IDs.<br>
+	 * It registers the starting NPC for the event.
+	 */
 	private ThePowerOfLove()
 	{
 		addStartNpc(COCO);
@@ -50,6 +56,15 @@ public class ThePowerOfLove extends LongTimeEvent
 		addTalkId(COCO);
 	}
 	
+	/**
+	 * Handles the logic for specific event triggers within the Power of Love event.<br>
+	 * It processes different actions based on the provided {@code event} string.<br>
+	 * This method can grant items to a {@code Player} or trigger skills from an {@code Npc}.
+	 * @param event The unique identifier for the event action to perform.
+	 * @param npc The {@code Npc} entity involved in the interaction.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A {@code String} representing the HTML text to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -95,12 +110,24 @@ public class ThePowerOfLove extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the entry point for the {@code ThePowerOfLove} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ThePowerOfLove();

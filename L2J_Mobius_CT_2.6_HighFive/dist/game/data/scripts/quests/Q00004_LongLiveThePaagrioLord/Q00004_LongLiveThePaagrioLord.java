@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00004_LongLiveThePaagrioLord;
 
@@ -30,7 +34,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * Long Live the Pa'agrio Lord (4)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00004_LongLiveThePaagrioLord extends Quest
 {
@@ -54,6 +58,7 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 	
 	// Misc
 	private static final int MIN_LEVEL = 2;
+	private static final int MIN_GIFTS = 5;
 	private static final int GUIDE_MISSION = 41;
 	
 	public Q00004_LongLiveThePaagrioLord()
@@ -73,26 +78,23 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
-		switch (event)
+		if (event.equals("30578-05.html"))
 		{
-			case "30578-03.htm":
-			{
-				qs.startQuest();
-				break;
-			}
-			case "30578-05.html":
-			{
-				break;
-			}
-			default:
-			{
-				htmltext = null;
-				break;
-			}
+			return event;
 		}
 		
-		return htmltext;
+		if (!event.equals("30578-03.htm"))
+		{
+			return null;
+		}
+		
+		if (!qs.isCreated() || (player.getRace() != Race.ORC) || (player.getLevel() < MIN_LEVEL))
+		{
+			return null;
+		}
+		
+		qs.startQuest();
+		return event;
 	}
 	
 	@Override
@@ -113,38 +115,37 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 					}
 					case State.STARTED:
 					{
-						if (qs.isCond(1))
+						if (!hasQuestItems(player, getRegisteredItemIds()))
 						{
 							htmltext = "30578-04.html";
+							break;
 						}
-						else
+						
+						giveItems(player, CLUB, 1);
+						addExpAndSp(player, 4254, 335);
+						giveAdena(player, 1850, true);
+						qs.exitQuest(false, true);
+						
+						// Newbie Guide.
+						final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+						if (newbieGuide != null)
 						{
-							giveItems(player, CLUB, 1);
-							addExpAndSp(player, 4254, 335);
-							giveAdena(player, 1850, true);
-							qs.exitQuest(false, true);
-							
-							// Newbie Guide.
-							final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-							if (newbieGuide != null)
+							final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+							if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
 							{
-								final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-								if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1);
-									showOnScreenMsg(player, NpcStringId.DELIVERY_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
-								else if ((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10) != 1)
-								{
-									setNRMemo(newbieGuideQs, GUIDE_MISSION);
-									setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1);
-									showOnScreenMsg(player, NpcStringId.DELIVERY_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
-								}
+								setNRMemo(newbieGuideQs, GUIDE_MISSION);
+								setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1);
+								showOnScreenMsg(player, NpcStringId.DELIVERY_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
 							}
-							
-							htmltext = "30578-06.html";
+							else if ((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10) != 1)
+							{
+								setNRMemo(newbieGuideQs, GUIDE_MISSION);
+								setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1);
+								showOnScreenMsg(player, NpcStringId.DELIVERY_DUTY_COMPLETE_N_GO_FIND_THE_NEWBIE_GUIDE, 2, 5000);
+							}
 						}
+						
+						htmltext = "30578-06.html";
 						break;
 					}
 					case State.COMPLETED:
@@ -157,32 +158,32 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 			}
 			case VARKEES:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), HONEY_KHANDAR, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), HONEY_KHANDAR);
 				break;
 			}
 			case URUTU:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), DEEP_SEA_ORB, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), DEEP_SEA_ORB);
 				break;
 			}
 			case HESTUI:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), BEAR_FUR_CLOAK, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), BEAR_FUR_CLOAK);
 				break;
 			}
 			case KUNAI:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), SPIDER_DUST, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), SPIDER_DUST);
 				break;
 			}
 			case USKA:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), ANCESTOR_SKULL, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), ANCESTOR_SKULL);
 				break;
 			}
 			case GROOKIN:
 			{
-				htmltext = giveItem(player, qs, npc.getId(), BLOODY_AXE, getRegisteredItemIds());
+				htmltext = giveItem(player, qs, npc.getId(), BLOODY_AXE);
 				break;
 			}
 		}
@@ -190,7 +191,7 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 		return htmltext;
 	}
 	
-	private static String giveItem(Player player, QuestState qs, int npcId, int itemId, int... items)
+	private String giveItem(Player player, QuestState qs, int npcId, int itemId)
 	{
 		if (!qs.isStarted())
 		{
@@ -203,7 +204,7 @@ public class Q00004_LongLiveThePaagrioLord extends Quest
 		
 		giveItems(player, itemId, 1);
 		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		if (hasQuestItems(player, items))
+		if (getQuestItemsCount(player, getRegisteredItemIds()) >= MIN_GIFTS)
 		{
 			qs.setCond(2, true);
 		}

@@ -76,6 +76,8 @@
 											<xs:restriction base="xs:token">
 												<xs:enumeration value="SOLO" />
 												<xs:enumeration value="PARTY" />
+												<xs:enumeration value="NONE" />
+												<xs:enumeration value="COMMAND_CHANNEL" />
 											</xs:restriction>
 										</xs:simpleType>
 									</xs:attribute>
@@ -111,7 +113,7 @@
 											<xs:complexType>
 												<xs:attribute name="physical" type="xs:decimal" />
 												<xs:attribute name="magical" type="xs:decimal" />
-												<xs:attribute name="evasion" type="xs:integer" />
+												<xs:attribute name="evasion" type="xs:float" />
 												<xs:attribute name="shield" type="xs:nonNegativeInteger" />
 												<xs:attribute name="shieldRate" type="xs:nonNegativeInteger" />
 											</xs:complexType>
@@ -215,6 +217,8 @@
 									<xs:attribute name="agathionId" type="xs:int" />
 									<xs:attribute name="weaponEnchantLevel" type="xs:int" />
 									<xs:attribute name="armorEnchantLevel" type="xs:int" />
+									<xs:attribute name="mountType" type="xs:int" />
+									<xs:attribute name="mountNpcId" type="xs:int" />
 									<xs:attribute name="fishing" type="xs:boolean" />
 									<xs:attribute name="baitLocationX" type="xs:int" />
 									<xs:attribute name="baitLocationY" type="xs:int" />

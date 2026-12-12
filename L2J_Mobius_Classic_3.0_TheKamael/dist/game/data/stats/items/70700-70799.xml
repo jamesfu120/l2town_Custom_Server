@@ -969,6 +969,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70765" name="Shining Pendant Polish" additionalName="Event" type="EtcItem">
 		<!-- Shiny Polish, enhancing pendants characteristics. Can be used on a pendant enchanted up to +8. If an enchantment is failed, the pendent doesn't disappear and has the previous level of enchantment. -->
@@ -990,6 +993,9 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
+		<set name="immediate_effect" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="70767" name="Special Dragon's Fruit" additionalName="3 hours" type="EtcItem">
 		<!-- For 20 minutes, P./ M. Atk. +12%, P./ M. Def. +15%, Max HP/ MP/ CP +25%, HP/ MP Recovery Bonus +30%, P./ M. Critical Rate +10, P./ M. Critical Damage +5%, Acquired XP/ SP +10%. Absorbs 5% of the physical damage inflicted on the target as HP. Cooldown: 1 min. The effect remains after death. -->
@@ -1374,6 +1380,7 @@
 		<!-- A special talisman for new warriors. P. Def. +18, M. Def. +9, P./ M. Evasion +1, Max HP/ MP/ CP +50, Atk. Spd./ Casting Spd. +6, Speed +4. -->
 		<set name="icon" val="icon.npoint_talisman_stat" />
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="deco1" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="GOLD" />
 		<set name="weight" val="120" />

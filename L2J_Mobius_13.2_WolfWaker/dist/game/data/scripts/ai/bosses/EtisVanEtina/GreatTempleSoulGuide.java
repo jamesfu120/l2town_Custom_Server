@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * Handles the AI behavior for the {@code GreatTempleSoulGuide} boss.<br>
+ * This script manages the specific actions and mechanics of this entity during combat.
  * @author NviX
  */
 public class GreatTempleSoulGuide extends Script
@@ -42,14 +44,27 @@ public class GreatTempleSoulGuide extends Script
 	private static final SkillHolder ABYSS_BLAST = new SkillHolder(32300, 1);
 	private static final SkillHolder ABYSS_BUSTER = new SkillHolder(32301, 1);
 	
+	/**
+	 * Private constructor for the {@code GreatTempleSoulGuide} class.<br>
+	 * This constructor initializes the required IDs for the script.<br>
+	 * It registers both attack and spell finished events.
+	 */
 	private GreatTempleSoulGuide()
 	{
 		addAttackId(GREAT_TEMPLE_SOUL_GUIDE);
 		addSpellFinishedId(GREAT_TEMPLE_SOUL_GUIDE);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GreatTempleSoulGuide} script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"}.<br>
+	 * If so, it calls {@code manageSkills} on the provided {@code npc}.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -62,10 +77,18 @@ public class GreatTempleSoulGuide extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates the AI parameters based on the current health of the NPC.<br>
+	 * It also triggers skill management for the specific NPC.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -96,11 +119,27 @@ public class GreatTempleSoulGuide extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc}.<br>
+	 * This method is called when a {@code Creature} deals damage.<br>
+	 * It recalculates internal values based on the attack strength.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} receiving the update.
+	 * @param damage The amount of damage dealt during the attack.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for an {@code Npc} based on combat actions.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of damage dealt in the current action.
+	 * @param aggro The current base aggro value for the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -123,12 +162,26 @@ public class GreatTempleSoulGuide extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} has finished.<br>
+	 * It handles the logic for what happens after the skill execution ends.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved in the action.
+	 * @param skill The {@code Skill} object representing the spell that just finished.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills for an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is eligible to cast a skill.<br>
+	 * The method identifies the nearest valid target from quest variables.<br>
+	 * It then selects either {@code ABYSS_BLAST} or {@code ABYSS_BUSTER} based on random chance.
+	 * @param npc The {@code Npc} instance whose skills are being managed.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -175,6 +228,11 @@ public class GreatTempleSoulGuide extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code GreatTempleSoulGuide} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GreatTempleSoulGuide();

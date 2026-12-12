@@ -22,14 +22,15 @@ package handlers.skill.effects;
 
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lethal effect implementation.
+ * This class handles the {@code Lethal} effect implementation.<br>
+ * It defines how lethal mechanics are applied to entities within the game.
  * @author Adry_85, BazookaRpm
  */
 public class Lethal extends AbstractEffect
@@ -37,21 +38,40 @@ public class Lethal extends AbstractEffect
 	private final int _fullLethal;
 	private final int _halfLethal;
 	
-	public Lethal(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code Lethal} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts lethal values from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Lethal(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 		_fullLethal = params.getInt("fullLethal", 0);
 		_halfLethal = params.getInt("halfLethal", 0);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic for lethal and half-kill effects when an effect starts.<br>
+	 * It checks if the target can be hit by a lethal strike based on level and status.<br>
+	 * The method calculates chances and applies damage or reduces health accordingly.
+	 * @param effector The {@code Creature} who performed the action.
+	 * @param effected The {@code Creature} who received the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isPlayer() && !effector.getAccessLevel().canGiveDamage())
 		{
@@ -117,8 +137,9 @@ public class Lethal extends AbstractEffect
 			// For Monsters HP is set to 50%.
 			else if (effected.isMonster() || effected.isSummon())
 			{
-				final double newHp = effected.getCurrentHp() * 0.5;
-				effected.notifyDamageReceived(effected.getCurrentHp() - newHp, effector, skill, true, false);
+				final double currentHp = effected.getCurrentHp();
+				final double newHp = currentHp * 0.5;
+				effected.notifyDamageReceived(currentHp - newHp, effector, skill, true, false);
 				effected.setCurrentHp(newHp);
 			}
 			if (effector.isPlayer())

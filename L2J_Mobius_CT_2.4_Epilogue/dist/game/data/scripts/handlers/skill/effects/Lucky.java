@@ -17,30 +17,53 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Lucky effect implementation.
+ * This class handles the {@code Lucky} effect implementation.<br>
+ * It defines how the lucky status affects creatures in the game world.
  * @author Zoey76
  */
 public class Lucky extends AbstractEffect
 {
-	public Lucky(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code Lucky} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Lucky(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * It verifies that both creatures are not {@code null}.<br>
+	 * The target must be a player character.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effector != null) && (effected != null) && effected.isPlayer();
 	}
 	
+	/**
+	 * Checks if the effect should trigger during a skill action.<br>
+	 * This method returns {@code true} only for passive skills.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the skill is passive, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		return skill.isPassive();
 	}

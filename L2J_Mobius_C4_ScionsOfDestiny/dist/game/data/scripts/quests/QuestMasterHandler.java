@@ -318,7 +318,7 @@ import quests.Q00632_NecromancersRequest.Q00632_NecromancersRequest;
 import quests.Q00633_InTheForgottenVillage.Q00633_InTheForgottenVillage;
 import quests.Q00634_InSearchOfFragmentsOfDimension.Q00634_InSearchOfFragmentsOfDimension;
 import quests.Q00635_IntoTheDimensionalRift.Q00635_IntoTheDimensionalRift;
-import quests.Q00999_T0Tutorial.Q00999_T0Tutorial;
+import quests.Q00999_Tutorial.Q00999_Tutorial;
 
 /**
  * @author NosBit, Mobius
@@ -624,7 +624,7 @@ public class QuestMasterHandler
 		Q00633_InTheForgottenVillage.class,
 		Q00634_InSearchOfFragmentsOfDimension.class,
 		Q00635_IntoTheDimensionalRift.class,
-		Q00999_T0Tutorial.class
+		Q00999_Tutorial.class
 	};
 	
 	public static void main(String[] args)

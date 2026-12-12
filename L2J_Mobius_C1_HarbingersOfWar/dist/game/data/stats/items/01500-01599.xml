@@ -221,7 +221,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="10" />
+		<set name="price" val="2450" />
 	</item>
 	<item id="1521" type="EtcItem" name="Amulet: Burning Spirit">
 		<!-- Amulet required for the Chant of Fire spell. Used by Orc Shamans. -->
@@ -237,7 +237,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="500" />
+		<set name="price" val="750" />
 	</item>
 	<item id="1523" type="EtcItem" name="Amulet: Devotion of Soul">
 		<!-- Amulet required for the Chant of Shielding spell. Used by Orc Shamans. -->
@@ -269,7 +269,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="weight" val="120" />
-		<set name="price" val="500" />
+		<set name="price" val="400" />
 	</item>
 	<item id="1527" type="EtcItem" name="Amulet: Pain Thorn">
 		<!-- Amulet required for the Venom spell. Used by Orc Mystics. -->

@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Lost and Found (457)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q00457_LostAndFound extends Quest
 {
@@ -82,97 +82,20 @@ public class Q00457_LostAndFound extends Quest
 		{
 			case "32759-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LV))
+				{
+					break;
+				}
+				
 				npc.setScriptValue(0);
 				qs.startQuest();
 				npc.setTarget(player);
 				npc.setWalking();
 				npc.getAI().setIntentionFollow(player);
-				startQuestTimer("CHECK", 1000, npc, player, true);
-				startQuestTimer("TIME_LIMIT", 600000, npc, player);
-				startQuestTimer("TALK_TIME", 120000, npc, player);
-				startQuestTimer("TALK_TIME2", 30000, npc, player);
-				break;
-			}
-			case "TALK_TIME":
-			{
-				broadcastNpcSay(npc, player, NpcStringId.AH_I_THINK_I_REMEMBER_THIS_PLACE, false);
-				break;
-			}
-			case "TALK_TIME2":
-			{
-				broadcastNpcSay(npc, player, NpcStringId.WHAT_WERE_YOU_DOING_HERE, false);
-				startQuestTimer("TALK_TIME3", 10 * 1000, npc, player);
-				break;
-			}
-			case "TALK_TIME3":
-			{
-				broadcastNpcSay(npc, player, NpcStringId.I_GUESS_YOU_RE_THE_SILENT_TYPE_THEN_ARE_YOU_LOOKING_FOR_TREASURE_LIKE_ME, false);
-				break;
-			}
-			case "TIME_LIMIT":
-			{
-				startQuestTimer("STOP", 2000, npc, player);
-				qs.exitQuest(QuestType.DAILY);
-				break;
-			}
-			case "CHECK":
-			{
-				final double distance = npc.calculateDistance3D(player);
-				if (distance > 1000)
-				{
-					if (distance > 5000)
-					{
-						startQuestTimer("STOP", 2000, npc, player);
-						qs.exitQuest(QuestType.DAILY);
-					}
-					else if (npc.isScriptValue(0))
-					{
-						broadcastNpcSay(npc, player, NpcStringId.HEY_DON_T_GO_SO_FAST, true);
-						npc.setScriptValue(1);
-					}
-					else if (npc.isScriptValue(1))
-					{
-						broadcastNpcSay(npc, player, NpcStringId.IT_S_HARD_TO_FOLLOW, true);
-						npc.setScriptValue(2);
-					}
-					else if (npc.isScriptValue(2))
-					{
-						startQuestTimer("STOP", 2000, npc, player);
-						qs.exitQuest(QuestType.DAILY);
-					}
-				}
-				
-				for (Spawn escortSpawn : _escortCheckers)
-				{
-					final Npc escort = escortSpawn.getLastSpawn();
-					if ((escort != null) && npc.isInsideRadius2D(escort, 1000))
-					{
-						startQuestTimer("STOP", 1000, npc, player);
-						startQuestTimer("BYE", 3000, npc, player);
-						cancelQuestTimer("CHECK", npc, player);
-						npc.broadcastPacket(new CreatureSay(npc, ChatType.NPC_GENERAL, NpcStringId.AH_FRESH_AIR));
-						broadcastNpcSay(npc, player, NpcStringId.AH_FRESH_AIR, false);
-						giveItems(player, PACKAGED_BOOK, 1);
-						qs.exitQuest(QuestType.DAILY, true);
-						break;
-					}
-				}
-				break;
-			}
-			case "STOP":
-			{
-				npc.setTarget(null);
-				npc.getAI().stopFollow();
-				npc.getAI().setIntentionIdle();
-				cancelQuestTimer("CHECK", npc, player);
-				cancelQuestTimer("TIME_LIMIT", npc, player);
-				cancelQuestTimer("TALK_TIME", npc, player);
-				cancelQuestTimer("TALK_TIME2", npc, player);
-				break;
-			}
-			case "BYE":
-			{
-				npc.deleteMe();
+				startScriptTimer("CHECK", 1000, npc, player, true);
+				startScriptTimer("TIME_LIMIT", 600000, npc, player);
+				startScriptTimer("TALK_TIME", 120000, npc, player);
+				startScriptTimer("TALK_TIME2", 30000, npc, player);
 				break;
 			}
 			default:
@@ -186,23 +109,101 @@ public class Q00457_LostAndFound extends Quest
 	}
 	
 	@Override
-	public String onFirstTalk(Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
-		if (npc.getTarget() != null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return npc.getTarget().equals(player) ? "32759-08.html" : "32759-01a.html";
+			return;
 		}
 		
-		return "32759.html";
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, true);
-		if ((getRandom(100) < CHANCE_SPAWN) && qs.isNowAvailable() && (player.getLevel() >= MIN_LV))
+		switch (event)
 		{
-			addSpawn(GUMIEL, npc);
+			case "TALK_TIME":
+			{
+				broadcastNpcSay(npc, player, NpcStringId.AH_I_THINK_I_REMEMBER_THIS_PLACE, false);
+				break;
+			}
+			case "TALK_TIME2":
+			{
+				broadcastNpcSay(npc, player, NpcStringId.WHAT_WERE_YOU_DOING_HERE, false);
+				startScriptTimer("TALK_TIME3", 10 * 1000, npc, player);
+				break;
+			}
+			case "TALK_TIME3":
+			{
+				broadcastNpcSay(npc, player, NpcStringId.I_GUESS_YOU_RE_THE_SILENT_TYPE_THEN_ARE_YOU_LOOKING_FOR_TREASURE_LIKE_ME, false);
+				break;
+			}
+			case "TIME_LIMIT":
+			{
+				startScriptTimer("STOP", 2000, npc, player);
+				startScriptTimer("BYE", 3000, npc, player);
+				qs.exitQuest(QuestFinishType.REPEATABLE);
+				break;
+			}
+			case "CHECK":
+			{
+				final double distance = npc.calculateDistance3D(player);
+				if (distance > 1000)
+				{
+					if (distance > 5000)
+					{
+						startScriptTimer("STOP", 2000, npc, player);
+						startScriptTimer("BYE", 3000, npc, player);
+						qs.exitQuest(QuestFinishType.REPEATABLE);
+					}
+					else if (npc.isScriptValue(0))
+					{
+						broadcastNpcSay(npc, player, NpcStringId.HEY_DON_T_GO_SO_FAST, true);
+						npc.setScriptValue(1);
+					}
+					else if (npc.isScriptValue(1))
+					{
+						broadcastNpcSay(npc, player, NpcStringId.IT_S_HARD_TO_FOLLOW, true);
+						npc.setScriptValue(2);
+					}
+					else if (npc.isScriptValue(2))
+					{
+						startScriptTimer("STOP", 2000, npc, player);
+						startScriptTimer("BYE", 3000, npc, player);
+						qs.exitQuest(QuestFinishType.REPEATABLE);
+					}
+				}
+				
+				for (Spawn escortSpawn : _escortCheckers)
+				{
+					final Npc escort = escortSpawn.getLastSpawn();
+					if ((escort != null) && npc.isInsideRadius2D(escort, 1000))
+					{
+						startScriptTimer("STOP", 1000, npc, player);
+						startScriptTimer("BYE", 3000, npc, player);
+						cancelScriptTimer("CHECK", npc, player);
+						npc.broadcastPacket(new CreatureSay(npc, ChatType.NPC_GENERAL, NpcStringId.AH_FRESH_AIR));
+						broadcastNpcSay(npc, player, NpcStringId.AH_FRESH_AIR, false);
+						giveItems(player, PACKAGED_BOOK, 1);
+						qs.exitQuest(QuestFinishType.DAILY, true);
+						break;
+					}
+				}
+				break;
+			}
+			case "STOP":
+			{
+				npc.setTarget(null);
+				npc.getAI().stopFollow();
+				npc.getAI().setIntentionIdle();
+				cancelScriptTimer("CHECK", npc, player);
+				cancelScriptTimer("TIME_LIMIT", npc, player);
+				cancelScriptTimer("TALK_TIME", npc, player);
+				cancelScriptTimer("TALK_TIME2", npc, player);
+				break;
+			}
+			case "BYE":
+			{
+				npc.deleteMe();
+				break;
+			}
 		}
 	}
 	
@@ -238,6 +239,17 @@ public class Q00457_LostAndFound extends Quest
 	}
 	
 	@Override
+	public String onFirstTalk(Npc npc, Player player)
+	{
+		if (npc.getTarget() != null)
+		{
+			return npc.getTarget().equals(player) ? "32759-08.html" : "32759-01a.html";
+		}
+		
+		return "32759.html";
+	}
+	
+	@Override
 	public void onSpawn(Npc npc)
 	{
 		_escortCheckers = SpawnTable.getInstance().getSpawns(ESCORT_CHECKER);
@@ -245,6 +257,17 @@ public class Q00457_LostAndFound extends Quest
 	
 	private void broadcastNpcSay(Npc npc, Player player, NpcStringId stringId, boolean whisper)
 	{
-		(whisper ? player : npc).sendPacket(new NpcSay(npc.getObjectId(), (whisper ? ChatType.NPC_WHISPER : ChatType.NPC_GENERAL), npc.getId(), stringId));
+		((whisper) ? player : npc).sendPacket(new NpcSay(npc.getObjectId(), ((whisper) ? ChatType.WHISPER : ChatType.GENERAL), npc.getId(), stringId));
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// Retail only offers a new escort to someone who is not already on one.
+		final QuestState qs = getQuestState(player, true);
+		if (!qs.isStarted() && qs.isNowAvailable() && (player.getLevel() >= MIN_LV) && (getRandom(100) < CHANCE_SPAWN))
+		{
+			addSpawn(GUMIEL, npc);
+		}
 	}
 }

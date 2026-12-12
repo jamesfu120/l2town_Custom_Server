@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeEnemyInfoList;
 
 /**
+ * Handles the client request to register an enemy for a pledge.<br>
+ * This packet allows players to identify specific targets for pledge-related mechanics.
  * @author Mobius
  */
 public class RequestExPledgeEnemyRegister extends ClientPacket
@@ -91,7 +93,8 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 			return;
 		}
 		
-		if ((playerClan.getAllyId() == enemyClan.getAllyId()) && (playerClan.getAllyId() != 0))
+		final int playerClanAllyId = playerClan.getAllyId();
+		if ((playerClanAllyId == enemyClan.getAllyId()) && (playerClanAllyId != 0))
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.YOU_CANNOT_DECLARE_WAR_ON_AN_ALLIED_CLAN_2));
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -116,7 +119,8 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 		final ClanWar clanWar = playerClan.getWarWith(enemyClan.getId());
 		if (clanWar != null)
 		{
-			if (clanWar.getClanWarState(playerClan) == ClanWarState.WIN)
+			final ClanWarState clanWarState = clanWar.getClanWarState(playerClan);
+			if (clanWarState == ClanWarState.WIN)
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_CANNOT_DECLARE_WAR_AS_THE_21_DAY_PERIOD_HAS_NOT_PASSED_SINCE_THE_DEFEAT_FROM_THE_S1_CLAN);
 				sm.addString(enemyClan.getName());
@@ -125,7 +129,7 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 				return;
 			}
 			
-			if ((clanWar.getClanWarState(playerClan) != ClanWarState.BLOOD_DECLARATION) || (clanWar.getAttackerClanId() == playerClan.getId()))
+			if ((clanWarState != ClanWarState.BLOOD_DECLARATION) || (clanWar.getAttackerClanId() == playerClan.getId()))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_ALREADY_BEEN_AT_WAR_WITH_THE_S1_CLAN_5_DAYS_MUST_PASS_BEFORE_YOU_CAN_DECLARE_WAR_AGAIN);
 				sm.addString(enemyClan.getName());
@@ -134,7 +138,7 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 				return;
 			}
 			
-			if (clanWar.getClanWarState(playerClan) == ClanWarState.BLOOD_DECLARATION)
+			if (clanWarState == ClanWarState.BLOOD_DECLARATION)
 			{
 				clanWar.mutualClanWarAccepted(enemyClan, playerClan);
 				broadcastClanInfo(playerClan, enemyClan);
@@ -148,14 +152,23 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 		broadcastClanInfo(playerClan, enemyClan);
 	}
 	
+	/**
+	 * Sends updated clan information to all online members.<br>
+	 * This method updates both the {@code playerClan} and the {@code enemyClan}.<br>
+	 * It sends a new {@code ExPledgeEnemyInfoList} packet to each member.<br>
+	 * It also triggers a broadcast of user info for every active player.
+	 * @param playerClan The clan belonging to the current player.
+	 * @param enemyClan The clan that is being registered as an enemy.
+	 */
 	private void broadcastClanInfo(Clan playerClan, Clan enemyClan)
 	{
 		for (ClanMember member : playerClan.getMembers())
 		{
 			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(new ExPledgeEnemyInfoList(playerClan));
-				member.getPlayer().broadcastUserInfo();
+				final Player player = member.getPlayer();
+				player.sendPacket(new ExPledgeEnemyInfoList(playerClan));
+				player.broadcastUserInfo();
 			}
 		}
 		
@@ -163,8 +176,9 @@ public class RequestExPledgeEnemyRegister extends ClientPacket
 		{
 			if ((member != null) && member.isOnline())
 			{
-				member.getPlayer().sendPacket(new ExPledgeEnemyInfoList(enemyClan));
-				member.getPlayer().broadcastUserInfo();
+				final Player player = member.getPlayer();
+				player.sendPacket(new ExPledgeEnemyInfoList(enemyClan));
+				player.broadcastUserInfo();
 			}
 		}
 	}

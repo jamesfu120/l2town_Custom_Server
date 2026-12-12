@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationGachaUI;
 
 /**
+ * Handles the client request to open the Subjugation Gacha user interface.<br>
+ * This packet allows a {@code Player} to interact with the gacha system.
  * @author Mobius
  */
 public class RequestSubjugationGachaUI extends ClientPacket

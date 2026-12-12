@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.taskmanagers.BuyListTaskManager;
 
 /**
+ * Represents an individual item available for purchase in the buy list.<br>
+ * This class stores the necessary data and configuration for a specific {@code ItemTemplate}.
  * @author NosBit
  */
 public class Product
@@ -40,6 +42,16 @@ public class Product
 	private final long _maxCount;
 	private AtomicLong _count = null;
 	
+	/**
+	 * Creates a new {@code Product} instance.<br>
+	 * This constructor initializes the product details and stock limits.<br>
+	 * It converts the restock delay from seconds to milliseconds.
+	 * @param buyListId The unique identifier for the buy list.
+	 * @param item The {@code ItemTemplate} associated with this product.
+	 * @param price The cost of the product.
+	 * @param restockDelay The time in seconds before the stock can be replenished.
+	 * @param maxCount The maximum number of items available in stock.
+	 */
 	public Product(int buyListId, ItemTemplate item, long price, long restockDelay, long maxCount)
 	{
 		_buyListId = buyListId;
@@ -53,36 +65,72 @@ public class Product
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the buy list.<br>
+	 * This ID links the {@code Product} to its specific category.
+	 * @return The {@code int} value of the buy list ID.
+	 */
 	public int getBuyListId()
 	{
 		return _buyListId;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemTemplate} associated with this product.<br>
+	 * This method returns the base item data used for the buy list.
+	 * @return The {@code ItemTemplate} of the product.
+	 */
 	public ItemTemplate getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the item associated with this product.<br>
+	 * This value is obtained from the {@code ItemTemplate}.
+	 * @return The {@code int} ID of the item.
+	 */
 	public int getItemId()
 	{
 		return _item.getId();
 	}
 	
+	/**
+	 * Retrieves the price of this product.<br>
+	 * If the internal price is less than {@code 0}, it returns the reference price from the {@code ItemTemplate}.<br>
+	 * Otherwise, it returns the stored price.
+	 * @return The final price as a {@code long}.
+	 */
 	public long getPrice()
 	{
 		return _price < 0 ? _item.getReferencePrice() : _price;
 	}
 	
+	/**
+	 * Returns the time delay for restocking this product.<br>
+	 * This value is stored in milliseconds.
+	 * @return The restock delay as a {@code long}.
+	 */
 	public long getRestockDelay()
 	{
 		return _restockDelay;
 	}
 	
+	/**
+	 * Retrieves the maximum number of items allowed for this product.<br>
+	 * This value represents the upper limit of the stock.
+	 * @return The maximum count as a {@code long}.
+	 */
 	public long getMaxCount()
 	{
 		return _maxCount;
 	}
 	
+	/**
+	 * Retrieves the current number of items available.<br>
+	 * It returns {@code 0} if the count is null or less than zero.
+	 * @return The current stock count as a {@code long}.
+	 */
 	public long getCount()
 	{
 		if (_count == null)
@@ -94,6 +142,12 @@ public class Product
 		return count > 0 ? count : 0;
 	}
 	
+	/**
+	 * Updates the current stock count of this product.<br>
+	 * This method sets the value of the internal {@code _count} variable.<br>
+	 * It ensures that the {@code AtomicLong} is initialized if it is currently {@code null}.
+	 * @param currentCount The new quantity to set for the product.
+	 */
 	public void setCount(long currentCount)
 	{
 		if (_count == null)
@@ -104,6 +158,13 @@ public class Product
 		_count.set(currentCount);
 	}
 	
+	/**
+	 * Reduces the current stock count of this product.<br>
+	 * It checks if the {@code _count} is initialized before proceeding.<br>
+	 * This method schedules a restock task and saves the new value to the database.
+	 * @param value The amount to subtract from the current count.
+	 * @return {@code true} if the resulting count is zero or greater, {@code false} otherwise.
+	 */
 	public boolean decreaseCount(long value)
 	{
 		if (_count == null)
@@ -118,11 +179,23 @@ public class Product
 		return result;
 	}
 	
+	/**
+	 * Checks if the product has a restricted quantity.<br>
+	 * It returns {@code true} if the maximum count is not set to {@code -1}.<br>
+	 * If the value is {@code -1}, it means the stock is unlimited.
+	 * @return {@code true} if the stock is limited, {@code false} otherwise.
+	 */
 	public boolean hasLimitedStock()
 	{
 		return _maxCount > -1;
 	}
 	
+	/**
+	 * Updates the restock timer for this product.<br>
+	 * If the time has passed, it triggers a {@code restock()}.<br>
+	 * Otherwise, it updates the remaining time in the {@code BuyListTaskManager}.
+	 * @param nextRestockTime The timestamp when the next restock should occur.
+	 */
 	public void restartRestockTask(long nextRestockTime)
 	{
 		final long remainTime = nextRestockTime - System.currentTimeMillis();
@@ -136,12 +209,22 @@ public class Product
 		}
 	}
 	
+	/**
+	 * Refills the current stock of this product.<br>
+	 * Sets the count to {@code _maxCount}.<br>
+	 * Saves the updated value to the database.
+	 */
 	public void restock()
 	{
 		setCount(_maxCount);
 		save();
 	}
 	
+	/**
+	 * Saves the current state of this product to the database.<br>
+	 * It updates the count and next restock time in the {@code buylists} table.<br>
+	 * If an error occurs during the save process, it logs a warning.
+	 */
 	private void save()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -149,8 +232,9 @@ public class Product
 		{
 			statement.setInt(1, _buyListId);
 			statement.setInt(2, _item.getId());
-			statement.setLong(3, getCount());
-			statement.setLong(5, getCount());
+			final long count = getCount();
+			statement.setLong(3, count);
+			statement.setLong(5, count);
 			
 			final long nextRestockTime = BuyListTaskManager.getInstance().getRestockDelay(this);
 			if (nextRestockTime > 0)

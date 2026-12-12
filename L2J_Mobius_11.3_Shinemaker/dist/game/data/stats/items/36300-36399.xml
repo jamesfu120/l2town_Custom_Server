@@ -41,6 +41,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36309" name="Combat HP Replenishing Potion" type="EtcItem">
 		<!-- Recovers 2500 HP. If HP is full, recovers CP. Can only be used on the battleground. -->
@@ -305,6 +306,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9776" level="1" /> <!-- Freya's Refreshing Breeze (1-h.) -->
 		</skills>
@@ -322,6 +324,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9777" level="1" /> <!-- Pa'agrio's Warm Breeze (1-hour) -->
 		</skills>
@@ -340,6 +343,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9778" level="1" /> <!-- Sweet Chocolate (1-h.) -->
 		</skills>
@@ -358,6 +362,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9779" level="1" /> <!-- Returning Hero's Vitality Replenishing Juice -->
 		</skills>
@@ -376,6 +381,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9780" level="1" /> <!-- Pirate Elixir (1-h.) -->
 		</skills>
@@ -479,6 +485,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36340" name="Medal of Victory" additionalName="Event" type="EtcItem">
 		<!-- A medal used in the festival hosted by Amadeo Cadmus, the king of Aden. Medal of Glory/ Medal of Victory/ Medal of Friendship can be exchanged for Golden Chest through Event Manager Cocoring. -->
@@ -487,6 +494,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36341" name="Medal of Friendship" additionalName="Event" type="EtcItem">
 		<!-- A medal used in the festival hosted by Amadeo Cadmus, the king of Aden. Medal of Glory/ Medal of Victory/ Medal of Friendship can be exchanged for Golden Chest through Event Manager Cocoring. -->
@@ -495,6 +503,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36342" name="Agathion Bracelet" additionalName="Jr. Cocoring" type="Armor">
 		<!-- A bracelet received from Event Manager Cocoring. When equipped, summons Agathion Jr. Cocoring that can steal 1 Medal of Glory/ Victory/ Friendship once an hour. The agathion's effect's duration: 5 h. When equipped in a peaceful zone, recovers Vitality. -->
@@ -574,6 +583,7 @@
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hair2" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36349" name="Bracelet of Glory: Glory" additionalName="Event" type="Armor">
 		<!-- A reward for the Aden Golden Medal Event. Unlocks 5 talisman slots when equipped. MP +216, STR +1, INT +1. -->
@@ -813,6 +823,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36395" min="1" max="1" chance="100" /> <!-- Golden Chest (Reward) -->
 		</capsuled_items>
@@ -824,6 +835,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9792" level="1" /> <!-- Luminous Golden Chest -->
 		</skills>
@@ -836,6 +848,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9827" level="1" /> <!-- Treasure Chest -->
 		</skills>
@@ -848,6 +861,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9797" level="1" /> <!-- Hero's Treasure Chest -->
 		</skills>
@@ -860,6 +874,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9798" level="1" /> <!-- Head Accessory Box -->
 		</skills>
@@ -872,6 +887,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9799" level="1" /> <!-- Pendant Box -->
 		</skills>
@@ -884,6 +900,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9800" level="1" /> <!-- S-grade Enchant Scroll Box -->
 		</skills>
@@ -896,6 +913,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9801" level="1" /> <!-- R-grade Enchant Scroll Box -->
 		</skills>
@@ -908,6 +926,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9802" level="1" /> <!-- Attribute Stone Fragment Box -->
 		</skills>
@@ -920,6 +939,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9803" level="1" /> <!-- Ingredient Box -->
 		</skills>
@@ -932,6 +952,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9804" level="1" /> <!-- Hero's Enchant Stone Pack -->
 		</skills>
@@ -944,6 +965,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9805" level="1" /> <!-- Destruction Enchant Scroll Pack -->
 		</skills>
@@ -956,6 +978,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9806" level="1" /> <!-- Hero's Giant Enchant Scroll Pack -->
 		</skills>
@@ -968,6 +991,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9807" level="1" /> <!-- Hero's Blessed Enchant Scroll Pack -->
 		</skills>
@@ -980,6 +1004,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9808" level="1" /> <!-- Hero's Unbind Scroll Pack -->
 		</skills>
@@ -992,6 +1017,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9809" level="1" /> <!-- Hero's Attribute Crystal Pack -->
 		</skills>
@@ -1004,6 +1030,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9810" level="1" /> <!-- PK Pack -->
 		</skills>
@@ -1016,6 +1043,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9811" level="1" /> <!-- Reputation Pack -->
 		</skills>
@@ -1028,6 +1056,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9812" level="1" /> <!-- Mysterious Shot Box -->
 		</skills>
@@ -1040,6 +1069,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9813" level="1" /> <!-- Kaliel's Energy Pack -->
 		</skills>
@@ -1156,6 +1186,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36393" name="Returner's Soul" type="EtcItem">
 		<!-- Soul of those who resurrected and returned with Travis. Take this to the Aden Vanguard Quartermaster at the border of the Cemetery and the Seal of Shillien to get a reward. -->
@@ -1167,6 +1198,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36394" name="Praetorian's Supply Box" type="EtcItem">
 		<!-- Small reward received for killing those who resurrected and returned with Travis. Double-click to use it. Cannot be used in the Olympiad. -->
@@ -1182,6 +1214,7 @@
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9823" level="1" /> <!-- Escort's Supply Box -->
 		</skills>
@@ -1193,6 +1226,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9821" level="1" /> <!-- Reward Box -->
 		</skills>
@@ -1209,6 +1243,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36334" min="3" max="3" chance="20" /> <!-- Adrenaline Energy Drink - Event -->
 			<item id="36335" min="3" max="3" chance="20" /> <!-- Caffeine Energy Drink - Event -->
@@ -1229,6 +1264,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9824" level="1" /> <!-- Chest of Glory -->
 		</skills>
@@ -1242,6 +1278,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9825" level="1" /> <!-- Chest of Victory -->
 		</skills>
@@ -1255,6 +1292,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9826" level="1" /> <!-- Chest of Friendship -->
 		</skills>

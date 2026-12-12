@@ -25,16 +25,29 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A zone where PvP flag is automatically enabled.
+ * Represents a specific type of zone where the {@code PvP} flag is automatically enabled.<br>
+ * This ensures that players entering this area are permitted to engage in combat with one another.
  * @author Stayway
  */
 public class FlagPvPZone extends ZoneType
 {
+	/**
+	 * Creates a new {@code FlagPvPZone} instance.<br>
+	 * This zone automatically enables the PvP flag for players.
+	 * @param id The unique identifier for this zone.
+	 */
 	public FlagPvPZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If it is, the player's PvP flag is updated to {@code 1}.<br>
+	 * The player also receives a notification message.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -47,6 +60,13 @@ public class FlagPvPZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves this zone.<br>
+	 * It checks if the creature is a {@code Player}.<br>
+	 * If the player has an active PvP flag, it resets the flag to {@code 0}.<br>
+	 * The player receives a message and their information is broadcasted.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -62,6 +82,12 @@ public class FlagPvPZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} dies within this zone.<br>
+	 * It treats the death as an exit from the zone.<br>
+	 * The {@code onExit} method is triggered for the creature.
+	 * @param creature The {@code Creature} that died inside the zone.
+	 */
 	@Override
 	public void onDieInside(Creature creature)
 	{
@@ -69,6 +95,11 @@ public class FlagPvPZone extends ZoneType
 		onExit(creature);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} revives within this zone.<br>
+	 * It triggers the logic for entering the zone to ensure proper state updates.
+	 * @param creature The {@code Creature} that has just revived.
+	 */
 	@Override
 	public void onReviveInside(Creature creature)
 	{

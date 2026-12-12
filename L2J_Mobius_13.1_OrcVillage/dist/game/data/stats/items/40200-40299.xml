@@ -179,6 +179,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40214" min="1" max="1" chance="100" /> <!-- Antharas' Blessed Earring Pack - 7-day -->
 			<item id="40215" min="1" max="1" chance="100" /> <!-- Valakas' Blessed Necklace Pack - 7-day -->
@@ -198,6 +199,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37732" min="1" max="1" chance="100" /> <!-- Antharas' Blessed Earring - 7-day -->
 		</capsuled_items>
@@ -213,6 +215,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37733" min="1" max="1" chance="100" /> <!-- Valakas' Blessed Necklace - 7-day -->
 		</capsuled_items>
@@ -228,6 +231,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37734" min="1" max="1" chance="100" /> <!-- Tauti's Ring - 7-day -->
 		</capsuled_items>
@@ -243,6 +247,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37735" min="1" max="1" chance="100" /> <!-- Earth Wyrm's Ring - 7-day -->
 		</capsuled_items>
@@ -258,6 +263,7 @@
 		<set name="time" val="10080" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37736" min="1" max="1" chance="100" /> <!-- Immortal Zaken's Earring - 7-day -->
 		</capsuled_items>
@@ -343,6 +349,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18123" level="1" /> <!-- Scroll of Escape: Aden -->
 		</skills>
@@ -358,6 +365,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18124" level="1" /> <!-- Scroll of Escape: Pagan Temple -->
 		</skills>
@@ -387,6 +395,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18126" level="1" /> <!-- Freya's Frozen Scroll -->
 		</skills>
@@ -443,6 +452,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
 		<set name="reuse_delay" val="540000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18130" level="1" /> <!-- Freya's Frozen Scroll -->
 		</skills>
@@ -530,6 +540,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
 			<skill id="18133" level="1" /> <!-- Release Agathion's Seal - Freya -->
@@ -553,6 +564,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18142" level="1" /> <!-- Freya's Supply Box -->
 		</skills>
@@ -567,6 +579,7 @@
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18143" level="1" /> <!-- Freya's Heart -->
 		</skills>
@@ -594,6 +607,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40231" min="1" max="1" chance="100" /> <!-- Freya's Frozen Scroll - Event -->
 		</capsuled_items>
@@ -607,6 +621,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="40237" min="1" max="1" chance="100" /> <!-- Agathion Summon Bracelet - Freya - 30-day -->
 		</capsuled_items>
@@ -1166,6 +1181,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18145" level="1" /> <!-- Orc's Normal Old Box -->
 		</skills>
@@ -1177,6 +1193,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18146" level="1" /> <!-- Orc's Luxury Old Box -->
 		</skills>
@@ -1191,6 +1208,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18147" level="1" /> <!-- Ertheia's Boost Scroll -->
 		</skills>
@@ -1397,6 +1415,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="40290" name="Lara's Key Card Pack" additionalName="Normal" type="EtcItem">
 		<!-- Double-click to obtain Rarra the Cat's Key Card. -->
@@ -1408,6 +1427,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="38750" min="1" max="1" chance="100" /> <!-- Rarra the Cat's Key Card -->
 		</capsuled_items>
@@ -1559,6 +1579,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18149" level="1" /> <!-- Appearance Stone: Monster Weapon - Turikki's Blunt Weapon -->
 		</skills>
@@ -1571,6 +1592,7 @@
 		<set name="etcitem_type" val="SHAPE_SHIFTING_WP_FIXED" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18150" level="1" /> <!-- Appearance Stone: Monster Weapon - Tayga Archer's Bow -->
 		</skills>
@@ -1603,7 +1625,7 @@
 		<!-- Monster weapon. -->
 		<set name="icon" val="icon.pailaka_invader_bow_wp_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="weapon_type" val="BOW" />
 		<set name="crystal_type" val="D" />
 		<set name="is_dropable" val="false" />

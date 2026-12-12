@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:complexType name="paramType" mixed="true">
+		<xs:sequence>
+			<xs:any minOccurs="0" maxOccurs="unbounded" processContents="skip" />
+		</xs:sequence>
+		<xs:anyAttribute processContents="skip" />
+	</xs:complexType>
+	<xs:complexType name="namedBlockType" mixed="true">
+		<xs:sequence>
+			<xs:any minOccurs="0" maxOccurs="unbounded" processContents="skip" />
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:string" use="required" />
+		<xs:anyAttribute processContents="skip" />
+	</xs:complexType>
+	<xs:element name="list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element maxOccurs="unbounded" name="skill">
+					<xs:complexType>
+						<xs:choice minOccurs="0" maxOccurs="unbounded">
+							<xs:element name="abnormalInstant" type="paramType" />
+							<xs:element name="abnormalLevel" type="paramType" />
+							<xs:element name="abnormalTime" type="paramType" />
+							<xs:element name="abnormalType" type="paramType" />
+							<xs:element name="abnormalVisualEffect" type="paramType" />
+							<xs:element name="activateRate" type="paramType" />
+							<xs:element name="affectLimit" type="paramType" />
+							<xs:element name="affectObject" type="paramType" />
+							<xs:element name="affectRange" type="paramType" />
+							<xs:element name="affectScope" type="paramType" />
+							<xs:element name="afterEffectId" type="paramType" />
+							<xs:element name="aggroPoints" type="paramType" />
+							<xs:element name="attribute" type="paramType" />
+							<xs:element name="attributePower" type="paramType" />
+							<xs:element name="attributeType" type="paramType" />
+							<xs:element name="attributeValue" type="paramType" />
+							<xs:element name="baseCritRate" type="paramType" />
+							<xs:element name="basicProperty" type="paramType" />
+							<xs:element name="blockedInOlympiad" type="paramType" />
+							<xs:element name="blowChance" type="paramType" />
+							<xs:element name="canBeDispelled" type="paramType" />
+							<xs:element name="castRange" type="paramType" />
+							<xs:element name="channelingSkillId" type="paramType" />
+							<xs:element name="channelingStart" type="paramType" />
+							<xs:element name="channelingTickInterval" type="paramType" />
+							<xs:element name="chargeConsume" type="paramType" />
+							<xs:element name="coolTime" type="paramType" />
+							<xs:element name="despawnDelay" type="paramType" />
+							<xs:element name="displayId" type="paramType" />
+							<xs:element name="dmgDirectlyToHp" type="paramType" />
+							<xs:element name="effectPoint" type="paramType" />
+							<xs:element name="effectRange" type="paramType" />
+							<xs:element name="excludedFromCheck" type="paramType" />
+							<xs:element name="fanRange" type="paramType" />
+							<xs:element name="feed" type="paramType" />
+							<xs:element name="flyCourse" type="paramType" />
+							<xs:element name="flyRadius" type="paramType" />
+							<xs:element name="flyType" type="paramType" />
+							<xs:element name="hitCancelTime" type="paramType" />
+							<xs:element name="hitTime" type="paramType" />
+							<xs:element name="hpConsume" type="paramType" />
+							<xs:element name="icon" type="paramType" />
+							<xs:element name="ignoreShld" type="paramType" />
+							<xs:element name="inheritElementals" type="paramType" />
+							<xs:element name="inheritPercent" type="paramType" />
+							<xs:element name="isDebuff" type="paramType" />
+							<xs:element name="isMagic" type="paramType" />
+							<xs:element name="isOutpost" type="paramType" />
+							<xs:element name="isPvPOnly" type="paramType" />
+							<xs:element name="isRecoveryHerb" type="paramType" />
+							<xs:element name="isSuicideAttack" type="paramType" />
+							<xs:element name="isTriggeredSkill" type="paramType" />
+							<xs:element name="itemConsumeCount" type="paramType" />
+							<xs:element name="itemConsumeId" type="paramType" />
+							<xs:element name="learnSkillId" type="paramType" />
+							<xs:element name="lethalStrikeRate" type="paramType" />
+							<xs:element name="lvlBonusRate" type="paramType" />
+							<xs:element name="magicLevel" type="paramType" />
+							<xs:element name="minPledgeClass" type="paramType" />
+							<xs:element name="mpConsume" type="paramType" />
+							<xs:element name="mpInitialConsume" type="paramType" />
+							<xs:element name="mpPerChanneling" type="paramType" />
+							<xs:element name="nextActionAttack" type="paramType" />
+							<xs:element name="offensive" type="paramType" />
+							<xs:element name="operateType" type="paramType" />
+							<xs:element name="overHit" type="paramType" />
+							<xs:element name="power" type="paramType" />
+							<xs:element name="pvpPower" type="paramType" />
+							<xs:element name="removedOnAnyActionExceptMove" type="paramType" />
+							<xs:element name="removedOnDamage" type="paramType" />
+							<xs:element name="resetQuest" type="paramType" />
+							<xs:element name="reuseDelay" type="paramType" />
+							<xs:element name="simultaneousCast" type="paramType" />
+							<xs:element name="soulMaxConsumeCount" type="paramType" />
+							<xs:element name="staticReuse" type="paramType" />
+							<xs:element name="stayAfterDeath" type="paramType" />
+							<xs:element name="stayOnSubclassChange" type="paramType" />
+							<xs:element name="targetType" type="paramType" />
+							<xs:element name="trait" type="paramType" />
+							<xs:element name="channelingEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="conditions">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="condition" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="effects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="endEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="passiveConditions">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="condition" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="pveEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="pvpEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="selfEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="startEffects">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element minOccurs="0" maxOccurs="unbounded" name="effect" type="namedBlockType" />
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+						</xs:choice>
+						<xs:attribute name="id" type="xs:unsignedInt" use="required" />
+						<xs:attribute name="toLevel" type="xs:unsignedShort" use="required" />
+						<xs:attribute name="name" type="xs:string" use="required" />
+						<xs:attribute name="enchantGroup1" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup2" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup3" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup4" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup5" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup6" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup7" type="xs:unsignedByte" use="optional" />
+						<xs:attribute name="enchantGroup8" type="xs:unsignedByte" use="optional" />
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

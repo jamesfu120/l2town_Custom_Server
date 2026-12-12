@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Central registry mapping identifiers to their {@code ServerPacket} implementations.
  * @author Mobius
  */
 public enum ServerPackets
@@ -725,17 +726,31 @@ public enum ServerPackets
 	private final int _id1;
 	private final int _id2;
 	
+	/**
+	 * Creates a packet entry from a single identifier, defaulting the secondary identifier to -1.
+	 * @param id1 primary packet identifier
+	 */
 	ServerPackets(int id1)
 	{
 		this(id1, -1);
 	}
 	
+	/**
+	 * Creates a packet entry from two identifiers.
+	 * @param id1 first identifier
+	 * @param id2 second identifier
+	 */
 	ServerPackets(int id1, int id2)
 	{
 		_id1 = id1;
 		_id2 = id2;
 	}
 	
+	/**
+	 * Writes the packet identifier to the buffer, optionally logging the packet name when debugging is enabled.
+	 * @param packet the {@code ServerPacket} whose identifier is written
+	 * @param buffer the {@code WriteBuffer} receiving the data
+	 */
 	public void writeId(ServerPacket packet, WriteBuffer buffer)
 	{
 		if (DevelopmentConfig.DEBUG_SERVER_PACKETS)

@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowDominionRegistry;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Mercenary Captain AI.
+ * This class defines the artificial intelligence behavior for the {@code MercenaryCaptain} NPC.<br>
+ * It handles the logic for how this specific unit interacts with players and the game world.
  * @author malyelfik
  */
 public class MercenaryCaptain extends Script
@@ -66,6 +67,11 @@ public class MercenaryCaptain extends Script
 	private static final int MIN_LEVEL = 40;
 	private static final int CLASS_LEVEL = 2;
 	
+	/**
+	 * Private constructor for the {@code MercenaryCaptain} class.<br>
+	 * This constructor initializes the NPC data and quest timers.<br>
+	 * It registers all required NPCs and sets up initial events.
+	 */
 	private MercenaryCaptain()
 	{
 		for (int id : NPCS.keySet())
@@ -81,12 +87,20 @@ public class MercenaryCaptain extends Script
 			{
 				if (NPCS.containsKey(spawn.getId()))
 				{
-					startQuestTimer("say", DELAY, spawn.getNpc(), null, true);
+					startScriptTimer("say", DELAY, spawn.getNpc(), true);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles various events triggered by the Mercenary Captain NPC.<br>
+	 * This method processes interactions like trading striders or checking certificates.<br>
+	 * @param event The unique identifier for the specific action to perform.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A {@code String} representing the HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -188,7 +202,21 @@ public class MercenaryCaptain extends Script
 				}
 			}
 		}
-		else if (event.equalsIgnoreCase("say") && !npc.isDecayed())
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timed dialogue of the {@code MercenaryCaptain} NPC.<br>
+	 * It makes the {@code Npc} shout a message depending on the territory war state.
+	 * @param event The unique identifier for the timer.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance, always {@code null} for this timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equalsIgnoreCase("say") && !npc.isDecayed())
 		{
 			if (TerritoryWarManager.getInstance().isTWInProgress())
 			{
@@ -203,10 +231,16 @@ public class MercenaryCaptain extends Script
 				npc.broadcastSay(ChatType.NPC_SHOUT, NpcStringId.DO_YOU_WISH_TO_FIGHT_ARE_YOU_AFRAID_NO_MATTER_HOW_HARD_YOU_TRY_YOU_HAVE_NOWHERE_TO_RUN_BUT_IF_YOU_FACE_IT_HEAD_ON_OUR_MERCENARY_TROOP_WILL_HELP_YOU_OUT);
 			}
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct HTML message to display when a player talks to an {@code Npc} for the first time.<br>
+	 * The logic checks the player's level, class level, and lordship status.<br>
+	 * It also considers whether a siege or territory war is currently in progress.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the filename of the HTML message to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -227,6 +261,11 @@ public class MercenaryCaptain extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code MercenaryCaptain} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new MercenaryCaptain();

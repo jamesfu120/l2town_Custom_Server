@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list applyTaxes="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+<list noAugmented="true" applyTaxes="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
 	<npcs>
 		<npc>30678</npc> <!-- Helton -->
 	</npcs>
@@ -13,7 +13,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="183" id="1459" />
 		<!-- Adena -->
-		<ingredient count="548100" id="57" />
+		<ingredient count="548100" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Caliburs -->
 		<production count="1" id="2566" />
 	</item>
@@ -27,7 +27,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="183" id="1459" />
 		<!-- Adena -->
-		<ingredient count="548100" id="57" />
+		<ingredient count="548100" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Sword of Limit -->
 		<production count="1" id="2567" />
 	</item>
@@ -41,7 +41,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="183" id="1459" />
 		<!-- Adena -->
-		<ingredient count="548100" id="57" />
+		<ingredient count="548100" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Sword of Delusion -->
 		<production count="1" id="2568" />
 	</item>
@@ -55,7 +55,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="183" id="1459" />
 		<!-- Adena -->
-		<ingredient count="548100" id="57" />
+		<ingredient count="548100" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Sword of Nightmare -->
 		<production count="1" id="2569" />
 	</item>
@@ -69,7 +69,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="183" id="1459" />
 		<!-- Adena -->
-		<ingredient count="548100" id="57" />
+		<ingredient count="548100" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Tsurugi -->
 		<production count="1" id="2570" />
 	</item>
@@ -83,7 +83,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Sword of Limit -->
 		<production count="1" id="2577" />
 	</item>
@@ -97,7 +97,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Shamshir*Sword of Delusion -->
 		<production count="1" id="2578" />
 	</item>
@@ -111,7 +111,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Katana*Sword of Limit -->
 		<production count="1" id="2586" />
 	</item>
@@ -125,7 +125,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Katana*Sword of Delusion -->
 		<production count="1" id="2587" />
 	</item>
@@ -139,7 +139,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Sword of Limit -->
 		<production count="1" id="2594" />
 	</item>
@@ -153,7 +153,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Spirit Sword*Sword of Delusion -->
 		<production count="1" id="2595" />
 	</item>
@@ -167,7 +167,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Sword of Limit -->
 		<production count="1" id="2601" />
 	</item>
@@ -181,7 +181,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="315" id="1459" />
 		<!-- Adena -->
-		<ingredient count="945000" id="57" />
+		<ingredient count="945000" id="57" isTaxIngredient="true" />
 		<!-- Raid Sword*Sword of Delusion -->
 		<production count="1" id="2602" />
 	</item>
@@ -195,7 +195,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="124" id="1459" />
 		<!-- Adena -->
-		<ingredient count="372600" id="57" />
+		<ingredient count="372600" id="57" isTaxIngredient="true" />
 		<!-- Stormbringer*Samurai Long sword -->
 		<production count="1" id="2571" />
 	</item>
@@ -209,7 +209,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Sword of Limit -->
 		<production count="1" id="2607" />
 	</item>
@@ -223,7 +223,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Caliburs*Sword of Delusion -->
 		<production count="1" id="2608" />
 	</item>
@@ -237,7 +237,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Limit*Sword of Limit -->
 		<production count="1" id="2612" />
 	</item>
@@ -251,7 +251,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Limit*Sword of Delusion -->
 		<production count="1" id="2613" />
 	</item>
@@ -265,7 +265,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Limit*Sword of Nightmare -->
 		<production count="1" id="2614" />
 	</item>
@@ -279,7 +279,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Limit*Tsurugi -->
 		<production count="1" id="2615" />
 	</item>
@@ -293,7 +293,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Delusion*Sword of Delusion -->
 		<production count="1" id="2617" />
 	</item>
@@ -307,7 +307,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Delusion*Sword of Nightmare -->
 		<production count="1" id="2618" />
 	</item>
@@ -321,7 +321,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="38" id="1459" />
 		<!-- Adena -->
-		<ingredient count="113400" id="57" />
+		<ingredient count="113400" id="57" isTaxIngredient="true" />
 		<!-- Sword of Delusion*Tsurugi -->
 		<production count="1" id="2619" />
 	</item>
@@ -335,7 +335,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="438" id="1459" />
 		<!-- Adena -->
-		<ingredient count="1314900" id="57" />
+		<ingredient count="1314900" id="57" isTaxIngredient="true" />
 		<!-- Sword of Limit*Samurai Long Sword -->
 		<production count="1" id="2616" />
 	</item>
@@ -349,7 +349,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="438" id="1459" />
 		<!-- Adena -->
-		<ingredient count="1314900" id="57" />
+		<ingredient count="1314900" id="57" isTaxIngredient="true" />
 		<!-- Sword of Delusion*Samurai Long Sword -->
 		<production count="1" id="2620" />
 	</item>
@@ -363,7 +363,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="20" id="1459" />
 		<!-- Adena -->
-		<ingredient count="60900" id="57" />
+		<ingredient count="60900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Caliburs -->
 		<production count="1" id="11868" />
 	</item>
@@ -377,7 +377,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="20" id="1459" />
 		<!-- Adena -->
-		<ingredient count="60900" id="57" />
+		<ingredient count="60900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Sword of Limit -->
 		<production count="1" id="11864" />
 	</item>
@@ -391,7 +391,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="20" id="1459" />
 		<!-- Adena -->
-		<ingredient count="60900" id="57" />
+		<ingredient count="60900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Sword of Delusion -->
 		<production count="1" id="11865" />
 	</item>
@@ -405,7 +405,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="20" id="1459" />
 		<!-- Adena -->
-		<ingredient count="60900" id="57" />
+		<ingredient count="60900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Sword of Nightmare -->
 		<production count="1" id="11866" />
 	</item>
@@ -419,7 +419,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="20" id="1459" />
 		<!-- Adena -->
-		<ingredient count="60900" id="57" />
+		<ingredient count="60900" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Tsurugi -->
 		<production count="1" id="11867" />
 	</item>
@@ -433,7 +433,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Sword of Limit -->
 		<production count="1" id="11874" />
 	</item>
@@ -447,7 +447,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Shamshir*Sword of Delusion -->
 		<production count="1" id="11875" />
 	</item>
@@ -461,7 +461,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Sword of Limit -->
 		<production count="1" id="11884" />
 	</item>
@@ -475,7 +475,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Katana*Sword of Delusion -->
 		<production count="1" id="11885" />
 	</item>
@@ -489,7 +489,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Sword of Limit -->
 		<production count="1" id="11879" />
 	</item>
@@ -503,7 +503,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Spirit Sword*Sword of Delusion -->
 		<production count="1" id="11880" />
 	</item>
@@ -517,7 +517,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Sword of Limit -->
 		<production count="1" id="11869" />
 	</item>
@@ -531,7 +531,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="35" id="1459" />
 		<!-- Adena -->
-		<ingredient count="105000" id="57" />
+		<ingredient count="105000" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Raid Sword*Sword of Delusion -->
 		<production count="1" id="11870" />
 	</item>
@@ -545,7 +545,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="14" id="1459" />
 		<!-- Adena -->
-		<ingredient count="41400" id="57" />
+		<ingredient count="41400" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Stormbringer*Samurai Long Sword -->
 		<production count="1" id="11901" />
 	</item>
@@ -559,7 +559,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Sword of Limit -->
 		<production count="1" id="11910" />
 	</item>
@@ -573,7 +573,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Caliburs*Sword of Delusion -->
 		<production count="1" id="11911" />
 	</item>
@@ -587,7 +587,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Limit*Sword of Limit -->
 		<production count="1" id="11891" />
 	</item>
@@ -601,7 +601,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Limit*Sword of Delusion -->
 		<production count="1" id="11892" />
 	</item>
@@ -615,7 +615,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Limit*Sword of Nightmare -->
 		<production count="1" id="11893" />
 	</item>
@@ -629,7 +629,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Limit*Tsurugi -->
 		<production count="1" id="11894" />
 	</item>
@@ -643,7 +643,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Delusion*Sword of Delusion -->
 		<production count="1" id="11897" />
 	</item>
@@ -657,7 +657,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Delusion*Sword of Nightmare -->
 		<production count="1" id="11898" />
 	</item>
@@ -671,7 +671,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="4" id="1459" />
 		<!-- Adena -->
-		<ingredient count="12600" id="57" />
+		<ingredient count="12600" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Delusion*Tsurugi -->
 		<production count="1" id="11899" />
 	</item>
@@ -685,7 +685,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="49" id="1459" />
 		<!-- Adena -->
-		<ingredient count="146100" id="57" />
+		<ingredient count="146100" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Limit*Samurai Long Sword -->
 		<production count="1" id="11924" />
 	</item>
@@ -699,7 +699,7 @@
 		<!-- Crystal (C-Grade) -->
 		<ingredient count="49" id="1459" />
 		<!-- Adena -->
-		<ingredient count="146100" id="57" />
+		<ingredient count="146100" id="57" isTaxIngredient="true" />
 		<!-- Common Item - Sword of Delusion*Samurai Long Sword -->
 		<production count="1" id="11925" />
 	</item>

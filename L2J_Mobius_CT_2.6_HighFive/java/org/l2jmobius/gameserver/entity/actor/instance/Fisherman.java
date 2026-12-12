@@ -38,11 +38,17 @@ import org.l2jmobius.gameserver.network.serverpackets.AcquireSkillList;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents a specialized merchant NPC that handles fishing mechanics.<br>
+ * This class extends {@code Merchant} to provide unique behaviors for players interacting with fishing spots.
+ */
 public class Fisherman extends Merchant
 {
 	/**
-	 * Creates a fisherman.
-	 * @param template the fisherman NPC template
+	 * Creates a new {@code Fisherman} instance.<br>
+	 * This constructor initializes the actor using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Fisherman}.
+	 * @param template The {@code NpcTemplate} used to create this fisherman.
 	 */
 	public Fisherman(NpcTemplate template)
 	{
@@ -50,6 +56,13 @@ public class Fisherman extends Merchant
 		setInstanceType(InstanceType.Fisherman);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific fisherman HTML page.<br>
+	 * It constructs a path based on the provided NPC ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional numeric value used to differentiate pages.
+	 * @return A {@code String} representing the full file path to the HTML resource.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{
@@ -66,6 +79,13 @@ public class Fisherman extends Merchant
 		return "data/html/fisherman/" + pom + ".htm";
 	}
 	
+	/**
+	 * Handles feedback from a bypass command sent by a player.<br>
+	 * It checks the {@code command} to show skill lists or fishing event screens.<br>
+	 * If no specific commands match, it passes the request to the superclass method.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the bypass command.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -108,6 +128,13 @@ public class Fisherman extends Merchant
 		}
 	}
 	
+	/**
+	 * Displays the list of available fishing skills to a player.<br>
+	 * It checks if the {@code Player} has any new skills to learn.<br>
+	 * If no skills are available, it sends a message regarding the required level.<br>
+	 * Otherwise, it sends the list of acquirable skills.
+	 * @param player The {@code Player} who will view the skill list.
+	 */
 	public static void showFishSkillList(Player player)
 	{
 		final List<SkillLearn> skills = SkillTreeData.getInstance().getAvailableFishingSkills(player);
@@ -145,6 +172,14 @@ public class Fisherman extends Merchant
 		}
 	}
 	
+	/**
+	 * Sends a specific HTML file to a player.<br>
+	 * This method creates an {@code NpcHtmlMessage} for the given {@code Npc}.<br>
+	 * It sets the path using the provided {@code htmlName} and sends it to the {@code Player}.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param npc The {@code Npc} associated with the HTML content.
+	 * @param htmlName The name of the HTML file located in the fisherman championship folder.
+	 */
 	private void sendHtml(Player player, Npc npc, String htmlName)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());

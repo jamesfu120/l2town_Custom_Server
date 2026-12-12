@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeMasteryInfo;
 
 /**
+ * This packet is sent by the client to request a specific mastery set for a pledge.<br>
+ * It allows the player to update their active mastery configuration.
  * @author Mobius
  */
 public class RequestExPledgeMasterySet extends ClientPacket
@@ -70,7 +72,8 @@ public class RequestExPledgeMasterySet extends ClientPacket
 		}
 		
 		// Check if it can be learned.
-		if (clan.getTotalDevelopmentPoints() <= clan.getUsedDevelopmentPoints())
+		final int usedDevelopmentPoints = clan.getUsedDevelopmentPoints();
+		if (clan.getTotalDevelopmentPoints() <= usedDevelopmentPoints)
 		{
 			player.sendMessage("Your clan develpment points are not sufficient.");
 			return;
@@ -108,7 +111,7 @@ public class RequestExPledgeMasterySet extends ClientPacket
 		// Learn.
 		clan.takeReputationScore(mastery.getClanReputation());
 		clan.addMastery(mastery.getId());
-		clan.setDevelopmentPoints(clan.getUsedDevelopmentPoints() + 1);
+		clan.setDevelopmentPoints(usedDevelopmentPoints + 1);
 		for (Skill skill : mastery.getSkills())
 		{
 			clan.addNewSkill(skill);

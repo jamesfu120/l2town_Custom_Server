@@ -1,34 +1,39 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00326_VanquishRemnants;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Vanquish Remnants (326)
- * @author xban1x
+ * @author xban1x, Mobius
  */
 public class Q00326_VanquishRemnants extends Quest
 {
@@ -74,82 +79,88 @@ public class Q00326_VanquishRemnants extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		if (qs != null)
+		if (qs == null)
 		{
-			switch (event)
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "leopold_q0326_03.htm":
 			{
-				case "30435-03.htm":
+				if (qs.isCreated())
 				{
 					qs.startQuest();
 					htmltext = event;
-					break;
 				}
-				case "30435-07.html":
-				{
-					qs.exitQuest(true, true);
-					htmltext = event;
-					break;
-				}
-				case "30435-08.html":
-				{
-					htmltext = event;
-					break;
-				}
+				break;
+			}
+			case "leopold_q0326_07.html":
+			{
+				qs.exitQuest(true, true);
+				htmltext = event;
+				break;
+			}
+			case "leopold_q0326_08.html":
+			{
+				htmltext = event;
+				break;
 			}
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && (getRandom(100) < MONSTERS.get(npc.getId())[0]))
-		{
-			giveItems(killer, MONSTERS.get(npc.getId())[1], 1);
-			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = null;
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30435-02.htm" : "30435-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				final long red_badges = getQuestItemsCount(player, RED_CROSS_BADGE);
-				final long blue_badges = getQuestItemsCount(player, BLUE_CROSS_BADGE);
-				final long black_badges = getQuestItemsCount(player, BLACK_CROSS_BADGE);
-				final long sum = red_badges + blue_badges + black_badges;
-				if (sum > 0)
-				{
-					if ((sum >= 100) && !hasQuestItems(player, BLACK_LION_MARK))
-					{
-						giveItems(player, BLACK_LION_MARK, 1);
-					}
-					
-					giveAdena(player, ((red_badges * 46) + (blue_badges * 52) + (black_badges * 58) + ((sum >= 10) ? 4320 : 0)), true);
-					takeItems(player, -1, RED_CROSS_BADGE, BLUE_CROSS_BADGE, BLACK_CROSS_BADGE);
-					htmltext = (sum >= 100) ? (hasQuestItems(player, BLACK_LION_MARK)) ? "30435-09.html" : "30435-06.html" : "30435-05.html";
-				}
-				else
-				{
-					htmltext = "30435-04.html";
-				}
-				break;
-			}
+			return (player.getLevel() >= MIN_LEVEL) ? "leopold_q0326_02.htm" : "leopold_q0326_01.htm";
 		}
 		
-		return htmltext;
+		if (!qs.isStarted())
+		{
+			return null;
+		}
+		
+		final long redBadges = getQuestItemsCount(player, RED_CROSS_BADGE);
+		final long blueBadges = getQuestItemsCount(player, BLUE_CROSS_BADGE);
+		final long blackBadges = getQuestItemsCount(player, BLACK_CROSS_BADGE);
+		final long sum = redBadges + blueBadges + blackBadges;
+		if (sum == 0)
+		{
+			return "leopold_q0326_04.html";
+		}
+		
+		// Retail picks the page from whether the mark was already held, before handing it over.
+		final boolean hadLionMark = hasQuestItems(player, BLACK_LION_MARK);
+		if ((sum >= 100) && !hadLionMark)
+		{
+			giveItems(player, BLACK_LION_MARK, 1);
+		}
+		
+		giveAdena(player, ((redBadges * 46) + (blueBadges * 52) + (blackBadges * 58) + ((sum >= 10) ? 4320 : 0)), true);
+		takeItems(player, -1, RED_CROSS_BADGE, BLUE_CROSS_BADGE, BLACK_CROSS_BADGE);
+		return (sum < 100) ? "leopold_q0326_05.html" : hadLionMark ? "leopold_q0326_09.html" : "leopold_q0326_06.html";
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, false))
+		{
+			return;
+		}
+		
+		final int[] drop = MONSTERS.get(npc.getId());
+		if (getRandom(100) < drop[0])
+		{
+			giveItems(killer, drop[1], 1);
+			playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

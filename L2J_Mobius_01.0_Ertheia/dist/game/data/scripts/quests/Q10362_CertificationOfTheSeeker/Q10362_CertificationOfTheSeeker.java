@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10362_CertificationOfTheSeeker;
 
@@ -33,7 +37,7 @@ import quests.Q10361_RolesOfTheSeeker.Q10361_RolesOfTheSeeker;
 
 /**
  * Certification of The Seeker (10362)
- * @author Gladicek
+ * @author Gladicek, Trevor The Third
  */
 public class Q10362_CertificationOfTheSeeker extends Quest
 {
@@ -50,6 +54,13 @@ public class Q10362_CertificationOfTheSeeker extends Quest
 	// Misc
 	private static final int MIN_LEVEL = 10;
 	private static final int MAX_LEVEL = 20;
+	
+	// Rewards
+	private static final int EXP_REWARD = 50000;
+	private static final int SP_REWARD = 12;
+	private static final int ADENA_REWARD = 43000;
+	private static final int GLOVES_REWARD = 1;
+	private static final int HEALING_POTION_REWARD = 50;
 	
 	public Q10362_CertificationOfTheSeeker()
 	{
@@ -81,6 +92,11 @@ public class Q10362_CertificationOfTheSeeker extends Quest
 			}
 			case "33449-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setMemoStateEx(STALKER, 0);
 				qs.setMemoStateEx(CRAWLER, 0);
@@ -91,10 +107,10 @@ public class Q10362_CertificationOfTheSeeker extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					giveItems(player, GLOVES, 1);
-					giveAdena(player, 430, true);
-					giveItems(player, HEALING_POTION, 50);
-					addExpAndSp(player, 50000, 12);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					giveItems(player, HEALING_POTION, HEALING_POTION_REWARD);
+					giveItems(player, GLOVES, GLOVES_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 					break;
@@ -104,40 +120,6 @@ public class Q10362_CertificationOfTheSeeker extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isCond(1))
-		{
-			int killedStalker = qs.getMemoStateEx(STALKER);
-			int killedCrawler = qs.getMemoStateEx(CRAWLER);
-			if (npc.getId() == STALKER)
-			{
-				killedStalker++;
-				if (killedStalker <= 10)
-				{
-					qs.setMemoStateEx(STALKER, killedStalker);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-			else if (npc.getId() == CRAWLER)
-			{
-				killedCrawler++;
-				if (killedCrawler <= 5)
-				{
-					qs.setMemoStateEx(CRAWLER, killedCrawler);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-			
-			if ((killedStalker == 10) && (killedCrawler == 5))
-			{
-				qs.setCond(2, true);
-			}
-		}
 	}
 	
 	@Override
@@ -198,6 +180,46 @@ public class Q10362_CertificationOfTheSeeker extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isCond(1))
+		{
+			switch (npc.getId())
+			{
+				case STALKER:
+				{
+					final int killedStalker = qs.getMemoStateEx(STALKER);
+					if (killedStalker < 10)
+					{
+						qs.setMemoStateEx(STALKER, killedStalker + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
+				case CRAWLER:
+				{
+					final int killedCrawler = qs.getMemoStateEx(CRAWLER);
+					if (killedCrawler < 5)
+					{
+						qs.setMemoStateEx(CRAWLER, killedCrawler + 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					break;
+				}
+			}
+			
+			final int killedStalkers = qs.getMemoStateEx(STALKER);
+			final int killedCrawlers = qs.getMemoStateEx(CRAWLER);
+			
+			if ((killedStalkers == 10) && (killedCrawlers == 5))
+			{
+				qs.setCond(2, true);
+			}
+		}
 	}
 	
 	@Override

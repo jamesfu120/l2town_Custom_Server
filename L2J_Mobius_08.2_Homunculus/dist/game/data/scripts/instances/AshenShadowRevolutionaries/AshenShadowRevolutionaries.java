@@ -43,6 +43,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
+ * This class handles the logic for the {@code AshenShadowRevolutionaries} instance.<br>
+ * It manages the progression, events, and NPC interactions within this specific dungeon.<br>
+ * It extends {@code InstanceScript} to define the sequence of actions for players.
  * @author Mobius, Liamxroy
  * @URL https://l2wiki.com/Ashen_Shadow_Revolutionaries
  * @VIDEO https://www.youtube.com/watch?v=ohkxylKJAtQ
@@ -148,6 +151,11 @@ public class AshenShadowRevolutionaries extends InstanceScript
 	private static final ScriptZone TOWN_ZONE = ZoneManager.getInstance().getZoneById(60200, ScriptZone.class);
 	private static final int TEMPLATE_ID = 260;
 	
+	/**
+	 * Initializes the {@code AshenShadowRevolutionaries} instance script.<br>
+	 * This constructor sets up all required NPCs, spawn IDs, and interaction rules.<br>
+	 * It configures the starting conditions for the instance.
+	 */
 	public AshenShadowRevolutionaries()
 	{
 		super(TEMPLATE_ID);
@@ -164,6 +172,14 @@ public class AshenShadowRevolutionaries extends InstanceScript
 		addExitZoneId(TOWN_ZONE.getId());
 	}
 	
+	/**
+	 * Handles specific script events for the Ashen Shadow Revolutionaries instance.<br>
+	 * It manages logic for entering the instance, interacting with chests, and opening boxes.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} triggering the event.
+	 * @return A {@code String} result or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -221,18 +237,7 @@ public class AshenShadowRevolutionaries extends InstanceScript
 				
 				if (player.getInstanceWorld() != null)
 				{
-					startQuestTimer("chest_talk", 1000, player.getInstanceWorld().getNpc(TREASURE_CHEST), null);
-				}
-				
-				return null;
-			}
-			case "chest_talk":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if ((world != null) && world.isStatus(0))
-				{
-					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OPEN_THIS_BOX);
-					startQuestTimer("chest_talk", 10000, npc, null);
+					startScriptTimer("chest_talk", 1000, player.getInstanceWorld().getNpc(TREASURE_CHEST));
 				}
 				
 				return null;
@@ -246,17 +251,18 @@ public class AshenShadowRevolutionaries extends InstanceScript
 					world.spawnGroup("wave_1");
 					final Npc questGiver = addSpawn(getRandomEntry(QUEST_GIVERS), QUEST_GIVER_LOCATION, false, 0, false, world.getId());
 					questGiver.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.THERE_S_NO_ONE_RIGHT);
-					if (questGiver.getId() == 34098) // Blacksmith Kluto
+					final int questGiverId = questGiver.getId();
+					if (questGiverId == 34098) // Blacksmith Kluto
 					{
 						world.spawnGroup("goods");
 					}
 					
-					if (questGiver.getId() == 34100) // Yuyuria
+					if (questGiverId == 34100) // Yuyuria
 					{
 						world.spawnGroup("altars");
 					}
 					
-					if (questGiver.getId() == 34097) // Adonius
+					if (questGiverId == 34097) // Adonius
 					{
 						world.setParameter("CAPTIVES", world.spawnGroup("captives"));
 						for (Npc captive : world.getParameters().getList("CAPTIVES", Npc.class))
@@ -288,9 +294,43 @@ public class AshenShadowRevolutionaries extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timer events for the Ashen Shadow Revolutionaries instance.<br>
+	 * It keeps the treasure chest talking while the instance is waiting for the box to be opened.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} triggering the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "chest_talk":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if ((world != null) && world.isStatus(0))
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.OPEN_THIS_BOX);
+					startScriptTimer("chest_talk", 10000, npc);
+				}
+				
+				return;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the dialogue triggered when a player talks to an {@code Npc} for the first time.<br>
+	 * It checks if the {@code Npc} is a treasure chest and returns the appropriate HTML file.<br>
+	 * If it is not a special chest, it returns the default HTML file based on the NPC ID.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML dialogue file to display, or {@code null} if no world exists.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -300,20 +340,36 @@ public class AshenShadowRevolutionaries extends InstanceScript
 			return null;
 		}
 		
-		if ((npc.getId() == TREASURE_CHEST) && (world.getStatus() > 0))
+		final int npcId = npc.getId();
+		if ((npcId == TREASURE_CHEST) && (world.getStatus() > 0))
 		{
 			return "34101-1.html";
 		}
 		
-		return npc.getId() + ".html";
+		return npcId + ".html";
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It sets the initial party member count in the instance parameters.<br>
+	 * If the {@code player} is not in a party, it defaults to 1.
+	 * @param instance The {@code Instance} being created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
 		instance.getParameters().set("INITIAL_PARTY_MEMBERS", player.getParty() != null ? player.getParty().getMemberCount() : 1);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method manages instance progression and spawns new waves of enemies.<br>
+	 * It also handles the release of captives if specific conditions are met.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the {@code Npc}.
+	 * @param isSummon Indicates whether the killed {@code Npc} was a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -367,6 +423,14 @@ public class AshenShadowRevolutionaries extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method may trigger random dialogue from the {@code Npc}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -376,6 +440,13 @@ public class AshenShadowRevolutionaries extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables random walking for the spawned entity.<br>
+	 * Specific logic is applied if the NPC ID matches 34103.<br>
+	 * For that specific NPC, it enables immobilization and detaches the AI.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -387,6 +458,12 @@ public class AshenShadowRevolutionaries extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * If the creature is a {@code Player}, it teleports them to the world enter location.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The type of the zone being exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -397,6 +474,11 @@ public class AshenShadowRevolutionaries extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AshenShadowRevolutionaries} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AshenShadowRevolutionaries();

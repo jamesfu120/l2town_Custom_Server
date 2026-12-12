@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Trainer healers AI.
+ * This class handles the artificial intelligence for healer trainers.<br>
+ * It manages how these NPCs interact with players to teach healing skills.
  * @author Zoey76
  */
 public class HealerTrainer extends Script
@@ -44,6 +45,10 @@ public class HealerTrainer extends Script
 	private static final int MIN_LEVEL = 76;
 	private static final int MIN_CLASS_LEVEL = 3;
 	
+	/**
+	 * Private constructor for the {@code HealerTrainer} class.<br>
+	 * This constructor initializes the script by registering NPCs and talk IDs.
+	 */
 	private HealerTrainer()
 	{
 		addStartNpc(HEALER_TRAINERS);
@@ -51,6 +56,14 @@ public class HealerTrainer extends Script
 		addFirstTalkId(HEALER_TRAINERS);
 	}
 	
+	/**
+	 * Handles specific events for the healer trainer script.<br>
+	 * It processes skill transfers and cleansing based on player requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -119,12 +132,24 @@ public class HealerTrainer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the filename for the dialogue window.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code HealerTrainer} class.<br>
+	 * It initializes a new instance of the trainer script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new HealerTrainer();

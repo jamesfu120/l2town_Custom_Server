@@ -52,7 +52,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Clan Hall Auctioneer AI.
+ * This class handles the artificial intelligence for the {@code ClanHallAuctioneer} NPC.<br>
+ * It manages auction logic and interactions within a {@code ClanHall}.
  * @author Sdw, Mobius
  */
 public class ClanHallAuctioneer extends Script
@@ -63,6 +64,10 @@ public class ClanHallAuctioneer extends Script
 	// NPC
 	private static final int AUCTIONEER = 30767; // Auctioneer
 	
+	/**
+	 * Initializes the {@code ClanHallAuctioneer} NPC.<br>
+	 * This constructor registers the starting NPC and its associated talk IDs.
+	 */
 	public ClanHallAuctioneer()
 	{
 		addStartNpc(AUCTIONEER);
@@ -70,11 +75,19 @@ public class ClanHallAuctioneer extends Script
 		addFirstTalkId(AUCTIONEER);
 	}
 	
+	/**
+	 * Handles various events related to the Clan Hall Auctioneer.<br>
+	 * It processes requests like bidding, canceling bids, and displaying auction information.<br>
+	 * The method returns HTML content or a null value based on the event type.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} object triggering the event.
+	 * @param player The {@code Player} interacting with the auctioneer.
+	 * @return A {@code String} containing the HTML response or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		String htmltext = null;
-		
 		switch (event)
 		{
 			case "ClanHallAuctioneer.html":
@@ -115,8 +128,9 @@ public class ClanHallAuctioneer extends Script
 				// THE_CLAN_DOES_NOT_OWN_A_CLAN_HALL
 				
 				htmltext = getHtm(player, "ClanHallAuctioneer-cancelBid.html");
-				htmltext = htmltext.replace("%myBid%", String.valueOf(clanHallAuction.getClanBid(clan)));
-				htmltext = htmltext.replace("%myBidRemain%", String.valueOf(clanHallAuction.getClanBid(clan) * 9));
+				final long clanBid = clanHallAuction.getClanBid(clan);
+				htmltext = htmltext.replace("%myBid%", String.valueOf(clanBid));
+				htmltext = htmltext.replace("%myBidRemain%", String.valueOf(clanBid * 9));
 				break;
 			}
 			case "cancel":
@@ -233,12 +247,27 @@ public class ClanHallAuctioneer extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML page to display for the first conversation.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the interaction.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "ClanHallAuctioneer.html";
 	}
 	
+	/**
+	 * Handles the bypass commands for viewing clan hall auction information.<br>
+	 * If an ID is provided, it displays details for a specific clan hall.<br>
+	 * Otherwise, it lists all available clan halls currently up for auction.
+	 * @param player The {@code Player} who sent the command.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param event The {@code String} containing the bypass parameters.
+	 */
 	private void processClanHallBypass(Player player, Npc npc, String event)
 	{
 		final int page = parseInt(event, "page", 0);
@@ -314,6 +343,15 @@ public class ClanHallAuctioneer extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic for placing a bid on a clan hall auction.<br>
+	 * It validates player requirements such as clan level and leadership status.<br>
+	 * It checks if the bid amount is valid and sufficient in the warehouse.<br>
+	 * If successful, it updates the highest bid and notifies the previous bidder.
+	 * @param player The {@code Player} attempting to place a bid.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param event The {@code String} containing auction data like id and bid amount.
+	 */
 	private void processBidBypass(Player player, Npc npc, String event)
 	{
 		final int clanHallId = parseInt(event, "id", 0);
@@ -327,8 +365,9 @@ public class ClanHallAuctioneer extends Script
 				return;
 			}
 			
+			// No bids during the dissolution grace period.
 			final Clan clan = player.getClan();
-			if (clan == null)
+			if ((clan == null) || (clan.getDissolvingExpiryTime() > System.currentTimeMillis()))
 			{
 				player.sendPacket(SystemMessageId.YOU_DO_NOT_MEET_THE_REQUIREMENTS_TO_PARTICIPATE_IN_AN_AUCTION);
 				return;
@@ -372,36 +411,47 @@ public class ClanHallAuctioneer extends Script
 				}
 				
 				final ClanHallAuction auction = ClanHallAuctionManager.getInstance().getClanHallAuctionById(clanHallId);
-				if (bid < auction.getHighestBid())
+				// Serialize the bid so two concurrent bids cannot both refund the previous highest bidder (double refund).
+				synchronized (auction)
 				{
-					player.sendPacket(SystemMessageId.YOUR_BID_PRICE_MUST_BE_HIGHER_THAN_THE_MINIMUM_PRICE_CURRENTLY_BEING_BID);
-					return;
-				}
-				else if (clan.getWarehouse().destroyItemByItemId(ItemProcessType.FEE, Inventory.ADENA_ID, bid, player, null) == null)
-				{
-					player.sendPacket(SystemMessageId.THERE_IS_NOT_ENOUGH_ADENA_IN_THE_CLAN_HALL_WAREHOUSE);
-					return;
-				}
-				
-				final Optional<Bidder> bidder = auction.getHighestBidder();
-				if (bidder.isPresent())
-				{
-					auction.returnAdenas(bidder.get());
-					final Player leader = bidder.get().getClan().getLeader().getPlayer();
-					if ((leader != null) && leader.isOnline())
+					if (bid < auction.getHighestBid())
 					{
-						leader.sendPacket(SystemMessageId.YOU_HAVE_BEEN_OUTBID);
+						player.sendPacket(SystemMessageId.YOUR_BID_PRICE_MUST_BE_HIGHER_THAN_THE_MINIMUM_PRICE_CURRENTLY_BEING_BID);
+						return;
 					}
+					else if (clan.getWarehouse().destroyItemByItemId(ItemProcessType.FEE, Inventory.ADENA_ID, bid, player, null) == null)
+					{
+						player.sendPacket(SystemMessageId.THERE_IS_NOT_ENOUGH_ADENA_IN_THE_CLAN_HALL_WAREHOUSE);
+						return;
+					}
+					
+					final Optional<Bidder> bidder = auction.getHighestBidder();
+					if (bidder.isPresent())
+					{
+						auction.returnAdenas(bidder.get());
+						final Player leader = bidder.get().getClan().getLeader().getPlayer();
+						if ((leader != null) && leader.isOnline())
+						{
+							leader.sendPacket(SystemMessageId.YOU_HAVE_BEEN_OUTBID);
+						}
+					}
+					
+					auction.addBid(player.getClan(), bid);
 				}
-				
-				auction.addBid(player.getClan(), bid);
 				
 				player.sendPacket(SystemMessageId.YOUR_BID_HAS_BEEN_SUCCESSFULLY_PLACED);
-				
 			}
 		}
 	}
 	
+	/**
+	 * Handles the bypass command to display a list of bidders for a specific auction.<br>
+	 * It retrieves the auction by ID and generates an HTML page showing bidder details.<br>
+	 * The list is sorted by time in descending order.
+	 * @param player The {@code Player} who sent the bypass command.
+	 * @param npc The {@code Npc} receiving the interaction.
+	 * @param event The {@code String} containing the bypass parameters like page and id.
+	 */
 	private void processBiddersBypass(Player player, Npc npc, String event)
 	{
 		final int page = parseInt(event, "page", 0);
@@ -440,6 +490,15 @@ public class ClanHallAuctioneer extends Script
 		}
 	}
 	
+	/**
+	 * Parses an integer value from a string based on a specific key.<br>
+	 * It looks for the pattern {@code key=value} within the provided event string.<br>
+	 * If the value is not found or invalid, it returns the default value.
+	 * @param event The raw string containing the data to parse.
+	 * @param key The identifier used to locate the specific value in the string.
+	 * @param defaultValue The value to return if no valid integer is found.
+	 * @return The parsed integer or the {@code defaultValue}.
+	 */
 	private int parseInt(String event, String key, int defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(key + "=\\s*'?([^'\\s]+)'?");
@@ -459,6 +518,15 @@ public class ClanHallAuctioneer extends Script
 		return defaultValue;
 	}
 	
+	/**
+	 * Extracts a {@code long} value from an event string based on a specific key.<br>
+	 * It searches for the pattern {@code key='value'} within the {@code event}.<br>
+	 * If the value is not found or is not a valid number, it returns the {@code defaultValue}.
+	 * @param event The raw string containing the data to parse.
+	 * @param key The specific key to look for in the string.
+	 * @param defaultValue The value to return if parsing fails.
+	 * @return The parsed {@code long} value or the provided default.
+	 */
 	private long parseLong(String event, String key, long defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(key + "='([^']+)'");
@@ -478,6 +546,12 @@ public class ClanHallAuctioneer extends Script
 		return defaultValue;
 	}
 	
+	/**
+	 * Converts a map identifier into a readable town name.<br>
+	 * This method maps specific strings to their corresponding city names.
+	 * @param fnAgitMap The raw map string used for identification.
+	 * @return The formatted name of the town as a {@code String}.
+	 */
 	private String getTownName(String fnAgitMap)
 	{
 		String name = "";
@@ -535,6 +609,11 @@ public class ClanHallAuctioneer extends Script
 		return name;
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanHallAuctioneer} application.<br>
+	 * It initializes a new instance of the {@code ClanHallAuctioneer} class.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanHallAuctioneer();

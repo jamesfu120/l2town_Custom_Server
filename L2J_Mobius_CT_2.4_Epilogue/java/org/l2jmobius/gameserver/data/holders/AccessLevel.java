@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class defines the permission levels for different types of users.<br>
+ * It is used to control access to specific game features and administrative commands.
  * @author HorridoJoho
  */
 public class AccessLevel
@@ -53,6 +55,11 @@ public class AccessLevel
 	/** Flag to gain exp in party */
 	private boolean _gainExp = false;
 	
+	/**
+	 * Creates a new {@code AccessLevel} instance using data from a {@code StatSet}.<br>
+	 * This constructor initializes all properties like level, colors, and permissions.
+	 * @param set The {@code StatSet} containing the configuration values.
+	 */
 	public AccessLevel(StatSet set)
 	{
 		_accessLevel = set.getInt("level");
@@ -70,6 +77,11 @@ public class AccessLevel
 		_gainExp = set.getBoolean("gainExp", true);
 	}
 	
+	/**
+	 * Creates a new {@code AccessLevel} object with default values.<br>
+	 * The default name is set to {@code User}.<br>
+	 * All permissions are initialized to their standard starting states.
+	 */
 	public AccessLevel()
 	{
 		_accessLevel = 0;
@@ -88,8 +100,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns the access level
-	 * @return int: access level
+	 * Retrieves the current access level.<br>
+	 * This value represents the numerical rank of the {@code AccessLevel}.
+	 * @return The integer value of the access level.
 	 */
 	public int getLevel()
 	{
@@ -97,8 +110,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns the access level name
-	 * @return String: access level name
+	 * Retrieves the name of the {@code AccessLevel}.<br>
+	 * This method returns the string identifier for this specific level.
+	 * @return The name of the access level as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -106,8 +120,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns the name color of the access level
-	 * @return int: the name color for the access level
+	 * Returns the color code for the name of this access level.<br>
+	 * This value is used to determine how the name appears in the game.
+	 * @return The {@code int} color value.
 	 */
 	public int getNameColor()
 	{
@@ -115,8 +130,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns the title color color of the access level
-	 * @return int: the title color for the access level
+	 * Retrieves the color value for the title of this {@code AccessLevel}.<br>
+	 * This value is used to determine how the title text is displayed.
+	 * @return The integer color code for the title.
 	 */
 	public int getTitleColor()
 	{
@@ -124,8 +140,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Retuns if the access level has GM access or not
-	 * @return boolean: true if access level have GM access, otherwise false
+	 * Checks if the current {@code AccessLevel} has Game Master privileges.<br>
+	 * This method returns the value of the internal GM flag.
+	 * @return {@code true} if the access level is a Game Master, {@code false} otherwise.
 	 */
 	public boolean isGm()
 	{
@@ -133,8 +150,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level is allowed to attack in peace zone or not
-	 * @return boolean: true if the access level is allowed to attack in peace zone, otherwise false
+	 * Checks if the current access level permits attacking in peace zones.<br>
+	 * This method returns the value of the {@code _allowPeaceAttack} flag.
+	 * @return {@code true} if attacks are allowed, {@code false} otherwise.
 	 */
 	public boolean allowPeaceAttack()
 	{
@@ -142,8 +160,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Retruns if the access level is allowed to use fixed res or not
-	 * @return true if the access level is allowed to use fixed res, otherwise false
+	 * Checks if the current access level allows fixed resistance.<br>
+	 * This determines if specific resistance values can be set manually.
+	 * @return {@code true} if fixed resistance is allowed, {@code false} otherwise.
 	 */
 	public boolean allowFixedRes()
 	{
@@ -151,8 +170,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level is allowed to perform transactions or not
-	 * @return boolean: true if access level is allowed to perform transactions, otherwise false
+	 * Checks if the current access level allows transactions.<br>
+	 * This method returns the value of the {@code _allowTransaction} flag.
+	 * @return {@code true} if transactions are allowed, {@code false} otherwise.
 	 */
 	public boolean allowTransaction()
 	{
@@ -160,8 +180,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level is allowed to use AltG commands or not
-	 * @return boolean: true if access level is allowed to use AltG commands, otherwise false
+	 * Checks if the current access level allows AltG commands.<br>
+	 * This is used to determine if specific gold-related actions are permitted.
+	 * @return {@code true} if AltG is allowed, {@code false} otherwise.
 	 */
 	public boolean allowAltG()
 	{
@@ -169,8 +190,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level can give damage or not
-	 * @return boolean: true if the access level can give damage, otherwise false
+	 * Checks if this access level is allowed to deal damage.<br>
+	 * This returns the value of the {@code _giveDamage} flag.
+	 * @return {@code true} if damage can be dealt, {@code false} otherwise.
 	 */
 	public boolean canGiveDamage()
 	{
@@ -178,8 +200,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level can take aggro or not
-	 * @return boolean: true if the access level can take aggro, otherwise false
+	 * Checks if this access level is allowed to take aggro.<br>
+	 * This returns the value of the {@code _takeAggro} flag.
+	 * @return {@code true} if aggro can be taken, {@code false} otherwise.
 	 */
 	public boolean canTakeAggro()
 	{
@@ -187,8 +210,9 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level can gain exp or not
-	 * @return boolean: true if the access level can gain exp, otherwise false
+	 * Checks if the current access level is allowed to gain experience.<br>
+	 * This method returns the value of the {@code _gainExp} flag.
+	 * @return {@code true} if experience can be gained, {@code false} otherwise.
 	 */
 	public boolean canGainExp()
 	{
@@ -196,9 +220,10 @@ public class AccessLevel
 	}
 	
 	/**
-	 * Returns if the access level contains allowedAccess as child
-	 * @param accessLevel as AccessLevel
-	 * @return boolean: true if a child access level is equals to allowedAccess, otherwise false
+	 * Checks if the current level has permission to access a specific child level.<br>
+	 * This method recursively checks the hierarchy of {@code AccessLevel}.
+	 * @param accessLevel The {@code AccessLevel} to check for permissions.
+	 * @return {@code true} if the access is granted, {@code false} otherwise.
 	 */
 	public boolean hasChildAccess(AccessLevel accessLevel)
 	{

@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.managers;
 
@@ -30,12 +34,14 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.WorldRegion;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.taskmanagers.ItemsAutoDestroyTaskManager;
 
 /**
- * This class manage all items on ground.
- * @author Enforcer
+ * This class manages all {@code Item} instances currently dropped on the ground.<br>
+ * It handles the lifecycle and persistence of these items within the game world.
+ * @author Enforcer, BazookaRpm
  */
 public class ItemsOnGroundManager implements Runnable
 {
@@ -43,6 +49,11 @@ public class ItemsOnGroundManager implements Runnable
 	
 	private final Set<Item> _items = ConcurrentHashMap.newKeySet();
 	
+	/**
+	 * Initializes the {@code ItemsOnGroundManager}.<br>
+	 * It schedules periodic database saves if configured.<br>
+	 * It also calls the {@code load()} method to populate items.
+	 */
 	protected ItemsOnGroundManager()
 	{
 		if (GeneralConfig.SAVE_DROPPED_ITEM_INTERVAL > 0)
@@ -53,6 +64,11 @@ public class ItemsOnGroundManager implements Runnable
 		load();
 	}
 	
+	/**
+	 * Loads all items from the database into the game world.<br>
+	 * This method checks configuration settings to determine if items should be loaded or cleared.<br>
+	 * It also handles updating drop times and registering items with the {@code ItemsAutoDestroyTaskManager}.
+	 */
 	private void load()
 	{
 		// If SaveDroppedItem is false, may want to delete all items previously stored to avoid add old items on reactivate.
@@ -69,13 +85,13 @@ public class ItemsOnGroundManager implements Runnable
 		// If DestroyPlayerDroppedItem was previously false, items currently protected will be added to ItemsAutoDestroy.
 		if (GeneralConfig.DESTROY_DROPPED_PLAYER_ITEM)
 		{
-			String str = null;
+			final String str;
 			if (!GeneralConfig.DESTROY_EQUIPABLE_PLAYER_ITEM)
 			{
 				// Recycle misc. items only.
 				str = "UPDATE itemsonground SET drop_time = ? WHERE drop_time = -1 AND equipable = 0";
 			}
-			else if (GeneralConfig.DESTROY_EQUIPABLE_PLAYER_ITEM)
+			else
 			{
 				// Recycle all items including equip-able.
 				str = "UPDATE itemsonground SET drop_time = ? WHERE drop_time = -1";
@@ -107,25 +123,33 @@ public class ItemsOnGroundManager implements Runnable
 					World.addObject(item);
 					
 					// this check and..
-					if (item.isStackable() && (rs.getInt(3) > 1))
+					if (item.isStackable())
 					{
-						item.setCount(rs.getInt(3));
+						final long countVal = rs.getLong(3);
+						if (countVal > 1)
+						{
+							item.setCount(countVal);
+						}
 					}
 					
 					// This, are really necessary?
-					if (rs.getInt(4) > 0)
+					final int enchantLevel = rs.getInt(4);
+					if (enchantLevel > 0)
 					{
-						item.setEnchantLevel(rs.getInt(4));
+						item.setEnchantLevel(enchantLevel);
 					}
 					
 					item.setXYZ(rs.getInt(5), rs.getInt(6), rs.getInt(7));
-					item.setWorldRegion(World.getRegion(item));
-					item.getWorldRegion().addVisibleObject(item);
+					
+					final WorldRegion itemRegion = World.getRegion(item);
+					item.setWorldRegion(itemRegion);
+					itemRegion.addVisibleObject(item);
+					
 					final long dropTime = rs.getLong(8);
 					item.setDropTime(dropTime);
 					item.setProtected(dropTime == -1);
 					item.setSpawned(true);
-					World.addVisibleObject(item, item.getWorldRegion());
+					World.addVisibleObject(item, itemRegion);
 					_items.add(item);
 					count++;
 					
@@ -150,6 +174,11 @@ public class ItemsOnGroundManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Adds an {@code Item} to the set of items on the ground.<br>
+	 * This action only occurs if {@code GeneralConfig.SAVE_DROPPED_ITEM} is true.
+	 * @param item The {@code Item} object to be saved.
+	 */
 	public void save(Item item)
 	{
 		if (GeneralConfig.SAVE_DROPPED_ITEM)
@@ -158,6 +187,11 @@ public class ItemsOnGroundManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Removes a specific {@code Item} from the manager.<br>
+	 * This action only occurs if {@code GeneralConfig.SAVE_DROPPED_ITEM} is set to {@code true}.
+	 * @param item The {@code Item} object to be removed.
+	 */
 	public void removeObject(Item item)
 	{
 		if (GeneralConfig.SAVE_DROPPED_ITEM)
@@ -166,16 +200,31 @@ public class ItemsOnGroundManager implements Runnable
 		}
 	}
 	
+	/**
+	 * Saves all current items to the database.<br>
+	 * This method triggers the {@code run()} process.<br>
+	 * It ensures that data is persisted correctly.
+	 */
 	public void saveInDb()
 	{
 		run();
 	}
 	
+	/**
+	 * Clears all items currently managed by this class.<br>
+	 * This method empties the internal {@code _items} set.<br>
+	 * Use this to reset the state of ground items.
+	 */
 	public void cleanUp()
 	{
 		_items.clear();
 	}
 	
+	/**
+	 * Deletes all records from the {@code itemsonground} database table.<br>
+	 * This method is used to clear out all ground items in the database.<br>
+	 * It logs an error if the SQL execution fails.
+	 */
 	public void emptyTable()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -197,16 +246,13 @@ public class ItemsOnGroundManager implements Runnable
 			return;
 		}
 		
-		emptyTable();
-		
-		if (_items.isEmpty())
-		{
-			return;
-		}
-		
 		try (Connection con = DatabaseFactory.getConnection();
+			Statement delete = con.createStatement();
 			PreparedStatement statement = con.prepareStatement("INSERT INTO itemsonground(object_id,item_id,count,enchant_level,x,y,z,drop_time,equipable) VALUES(?,?,?,?,?,?,?,?,?)"))
 		{
+			// The pool rolls back and restores auto-commit on close when the commit is never reached.
+			con.setAutoCommit(false);
+			delete.executeUpdate("DELETE FROM itemsonground");
 			for (Item item : _items)
 			{
 				if (item == null)
@@ -214,7 +260,8 @@ public class ItemsOnGroundManager implements Runnable
 					continue;
 				}
 				
-				if (CursedWeaponsManager.getInstance().isCursed(item.getId()))
+				final int itemId = item.getId();
+				if (CursedWeaponsManager.getInstance().isCursed(itemId))
 				{
 					continue; // Cursed Items not saved to ground, prevent double save.
 				}
@@ -222,7 +269,7 @@ public class ItemsOnGroundManager implements Runnable
 				try
 				{
 					statement.setInt(1, item.getObjectId());
-					statement.setInt(2, item.getId());
+					statement.setInt(2, itemId);
 					statement.setLong(3, item.getCount());
 					statement.setInt(4, item.getEnchantLevel());
 					statement.setInt(5, item.getX());
@@ -238,6 +285,8 @@ public class ItemsOnGroundManager implements Runnable
 					LOGGER.log(Level.SEVERE, getClass().getSimpleName() + ": Error while inserting into table ItemsOnGround: " + e.getMessage(), e);
 				}
 			}
+			
+			con.commit();
 		}
 		catch (SQLException e)
 		{
@@ -246,8 +295,9 @@ public class ItemsOnGroundManager implements Runnable
 	}
 	
 	/**
-	 * Gets the single instance of {@code ItemsOnGroundManager}.
-	 * @return single instance of {@code ItemsOnGroundManager}
+	 * Retrieves the singleton instance of the {@code ItemsOnGroundManager}.<br>
+	 * Use this method to access the manager from anywhere in the code.
+	 * @return The global instance of {@code ItemsOnGroundManager}.
 	 */
 	public static ItemsOnGroundManager getInstance()
 	{

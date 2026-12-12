@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.FormatUtil;
 
 /**
+ * Handles administrative commands related to the {@code CastleManorManager}.<br>
+ * This class allows administrators to manage manor-specific settings and actions.<br>
+ * It implements the {@code IAdminCommandHandler} interface.
  * @author malyelfik, Mobius
  */
 public class AdminManor implements IAdminCommandHandler
@@ -38,6 +41,13 @@ public class AdminManor implements IAdminCommandHandler
 		"admin_manor"
 	};
 	
+	/**
+	 * Handles the admin manor command.<br>
+	 * Displays the current status and costs for all castles to the player.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -63,6 +73,11 @@ public class AdminManor implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin manor commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

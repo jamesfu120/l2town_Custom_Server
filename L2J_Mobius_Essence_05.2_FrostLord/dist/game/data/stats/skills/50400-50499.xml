@@ -646,6 +646,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="PhysicalAttack">
@@ -1233,10 +1234,6 @@
 				<minDamage>50</minDamage>
 				<skillId>50439</skillId> <!-- Retribution Defense -->
 				<skillLevel>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
 					<value level="5">1</value>
 					<value level="6">2</value>
 					<value level="7">3</value>
@@ -2636,13 +2633,6 @@
 				<amount>8</amount>
 				<chance>100</chance>
 			</effect>
-			<effect name="AdditionalPotionHp" fromLevel="4" toLevel="6">
-				<amount>
-					<value level="1">50</value>
-					<value level="2">100</value>
-					<value level="3">200</value>
-				</amount>
-			</effect>
 			<effect name="TriggerSkillByDamageDealt" fromLevel="6" toLevel="6">
 				<attackerType>Creature</attackerType>
 				<minDamage>1</minDamage>
@@ -3199,6 +3189,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>SLEEP</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -3251,6 +3242,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -3276,6 +3268,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>180000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="Fear" />
@@ -4538,7 +4531,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 					<value level="11">11</value>
-					<value level="11">12</value>
+					<value level="12">12</value>
 					<value level="13">13</value>
 					<value level="14">14</value>
 					<value level="15">15</value>
@@ -4557,7 +4550,7 @@
 					<value level="9">9</value>
 					<value level="10">10</value>
 					<value level="11">11</value>
-					<value level="11">12</value>
+					<value level="12">12</value>
 					<value level="13">13</value>
 					<value level="14">14</value>
 					<value level="15">15</value>
@@ -4565,7 +4558,6 @@
 			</effect>
 			<effect name="PhysicalDefence">
 				<amount>
-					<value fromLevel="1" toLevel="4">0</value>
 					<value level="5">10</value>
 					<value level="6">20</value>
 					<value level="7">30</value>
@@ -4573,7 +4565,7 @@
 					<value level="9">70</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">300</value>
@@ -4582,7 +4574,6 @@
 			</effect>
 			<effect name="MagicalDefence">
 				<amount>
-					<value fromLevel="1" toLevel="4">0</value>
 					<value level="5">10</value>
 					<value level="6">20</value>
 					<value level="7">30</value>
@@ -4590,7 +4581,7 @@
 					<value level="9">70</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">300</value>
@@ -4599,10 +4590,9 @@
 			</effect>
 			<effect name="PhysicalAttack">
 				<amount>
-					<value fromLevel="1" toLevel="9">0</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">300</value>
@@ -4611,10 +4601,9 @@
 			</effect>
 			<effect name="MagicalAttack">
 				<amount>
-					<value fromLevel="1" toLevel="9">0</value>
 					<value level="10">100</value>
 					<value level="11">120</value>
-					<value level="11">150</value>
+					<value level="12">150</value>
 					<value level="13">180</value>
 					<value level="14">210</value>
 					<value level="15">300</value>

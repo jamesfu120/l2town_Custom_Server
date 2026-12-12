@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionReceiveReward;
 
 /**
+ * This packet is sent by the client to request receiving a reward from a collection.<br>
+ * It triggers the server to process the reward logic and send back an {@code ExCollectionReceiveReward} packet.
  * @author Mobius
  */
 public class RequestCollectionReceiveReward extends ClientPacket

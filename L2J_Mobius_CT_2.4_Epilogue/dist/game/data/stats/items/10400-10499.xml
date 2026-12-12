@@ -158,6 +158,10 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkillsTemplate" />
+		<skills>
+			<skill id="2499" level="2" /> <!-- Bottle of Full Soul -->
+		</skills>
 	</item>
 	<item id="10413" type="EtcItem" name="Dynastic Essence II">
 		<!-- An item that can modify Dynasty Chestcloth. Powerful options are available for a modified Dynasty Chestcloth. Grants more powerful options than Dynastic Essence. -->
@@ -1688,7 +1692,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>

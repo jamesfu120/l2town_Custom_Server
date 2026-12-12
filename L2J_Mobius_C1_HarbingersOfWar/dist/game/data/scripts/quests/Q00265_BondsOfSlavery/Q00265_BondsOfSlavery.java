@@ -20,126 +20,115 @@
  */
 package quests.Q00265_BondsOfSlavery;
 
-import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Bonds of Slavery (265)
+ * @author Mobius
+ */
 public class Q00265_BondsOfSlavery extends Quest
 {
+	// NPC
+	private static final int KRISTIN = 30357;
+	
+	// Monsters
+	private static final int IMP = 20004;
+	private static final int IMP_ELDER = 20005;
+	
 	// Item
 	private static final int SHACKLE = 1368;
 	
-	// Newbie Items
-	// private static final int SPIRITSHOT_FOR_BEGINNERS = 5790;
-	// private static final int SOULSHOT_FOR_BEGINNERS = 5789;
+	// Misc
+	private static final int MIN_LEVEL = 5;
 	
 	public Q00265_BondsOfSlavery()
 	{
 		super(265, "Chains of Slavery");
 		registerQuestItems(SHACKLE);
-		addStartNpc(30357); // Kristin
-		addTalkId(30357);
-		addKillId(20004, 20005);
+		addStartNpc(KRISTIN);
+		addTalkId(KRISTIN);
+		addKillId(IMP, IMP_ELDER);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
-		if (event.equals("30357-03.htm"))
+		switch (event)
 		{
-			st.startQuest();
+			case "30357-07.htm":
+			{
+				return event;
+			}
+			case "30357-03.htm":
+			{
+				if (!qs.isCreated() || (player.getRace() != Race.DARK_ELF) || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
+				qs.startQuest();
+				return event;
+			}
+			case "30357-06.htm":
+			{
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
+				qs.exitQuest(true, true);
+				return event;
+			}
+			default:
+			{
+				return null;
+			}
 		}
-		else if (event.equals("30357-06.htm"))
-		{
-			st.exitQuest(true, true);
-		}
-		
-		return htmltext;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		
-		switch (st.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
+			if (player.getRace() != Race.DARK_ELF)
 			{
-				if (player.getRace() != Race.DARK_ELF)
-				{
-					htmltext = "30357-00.htm";
-				}
-				else if (player.getLevel() < 6)
-				{
-					htmltext = "30357-01.htm";
-				}
-				else
-				{
-					htmltext = "30357-02.htm";
-				}
-				break;
+				htmltext = "30357-00.htm";
 			}
-			case State.STARTED:
+			else if (player.getLevel() < MIN_LEVEL)
 			{
-				final int shackles = getQuestItemsCount(player, SHACKLE);
-				if (shackles == 0)
-				{
-					htmltext = "30357-04.htm";
-				}
-				else
-				{
-					htmltext = "30357-05.htm";
-					
-					int reward = 12 * shackles;
-					if (!GeneralConfig.ALT_VILLAGES_REPEATABLE_QUEST_REWARD && (shackles >= 10))
-					{
-						reward += 500;
-					}
-					
-					takeItems(player, SHACKLE, -1);
-					giveAdena(player, reward, true);
-					
-					// Give newbie reward if player is eligible.
-					if (player.isNewbie() && (st.getInt("Reward") == 0))
-					{
-						int newPlayerRewardsReceived = player.getVariables().getInt(PlayerVariables.NEWBIE_SHOTS_RECEIVED, 0);
-						if (newPlayerRewardsReceived < 1)
-						{
-							st.showQuestionMark(26);
-							st.set("Reward", "1");
-							
-							if (player.isMageClass())
-							{
-								st.playTutorialVoice("tutorial_voice_027");
-								// giveItems(player, SPIRITSHOT_FOR_BEGINNERS, 3000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-							else
-							{
-								st.playTutorialVoice("tutorial_voice_026");
-								// giveItems(player, SOULSHOT_FOR_BEGINNERS, 6000);
-								player.getVariables().set(PlayerVariables.NEWBIE_SHOTS_RECEIVED, ++newPlayerRewardsReceived);
-							}
-						}
-					}
-				}
-				break;
+				htmltext = "30357-01.htm";
+			}
+			else
+			{
+				htmltext = "30357-02.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			final int shackles = getQuestItemsCount(player, SHACKLE);
+			if (shackles == 0)
+			{
+				htmltext = "30357-04.htm";
+			}
+			else
+			{
+				htmltext = "30357-05.htm";
+				takeItems(player, SHACKLE, -1);
+				giveAdena(player, 13 * shackles, true);
 			}
 		}
 		
@@ -147,18 +136,15 @@ public class Q00265_BondsOfSlavery extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isPet)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isStarted() || (getRandom(10) >= (npc.getId() == IMP ? 5 : 6)))
 		{
 			return;
 		}
 		
-		if (Rnd.get(10) < (npc.getId() == 20004 ? 5 : 6))
-		{
-			giveItems(player, SHACKLE, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
+		giveItems(killer, SHACKLE, 1);
+		playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

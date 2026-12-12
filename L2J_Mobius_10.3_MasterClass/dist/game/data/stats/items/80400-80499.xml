@@ -229,6 +229,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39370" level="1" /> <!-- Gale Scroll -->
 		</skills>
@@ -330,6 +331,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80419" name="Artifact Pack" type="EtcItem">
 		<!-- Double-click to obtain Attack/ Defense/ Support/ Balance Artifact Pack. -->
@@ -401,6 +403,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80425" name="+1 Attack Artifact Pack" type="EtcItem">
 		<!-- Double-click to obtain an attack artifact enchanted to +1. -->
@@ -536,6 +539,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80436" name="Emperor's Special Cocktail - Magic" additionalName="4-hour" type="EtcItem">
 		<!-- For 4 h., applies the following effects: Musician's Melody Lv. 5, Wizard's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -545,6 +549,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80437" name="Emperor's Special Cocktail - Defense" additionalName="4-hour" type="EtcItem">
 		<!-- For 4 h., applies the following effects: Musician's Melody Lv. 5, Knight's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -554,6 +559,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80438" name="Emperor's Special Cocktail - Attack" additionalName="8-hour" type="EtcItem">
 		<!-- For 8 h., applies the following effects: Musician's Melody Lv. 5, Warrior's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -563,6 +569,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80439" name="Emperor's Special Cocktail - Magic" additionalName="8-hour" type="EtcItem">
 		<!-- For 8 h., applies the following effects: Musician's Melody Lv. 5, Wizard's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -572,6 +579,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80440" name="Emperor's Special Cocktail - Defense" additionalName="8-hour" type="EtcItem">
 		<!-- For 8 h., applies the following effects: Musician's Melody Lv. 5, Knight's Harmony Lv. 2, Drum Concert, United Resistance. Note!. Emperor's Special Cocktail extends the duration of the last used item. -->
@@ -581,6 +589,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80441" name="Freya's Ice Rose" additionalName="4-hour" type="EtcItem">
 		<!-- For 4 h., Max HP/ MP/ CP +30%, P./ M. Atk. and P./ M. Def. +30%, Atk. Spd./ Casting Spd. +10%, Speed +20, Attribute Atk. Rate/ Resistance +100, Damage +10%, P./ M. Skill Power +10%, Acquired XP/ SP +30%, and Received damage -10% and Skill MP Consumption -15%. The effect remains after death. Cooldown: 5 min. Cannot be stacked with Art of Seduction and Pa'agrio's Blessing. Cannot be used in Olympiad. -->
@@ -658,6 +667,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="35000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80446" name="Maestro's Gift Box" type="EtcItem">
 		<!-- Double-click to obtain the Honey Vitality Beer or Nevit's Golden Hourglass. Also there is a chance to obtain the Maestro's Article Box or Maestro's Luxury Box. -->
@@ -706,6 +716,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80451" name="Penitent's Mark" type="EtcItem">
 		<!-- A mark that shows its holder is walking the path of penitence. Double-click to summon the Sin Eater and receive the Hour of Penitence buff. -->
@@ -718,6 +729,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80452" name="Penitent's Mark" type="EtcItem">
 		<!-- A mark that shows its holder is walking the path of penitence. Double-click to summon the Sin Eater and receive the Hour of Penitence buff. -->
@@ -730,6 +742,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80453" name="Red Libra Request - Field of Silence" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Field of Silence. Receive the request by double-clicking the item. -->
@@ -741,6 +754,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80454" name="Red Libra Request - Field of Whispers" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Field of Whispers. Receive the request by double-clicking the item. -->
@@ -752,6 +766,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80455" name="Red Libra Request - Field of Silence" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Field of Silence. -->
@@ -763,6 +778,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80456" name="Red Libra Request - Field of Whispers" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in Field of Whispers. -->
@@ -774,6 +790,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80457" name="Soul Crystal Box Lv. 3" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Kain's, Mermoden's, Leona's, Pantheon's, or Lionel's Soul Crystal Lv. 3. -->
@@ -1444,6 +1461,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80497" name="Five-colored Sweets" additionalName="Event" type="EtcItem">
 		<!-- A sweet rice cake prepared for the harvest festival. For 2 h., acquired XP/ SP +30%, Vitality bonus +30%, P. Atk./ P. Def./ M. Atk./ M. Def. +15%. Cooldown: 5 min. -->
@@ -1454,6 +1472,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80498" name="Golden Orc Potion" additionalName="Event" type="EtcItem">
 		<!-- For 30 min., acquired XP/ SP +30%, SP/ Vitality bonus +30%, P. Atk./ P. Def./ M. Atk./ M. Def. +15%. -->
@@ -1465,6 +1484,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="80499" name="Festival Fairy's New Year Gift Bundle" additionalName="Event" type="EtcItem">
 		<!-- A gift bundle prepared by Chorong. Use it to obtain 10 Golden Sweets. 20 Five-colored Sweets. and 1 Chorong's Talisman Exchange Ticket. -->

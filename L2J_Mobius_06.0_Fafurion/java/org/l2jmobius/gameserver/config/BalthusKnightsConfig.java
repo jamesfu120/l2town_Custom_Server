@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the Balthus knights related configurations.
+ * This class handles the loading of all configuration settings related to Balthus knights.<br>
+ * It provides a centralized way to manage these specific game parameters.
  * @author Mobius
  */
 public class BalthusKnightsConfig
@@ -35,6 +36,11 @@ public class BalthusKnightsConfig
 	public static int ALLOW_BALTHUS_KNIGHT_CREATE;
 	public static int BALTHUS_KNIGHTS_LEVEL;
 	
+	/**
+	 * Loads the configuration settings for Balthus knights.<br>
+	 * This method reads values from the {@code BALTHUS_KNIGHTS_CONFIG_FILE}.<br>
+	 * It populates the static fields of this class.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(BALTHUS_KNIGHTS_CONFIG_FILE);

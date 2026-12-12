@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
 
 /**
+ * This class holds the data for a single entry within a multisell container.<br>
+ * It stores information about the items that can be sold and their associated probabilities.
  * @author Nik, Mobius
  */
 public class MultisellEntryHolder
@@ -36,6 +38,13 @@ public class MultisellEntryHolder
 	private final List<ItemChanceHolder> _ingredients;
 	private final List<ItemChanceHolder> _products;
 	
+	/**
+	 * Creates a new {@code MultisellEntryHolder} with specific items.<br>
+	 * This constructor initializes the required ingredients and products.<br>
+	 * It also determines if the resulting entry is stackable based on the product types.
+	 * @param ingredients The list of {@code ItemChanceHolder} objects used as inputs.
+	 * @param products The list of {@code ItemChanceHolder} objects produced by the multisell.
+	 */
 	public MultisellEntryHolder(List<ItemChanceHolder> ingredients, List<ItemChanceHolder> products)
 	{
 		_ingredients = Collections.unmodifiableList(ingredients);
@@ -54,16 +63,32 @@ public class MultisellEntryHolder
 		_stackable = true;
 	}
 	
+	/**
+	 * Retrieves the list of ingredients required for this multisell entry.<br>
+	 * Each item in the list is represented by an {@code ItemChanceHolder}.
+	 * @return a {@code List} of {@code ItemChanceHolder} objects.
+	 */
 	public List<ItemChanceHolder> getIngredients()
 	{
 		return _ingredients;
 	}
 	
+	/**
+	 * Retrieves the list of products for this multisell entry.<br>
+	 * Each product is represented by an {@code ItemChanceHolder}.
+	 * @return a {@code List} of {@code ItemChanceHolder} objects.
+	 */
 	public List<ItemChanceHolder> getProducts()
 	{
 		return _products;
 	}
 	
+	/**
+	 * Checks if the item can be stacked.<br>
+	 * Returns {@code true} if stacking is allowed.<br>
+	 * Returns {@code false} if stacking is not allowed.
+	 * @return a boolean indicating stackability.
+	 */
 	public boolean isStackable()
 	{
 		return _stackable;

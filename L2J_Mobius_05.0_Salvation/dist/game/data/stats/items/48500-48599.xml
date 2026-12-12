@@ -11,6 +11,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="2" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48502" min="5" max="5" chance="100" /> <!-- Mysterious Weapon Enchant Scroll -->
 			<item id="29379" min="1" max="1" chance="3.03" /> <!-- Peeves' Purple Potion -->
@@ -55,6 +56,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48502" name="Mysterious Weapon Enchant Scroll" type="EtcItem">
 		<!-- Weapon enchant scroll that can only be used on a Mysterious Dragon Slayer. The ‘Mysterious Dragon Slayer' weapon can be purchased from Dragon Slayer Luna on the event platform in the each town. Cannot use enchant success rate boosting items. Will be deleted on Wednesday, July 12, 2017, after regular maintenance. -->
@@ -67,6 +69,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="1" /> <!-- Mysterious Weapon Enchant Scroll -->
 		</skills>
@@ -82,6 +85,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="2" /> <!-- Mysterious and Special Weapon Enchant Scroll -->
 		</skills>
@@ -99,6 +103,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48505" min="1" max="1" chance="30.33" /> <!-- +10 Bloody Armor Heavy Armor Capsule -->
 			<item id="48506" min="1" max="1" chance="30.33" /> <!-- +10 Bloody Armor Light Armor Capsule -->
@@ -118,6 +123,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17435" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Eternal Shield - Heavy Armor -->
 			<item id="35079" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Helmet - Heavy Armor -->
@@ -140,6 +146,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="5" />
 		<set name="extractableCountMax" val="5" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35085" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Helmet - Light Armor -->
 			<item id="35086" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Armor - Light Armor -->
@@ -161,6 +168,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35090" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Circlet - Robe -->
 			<item id="35091" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Tunic - Robe -->
@@ -182,6 +190,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="2" /> <!-- +5 Zodiac Agathion Cube -->
 		</skills>
@@ -198,6 +207,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="3" /> <!-- +6 Zodiac Agathion Cube -->
 		</skills>
@@ -214,6 +224,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="4" /> <!-- +7 Zodiac Agathion Cube -->
 		</skills>
@@ -225,6 +236,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48512" name="NPC Only_Lionel Hunter" type="Weapon">
 		<!-- NPC only weapon -->

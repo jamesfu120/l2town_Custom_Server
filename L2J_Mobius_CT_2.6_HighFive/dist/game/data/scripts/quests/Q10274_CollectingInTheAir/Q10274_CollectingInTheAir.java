@@ -20,7 +20,9 @@
  */
 package quests.Q10274_CollectingInTheAir;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -28,15 +30,13 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 import quests.Q10273_GoodDayToFly.Q10273_GoodDayToFly;
 
 /**
- * Collecting in the Air (10274)<br>
- * Original Jython script by Kerberos v1.0 on 2009/04/26.
- * @author nonom
+ * Collecting in the Air (10274)
+ * @author Mobius
  */
 public class Q10274_CollectingInTheAir extends Quest
 {
@@ -48,27 +48,35 @@ public class Q10274_CollectingInTheAir extends Quest
 	private static final int RED = 13858;
 	private static final int BLUE = 13859;
 	private static final int GREEN = 13860;
+	private static final int SEED_OF_DESTRUCTION = 13728;
 	
 	// Monsters
-	private static final int[] MOBS =
+	// Each star stone yields the extraction stone of its own colour.
+	private static final Map<Integer, Integer> STAR_STONES = new HashMap<>();
+	static
 	{
-		18684, // Red Star Stone
-		18685, // Red Star Stone
-		18686, // Red Star Stone
-		18687, // Blue Star Stone
-		18688, // Blue Star Stone
-		18689, // Blue Star Stone
-		18690, // Green Star Stone
-		18691, // Green Star Stone
-		18692, // Green Star Stone
-	};
+		STAR_STONES.put(18684, RED); // Red Star Stone
+		STAR_STONES.put(18685, RED); // Red Star Stone
+		STAR_STONES.put(18686, RED); // Red Star Stone
+		STAR_STONES.put(18687, BLUE); // Blue Star Stone
+		STAR_STONES.put(18688, BLUE); // Blue Star Stone
+		STAR_STONES.put(18689, BLUE); // Blue Star Stone
+		STAR_STONES.put(18690, GREEN); // Green Star Stone
+		STAR_STONES.put(18691, GREEN); // Green Star Stone
+		STAR_STONES.put(18692, GREEN); // Green Star Stone
+	}
+	
+	// Misc
+	private static final int MIN_LEVEL = 75;
+	private static final int STONE_COUNT = 8;
+	private static final int COLLECT_SKILL = 2630;
 	
 	public Q10274_CollectingInTheAir()
 	{
 		super(10274);
 		addStartNpc(LEKON);
 		addTalkId(LEKON);
-		addSkillSeeId(MOBS);
+		addSkillSeeId(STAR_STONES.keySet());
 		registerQuestItems(SCROLL, RED, BLUE, GREEN);
 	}
 	
@@ -76,104 +84,70 @@ public class Q10274_CollectingInTheAir extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
+		if ((qs == null) || !qs.isCreated() || !canStart(player))
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		if (event.equals("32557-03.html"))
+		if (event.equals("32557-02.htm"))
 		{
-			qs.startQuest();
-			giveItems(player, SCROLL, 8);
+			return event;
 		}
 		
+		if (!event.equals("32557-03.html"))
+		{
+			return null;
+		}
+		
+		qs.startQuest();
+		giveItems(player, SCROLL, STONE_COUNT);
 		return event;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		if (qs.isCompleted())
+		{
+			return "32557-0a.html";
+		}
+		
+		if (qs.isCreated())
+		{
+			return canStart(player) ? "32557-01.htm" : "32557-00.html";
+		}
+		
+		final long stones = getQuestItemsCount(player, RED, BLUE, GREEN);
+		if (stones < STONE_COUNT)
+		{
+			// Lekon scolds an empty handed collector differently from a slow one.
+			return stones == 0 ? "32557-04.html" : "32557-06.html";
+		}
+		
+		giveItems(player, SEED_OF_DESTRUCTION, 1);
+		addExpAndSp(player, 25160, 2525);
+		qs.exitQuest(false, true);
+		return "32557-05.html";
 	}
 	
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, List<WorldObject> targets, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(caster, false);
-		if ((qs == null) || !qs.isStarted())
+		if ((qs == null) || !qs.isCond(1) || (skill.getId() != COLLECT_SKILL))
 		{
 			return;
 		}
 		
-		if (qs.isCond(1) && (skill.getId() == 2630))
-		{
-			switch (npc.getId())
-			{
-				case 18684:
-				case 18685:
-				case 18686:
-				{
-					giveItems(caster, RED, 1);
-					break;
-				}
-				case 18687:
-				case 18688:
-				case 18689:
-				{
-					giveItems(caster, BLUE, 1);
-					break;
-				}
-				case 18690:
-				case 18691:
-				case 18692:
-				{
-					giveItems(caster, GREEN, 1);
-					break;
-				}
-			}
-			
-			playSound(caster, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			npc.doDie(caster);
-		}
+		giveItems(caster, STAR_STONES.get(npc.getId()), 1);
+		playSound(caster, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		npc.doDie(caster);
 	}
 	
-	@Override
-	public String onTalk(Npc npc, Player player)
+	private static boolean canStart(Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
-		QuestState qs = getQuestState(player, true);
-		
-		switch (qs.getState())
-		{
-			case State.COMPLETED:
-			{
-				htmltext = "32557-0a.html";
-				break;
-			}
-			case State.CREATED:
-			{
-				qs = player.getQuestState(Q10273_GoodDayToFly.class.getSimpleName());
-				if (qs != null)
-				{
-					htmltext = ((player.getLevel() >= 75) && qs.isCompleted()) ? "32557-01.htm" : "32557-00.html";
-				}
-				else
-				{
-					htmltext = "32557-00.html";
-				}
-				break;
-			}
-			case State.STARTED:
-			{
-				if ((getQuestItemsCount(player, RED) + getQuestItemsCount(player, BLUE) + getQuestItemsCount(player, GREEN)) >= 8)
-				{
-					htmltext = "32557-05.html";
-					giveItems(player, 13728, 1);
-					addExpAndSp(player, 25160, 2525);
-					qs.exitQuest(false, true);
-				}
-				else
-				{
-					htmltext = "32557-04.html";
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
+		final QuestState previous = player.getQuestState(Q10273_GoodDayToFly.class.getSimpleName());
+		return (player.getLevel() >= MIN_LEVEL) && (previous != null) && previous.isCompleted();
 	}
 }

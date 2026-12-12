@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ensoul.ExEnsoulResult;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
+ * Handles the client request to perform an ensoul process on a specific item.<br>
+ * This packet triggers the logic required to apply {@code EnsoulStone} effects to an {@code Item}.
  * @author UnAfraid, JankisLT
  */
 public class RequestItemEnsoul extends ClientPacket

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the effect of increasing a character's maximum physical skill critical rate.<br>
+ * It modifies the {@code Stat} associated with physical critical hit chances.
  * @author fruit
  */
 public class AddMaxPhysicalSkillCriticalRate extends AbstractStatEffect
 {
+	/**
+	 * This constructor initializes a new effect that adds to the maximum physical skill critical rate.<br>
+	 * It uses the provided {@code StatSet} to define the values for this effect.
+	 * @param params The {@code StatSet} containing the configuration data for this effect.
+	 */
 	public AddMaxPhysicalSkillCriticalRate(StatSet params)
 	{
 		super(params, Stat.ADD_MAX_PHYSICAL_SKILL_CRITICAL_RATE);

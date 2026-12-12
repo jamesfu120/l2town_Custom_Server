@@ -20,10 +20,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for adding {@code summonPoints} to a character.<br>
+ * This effect modifies the player's ability to summon units based on their stats.
  * @author Sdw
  */
 public class SummonPoints extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code SummonPoints} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public SummonPoints(StatSet params)
 	{
 		super(params, Stat.MAX_SUMMON_POINTS);

@@ -20,6 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchWaitingList;
 
 /**
+ * Handles the client request to leave the party matching waiting room.<br>
+ * This packet is sent when a player wants to cancel their current matchmaking process.
  * @author Gnacik
  */
 public class RequestExitPartyMatchingWaitingRoom extends ClientPacket

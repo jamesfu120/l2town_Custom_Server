@@ -33,7 +33,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Daichir Teleporter AI
+ * This class handles the artificial intelligence for the boss {@code Daichir}.<br>
+ * It manages specific behaviors and teleportation logic for this entity.
  * @author Mobius
  */
 public class Daichir extends Script
@@ -49,12 +50,24 @@ public class Daichir extends Script
 	private static final int FIGHTING = 1;
 	private static final int DEAD = 3;
 	
+	/**
+	 * Initializes the {@code Daichir} script.<br>
+	 * Registers the required talk IDs for the NPC.
+	 */
 	public Daichir()
 	{
 		addFirstTalkId(DAICHIR);
 		addTalkId(DAICHIR);
 	}
 	
+	/**
+	 * Handles specific events for the Daichir NPC.<br>
+	 * This method processes logic such as teleporting players and checking party requirements.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A string representing the HTML message to display, or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -92,7 +105,8 @@ public class Daichir extends Script
 				}
 				
 				final List<Player> members = (isInCC) ? party.getCommandChannel().getMembers() : party.getMembers();
-				if ((members.size() < GrandBossConfig.TRASKEN_MIN_PLAYERS) || (members.size() > GrandBossConfig.TRASKEN_MAX_PLAYERS))
+				final int memberSize = members.size();
+				if ((memberSize < GrandBossConfig.TRASKEN_MIN_PLAYERS) || (memberSize > GrandBossConfig.TRASKEN_MAX_PLAYERS))
 				{
 					final NpcHtmlMessage packet = new NpcHtmlMessage(npc.getObjectId());
 					packet.setHtml(getHtm(player, "30537-4.html"));
@@ -128,12 +142,24 @@ public class Daichir extends Script
 		return null;
 	}
 	
+	/**
+	 * Handles the initial interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method determines which HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Daichir} script.<br>
+	 * It initializes a new instance of the {@code Daichir} class.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Daichir();

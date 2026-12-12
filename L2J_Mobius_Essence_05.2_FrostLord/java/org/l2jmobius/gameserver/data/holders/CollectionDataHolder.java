@@ -25,6 +25,8 @@ import java.util.List;
 import org.l2jmobius.gameserver.entity.item.holders.ItemEnchantHolder;
 
 /**
+ * This class acts as a data container for collection-related information.<br>
+ * It stores and manages the state of various collections within the game world.
  * @author Berezkin Nikolay
  */
 public class CollectionDataHolder
@@ -35,6 +37,15 @@ public class CollectionDataHolder
 	private final int _completeCount;
 	private final List<ItemEnchantHolder> _items;
 	
+	/**
+	 * Creates a new instance of {@code CollectionDataHolder}.<br>
+	 * This constructor initializes all required fields for the collection data.
+	 * @param collectionId The unique identifier for the collection.
+	 * @param optionId The specific option identifier.
+	 * @param category The category classification.
+	 * @param completeCount The number of completed items.
+	 * @param items A {@code List} of {@code ItemEnchantHolder} objects.
+	 */
 	public CollectionDataHolder(int collectionId, int optionId, int category, int completeCount, List<ItemEnchantHolder> items)
 	{
 		_collectionId = collectionId;
@@ -44,26 +55,51 @@ public class CollectionDataHolder
 		_items = items;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this collection.<br>
+	 * This ID is used to identify specific data within the {@code CollectionDataHolder}.
+	 * @return The integer ID of the collection.
+	 */
 	public int getCollectionId()
 	{
 		return _collectionId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this specific option.<br>
+	 * This value is used to distinguish between different options within a collection.
+	 * @return The {@code int} ID of the option.
+	 */
 	public int getOptionId()
 	{
 		return _optionId;
 	}
 	
+	/**
+	 * Retrieves the category of the collection.<br>
+	 * This value identifies which group the data belongs to.
+	 * @return The {@code int} category value.
+	 */
 	public int getCategory()
 	{
 		return _category;
 	}
 	
+	/**
+	 * Retrieves the total number of completed items.<br>
+	 * This value represents how many requirements have been met.
+	 * @return The current count of completed items as an {@code int}.
+	 */
 	public int getCompleteCount()
 	{
 		return _completeCount;
 	}
 	
+	/**
+	 * Retrieves the list of items associated with this collection.<br>
+	 * This method returns all {@code ItemEnchantHolder} objects stored in the holder.
+	 * @return a {@code List} of {@code ItemEnchantHolder} objects.
+	 */
 	public List<ItemEnchantHolder> getItems()
 	{
 		return _items;

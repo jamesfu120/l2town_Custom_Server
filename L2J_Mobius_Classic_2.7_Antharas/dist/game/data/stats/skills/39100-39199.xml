@@ -47,7 +47,7 @@
 		<abnormalVisualEffect>STEALTH</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="ChameleonRest">
 				<power>2</power>
@@ -249,6 +249,17 @@
 	<skill id="39123" toLevel="1" name="Melissa's Healing Potion">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49663</itemConsumeId> <!-- Melissa's Recovery Potion -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="HpCpHeal">
+				<power>500</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39124" toLevel="1" name="Weapon Supply Box (C-grade)">
 		<icon>icon.etc_treasure_box_i04</icon>
@@ -655,8 +666,84 @@
 	<skill id="39131" toLevel="1" name="Weapon Ingredient Box (B-grade)">
 		<icon>icon.etc_treasure_box_i05</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49670</itemConsumeId> <!-- Weapon Ingredient Box (B-grade) -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="5.4">
+						<item id="4103" count="1" /> <!-- Pata Blade -->
+					</item>
+					<item chance="5.4">
+						<item id="4104" count="1" /> <!-- Great Sword Blade -->
+					</item>
+					<item chance="5.4">
+						<item id="4105" count="1" /> <!-- Heavy War Axe Head -->
+					</item>
+					<item chance="5.4">
+						<item id="4107" count="1" /> <!-- Keshanberk Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4108" count="1" /> <!-- Sword of Valhalla Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4109" count="1" /> <!-- Kris Edge -->
+					</item>
+					<item chance="5.2">
+						<item id="4110" count="1" /> <!-- Twilight Knife Edge -->
+					</item>
+					<item chance="5.4">
+						<item id="4111" count="1" /> <!-- Arthro Nail Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4112" count="1" /> <!-- Dark Elven Longbow Shaft -->
+					</item>
+					<item chance="5.4">
+						<item id="4113" count="1" /> <!-- Great Axe Head -->
+					</item>
+					<item chance="5.2">
+						<item id="4114" count="1" /> <!-- Damascus Sword Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4115" count="1" /> <!-- Lance Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4116" count="1" /> <!-- Deadman's Glory Stone -->
+					</item>
+					<item chance="5.2">
+						<item id="4117" count="1" /> <!-- Art of Battle Axe Blade -->
+					</item>
+					<item chance="5.2">
+						<item id="4119" count="1" /> <!-- Demon's Dagger Edge -->
+					</item>
+					<item chance="5.2">
+						<item id="4120" count="1" /> <!-- Bellion Cestus Edge -->
+					</item>
+					<item chance="5.2">
+						<item id="4121" count="1" /> <!-- Bow of Peril Shaft -->
+					</item>
+					<item chance="5.2">
+						<item id="4106" count="1" /> <!-- Spirit's Staff Head -->
+					</item>
+					<item chance="5.2">
+						<item id="4118" count="1" /> <!-- Evil Spirit Head -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39132" toLevel="1" name="Armor/Ornament Ingredient Box - C-grade">
 		<icon>icon.etc_treasure_box_i05</icon>
@@ -667,8 +754,147 @@
 	<skill id="39133" toLevel="1" name="Armor/Ornament Ingredient Box - B-grade">
 		<icon>icon.etc_treasure_box_i05</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49671</itemConsumeId> <!-- Armor/Ornament Ingredient Box (B-grade) -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="2.5">
+						<item id="4077" count="1" /> <!-- Doom Shield Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4056" count="1" /> <!-- Zubei's Breastplate Part -->
+					</item>
+					<item chance="2.5">
+						<item id="4078" count="1" /> <!-- Blue Wolf Breastplate Part -->
+					</item>
+					<item chance="2.5">
+						<item id="4057" count="1" /> <!-- Zubei's Gaiter Material -->
+					</item>
+					<item chance="2.5">
+						<item id="4102" count="1" /> <!-- Zubei's Helmet Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4097" count="1" /> <!-- Sealed Zubei's Boot Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4098" count="1" /> <!-- Sealed Avadon Boot Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4099" count="1" /> <!-- Sealed Doom Boot Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4100" count="1" /> <!-- Sealed Zubei's Gauntlet Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4101" count="1" /> <!-- Zubei's Shield Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4439" count="1" /> <!-- Avadon Shield Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4064" count="1" /> <!-- Avadon Breastplate Part -->
+					</item>
+					<item chance="2.5">
+						<item id="4065" count="1" /> <!-- Avadon Gaiter Material -->
+					</item>
+					<item chance="2.5">
+						<item id="4080" count="1" /> <!-- Blue Wolf Gaiter Material -->
+					</item>
+					<item chance="2.5">
+						<item id="4081" count="1" /> <!-- Doom Plate Armor Temper -->
+					</item>
+					<item chance="2.5">
+						<item id="4066" count="1" /> <!-- Zubei's Leather Shirt Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4067" count="1" /> <!-- Zubei's Leather Gaiter Texture -->
+					</item>
+					<item chance="2.5">
+						<item id="4068" count="1" /> <!-- Avadon Leather Armor Lining -->
+					</item>
+					<item chance="2.5">
+						<item id="4082" count="1" /> <!-- Blue Wolf Leather Armor Texture -->
+					</item>
+					<item chance="2.5">
+						<item id="4083" count="1" /> <!-- Leather Armor of Doom Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4069" count="1" /> <!-- Tunic of Zubei Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4084" count="1" /> <!-- Blue Wolf Tunic Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4085" count="1" /> <!-- Tunic of Doom Pattern -->
+					</item>
+					<item chance="2.5">
+						<item id="4070" count="1" /> <!-- Stockings of Zubei Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4086" count="1" /> <!-- Blue Wolf Stocking Pattern -->
+					</item>
+					<item chance="2.5">
+						<item id="4087" count="1" /> <!-- Stockings of Doom Pattern -->
+					</item>
+					<item chance="2.5">
+						<item id="4071" count="1" /> <!-- Avadon Robe Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4072" count="1" /> <!-- Avadon Circlet Pattern -->
+					</item>
+					<item chance="2.5">
+						<item id="4088" count="1" /> <!-- Blue Wolf Helmet Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4089" count="1" /> <!-- Doom Helmet Pattern -->
+					</item>
+					<item chance="2.5">
+						<item id="4090" count="1" /> <!-- Sealed Blue Wolf Boot Design -->
+					</item>
+					<item chance="2.5">
+						<item id="4073" count="1" /> <!-- Sealed Avadon Glove Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4091" count="1" /> <!-- Sealed Doom Glove Fragment -->
+					</item>
+					<item chance="2.5">
+						<item id="4096" count="1" /> <!-- Sealed Blue Wolf Glove Fabric -->
+					</item>
+					<item chance="2.5">
+						<item id="4049" count="1" /> <!-- Adamantite Earring Gemstone -->
+					</item>
+					<item chance="2.5">
+						<item id="4050" count="1" /> <!-- Adamantite Ring Wire -->
+					</item>
+					<item chance="2.5">
+						<item id="4051" count="1" /> <!-- Adamantite Necklace Chain -->
+					</item>
+					<item chance="2.5">
+						<item id="4052" count="1" /> <!-- Black Ore Earring Piece -->
+					</item>
+					<item chance="2.5">
+						<item id="4053" count="1" /> <!-- Black Ore Ring Gemstone -->
+					</item>
+					<item chance="2.5">
+						<item id="4054" count="1" /> <!-- Black Ore Necklace Beads -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39134" toLevel="1" name="Rice Cake of Flaming Fighting Spirit - Event">
 		<!-- Increases XP/ SP gain by 30% for 20 minutes. Cooldown - 10 minutes. The effect does not disappear after character's death. -->
@@ -1226,16 +1452,109 @@
 	<skill id="39154" toLevel="1" name="Ornament Ingredient Box - A-grade">
 		<icon>icon.etc_treasure_box_i05</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49763</itemConsumeId> <!-- Ornament Ingredient Box - A-grade -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="2">
+						<item id="6329" count="1" /> <!-- Recipe: Sealed Phoenix Necklace (70%) -->
+					</item>
+					<item chance="4">
+						<item id="6331" count="1" /> <!-- Recipe: Sealed Phoenix Earring (70%) -->
+					</item>
+					<item chance="5">
+						<item id="6333" count="1" /> <!-- Recipe: Sealed Phoenix Ring (70%) -->
+					</item>
+					<item chance="1">
+						<item id="6335" count="1" /> <!-- Recipe: Sealed Majestic Necklace (70%) -->
+					</item>
+					<item chance="2">
+						<item id="6337" count="1" /> <!-- Recipe: Sealed Majestic Earring (70%) -->
+					</item>
+					<item chance="2">
+						<item id="6339" count="1" /> <!-- Recipe: Sealed Majestic Ring (70%) -->
+					</item>
+					<item chance="20">
+						<item id="6341" count="1" /> <!-- Sealed Phoenix Earring Gemstone -->
+					</item>
+					<item chance="8">
+						<item id="6342" count="1" /> <!-- Sealed Majestic Earring Gemstone -->
+					</item>
+					<item chance="11">
+						<item id="6343" count="1" /> <!-- Sealed Phoenix Necklace Beads -->
+					</item>
+					<item chance="5">
+						<item id="6344" count="1" /> <!-- Sealed Majestic Necklace Beads -->
+					</item>
+					<item chance="30">
+						<item id="6345" count="1" /> <!-- Sealed Phoenix Ring Gemstone -->
+					</item>
+					<item chance="10">
+						<item id="6346" count="1" /> <!-- Sealed Majestic Ring Gemstone -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39155" toLevel="1" name="Life Control Tower's Scroll of Blessing">
 		<!-- For 60 minutes, Max. HP/ MP +5%, Paralysis Resistance +15, Mental Attack Resistance +10, and XP/ SP Gain +30%. -->
 		<icon>icon.etc_aidcharm_cancel_valbreath_i00</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>4</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
 		<effectPoint>1</effectPoint>
+		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>4</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>49765</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>-3</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
+		<conditions>
+			<condition name="OpCheckAbnormal">
+				<type>BR_EVENT_BUF1</type>
+				<level>1</level>
+				<hasAbnormal>false</hasAbnormal>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="MaxHp">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="ExpModify">
+				<amount>30</amount>
+			</effect>
+			<effect name="SpModify">
+				<amount>30</amount>
+			</effect>
+			<effect name="DefenceTrait">
+				<PARALYZE>15</PARALYZE>
+				<DERANGEMENT>10</DERANGEMENT>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39156" toLevel="1" name="Scroll of Heavenly Protection">
 		<!-- For 20 minutes, increases Paralysis Resistance by 15, Mental Attack Resistance by 10. -->

@@ -32,7 +32,7 @@ import quests.Q10543_SheddingWeight.Q10543_SheddingWeight;
 /**
  * Seeker Supplies (10544)
  * @URL https://l2wiki.com/Commando_Supplies
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10544_SeekerSupplies extends Quest
 {
@@ -97,12 +97,22 @@ public class Q10544_SeekerSupplies extends Quest
 			}
 			case "30005-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "30004-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				giveItems(player, GROCERY_SUPLLY_BOX, 1);
 				htmltext = event;
@@ -110,6 +120,11 @@ public class Q10544_SeekerSupplies extends Quest
 			}
 			case "30001-02.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(0);
 				qs.setCond(3, true);
 				giveItems(player, WEAPON_SUPLLY_BOX, 1);
@@ -118,6 +133,11 @@ public class Q10544_SeekerSupplies extends Quest
 			}
 			case "30002-02.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				giveItems(player, ARMOR_SUPLLY_BOX, 1);
 				htmltext = event;
@@ -125,6 +145,11 @@ public class Q10544_SeekerSupplies extends Quest
 			}
 			case "32166-02.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				switch (player.getRace())
 				{
 					case HUMAN:

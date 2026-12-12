@@ -30,9 +30,9 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeShowInfoUpdate;
@@ -41,7 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * A Clan's Fame (509)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q00509_AClansFame extends Quest
 {
@@ -82,8 +82,22 @@ public class Q00509_AClansFame extends Quest
 		
 		switch (event)
 		{
+			case "31331-0c.htm":
+			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "31331-0.html":
 			{
+				if (!qs.isCreated() || !player.isClanLeader() || (player.getClan().getLevel() < 5))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -113,6 +127,11 @@ public class Q00509_AClansFame extends Quest
 			}
 			case "31331-5.html":
 			{
+				if (!qs.isStarted())
+				{
+					return null;
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
@@ -171,7 +190,7 @@ public class Q00509_AClansFame extends Quest
 			{
 				if ((clan == null) || !player.isClanLeader())
 				{
-					qs.exitQuest(QuestType.REPEATABLE);
+					qs.exitQuest(QuestFinishType.REPEATABLE);
 					return "31331-6.html";
 				}
 				
@@ -201,10 +220,6 @@ public class Q00509_AClansFame extends Quest
 				{
 					htmltext = "31331-0.html";
 				}
-				break;
-			}
-			default:
-			{
 				break;
 			}
 		}

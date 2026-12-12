@@ -19,7 +19,8 @@ package instances.ChambersOfDelusion;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Chamber of Delusion South.
+ * Represents the south section of the {@code ChambersOfDelusion} instance.<br>
+ * This class defines the layout and specific properties for this area.
  * @author GKR
  */
 public class ChamberOfDelusionSouth extends Chamber
@@ -42,12 +43,22 @@ public class ChamberOfDelusionSouth extends Chamber
 	};
 	private static final int INSTANCEID = 129; // this is the client number
 	
+	/**
+	 * Private constructor for the {@code ChamberOfDelusionSouth} class.<br>
+	 * It initializes the instance with specific NPC IDs and entry points.<br>
+	 * This constructor is used to set up the internal state of the chamber.
+	 */
 	private ChamberOfDelusionSouth()
 	{
 		super(INSTANCEID, ENTRANCE_GATEKEEPER, ROOM_GATEKEEPER_FIRST, ROOM_GATEKEEPER_LAST, AENKINEL, BOX);
 		ROOM_ENTER_POINTS = ENTER_POINTS;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code ChamberOfDelusionSouth} class.<br>
+	 * It initializes a new instance of the chamber.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ChamberOfDelusionSouth();

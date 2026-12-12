@@ -29,26 +29,55 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for sacrificing a {@code Summon} to trigger a specific effect.<br>
+ * This class manages the removal of the summon and the subsequent execution of the skill's mechanics.
  * @author Mobius
  */
 public class SacrificeSummon extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code SacrificeSummon} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters for the summon.
+	 */
 	public SacrificeSummon(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a specific target.<br>
+	 * This method returns {@code true} only if the target is a summon.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @return {@code true} if the target is a summon, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isSummon();
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the immediate effects of a sacrifice skill.<br>
+	 * This method kills all active summons owned by the {@code effector}.<br>
+	 * It also sends a notification message to the player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the transaction.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

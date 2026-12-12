@@ -4749,7 +4749,7 @@
 			</effect>
 			<effect name="AreaOfEffectDamageDefence">
 				<amount>
-					<value fromLevel="1" toLevel="6">0</value>
+					<value fromLevel="1" toLevel="5">0</value>
 					<value level="6">100</value>
 					<value level="7">250</value>
 					<value level="8">400</value>
@@ -4886,52 +4886,6 @@
 					<value level="16">5</value>
 					<value level="17">6</value>
 				</skillLevel>
-			</effect>
-			<effect name="TriggerSkillByDamageDealt" fromLevel="5" toLevel="11">
-				<!-- Valakas' Roar -->
-				<attackerType>Creature</attackerType>
-				<minDamage>1</minDamage>
-				<chance>
-					<value level="12">1</value>
-					<value level="13">2</value>
-					<value level="14">3</value>
-					<value level="15">4</value>
-					<value level="16">5</value>
-					<value level="17">6</value>
-				</chance>
-				<targetType>TARGET</targetType>
-				<isCritical>false</isCritical>
-				<skillId>50666</skillId> <!-- Valakas' Roar -->
-				<skillLevel>
-					<value level="12">1</value>
-					<value level="13">2</value>
-					<value level="14">3</value>
-					<value level="15">4</value>
-					<value level="16">5</value>
-					<value level="17">6</value>
-				</skillLevel>
-			</effect>
-			<effect name="TriggerSkillByMagicType" fromLevel="5" toLevel="11">
-				<!-- Valakas' Roar -->
-				<magicTypes>0;1</magicTypes>
-				<skillId>50666</skillId> <!-- Valakas' Roar -->
-				<skillLevel>
-					<value level="12">1</value>
-					<value level="13">2</value>
-					<value level="14">3</value>
-					<value level="15">4</value>
-					<value level="16">5</value>
-					<value level="17">6</value>
-				</skillLevel>
-				<chance>
-					<value level="12">1</value>
-					<value level="13">2</value>
-					<value level="14">3</value>
-					<value level="15">4</value>
-					<value level="16">5</value>
-					<value level="17">6</value>
-				</chance>
-				<targetType>TARGET</targetType>
 			</effect>
 		</effects>
 	</skill>

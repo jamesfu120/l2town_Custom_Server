@@ -23,18 +23,33 @@ import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Player Can Escape condition implementation.
+ * This class implements the {@code ConditionPlayerCanEscape} logic.<br>
+ * It checks whether a player is currently able to escape from their current situation.
  * @author Adry_85
  */
 public class ConditionPlayerCanEscape extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new {@code ConditionPlayerCanEscape} instance.<br>
+	 * This sets the escape status for the condition.
+	 * @param value The boolean state to determine if the player can escape.
+	 */
 	public ConditionPlayerCanEscape(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is allowed to escape based on specific game rules.<br>
+	 * This method verifies conditions like duel status, flight, and event restrictions.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if all escape conditions are met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * update 27.8.10
+ * This packet informs the client to stop moving while in an airship.<br>
+ * It is used to synchronize movement states for players on specific transport types.
  * @author Kerberos, JIV
  */
 public class ExStopMoveInAirShip extends ServerPacket
@@ -33,6 +34,12 @@ public class ExStopMoveInAirShip extends ServerPacket
 	private final int _h;
 	private final Location _loc;
 	
+	/**
+	 * This packet stops a {@code Player} from moving while inside an airship.<br>
+	 * It captures the current heading and position of the player.
+	 * @param player The {@code Player} who is currently in the vehicle.
+	 * @param shipObjId The unique identifier for the airship object.
+	 */
 	public ExStopMoveInAirShip(Player player, int shipObjId)
 	{
 		_player = player;

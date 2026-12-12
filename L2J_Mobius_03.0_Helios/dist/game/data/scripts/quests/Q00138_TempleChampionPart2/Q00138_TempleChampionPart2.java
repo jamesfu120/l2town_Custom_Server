@@ -30,7 +30,7 @@ import quests.Q00137_TempleChampionPart1.Q00137_TempleChampionPart1;
 
 /**
  * Temple Champion - 2 (138)
- * @author nonom
+ * @author nonom, Mobius
  */
 public class Q00138_TempleChampionPart2 extends Quest
 {
@@ -75,12 +75,22 @@ public class Q00138_TempleChampionPart2 extends Quest
 		{
 			case "30070-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 36))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, TEMPLE_MANIFESTO, 1);
 				break;
 			}
 			case "30070-05.html":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				giveAdena(player, 84593, true);
 				if (player.getLevel() < 42)
 				{
@@ -92,22 +102,42 @@ public class Q00138_TempleChampionPart2 extends Quest
 			}
 			case "30070-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				break;
 			}
 			case "30118-06.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				break;
 			}
 			case "30118-09.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				giveItems(player, PUPINAS_RECOMMENDATION, 1);
 				break;
 			}
 			case "30474-02.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				break;
 			}
@@ -122,7 +152,7 @@ public class Q00138_TempleChampionPart2 extends Quest
 			}
 			case "30666-03.html":
 			{
-				if (hasQuestItems(player, TEMPLE_MANIFESTO))
+				if ((qs.getInt("talk") == 1) && hasQuestItems(player, TEMPLE_MANIFESTO))
 				{
 					qs.set("talk", "2");
 					takeItems(player, TEMPLE_MANIFESTO, -1);
@@ -131,6 +161,11 @@ public class Q00138_TempleChampionPart2 extends Quest
 			}
 			case "30666-08.html":
 			{
+				if (!qs.isCond(6) || (qs.getInt("talk") != 2))
+				{
+					break;
+				}
+				
 				qs.setCond(7, true);
 				qs.unset("talk");
 				break;

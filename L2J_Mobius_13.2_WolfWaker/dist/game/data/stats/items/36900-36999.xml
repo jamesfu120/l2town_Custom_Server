@@ -523,6 +523,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36950" name="Welcome Guide" type="EtcItem">
 		<!-- A welcome guide to help warriors start a new journey. -->
@@ -562,6 +563,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="LEATHER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="7116" level="1" /> <!-- Spellbook: Air Bike -->
 		</skills>
@@ -580,6 +582,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="is_destroyable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="3947" min="5000" max="5000" chance="100" /> <!-- Blessed No-grade Spiritshot -->
 			<item id="1835" min="5000" max="5000" chance="100" /> <!-- No-grade Soulshot -->
@@ -599,6 +602,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36955" min="1" max="1" chance="100" /> <!-- D-grade -->
 		</capsuled_items>
@@ -614,6 +618,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36956" min="1" max="1" chance="100" /> <!-- C-grade -->
 		</capsuled_items>
@@ -629,6 +634,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36957" min="1" max="1" chance="100" /> <!-- B-grade -->
 		</capsuled_items>
@@ -644,6 +650,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36958" min="1" max="1" chance="100" /> <!-- A-grade -->
 		</capsuled_items>
@@ -659,6 +666,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36959" min="1" max="1" chance="100" /> <!-- S-grade -->
 		</capsuled_items>
@@ -673,6 +681,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="36960" name="Fire Stone (+60)" type="EtcItem">
 		<!-- Fire Attribute +60. Additional resistance increase is unavailable. Up to three attributes can be bestowed to armor. Opposite attributes cannot be enhanced. -->
@@ -976,6 +985,7 @@
 		<set name="material" val="WOOD" />
 		<set name="bodypart" val="hairall" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="13493" level="1" /> <!-- Large Firecracker -->
 		</skills>
@@ -1187,6 +1197,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36980" min="1" max="1" chance="100" /> <!-- Rocket Gun Hat - Chain Fireworks -->
 			<item id="36999" min="1" max="1" chance="100" /> <!-- Lineage II Anniversary Cube - Event (30-day) -->
@@ -1203,6 +1214,7 @@
 		<set name="time" val="28800" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36980" min="1" max="1" chance="100" /> <!-- Rocket Gun Hat - Chain Fireworks -->
 			<item id="37000" min="1" max="1" chance="100" /> <!-- Lineage II Anniversary Cube - Event (20-day) -->
@@ -1219,6 +1231,7 @@
 		<set name="time" val="14400" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36980" min="1" max="1" chance="100" /> <!-- Rocket Gun Hat - Chain Fireworks -->
 			<item id="37001" min="1" max="1" chance="100" /> <!-- Lineage II Anniversary Cube - Event (10-day) -->
@@ -1235,6 +1248,7 @@
 		<set name="time" val="7200" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="36980" min="1" max="1" chance="100" /> <!-- Rocket Gun Hat - Chain Fireworks -->
 			<item id="37002" min="1" max="1" chance="100" /> <!-- Lineage II Anniversary Cube - Event (5-day) -->
@@ -1251,6 +1265,7 @@
 		<set name="time" val="43200" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9946" level="1" /> <!-- Anniversary Cube - Event (30-day) -->
 		</skills>

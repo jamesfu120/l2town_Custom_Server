@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * This class defines the AI behavior for the {@code Rotoeh} NPC.<br>
+ * It handles specific interactions and logic within the Garden of Spirits area.
  * @author Mobius
  */
 public class Rotoeh extends Script
@@ -37,12 +39,25 @@ public class Rotoeh extends Script
 	// Teleport
 	private static final Location BLACKBIRD_CAMPSITE = new Location(-48354, 69435, -3081);
 	
+	/**
+	 * Private constructor for the {@code Rotoeh} class.<br>
+	 * This constructor initializes the script IDs.
+	 */
 	private Rotoeh()
 	{
 		addFirstTalkId(ROTOEH);
 		addTalkId(ROTOEH);
 	}
 	
+	/**
+	 * Handles specific events triggered by the {@code Rotoeh} script.<br>
+	 * It processes logic based on the provided {@code event} string.<br>
+	 * This method manages teleportation requirements and returns HTML content.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -66,12 +81,24 @@ public class Rotoeh extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the dialogue file to be displayed.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34239.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Rotoeh} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Rotoeh();

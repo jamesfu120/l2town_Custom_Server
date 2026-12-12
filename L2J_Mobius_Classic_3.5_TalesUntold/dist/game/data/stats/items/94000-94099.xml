@@ -172,7 +172,7 @@
 		<set name="icon" val="icon.weapon_r110_shield" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="FIST" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="CRYSTAL" />
 		<set name="weight" val="1190" />
@@ -365,6 +365,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92403" min="1" max="1" chance="12.5" /> <!-- Talisman - Speed -->
 			<item id="93080" min="1" max="1" chance="12.5" /> <!-- Random Crafting 1 Time Recharge Stone -->
@@ -389,6 +390,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49756" min="1" max="1" chance="11.11111" /> <!-- Cloth Piece -->
 			<item id="92403" min="1" max="1" chance="11.11111" /> <!-- Talisman - Speed -->
@@ -713,6 +715,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40161" level="1" /> <!-- Test Emerald Weapon Appearance Stone: One-handed Sword -->
 		</skills>
@@ -728,6 +731,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Appearance" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40163" level="1" /> <!-- Appearance Stone: Dark Assassin Suit -->
 		</skills>
@@ -755,6 +759,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40164" level="1" /> <!-- Spellbook: Glory Ability Lv. 1 -->
 		</skills>
@@ -771,6 +776,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="40164" level="1" /> <!-- Spellbook: Glory Ability Lv. 1 -->
 		</skills>

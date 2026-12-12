@@ -20,14 +20,13 @@
  */
 package instances.KashaOrcsSecretBase;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
@@ -36,10 +35,13 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q10559_KashaOrcsSecretBase.Q10559_KashaOrcsSecretBase;
 
 /**
+ * Manages the logic and events for the {@code KashaOrcsSecretBase} instance.<br>
+ * This script handles quest progression, NPC interactions, and environmental triggers within this specific zone.
  * @author CostyKiller
  */
 public class KashaOrcsSecretBase extends InstanceScript
@@ -74,6 +76,11 @@ public class KashaOrcsSecretBase extends InstanceScript
 	private static final int FIGHT_RAID3 = 3;
 	private static final int FIGHT_RAID4 = 4;
 	
+	/**
+	 * Initializes the {@code KashaOrcsSecretBase} instance script.<br>
+	 * This constructor sets up all required NPCs and event IDs.<br>
+	 * It registers starting conditions and specific raid behaviors.
+	 */
 	public KashaOrcsSecretBase()
 	{
 		super(TEMPLATE_ID);
@@ -87,23 +94,14 @@ public class KashaOrcsSecretBase extends InstanceScript
 		addAggroRangeEnterId(CHAOS_STATUE);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance activeInstance, Player player)
-	{
-		activeInstance.setStatus(0);
-		activeInstance.getParameters().set("CHAOS_STATUE_SPAWNED", false);
-	}
-	
-	@Override
-	public void onInstanceLeave(Player player, Instance instance)
-	{
-		player.sendPacket(new ExSendUIEvent(player, true, false, 0, 0, NpcStringId.TIME_LEFT));
-		// Cancel timers
-		cancelQuestTimers("AKKAN_PROTECTION");
-		cancelQuestTimers("ANNOUNCE_KASHA_PUNISHMENT");
-		cancelQuestTimers("KASHA_PUNISHMENT");
-	}
-	
+	/**
+	 * Handles various script events for the Kasha Orcs Secret Base instance.<br>
+	 * It manages raid transitions, NPC behaviors, and quest timers.
+	 * @param event The unique identifier of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 * @return The result of the super class method or a specific HTML string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -114,7 +112,7 @@ public class KashaOrcsSecretBase extends InstanceScript
 			case "enterInstance":
 			{
 				enterInstance(player, npc, TEMPLATE_ID);
-				startQuestTimer("START_MESSAGE", 2000, null, player);
+				startScriptTimer("START_MESSAGE", 2000, player);
 				break;
 			}
 			case "reenterInstance":
@@ -135,11 +133,29 @@ public class KashaOrcsSecretBase extends InstanceScript
 			case "31637-03.html":
 			{
 				npc.onDecay();
-				startQuestTimer("ACTIVATE_NEXT_RAID", 2000, null, player);
-				startQuestTimer("ACTIVATE_INSTANCE_EFFECTS", 2000, null, player);
+				startScriptTimer("ACTIVATE_NEXT_RAID", 2000, player);
+				startScriptTimer("ACTIVATE_INSTANCE_EFFECTS", 2000, player);
 				htmltext = event;
 				return htmltext;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timed steps of the Kasha Orcs Secret Base instance.<br>
+	 * It activates the raids, announces them and runs the Akkan protection and Kasha punishment effects.
+	 * @param event The unique identifier of the event to trigger.
+	 * @param params The {@code StatSet} holding the player of a raid start.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "START_MESSAGE":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -163,23 +179,9 @@ public class KashaOrcsSecretBase extends InstanceScript
 						world.getNpc(RAID1_LAVIKI).getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.FLESH_STONE);
 						// Set instance time
 						world.setDuration(INSTANCE_TIME);
-						ThreadPool.schedule(() ->
-						{
-							world.setStatus(FIGHT_RAID2);
-							world.getNpc(RAID1_LAVIKI).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_VE_BEEN_SENT_BY_THOSE_WRETCHED_HIGH_ORCS_HUH_I_LL_KILL_YOU);
-							world.getNpc(RAID1_LAVIKI).setRunning();
-							world.getNpc(RAID1_LAVIKI).getAI().setIntentionAttack(player);
-							world.getNpc(RAID1_LAVIKI).asAttackable().addDamageHate(player, 1, 999);
-							// Show timer
-							player.sendPacket(new ExSendUIEvent(player, false, false, INSTANCE_TIME * 60, 0, NpcStringId.TIME_LEFT));
-							if (!world.getNpc(RAID1_LAVIKI).isDead())
-							{
-								// Announce next raid
-								startQuestTimer("ANNOUNCE_NEXT_RAID", 50000, null, player);
-								// Activate next raid
-								startQuestTimer("ACTIVATE_NEXT_RAID", 60000, null, player);
-							}
-						}, 2000);
+						final StatSet raidParams = new StatSet();
+						raidParams.set("player", player);
+						startScriptTimer("START_RAID1_" + world.getId(), raidParams, 2000, world.getNpc(RAID1_LAVIKI));
 						break;
 					}
 					case FIGHT_RAID2:
@@ -188,21 +190,9 @@ public class KashaOrcsSecretBase extends InstanceScript
 						world.getNpc(RAID2_TOGOB).setInvul(false);
 						world.getNpc(RAID2_TOGOB).setImmobilized(false);
 						world.getNpc(RAID2_TOGOB).getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.FLESH_STONE);
-						ThreadPool.schedule(() ->
-						{
-							world.setStatus(FIGHT_RAID3);
-							world.getNpc(RAID2_TOGOB).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_RE_THE_HIGH_ORCS_DOG_ON_YOUR_KNEES);
-							world.getNpc(RAID2_TOGOB).setRunning();
-							world.getNpc(RAID2_TOGOB).getAI().setIntentionAttack(player);
-							world.getNpc(RAID2_TOGOB).asAttackable().addDamageHate(player, 1, 999);
-							if (!world.getNpc(RAID2_TOGOB).isDead())
-							{
-								// Announce next raid
-								startQuestTimer("ANNOUNCE_NEXT_RAID", 50000, null, player);
-								// Activate next raid
-								startQuestTimer("ACTIVATE_NEXT_RAID", 60000, null, player);
-							}
-						}, 2000);
+						final StatSet raidParams = new StatSet();
+						raidParams.set("player", player);
+						startScriptTimer("START_RAID2_" + world.getId(), raidParams, 2000, world.getNpc(RAID2_TOGOB));
 						break;
 					}
 					case FIGHT_RAID3:
@@ -211,21 +201,9 @@ public class KashaOrcsSecretBase extends InstanceScript
 						world.getNpc(RAID3_KENUAN).setInvul(false);
 						world.getNpc(RAID3_KENUAN).setImmobilized(false);
 						world.getNpc(RAID3_KENUAN).getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.FLESH_STONE);
-						ThreadPool.schedule(() ->
-						{
-							world.setStatus(FIGHT_RAID4);
-							world.getNpc(RAID3_KENUAN).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_DARE_YOU_INTERRUPT_OUR_RITUAL_YOU_LL_PAY_WITH_YOUR_LIFE_FOR_THAT);
-							world.getNpc(RAID3_KENUAN).setRunning();
-							world.getNpc(RAID3_KENUAN).getAI().setIntentionAttack(player);
-							world.getNpc(RAID3_KENUAN).asAttackable().addDamageHate(player, 1, 999);
-							if (!world.getNpc(RAID3_KENUAN).isDead())
-							{
-								// Announce next raid
-								startQuestTimer("ANNOUNCE_NEXT_RAID", 50000, null, player);
-								// Activate next raid
-								startQuestTimer("ACTIVATE_NEXT_RAID", 60000, null, player);
-							}
-						}, 2000);
+						final StatSet raidParams = new StatSet();
+						raidParams.set("player", player);
+						startScriptTimer("START_RAID3_" + world.getId(), raidParams, 2000, world.getNpc(RAID3_KENUAN));
 						break;
 					}
 					case FIGHT_RAID4:
@@ -234,12 +212,9 @@ public class KashaOrcsSecretBase extends InstanceScript
 						world.getNpc(RAID4_MORHI).setInvul(false);
 						world.getNpc(RAID4_MORHI).setImmobilized(false);
 						world.getNpc(RAID4_MORHI).getEffectList().stopAbnormalVisualEffect(AbnormalVisualEffect.FLESH_STONE);
-						ThreadPool.schedule(() ->
-						{
-							world.getNpc(RAID4_MORHI).setRunning();
-							world.getNpc(RAID4_MORHI).getAI().setIntentionAttack(player);
-							world.getNpc(RAID4_MORHI).asAttackable().addDamageHate(player, 1, 999);
-						}, 2000);
+						final StatSet raidParams = new StatSet();
+						raidParams.set("player", player);
+						startScriptTimer("START_RAID4_" + world.getId(), raidParams, 2000, world.getNpc(RAID4_MORHI));
 						break;
 					}
 				}
@@ -264,10 +239,10 @@ public class KashaOrcsSecretBase extends InstanceScript
 			case "ACTIVATE_INSTANCE_EFFECTS":
 			{
 				// Akkan Protection
-				startQuestTimer("AKKAN_PROTECTION", 20000, null, player, true);
+				startScriptTimer("AKKAN_PROTECTION", 20000, player, true);
 				// Kasha Punishment
-				startQuestTimer("ANNOUNCE_KASHA_PUNISHMENT", 20000, null, player, true);
-				startQuestTimer("KASHA_PUNISHMENT", 35000, null, player, true);
+				startScriptTimer("ANNOUNCE_KASHA_PUNISHMENT", 20000, player, true);
+				startScriptTimer("KASHA_PUNISHMENT", 35000, player, true);
 				break;
 			}
 			case "AKKAN_PROTECTION":
@@ -289,11 +264,102 @@ public class KashaOrcsSecretBase extends InstanceScript
 				SkillCaster.triggerCast(world.getNpc(DUMMY_NPC), player, KASHA_PUNISHMENT.getSkill());
 				break;
 			}
+			default:
+			{
+				if (event.startsWith("START_RAID"))
+				{
+					final Instance world = npc.getInstanceWorld();
+					final Player raidPlayer = params.getObject("player", Player.class);
+					if (event.startsWith("START_RAID1_"))
+					{
+						world.setStatus(FIGHT_RAID2);
+						world.getNpc(RAID1_LAVIKI).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_VE_BEEN_SENT_BY_THOSE_WRETCHED_HIGH_ORCS_HUH_I_LL_KILL_YOU);
+						world.getNpc(RAID1_LAVIKI).setRunning();
+						world.getNpc(RAID1_LAVIKI).getAI().setIntentionAttack(raidPlayer);
+						world.getNpc(RAID1_LAVIKI).asAttackable().addDamageHate(raidPlayer, 1, 999);
+						// Show timer
+						raidPlayer.sendPacket(new ExSendUIEvent(raidPlayer, false, false, INSTANCE_TIME * 60, 0, NpcStringId.TIME_LEFT));
+						// Announce next raid
+						startScriptTimer("ANNOUNCE_NEXT_RAID", 50000, raidPlayer);
+						// Activate next raid
+						startScriptTimer("ACTIVATE_NEXT_RAID", 60000, raidPlayer);
+					}
+					else if (event.startsWith("START_RAID2_"))
+					{
+						world.setStatus(FIGHT_RAID3);
+						world.getNpc(RAID2_TOGOB).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_RE_THE_HIGH_ORCS_DOG_ON_YOUR_KNEES);
+						world.getNpc(RAID2_TOGOB).setRunning();
+						world.getNpc(RAID2_TOGOB).getAI().setIntentionAttack(raidPlayer);
+						world.getNpc(RAID2_TOGOB).asAttackable().addDamageHate(raidPlayer, 1, 999);
+						// Announce next raid
+						startScriptTimer("ANNOUNCE_NEXT_RAID", 50000, raidPlayer);
+						// Activate next raid
+						startScriptTimer("ACTIVATE_NEXT_RAID", 60000, raidPlayer);
+					}
+					else if (event.startsWith("START_RAID3_"))
+					{
+						world.setStatus(FIGHT_RAID4);
+						world.getNpc(RAID3_KENUAN).broadcastSay(ChatType.NPC_GENERAL, NpcStringId.HOW_DARE_YOU_INTERRUPT_OUR_RITUAL_YOU_LL_PAY_WITH_YOUR_LIFE_FOR_THAT);
+						world.getNpc(RAID3_KENUAN).setRunning();
+						world.getNpc(RAID3_KENUAN).getAI().setIntentionAttack(raidPlayer);
+						world.getNpc(RAID3_KENUAN).asAttackable().addDamageHate(raidPlayer, 1, 999);
+						// Announce next raid
+						startScriptTimer("ANNOUNCE_NEXT_RAID", 50000, raidPlayer);
+						// Activate next raid
+						startScriptTimer("ACTIVATE_NEXT_RAID", 60000, raidPlayer);
+					}
+					else if (event.startsWith("START_RAID4_"))
+					{
+						world.getNpc(RAID4_MORHI).setRunning();
+						world.getNpc(RAID4_MORHI).getAI().setIntentionAttack(raidPlayer);
+						world.getNpc(RAID4_MORHI).asAttackable().addDamageHate(raidPlayer, 1, 999);
+					}
+				}
+				break;
+			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the status of the {@code activeInstance}.<br>
+	 * It sets the default value for the {@code CHAOS_STATUE_SPAWNED} parameter to {@code false}.
+	 * @param activeInstance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance activeInstance, Player player)
+	{
+		activeInstance.setStatus(0);
+		activeInstance.getParameters().set("CHAOS_STATUE_SPAWNED", false);
+	}
+	
+	/**
+	 * Handles logic when a {@code Player} leaves an {@code Instance}.<br>
+	 * This method sends a UI event to the player.<br>
+	 * It also cancels specific quest timers for the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
+	@Override
+	public void onInstanceLeave(Player player, Instance instance)
+	{
+		player.sendPacket(new ExSendUIEvent(player, true, false, 0, 0, NpcStringId.TIME_LEFT));
+		// Cancel timers
+		cancelScriptTimers("AKKAN_PROTECTION");
+		cancelScriptTimers("ANNOUNCE_KASHA_PUNISHMENT");
+		cancelScriptTimers("KASHA_PUNISHMENT");
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks the current health of the {@code Npc} to trigger quest events.<br>
+	 * It may start a timer to spawn a statue based on specific health percentages.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -302,28 +368,44 @@ public class KashaOrcsSecretBase extends InstanceScript
 		{
 			final int hpPer = npc.getCurrentHpPercent();
 			{
-				if ((hpPer <= 80) && !world.getParameters().getBoolean("CHAOS_STATUE_SPAWNED"))
+				final boolean chaosStatueSpawned = world.getParameters().getBoolean("CHAOS_STATUE_SPAWNED");
+				if ((hpPer <= 80) && !chaosStatueSpawned)
 				{
-					startQuestTimer("SPAWN_CHAOS_STATUE", 1000, npc, null);
+					startScriptTimer("SPAWN_CHAOS_STATUE", 1000, npc);
 				}
-				else if ((hpPer <= 50) && !world.getParameters().getBoolean("CHAOS_STATUE_SPAWNED"))
+				else if ((hpPer <= 50) && !chaosStatueSpawned)
 				{
-					startQuestTimer("SPAWN_CHAOS_STATUE", 1000, npc, null);
+					startScriptTimer("SPAWN_CHAOS_STATUE", 1000, npc);
 				}
-				else if ((hpPer <= 30) && !world.getParameters().getBoolean("CHAOS_STATUE_SPAWNED"))
+				else if ((hpPer <= 30) && !chaosStatueSpawned)
 				{
-					startQuestTimer("SPAWN_CHAOS_STATUE", 1000, npc, null);
+					startScriptTimer("SPAWN_CHAOS_STATUE", 1000, npc);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * It triggers a specific skill cast on the target.
+	 * @param npc The {@code Npc} that has been entered by the player.
+	 * @param player The {@code Player} who entered the aggro range.
+	 * @param isSummon Indicates if the action was performed by a summon.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
 		SkillCaster.triggerCast(npc, player, AKKAN_PROTECTION.getSkill());
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the instance status and quest progress based on which NPC died.<br>
+	 * It also handles specific effects for unique NPCs like the {@code CHAOS_STATUE}.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -375,6 +457,12 @@ public class KashaOrcsSecretBase extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the NPC to be invincible and immobilized.<br>
+	 * It also disables random animations and applies a visual effect.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -384,6 +472,14 @@ public class KashaOrcsSecretBase extends InstanceScript
 		npc.getEffectList().startAbnormalVisualEffect(AbnormalVisualEffect.FLESH_STONE);
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks if the player has started the specific quest and is in the correct instance.<br>
+	 * If conditions are met, it triggers a broadcast message and returns the HTML text.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -412,6 +508,11 @@ public class KashaOrcsSecretBase extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KashaOrcsSecretBase} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new KashaOrcsSecretBase();

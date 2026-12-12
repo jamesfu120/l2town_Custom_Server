@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a new mentee is added to a player.<br>
+ * It handles the logic associated with establishing a mentorship relationship.
  * @author UnAfraid
  */
 public class OnPlayerMenteeAdd implements IBaseEvent
@@ -28,22 +30,43 @@ public class OnPlayerMenteeAdd implements IBaseEvent
 	private final Player _mentor;
 	private final Player _mentee;
 	
+	/**
+	 * Creates a new event for when a player is added as a mentee.<br>
+	 * This constructor initializes the {@code mentor} and {@code mentee} fields.
+	 * @param mentor The {@code Player} who will act as the teacher.
+	 * @param mentee The {@code Player} who will be learning from the mentor.
+	 */
 	public OnPlayerMenteeAdd(Player mentor, Player mentee)
 	{
 		_mentor = mentor;
 		_mentee = mentee;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who is acting as the mentor.<br>
+	 * This method returns the mentor associated with this event.
+	 * @return the {@code Player} object representing the mentor.
+	 */
 	public Player getMentor()
 	{
 		return _mentor;
 	}
 	
+	/**
+	 * Retrieves the player who is being mentored.<br>
+	 * This method returns the {@code Player} object associated with the mentee role.
+	 * @return the {@code Player} instance of the mentee.
+	 */
 	public Player getMentee()
 	{
 		return _mentee;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * It returns the specific {@code EventType} associated with adding a mentee.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

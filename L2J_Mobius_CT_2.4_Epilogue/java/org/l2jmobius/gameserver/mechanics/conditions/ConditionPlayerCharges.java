@@ -25,21 +25,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * The Class ConditionPlayerCharges.
+ * Checks if a player has a specific number of charges remaining.<br>
+ * This condition is used to verify the availability of consumable resources or skills.<br>
+ * It evaluates whether the current charge count meets the required amount.
  */
 public class ConditionPlayerCharges extends Condition
 {
 	private final int _charges;
 	
 	/**
-	 * Instantiates a new condition player charges.
-	 * @param charges the charges
+	 * Creates a new instance of {@code ConditionPlayerCharges}.<br>
+	 * This condition tracks the number of available charges.
+	 * @param charges The total number of charges to set.
 	 */
 	public ConditionPlayerCharges(int charges)
 	{
 		_charges = charges;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is a player with enough charges.<br>
+	 * This method validates the current charge count against the required amount.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item template involved in the action.
+	 * @return {@code true} if the player has sufficient charges, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarGetReward;
 
 /**
+ * Handles the client request to receive rewards from an {@code ExBalrogWar}.<br>
+ * This packet communicates with the {@code BattleWithBalokManager} to process the reward logic.
  * @author Serenitty
  */
 public class ExBalrogWarGetReward extends ClientPacket

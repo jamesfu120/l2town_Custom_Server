@@ -89,7 +89,6 @@ public class Q10433_KekropusLetterRegardingASeal extends LetterQuest
 				if (qs.isCond(2))
 				{
 					qs.setCond(3, true);
-					takeItems(player, SOE_TOWN_OF_OREN, -1);
 					htmltext = event;
 				}
 				break;

@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10529_IvoryTowersResearchSeaOfSporesJournal.Q10529_IvoryTowersResearchSeaOfSporesJournal;
@@ -91,7 +91,7 @@ public final class Q00529_RegularBarrierMaintenance extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "chorina_q0529_05.htm";
@@ -170,7 +170,7 @@ public final class Q00529_RegularBarrierMaintenance extends Quest
 					{
 						if (player.getLevel() >= MIN_LEVEL)
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							addExpAndSp(player, 49763842650L, 49763790);
 							giveItems(player, 57, 3_225_882);
 							showHtmlFile(player, "chorina_q0529_08.htm");

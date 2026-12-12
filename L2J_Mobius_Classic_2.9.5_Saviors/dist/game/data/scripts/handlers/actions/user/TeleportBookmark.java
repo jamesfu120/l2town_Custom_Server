@@ -24,8 +24,21 @@ import org.l2jmobius.gameserver.data.holders.ActionDataHolder;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IActionUserHandler;
 
+/**
+ * Handles the logic for teleporting a player to a predefined bookmark location.<br>
+ * This class processes user actions related to moving between saved coordinates.
+ */
 public class TeleportBookmark implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a teleport bookmark action.<br>
+	 * This method is triggered when a {@code Player} interacts with a bookmark.<br>
+	 * It checks for modifier keys like {@code ctrlPressed} and {@code shiftPressed}.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing specific action details.
+	 * @param ctrlPressed True if the control key is held down, false otherwise.
+	 * @param shiftPressed True if the shift key is held down, false otherwise.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

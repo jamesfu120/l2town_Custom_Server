@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExManagePartyRoomMember;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages a temporary room for players who are looking to form a party.<br>
+ * It handles the logic for grouping {@code Player} entities together during the matchmaking process.
  * @author Gnacik
  */
 public class PartyMatchRoom
@@ -38,6 +40,17 @@ public class PartyMatchRoom
 	private int _maxmem;
 	private final List<Player> _members = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code PartyMatchRoom} instance.<br>
+	 * Initializes the room with specific settings and adds the owner to the member list.
+	 * @param id The unique identifier for the room.
+	 * @param title The display name of the room.
+	 * @param loot The type of loot available in this room.
+	 * @param minLevel The minimum level required to join.
+	 * @param maxLevel The maximum level allowed in the room.
+	 * @param maxmem The maximum number of members allowed.
+	 * @param owner The {@code Player} who creates and owns the room.
+	 */
 	public PartyMatchRoom(int id, String title, int loot, int minLevel, int maxLevel, int maxmem, Player owner)
 	{
 		_id = id;
@@ -49,16 +62,30 @@ public class PartyMatchRoom
 		_members.add(owner);
 	}
 	
+	/**
+	 * Retrieves the list of all players currently in this party room.
+	 * @return a {@code List} containing all {@code Player} objects in the group.
+	 */
 	public List<Player> getPartyMembers()
 	{
 		return _members;
 	}
 	
+	/**
+	 * Adds a new player to the party room.<br>
+	 * The {@code Player} object is stored in the internal member list.
+	 * @param player The {@code Player} to be added to the group.
+	 */
 	public void addMember(Player player)
 	{
 		_members.add(player);
 	}
 	
+	/**
+	 * Removes a {@code Player} from the current party match room.<br>
+	 * This method handles leader transitions and room deletion if necessary.
+	 * @param player The {@code Player} to be removed.
+	 */
 	public void deleteMember(Player player)
 	{
 		if (player != getOwner())
@@ -77,6 +104,12 @@ public class PartyMatchRoom
 		}
 	}
 	
+	/**
+	 * Sends a notification to all members of the room.<br>
+	 * This method informs them that a specific player has left.<br>
+	 * It also updates their client state regarding the member list.
+	 * @param player The {@code Player} who is leaving the room.
+	 */
 	public void notifyMembersAboutExit(Player player)
 	{
 		for (Player _member : _members)
@@ -88,6 +121,12 @@ public class PartyMatchRoom
 		}
 	}
 	
+	/**
+	 * Updates the leader of the party room.<br>
+	 * This method moves the {@code newLeader} to the first position in the member list.<br>
+	 * It also notifies all members about the change.
+	 * @param newLeader The {@code Player} who will become the new leader.
+	 */
 	public void changeLeader(Player newLeader)
 	{
 		// Get current leader
@@ -111,66 +150,92 @@ public class PartyMatchRoom
 		}
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code PartyMatchRoom}.<br>
+	 * This value is assigned when the room is created.
+	 * @return The unique {@code int} ID of the room.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the loot type for this match room.<br>
+	 * This value determines what rewards players can receive.
+	 * @return The {@code int} value representing the loot type.
+	 */
 	public int getLootType()
 	{
 		return _loot;
 	}
 	
+	/**
+	 * Returns the minimum level required to join this room.<br>
+	 * This value is used to filter eligible players.
+	 * @return the minimum level as an {@code int}.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Returns the maximum level allowed for this room.<br>
+	 * This value is used to filter eligible players.
+	 * @return the {@code int} representing the maximum level.
+	 */
 	public int getMaxLevel()
 	{
 		return _maxLevel;
 	}
 	
 	/**
-	 * <ul>
-	 * <li>1 : Talking Island</li>
-	 * <li>2 : Gludio</li>
-	 * <li>3 : Dark Elven Ter.</li>
-	 * <li>4 : Elven Territory</li>
-	 * <li>5 : Dion</li>
-	 * <li>6 : Giran</li>
-	 * <li>7 : Neutral Zone</li>
-	 * <li>8 : Lyonn</li>
-	 * <li>9 : Schuttgart</li>
-	 * <li>10 : Oren</li>
-	 * <li>11 : Hunters Village</li>
-	 * <li>12 : Innadril</li>
-	 * <li>13 : Aden</li>
-	 * <li>14 : Rune</li>
-	 * <li>15 : Goddard</li>
-	 * </ul>
-	 * @return the id
+	 * Retrieves the current location of the match room.<br>
+	 * This value is based on the first member in the {@code _members} list.<br>
+	 * It returns the bounding box ID from {@code MapRegionData}.
+	 * @return The integer ID representing the map region.
 	 */
 	public int getLocation()
 	{
 		return MapRegionData.getInstance().getBBs(_members.get(0));
 	}
 	
+	/**
+	 * Returns the current number of players in this room.<br>
+	 * This count includes all members currently in the {@code _members} list.
+	 * @return The total number of members as an {@code int}.
+	 */
 	public int getMembers()
 	{
 		return _members.size();
 	}
 	
+	/**
+	 * Retrieves the maximum number of members allowed in this room.<br>
+	 * This value is stored in the {@code _maxmem} field.
+	 * @return The maximum member limit as an {@code int}.
+	 */
 	public int getMaxMembers()
 	{
 		return _maxmem;
 	}
 	
+	/**
+	 * Retrieves the name of the match room.<br>
+	 * This returns the {@code String} value stored in the {@code _title} field.
+	 * @return The title of the party match room.
+	 */
 	public String getTitle()
 	{
 		return _title;
 	}
 	
+	/**
+	 * Retrieves the owner of this match room.<br>
+	 * The owner is the first player in the {@code _members} list.
+	 * @return the {@code Player} who owns the room.
+	 */
 	public Player getOwner()
 	{
 		return _members.get(0);
@@ -178,26 +243,51 @@ public class PartyMatchRoom
 	
 	/* SET */
 	
+	/**
+	 * Sets the minimum level required to join this room.<br>
+	 * This value updates the {@code _minLevel} field.
+	 * @param minLevel The new minimum level requirement.
+	 */
 	public void setMinLevel(int minLevel)
 	{
 		_minLevel = minLevel;
 	}
 	
+	/**
+	 * Sets the maximum level allowed for members in this room.<br>
+	 * This value is used to filter eligible players.
+	 * @param maxLevel The new maximum level limit.
+	 */
 	public void setMaxLevel(int maxLevel)
 	{
 		_maxLevel = maxLevel;
 	}
 	
+	/**
+	 * Sets the loot type for this party match room.<br>
+	 * This updates the {@code _loot} field with a new value.
+	 * @param loot The new loot type to assign.
+	 */
 	public void setLootType(int loot)
 	{
 		_loot = loot;
 	}
 	
+	/**
+	 * Sets the maximum number of members allowed in this room.<br>
+	 * This updates the {@code _maxmem} field.
+	 * @param maxmem The new limit for the total number of members.
+	 */
 	public void setMaxMembers(int maxmem)
 	{
 		_maxmem = maxmem;
 	}
 	
+	/**
+	 * Sets the display name for this match room.<br>
+	 * This updates the {@code _title} field with a new value.
+	 * @param title The new name to assign to the room.
+	 */
 	public void setTitle(String title)
 	{
 		_title = title;

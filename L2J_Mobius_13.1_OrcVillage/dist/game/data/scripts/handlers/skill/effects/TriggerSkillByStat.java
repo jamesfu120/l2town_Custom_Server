@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for triggering a {@code Skill} based on specific character stats.<br>
+ * It checks if the required conditions are met to activate an effect automatically.
  * @author Mobius
  */
 public class TriggerSkillByStat extends AbstractEffect
@@ -42,6 +44,12 @@ public class TriggerSkillByStat extends AbstractEffect
 	private final int _min;
 	private final int _max;
 	
+	/**
+	 * Creates a new effect that triggers a skill based on a specific stat.<br>
+	 * This constructor initializes the required stats and skill parameters from a {@code StatSet}.<br>
+	 * It validates that the minimum value is a positive number.
+	 * @param params The {@code StatSet} containing all configuration values for this effect.
+	 */
 	public TriggerSkillByStat(StatSet params)
 	{
 		_stat = params.getEnum("stat", Stat.class);
@@ -57,12 +65,24 @@ public class TriggerSkillByStat extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect should be delayed before pumping.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} if the pump is not delayed.
+	 */
 	@Override
 	public boolean delayPump()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method triggers a specific skill on a target creature.<br>
+	 * It checks if the creature meets the required stat range.<br>
+	 * It also ensures the creature is not already at the correct skill level.
+	 * @param effected The {@code Creature} that will receive the effect.
+	 * @param skill The {@code Skill} to be triggered.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -91,6 +111,13 @@ public class TriggerSkillByStat extends AbstractEffect
 		ThreadPool.execute(() -> SkillCaster.triggerCast(effected, effected, SkillData.getInstance().getSkill(_skillId, _skillLevel, _skillSubLevel)));
 	}
 	
+	/**
+	 * Handles the logic when an effect finishes.<br>
+	 * This method stops a specific skill effect on the target creature.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} who is currently affected by the effect.
+	 * @param skill The {@code Skill} associated with this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

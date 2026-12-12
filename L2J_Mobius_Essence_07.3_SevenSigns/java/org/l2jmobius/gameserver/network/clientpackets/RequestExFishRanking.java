@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: (ch) just a trigger
+ * This packet acts as a trigger for the extended fishing ranking system.<br>
+ * It is sent by the client to request updated ranking data.
  * @author -Wooden-
  */
 public class RequestExFishRanking extends ClientPacket

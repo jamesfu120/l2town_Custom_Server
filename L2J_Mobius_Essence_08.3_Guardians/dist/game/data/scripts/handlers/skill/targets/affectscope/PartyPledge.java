@@ -33,11 +33,21 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 
 /**
- * Party and Clan affect scope implementation.
+ * This class handles the effect scope for party and clan members.<br>
+ * It determines which entities are affected based on group membership.
  * @author Nik
  */
 public class PartyPledge implements IAffectScopeHandler
 {
+	/**
+	 * Executes an action for all affected objects within a specific scope.<br>
+	 * This method filters targets based on party, clan, and skill limits.<br>
+	 * It identifies valid {@code Playable} entities near the target.
+	 * @param creature The source of the effect.
+	 * @param target The primary object being targeted by the skill.
+	 * @param skill The {@code Skill} instance defining the range and limits.
+	 * @param action The {@code Consumer} to execute on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -97,6 +107,11 @@ public class PartyPledge implements IAffectScopeHandler
 		}
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This identifies how the effect is distributed among targets.
+	 * @return The {@code AffectScope} enum value representing the party pledge scope.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

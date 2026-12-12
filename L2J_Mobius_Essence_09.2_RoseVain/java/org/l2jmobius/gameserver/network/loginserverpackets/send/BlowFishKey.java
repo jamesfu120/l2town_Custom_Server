@@ -30,13 +30,8 @@ import javax.crypto.Cipher;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Sends the Blowfish session key encrypted to the login server during the initial handshake.<br>
- * Uses RSA/ECB/NoPadding as per protocol and writes opcode, length and data only after a successful encryption.
- * <ul>
- * <li>Avoids partial buffers by writing only when encryption succeeds.</li>
- * <li>Validates inputs to prevent null and empty keys.</li>
- * <li>Local logging on encryption failure to keep caller compatibility.</li>
- * </ul>
+ * Sends the encrypted Blowfish session key to the login server during the initial handshake.<br>
+ * This class uses {@code RSA/ECB/NoPadding} to encrypt the data and ensures that the packet is only written if encryption succeeds.
  * @author BazookaRpm
  */
 public final class BlowFishKey extends SimpleWritablePacket
@@ -52,10 +47,11 @@ public final class BlowFishKey extends SimpleWritablePacket
 	private static final int EXPECTED_MAX_BF_LEN = 64; // Sanity-only upper bound; do not enforce exact size.
 	
 	/**
-	 * Encrypts the Blowfish key with the RSA public key and serializes it into the packet.
-	 * @param blowfishKey The Blowfish session key.
-	 * @param publicKey The login server RSA public key.
-	 * @throws IllegalArgumentException If parameters are null or the key is empty.
+	 * Creates a new {@code BlowFishKey} packet.<br>
+	 * This constructor encrypts the provided blowfish key using an RSA public key.<br>
+	 * It validates that both keys are not {@code null} or empty before processing.
+	 * @param blowfishKey The raw blowfish key to be encrypted.
+	 * @param publicKey The {@code RSAPublicKey} used for the encryption process.
 	 */
 	public BlowFishKey(byte[] blowfishKey, RSAPublicKey publicKey)
 	{

@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Basic Mission: Silent Valley (577)
  * @URL https://l2wiki.com/Basic_Mission:_Silent_Valley
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00577_BasicMissionSilentValley extends Quest
 {
@@ -79,24 +79,44 @@ public class Q00577_BasicMissionSilentValley extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "33780-03.html": // CORZET
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "33780-05.html": // CORZET
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, 1);
 				htmltext = event;
 				break;
 			}
 			case "usescroll":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				// TODO: force player to use item SCROLL_OF_ESCAPE_TOWN_OF_ADEN
 				player.teleToLocation(TOWN_OF_ADEN); // Town of Aden near Npc Penny - temp solution
 				takeItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, -1); // remove SOE - temp solution
@@ -104,13 +124,18 @@ public class Q00577_BasicMissionSilentValley extends Quest
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				final StringBuilder str = new StringBuilder("00");
 				checkQuestCompleted(player, str); // Initialize the array with all quests completed
 				if (str.indexOf("11") != -1) // verify if all quests completed
 				{
 					addExpAndSp(player, 1793099880L, 1793070);
 					addFactionPoints(player, Faction.ADVENTURE_GUILD, 200); // add FP points to ADVENTURE_GUILD Faction
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else
@@ -189,7 +214,7 @@ public class Q00577_BasicMissionSilentValley extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

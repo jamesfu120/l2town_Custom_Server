@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pk.ExPkPenaltyListOnlyLoc;
 
 /**
+ * This packet is sent by the client to request a localized version of the {@code ExPkPenaltyList}.<br>
+ * It allows the game server to provide penalty list information in the user's preferred language.
  * @author Mobius
  */
 public class RequestExPkPenaltyListOnlyLoc extends ClientPacket

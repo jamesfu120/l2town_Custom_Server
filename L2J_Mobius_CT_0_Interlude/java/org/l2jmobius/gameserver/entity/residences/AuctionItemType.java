@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.residences;
 
+/**
+ * Defines the different categories of items available for auction within residences.<br>
+ * This enum is used to filter and organize auction listings in the game world.
+ */
 public enum AuctionItemType
 {
 	ClanHall

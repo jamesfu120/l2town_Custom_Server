@@ -40,7 +40,8 @@ import org.l2jmobius.gameserver.network.holders.TradeList;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
- * @version $Revision: 1.2.2.1.2.5 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the request from a client to purchase an item from a private store.<br>
+ * This packet processes the transaction and updates the player's inventory accordingly.
  */
 public class RequestPrivateStoreBuy extends ClientPacket
 {
@@ -119,7 +120,8 @@ public class RequestPrivateStoreBuy extends ClientPacket
 			return;
 		}
 		
-		if (!((storePlayer.getPrivateStoreType() == PrivateStoreType.SELL) || (storePlayer.getPrivateStoreType() == PrivateStoreType.PACKAGE_SELL)))
+		final PrivateStoreType privateStoreType = storePlayer.getPrivateStoreType();
+		if (!((privateStoreType == PrivateStoreType.SELL) || (privateStoreType == PrivateStoreType.PACKAGE_SELL)))
 		{
 			return;
 		}
@@ -137,7 +139,8 @@ public class RequestPrivateStoreBuy extends ClientPacket
 			return;
 		}
 		
-		if ((storePlayer.getPrivateStoreType() == PrivateStoreType.PACKAGE_SELL) && (storeList.getItemCount() > _items.size()))
+		final int itemCount = storeList.getItemCount();
+		if ((privateStoreType == PrivateStoreType.PACKAGE_SELL) && (itemCount > _items.size()))
 		{
 			final String msgErr = "[RequestPrivateStoreBuy] " + player + " tried to buy less items than sold by package-sell, ban this player for bot usage!";
 			PunishmentManager.handleIllegalPlayerAction(player, msgErr, GeneralConfig.DEFAULT_PUNISH);
@@ -155,13 +158,15 @@ public class RequestPrivateStoreBuy extends ClientPacket
 			return;
 		}
 		
+		final boolean storeEmpty = storeList.getItemCount() == 0;
+		
 		// Update offline trade record, if realtime saving is enabled.
 		if (OfflineTradeConfig.OFFLINE_TRADE_ENABLE && OfflineTradeConfig.STORE_OFFLINE_TRADE_IN_REALTIME && ((storePlayer.getClient() == null) || storePlayer.getClient().isDetached()))
 		{
-			OfflineTraderTable.getInstance().onTransaction(storePlayer, storeList.getItemCount() == 0, false);
+			OfflineTraderTable.getInstance().onTransaction(storePlayer, storeEmpty, false);
 		}
 		
-		if (storeList.getItemCount() == 0)
+		if (storeEmpty)
 		{
 			storePlayer.setPrivateStoreType(PrivateStoreType.NONE);
 			storePlayer.broadcastUserInfo();

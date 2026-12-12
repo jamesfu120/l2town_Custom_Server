@@ -25,12 +25,18 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to display the position of the player's own object.<br>
+ * It helps synchronize the visual location of an entity for the local user.
  * @author Gigiikun
  */
 public class ExShowOwnthingPos extends ServerPacket
 {
 	public static final ExShowOwnthingPos STATIC_PACKET = new ExShowOwnthingPos();
 	
+	/**
+	 * Private constructor for the {@code ExShowOwnthingPos} packet.<br>
+	 * This prevents other classes from creating new instances of this packet.
+	 */
 	private ExShowOwnthingPos()
 	{
 	}

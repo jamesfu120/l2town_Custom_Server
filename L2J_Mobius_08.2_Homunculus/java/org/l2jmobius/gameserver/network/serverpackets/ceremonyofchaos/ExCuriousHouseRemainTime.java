@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the remaining time for the Curious House to the client.<br>
+ * It is used during the Ceremony of Chaos event to update the UI timer.
  * @author Sdw
  */
 public class ExCuriousHouseRemainTime extends ServerPacket
 {
 	private final int _time;
 	
+	/**
+	 * Creates a new {@code ExCuriousHouseRemainTime} packet.<br>
+	 * This packet stores the remaining time for a house.
+	 * @param time The amount of time remaining.
+	 */
 	public ExCuriousHouseRemainTime(int time)
 	{
 		_time = time;

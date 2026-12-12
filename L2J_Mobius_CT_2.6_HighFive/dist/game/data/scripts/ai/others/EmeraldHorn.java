@@ -19,13 +19,15 @@ package ai.others;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Emerald Horn AI.
+ * Defines the artificial intelligence behavior for the {@code EmeraldHorn} mob.<br>
+ * This class handles how the creature interacts with players and other entities in the game world.
  * @author Zoey76
  * @since 2.6.0.0
  */
@@ -50,18 +52,64 @@ public class EmeraldHorn extends Script
 	// Misc
 	private static final int MAX_CHASE_DIST = 2500;
 	
+	/**
+	 * Initializes a new instance of the {@code EmeraldHorn} class.<br>
+	 * This constructor registers the required attack and spell IDs.
+	 */
 	public EmeraldHorn()
 	{
 		addAttackId(EMERALD_HORN);
 		addSpellFinishedId(EMERALD_HORN);
 	}
 	
+	/**
+	 * Handles specific events for the {@code EmeraldHorn} AI.<br>
+	 * This method processes logic such as skill casting desires based on timers.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (DAMAGE_TIMER_15S.equals(event))
+		{
+			if (!npc.getVariables().getBoolean(HIGH_DAMAGE_FLAG, false))
+			{
+				final Creature mostHated = npc.asAttackable().getMostHated();
+				if (mostHated != null)
+				{
+					if (mostHated.isDead())
+					{
+						npc.asAttackable().stopHating(mostHated);
+					}
+					else
+					{
+						addSkillCastDesire(npc, mostHated, PIERCING_STORM, 99999);
+					}
+				}
+			}
+			
+			npc.getVariables().set(CAST_FLAG, false);
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks for distance limits and tracks accumulated damage.<br>
+	 * It triggers specific skill desires based on damage thresholds.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in this instance.
+	 * @param isSummon Whether the attack originated from a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if (LocationUtil.calculateDistance(npc, npc.getSpawn(), false, false) > MAX_CHASE_DIST)
+		final Spawn spawn = npc.getSpawn();
+		if (LocationUtil.calculateDistance(npc, spawn, false, false) > MAX_CHASE_DIST)
 		{
-			npc.teleToLocation(npc.getSpawn().getX(), npc.getSpawn().getY(), npc.getSpawn().getZ());
+			npc.teleToLocation(spawn.getX(), spawn.getY(), spawn.getZ());
 		}
 		
 		if (npc.isAffectedBySkill(REFLECT_ATTACK.getSkillId()) && npc.getVariables().getBoolean(CAST_FLAG, false))
@@ -86,6 +134,14 @@ public class EmeraldHorn extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It handles specific logic for the {@code EmeraldHorn} AI behavior.<br>
+	 * It may reset damage counters and trigger new skills based on random chance.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who was targeted by the skill.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -94,37 +150,15 @@ public class EmeraldHorn extends Script
 			npc.getVariables().set(TOTAL_DAMAGE_COUNT, 0);
 			npc.getVariables().set(CAST_FLAG, true);
 			addSkillCastDesire(npc, npc, REFLECT_ATTACK, 99999);
-			startQuestTimer(DAMAGE_TIMER_15S, 15 * 1000, npc, player);
+			startScriptTimer(DAMAGE_TIMER_15S, 15 * 1000, npc, player);
 		}
 	}
 	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		if (DAMAGE_TIMER_15S.equals(event))
-		{
-			if (!npc.getVariables().getBoolean(HIGH_DAMAGE_FLAG, false))
-			{
-				final Creature mostHated = npc.asAttackable().getMostHated();
-				if (mostHated != null)
-				{
-					if (mostHated.isDead())
-					{
-						npc.asAttackable().stopHating(mostHated);
-					}
-					else
-					{
-						addSkillCastDesire(npc, mostHated, PIERCING_STORM, 99999);
-					}
-				}
-			}
-			
-			npc.getVariables().set(CAST_FLAG, false);
-		}
-		
-		return super.onEvent(event, npc, player);
-	}
-	
+	/**
+	 * This is the entry point for the {@code EmeraldHorn} class.<br>
+	 * It initializes a new instance of the {@code EmeraldHorn} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new EmeraldHorn();

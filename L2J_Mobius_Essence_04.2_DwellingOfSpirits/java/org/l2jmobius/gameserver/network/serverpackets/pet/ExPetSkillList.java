@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of skills to the client for a specific {@code Pet}.<br>
+ * It is used to update the UI with available pet abilities.
  * @author Berezkin Nikolay
  */
 public class ExPetSkillList extends ServerPacket
@@ -38,6 +40,13 @@ public class ExPetSkillList extends ServerPacket
 	private final Pet _pet;
 	private final Collection<Skill> _skills;
 	
+	/**
+	 * Creates a new {@code ExPetSkillList} packet.<br>
+	 * This packet contains the skills of a specific {@code Pet}.<br>
+	 * It is used to sync skill information with the client.
+	 * @param onEnter Determines if the action occurs upon entering an area.
+	 * @param pet The {@code Pet} object whose skills will be included in the list.
+	 */
 	public ExPetSkillList(boolean onEnter, Pet pet)
 	{
 		_onEnter = onEnter;

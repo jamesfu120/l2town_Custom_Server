@@ -19,7 +19,7 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.TrapAction;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
@@ -29,17 +29,23 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Trap Remove effect implementation.
+ * This class handles the logic for removing traps from a target area.<br>
+ * It implements the {@code TrapRemove} effect to clear active traps.<br>
+ * Use this class when a skill or action needs to eliminate nearby {@code Trap} instances.
  * @author UnAfraid
  */
 public class TrapRemove extends AbstractEffect
 {
 	private final int _power;
 	
-	public TrapRemove(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TrapRemove} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.<br>
+	 * It ensures that the {@code params} set contains a required power value.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TrapRemove(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		if (params.isEmpty())
 		{
 			throw new IllegalArgumentException(getClass().getSimpleName() + ": effect without power!");
@@ -48,14 +54,28 @@ public class TrapRemove extends AbstractEffect
 		_power = params.getInt("power");
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method handles the logic when a {@code TrapRemove} effect begins.<br>
+	 * It checks if the target is a valid trap and can be seen by the user.<br>
+	 * If successful, it disarms the trap and notifies any active scripts.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effected.isTrap())
 		{

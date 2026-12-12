@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.others.ClanHallDoorManager;
 
@@ -25,8 +29,9 @@ import org.l2jmobius.gameserver.entity.residences.ClanHall;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Clan Hall Door Manager AI.
- * @author St3eT
+ * Manages the artificial intelligence for doors within a {@code ClanHall}.<br>
+ * This class handles how NPCs interact with and operate clan hall entrances.
+ * @author St3eT, Mobius
  */
 public class ClanHallDoorManager extends Script
 {
@@ -48,6 +53,10 @@ public class ClanHallDoorManager extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Initializes the {@code ClanHallDoorManager} script.<br>
+	 * Registers the required NPCs and talk IDs for door management.
+	 */
 	private ClanHallDoorManager()
 	{
 		addStartNpc(DOOR_MANAGERS);
@@ -55,6 +64,15 @@ public class ClanHallDoorManager extends Script
 		addFirstTalkId(DOOR_MANAGERS);
 	}
 	
+	/**
+	 * Handles specific events for the clan hall door manager.<br>
+	 * This method processes actions like indexing or managing doors.<br>
+	 * It returns the path to an HTML file based on the action performed.
+	 * @param event The event string containing the action to perform.
+	 * @param npc The {@code Npc} entity triggering the event.
+	 * @param player The {@code Player} entity interacting with the NPC.
+	 * @return A {@code String} representing the HTML file path or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -91,6 +109,14 @@ public class ClanHallDoorManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the initial dialogue when a player speaks to a door manager.<br>
+	 * It determines which HTML template to display based on the player's clan ownership.<br>
+	 * The method returns the formatted HTML text for the NPC to speak.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return The resulting HTML string to be displayed in the chat window.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -100,6 +126,7 @@ public class ClanHallDoorManager extends Script
 		{
 			htmltext = getHtm(player, "ClanHallDoorManager-01.html");
 			htmltext = htmltext.replace("%ownerClanName%", clanHall.getOwner().getName());
+			htmltext = htmltext.replace("%wyvern%", npc.getTemplate().getParameters().getInt("Is_Wyvern", 0) == 1 ? "<br><button action=\"bypass -h Script WyvernManager Return\" value=\"Wyvern\" width=80 height=27 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">" : "");
 		}
 		else if (clanHall.getOwnerId() <= 0)
 		{
@@ -115,12 +142,24 @@ public class ClanHallDoorManager extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the {@code Player} belongs to the clan that owns the hall associated with the {@code Npc}.<br>
+	 * It verifies that the {@code ClanHall} exists and matches the player's clan ID.
+	 * @param player The {@code Player} to check.
+	 * @param npc The {@code Npc} representing the door manager.
+	 * @return {@code true} if the player belongs to the owning clan, {@code false} otherwise.
+	 */
 	private boolean isOwningClan(Player player, Npc npc)
 	{
 		final ClanHall clanHall = npc.getClanHall();
 		return ((clanHall != null) && (clanHall.getOwnerId() == player.getClanId()) && (player.getClanId() != 0));
 	}
 	
+	/**
+	 * This is the entry point for the {@code ClanHallDoorManager} class.<br>
+	 * It initializes a new instance of the manager to start the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ClanHallDoorManager();

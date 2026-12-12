@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.entity.actor.instance;
 
@@ -34,17 +38,31 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Dawn/Dusk Seven Signs Priest Instance
- * @author Tempy
+ * Represents the Dawn or Dusk Seven Signs Priest NPC within an instance.<br>
+ * This class handles the specific logic for this unique priest entity.
+ * @author Tempy, Mobius
  */
 public class SignsPriest extends Npc
 {
+	/**
+	 * Creates a new {@code SignsPriest} instance.<br>
+	 * This constructor initializes the NPC using a provided template.<br>
+	 * It also sets the specific {@code InstanceType}.
+	 * @param template The {@code NpcTemplate} used to create this NPC.
+	 */
 	public SignsPriest(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.SignsPriest);
 	}
 	
+	/**
+	 * Handles bypass commands for the Seven Signs Priest NPC.<br>
+	 * This method processes specific strings to trigger quest actions, such as joining a cabal or purchasing records.<br>
+	 * It validates player requirements like adena balance and inventory capacity before executing the requested action.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -250,6 +268,19 @@ public class SignsPriest extends Npc
 							showChatWindow(player, 33, "dusk_member", false);
 						}
 						return;
+					}
+					
+					// Joining is refused at 80% or more of the inventory slots or weight.
+					if ((player.getInventory().getSize() >= (player.getInventoryLimit() * 0.8)) || (player.getCurrentLoad() >= (player.getMaxLoad() * 0.8)))
+					{
+						player.sendPacket(SystemMessageId.PROGRESS_IN_A_QUEST_IS_POSSIBLE_ONLY_WHEN_YOUR_INVENTORY_S_WEIGHT_AND_VOLUME_ARE_LESS_THAN_80_PERCENT_OF_CAPACITY);
+						return;
+					}
+					
+					// A previous winner rejoining the winning side gets the seal stones left from the last period settled as Ancient Adena.
+					if ((cabal == SevenSigns.getInstance().getPreviousWinner()) && (SevenSigns.getInstance().getPlayerAdenaCollect(player.getObjectId()) > 0))
+					{
+						player.addAncientAdena(ItemProcessType.REWARD, SevenSigns.getInstance().getAncientAdenaReward(player.getObjectId(), true), this, true);
 					}
 					
 					if (player.getPlayerClass().level() >= 1)
@@ -726,6 +757,13 @@ public class SignsPriest extends Npc
 				}
 				case 17: // Exchange Seal Stones for Ancient Adena (Type Choice) - SevenSigns 17 x
 				{
+					// Only the winners of this priest's cabal are offered the exchange, a crafted bypass has to be refused as well.
+					if (!canExchangeSealStones(player))
+					{
+						showChatWindow(player);
+						return;
+					}
+					
 					stoneType = Integer.parseInt(command.substring(14));
 					int stoneId = 0;
 					long stoneCount = 0;
@@ -842,6 +880,12 @@ public class SignsPriest extends Npc
 				}
 				case 18: // Exchange Seal Stones for Ancient Adena - SevenSigns 18 xxxx xxxxxx
 				{
+					if (!canExchangeSealStones(player))
+					{
+						showChatWindow(player);
+						return;
+					}
+					
 					final int convertStoneId = Integer.parseInt(command.substring(14, 18));
 					long convertCount = 0;
 					
@@ -980,6 +1024,28 @@ public class SignsPriest extends Npc
 		}
 	}
 	
+	/**
+	 * Checks whether the player may exchange Seal Stones for Ancient Adena at this priest.<br>
+	 * Only members of the priest's cabal may exchange, during the seal validation period after their cabal won the competition.
+	 * @param player The {@code Player} asking for the exchange.
+	 * @return {@code true} if the exchange is allowed, {@code false} otherwise.
+	 */
+	private boolean canExchangeSealStones(Player player)
+	{
+		final SevenSigns sevenSigns = SevenSigns.getInstance();
+		final int priestCabal = (this instanceof DawnPriest) ? SevenSigns.CABAL_DAWN : SevenSigns.CABAL_DUSK;
+		return sevenSigns.isSealValidationPeriod() && (sevenSigns.getPlayerCabal(player.getObjectId()) == priestCabal) && (sevenSigns.getCabalHighestScore() == priestCabal);
+	}
+	
+	/**
+	 * Displays a specific chat window to the player.<br>
+	 * This method constructs an HTML file path based on the provided arguments.<br>
+	 * It then sends the resulting message to the {@code Player}.
+	 * @param player The {@code Player} who will see the window.
+	 * @param value An integer used to identify the specific content or ID.
+	 * @param suffix A string appended to the filename, can be {@code null}.
+	 * @param isDescription A boolean that determines if the description file should be loaded.
+	 */
 	private void showChatWindow(Player player, int value, String suffix, boolean isDescription)
 	{
 		String filename = SevenSigns.SEVEN_SIGNS_HTML_PATH;

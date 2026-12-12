@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10337_SakumsImpact;
 
@@ -21,7 +25,6 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -30,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Sakum's Impact (10337)
- * @author St3eT
+ * @author St3eT, Trevor The Third
  */
 public class Q10337_SakumsImpact extends Quest
 {
@@ -48,14 +51,18 @@ public class Q10337_SakumsImpact extends Quest
 	private static final int MIN_LEVEL = 28;
 	private static final int MAX_LEVEL = 40;
 	
+	// Rewards
+	private static final int EXP_REWARD = 1000000;
+	private static final int SP_REWARD = 156;
+	private static final int ADENA_REWARD = 103000;
+	
 	public Q10337_SakumsImpact()
 	{
 		super(10337);
 		addStartNpc(ADVENTURE_GUILDSMAN);
 		addTalkId(ADVENTURE_GUILDSMAN, SILVAN, LEF);
 		addKillId(SKELETON_WARRIOR, RUIN_IMP, RUIN_IMP_ELDER, SCAVENGER_BAT, RUIN_BAT);
-		addCondNotRace(Race.ERTHEIA, "");
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "");
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "31795-06.html");
 	}
 	
 	@Override
@@ -78,6 +85,11 @@ public class Q10337_SakumsImpact extends Quest
 			}
 			case "31795-03.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.setCond(2); // arrow hack
 				qs.setCond(1);
@@ -89,6 +101,9 @@ public class Q10337_SakumsImpact extends Quest
 				if (qs.isCond(1))
 				{
 					qs.setCond(2);
+					qs.setMemoStateEx(SKELETON_WARRIOR, 0);
+					qs.setMemoStateEx(RUIN_IMP, 0);
+					qs.setMemoStateEx(SCAVENGER_BAT, 0);
 					htmltext = event;
 				}
 				break;
@@ -97,7 +112,8 @@ public class Q10337_SakumsImpact extends Quest
 			{
 				if (qs.isCond(3))
 				{
-					addExpAndSp(player, 1000000, 156);
+					giveAdena(player, ADENA_REWARD, true);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					qs.exitQuest(false, true);
 					htmltext = event;
 				}
@@ -230,18 +246,14 @@ public class Q10337_SakumsImpact extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
-			int killedWarriors = qs.getInt("killed_" + SKELETON_WARRIOR);
-			int killedImps = qs.getInt("killed_" + RUIN_IMP);
-			int killedBats = qs.getInt("killed_" + SCAVENGER_BAT);
-			
 			switch (npc.getId())
 			{
 				case SKELETON_WARRIOR:
 				{
-					if (killedWarriors < 15)
+					final int killedWarrior = qs.getMemoStateEx(SKELETON_WARRIOR);
+					if (killedWarrior < 15)
 					{
-						killedWarriors++;
-						qs.set("killed_" + SKELETON_WARRIOR, killedWarriors);
+						qs.setMemoStateEx(SKELETON_WARRIOR, killedWarrior + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
@@ -249,10 +261,10 @@ public class Q10337_SakumsImpact extends Quest
 				case RUIN_IMP:
 				case RUIN_IMP_ELDER:
 				{
-					if (killedImps < 20)
+					final int killedImp = qs.getMemoStateEx(RUIN_IMP);
+					if (killedImp < 20)
 					{
-						killedImps++;
-						qs.set("killed_" + RUIN_IMP, killedImps);
+						qs.setMemoStateEx(RUIN_IMP, killedImp + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
@@ -260,15 +272,19 @@ public class Q10337_SakumsImpact extends Quest
 				case RUIN_BAT:
 				case SCAVENGER_BAT:
 				{
-					if (killedBats < 25)
+					final int killedBat = qs.getMemoStateEx(SCAVENGER_BAT);
+					if (killedBat < 25)
 					{
-						killedBats++;
-						qs.set("killed_" + SCAVENGER_BAT, killedBats);
+						qs.setMemoStateEx(SCAVENGER_BAT, killedBat + 1);
 						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 					}
 					break;
 				}
 			}
+			
+			final int killedWarriors = qs.getMemoStateEx(SKELETON_WARRIOR);
+			final int killedImps = qs.getMemoStateEx(RUIN_IMP);
+			final int killedBats = qs.getMemoStateEx(SCAVENGER_BAT);
 			
 			if ((killedWarriors == 15) && (killedImps == 20) && (killedBats == 25))
 			{
@@ -284,9 +300,9 @@ public class Q10337_SakumsImpact extends Quest
 		if ((qs != null) && qs.isStarted() && qs.isCond(2))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(3);
-			npcLogList.add(new NpcLogListHolder(SKELETON_WARRIOR, false, qs.getInt("killed_" + SKELETON_WARRIOR)));
-			npcLogList.add(new NpcLogListHolder(RUIN_IMP, false, qs.getInt("killed_" + RUIN_IMP)));
-			npcLogList.add(new NpcLogListHolder(27458, false, qs.getInt("killed_" + SCAVENGER_BAT))); // NOTE: Somehow quest log react on bad ID, maybe client bug
+			npcLogList.add(new NpcLogListHolder(SKELETON_WARRIOR, false, qs.getMemoStateEx(SKELETON_WARRIOR)));
+			npcLogList.add(new NpcLogListHolder(RUIN_IMP, false, qs.getMemoStateEx(RUIN_IMP)));
+			npcLogList.add(new NpcLogListHolder(27458, false, qs.getMemoStateEx(SCAVENGER_BAT))); // NOTE: Somehow quest log react on bad ID, maybe client bug
 			return npcLogList;
 		}
 		

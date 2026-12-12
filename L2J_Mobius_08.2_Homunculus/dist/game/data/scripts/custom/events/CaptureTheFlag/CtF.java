@@ -36,7 +36,6 @@ import java.util.concurrent.locks.ReentrantLock;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.util.IXmlReader;
@@ -58,6 +57,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneForm;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
@@ -73,7 +73,6 @@ import org.l2jmobius.gameserver.mechanics.events.listeners.AbstractEventListener
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.mechanics.script.Event;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
@@ -91,7 +90,8 @@ import org.l2jmobius.gameserver.util.MapUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Capture The Flag event.
+ * Manages the logic for a Capture The Flag game event.<br>
+ * This class handles team interactions, flag mechanics, and win conditions within the {@code Event} framework.
  * @author BraveHeart
  * @inspired by Mobius Team vs Team
  */
@@ -203,71 +203,31 @@ public class CtF extends Event
 	private final Lock BLUE_LOCK = new ReentrantLock();
 	private final Lock RED_LOCK = new ReentrantLock();
 	
+	/**
+	 * Private constructor for the {@code CtF} class.<br>
+	 * It initializes the required talk IDs and zone IDs.<br>
+	 * It also calls {@code loadConfig()} to prepare the game settings.
+	 */
 	private CtF()
 	{
 		addTalkId(MANAGER, BLUE_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS);
 		addFirstTalkId(MANAGER, BLUE_TEAM_HEADQUARTERS, RED_TEAM_HEADQUARTERS);
-		addExitZoneId(BLUE_PEACE_ZONE.getId(), RED_PEACE_ZONE.getId());
-		addEnterZoneId(BLUE_PEACE_ZONE.getId(), RED_PEACE_ZONE.getId());
+		final int BLUE_PEACE_ZONEId = BLUE_PEACE_ZONE.getId();
+		final int RED_PEACE_ZONEId = RED_PEACE_ZONE.getId();
+		addExitZoneId(BLUE_PEACE_ZONEId, RED_PEACE_ZONEId);
+		addEnterZoneId(BLUE_PEACE_ZONEId, RED_PEACE_ZONEId);
 		
 		loadConfig();
 	}
 	
-	private void loadConfig()
-	{
-		new IXmlReader()
-		{
-			@Override
-			public void load()
-			{
-				parseDatapackFile(HTML_PATH + "config.xml");
-			}
-			
-			@Override
-			public void parseDocument(Document document, File file)
-			{
-				final AtomicInteger count = new AtomicInteger(0);
-				forEach(document, "event", eventNode ->
-				{
-					final StatSet att = new StatSet(parseAttributes(eventNode));
-					final String name = att.getString("name");
-					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
-					{
-						switch (node.getNodeName())
-						{
-							case "schedule":
-							{
-								final StatSet attributes = new StatSet(parseAttributes(node));
-								final String pattern = attributes.getString("pattern");
-								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
-								final StatSet params = new StatSet();
-								params.set("Name", name);
-								params.set("SchedulingPattern", pattern);
-								final long delay = schedulingPattern.getDelayToNextFromNow();
-								getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-								break;
-							}
-						}
-					}
-				});
-			}
-		}.load();
-	}
-	
-	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
-	{
-		if (event.startsWith("Schedule"))
-		{
-			eventStart(null);
-			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
-			final long delay = schedulingPattern.getDelayToNextFromNow();
-			getTimers().addTimer(event, params, delay + 5000, null, null); // Added 5 seconds to prevent overlapping.
-			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
-		}
-	}
-	
+	/**
+	 * Handles the bypasses of the Capture The Flag activity.<br>
+	 * It processes logic for registration, cancellation and the manager buffs.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} interacting with the player.
+	 * @param player The {@code Player} involved in the action.
+	 * @return A string containing the HTML file name for the UI or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -353,6 +313,56 @@ public class CtF extends Event
 				}
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles events triggered by a timer.<br>
+	 * This method checks if the {@code event} starts with {@code Schedule}.<br>
+	 * If it does, it starts the event and adds a new timer to the system.<br>
+	 * It also processes the countdowns, fight phases and activity checks.
+	 * @param event The name or type of the timer event.
+	 * @param params The configuration parameters for the event.
+	 * @param npc The {@code Npc} associated with this event.
+	 * @param player The {@code Player} associated with this event.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("Schedule"))
+		{
+			eventStart(null);
+			final SchedulingPattern schedulingPattern = new SchedulingPattern(params.getString("SchedulingPattern"));
+			final long delay = schedulingPattern.getDelayToNextFromNow();
+			startScriptTimer(event, params, delay + 5000); // Added 5 seconds to prevent overlapping.
+			LOGGER.info("Event " + params.getString("Name") + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+		}
+		
+		// Flag messages are sent whatever the event state.
+		switch (event)
+		{
+			case "ENEMY_ENTERED_ZONE":
+			{
+				sendScreenMessage(player, player.getName() + " The enemy has entered your zone with the flag", 4);
+				break;
+			}
+			case "FLAG_RETURNED":
+			{
+				sendScreenMessage(player, player.getName() + " Your flag returned to your base!", 3);
+				break;
+			}
+		}
+		
+		// Event not participating, no starting or started return.
+		if (!IS_PARTICIPATING() && !IS_STARTING() && !IS_STARTED())
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "TeleportToArena":
 			{
 				// Set state to STARTING.
@@ -380,7 +390,7 @@ public class CtF extends Event
 					
 					// Set state INACTIVE
 					setState(EventState.INACTIVE);
-					return null;
+					return;
 				}
 				
 				// Create the instance.
@@ -510,12 +520,12 @@ public class CtF extends Event
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.INITIALIZE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				
 				// Schedule start.
-				startQuestTimer("5", (WAIT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (WAIT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (WAIT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (WAIT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (WAIT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("StartFight", WAIT_TIME * 60000, null, null);
+				startScriptTimer("5", (WAIT_TIME * 60000) - 5000);
+				startScriptTimer("4", (WAIT_TIME * 60000) - 4000);
+				startScriptTimer("3", (WAIT_TIME * 60000) - 3000);
+				startScriptTimer("2", (WAIT_TIME * 60000) - 2000);
+				startScriptTimer("1", (WAIT_TIME * 60000) - 1000);
+				startScriptTimer("StartFight", WAIT_TIME * 60000);
 				
 				break;
 			}
@@ -542,17 +552,17 @@ public class CtF extends Event
 				broadcastScreenMessageWithEffect("Capture The Flag Event Started - Go to flags!", 5);
 				
 				// Schedule finish.
-				startQuestTimer("10", (FIGHT_TIME * 60000) - 10000, null, null);
-				startQuestTimer("9", (FIGHT_TIME * 60000) - 9000, null, null);
-				startQuestTimer("8", (FIGHT_TIME * 60000) - 8000, null, null);
-				startQuestTimer("7", (FIGHT_TIME * 60000) - 7000, null, null);
-				startQuestTimer("6", (FIGHT_TIME * 60000) - 6000, null, null);
-				startQuestTimer("5", (FIGHT_TIME * 60000) - 5000, null, null);
-				startQuestTimer("4", (FIGHT_TIME * 60000) - 4000, null, null);
-				startQuestTimer("3", (FIGHT_TIME * 60000) - 3000, null, null);
-				startQuestTimer("2", (FIGHT_TIME * 60000) - 2000, null, null);
-				startQuestTimer("1", (FIGHT_TIME * 60000) - 1000, null, null);
-				startQuestTimer("EndFight", FIGHT_TIME * 60000, null, null);
+				startScriptTimer("10", (FIGHT_TIME * 60000) - 10000);
+				startScriptTimer("9", (FIGHT_TIME * 60000) - 9000);
+				startScriptTimer("8", (FIGHT_TIME * 60000) - 8000);
+				startScriptTimer("7", (FIGHT_TIME * 60000) - 7000);
+				startScriptTimer("6", (FIGHT_TIME * 60000) - 6000);
+				startScriptTimer("5", (FIGHT_TIME * 60000) - 5000);
+				startScriptTimer("4", (FIGHT_TIME * 60000) - 4000);
+				startScriptTimer("3", (FIGHT_TIME * 60000) - 3000);
+				startScriptTimer("2", (FIGHT_TIME * 60000) - 2000);
+				startScriptTimer("1", (FIGHT_TIME * 60000) - 1000);
+				startScriptTimer("EndFight", FIGHT_TIME * 60000);
 				break;
 			}
 			case "EndFight":
@@ -666,8 +676,8 @@ public class CtF extends Event
 					}
 				}
 				
-				startQuestTimer("ScoreBoard", 3500, null, null);
-				startQuestTimer("TeleportOut", 7000, null, null);
+				startScriptTimer("ScoreBoard", 3500);
+				startScriptTimer("TeleportOut", 7000);
 				break;
 			}
 			case "ScoreBoard":
@@ -822,10 +832,62 @@ public class CtF extends Event
 			int minutesLeft = Integer.parseInt(event.split(":")[1]);
 			World.broadcastToAllOnlinePlayers("CtF Event: Registration opened for " + minutesLeft + " minutes.");
 		}
-		
-		return htmltext;
 	}
 	
+	/**
+	 * Loads the configuration from the XML file.<br>
+	 * This method parses the data and schedules events based on the patterns provided in the config.
+	 */
+	private void loadConfig()
+	{
+		new IXmlReader()
+		{
+			@Override
+			public void load()
+			{
+				parseDatapackFile(HTML_PATH + "config.xml");
+			}
+			
+			@Override
+			public void parseDocument(Document document, File file)
+			{
+				final AtomicInteger count = new AtomicInteger(0);
+				forEach(document, "event", eventNode ->
+				{
+					final StatSet att = new StatSet(parseAttributes(eventNode));
+					final String name = att.getString("name");
+					for (Node node = document.getDocumentElement().getFirstChild(); node != null; node = node.getNextSibling())
+					{
+						switch (node.getNodeName())
+						{
+							case "schedule":
+							{
+								final StatSet attributes = new StatSet(parseAttributes(node));
+								final String pattern = attributes.getString("pattern");
+								final SchedulingPattern schedulingPattern = new SchedulingPattern(pattern);
+								final StatSet params = new StatSet();
+								params.set("Name", name);
+								params.set("SchedulingPattern", pattern);
+								final long delay = schedulingPattern.getDelayToNextFromNow();
+								startScriptTimer("Schedule" + count.incrementAndGet(), params, delay + 5000); // Added 5 seconds to prevent overlapping.
+								LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+								break;
+							}
+						}
+					}
+				});
+			}
+		}.load();
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method manages registration, flag capture, and team headquarters interactions.<br>
+	 * It returns the HTML file path to be displayed to the player based on their current state.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file path, or {@code null} if no message is sent.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -839,12 +901,14 @@ public class CtF extends Event
 		if (PLAYER_LIST.contains(player))
 		{
 			// Npc is in instance.
-			if ((npc.getInstanceWorld() != null) && (npc.getId() == MANAGER))
+			final Instance world = npc.getInstanceWorld();
+			final int npcId = npc.getId();
+			if ((world != null) && (npcId == MANAGER))
 			{
 				return "manager-buffheal.html";
 			}
 			
-			if (((npc.getInstanceWorld() != null) && (npc.getId() == BLUE_TEAM_HEADQUARTERS)) || (npc.getId() == RED_TEAM_HEADQUARTERS))
+			if (((world != null) && (npcId == BLUE_TEAM_HEADQUARTERS)) || (npcId == RED_TEAM_HEADQUARTERS))
 			{
 				final String flag = npc.getTemplate().getName();
 				final String team = getParticipantTeamName(player);
@@ -857,8 +921,9 @@ public class CtF extends Event
 					{
 						if (distance > 70)
 						{
-							player.sendMessage(npc.getName() + " : Your request cannot be completed.");
-							player.sendMessage(npc.getName() + " : you are not at the correct distance.");
+							final String npcName = npc.getName();
+							player.sendMessage(npcName + " : Your request cannot be completed.");
+							player.sendMessage(npcName + " : you are not at the correct distance.");
 						}
 						else
 						{
@@ -907,8 +972,9 @@ public class CtF extends Event
 					{
 						if (distance > 70)
 						{
-							player.sendMessage(npc.getName() + " : Your request cannot be completed.");
-							player.sendMessage(npc.getName() + " : you are not at the correct distance.");
+							final String npcName = npc.getName();
+							player.sendMessage(npcName + " : Your request cannot be completed.");
+							player.sendMessage(npcName + " : you are not at the correct distance.");
 						}
 						else
 						{
@@ -927,9 +993,10 @@ public class CtF extends Event
 									player.sendPacket(html);
 									
 									// take flag
-									setCarrierUnequippedWeapons(player, player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_RHAND), player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_LHAND));
-									player.getInventory().equipItem(ItemManager.createItem(ItemProcessType.PICKUP, CtF.getEnemyTeamFlagId(player), 1, player, null));
-									player.getInventory().blockAllItems();
+									final PlayerInventory inventory = player.getInventory();
+									setCarrierUnequippedWeapons(player, inventory.getPaperdollItem(Inventory.PAPERDOLL_RHAND), inventory.getPaperdollItem(Inventory.PAPERDOLL_LHAND));
+									inventory.equipItem(ItemManager.createItem(ItemProcessType.PICKUP, CtF.getEnemyTeamFlagId(player), 1, player, null));
+									inventory.blockAllItems();
 									player.broadcastUserInfo();
 									setTeamCarrier(player);
 									deleteTeamFlag(player);
@@ -955,15 +1022,24 @@ public class CtF extends Event
 				return null;
 			}
 			
-			startQuestTimer("manager-cancel", 5, npc, player);
+			startScriptTimer("manager-cancel", 5, npc, player);
 			return "manager-cancel.html";
 		}
 		
 		// Player is not registered.
-		startQuestTimer("manager-register", 5, npc, player);
+		startScriptTimer("manager-register", 5, npc, player);
 		return "manager-register.html";
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a player participating in an event.<br>
+	 * Players are teleported back if they enter enemy headquarters.<br>
+	 * Activity timers are reset for players in their own base zones.<br>
+	 * The flag carrier status is updated and messages are sent if the flag enters an enemy zone.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -1002,14 +1078,21 @@ public class CtF extends Event
 					
 					for (Player activeChar : getParticipantEnemyTeam(player))
 					{
-						ThreadPool.schedule(() -> sendScreenMessage(activeChar, activeChar.getName() + " The enemy has entered your zone with the flag", 4), 1000);
-						ThreadPool.schedule(() -> sendScreenMessage(activeChar, activeChar.getName() + " Your flag returned to your base!", 3), 4000);
+						startScriptTimer("ENEMY_ENTERED_ZONE", 1000, activeChar);
+						startScriptTimer("FLAG_RETURNED", 4000, activeChar);
 					}
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} leaves a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} currently on an event.<br>
+	 * It cancels specific quest timers and removes any active ghost walking effects.
+	 * @param creature The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was exited.
+	 */
 	@Override
 	public void onExitZone(Creature creature, ZoneType zone)
 	{
@@ -1018,8 +1101,9 @@ public class CtF extends Event
 			final Player player = creature.asPlayer();
 			if (player.isOnEvent())
 			{
-				cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-				cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
+				final int objectId = player.getObjectId();
+				cancelScriptTimer("KickPlayer" + objectId, player);
+				cancelScriptTimer("KickPlayerWarning" + objectId, player);
 				
 				// Removed invulnerability shield.
 				if (player.isAffectedBySkill(GHOST_WALKING))
@@ -1030,6 +1114,13 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} meets all requirements to join the event.<br>
+	 * It validates level, inventory weight, and current status.<br>
+	 * It also ensures the player is not already registered or in a restricted state.
+	 * @param player The {@code Player} to check for registration eligibility.
+	 * @return {@code true} if the player can register, otherwise {@code false}.
+	 */
 	private boolean canRegister(Player player)
 	{
 		if (PLAYER_LIST.contains(player))
@@ -1038,13 +1129,14 @@ public class CtF extends Event
 			return false;
 		}
 		
-		if (player.getLevel() < MINIMUM_PARTICIPANT_LEVEL)
+		final int level = player.getLevel();
+		if (level < MINIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too low to participate.");
 			return false;
 		}
 		
-		if (player.getLevel() > MAXIMUM_PARTICIPANT_LEVEL)
+		if (level > MAXIMUM_PARTICIPANT_LEVEL)
 		{
 			player.sendMessage("Your level is too high to participate.");
 			return false;
@@ -1127,30 +1219,64 @@ public class CtF extends Event
 		return true;
 	}
 	
+	/**
+	 * Retrieves the name of the team for a specific player.<br>
+	 * It checks if the {@code Player} belongs to the blue or red team.<br>
+	 * Returns an empty string if the player is not on either team.
+	 * @param player The {@code Player} to check.
+	 * @return The name of the team as a {@code String}.
+	 */
 	private static String getParticipantTeamName(Player player)
 	{
 		return (BLUE_TEAM.contains(player) ? BLUE_TEAM_NAME : (RED_TEAM.contains(player) ? RED_TEAM_NAME : ""));
 	}
 	
+	/**
+	 * Gets the name of the team that is opposing the player.<br>
+	 * It checks if the {@code Player} belongs to the {@code BLUE_TEAM} or {@code RED_TEAM}.<br>
+	 * If the player is not in either team, it returns an empty string.
+	 * @param player The {@code Player} whose enemy team name needs to be retrieved.
+	 * @return The name of the opposing team as a {@code String}.
+	 */
 	private static String getParticipantEnemyTeamName(Player player)
 	{
 		return (BLUE_TEAM.contains(player) ? RED_TEAM_NAME : (RED_TEAM.contains(player) ? BLUE_TEAM_NAME : ""));
 	}
 	
+	/**
+	 * Retrieves the set of players belonging to the same team as the given player.<br>
+	 * It checks if the {@code Player} is on the blue or red team.
+	 * @param player The {@code Player} whose team members need to be retrieved.
+	 * @return A {@code Set} containing all players on the same team as the provided {@code Player}.
+	 */
 	private static Set<Player> getParticipantTeam(Player player)
 	{
 		return (player.getTeam() == Team.BLUE ? BLUE_TEAM : RED_TEAM);
 	}
 	
+	/**
+	 * Retrieves the set of players on the opposing team.<br>
+	 * It checks if the {@code player} is on the {@code Team.BLUE} or {@code Team.RED} side.
+	 * @param player The {@code Player} used to determine the enemy team.
+	 * @return A {@code Set} of players belonging to the enemy team.
+	 */
 	private static Set<Player> getParticipantEnemyTeam(Player player)
 	{
 		return (player.getTeam() == Team.BLUE ? RED_TEAM : BLUE_TEAM);
 	}
 	
+	/**
+	 * Finds the current carrier for the player's team.<br>
+	 * This method checks if the current carrier is still online and in the correct world.<br>
+	 * If the carrier is missing, it destroys the flag item.
+	 * @param player The {@code Player} whose team carrier needs to be found.
+	 * @return The {@code Player} carrying the flag, or {@code null} if no valid carrier exists.
+	 */
 	private static Player getTeamCarrier(Player player)
 	{
 		// Check if team carrier has disconnected.
-		if ((BLUE_TEAM.contains(player) && (BLUE_TEAM_CARRIER != null) && (!BLUE_TEAM_CARRIER.isOnline() || (BLUE_TEAM_CARRIER.getInstanceId() != PVP_WORLD.getId()))) || (RED_TEAM.contains(player) && (RED_TEAM_CARRIER != null) && (!RED_TEAM_CARRIER.isOnline() || (RED_TEAM_CARRIER.getInstanceId() != PVP_WORLD.getId()))))
+		final int PVP_WORLDId = PVP_WORLD.getId();
+		if ((BLUE_TEAM.contains(player) && (BLUE_TEAM_CARRIER != null) && (!BLUE_TEAM_CARRIER.isOnline() || (BLUE_TEAM_CARRIER.getInstanceId() != PVP_WORLDId))) || (RED_TEAM.contains(player) && (RED_TEAM_CARRIER != null) && (!RED_TEAM_CARRIER.isOnline() || (RED_TEAM_CARRIER.getInstanceId() != PVP_WORLDId))))
 		{
 			player.destroyItemByItemId(ItemProcessType.DESTROY, getEnemyTeamFlagId(player), 1, player, false);
 			return null;
@@ -1160,10 +1286,18 @@ public class CtF extends Event
 		return (BLUE_TEAM.contains(player) ? BLUE_TEAM_CARRIER : RED_TEAM_CARRIER);
 	}
 	
+	/**
+	 * Finds the current carrier for the team opposing the given {@code Player}.<br>
+	 * This method also checks if the enemy carrier has disconnected.<br>
+	 * If they are offline, it destroys the flag item and returns {@code null}.
+	 * @param player The {@code Player} used to determine which team is the enemy.
+	 * @return The {@code Player} carrying the enemy flag, or {@code null} if the carrier is offline.
+	 */
 	private static Player getEnemyCarrier(Player player)
 	{
 		// Check if enemy carrier has disconnected.
-		if ((BLUE_TEAM.contains(player) && (RED_TEAM_CARRIER != null) && (!RED_TEAM_CARRIER.isOnline() || (RED_TEAM_CARRIER.getInstanceId() != PVP_WORLD.getId()))) || (RED_TEAM.contains(player) && (BLUE_TEAM_CARRIER != null) && (!BLUE_TEAM_CARRIER.isOnline() || (BLUE_TEAM_CARRIER.getInstanceId() != PVP_WORLD.getId()))))
+		final int PVP_WORLDId = PVP_WORLD.getId();
+		if ((BLUE_TEAM.contains(player) && (RED_TEAM_CARRIER != null) && (!RED_TEAM_CARRIER.isOnline() || (RED_TEAM_CARRIER.getInstanceId() != PVP_WORLDId))) || (RED_TEAM.contains(player) && (BLUE_TEAM_CARRIER != null) && (!BLUE_TEAM_CARRIER.isOnline() || (BLUE_TEAM_CARRIER.getInstanceId() != PVP_WORLDId))))
 		{
 			player.destroyItemByItemId(ItemProcessType.DESTROY, getEnemyTeamFlagId(player), 1, player, false);
 			return null;
@@ -1173,16 +1307,37 @@ public class CtF extends Event
 		return (BLUE_TEAM.contains(player) ? RED_TEAM_CARRIER : BLUE_TEAM_CARRIER);
 	}
 	
+	/**
+	 * Checks if the given {@code Player} is currently carrying a flag.<br>
+	 * This method returns {@code true} if the player is either the red or blue team carrier.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is a carrier, {@code false} otherwise.
+	 */
 	private static boolean playerIsCarrier(Player player)
 	{
 		return (player == BLUE_TEAM_CARRIER) || (player == RED_TEAM_CARRIER);
 	}
 	
+	/**
+	 * Determines the unique ID of the flag for the opposing team.<br>
+	 * It checks if the {@code player} belongs to the {@code BLUE_TEAM}.<br>
+	 * If they are on the blue team, it returns the red team flag ID.<br>
+	 * Otherwise, it returns the blue team flag ID.
+	 * @param player The {@code Player} used to determine the current team.
+	 * @return The integer ID of the enemy team's flag.
+	 */
 	private static int getEnemyTeamFlagId(Player player)
 	{
 		return (BLUE_TEAM.contains(player) ? RED_TEAM_FLAG_ITEM_ID : BLUE_TEAM_FLAG_ITEM_ID);
 	}
 	
+	/**
+	 * Updates the weapons held by the carrier for each team.<br>
+	 * This method assigns the provided items to the specific team variables.
+	 * @param player The {@code Player} who is currently carrying the flag.
+	 * @param itemRight The {@code Item} held in the right hand.
+	 * @param itemLeft The {@code Item} held in the left hand.
+	 */
 	private static void setCarrierUnequippedWeapons(Player player, Item itemRight, Item itemLeft)
 	{
 		if (BLUE_TEAM.contains(player))
@@ -1197,6 +1352,13 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Removes the flag from a {@code Player}.<br>
+	 * This method un-equips the flag and destroys it.<br>
+	 * It also restores the player's original equipment.<br>
+	 * Finally, it clears the carrier status for the team.
+	 * @param player The {@code Player} who is currently carrying the flag.
+	 */
 	private static void removeFlagCarrier(Player player)
 	{
 		// Un-equip - destroy flag.
@@ -1235,6 +1397,12 @@ public class CtF extends Event
 		player.broadcastUserInfo();
 	}
 	
+	/**
+	 * Assigns a {@code Player} as the carrier for their respective team.<br>
+	 * Checks if the {@code BLUE_TEAM} or {@code RED_TEAM} already has a carrier.<br>
+	 * Sends a message to the player if the flag is already taken.
+	 * @param player The {@code Player} attempting to pick up the flag.
+	 */
 	private static void setTeamCarrier(Player player)
 	{
 		if (BLUE_TEAM.contains(player))
@@ -1262,36 +1430,77 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Sends a temporary message to the player's screen.<br>
+	 * The message appears in the top center of the display.
+	 * @param player The {@code Player} who will receive the message.
+	 * @param message The text content to be displayed.
+	 * @param duration The time in seconds for which the message remains visible.
+	 */
 	private void sendScreenMessage(Player player, String message, int duration)
 	{
 		player.sendPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a message to all players in the {@code PVP_WORLD}.<br>
+	 * The message appears at the top center of the screen.
+	 * @param message The text content to display on the screen.
+	 * @param duration The time in seconds for which the message remains visible.
+	 */
 	private void broadcastScreenMessage(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, false));
 	}
 	
+	/**
+	 * Sends a message to all players in the {@code PVP_WORLD}.<br>
+	 * This method displays the text on the screen with a visual effect.
+	 * @param message The text content to display to the players.
+	 * @param duration The time in seconds that the message should remain visible.
+	 */
 	private void broadcastScreenMessageWithEffect(String message, int duration)
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage(message, ExShowScreenMessage.TOP_CENTER, duration * 1000, 0, true, true));
 	}
 	
+	/**
+	 * Sends a score update message to all players in the world.<br>
+	 * This method displays the current scores for both teams on the screen.<br>
+	 * It uses {@code PVP_WORLD} to broadcast the information.
+	 */
 	private static void broadcastScoreMessage()
 	{
 		PVP_WORLD.broadcastPacket(new ExShowScreenMessage("Blue: " + BLUE_SCORE + " - Red: " + RED_SCORE, ExShowScreenMessage.BOTTOM_RIGHT, 15000, 0, true, false));
 	}
 	
+	/**
+	 * Registers a listener for the {@code ON_PLAYER_LOGOUT} event.<br>
+	 * This ensures that {@code onPlayerLogout} is called when a player leaves the game.
+	 * @param player The {@code Player} object to attach the listener to.
+	 */
 	private void addLogoutListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 	}
 	
+	/**
+	 * Registers a listener to track when the specified player dies.<br>
+	 * This method handles {@code EventType.ON_CREATURE_DEATH} events.<br>
+	 * It triggers the {@code onPlayerDeath} logic when the death occurs.
+	 * @param player The {@code Player} instance to attach the listener to.
+	 */
 	private void addDeathListener(Player player)
 	{
 		player.addListener(new ConsumerEventListener(player, EventType.ON_CREATURE_DEATH, (OnCreatureDeath event) -> onPlayerDeath(event), this));
 	}
 	
+	/**
+	 * Increases the score for the team that the {@code player} belongs to.<br>
+	 * This method updates either the red or blue score based on the player's team.<br>
+	 * It also broadcasts a message to all players showing the updated score.
+	 * @param player The {@code Player} whose team score should be increased.
+	 */
 	public static void increasePoints(Player player)
 	{
 		if (BLUE_TEAM.contains(player))
@@ -1306,6 +1515,11 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Removes specific event listeners from a {@code Player}.<br>
+	 * This method unregisters the current instance from logout and death events.
+	 * @param player The {@code Player} object to modify.
+	 */
 	private void removeListeners(Player player)
 	{
 		for (AbstractEventListener listener : player.getListeners(EventType.ON_PLAYER_LOGOUT))
@@ -1325,32 +1539,51 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Resets the inactivity timers for a specific {@code Player}.<br>
+	 * This method cancels existing kick warnings and starts new ones.<br>
+	 * It uses the {@code INACTIVITY_TIME} and {@code WAIT_TIME} constants to set durations.
+	 * @param player The {@code Player} whose timers need to be reset.
+	 */
 	private void resetActivityTimers(Player player)
 	{
-		cancelQuestTimer("KickPlayer" + player.getObjectId(), null, player);
-		cancelQuestTimer("KickPlayerWarning" + player.getObjectId(), null, player);
-		startQuestTimer("KickPlayer" + player.getObjectId(), IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), null, player);
-		startQuestTimer("KickPlayerWarning" + player.getObjectId(), IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), null, player);
+		final int objectId = player.getObjectId();
+		cancelScriptTimer("KickPlayer" + objectId, player);
+		cancelScriptTimer("KickPlayerWarning" + objectId, player);
+		startScriptTimer("KickPlayer" + objectId, IS_STARTED() ? INACTIVITY_TIME * 60000 : (INACTIVITY_TIME * 60000) + (WAIT_TIME * 60000), player);
+		startScriptTimer("KickPlayerWarning" + objectId, IS_STARTED() ? (INACTIVITY_TIME / 2) * 60000 : ((INACTIVITY_TIME / 2) * 60000) + (WAIT_TIME * 60000), player);
 	}
 	
+	/**
+	 * Handles the logic for when a team forfeits the match.<br>
+	 * It sets the {@code TEAM_FORFEIT} flag to {@code true}.<br>
+	 * All active quest timers are cancelled.<br>
+	 * A new {@code EndFight} timer is started and a message is broadcast.
+	 */
 	private void manageForfeit()
 	{
 		TEAM_FORFEIT = true;
-		cancelQuestTimer("10", null, null);
-		cancelQuestTimer("9", null, null);
-		cancelQuestTimer("8", null, null);
-		cancelQuestTimer("7", null, null);
-		cancelQuestTimer("6", null, null);
-		cancelQuestTimer("5", null, null);
-		cancelQuestTimer("4", null, null);
-		cancelQuestTimer("3", null, null);
-		cancelQuestTimer("2", null, null);
-		cancelQuestTimer("1", null, null);
-		cancelQuestTimer("EndFight", null, null);
-		startQuestTimer("EndFight", 10000, null, null);
+		cancelScriptTimer("10");
+		cancelScriptTimer("9");
+		cancelScriptTimer("8");
+		cancelScriptTimer("7");
+		cancelScriptTimer("6");
+		cancelScriptTimer("5");
+		cancelScriptTimer("4");
+		cancelScriptTimer("3");
+		cancelScriptTimer("2");
+		cancelScriptTimer("1");
+		startScriptTimer("EndFight", 10000);
 		broadcastScreenMessageWithEffect("Enemy team forfeit!", 7);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * This method removes the player from active tracking lists.<br>
+	 * It also checks if the player was carrying a flag and returns it to the base.<br>
+	 * Finally, it updates the match status and manages potential forfeits.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGOUT)
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
@@ -1374,13 +1607,21 @@ public class CtF extends Event
 		}
 		
 		// Manage forfeit.
-		if ((BLUE_TEAM.isEmpty() && !RED_TEAM.isEmpty()) || //
-			(RED_TEAM.isEmpty() && !BLUE_TEAM.isEmpty()))
+		final boolean blueTeamEmpty = BLUE_TEAM.isEmpty();
+		final boolean redTeamEmpty = RED_TEAM.isEmpty();
+		if ((blueTeamEmpty && !redTeamEmpty) || //
+			(redTeamEmpty && !blueTeamEmpty))
 		{
 			manageForfeit();
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player dies during a Capture The Flag match.<br>
+	 * This method updates scores for successful kills and handles flag returns.<br>
+	 * It also initiates a resurrection timer for the deceased player.
+	 * @param event The {@code OnCreatureDeath} event containing the victim and attacker details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	public void onPlayerDeath(OnCreatureDeath event)
 	{
@@ -1388,21 +1629,25 @@ public class CtF extends Event
 		{
 			final Player killedPlayer = event.getTarget().asPlayer();
 			final Player killer = event.getAttacker().asPlayer();
+			final Team killerTeam = killer.getTeam();
+			final Team killedTeam = killedPlayer.getTeam();
 			
 			// Confirm Blue team kill.
-			if ((killer.getTeam() == Team.BLUE) && (killedPlayer.getTeam() == Team.RED))
+			if ((killerTeam == Team.BLUE) && (killedTeam == Team.RED))
 			{
 				PLAYER_SCORES.put(killer, PLAYER_SCORES.get(killer) + 1);
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.UPDATE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 			}
 			
 			// Confirm Red team kill.
-			if ((killer.getTeam() == Team.RED) && (killedPlayer.getTeam() == Team.BLUE))
+			final String killerName = killer.getName();
+			final String killedPlayerName = killedPlayer.getName();
+			if ((killerTeam == Team.RED) && (killedTeam == Team.BLUE))
 			{
 				PLAYER_SCORES.put(killer, PLAYER_SCORES.get(killer) + 1);
 				PVP_WORLD.broadcastPacket(new ExPVPMatchCCRecord(ExPVPMatchCCRecord.UPDATE, MapUtil.sortByValue(PLAYER_SCORES, true)));
 				
-				final CreatureSay cs = new CreatureSay(killer, ChatType.WHISPER, killer.getName(), "I have killed " + killedPlayer.getName() + "!");
+				final CreatureSay cs = new CreatureSay(killer, ChatType.WHISPER, killerName, "I have killed " + killedPlayerName + "!");
 				for (Player activeChar : getParticipantTeam(killer))
 				{
 					if (activeChar != null)
@@ -1416,14 +1661,22 @@ public class CtF extends Event
 			{
 				removeFlagCarrier(killedPlayer);
 				enemyTeamFlag(killedPlayer);
-				broadcastScreenMessage(killer.getName() + " has killed " + killedPlayer.getName() + " Flag returned to base!", 7);
+				broadcastScreenMessage(killerName + " has killed " + killedPlayerName + " Flag returned to base!", 7);
 			}
 			
 			// Auto release after 10 seconds.
-			startQuestTimer("ResurrectPlayer", 10000, null, killedPlayer);
+			startScriptTimer("ResurrectPlayer", 10000, killedPlayer);
 		}
 	}
 	
+	/**
+	 * Starts the Capture The Flag event for a specific player.<br>
+	 * This method initializes the event state and clears previous data.<br>
+	 * It spawns the manager NPC and starts the registration timers.<br>
+	 * Broadcasts messages to all online players regarding the start.
+	 * @param eventMaker The {@code Player} who initiated the event.
+	 * @return {@code true} if the event started successfully.
+	 */
 	@Override
 	public boolean eventStart(Player eventMaker)
 	{
@@ -1431,13 +1684,7 @@ public class CtF extends Event
 		setState(EventState.PARTICIPATING);
 		
 		// Cancel timers. (In case event started immediately after another event was canceled.).
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Register the event at AntiFeedManager and clean it for just in case if the event is already registered.
 		if (DualboxCheckConfig.DUALBOX_CHECK_MAX_L2EVENT_PARTICIPANTS_PER_IP > 0)
@@ -1454,7 +1701,7 @@ public class CtF extends Event
 		
 		// Spawn event manager.
 		MANAGER_NPC_INSTANCE = addSpawn(MANAGER, MANAGER_SPAWN_LOC, false, REGISTRATION_TIME * 60000);
-		startQuestTimer("TeleportToArena", REGISTRATION_TIME * 60000, null, null);
+		startScriptTimer("TeleportToArena", REGISTRATION_TIME * 60000);
 		
 		// Send message to players.
 		World.broadcastToAllOnlinePlayers("CtF Event: Registration opened for " + REGISTRATION_TIME + " minutes.");
@@ -1468,13 +1715,19 @@ public class CtF extends Event
 			if (REGISTRATION_TIME > warn)
 			{
 				final long delay = (REGISTRATION_TIME - warn) * 60000L;
-				startQuestTimer("RegistrationWarn:" + warn, delay, null, null);
+				startScriptTimer("RegistrationWarn:" + warn, delay);
 			}
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Stops the current Capture The Flag event.<br>
+	 * This method cleans up all active timers and removes participants from the game.<br>
+	 * It also deletes headquarters and resets team statuses to their default values.
+	 * @return {@code true} if the event was successfully stopped.
+	 */
 	@Override
 	public boolean eventStop()
 	{
@@ -1482,13 +1735,7 @@ public class CtF extends Event
 		MANAGER_NPC_INSTANCE.deleteMe();
 		
 		// Cancel timers.
-		for (List<QuestTimer> timers : getQuestTimers().values())
-		{
-			for (QuestTimer timer : timers)
-			{
-				timer.cancel();
-			}
-		}
+		cancelAllScriptTimers();
 		
 		// Reset flag carriers
 		if (BLUE_TEAM_CARRIER != null)
@@ -1557,6 +1804,12 @@ public class CtF extends Event
 		return true;
 	}
 	
+	/**
+	 * Handles the spawning of flags for the enemy team.<br>
+	 * This method checks if the {@code player} belongs to a specific team.<br>
+	 * It then adds a new flag spawn at the opposite headquarters location.
+	 * @param player The {@code Player} used to determine which team's flag needs to be spawned.
+	 */
 	private static void enemyTeamFlag(Player player)
 	{
 		if (BLUE_TEAM.contains(player))
@@ -1570,6 +1823,12 @@ public class CtF extends Event
 		}
 	}
 	
+	/**
+	 * Removes the enemy team's spawn flag from the world.<br>
+	 * This method checks if the {@code player} belongs to a specific team.<br>
+	 * It then deletes and nullifies the corresponding opponent flag.
+	 * @param player The {@code Player} who triggered the flag deletion.
+	 */
 	private static void deleteTeamFlag(Player player)
 	{
 		if (BLUE_TEAM.contains(player) && (FLAG_RED_SPAWN != null))
@@ -1586,8 +1845,10 @@ public class CtF extends Event
 	}
 	
 	/**
-	 * Sets the CtF Event state.
-	 * @param state as EventState
+	 * Updates the current game state.<br>
+	 * This method sets the internal {@code _state} variable to a new value.<br>
+	 * It uses synchronization to ensure thread safety.
+	 * @param state The new {@code EventState} to apply.
 	 */
 	public static void setState(EventState state)
 	{
@@ -1598,8 +1859,9 @@ public class CtF extends Event
 	}
 	
 	/**
-	 * Is CtF Event inactive
-	 * @return true if event is inactive(waiting for next event cycle), otherwise false
+	 * Checks if the current event state is inactive.<br>
+	 * This method returns {@code true} if the status is {@code INACTIVE}.
+	 * @return {@code true} if the event is inactive, {@code false} otherwise.
 	 */
 	public static boolean IS_INACTIVE()
 	{
@@ -1613,8 +1875,9 @@ public class CtF extends Event
 	}
 	
 	/**
-	 * Is CtF Event in participation.
-	 * @return true if event is in participation progress, otherwise false
+	 * Checks if the current event state is active.<br>
+	 * This method verifies if the game is currently in the {@code PARTICIPATING} phase.
+	 * @return {@code true} if the event is participating, {@code false} otherwise.
 	 */
 	public static boolean IS_PARTICIPATING()
 	{
@@ -1628,8 +1891,9 @@ public class CtF extends Event
 	}
 	
 	/**
-	 * Is CtF Event starting
-	 * @return true if event is starting up(setting up fighting spot, teleport players etc.), otherwise false
+	 * Checks if the current event state is starting.<br>
+	 * This method returns {@code true} if the game is in the {@code STARTING} phase.
+	 * @return {@code true} if the event is starting, {@code false} otherwise.
 	 */
 	public static boolean IS_STARTING()
 	{
@@ -1643,8 +1907,9 @@ public class CtF extends Event
 	}
 	
 	/**
-	 * Is CtF Event started?
-	 * @return true if event is started, otherwise false
+	 * Checks if the Capture The Flag event has currently started.<br>
+	 * It compares the current state against {@code EventState.STARTED}.
+	 * @return {@code true} if the event is active, {@code false} otherwise.
 	 */
 	public static boolean IS_STARTED()
 	{
@@ -1657,12 +1922,24 @@ public class CtF extends Event
 		return isStarted;
 	}
 	
+	/**
+	 * Checks if a specific event should be bypassed for a player.<br>
+	 * This method currently always returns {@code false}.
+	 * @param player The {@code Player} to check.
+	 * @param bypass The name of the event to bypass.
+	 * @return Always returns {@code false}.
+	 */
 	@Override
 	public boolean eventBypass(Player player, String bypass)
 	{
 		return false;
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CtF} class.<br>
+	 * It initializes a new instance of the {@code CtF} object.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CtF();

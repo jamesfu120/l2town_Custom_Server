@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Millennium Love (156)
+ */
 public class Q00156_MillenniumLove extends Quest
 {
 	// NPCs
@@ -58,20 +61,35 @@ public class Q00156_MillenniumLove extends Quest
 		{
 			case "30368-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 15))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, LILITH_LETTER, 1);
 				break;
 			}
 			case "30369-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, LILITH_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, LILITH_LETTER, 1);
+				takeItems(player, LILITH_LETTER, -1);
 				giveItems(player, THEON_DIARY, 1);
 				break;
 			}
 			case "30369-03.htm":
 			{
-				takeItems(player, LILITH_LETTER, 1);
+				if (!st.isCond(1) || !hasQuestItems(player, LILITH_LETTER))
+				{
+					break;
+				}
+				
+				takeItems(player, LILITH_LETTER, -1);
 				addExpAndSp(player, 3000, 0);
 				st.exitQuest(false, true);
 				break;
@@ -107,7 +125,7 @@ public class Q00156_MillenniumLove extends Quest
 						else if (hasQuestItems(player, THEON_DIARY))
 						{
 							htmltext = "30368-06.htm";
-							takeItems(player, THEON_DIARY, 1);
+							takeItems(player, THEON_DIARY, -1);
 							giveItems(player, 5250, 1);
 							addExpAndSp(player, 3000, 0);
 							st.exitQuest(false, true);

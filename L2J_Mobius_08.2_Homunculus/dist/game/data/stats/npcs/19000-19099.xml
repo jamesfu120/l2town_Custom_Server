@@ -297,7 +297,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="950502" hpRegen="8.5" mp="23174" mpRegen="30" />
 			<attack physical="45027.4086463771" magical="7933.39078546243" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4315" magical="1249" />
+			<defence physical="4315" magical="1249" evasion="20" />
 			<speed>
 				<walk ground="50" />
 				<run ground="120" />
@@ -2740,7 +2740,7 @@
 			<skill id="4414" level="2" /> <!-- Standard Type -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
-		<ai clanHelpRange="300" aggroRange="300" />
+		<ai clanHelpRange="300" aggroRange="450" />
 		<collision>
 			<radius normal="0.1" />
 			<height normal="0.1" />
@@ -3095,7 +3095,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="0.1" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10" magical="10" />
+			<defence physical="10" magical="10" evasion="-80" />
 			<speed>
 				<walk ground="1" />
 				<run ground="1" />
@@ -3361,7 +3361,7 @@
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="0.1" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="176.36077" magical="120.43155" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="10" magical="10" />
+			<defence physical="10" magical="10" evasion="-80" />
 			<speed>
 				<walk ground="56" />
 				<run ground="150" />

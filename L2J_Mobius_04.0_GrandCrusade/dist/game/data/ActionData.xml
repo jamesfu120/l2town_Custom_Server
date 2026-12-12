@@ -32,7 +32,7 @@
 	<action id="29" handler="SocialAction" option="8" /> <!-- Emote: You have no idea what's going on. (/socialunaware) -->
 	<action id="30" handler="SocialAction" option="9" /> <!-- Emote: I'm waiting... (/socialwaiting) -->
 	<action id="31" handler="SocialAction" option="10" /> <!-- Emote: Have a good laugh. (/sociallaugh) -->
-	<action id="32" handler="ServitorSkillUse" option="4230" /> <!-- Toggle between Attack/Move modes. -->
+	<action id="32" handler="ServitorMode" option="3" /> <!-- Switch Mode -->
 	<action id="33" handler="SocialAction" option="11" /> <!-- Emote: Applaud. (/socialapplause) -->
 	<action id="34" handler="SocialAction" option="12" /> <!-- Emote: Serve them up your best dance moves. (/socialdance) -->
 	<action id="35" handler="SocialAction" option="13" /> <!-- Emote: Show grief. (/socialsad) -->

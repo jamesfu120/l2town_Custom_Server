@@ -1,510 +1,1044 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn zone="aden07_2519_01">
-		<territory minZ="-4384" maxZ="-4134">
-			<node x="173085" y="54423" />
-			<node x="175814" y="54454" />
-			<node x="175814" y="56345" />
-			<node x="173085" y="56314" />
-		</territory>
-		<npc id="20646" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Halingka -->
-		<npc id="20647" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Yintzu -->
-		<npc id="20648" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Paliote -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="t25_19_dg_001">
+		<npc id="20646" x="185680" y="47424" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="185451" y="48084" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="184978" y="48811" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="184594" y="49427" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="186873" y="48173" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="186645" y="48834" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="186172" y="49561" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="185788" y="50177" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="185744" y="49408" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="185440" y="49120" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="186112" y="48704" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="185840" y="48320" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
 	</spawn>
-	<spawn zone="aden07_2519_02">
-		<territory minZ="-4400" maxZ="-4200">
-			<node x="173076" y="60534" />
-			<node x="176466" y="60534" />
-			<node x="176466" y="63146" />
-			<node x="173076" y="63146" />
-		</territory>
-		<npc id="20649" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_002">
+		<npc id="20646" x="183168" y="50960" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="181472" y="52400" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="182000" y="51984" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="182640" y="51456" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="184095" y="52153" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="182399" y="53593" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="182927" y="53177" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="183567" y="52649" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="182544" y="52880" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="182480" y="52320" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="183200" y="52368" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="183200" y="51792" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
 	</spawn>
-	<spawn zone="aden07_2519_03">
-		<territory minZ="-4464" maxZ="-4114">
-			<node x="177966" y="61529" />
-			<node x="179177" y="61529" />
-			<node x="179170" y="61851" />
-			<node x="177958" y="61851" />
-		</territory>
-		<npc id="20650" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
+	<spawn name="t25_19_dg_003">
+		<npc id="20646" x="177584" y="54192" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="179696" y="53408" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="178336" y="53952" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="178976" y="53744" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="178088" y="55608" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="180200" y="54824" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="178840" y="55368" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="179480" y="55160" z="-3978" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="178502" y="55004" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="178512" y="54512" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="179289" y="54698" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="179344" y="54176" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
 	</spawn>
-	<spawn zone="aden07_2519_04">
-		<territory minZ="-4316" maxZ="-3966">
-			<node x="179199" y="61529" />
-			<node x="180662" y="61529" />
-			<node x="180654" y="61851" />
-			<node x="179191" y="61851" />
-		</territory>
-		<npc id="20650" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
+	<spawn name="t25_19_dg_004">
+		<npc id="20646" x="173344" y="54560" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="174048" y="54592" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="174816" y="54608" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="175568" y="54576" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="173290" y="56113" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="173994" y="56145" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="174762" y="56161" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="175514" y="56129" z="-4352" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="175025" y="55232" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20646" x="174752" y="55584" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Halingka -->
+		<npc id="20647" x="174133" y="55178" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Yintzu -->
+		<npc id="20648" x="173859" y="55530" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
 	</spawn>
-	<spawn zone="aden07_2519_05">
-		<territory minZ="-4000" maxZ="-3800">
-			<node x="181391" y="61094" />
-			<node x="182876" y="61094" />
-			<node x="182876" y="62824" />
-			<node x="181391" y="62824" />
-		</territory>
-		<npc id="20649" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_005">
+		<npc id="20648" x="190759" y="50110" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="190775" y="49348" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="190739" y="50817" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="191240" y="50487" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="191273" y="49673" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="192297" y="50109" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="192313" y="49347" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="192277" y="50815" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="191809" y="50486" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="191842" y="49671" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_06">
-		<territory minZ="-4000" maxZ="-3800">
-			<node x="178794" y="58523" />
-			<node x="182548" y="58523" />
-			<node x="182548" y="60512" />
-			<node x="178794" y="60512" />
-		</territory>
-		<npc id="20649" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_006">
+		<npc id="20648" x="189737" y="51789" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="189770" y="52411" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="189751" y="53015" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="190825" y="51823" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="190858" y="52444" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="190840" y="53048" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20649" x="190322" y="52046" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="190303" y="52771" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_07">
-		<territory minZ="-4000" maxZ="-3800">
-			<node x="177302" y="54231" />
-			<node x="179834" y="53277" />
-			<node x="180492" y="55004" />
-			<node x="177959" y="55916" />
-		</territory>
-		<npc id="20646" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Halingka -->
-		<npc id="20647" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Yintzu -->
-		<npc id="20648" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Paliote -->
+	<spawn name="t25_19_dg_007">
+		<npc id="20650" x="190326" y="53724" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="190325" y="54379" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="189737" y="53740" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="189735" y="54395" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_09">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="185731" y="47231" />
-			<node x="187304" y="48123" />
-			<node x="185979" y="50443" />
-			<node x="184333" y="49479" />
-		</territory>
-		<npc id="20646" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Halingka -->
-		<npc id="20647" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Yintzu -->
-		<npc id="20648" count="8" respawnDelay="82" respawnRandom="20" /> <!-- Paliote -->
+	<spawn name="t25_19_dg_008">
+		<npc id="20648" x="192327" y="51510" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="191616" y="51668" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="192084" y="51959" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="192584" y="52303" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="191718" y="52440" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="191682" y="52941" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="192338" y="52870" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_10">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="190561" y="49157" />
-			<node x="192558" y="49157" />
-			<node x="192558" y="51114" />
-			<node x="190561" y="51114" />
-		</territory>
-		<npc id="20649" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_009">
+		<npc id="20650" x="193120" y="52651" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="193187" y="51664" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="193238" y="53236" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="194277" y="52304" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="194120" y="51645" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="194222" y="53183" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="193600" y="52042" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="193789" y="52749" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_11">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="189489" y="51585" />
-			<node x="191107" y="51585" />
-			<node x="191107" y="53322" />
-			<node x="189489" y="53322" />
-		</territory>
-		<npc id="20649" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_010">
+		<npc id="20650" x="194211" y="53845" z="-4377" heading="-64" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="194210" y="54379" z="-4377" heading="-64" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="193674" y="53861" z="-4377" heading="-64" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="193673" y="54395" z="-4377" heading="-64" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_12">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="189437" y="53572" />
-			<node x="190635" y="53572" />
-			<node x="190635" y="54591" />
-			<node x="189437" y="54591" />
-		</territory>
-		<npc id="20649" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_011">
+		<npc id="20650" x="179300" y="58770" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="180077" y="58734" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="182188" y="58773" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="181373" y="58785" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="182083" y="60276" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="181268" y="60288" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="180059" y="60378" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="179243" y="60390" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="179749" y="59201" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="179730" y="59874" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="181684" y="59200" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="181666" y="59873" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="179055" y="59563" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="180369" y="59527" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="181008" y="59510" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="182321" y="59474" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_13">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="191420" y="51325" />
-			<node x="192758" y="51325" />
-			<node x="192758" y="53122" />
-			<node x="191420" y="53102" />
-		</territory>
-		<npc id="20649" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_012">
+		<npc id="20650" x="175945" y="60760" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="173453" y="60793" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="174248" y="60757" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="175286" y="60758" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="173417" y="62884" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="174367" y="62883" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="175961" y="62886" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="175302" y="62884" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="173902" y="61224" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="173935" y="62468" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="175578" y="61240" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="175577" y="62467" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="173450" y="61859" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20648" x="174401" y="61861" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Paliote -->
+		<npc id="20649" x="175131" y="61841" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Hamrut -->
+		<npc id="20650" x="176082" y="61844" z="-4377" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_14">
-		<territory minZ="-4384" maxZ="-4184">
-			<node x="192982" y="51448" />
-			<node x="194490" y="51448" />
-			<node x="194480" y="53401" />
-			<node x="192982" y="53391" />
-		</territory>
-		<npc id="20649" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Hamrut -->
-		<npc id="20650" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
-		<npc id="20651" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_013">
+		<npc id="20650" x="180497" y="61677" z="-4163" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="179838" y="61693" z="-4231" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="179197" y="61692" z="-4291" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="178630" y="61690" z="-4343" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_16">
-		<territory minZ="-4678" maxZ="-4378">
-			<node x="191851" y="54921" />
-			<node x="192155" y="54921" />
-			<node x="192158" y="56271" />
-			<node x="191855" y="56271" />
-		</territory>
-		<npc id="20650" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
+	<spawn name="t25_19_dg_014">
+		<npc id="20650" x="182744" y="61399" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="182034" y="61277" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="181531" y="61639" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="182224" y="61917" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="181652" y="62469" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="182724" y="62227" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="182429" y="62658" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_17">
-		<territory minZ="-4812" maxZ="-4512">
-			<node x="191856" y="56313" />
-			<node x="192160" y="56313" />
-			<node x="192152" y="57418" />
-			<node x="191848" y="57418" />
-		</territory>
-		<npc id="20650" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Kranrot -->
+	<spawn name="t25_19_dg_015">
+		<npc id="20650" x="184481" y="61016" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="183943" y="61430" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="184478" y="61982" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="183371" y="60927" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="184460" y="62707" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="183922" y="62273" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="183402" y="61857" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="183402" y="62618" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="183961" y="60738" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
 	</spawn>
-	<spawn zone="aden07_2519_18">
-		<territory minZ="-4816" maxZ="-4616">
-			<node x="191728" y="57997" />
-			<node x="192291" y="57997" />
-			<node x="192291" y="58480" />
-			<node x="191728" y="58480" />
-		</territory>
-		<npc id="20651" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Gamlin -->
+	<spawn name="t25_19_dg_016">
+		<npc id="20650" x="184449" y="57906" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="183894" y="57905" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="183305" y="57904" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="183580" y="58369" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="184219" y="58351" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="184482" y="58908" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="183927" y="58907" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="183338" y="58905" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="183613" y="59371" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="184252" y="59352" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="184429" y="59892" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="183874" y="59891" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="183285" y="59890" z="-4000" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_19">
-		<territory minZ="-4992" maxZ="-4792">
-			<node x="189974" y="60356" />
-			<node x="193914" y="60362" />
-			<node x="193917" y="62932" />
-			<node x="189918" y="62937" />
-		</territory>
-		<npc id="20652" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="9" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_017">
+		<npc id="20650" x="192014" y="55100" z="-4549" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="192013" y="55617" z="-4605" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="192012" y="56221" z="-4653" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="192010" y="56843" z="-4725" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20650" x="192026" y="57360" z="-4765" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_20">
-		<territory minZ="-4992" maxZ="-4792">
-			<node x="190005" y="58908" />
-			<node x="191192" y="58899" />
-			<node x="191187" y="59954" />
-			<node x="190036" y="59930" />
-		</territory>
-		<npc id="20652" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_018">
+		<npc id="20651" x="191840" y="58400" z="-4816" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20651" x="192011" y="58104" z="-4816" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20651" x="192184" y="58364" z="-4816" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
 	</spawn>
-	<spawn zone="aden07_2519_21">
-		<territory minZ="-4992" maxZ="-4792">
-			<node x="192881" y="58886" />
-			<node x="194017" y="58883" />
-			<node x="194010" y="59925" />
-			<node x="192881" y="59928" />
-		</territory>
-		<npc id="20652" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_019">
+		<npc id="20650" x="193773" y="62698" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="193045" y="62697" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="192318" y="62678" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="193772" y="60483" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="193044" y="60482" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="192316" y="60464" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="193332" y="62036" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="192376" y="62048" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="193348" y="61152" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="192392" y="61164" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="192844" y="61672" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="191527" y="62069" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="190571" y="62081" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="191543" y="61185" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="190587" y="61197" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="191039" y="61705" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="191575" y="62714" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="190848" y="62713" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="190120" y="62694" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="191574" y="60499" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="190846" y="60498" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="190119" y="60480" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="190190" y="61721" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="193690" y="61618" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
 	</spawn>
-	<spawn zone="aden07_2519_22">
-		<territory minZ="-5016" maxZ="-4816">
-			<node x="185517" y="62272" />
-			<node x="189701" y="62241" />
-			<node x="189694" y="62853" />
-			<node x="185510" y="62915" />
-		</territory>
-		<npc id="20652" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_020">
+		<npc id="20650" x="193107" y="59772" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="193850" y="59736" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="193089" y="59269" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="193831" y="59233" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_23">
-		<territory minZ="-5012" maxZ="-4812">
-			<node x="186840" y="59639" />
-			<node x="188168" y="59639" />
-			<node x="188168" y="61951" />
-			<node x="186840" y="61951" />
-		</territory>
-		<npc id="20652" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="4" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_021">
+		<npc id="20650" x="190218" y="59753" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
+		<npc id="20651" x="190960" y="59717" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20654" x="190199" y="59250" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20650" x="190942" y="59214" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Kranrot -->
 	</spawn>
-	<spawn zone="aden07_2519_24">
-		<territory minZ="-6156" maxZ="-5956">
-			<node x="192121" y="60386" />
-			<node x="193883" y="60386" />
-			<node x="193883" y="62929" />
-			<node x="192121" y="62929" />
-		</territory>
-		<npc id="20652" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_022">
+		<npc id="20652" x="189280" y="62400" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="188863" y="62692" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="188258" y="62416" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="187841" y="62708" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="187340" y="62380" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="186924" y="62672" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="186216" y="62431" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="185799" y="62724" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_25">
-		<territory minZ="-6144" maxZ="-5944">
-			<node x="190079" y="60935" />
-			<node x="191756" y="60935" />
-			<node x="191756" y="62360" />
-			<node x="190079" y="62360" />
-		</territory>
-		<npc id="20652" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_023">
+		<npc id="20656" x="187511" y="60199" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="187942" y="59817" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="187095" y="60578" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187146" y="59834" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="187492" y="60976" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="187923" y="60594" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="187076" y="61355" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187578" y="61753" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="188009" y="61371" z="-4992" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_26">
-		<territory minZ="-6136" maxZ="-5936">
-			<node x="188553" y="60853" />
-			<node x="189707" y="60867" />
-			<node x="189720" y="62391" />
-			<node x="188565" y="62376" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="3" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_024">
+		<npc id="20651" x="185792" y="55008" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="186568" y="54989" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187329" y="54972" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="188106" y="54953" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="185842" y="57514" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="186619" y="57495" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187380" y="57478" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="188157" y="57459" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="185773" y="55681" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="185737" y="56561" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="188245" y="55783" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="188209" y="56664" z="-4576" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_27">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="186850" y="59675" />
-			<node x="188172" y="59675" />
-			<node x="188172" y="63020" />
-			<node x="186850" y="63020" />
-		</territory>
-		<npc id="20655" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_025">
+		<npc id="20651" x="185619" y="61197" z="-4160" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="186370" y="61177" z="-4160" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="185608" y="61721" z="-4160" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="186358" y="61700" z="-4160" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_28">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="182322" y="59680" />
-			<node x="186515" y="59680" />
-			<node x="186515" y="60255" />
-			<node x="182322" y="60255" />
-		</territory>
-		<npc id="20655" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="5" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_026">
+		<npc id="20656" x="192320" y="60672" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="193008" y="60686" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="193696" y="60702" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="192320" y="61584" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="193008" y="61598" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="193696" y="61614" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="192320" y="62624" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="193008" y="62638" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="193696" y="62654" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="192712" y="61098" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="193356" y="61106" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="192728" y="62138" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="193372" y="62146" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_29">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="185115" y="58461" />
-			<node x="185978" y="58475" />
-			<node x="185978" y="59394" />
-			<node x="185115" y="59394" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_027">
+		<npc id="20651" x="190320" y="61200" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="190928" y="61216" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="191576" y="61232" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="190336" y="62188" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20651" x="190944" y="62204" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="191592" y="62220" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="190548" y="61712" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="191344" y="61728" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_30">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="183961" y="58463" />
-			<node x="184824" y="58477" />
-			<node x="184824" y="59396" />
-			<node x="183961" y="59396" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_028">
+		<npc id="20654" x="189453" y="61046" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20651" x="188766" y="61075" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="189140" y="61423" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="189541" y="61855" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20657" x="188719" y="61865" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20657" x="189121" y="62298" z="-6096" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
 	</spawn>
-	<spawn zone="aden07_2519_31">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="182822" y="58465" />
-			<node x="183684" y="58479" />
-			<node x="183684" y="59398" />
-			<node x="182822" y="59398" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_029">
+		<npc id="20657" x="187980" y="59884" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="187540" y="59868" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="187016" y="59848" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187996" y="61296" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20657" x="187556" y="61280" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="187032" y="61260" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="187988" y="62632" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187548" y="62616" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20657" x="187024" y="62596" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="187172" y="60568" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="187816" y="60584" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187188" y="61948" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20657" x="187832" y="61964" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
 	</spawn>
-	<spawn zone="aden07_2519_32">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="182161" y="60538" />
-			<node x="183024" y="60552" />
-			<node x="183024" y="61471" />
-			<node x="182161" y="61471" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_030">
+		<npc id="20651" x="193484" y="59596" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="192460" y="59556" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="191360" y="59552" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="190360" y="59560" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="193500" y="62292" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="192476" y="62252" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="191376" y="62248" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="190376" y="62256" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="193516" y="61004" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="192492" y="60964" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="191392" y="60960" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="190392" y="60968" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="190920" y="60284" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="190908" y="61780" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="191980" y="60300" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20652" x="191968" y="61796" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="192960" y="60316" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="192948" y="61812" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_33">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="183474" y="60540" />
-			<node x="184336" y="60554" />
-			<node x="184336" y="61473" />
-			<node x="183474" y="61473" />
-		</territory>
-		<npc id="20655" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_031">
+		<npc id="20651" x="188312" y="54888" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="186636" y="54872" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="185788" y="54904" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="187540" y="54868" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="188312" y="57580" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="186636" y="57564" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="185788" y="57596" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187540" y="57560" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="185488" y="55568" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="185456" y="56384" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="185432" y="57124" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="188432" y="55564" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="188400" y="56380" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="188376" y="57120" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="186272" y="55472" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20651" x="187552" y="55476" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Gamlin -->
+		<npc id="20652" x="186264" y="57072" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="187544" y="57076" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="186912" y="56256" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="186112" y="56272" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20656" x="187904" y="56272" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_34">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="184640" y="60542" />
-			<node x="185502" y="60556" />
-			<node x="185502" y="61475" />
-			<node x="184640" y="61475" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_032">
+		<npc id="20652" x="193040" y="56272" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20654" x="192176" y="55344" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="191376" y="56304" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="192048" y="57072" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20652" x="192496" y="56544" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="191980" y="55844" z="-7616" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_35">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="185763" y="60544" />
-			<node x="186625" y="60558" />
-			<node x="186625" y="61476" />
-			<node x="185763" y="61476" />
-		</territory>
-		<npc id="20655" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="1" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="2" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_033">
+		<npc id="20652" x="186352" y="59772" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="185964" y="60176" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="185492" y="59784" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="185128" y="60180" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="184696" y="59772" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="184308" y="60176" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="183836" y="59784" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="183472" y="60180" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20652" x="183016" y="59776" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Leogul -->
+		<npc id="20656" x="182652" y="60172" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
 	</spawn>
-	<spawn zone="aden07_2519_36">
-		<territory minZ="-7280" maxZ="-7080">
-			<node x="189936" y="59136" />
-			<node x="194032" y="59204" />
-			<node x="194024" y="62400" />
-			<node x="189948" y="62408" />
-		</territory>
-		<npc id="20655" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="11" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_034">
+		<npc id="20654" x="185756" y="58692" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="185740" y="59172" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="185308" y="58676" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="185292" y="59156" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_38">
-		<territory minZ="-7271" maxZ="-7071">
-			<node x="185849" y="54574" />
-			<node x="188339" y="54519" />
-			<node x="188847" y="55458" />
-			<node x="188857" y="57304" />
-			<node x="188259" y="58020" />
-			<node x="185686" y="58048" />
-			<node x="185124" y="57580" />
-			<node x="185112" y="55208" />
-		</territory>
-		<npc id="20655" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Shooter -->
-		<npc id="20657" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Mage -->
-		<npc id="20658" count="11" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Elder -->
+	<spawn name="t25_19_dg_035">
+		<npc id="20654" x="186452" y="60764" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="186436" y="61244" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="186004" y="60748" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="185988" y="61228" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_39">
-		<territory minZ="-4602" maxZ="-4402">
-			<node x="185425" y="54721" />
-			<node x="188262" y="54655" />
-			<node x="188321" y="57871" />
-			<node x="185415" y="57861" />
-		</territory>
-		<npc id="20652" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="10" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_036">
+		<npc id="20654" x="185316" y="60780" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="185300" y="61260" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="184868" y="60764" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="184852" y="61244" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_40">
-		<territory minZ="-4025" maxZ="-3825">
-			<node x="183157" y="60374" />
-			<node x="184598" y="60383" />
-			<node x="184596" y="62754" />
-			<node x="183177" y="62793" />
-		</territory>
-		<npc id="20652" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_037">
+		<npc id="20654" x="184636" y="58676" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="184620" y="59156" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="184188" y="58660" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="184172" y="59140" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_41">
-		<territory minZ="-4026" maxZ="-3826">
-			<node x="183165" y="57680" />
-			<node x="184594" y="57663" />
-			<node x="184570" y="60104" />
-			<node x="183150" y="60163" />
-		</territory>
-		<npc id="20652" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Leogul -->
-		<npc id="20654" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Soldier -->
-		<npc id="20656" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
-		<npc id="20656" count="6" respawnDelay="82" respawnRandom="20" /> <!-- Lesser Giant Scout -->
+	<spawn name="t25_19_dg_038">
+		<npc id="20654" x="183420" y="58612" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="183404" y="59092" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="182972" y="58596" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="182956" y="59076" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_p23">
-		<territory minZ="-5012" maxZ="-4812">
-			<node x="186840" y="59639" />
-			<node x="188168" y="59639" />
-			<node x="188168" y="61951" />
-			<node x="186840" y="61951" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="t25_19_dg_039">
+		<npc id="20654" x="184196" y="60728" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="184180" y="61208" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="183748" y="60712" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="183732" y="61192" z="-7236" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_p24">
-		<territory minZ="-6156" maxZ="-5956">
-			<node x="192121" y="60386" />
-			<node x="193883" y="60386" />
-			<node x="193883" y="62929" />
-			<node x="192121" y="62929" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="t25_19_dg_040">
+		<npc id="20654" x="182848" y="60752" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Soldier -->
+		<npc id="20656" x="182832" y="61232" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Scout -->
+		<npc id="20657" x="182400" y="60736" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Mage -->
+		<npc id="20658" x="182384" y="61216" z="-7232" heading="0" respawnTime="240sec" respawnRandom="180sec" /> <!-- Lesser Giant Elder -->
 	</spawn>
-	<spawn zone="aden07_2519_p27">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="186850" y="59675" />
-			<node x="188172" y="59675" />
-			<node x="188172" y="63020" />
-			<node x="186850" y="63020" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_001">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="185280" y="48256" z="-4352" heading="0" chance="50" />
+				<location x="186032" y="48400" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="185616" y="49176" z="-4377" heading="0" chance="50" />
+				<location x="186178" y="49653" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p28">
-		<territory minZ="-7276" maxZ="-7076">
-			<node x="182322" y="59680" />
-			<node x="186515" y="59680" />
-			<node x="186515" y="60255" />
-			<node x="182322" y="60255" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_002">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="182685" y="52767" z="-4352" heading="0" chance="50" />
+				<location x="181676" y="52544" z="-4352" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="182735" y="51587" z="-4352" heading="0" chance="50" />
+				<location x="183759" y="52440" z="-4352" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p36">
-		<territory minZ="-7280" maxZ="-7080">
-			<node x="189936" y="59136" />
-			<node x="194032" y="59204" />
-			<node x="194024" y="62400" />
-			<node x="189948" y="62408" />
-		</territory>
-		<npc id="20771" count="3" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_003">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="178996" y="53907" z="-3978" heading="0" chance="50" />
+				<location x="178536" y="54971" z="-3978" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="179695" y="55082" z="-3978" heading="0" chance="50" />
+				<location x="177732" y="54355" z="-3978" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p38">
-		<territory minZ="-7271" maxZ="-7071">
-			<node x="185849" y="54574" />
-			<node x="188339" y="54519" />
-			<node x="188847" y="55458" />
-			<node x="188857" y="57304" />
-			<node x="188259" y="58020" />
-			<node x="185686" y="58048" />
-			<node x="185124" y="57580" />
-			<node x="185112" y="55208" />
-		</territory>
-		<npc id="20771" count="3" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_004">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="173509" y="56058" z="-4352" heading="0" chance="50" />
+				<location x="174823" y="55015" z="-4352" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="175078" y="56056" z="-4352" heading="0" chance="50" />
+				<location x="173438" y="54826" z="-4352" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p39">
-		<territory minZ="-4602" maxZ="-4402">
-			<node x="185425" y="54721" />
-			<node x="188262" y="54655" />
-			<node x="188321" y="57871" />
-			<node x="185415" y="57861" />
-		</territory>
-		<npc id="20771" count="3" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_005">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="192160" y="49552" z="-4377" heading="0" chance="50" />
+				<location x="192096" y="50528" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="191135" y="49608" z="-4377" heading="0" chance="50" />
+				<location x="191151" y="50504" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p40">
-		<territory minZ="-4025" maxZ="-3825">
-			<node x="183157" y="60374" />
-			<node x="184598" y="60383" />
-			<node x="184596" y="62754" />
-			<node x="183177" y="62793" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_006">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="189957" y="51952" z="-4377" heading="0" chance="30" />
+				<location x="190696" y="51946" z="-4377" heading="0" chance="40" />
+				<location x="189973" y="52443" z="-4377" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="190712" y="52436" z="-4377" heading="0" chance="20" />
+				<location x="189973" y="52917" z="-4377" heading="0" chance="40" />
+				<location x="190712" y="52911" z="-4377" heading="0" chance="40" />
+			</locations>
+		</npc>
 	</spawn>
-	<spawn zone="aden07_2519_p41">
-		<territory minZ="-4026" maxZ="-3826">
-			<node x="183165" y="57680" />
-			<node x="184594" y="57663" />
-			<node x="184570" y="60104" />
-			<node x="183150" y="60163" />
-		</territory>
-		<npc id="20771" count="1" respawnDelay="150" respawnRandom="50" /> <!-- Barif -->
+	<spawn name="party_t25_19_dg_007">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="189854" y="54230" z="-4377" heading="0" chance="50" />
+				<location x="190231" y="53885" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_008">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="192400" y="52624" z="-4384" heading="0" chance="20" />
+				<location x="191792" y="52592" z="-4384" heading="0" chance="30" />
+				<location x="191808" y="51984" z="-4384" heading="0" chance="20" />
+				<location x="192416" y="51984" z="-4384" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_009">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="193959" y="51944" z="-4377" heading="0" chance="50" />
+				<location x="193375" y="52200" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="194015" y="52640" z="-4377" heading="0" chance="50" />
+				<location x="193431" y="52896" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_010">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="193788" y="54311" z="-4377" heading="0" chance="50" />
+				<location x="194044" y="53927" z="-4377" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_011">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="182100" y="58976" z="-4000" heading="0" chance="20" />
+				<location x="181259" y="59023" z="-4000" heading="0" chance="30" />
+				<location x="182132" y="59992" z="-4000" heading="0" chance="20" />
+				<location x="179360" y="60096" z="-4000" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="180296" y="60048" z="-4000" heading="0" chance="20" />
+				<location x="179344" y="59000" z="-4000" heading="0" chance="30" />
+				<location x="180280" y="58953" z="-4000" heading="0" chance="20" />
+				<location x="181227" y="60071" z="-4000" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_012">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="176031" y="61262" z="-4377" heading="0" chance="20" />
+				<location x="175257" y="61278" z="-4377" heading="0" chance="30" />
+				<location x="176016" y="62353" z="-4377" heading="0" chance="20" />
+				<location x="175241" y="62369" z="-4377" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="174403" y="61278" z="-4377" heading="0" chance="20" />
+				<location x="173629" y="61294" z="-4377" heading="0" chance="30" />
+				<location x="174388" y="62369" z="-4377" heading="0" chance="20" />
+				<location x="173613" y="62385" z="-4377" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_014">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="182412" y="61418" z="-4000" heading="0" chance="30" />
+				<location x="181726" y="61889" z="-4000" heading="0" chance="50" />
+				<location x="182368" y="62341" z="-4000" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_015">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="183632" y="62224" z="-4000" heading="0" chance="30" />
+				<location x="184198" y="61633" z="-4000" heading="0" chance="50" />
+				<location x="183608" y="60945" z="-4000" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_016">
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="184263" y="58001" z="-4000" heading="0" chance="30" />
+				<location x="183510" y="58003" z="-4000" heading="0" chance="50" />
+				<location x="184222" y="58785" z="-4000" heading="0" chance="20" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="900sec" respawnRandom="300sec"> <!-- Barif -->
+			<locations>
+				<location x="183470" y="58787" z="-4000" heading="0" chance="30" />
+				<location x="184195" y="59726" z="-4000" heading="0" chance="50" />
+				<location x="183443" y="59728" z="-4000" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_019">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="193344" y="61920" z="-4992" heading="0" chance="50" />
+				<location x="192528" y="61328" z="-4992" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="191600" y="61872" z="-4992" heading="0" chance="50" />
+				<location x="190800" y="61424" z="-4992" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_020">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="193725" y="59220" z="-4992" heading="0" chance="50" />
+				<location x="193244" y="59665" z="-4992" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_021">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="190825" y="59295" z="-4992" heading="0" chance="50" />
+				<location x="190344" y="59740" z="-4992" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_022">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="186016" y="62575" z="-4992" heading="0" chance="40" />
+				<location x="186783" y="62563" z="-4992" heading="0" chance="30" />
+				<location x="187578" y="62579" z="-4992" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="188457" y="62539" z="-4992" heading="0" chance="40" />
+				<location x="189208" y="62567" z="-4992" heading="0" chance="60" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_023">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="187233" y="61601" z="-4992" heading="0" chance="40" />
+				<location x="187833" y="61318" z="-4992" heading="0" chance="30" />
+				<location x="187237" y="60822" z="-4992" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="187823" y="60396" z="-4992" heading="0" chance="40" />
+				<location x="187183" y="59942" z="-4992" heading="0" chance="60" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_024">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185842" y="57514" z="-4576" heading="0" chance="50" />
+				<location x="185920" y="55184" z="-4576" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="186816" y="55040" z="-4576" heading="0" chance="50" />
+				<location x="187856" y="55168" z="-4576" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="187904" y="56288" z="-4576" heading="0" chance="50" />
+				<location x="187840" y="57360" z="-4576" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" x="186848" y="57360" z="-4576" heading="0" respawnTime="480sec" respawnRandom="180sec" /> <!-- Barif -->
+	</spawn>
+	<spawn name="party_t25_19_dg_025">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185824" y="61580" z="-4160" heading="0" chance="50" />
+				<location x="186315" y="61331" z="-4160" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_026">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="193472" y="62380" z="-6112" heading="0" chance="20" />
+				<location x="192496" y="62480" z="-6112" heading="0" chance="20" />
+				<location x="193488" y="61916" z="-6112" heading="0" chance="20" />
+				<location x="192512" y="62016" z="-6112" heading="0" chance="20" />
+				<location x="193448" y="61464" z="-6112" heading="0" chance="20" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="192472" y="61564" z="-6112" heading="0" chance="20" />
+				<location x="193456" y="61032" z="-6112" heading="0" chance="20" />
+				<location x="192480" y="61132" z="-6112" heading="0" chance="20" />
+				<location x="193446" y="62492" z="-6112" heading="0" chance="20" />
+				<location x="192470" y="62592" z="-6112" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_029">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="187200" y="60048" z="-7248" heading="0" chance="20" />
+				<location x="187824" y="60272" z="-7248" heading="0" chance="20" />
+				<location x="187776" y="61136" z="-7248" heading="0" chance="20" />
+				<location x="187104" y="61056" z="-7248" heading="0" chance="20" />
+				<location x="187072" y="61792" z="-7248" heading="0" chance="20" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="187632" y="61856" z="-7248" heading="0" chance="20" />
+				<location x="187072" y="62288" z="-7248" heading="0" chance="20" />
+				<location x="187568" y="62256" z="-7248" heading="0" chance="20" />
+				<location x="187808" y="62608" z="-7248" heading="0" chance="20" />
+				<location x="187072" y="62640" z="-7248" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_030">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="193440" y="59632" z="-7248" heading="0" chance="30" />
+				<location x="192704" y="59584" z="-7248" heading="0" chance="20" />
+				<location x="191792" y="59648" z="-7248" heading="0" chance="20" />
+				<location x="190656" y="59664" z="-7248" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="190544" y="60336" z="-7248" heading="0" chance="30" />
+				<location x="191440" y="60384" z="-7248" heading="0" chance="20" />
+				<location x="192544" y="60448" z="-7248" heading="0" chance="20" />
+				<location x="193280" y="60928" z="-7248" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="193232" y="61888" z="-7248" heading="0" chance="30" />
+				<location x="192356" y="61944" z="-7248" heading="0" chance="20" />
+				<location x="192160" y="61376" z="-7248" heading="0" chance="20" />
+				<location x="190464" y="61072" z="-7248" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="190992" y="61232" z="-7248" heading="0" chance="30" />
+				<location x="190448" y="61984" z="-7248" heading="0" chance="20" />
+				<location x="191120" y="62080" z="-7248" heading="0" chance="20" />
+				<location x="191712" y="61904" z="-7248" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_031">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185432" y="57124" z="-7232" heading="0" chance="30" />
+				<location x="188400" y="56380" z="-7232" heading="0" chance="30" />
+				<location x="187552" y="55476" z="-7232" heading="0" chance="40" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="188434" y="57158" z="-7232" heading="0" chance="30" />
+				<location x="187405" y="57678" z="-7232" heading="0" chance="30" />
+				<location x="186350" y="57631" z="-7232" heading="0" chance="40" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185757" y="56838" z="-7232" heading="0" chance="40" />
+				<location x="185673" y="55982" z="-7232" heading="0" chance="30" />
+				<location x="186235" y="55121" z="-7232" heading="0" chance="30" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="186870" y="56251" z="-7232" heading="0" chance="40" />
+				<location x="186240" y="56288" z="-7248" heading="0" chance="30" />
+				<location x="187648" y="56288" z="-7248" heading="0" chance="30" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_032">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="192008" y="57156" z="-7632" heading="0" chance="50" />
+				<location x="191348" y="56360" z="-7632" heading="0" chance="50" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="192028" y="55628" z="-7632" heading="0" chance="50" />
+				<location x="192780" y="56420" z="-7632" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_033">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="186264" y="59960" z="-7248" heading="0" chance="30" />
+				<location x="185768" y="59956" z="-7248" heading="0" chance="50" />
+				<location x="185160" y="59948" z="-7248" heading="0" chance="20" />
+			</locations>
+		</npc>
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="184664" y="59944" z="-7248" heading="0" chance="30" />
+				<location x="183824" y="59956" z="-7248" heading="0" chance="50" />
+				<location x="183328" y="59952" z="-7248" heading="0" chance="20" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_034">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185757" y="58713" z="-7248" heading="0" chance="50" />
+				<location x="185438" y="59084" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_035">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="186386" y="60782" z="-7248" heading="0" chance="50" />
+				<location x="186067" y="61154" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_036">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="185186" y="60826" z="-7248" heading="0" chance="50" />
+				<location x="184926" y="61177" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_037">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="184530" y="58788" z="-7248" heading="0" chance="50" />
+				<location x="184211" y="59159" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_038">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="183402" y="58804" z="-7248" heading="0" chance="50" />
+				<location x="183082" y="59175" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_039">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="184065" y="60770" z="-7248" heading="0" chance="50" />
+				<location x="183746" y="61141" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="party_t25_19_dg_040">
+		<npc id="20771" count="1" respawnTime="480sec" respawnRandom="180sec"> <!-- Barif -->
+			<locations>
+				<location x="182747" y="60794" z="-7248" heading="0" chance="50" />
+				<location x="182427" y="61165" z="-7248" heading="0" chance="50" />
+			</locations>
+		</npc>
+	</spawn>
+	<spawn name="t_2519_dg_1">
+		<territories>
+			<territory name="t_2519_dg_1" minZ="-6136" maxZ="-5936">
+				<node x="188553" y="60853" />
+				<node x="189707" y="60867" />
+				<node x="189720" y="62391" />
+				<node x="188565" y="62376" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_2">
+		<territories>
+			<territory name="t_2519_dg_2" minZ="-7276" maxZ="-7076">
+				<node x="186850" y="59675" />
+				<node x="188172" y="59675" />
+				<node x="188172" y="63020" />
+				<node x="186850" y="63020" />
+			</territory>
+		</territories>
+		<npc id="20655" count="6" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_3">
+		<territories>
+			<territory name="t_2519_dg_3" minZ="-7276" maxZ="-7076">
+				<node x="182322" y="59680" />
+				<node x="186515" y="59680" />
+				<node x="186515" y="60255" />
+				<node x="182322" y="60255" />
+			</territory>
+		</territories>
+		<npc id="20655" count="5" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_4">
+		<territories>
+			<territory name="t_2519_dg_4" minZ="-7276" maxZ="-7076">
+				<node x="185115" y="58461" />
+				<node x="185978" y="58475" />
+				<node x="185978" y="59394" />
+				<node x="185115" y="59394" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_5">
+		<territories>
+			<territory name="t_2519_dg_5" minZ="-7276" maxZ="-7076">
+				<node x="183961" y="58463" />
+				<node x="184824" y="58477" />
+				<node x="184824" y="59396" />
+				<node x="183961" y="59396" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_6">
+		<territories>
+			<territory name="t_2519_dg_6" minZ="-7276" maxZ="-7076">
+				<node x="182822" y="58465" />
+				<node x="183684" y="58479" />
+				<node x="183684" y="59398" />
+				<node x="182822" y="59398" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_7">
+		<territories>
+			<territory name="t_2519_dg_7" minZ="-7276" maxZ="-7076">
+				<node x="182161" y="60538" />
+				<node x="183024" y="60552" />
+				<node x="183024" y="61471" />
+				<node x="182161" y="61471" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_8">
+		<territories>
+			<territory name="t_2519_dg_8" minZ="-7276" maxZ="-7076">
+				<node x="183474" y="60540" />
+				<node x="184336" y="60554" />
+				<node x="184336" y="61473" />
+				<node x="183474" y="61473" />
+			</territory>
+		</territories>
+		<npc id="20655" count="1" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_9">
+		<territories>
+			<territory name="t_2519_dg_9" minZ="-7276" maxZ="-7076">
+				<node x="184640" y="60542" />
+				<node x="185502" y="60556" />
+				<node x="185502" y="61475" />
+				<node x="184640" y="61475" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_10">
+		<territories>
+			<territory name="t_2519_dg_10" minZ="-7276" maxZ="-7076">
+				<node x="185763" y="60544" />
+				<node x="186625" y="60558" />
+				<node x="186625" y="61476" />
+				<node x="185763" y="61476" />
+			</territory>
+		</territories>
+		<npc id="20655" count="2" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_11">
+		<territories>
+			<territory name="t_2519_dg_11" minZ="-7280" maxZ="-7080">
+				<node x="189936" y="59136" />
+				<node x="194032" y="59204" />
+				<node x="194024" y="62400" />
+				<node x="189948" y="62408" />
+			</territory>
+		</territories>
+		<npc id="20655" count="10" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
+	</spawn>
+	<spawn name="t_2519_dg_12">
+		<territories>
+			<territory name="t_2519_dg_12" minZ="-7271" maxZ="-7071">
+				<node x="185849" y="54574" />
+				<node x="188339" y="54519" />
+				<node x="188847" y="55458" />
+				<node x="188857" y="57304" />
+				<node x="188259" y="58020" />
+				<node x="185686" y="58048" />
+				<node x="185124" y="57580" />
+				<node x="185112" y="55208" />
+			</territory>
+		</territories>
+		<npc id="20655" count="10" respawnTime="82sec" respawnRandom="20sec" /> <!-- Lesser Giant Shooter -->
 	</spawn>
 </list>

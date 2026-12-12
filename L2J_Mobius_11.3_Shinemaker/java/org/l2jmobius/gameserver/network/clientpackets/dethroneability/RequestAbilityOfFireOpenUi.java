@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethroneability.ExAbilityFireOpenUI;
 
 /**
+ * This packet is sent by the client to request opening the Ability of Fire user interface.<br>
+ * It allows the player to interact with the specific UI for this ability.
  * @author CostyKiller
  */
 public class RequestAbilityOfFireOpenUi extends ClientPacket

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * The Finest Ingredients - Part 1.
+ */
 public class Q00624_TheFinestIngredientsPart1 extends Quest
 {
 	// Monsters
@@ -63,7 +66,7 @@ public class Q00624_TheFinestIngredientsPart1 extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31521-02.htm"))
+		if (event.equals("31521-02.htm") && st.isCreated() && (player.getLevel() >= 73))
 		{
 			st.startQuest();
 		}

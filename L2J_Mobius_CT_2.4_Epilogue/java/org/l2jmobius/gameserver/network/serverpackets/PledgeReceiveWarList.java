@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of active clan wars.<br>
+ * It allows the client to display information about ongoing {@code ClanWar} instances.
  * @author -Wooden-
  */
 public class PledgeReceiveWarList extends ServerPacket
@@ -30,6 +32,13 @@ public class PledgeReceiveWarList extends ServerPacket
 	private final Clan _clan;
 	private final int _tab;
 	
+	/**
+	 * Creates a packet to send the war list to a client.<br>
+	 * This method initializes the data for a specific {@code Clan}.<br>
+	 * It uses the provided tab index to organize the display.
+	 * @param clan The {@code Clan} object containing the war information.
+	 * @param tab The integer value representing the current UI tab.
+	 */
 	public PledgeReceiveWarList(Clan clan, int tab)
 	{
 		_clan = clan;
@@ -42,7 +51,14 @@ public class PledgeReceiveWarList extends ServerPacket
 		ServerPackets.PLEDGE_RECEIVE_WAR_LIST.writeId(this, buffer);
 		buffer.writeInt(_tab); // type : 0 = Declared, 1 = Under Attack
 		buffer.writeInt(0); // page
-		buffer.writeInt(_tab == 0 ? _clan.getWarList().size() : _clan.getAttackerList().size());
+		if (_tab == 0)
+		{
+			buffer.writeInt(_clan.getWarList().size());
+		}
+		else
+		{
+			buffer.writeInt(_clan.getAttackerList().size());
+		}
 		for (Integer i : _tab == 0 ? _clan.getWarList() : _clan.getAttackerList())
 		{
 			final Clan clan = ClanTable.getInstance().getClan(i);

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV2.ExPledgeItemList;
 
 /**
+ * This packet is sent by the client to request an expanded pledge item list.<br>
+ * It allows the player to view more items associated with their {@code Pledge}.
  * @author Mobius
  */
 public class RequestExPledgeItemList extends ClientPacket

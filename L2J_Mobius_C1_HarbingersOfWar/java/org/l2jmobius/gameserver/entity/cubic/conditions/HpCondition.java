@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.instance.Cubic;
 
 /**
- * Validates target HP percentage against a configured threshold.
+ * This class handles conditions related to the {@code hp} of a {@link org.l2jmobius.gameserver.entity.actor.Creature}.<br>
+ * It allows for checking and evaluating health-based requirements within the {@code Cubic} system.
  * @author UnAfraid
  */
 public class HpCondition implements ICubicCondition
@@ -29,12 +30,27 @@ public class HpCondition implements ICubicCondition
 	private final HpConditionType _type;
 	private final int _hpPercent;
 	
+	/**
+	 * Creates a new {@code HpCondition} instance.<br>
+	 * This constructor sets the required health type and percentage threshold.
+	 * @param type The {@code HpConditionType} to use for this condition.
+	 * @param hpPercent The integer value representing the health percentage.
+	 */
 	public HpCondition(HpConditionType type, int hpPercent)
 	{
 		_type = type;
 		_hpPercent = hpPercent;
 	}
 	
+	/**
+	 * Checks if the target meets a specific health percentage requirement.<br>
+	 * This method evaluates whether the current HP of a {@code Creature} or door is greater than or less than a defined value.<br>
+	 * It returns {@code false} if the target is not a valid entity.
+	 * @param cubic The {@code Cubic} object being processed.
+	 * @param owner The {@code Creature} that owns the condition.
+	 * @param target The {@code WorldObject} to check against the health requirement.
+	 * @return {@code true} if the health condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean test(Cubic cubic, Creature owner, WorldObject target)
 	{

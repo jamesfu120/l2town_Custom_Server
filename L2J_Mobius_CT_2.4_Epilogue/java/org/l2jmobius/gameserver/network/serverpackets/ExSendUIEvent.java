@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to send UI events from the server to the client.<br>
+ * It allows the game server to trigger specific interface actions or updates for a {@code Player}.
+ */
 public class ExSendUIEvent extends ServerPacket
 {
 	private final int _objectId;
@@ -34,6 +38,16 @@ public class ExSendUIEvent extends ServerPacket
 	private final int _endTime;
 	private final String _text;
 	
+	/**
+	 * Creates a new UI event for a specific player.<br>
+	 * This constructor handles the conversion of time values into minutes and seconds.
+	 * @param player The {@code Player} who will receive the event.
+	 * @param hide Set to {@code true} if the UI should be hidden.
+	 * @param countUp Set to {@code true} if the timer counts upwards.
+	 * @param startTime The starting time in seconds.
+	 * @param endTime The ending time in seconds.
+	 * @param text The display text for the UI event.
+	 */
 	public ExSendUIEvent(Player player, boolean hide, boolean countUp, int startTime, int endTime, String text)
 	{
 		_objectId = player.getObjectId();

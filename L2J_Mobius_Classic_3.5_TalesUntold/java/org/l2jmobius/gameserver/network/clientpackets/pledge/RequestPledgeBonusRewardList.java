@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgebonus.ExPledgeBonusList;
 
 /**
+ * This packet is sent by the client to request a list of available pledge bonus rewards.<br>
+ * It allows the game client to retrieve and display the correct reward options for the player.
  * @author UnAfraid
  */
 public class RequestPledgeBonusRewardList extends ClientPacket

@@ -26,6 +26,7 @@ import java.util.List;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.xml.HennaPatternPotentialData;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.henna.Henna;
 import org.l2jmobius.gameserver.entity.item.henna.HennaPoten;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -34,6 +35,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of {@code Henna} items to the client.<br>
+ * It is used to display available henna patterns and their potentials.
  * @author Index, Serenitty
  */
 public class NewHennaList extends ServerPacket
@@ -46,13 +49,21 @@ public class NewHennaList extends ServerPacket
 	private final int _sendType;
 	private List<ItemHolder> _resetData = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code NewHennaList} packet for a specific player.<br>
+	 * This constructor initializes the packet with the player's current henna data.<br>
+	 * It sets values like daily steps, counts, and available slots.
+	 * @param player The {@code Player} object providing the henna data.
+	 * @param sendType The type of message being sent to the client.
+	 */
 	public NewHennaList(Player player, int sendType)
 	{
-		_dailyStep = player.getDyePotentialDailyStep();
-		_dailyCount = player.getDyePotentialDailyCount();
-		_hennaId = player.getHennaPotenList();
-		_availableSlots = player.getAvailableHennaSlots();
-		_resetCount = player.getDyePotentialDailyEnchantReset();
+		final HennaList hennas = player.getHennaList();
+		_dailyStep = hennas.getDyePotentialDailyStep();
+		_dailyCount = hennas.getDyePotentialDailyCount();
+		_hennaId = hennas.getPotenList();
+		_availableSlots = hennas.getAvailableSlots();
+		_resetCount = hennas.getDyePotentialDailyEnchantReset();
 		_resetData = HennaPatternPotentialData.getInstance().getEnchantReset();
 		_sendType = sendType;
 	}

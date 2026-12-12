@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.npc.trap;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
 
 /**
- * Trap unsummon task.
+ * Handles the logic for unsummoning a {@code Trap} entity.<br>
+ * This task is executed to remove the trap from the game world.
  * @author Zoey76
  */
 public class TrapUnsummonTask implements Runnable
 {
 	private final Trap _trap;
 	
+	/**
+	 * Creates a new task to unsummon a specific trap.<br>
+	 * This constructor initializes the task with the provided {@code Trap} object.
+	 * @param trap The {@code Trap} instance to be processed by this task.
+	 */
 	public TrapUnsummonTask(Trap trap)
 	{
 		_trap = trap;

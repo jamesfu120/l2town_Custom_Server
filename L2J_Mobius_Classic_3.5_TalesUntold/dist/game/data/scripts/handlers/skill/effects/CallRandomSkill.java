@@ -33,12 +33,21 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for triggering a random skill from a predefined list.<br>
+ * It selects one {@code Skill} randomly and executes it on the target.<br>
+ * Use this effect when you want to create unpredictable combat outcomes.
  * @author Mobius
  */
 public class CallRandomSkill extends AbstractEffect
 {
 	private final List<SkillHolder> _skills = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code CallRandomSkill} effect.<br>
+	 * This constructor parses skill data from the provided {@code StatSet}.<br>
+	 * It looks for a key named "skills" containing semicolon-separated values.
+	 * @param params The {@code StatSet} containing the skill configuration strings.
+	 */
 	public CallRandomSkill(StatSet params)
 	{
 		final String skills = params.getString("skills", null);
@@ -51,12 +60,25 @@ public class CallRandomSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Triggers a random skill from the effect's list.<br>
+	 * This method selects one {@code Skill} at random and executes it.
+	 * @param effector The {@code Creature} who casts the skill.
+	 * @param effected The {@code Creature} who receives the skill.
+	 * @param skill The specific {@code Skill} being used for this instance.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

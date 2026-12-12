@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00415_PathOfTheOrcMonk;
 
@@ -30,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Path Of The Orc Monk (415)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00415_PathOfTheOrcMonk extends Quest
 {
@@ -90,7 +94,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 		super(415, "Path of the Monk");
 		addStartNpc(GANTAKI_ZU_URUTU);
 		addTalkId(GANTAKI_ZU_URUTU, PREFECT_KASMAN, KHAVATARI_ROSHEEK, KHAVATARI_TORUKU, SEER_MOIRA, KHAVATARI_AREN);
-		addAttackId(FELIM_LIZARDMAN_WARRIOR, VUKU_ORC_FIGHTER, LANGK_LIZZARDMAN_WARRIOR, RATMAN_WARRIOR, SCARLET_SALAMANDER, KASHA_FANG_SPIDER, KASHA_BLADE_SPIDER, KASHA_BEAR, BAAR_DRE_VANUL);
+		addAttackId(FELIM_LIZARDMAN_WARRIOR, VUKU_ORC_FIGHTER, LANGK_LIZZARDMAN_WARRIOR, RATMAN_WARRIOR, SCARLET_SALAMANDER, KASHA_BLADE_SPIDER, KASHA_BEAR);
 		addKillId(FELIM_LIZARDMAN_WARRIOR, VUKU_ORC_FIGHTER, LANGK_LIZZARDMAN_WARRIOR, RATMAN_WARRIOR, SCARLET_SALAMANDER, KASHA_FANG_SPIDER, KASHA_BLADE_SPIDER, KASHA_BEAR, BAAR_DRE_VANUL);
 		registerQuestItems(POMEGRANATE, LEATHER_POUCH_1ST, LEATHER_POUCH_2ND, LEATHER_POUCH_3RD, LEATHER_POUCH_1ST_FULL, LEATHER_POUCH_2ND_FULL, LEATHER_POUCH_3RD_FULL, KASHA_BEAR_CLAW, KASHA_BLADE_SPIDER_TALON, SCARLET_SALAMANDER_SCALE, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER, GANTAKIS_LETTRT_OF_RECOMMENDATION, FIG, LEATHER_POUCH_4TF, LEATHER_POUCH_4TF_FULL, VUKU_ORK_TUSK, RATMAN_FANG, LANGK_LIZARDMAN_TOOTH, FELIM_LIZARDMAN_TOOTH, IRON_WILL_SCROLL, TORUKUS_LETTER, KASHA_SPIDERS_TOOTH, HORN_OF_BAAR_DRE_VANUL);
 	}
@@ -115,58 +119,58 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 					{
 						if (hasQuestItems(player, KHAVATARI_TOTEM))
 						{
-							htmltext = "30587-04.htm";
+							htmltext = "gantaki_zu_urutu_q0415_04.htm";
 						}
 						else
 						{
-							htmltext = "30587-05.htm";
+							htmltext = "gantaki_zu_urutu_q0415_05.htm";
 						}
 					}
 					else
 					{
-						htmltext = "30587-03.htm";
+						htmltext = "gantaki_zu_urutu_q0415_03.htm";
 					}
 				}
 				else if (player.getPlayerClass() == PlayerClass.ORC_MONK)
 				{
-					htmltext = "30587-02a.htm";
+					htmltext = "gantaki_zu_urutu_q0415_02a.htm";
 				}
 				else
 				{
-					htmltext = "30587-02.htm";
+					htmltext = "gantaki_zu_urutu_q0415_02.htm";
 				}
 				break;
 			}
-			case "30587-06.htm":
+			case "gantaki_zu_urutu_q0415_06.htm":
 			{
 				qs.startQuest();
 				giveItems(player, POMEGRANATE, 1);
 				htmltext = event;
 				break;
 			}
-			case "30587-09b.html":
+			case "gantaki_zu_urutu_q0415_09b.html":
 			{
 				if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER))
 				{
-					takeItems(player, ROSHEEKS_LETTER, 1);
+					takeItems(player, ROSHEEKS_LETTER, -1);
 					giveItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, 1);
 					qs.setCond(9);
 					htmltext = event;
 				}
 				break;
 			}
-			case "30587-09c.html":
+			case "gantaki_zu_urutu_q0415_09c.html":
 			{
 				if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER))
 				{
-					takeItems(player, ROSHEEKS_LETTER, 1);
+					takeItems(player, ROSHEEKS_LETTER, -1);
 					qs.setMemoState(2);
 					qs.setCond(14);
 					htmltext = event;
 				}
 				break;
 			}
-			case "31979-02.html":
+			case "seer_moirase_q0415_02.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -174,7 +178,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				break;
 			}
-			case "31979-03.html":
+			case "seer_moirase_q0415_03.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -200,7 +204,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				break;
 			}
-			case "31979-04.html":
+			case "seer_moirase_q0415_04.html":
 			{
 				if (qs.isMemoState(5))
 				{
@@ -209,7 +213,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				break;
 			}
-			case "32056-02.html":
+			case "kavatari_aren_q0415_02.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -217,7 +221,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				break;
 			}
-			case "32056-03.html":
+			case "kavatari_aren_q0415_03.html":
 			{
 				if (qs.isMemoState(2))
 				{
@@ -227,7 +231,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				break;
 			}
-			case "32056-08.html":
+			case "kavatari_aren_q0415_08.html":
 			{
 				if (qs.isMemoState(4) && (getQuestItemsCount(player, HORN_OF_BAAR_DRE_VANUL) >= 1))
 				{
@@ -241,6 +245,233 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final int memoState = qs.getMemoState();
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated() || qs.isCompleted())
+		{
+			if (npc.getId() == GANTAKI_ZU_URUTU)
+			{
+				htmltext = "gantaki_zu_urutu_q0415_01.htm";
+			}
+		}
+		else if (qs.isStarted())
+		{
+			switch (npc.getId())
+			{
+				case GANTAKI_ZU_URUTU:
+				{
+					final long letterCount = getQuestItemsCount(player, LEATHER_POUCH_1ST, LEATHER_POUCH_2ND, LEATHER_POUCH_3RD, LEATHER_POUCH_1ST_FULL, LEATHER_POUCH_2ND_FULL, LEATHER_POUCH_3RD_FULL);
+					if (memoState == 2)
+					{
+						htmltext = "gantaki_zu_urutu_q0415_09c.html";
+					}
+					else if (hasQuestItems(player, POMEGRANATE) && !hasAtLeastOneQuestItem(player, FIERY_SPIRIT_SCROLL, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 0))
+					{
+						htmltext = "gantaki_zu_urutu_q0415_07.html";
+					}
+					else if (!hasAtLeastOneQuestItem(player, FIERY_SPIRIT_SCROLL, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 1))
+					{
+						htmltext = "gantaki_zu_urutu_q0415_08.html";
+					}
+					else if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER) && !hasAtLeastOneQuestItem(player, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION) && (letterCount == 0))
+					{
+						htmltext = "gantaki_zu_urutu_q0415_09a.html";
+					}
+					else if (memoState < 2)
+					{
+						if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, GANTAKIS_LETTRT_OF_RECOMMENDATION) && !hasAtLeastOneQuestItem(player, POMEGRANATE, ROSHEEKS_LETTER) && (letterCount == 0))
+						{
+							htmltext = "gantaki_zu_urutu_q0415_10.html";
+						}
+						else if (hasQuestItems(player, FIERY_SPIRIT_SCROLL) && !hasAtLeastOneQuestItem(player, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 0))
+						{
+							htmltext = "gantaki_zu_urutu_q0415_11.html";
+						}
+					}
+					break;
+				}
+				case PREFECT_KASMAN:
+				{
+					if (hasQuestItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION))
+					{
+						takeItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, -1);
+						giveItems(player, FIG, 1);
+						qs.setCond(10);
+						htmltext = "prefect_kasman_q0415_01.html";
+					}
+					else if (hasQuestItems(player, FIG) && !hasAtLeastOneQuestItem(player, LEATHER_POUCH_4TF, LEATHER_POUCH_4TF_FULL))
+					{
+						htmltext = "prefect_kasman_q0415_02.html";
+					}
+					else if (!hasQuestItems(player, FIG) && hasAtLeastOneQuestItem(player, LEATHER_POUCH_4TF, LEATHER_POUCH_4TF_FULL))
+					{
+						htmltext = "prefect_kasman_q0415_03.html";
+					}
+					else if (hasQuestItems(player, IRON_WILL_SCROLL))
+					{
+						giveAdena(player, 163800, true);
+						giveItems(player, KHAVATARI_TOTEM, 1);
+						final int level = player.getLevel();
+						if (level >= 20)
+						{
+							addExpAndSp(player, 320534, 25292);
+						}
+						else if (level == 19)
+						{
+							addExpAndSp(player, 456128, 31990);
+						}
+						else
+						{
+							addExpAndSp(player, 591724, 38688);
+						}
+						
+						qs.exitQuest(false, true);
+						player.sendPacket(new SocialAction(player.getObjectId(), 3));
+						htmltext = "prefect_kasman_q0415_04.html";
+					}
+					break;
+				}
+				case KHAVATARI_ROSHEEK:
+				{
+					if (hasQuestItems(player, POMEGRANATE))
+					{
+						takeItems(player, POMEGRANATE, -1);
+						giveItems(player, LEATHER_POUCH_1ST, 1);
+						qs.setCond(2);
+						htmltext = "khavatari_rosheek_q0415_01.html";
+					}
+					else if (hasQuestItems(player, LEATHER_POUCH_1ST) && !hasQuestItems(player, LEATHER_POUCH_1ST_FULL))
+					{
+						htmltext = "khavatari_rosheek_q0415_02.html";
+					}
+					else if (!hasQuestItems(player, LEATHER_POUCH_1ST) && hasQuestItems(player, LEATHER_POUCH_1ST_FULL))
+					{
+						giveItems(player, LEATHER_POUCH_2ND, 1);
+						takeItems(player, LEATHER_POUCH_1ST_FULL, -1);
+						qs.setCond(4);
+						htmltext = "khavatari_rosheek_q0415_03.html";
+					}
+					else if (hasQuestItems(player, LEATHER_POUCH_2ND) && !hasQuestItems(player, LEATHER_POUCH_2ND_FULL))
+					{
+						htmltext = "khavatari_rosheek_q0415_04.html";
+					}
+					else if (!hasQuestItems(player, LEATHER_POUCH_2ND) && hasQuestItems(player, LEATHER_POUCH_2ND_FULL))
+					{
+						giveItems(player, LEATHER_POUCH_3RD, 1);
+						takeItems(player, LEATHER_POUCH_2ND_FULL, -1);
+						qs.setCond(6);
+						htmltext = "khavatari_rosheek_q0415_05.html";
+					}
+					else if (hasQuestItems(player, LEATHER_POUCH_3RD) && !hasQuestItems(player, LEATHER_POUCH_3RD_FULL))
+					{
+						htmltext = "khavatari_rosheek_q0415_06.html";
+					}
+					else if (!hasQuestItems(player, LEATHER_POUCH_3RD) && hasQuestItems(player, LEATHER_POUCH_3RD_FULL))
+					{
+						takeItems(player, LEATHER_POUCH_3RD_FULL, -1);
+						giveItems(player, FIERY_SPIRIT_SCROLL, 1);
+						giveItems(player, ROSHEEKS_LETTER, 1);
+						qs.setCond(8);
+						htmltext = "khavatari_rosheek_q0415_07.html";
+					}
+					else if (hasQuestItems(player, ROSHEEKS_LETTER, FIERY_SPIRIT_SCROLL))
+					{
+						htmltext = "khavatari_rosheek_q0415_08.html";
+					}
+					else if (!hasQuestItems(player, ROSHEEKS_LETTER) && hasQuestItems(player, FIERY_SPIRIT_SCROLL))
+					{
+						htmltext = "khavatari_rosheek_q0415_09.html";
+					}
+					break;
+				}
+				case KHAVATARI_TORUKU:
+				{
+					if (hasQuestItems(player, FIG))
+					{
+						takeItems(player, FIG, -1);
+						giveItems(player, LEATHER_POUCH_4TF, 1);
+						qs.setCond(11);
+						htmltext = "khavatari_toruku_q0415_01.html";
+					}
+					else if (hasQuestItems(player, LEATHER_POUCH_4TF) && !hasQuestItems(player, LEATHER_POUCH_4TF_FULL))
+					{
+						htmltext = "khavatari_toruku_q0415_02.html";
+					}
+					else if (!hasQuestItems(player, LEATHER_POUCH_4TF) && hasQuestItems(player, LEATHER_POUCH_4TF_FULL))
+					{
+						takeItems(player, LEATHER_POUCH_4TF_FULL, -1);
+						giveItems(player, IRON_WILL_SCROLL, 1);
+						giveItems(player, TORUKUS_LETTER, 1);
+						qs.setCond(13);
+						htmltext = "khavatari_toruku_q0415_03.html";
+					}
+					else if (hasQuestItems(player, IRON_WILL_SCROLL, TORUKUS_LETTER))
+					{
+						htmltext = "khavatari_toruku_q0415_04.html";
+					}
+					break;
+				}
+				case SEER_MOIRA:
+				{
+					if (memoState == 5)
+					{
+						htmltext = "seer_moirase_q0415_01.html";
+					}
+					break;
+				}
+				case KHAVATARI_AREN:
+				{
+					if (memoState == 2)
+					{
+						htmltext = "kavatari_aren_q0415_01.html";
+					}
+					else if (memoState == 3)
+					{
+						if (getQuestItemsCount(player, KASHA_SPIDERS_TOOTH) < 6)
+						{
+							htmltext = "kavatari_aren_q0415_04.html";
+						}
+						else
+						{
+							takeItems(player, KASHA_SPIDERS_TOOTH, -1);
+							qs.setMemoState(4);
+							qs.setCond(17);
+							htmltext = "kavatari_aren_q0415_05.html";
+						}
+					}
+					else if (memoState == 4)
+					{
+						if (!hasQuestItems(player, HORN_OF_BAAR_DRE_VANUL))
+						{
+							htmltext = "kavatari_aren_q0415_06.html";
+						}
+						else
+						{
+							htmltext = "kavatari_aren_q0415_07.html";
+						}
+					}
+					else if (memoState == 5)
+					{
+						htmltext = "kavatari_aren_q0415_09.html";
+					}
+					break;
+				}
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	private static boolean checkWeapon(Player player)
+	{
+		final Item weapon = player.getActiveWeaponInstance();
+		return ((weapon == null) || (weapon.getItemType() == WeaponType.FIST) || (weapon.getItemType() == WeaponType.DUALFIST));
 	}
 	
 	@Override
@@ -280,18 +511,18 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && npc.isScriptValue(1) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
 		{
-			final long ItemCount = getQuestItemsCount(killer, RATMAN_FANG, LANGK_LIZARDMAN_TOOTH, FELIM_LIZARDMAN_TOOTH, VUKU_ORK_TUSK);
+			final long itemCount = getQuestItemsCount(killer, RATMAN_FANG, LANGK_LIZARDMAN_TOOTH, FELIM_LIZARDMAN_TOOTH, VUKU_ORK_TUSK);
 			switch (npc.getId())
 			{
 				case FELIM_LIZARDMAN_WARRIOR:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, FELIM_LIZARDMAN_TOOTH) < 3))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, FELIM_LIZARDMAN_TOOTH) < 3))
 					{
-						if (ItemCount >= 11)
+						if (itemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -309,11 +540,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case VUKU_ORC_FIGHTER:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, VUKU_ORK_TUSK) < 3))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, VUKU_ORK_TUSK) < 3))
 					{
-						if (ItemCount >= 11)
+						if (itemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -331,11 +562,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case LANGK_LIZZARDMAN_WARRIOR:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, LANGK_LIZARDMAN_TOOTH) < 3))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, LANGK_LIZARDMAN_TOOTH) < 3))
 					{
-						if (ItemCount >= 11)
+						if (itemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -353,11 +584,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case RATMAN_WARRIOR:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, RATMAN_FANG) < 3))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_4TF) && (getQuestItemsCount(killer, RATMAN_FANG) < 3))
 					{
-						if (ItemCount >= 11)
+						if (itemCount >= 11)
 						{
-							takeItems(killer, LEATHER_POUCH_4TF, 1);
+							takeItems(killer, LEATHER_POUCH_4TF, -1);
 							giveItems(killer, LEATHER_POUCH_4TF_FULL, 1);
 							takeItems(killer, VUKU_ORK_TUSK, -1);
 							takeItems(killer, RATMAN_FANG, -1);
@@ -375,11 +606,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case SCARLET_SALAMANDER:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_3RD))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_3RD))
 					{
-						if (getQuestItemsCount(killer, SCARLET_SALAMANDER_SCALE) == 4)
+						if (getQuestItemsCount(killer, SCARLET_SALAMANDER_SCALE) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_3RD, 1);
+							takeItems(killer, LEATHER_POUCH_3RD, -1);
 							giveItems(killer, LEATHER_POUCH_3RD_FULL, 1);
 							takeItems(killer, SCARLET_SALAMANDER_SCALE, -1);
 							qs.setCond(7, true);
@@ -394,7 +625,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case KASHA_FANG_SPIDER:
 				{
-					if (qs.isMemoState(3) && (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) < 6) && (getRandom(100) < 70))
+					if (qs.isMemoState(3) && checkWeapon(killer) && (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) < 6) && (getRandom(100) < 70))
 					{
 						giveItems(killer, KASHA_SPIDERS_TOOTH, 1);
 						if (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) >= 6)
@@ -410,11 +641,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case KASHA_BLADE_SPIDER:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_2ND))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_2ND))
 					{
-						if (getQuestItemsCount(killer, KASHA_BLADE_SPIDER_TALON) == 4)
+						if (getQuestItemsCount(killer, KASHA_BLADE_SPIDER_TALON) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_2ND, 1);
+							takeItems(killer, LEATHER_POUCH_2ND, -1);
 							giveItems(killer, LEATHER_POUCH_2ND_FULL, 1);
 							takeItems(killer, KASHA_BLADE_SPIDER_TALON, -1);
 							qs.setCond(5, true);
@@ -425,10 +656,10 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 							playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 						}
 					}
-					else if (qs.isMemoState(3) && (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) < 6) && (getRandom(100) < 70))
+					else if (qs.isMemoState(3) && checkWeapon(killer) && (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) < 6) && (getRandom(100) < 70))
 					{
 						giveItems(killer, KASHA_SPIDERS_TOOTH, 1);
-						if (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) == 6)
+						if (getQuestItemsCount(killer, KASHA_SPIDERS_TOOTH) >= 6)
 						{
 							qs.setCond(16, true);
 						}
@@ -441,11 +672,11 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case KASHA_BEAR:
 				{
-					if (hasQuestItems(killer, LEATHER_POUCH_1ST))
+					if (npc.isScriptValue(1) && hasQuestItems(killer, LEATHER_POUCH_1ST))
 					{
-						if (getQuestItemsCount(killer, KASHA_BEAR_CLAW) == 4)
+						if (getQuestItemsCount(killer, KASHA_BEAR_CLAW) >= 4)
 						{
-							takeItems(killer, LEATHER_POUCH_1ST, 1);
+							takeItems(killer, LEATHER_POUCH_1ST, -1);
 							giveItems(killer, LEATHER_POUCH_1ST_FULL, 1);
 							takeItems(killer, KASHA_BEAR_CLAW, -1);
 							qs.setCond(3, true);
@@ -460,7 +691,7 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 				case BAAR_DRE_VANUL:
 				{
-					if (qs.isMemoState(4) && !hasQuestItems(killer, HORN_OF_BAAR_DRE_VANUL) && (getRandom(100) < 90))
+					if (qs.isMemoState(4) && checkWeapon(killer) && !hasQuestItems(killer, HORN_OF_BAAR_DRE_VANUL) && (getRandom(100) < 90))
 					{
 						giveItems(killer, HORN_OF_BAAR_DRE_VANUL, 1);
 						qs.setCond(18, true);
@@ -469,232 +700,5 @@ public class Q00415_PathOfTheOrcMonk extends Quest
 				}
 			}
 		}
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final int memoState = qs.getMemoState();
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated() || qs.isCompleted())
-		{
-			if (npc.getId() == GANTAKI_ZU_URUTU)
-			{
-				htmltext = "30587-01.htm";
-			}
-		}
-		else if (qs.isStarted())
-		{
-			switch (npc.getId())
-			{
-				case GANTAKI_ZU_URUTU:
-				{
-					final long letterCount = getQuestItemsCount(player, LEATHER_POUCH_1ST, LEATHER_POUCH_2ND, LEATHER_POUCH_3RD, LEATHER_POUCH_1ST_FULL, LEATHER_POUCH_2ND_FULL, LEATHER_POUCH_3RD_FULL);
-					if (memoState == 2)
-					{
-						htmltext = "30587-09c.html";
-					}
-					else if (hasQuestItems(player, POMEGRANATE) && !hasAtLeastOneQuestItem(player, FIERY_SPIRIT_SCROLL, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 0))
-					{
-						htmltext = "30587-07.html";
-					}
-					else if (!hasAtLeastOneQuestItem(player, FIERY_SPIRIT_SCROLL, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 1))
-					{
-						htmltext = "30587-08.html";
-					}
-					else if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, ROSHEEKS_LETTER) && !hasAtLeastOneQuestItem(player, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION) && (letterCount == 0))
-					{
-						htmltext = "30587-09a.html";
-					}
-					else if (memoState < 2)
-					{
-						if (hasQuestItems(player, FIERY_SPIRIT_SCROLL, GANTAKIS_LETTRT_OF_RECOMMENDATION) && !hasAtLeastOneQuestItem(player, POMEGRANATE, ROSHEEKS_LETTER) && (letterCount == 0))
-						{
-							htmltext = "30587-10.html";
-						}
-						else if (hasQuestItems(player, FIERY_SPIRIT_SCROLL) && !hasAtLeastOneQuestItem(player, POMEGRANATE, GANTAKIS_LETTRT_OF_RECOMMENDATION, ROSHEEKS_LETTER) && (letterCount == 0))
-						{
-							htmltext = "30587-11.html";
-						}
-					}
-					break;
-				}
-				case PREFECT_KASMAN:
-				{
-					if (hasQuestItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION))
-					{
-						takeItems(player, GANTAKIS_LETTRT_OF_RECOMMENDATION, 1);
-						giveItems(player, FIG, 1);
-						qs.setCond(10);
-						htmltext = "30501-01.html";
-					}
-					else if (hasQuestItems(player, FIG) && !hasAtLeastOneQuestItem(player, LEATHER_POUCH_4TF, LEATHER_POUCH_4TF_FULL))
-					{
-						htmltext = "30501-02.html";
-					}
-					else if (!hasQuestItems(player, FIG) && hasAtLeastOneQuestItem(player, LEATHER_POUCH_4TF, LEATHER_POUCH_4TF_FULL))
-					{
-						htmltext = "30501-03.html";
-					}
-					else if (hasQuestItems(player, IRON_WILL_SCROLL))
-					{
-						giveAdena(player, 163800, true);
-						giveItems(player, KHAVATARI_TOTEM, 1);
-						final int level = player.getLevel();
-						if (level >= 20)
-						{
-							addExpAndSp(player, 320534, 25292);
-						}
-						else if (level == 19)
-						{
-							addExpAndSp(player, 456128, 31990);
-						}
-						else
-						{
-							addExpAndSp(player, 591724, 38688);
-						}
-						
-						qs.exitQuest(false, true);
-						player.sendPacket(new SocialAction(player.getObjectId(), 3));
-						htmltext = "30501-04.html";
-					}
-					break;
-				}
-				case KHAVATARI_ROSHEEK:
-				{
-					if (hasQuestItems(player, POMEGRANATE))
-					{
-						takeItems(player, POMEGRANATE, 1);
-						giveItems(player, LEATHER_POUCH_1ST, 1);
-						qs.setCond(2);
-						htmltext = "30590-01.html";
-					}
-					else if (hasQuestItems(player, LEATHER_POUCH_1ST) && !hasQuestItems(player, LEATHER_POUCH_1ST_FULL))
-					{
-						htmltext = "30590-02.html";
-					}
-					else if (!hasQuestItems(player, LEATHER_POUCH_1ST) && hasQuestItems(player, LEATHER_POUCH_1ST_FULL))
-					{
-						giveItems(player, LEATHER_POUCH_2ND, 1);
-						takeItems(player, LEATHER_POUCH_1ST_FULL, 1);
-						qs.setCond(4);
-						htmltext = "30590-03.html";
-					}
-					else if (hasQuestItems(player, LEATHER_POUCH_2ND) && !hasQuestItems(player, LEATHER_POUCH_2ND_FULL))
-					{
-						htmltext = "30590-04.html";
-					}
-					else if (!hasQuestItems(player, LEATHER_POUCH_2ND) && hasQuestItems(player, LEATHER_POUCH_2ND_FULL))
-					{
-						giveItems(player, LEATHER_POUCH_3RD, 1);
-						takeItems(player, LEATHER_POUCH_2ND_FULL, 1);
-						qs.setCond(6);
-						htmltext = "30590-05.html";
-					}
-					else if (hasQuestItems(player, LEATHER_POUCH_3RD) && !hasQuestItems(player, LEATHER_POUCH_3RD_FULL))
-					{
-						htmltext = "30590-06.html";
-					}
-					else if (!hasQuestItems(player, LEATHER_POUCH_3RD) && hasQuestItems(player, LEATHER_POUCH_3RD_FULL))
-					{
-						takeItems(player, LEATHER_POUCH_3RD_FULL, 1);
-						giveItems(player, FIERY_SPIRIT_SCROLL, 1);
-						giveItems(player, ROSHEEKS_LETTER, 1);
-						qs.setCond(8);
-						htmltext = "30590-07.html";
-					}
-					else if (hasQuestItems(player, ROSHEEKS_LETTER, FIERY_SPIRIT_SCROLL))
-					{
-						htmltext = "30590-08.html";
-					}
-					else if (!hasQuestItems(player, ROSHEEKS_LETTER) && hasQuestItems(player, FIERY_SPIRIT_SCROLL))
-					{
-						htmltext = "30590-09.html";
-					}
-					break;
-				}
-				case KHAVATARI_TORUKU:
-				{
-					if (hasQuestItems(player, FIG))
-					{
-						takeItems(player, FIG, 1);
-						giveItems(player, LEATHER_POUCH_4TF, 1);
-						qs.setCond(11);
-						htmltext = "30591-01.html";
-					}
-					else if (hasQuestItems(player, LEATHER_POUCH_4TF) && !hasQuestItems(player, LEATHER_POUCH_4TF_FULL))
-					{
-						htmltext = "30591-02.html";
-					}
-					else if (!hasQuestItems(player, LEATHER_POUCH_4TF) && hasQuestItems(player, LEATHER_POUCH_4TF_FULL))
-					{
-						takeItems(player, LEATHER_POUCH_4TF_FULL, 1);
-						giveItems(player, IRON_WILL_SCROLL, 1);
-						giveItems(player, TORUKUS_LETTER, 1);
-						qs.setCond(13);
-						htmltext = "30591-03.html";
-					}
-					else if (hasQuestItems(player, IRON_WILL_SCROLL, TORUKUS_LETTER))
-					{
-						htmltext = "30591-04.html";
-					}
-					break;
-				}
-				case SEER_MOIRA:
-				{
-					if (memoState == 5)
-					{
-						htmltext = "31979-01.html";
-					}
-					break;
-				}
-				case KHAVATARI_AREN:
-				{
-					if (memoState == 2)
-					{
-						htmltext = "32056-01.html";
-					}
-					else if (memoState == 3)
-					{
-						if (getQuestItemsCount(player, KASHA_SPIDERS_TOOTH) < 6)
-						{
-							htmltext = "32056-04.html";
-						}
-						else
-						{
-							takeItems(player, KASHA_SPIDERS_TOOTH, -1);
-							qs.setMemoState(4);
-							qs.setCond(17);
-							htmltext = "32056-05.html";
-						}
-					}
-					else if (memoState == 4)
-					{
-						if (!hasQuestItems(player, HORN_OF_BAAR_DRE_VANUL))
-						{
-							htmltext = "32056-06.html";
-						}
-						else
-						{
-							htmltext = "32056-07.html";
-						}
-					}
-					else if (memoState == 5)
-					{
-						htmltext = "32056-09.html";
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	private static boolean checkWeapon(Player player)
-	{
-		final Item weapon = player.getActiveWeaponInstance();
-		return ((weapon == null) || (weapon.getItemType() == WeaponType.FIST) || (weapon.getItemType() == WeaponType.DUALFIST));
 	}
 }

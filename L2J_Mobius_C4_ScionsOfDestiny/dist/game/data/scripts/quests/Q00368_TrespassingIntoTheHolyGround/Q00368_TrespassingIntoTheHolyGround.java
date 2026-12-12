@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Trespassing into the Holy Ground (368)
+ */
 public class Q00368_TrespassingIntoTheHolyGround extends Quest
 {
 	// NPC
@@ -67,11 +70,11 @@ public class Q00368_TrespassingIntoTheHolyGround extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30926-02.htm"))
+		if (event.equals("30926-02.htm") && st.isCreated() && (player.getLevel() >= 36))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30926-05.htm"))
+		else if (event.equals("30926-05.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

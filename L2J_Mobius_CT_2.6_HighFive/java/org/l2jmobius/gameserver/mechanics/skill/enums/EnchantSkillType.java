@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
+/**
+ * Defines the different types of enchantment skills available in the game.<br>
+ * This enum is used to categorize and identify specific enchantment mechanics within {@code EnchantSkill}.
+ */
 public enum EnchantSkillType
 {
 	NORMAL,

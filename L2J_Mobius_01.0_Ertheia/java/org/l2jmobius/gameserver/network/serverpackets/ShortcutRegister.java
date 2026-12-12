@@ -24,11 +24,13 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to register a new shortcut.<br>
+ * It maps a specific {@code Item} instance to a shortcut slot for the player.
  * @author Mobius
  */
 public class ShortcutRegister extends ServerPacket
@@ -37,9 +39,10 @@ public class ShortcutRegister extends ServerPacket
 	private final Shortcut _shortcut;
 	
 	/**
-	 * Register new skill shortcut
-	 * @param shortcut
-	 * @param player
+	 * Registers a new skill shortcut for a specific player.<br>
+	 * This packet links a {@code Shortcut} to the provided {@code Player}.
+	 * @param shortcut The {@code Shortcut} object to be registered.
+	 * @param player The {@code Player} who owns the shortcut.
 	 */
 	public ShortcutRegister(Shortcut shortcut, Player player)
 	{
@@ -60,12 +63,12 @@ public class ShortcutRegister extends ServerPacket
 				buffer.writeInt(_shortcut.getId());
 				buffer.writeInt(_shortcut.getCharacterType());
 				buffer.writeInt(_shortcut.getSharedReuseGroup());
-				buffer.writeInt(0); // unknown
-				buffer.writeInt(0); // unknown
+				buffer.writeInt(0); // Unknown.
+				buffer.writeInt(0); // Unknown.
 				final Item item = _player.getInventory().getItemByObjectId(_shortcut.getId());
 				if (item != null)
 				{
-					final VariationInstance augment = item.getAugmentation();
+					final AugmentationInstance augment = item.getAugmentation();
 					if (augment != null)
 					{
 						buffer.writeShort(augment.getOption1Id());
@@ -85,7 +88,6 @@ public class ShortcutRegister extends ServerPacket
 					buffer.writeShort(0);
 					buffer.writeInt(0);
 				}
-				
 				break;
 			}
 			case SKILL:
@@ -94,10 +96,10 @@ public class ShortcutRegister extends ServerPacket
 				buffer.writeShort(_shortcut.getLevel());
 				buffer.writeShort(_shortcut.getSubLevel());
 				buffer.writeInt(_shortcut.getSharedReuseGroup());
-				buffer.writeByte(0); // C5
+				buffer.writeByte(0); // C5.
 				buffer.writeInt(_shortcut.getCharacterType());
-				buffer.writeInt(0); // if 1 - cannot use
-				buffer.writeInt(0); // reuse delay ?
+				buffer.writeInt(0); // If 1 - cannot use.
+				buffer.writeInt(0); // Reuse delay ?.
 				break;
 			}
 			case ACTION:
@@ -107,6 +109,7 @@ public class ShortcutRegister extends ServerPacket
 			{
 				buffer.writeInt(_shortcut.getId());
 				buffer.writeInt(_shortcut.getCharacterType());
+				break;
 			}
 		}
 	}

@@ -6,8 +6,8 @@
 		<acquire exp="615801375" sp="551250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="594738.3339" hpRegen="9.5" mp="29224.385" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="43" />
 				<run ground="150" />
@@ -43,8 +43,8 @@
 				<walk ground="45" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -62,8 +62,8 @@
 				<walk ground="50" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -81,8 +81,8 @@
 				<walk ground="39" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -100,8 +100,8 @@
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -119,8 +119,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -138,8 +138,8 @@
 				<walk ground="40" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -157,8 +157,8 @@
 				<walk ground="45" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -172,8 +172,8 @@
 		<acquire exp="1129341596" sp="1011240" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1338161.251275" hpRegen="9.5" mp="29224.385" mpRegen="3.3" />
-			<attack physical="59141" magical="49591" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5557" magical="3227" />
+			<attack physical="59141" magical="49591" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5557" magical="3227" evasion="28" />
 			<speed>
 				<walk ground="60" />
 				<run ground="150" />
@@ -208,8 +208,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -227,8 +227,8 @@
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -246,8 +246,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -265,8 +265,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -284,8 +284,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -303,8 +303,8 @@
 				<walk ground="60" />
 				<run ground="150" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -317,15 +317,15 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="12544433.102715" hpRegen="9.5" mp="32547.863" mpRegen="3.3" />
-			<attack physical="59141" magical="49591" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5557" magical="3227" />
+			<attack physical="59141" magical="49591" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5557" magical="3227" evasion="28" />
 			<speed>
 				<walk ground="45" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -347,15 +347,15 @@
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="11804244.25563" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -378,15 +378,15 @@
 		<acquire exp="906218560" sp="811200" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1211065.948185" hpRegen="9.5" mp="31594.938" mpRegen="3.3" />
-			<attack physical="52427" magical="42381" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4845" magical="2813" />
+			<attack physical="52427" magical="42381" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4845" magical="2813" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -425,15 +425,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -472,15 +472,15 @@
 		<acquire exp="906218560" sp="811200" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1211065.948185" hpRegen="9.5" mp="31594.938" mpRegen="3.3" />
-			<attack physical="52427" magical="42381" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4845" magical="2813" />
+			<attack physical="52427" magical="42381" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4845" magical="2813" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -519,15 +519,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -566,15 +566,15 @@
 		<acquire exp="923729625" sp="826875" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1211065.948185" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="23" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -613,15 +613,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="23" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -660,15 +660,15 @@
 		<acquire exp="1108486575" sp="992250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -707,15 +707,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -754,15 +754,15 @@
 		<acquire exp="1108486575" sp="992250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="57" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -801,15 +801,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -848,15 +848,15 @@
 		<acquire exp="1108486575" sp="992250" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -895,15 +895,15 @@
 		<acquire exp="1219342950" sp="1091475" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1311582.69507" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
 		</stats>
 		<status attackable="true" />
-		<ai type="FIGHTER" clanHelpRange="450" aggroRange="450" isAggressive="true">
+		<ai type="FIGHTER" clanHelpRange="450" aggroRange="400" isAggressive="true">
 			<clanList>
 				<clan>SOMT</clan>
 			</clanList>
@@ -946,7 +946,7 @@
 				<walk ground="40" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="405.85106382979" magical="297.0297029703" />
 		</stats>
 		<status attackable="false" />
@@ -961,7 +961,7 @@
 		<acquire exp="8369786" sp="7464" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="81261.221085" hpRegen="8.5" mp="2782.541" mpRegen="3" />
-			<attack physical="5845.535066" magical="1033.012661" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5845.535066" magical="1033.012661" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="495.3791784" magical="283.0085657" />
 			<speed>
 				<walk ground="18" />
@@ -1012,8 +1012,8 @@
 				<walk ground="60" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1031,8 +1031,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1050,8 +1050,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1069,8 +1069,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1088,8 +1088,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1107,8 +1107,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1126,8 +1126,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1145,8 +1145,8 @@
 				<walk ground="50" />
 				<run ground="180" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>
@@ -1166,8 +1166,8 @@
 		<acquire exp="174905536" sp="151424" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="217983.025245" hpRegen="9.5" mp="31594.938" mpRegen="3.3" />
-			<attack physical="52427" magical="42381" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4845" magical="2813" />
+			<attack physical="52427" magical="42381" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4845" magical="2813" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -1214,8 +1214,8 @@
 		<acquire exp="174905536" sp="151424" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="217983.025245" hpRegen="9.5" mp="31594.938" mpRegen="3.3" />
-			<attack physical="52427" magical="42381" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="4845" magical="2813" />
+			<attack physical="52427" magical="42381" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="4845" magical="2813" evasion="28" />
 			<speed>
 				<walk ground="39" />
 				<run ground="180" />
@@ -1263,8 +1263,8 @@
 		<acquire exp="213951150" sp="187425" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="236074.51287" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="20" critical="1" accuracy="9" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="23" />
 				<run ground="180" />
@@ -1312,8 +1312,8 @@
 		<acquire exp="213951150" sp="187425" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="236074.51287" hpRegen="9.5" mp="32075.861" mpRegen="3.3" />
-			<attack physical="55784" magical="45986" random="30" critical="4.75" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="5201" magical="3020" />
+			<attack physical="55784" magical="45986" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="5201" magical="3020" evasion="28" />
 			<speed>
 				<walk ground="36" />
 				<run ground="180" />
@@ -1360,8 +1360,8 @@
 				<walk ground="60" />
 				<run ground="120" />
 			</speed>
-			<attack physical="1950.2231755595" magical="1331.5869440987" critical="4" attackSpeed="253" range="40" />
-			<defence physical="405.85106382979" magical="297.0297029703" />
+			<attack physical="1950.2231755595" magical="1331.5869440987" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
+			<defence physical="405.85106382979" magical="297.0297029703" evasion="28" />
 		</stats>
 		<status attackable="false" />
 		<collision>

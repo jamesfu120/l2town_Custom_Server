@@ -92,6 +92,11 @@ public class Q10951_NewFlameOfOrcs extends Quest
 			}
 			case "34335-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

@@ -21,8 +21,8 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.data.BotReportTable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentAffect;
 import org.l2jmobius.gameserver.mechanics.punishment.PunishmentTask;
@@ -31,17 +31,22 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Block Action effect implementation.
+ * This class handles the logic for the {@code BlockAction} skill effect.<br>
+ * It manages how actions are restricted or blocked when this effect is active on a creature.
  * @author BiggBoss
  */
 public class BlockAction extends AbstractEffect
 {
 	private final Set<Integer> _blockedActions = new HashSet<>();
 	
-	public BlockAction(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code BlockAction} effect.<br>
+	 * This constructor initializes the conditions and statistics for the effect.<br>
+	 * It also parses blocked actions from the {@code params} set.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public BlockAction(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		final String[] actions = params.getString("blockedActions").split(",");
 		for (String action : actions)
 		{
@@ -49,18 +54,41 @@ public class BlockAction extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to a target.<br>
+	 * This method returns {@code true} only if the {@code effected} creature is not {@code null}.<br>
+	 * It also verifies that the {@code effected} creature is a player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the target is a valid player, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
 		return (effected != null) && effected.isPlayer();
 	}
 	
+	/**
+	 * Checks if a specific action is currently blocked.<br>
+	 * This method verifies the provided {@code id} against the internal set of blocked actions.
+	 * @param id The unique identifier for the action to check.
+	 * @return {@code true} if the action is not blocked, and {@code false} otherwise.
+	 */
 	@Override
 	public boolean checkCondition(Object id)
 	{
 		return !_blockedActions.contains(id);
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It checks if any specific actions were blocked during the effect.<br>
+	 * If they were, it removes the corresponding punishments from the {@code effected} creature.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The skill used to trigger this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -75,8 +103,17 @@ public class BlockAction extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It checks if specific actions are blocked by the effect.<br>
+	 * If they are, it applies a punishment to the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (_blockedActions.contains(BotReportTable.PARTY_ACTION_BLOCK_ID))
 		{

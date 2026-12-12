@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Sends the current auto-play settings to the client.<br>
+ * This packet updates the user interface with the latest configuration data.
  * @author Mobius
  */
 public class ExAutoPlaySettingSend extends ServerPacket
@@ -39,6 +41,18 @@ public class ExAutoPlaySettingSend extends ServerPacket
 	private final boolean _respectfulHunting;
 	private final int _macroIndex;
 	
+	/**
+	 * Sends the auto-play settings to the game client.<br>
+	 * This constructor initializes all configuration values for the {@code ExAutoPlaySettingSend} packet.
+	 * @param options The general options bitmask or identifier.
+	 * @param active Whether the auto-play feature is currently enabled.
+	 * @param pickUp Whether the character should automatically pick up items.
+	 * @param nextTargetMode The mode used to determine the next target.
+	 * @param shortRange Whether to use a short range for targeting.
+	 * @param potionPercent The percentage threshold for using potions.
+	 * @param respectfulHunting Whether to respect specific hunting rules.
+	 * @param macroIndex The index of the current macro being used.
+	 */
 	public ExAutoPlaySettingSend(int options, boolean active, boolean pickUp, int nextTargetMode, boolean shortRange, int potionPercent, boolean respectfulHunting, int macroIndex)
 	{
 		_options = options;

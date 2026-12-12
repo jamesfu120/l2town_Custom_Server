@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Loads administrator access levels and commands.
+ * This class handles the loading of administrator access levels and commands from XML files.<br>
+ * It provides the data necessary to manage permissions for administrative users.
  * @author UnAfraid, Mobius
  */
 public class AdminData implements IXmlReader
@@ -55,11 +56,20 @@ public class AdminData implements IXmlReader
 	private final Map<Player, Boolean> _gmList = new ConcurrentHashMap<>();
 	private int _highestLevel = 0;
 	
+	/**
+	 * Initializes a new instance of the {@code AdminData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
+	 */
 	protected AdminData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the administrator data from configuration files.<br>
+	 * This method clears existing data and parses both {@code AccessLevels.xml} and {@code AdminCommands.xml}.<br>
+	 * It logs the number of loaded levels and commands to the logger.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -67,12 +77,20 @@ public class AdminData implements IXmlReader
 		_adminCommandAccessRights.clear();
 		
 		parseDatapackFile("config/AccessLevels.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _accessLevels.size() + " access levels.");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loaded " + _accessLevels.size() + " access levels.");
 		
 		parseDatapackFile("config/AdminCommands.xml");
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _adminCommandAccessRights.size() + " access commands.");
+		LOGGER.info(className + ": Loaded " + _adminCommandAccessRights.size() + " access commands.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load administrator data.<br>
+	 * This method reads access levels and admin commands from the XML file.<br>
+	 * It updates the internal maps used by {@code AdminData}.
+	 * @param document The {@code Document} object containing the parsed XML content.
+	 * @param file The {@code File} object representing the source of the data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -88,12 +106,13 @@ public class AdminData implements IXmlReader
 						{
 							final StatSet set = new StatSet(parseAttributes(d));
 							final AccessLevel level = new AccessLevel(set);
-							if (level.getLevel() > _highestLevel)
+							final Integer lvlValue = level.getLevel();
+							if (lvlValue > _highestLevel)
 							{
-								_highestLevel = level.getLevel();
+								_highestLevel = lvlValue;
 							}
 							
-							_accessLevels.put(level.getLevel(), level);
+							_accessLevels.put(lvlValue, level);
 							break;
 						}
 						case "admin":
@@ -110,9 +129,11 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Returns the access level associated with a specific character access level.
-	 * @param accessLevel the access level as an integer
-	 * @return the {@link AccessLevel} instance corresponding to the given character access level
+	 * Retrieves the {@code AccessLevel} associated with a specific level.<br>
+	 * If the provided value is less than {@code 0}, it returns the default level.<br>
+	 * It creates a new {@code AccessLevel} if one does not exist for the given key.
+	 * @param accessLevel The integer ID of the access level to retrieve.
+	 * @return The corresponding {@code AccessLevel} object.
 	 */
 	public AccessLevel getAccessLevel(int accessLevel)
 	{
@@ -125,8 +146,9 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the master access level, which represents the highest available access level.
-	 * @return the {@link AccessLevel} instance representing the master access level
+	 * Retrieves the highest administrator access level.<br>
+	 * This method returns the {@code AccessLevel} associated with the maximum rank.
+	 * @return the {@code AccessLevel} for the master rank.
 	 */
 	public AccessLevel getMasterAccessLevel()
 	{
@@ -134,9 +156,10 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if an access level exists.
-	 * @param accessLevel the access level as an integer
-	 * @return {@code true} if the access level exists, {@code false} otherwise
+	 * Checks if a specific access level exists in the system.<br>
+	 * This method verifies if the provided {@code accessLevel} is registered.
+	 * @param accessLevel The integer ID of the access level to check.
+	 * @return {@code true} if the level exists, {@code false} otherwise.
 	 */
 	public boolean hasAccessLevel(int accessLevel)
 	{
@@ -144,10 +167,12 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if the specified access level has permission to execute a given admin command.
-	 * @param adminCommand the admin command to check
-	 * @param accessLevel the {@link AccessLevel} instance to verify
-	 * @return {@code true} if the access level has access to the admin command, {@code false} otherwise
+	 * Checks if a specific {@code AccessLevel} has permission to execute an admin command.<br>
+	 * It retrieves the rights for the given {@code adminCommand}.<br>
+	 * If no rights are defined, it may automatically assign them based on the highest level.
+	 * @param adminCommand The name of the command to check.
+	 * @param accessLevel The level being checked for permission.
+	 * @return {@code true} if the level has access, {@code false} otherwise.
 	 */
 	public boolean hasAccess(String adminCommand, AccessLevel accessLevel)
 	{
@@ -155,11 +180,12 @@ public class AdminData implements IXmlReader
 		if (accessRight == null)
 		{
 			// Trying to avoid the spam for next time when the GM would try to use the same command.
-			if ((accessLevel.getLevel() > 0) && (accessLevel.getLevel() == _highestLevel))
+			final int accessLvlValue = accessLevel.getLevel();
+			if ((accessLvlValue > 0) && (accessLvlValue == _highestLevel))
 			{
-				accessRight = new AccessRight(adminCommand, "", true, accessLevel.getLevel());
+				accessRight = new AccessRight(adminCommand, "", true, accessLvlValue);
 				_adminCommandAccessRights.put(accessRight.getCommand(), accessRight);
-				LOGGER.info(getClass().getSimpleName() + ": No rights defined for admin command " + adminCommand + " auto setting accesslevel: " + accessLevel.getLevel() + " !");
+				LOGGER.info(getClass().getSimpleName() + ": No rights defined for admin command " + adminCommand + " auto setting accesslevel: " + accessLvlValue + " !");
 			}
 			else
 			{
@@ -172,9 +198,12 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Determines if an admin command requires confirmation before execution.
-	 * @param command the admin command to check
-	 * @return {@code true} if the command requires confirmation, {@code false} otherwise
+	 * Checks if a specific command requires user confirmation.<br>
+	 * It looks up the {@code AccessRight} for the given {@code command}.<br>
+	 * If no rights are defined, it returns {@code false}.<br>
+	 * Otherwise, it returns the confirmation status from the access right.
+	 * @param command The name of the admin command to check.
+	 * @return {@code true} if confirmation is required, {@code false} otherwise.
 	 */
 	public boolean requireConfirm(String command)
 	{
@@ -189,9 +218,10 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of all Game Masters (GMs).
-	 * @param includeHidden {@code true} to include hidden GMs, {@code false} to exclude them
-	 * @return a {@link List} of {@link Player} instances representing the GMs
+	 * Retrieves a list of all Game Masters.<br>
+	 * It filters the results based on their hidden status.
+	 * @param includeHidden Set to {@code true} to include hidden GMs, or {@code false} to exclude them.
+	 * @return A {@code Collection} of {@code Player} objects who are Game Masters.
 	 */
 	public Collection<Player> getAllGms(boolean includeHidden)
 	{
@@ -208,9 +238,10 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves a list of all Game Master (GM) names.
-	 * @param includeHidden {@code true} to include hidden GMs, {@code false} to exclude them
-	 * @return a {@link List} of GM names as {@link String}
+	 * Retrieves a list of names for all Game Masters.<br>
+	 * It filters the names based on their visibility status.
+	 * @param includeHidden Set to {@code true} to include hidden GMs with an invisibility tag.
+	 * @return A {@code Collection<String>} containing the GM names.
 	 */
 	public Collection<String> getAllGmNames(boolean includeHidden)
 	{
@@ -231,9 +262,10 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Adds a GM to the GM list.
-	 * @param player the {@link Player} instance representing the GM
-	 * @param hidden {@code true} if the GM is hidden, {@code false} otherwise
+	 * Adds a {@code Player} to the list of game masters.<br>
+	 * This method stores whether the player is marked as hidden.
+	 * @param player The {@code Player} object to add.
+	 * @param hidden Set to {@code true} if the player should be hidden, or {@code false} otherwise.
 	 */
 	public void addGm(Player player, boolean hidden)
 	{
@@ -241,8 +273,9 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Removes a GM from the GM list.
-	 * @param player the {@link Player} instance to remove
+	 * Removes a {@code Player} from the list of game masters.<br>
+	 * This method updates the internal {@code _gmList} collection.
+	 * @param player The {@code Player} object to remove.
 	 */
 	public void deleteGm(Player player)
 	{
@@ -250,9 +283,10 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if any GM is currently online.
-	 * @param includeHidden {@code true} to include hidden GMs, {@code false} to exclude them
-	 * @return {@code true} if a GM is online, {@code false} otherwise
+	 * Checks if there are any Game Masters currently online.<br>
+	 * It iterates through the internal list of GMs to find a match.
+	 * @param includeHidden Determines whether to include hidden GMs in the check.
+	 * @return {@code true} if at least one GM is online, otherwise {@code false}.
 	 */
 	public boolean isGmOnline(boolean includeHidden)
 	{
@@ -268,15 +302,18 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Sends the list of visible GMs to a specific player.
-	 * @param player the {@link Player} instance to receive the GM list
+	 * Sends a list of online administrators to a specific player.<br>
+	 * This method checks if any administrators are visible based on the player's status.<br>
+	 * If no administrators are visible, it sends a notification message instead.
+	 * @param player The {@code Player} who will receive the administrator list.
 	 */
 	public void sendListToPlayer(Player player)
 	{
-		if (isGmOnline(player.isGM()))
+		final boolean isGm = player.isGM();
+		if (isGmOnline(isGm))
 		{
 			player.sendPacket(SystemMessageId.GM_LIST);
-			for (String name : getAllGmNames(player.isGM()))
+			for (String name : getAllGmNames(isGm))
 			{
 				final SystemMessage sm = new SystemMessage(SystemMessageId.GM_C1);
 				sm.addString(name);
@@ -290,8 +327,9 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Broadcasts a packet to all GMs.
-	 * @param packet the {@link ServerPacket} to broadcast
+	 * Sends a packet to all online Game Masters.<br>
+	 * This includes hidden Game Masters in the broadcast.
+	 * @param packet The {@code ServerPacket} to be sent to each GM.
 	 */
 	public void broadcastToGMs(ServerPacket packet)
 	{
@@ -302,8 +340,9 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * Broadcasts a message to all GMs.
-	 * @param message the message to broadcast as a {@link String}
+	 * Sends a text message to all online Game Masters.<br>
+	 * This method includes hidden Game Masters in the broadcast.
+	 * @param message The content of the message to send.
 	 */
 	public void broadcastMessageToGMs(String message)
 	{
@@ -314,13 +353,20 @@ public class AdminData implements IXmlReader
 	}
 	
 	/**
-	 * @return all admin access rights
+	 * Retrieves all administrator command access rights.<br>
+	 * This method returns the values stored in the internal map.
+	 * @return a {@code Collection} of {@code AccessRight} objects.
 	 */
 	public Collection<AccessRight> getAdminCommandAccessRights()
 	{
 		return _adminCommandAccessRights.values();
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code AdminData}.<br>
+	 * This method provides a global access point to the administrator data.
+	 * @return The single instance of {@code AdminData}.
+	 */
 	public static AdminData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Collector of Jewels (369)
+ */
 public class Q00369_CollectorOfJewels extends Quest
 {
 	// NPC
@@ -78,6 +81,11 @@ public class Q00369_CollectorOfJewels extends Quest
 		{
 			case "30376-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 25))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -88,6 +96,11 @@ public class Q00369_CollectorOfJewels extends Quest
 			}
 			case "30376-08.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}

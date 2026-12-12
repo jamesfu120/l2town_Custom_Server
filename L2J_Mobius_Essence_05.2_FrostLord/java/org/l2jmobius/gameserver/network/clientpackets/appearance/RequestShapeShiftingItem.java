@@ -19,6 +19,7 @@ package org.l2jmobius.gameserver.network.clientpackets.appearance;
 import org.l2jmobius.gameserver.data.xml.AppearanceItemData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.request.ShapeShiftingItemRequest;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.appearance.AppearanceHolder;
 import org.l2jmobius.gameserver.entity.item.appearance.AppearanceStone;
 import org.l2jmobius.gameserver.entity.item.appearance.AppearanceType;
@@ -37,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.appearance.ExShapeShiftingResult;
 
 /**
+ * Handles the client request to use a shape-shifting item.<br>
+ * This packet initiates the process of transforming an actor's appearance based on an {@code Item} template.
  * @author UnAfraid
  */
 public class RequestShapeShiftingItem extends ClientPacket
@@ -122,7 +125,8 @@ public class RequestShapeShiftingItem extends ClientPacket
 		
 		final Item extractItem = request.getAppearanceExtractItem();
 		int extracItemId = 0;
-		if ((appearanceStone.getType() != AppearanceType.RESTORE) && (appearanceStone.getType() != AppearanceType.FIXED))
+		final AppearanceType stoneType = appearanceStone.getType();
+		if ((stoneType != AppearanceType.RESTORE) && (stoneType != AppearanceType.FIXED))
 		{
 			if (extractItem == null)
 			{
@@ -138,7 +142,8 @@ public class RequestShapeShiftingItem extends ClientPacket
 				return;
 			}
 			
-			if (!extractItem.getTemplate().isAppearanceable())
+			final ItemTemplate extractTemplate = extractItem.getTemplate();
+			if (!extractTemplate.isAppearanceable())
 			{
 				player.sendPacket(ExShapeShiftingResult.CLOSE);
 				player.removeRequest(ShapeShiftingItemRequest.class);
@@ -152,7 +157,8 @@ public class RequestShapeShiftingItem extends ClientPacket
 				return;
 			}
 			
-			if (extractItem.getTemplate().getCrystalType().isGreater(targetItem.getTemplate().getCrystalType()))
+			final ItemTemplate targetTemplate = targetItem.getTemplate();
+			if (extractTemplate.getCrystalType().isGreater(targetTemplate.getCrystalType()))
 			{
 				player.sendPacket(ExShapeShiftingResult.CLOSE);
 				player.removeRequest(ShapeShiftingItemRequest.class);
@@ -166,21 +172,24 @@ public class RequestShapeShiftingItem extends ClientPacket
 				return;
 			}
 			
-			if ((extractItem.getItemType() != targetItem.getItemType()) || (extractItem.getId() == targetItem.getId()) || (extractItem.getObjectId() == targetItem.getObjectId()))
+			final int extractId = extractItem.getId();
+			if ((extractItem.getItemType() != targetItem.getItemType()) || (extractId == targetItem.getId()) || (extractItem.getObjectId() == targetItem.getObjectId()))
 			{
 				player.sendPacket(ExShapeShiftingResult.CLOSE);
 				player.removeRequest(ShapeShiftingItemRequest.class);
 				return;
 			}
 			
-			if ((extractItem.getTemplate().getBodyPart() != targetItem.getTemplate().getBodyPart()) && ((extractItem.getTemplate().getBodyPart() != BodyPart.FULL_ARMOR) || (targetItem.getTemplate().getBodyPart() != BodyPart.CHEST)))
+			final BodyPart extractBodyPart = extractTemplate.getBodyPart();
+			final BodyPart targetBodyPart = targetTemplate.getBodyPart();
+			if ((extractBodyPart != targetBodyPart) && ((extractBodyPart != BodyPart.FULL_ARMOR) || (targetBodyPart != BodyPart.CHEST)))
 			{
 				player.sendPacket(ExShapeShiftingResult.CLOSE);
 				player.removeRequest(ShapeShiftingItemRequest.class);
 				return;
 			}
 			
-			extracItemId = extractItem.getId();
+			extracItemId = extractId;
 		}
 		
 		final long cost = appearanceStone.getCost();
@@ -199,7 +208,7 @@ public class RequestShapeShiftingItem extends ClientPacket
 			return;
 		}
 		
-		if ((appearanceStone.getType() == AppearanceType.NORMAL) && (inventory.destroyItem(ItemProcessType.FEE, extractItem, 1, player, this) == null))
+		if ((stoneType == AppearanceType.NORMAL) && (inventory.destroyItem(ItemProcessType.FEE, extractItem, 1, player, this) == null))
 		{
 			player.sendPacket(ExShapeShiftingResult.FAILED);
 			player.removeRequest(ShapeShiftingItemRequest.class);
@@ -209,42 +218,46 @@ public class RequestShapeShiftingItem extends ClientPacket
 		inventory.destroyItem(ItemProcessType.FEE, stone, 1, player, this);
 		player.reduceAdena(ItemProcessType.FEE, cost, extractItem, false);
 		
-		switch (appearanceStone.getType())
+		final ItemVariables targetVariables = targetItem.getVariables();
+		switch (stoneType)
 		{
 			case RESTORE:
 			{
 				targetItem.setVisualId(0);
-				targetItem.getVariables().set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, 0);
+				targetVariables.set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, 0);
 				break;
 			}
 			case NORMAL:
 			{
-				targetItem.setVisualId(extractItem.getId());
+				targetItem.setVisualId(extracItemId);
 				break;
 			}
 			case BLESSED:
 			{
-				targetItem.setVisualId(extractItem.getId());
+				targetItem.setVisualId(extracItemId);
 				break;
 			}
 			case FIXED:
 			{
 				targetItem.removeVisualSetSkills();
 				
+				final int stoneId = appearanceStone.getId();
 				if (appearanceStone.getVisualIds().isEmpty())
 				{
-					extracItemId = appearanceStone.getVisualId();
-					targetItem.setVisualId(appearanceStone.getVisualId());
-					targetItem.getVariables().set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, appearanceStone.getId());
+					final int stoneVisualId = appearanceStone.getVisualId();
+					extracItemId = stoneVisualId;
+					targetItem.setVisualId(stoneVisualId);
+					targetVariables.set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, stoneId);
 				}
 				else
 				{
 					final AppearanceHolder holder = appearanceStone.findVisualChange(targetItem);
 					if (holder != null)
 					{
-						extracItemId = holder.getVisualId();
-						targetItem.setVisualId(holder.getVisualId());
-						targetItem.getVariables().set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, appearanceStone.getId());
+						final int holderVisualId = holder.getVisualId();
+						extracItemId = holderVisualId;
+						targetItem.setVisualId(holderVisualId);
+						targetVariables.set(ItemVariables.VISUAL_APPEARANCE_STONE_ID, stoneId);
 					}
 				}
 				
@@ -253,13 +266,17 @@ public class RequestShapeShiftingItem extends ClientPacket
 			}
 		}
 		
-		if ((appearanceStone.getType() != AppearanceType.RESTORE) && (appearanceStone.getLifeTime() > 0))
+		if (stoneType != AppearanceType.RESTORE)
 		{
-			targetItem.getVariables().set(ItemVariables.VISUAL_APPEARANCE_LIFE_TIME, System.currentTimeMillis() + appearanceStone.getLifeTime());
-			targetItem.scheduleVisualLifeTime();
+			final long lifeTime = appearanceStone.getLifeTime();
+			if (lifeTime > 0)
+			{
+				targetVariables.set(ItemVariables.VISUAL_APPEARANCE_LIFE_TIME, System.currentTimeMillis() + lifeTime);
+				targetItem.scheduleVisualLifeTime();
+			}
 		}
 		
-		targetItem.getVariables().storeMe();
+		targetVariables.storeMe();
 		
 		final InventoryUpdate iu = new InventoryUpdate();
 		iu.addModifiedItem(targetItem);

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about the number of rewards available for a specific pledge mission.<br>
+ * It is used to update the user interface regarding mission progress and rewards.
  * @author Bonux, NasSeKa
  */
 public class ExPledgeMissionRewardCount extends ServerPacket
@@ -35,10 +37,17 @@ public class ExPledgeMissionRewardCount extends ServerPacket
 	private final int _doneMissionsCount;
 	private final int _availableMissionsCount;
 	
+	/**
+	 * Creates a new {@code ExPledgeMissionRewardCount} packet for a specific player.<br>
+	 * This constructor calculates the number of completed and available missions.<br>
+	 * It uses data from the {@code Player} object to set these values.
+	 * @param player The {@code Player} instance used to retrieve mission statistics.
+	 */
 	public ExPledgeMissionRewardCount(Player player)
 	{
 		_doneMissionsCount = player.getVariables().getInt(PlayerVariables.DAILY_MISSION_COUNT, 0);
-		_availableMissionsCount = player.getNobleLevel() == 1 ? 18 : player.getNobleLevel() >= 2 ? 20 : 16;
+		final int nobleLevel = player.getNobleLevel();
+		_availableMissionsCount = nobleLevel == 1 ? 18 : nobleLevel >= 2 ? 20 : 16;
 	}
 	
 	@Override

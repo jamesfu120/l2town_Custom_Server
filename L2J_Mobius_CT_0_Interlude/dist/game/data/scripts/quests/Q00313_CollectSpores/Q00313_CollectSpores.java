@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Collect Spores (313)
+ */
 public class Q00313_CollectSpores extends Quest
 {
 	// Item
@@ -51,7 +54,7 @@ public class Q00313_CollectSpores extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30150-05.htm"))
+		if (event.equals("30150-05.htm") && st.isCreated() && (player.getLevel() >= 8))
 		{
 			st.startQuest();
 		}

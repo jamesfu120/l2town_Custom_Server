@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.autopeel.ExReadyItemAutoPe
 import org.l2jmobius.gameserver.network.serverpackets.autopeel.ExStopItemAutoPeel;
 
 /**
+ * This packet is sent by the client to request stopping the automatic peeling of an item.<br>
+ * It informs the server that the player wants to cancel the current {@code AutoPeelRequest}.
  * @author Mobius
  */
 public class ExRequestStopItemAutoPeel extends ClientPacket

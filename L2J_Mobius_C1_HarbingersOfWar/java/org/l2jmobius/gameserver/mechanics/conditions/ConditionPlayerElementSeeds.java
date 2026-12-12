@@ -27,17 +27,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.Element;
 
 /**
+ * This class checks if a {@code Player} has specific element seeds.<br>
+ * It is used to verify elemental requirements for various game mechanics.
  * @author Mobius
  */
 public class ConditionPlayerElementSeeds extends Condition
 {
 	private final int _value;
 	
+	/**
+	 * This constructor initializes the condition with a specific seed value.<br>
+	 * The {@code value} determines the base for element calculations.
+	 * @param value The integer value used as the seed.
+	 */
 	public ConditionPlayerElementSeeds(int value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} meets specific element seed requirements.<br>
+	 * This method verifies that the player has enough unique elements.<br>
+	 * It returns {@code true} if the count of unique elements is at least {@code _value}.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} involved in the action.
+	 * @return {@code true} if the condition is met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

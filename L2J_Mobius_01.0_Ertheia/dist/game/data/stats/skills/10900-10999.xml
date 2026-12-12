@@ -327,8 +327,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">60</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>POSSESSION</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -360,9 +360,9 @@
 				<amount>20</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{2 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -375,8 +375,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">60</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>POSSESSION</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -396,9 +396,9 @@
 				<amount>20</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{2 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -411,8 +411,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">60</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>POSSESSION</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -428,9 +428,9 @@
 				<amount>40</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{2 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -443,8 +443,8 @@
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>
 			<value fromLevel="1" toLevel="1">60</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1010">{base + subIndex}</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1011" toSubLevel="1030">{base + 10 + 0.5 * subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="101" toSubLevel="110">{base + subIndex}</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="111" toSubLevel="130">{base + 10 + 0.5 * subIndex}</value>
 		</abnormalTime>
 		<abnormalType>POSSESSION</abnormalType>
 		<affectScope>SINGLE</affectScope>
@@ -472,9 +472,9 @@
 				<amount>20</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">
+			<effect name="Speed" fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">
 				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="2001" toSubLevel="2030">{2 * subIndex}</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="201" toSubLevel="230">{2 * subIndex}</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>

@@ -29,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Trials before the Battle (10848)
- * @author Kazumi
+ * @author Kazumi, Mobius
  */
 public final class Q10848_TrialsBeforeTheBattle extends Quest
 {
@@ -87,11 +87,21 @@ public final class Q10848_TrialsBeforeTheBattle extends Quest
 			}
 			case "lionna_blackbird_q10848_06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "lionna_blackbird_q10848_09.htm":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				break;
 			}

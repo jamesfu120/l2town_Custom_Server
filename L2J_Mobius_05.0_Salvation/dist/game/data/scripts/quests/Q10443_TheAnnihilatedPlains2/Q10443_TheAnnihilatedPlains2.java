@@ -76,6 +76,11 @@ public class Q10443_TheAnnihilatedPlains2 extends Quest
 			}
 			case "33839-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

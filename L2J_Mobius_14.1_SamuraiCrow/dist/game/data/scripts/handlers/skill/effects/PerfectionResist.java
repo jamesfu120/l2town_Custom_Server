@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the perfection resistance effect.<br>
+ * This class modifies the {@code Stat} values of a target to provide protection against specific mechanics.
  * @author Atronic
  */
 public class PerfectionResist extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PerfectionResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PerfectionResist(StatSet params)
 	{
 		super(params, Stat.PERFECTION_RESIST);

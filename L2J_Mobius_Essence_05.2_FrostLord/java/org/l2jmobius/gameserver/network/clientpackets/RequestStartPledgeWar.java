@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PledgeReceiveWarList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to initiate a pledge war.<br>
+ * This packet is processed by the server to validate and start the {@code ClanWar} for a specific clan.
  * @author Mobius
  */
 public class RequestStartPledgeWar extends ClientPacket
@@ -100,7 +102,7 @@ public class RequestStartPledgeWar extends ClientPacket
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
-		else if ((clanDeclaredWar.getLevel() < 3) || (clanDeclaredWar.getMembersCount() < PlayerConfig.ALT_CLAN_MEMBERS_FOR_WAR))
+		else if (((clanDeclaredWar.getLevel() < 3) || (clanDeclaredWar.getMembersCount() < PlayerConfig.ALT_CLAN_MEMBERS_FOR_WAR)) && !isAnswer(clanDeclaringWar, clanDeclaredWar)) // A clan that declared first can always be answered.
 		{
 			player.sendPacket(SystemMessageId.A_CLAN_WAR_CAN_ONLY_BE_DECLARED_IF_THE_CLAN_IS_LV_3_OR_HIGHER_AND_THE_NUMBER_OF_CLAN_MEMBERS_IS_15_OR_GREATER);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -109,6 +111,12 @@ public class RequestStartPledgeWar extends ClientPacket
 		else if (clanDeclaredWar.getDissolvingExpiryTime() > System.currentTimeMillis())
 		{
 			player.sendPacket(SystemMessageId.A_CLAN_WAR_CAN_NOT_BE_DECLARED_AGAINST_A_CLAN_THAT_IS_BEING_DISSOLVED);
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return;
+		}
+		else if (clanDeclaringWar.getDissolvingExpiryTime() > System.currentTimeMillis())
+		{
+			player.sendPacket(SystemMessageId.THE_TARGET_FOR_DECLARATION_IS_WRONG);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
@@ -177,5 +185,17 @@ public class RequestStartPledgeWar extends ClientPacket
 		}
 		
 		player.sendPacket(new PledgeReceiveWarList(player.getClan(), 0));
+	}
+	
+	/**
+	 * Checks if the target clan already declared war on the declaring clan, a declaration that can always be answered.
+	 * @param clanDeclaringWar The clan declaring war.
+	 * @param clanDeclaredWar The clan war is declared on.
+	 * @return {@code true} if this declaration answers a pending declaration of the target clan.
+	 */
+	private static boolean isAnswer(Clan clanDeclaringWar, Clan clanDeclaredWar)
+	{
+		final ClanWar clanWar = clanDeclaringWar.getWarWith(clanDeclaredWar.getId());
+		return (clanWar != null) && (clanWar.getState() == ClanWarState.BLOOD_DECLARATION) && (clanWar.getAttackerClanId() == clanDeclaredWar.getId());
 	}
 }

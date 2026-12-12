@@ -23,34 +23,56 @@ package handlers.skill.effects;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Me effect implementation.
+ * This class handles the "Target Me" skill effect.<br>
+ * It manages the logic for applying this specific effect to a {@code Creature}.
  * @author -Nemesiss-, Mobius, Bazookarpm
  */
 public class TargetMe extends AbstractEffect
 {
 	private final int _chance;
 	
-	public TargetMe(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code TargetMe} effect.<br>
+	 * This constructor initializes the effect with specific conditions and stat sets.<br>
+	 * It also extracts the success chance from the parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TargetMe(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect should be applied based on a random chance.<br>
+	 * It compares a random number against the internal chance value.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the action.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the random roll is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Rnd.get(100) < _chance;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It forces the target to focus on the source of the skill.<br>
+	 * The behavior changes depending on whether the target is a player or an NPC.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayable())
 		{
@@ -67,6 +89,14 @@ public class TargetMe extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes any locked target from the {@code effected} creature.<br>
+	 * This ensures the player can select new targets again.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_01" minZ="-3664" maxZ="-2864">
+				<node x="-98220" y="100314" />
+				<node x="-93925" y="102007" />
+				<node x="-95754" y="103735" />
+				<node x="-98186" y="102776" />
+			</territory>
+		</territories>
+		<npc id="20496" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_02" minZ="-3740" maxZ="-3040">
+				<node x="-96564" y="98436" />
+				<node x="-92323" y="99029" />
+				<node x="-91976" y="103016" />
+				<node x="-97591" y="99988" />
+			</territory>
+		</territories>
+		<npc id="20496" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20500" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_03" minZ="-3716" maxZ="-2916">
+				<node x="-92222" y="99365" />
+				<node x="-87934" y="99872" />
+				<node x="-87088" y="101108" />
+				<node x="-90154" y="103859" />
+				<node x="-91868" y="103040" />
+			</territory>
+		</territories>
+		<npc id="20496" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_04" minZ="-3572" maxZ="-2972">
+				<node x="-87013" y="101152" />
+				<node x="-86290" y="102891" />
+				<node x="-86637" y="104750" />
+				<node x="-88038" y="105818" />
+				<node x="-89004" y="105604" />
+				<node x="-90074" y="103901" />
+			</territory>
+		</territories>
+		<npc id="20496" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20500" count="3" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_05" minZ="-3640" maxZ="-3140">
+				<node x="-95250" y="105015" />
+				<node x="-95937" y="109031" />
+				<node x="-98216" y="108700" />
+				<node x="-98128" y="104096" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20496" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="12" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="7" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_06" minZ="-3908" maxZ="-2708">
+				<node x="-92850" y="104286" />
+				<node x="-90889" y="104952" />
+				<node x="-91756" y="106782" />
+				<node x="-95570" y="107440" />
+				<node x="-95130" y="104826" />
+			</territory>
+		</territories>
+		<npc id="20496" count="9" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="10" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="7" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_07" minZ="-3912" maxZ="-3112">
+				<node x="-95637" y="109483" />
+				<node x="-95581" y="107558" />
+				<node x="-91717" y="106862" />
+				<node x="-91112" y="107928" />
+				<node x="-93361" y="109981" />
+			</territory>
+		</territories>
+		<npc id="20497" count="7" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_08" minZ="-3676" maxZ="-3076">
+				<node x="-98228" y="108800" />
+				<node x="-95895" y="109146" />
+				<node x="-95524" y="110170" />
+				<node x="-96588" y="112416" />
+				<node x="-98224" y="112417" />
+			</territory>
+		</territories>
+		<npc id="20497" count="3" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_09" minZ="-3736" maxZ="-2936">
+				<node x="-98218" y="112506" />
+				<node x="-96542" y="112511" />
+				<node x="-95144" y="114945" />
+				<node x="-97220" y="116900" />
+				<node x="-98212" y="116972" />
+			</territory>
+		</territories>
+		<npc id="20497" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_10" minZ="-3916" maxZ="-2716">
+				<node x="-95200" y="110248" />
+				<node x="-93384" y="110120" />
+				<node x="-91156" y="112612" />
+				<node x="-93590" y="114946" />
+				<node x="-95066" y="114882" />
+				<node x="-96464" y="112391" />
+			</territory>
+		</territories>
+		<npc id="20496" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="9" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="6" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_11" minZ="-3908" maxZ="-2708">
+				<node x="-90132" y="107440" />
+				<node x="-87572" y="110732" />
+				<node x="-91108" y="112492" />
+				<node x="-93225" y="110080" />
+			</territory>
+		</territories>
+		<npc id="20496" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="5" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_12" minZ="-3684" maxZ="-2884">
+				<node x="-98248" y="117028" />
+				<node x="-96654" y="117468" />
+				<node x="-94744" y="120383" />
+				<node x="-96338" y="120746" />
+				<node x="-98264" y="119450" />
+			</territory>
+		</territories>
+		<npc id="20496" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_13" minZ="-3676" maxZ="-2776">
+				<node x="-93507" y="115075" />
+				<node x="-90746" y="118919" />
+				<node x="-92167" y="120462" />
+				<node x="-94626" y="120366" />
+				<node x="-96153" y="117076" />
+				<node x="-95000" y="115033" />
+			</territory>
+		</territories>
+		<npc id="20496" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="8" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="6" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="3" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+		<npc id="20500" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_14" minZ="-3636" maxZ="-2836">
+				<node x="-93410" y="115021" />
+				<node x="-91016" y="112672" />
+				<node x="-88716" y="115276" />
+				<node x="-88832" y="118440" />
+				<node x="-90588" y="118896" />
+			</territory>
+		</territories>
+		<npc id="20496" count="3" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Archer -->
+		<npc id="20497" count="10" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20499" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Footman -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_15" minZ="-3600" maxZ="-2800">
+				<node x="-90984" y="112628" />
+				<node x="-87988" y="111064" />
+				<node x="-86960" y="114732" />
+				<node x="-88752" y="115056" />
+			</territory>
+		</territories>
+		<npc id="20497" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Skirmisher -->
+		<npc id="20498" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Supplier -->
+		<npc id="20500" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Sentinel -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_21s" minZ="-3720" maxZ="-3120">
+				<node x="-95382" y="101898" />
+				<node x="-94802" y="101966" />
+				<node x="-94767" y="102625" />
+				<node x="-95160" y="102693" />
+				<node x="-95595" y="102504" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_23s" minZ="-3728" maxZ="-3228">
+				<node x="-90379" y="99890" />
+				<node x="-90090" y="100200" />
+				<node x="-90159" y="100585" />
+				<node x="-90697" y="100722" />
+				<node x="-90933" y="100205" />
+			</territory>
+		</territories>
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_25s" minZ="-3512" maxZ="-3012">
+				<node x="-97492" y="106352" />
+				<node x="-97028" y="106404" />
+				<node x="-96868" y="106828" />
+				<node x="-97076" y="107172" />
+				<node x="-97459" y="107140" />
+				<node x="-97663" y="106816" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_26s" minZ="-3844" maxZ="-3544">
+				<node x="-94151" y="106168" />
+				<node x="-93299" y="105623" />
+				<node x="-92826" y="106323" />
+				<node x="-93646" y="106877" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_27s" minZ="-4016" maxZ="-3716">
+				<node x="-93798" y="107508" />
+				<node x="-93041" y="107627" />
+				<node x="-93046" y="108165" />
+				<node x="-93405" y="108426" />
+				<node x="-93901" y="108202" />
+			</territory>
+		</territories>
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_28s" minZ="-3712" maxZ="-3312">
+				<node x="-97303" y="110259" />
+				<node x="-96745" y="110429" />
+				<node x="-96816" y="110831" />
+				<node x="-97394" y="111039" />
+				<node x="-97576" y="110561" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_29s" minZ="-3716" maxZ="-3216">
+				<node x="-91560" y="109640" />
+				<node x="-91120" y="109892" />
+				<node x="-91264" y="110508" />
+				<node x="-91792" y="110424" />
+				<node x="-91888" y="109888" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_30s" minZ="-3576" maxZ="-3176">
+				<node x="-90836" y="111220" />
+				<node x="-90252" y="111188" />
+				<node x="-90148" y="111808" />
+				<node x="-90776" y="111760" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_31s" minZ="-3808" maxZ="-3408">
+				<node x="-93687" y="111529" />
+				<node x="-93143" y="111844" />
+				<node x="-93012" y="112700" />
+				<node x="-93891" y="113293" />
+				<node x="-94746" y="112718" />
+				<node x="-94560" y="111746" />
+			</territory>
+		</territories>
+		<npc id="20495" count="3" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="4" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_34s" minZ="-3716" maxZ="-3216">
+				<node x="-94171" y="117321" />
+				<node x="-93541" y="117368" />
+				<node x="-93455" y="117896" />
+				<node x="-94029" y="118121" />
+				<node x="-94348" y="117765" />
+			</territory>
+		</territories>
+		<npc id="20495" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_35s" minZ="-3584" maxZ="-3084">
+				<node x="-92359" y="119084" />
+				<node x="-91724" y="118862" />
+				<node x="-91605" y="119607" />
+				<node x="-92284" y="119789" />
+			</territory>
+		</territories>
+		<npc id="20495" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20546" count="1" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio15_1721_36s" minZ="-3644" maxZ="-3144">
+				<node x="-91648" y="113612" />
+				<node x="-90332" y="113584" />
+				<node x="-90288" y="116760" />
+				<node x="-91668" y="116732" />
+			</territory>
+		</territories>
+		<npc id="20495" count="6" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Prefect -->
+		<npc id="20501" count="2" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Priest -->
+		<npc id="20546" count="7" respawnTime="60sec" respawnRandom="20sec" /> <!-- Turek Orc Elder -->
+	</spawn>
+	<spawn name="OrcBarracks">
+		<group>
+			<npc id="20495" x="-90187" y="111899" z="-3400" heading="49864" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-90279" y="115373" z="-3528" heading="50383" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-90252" y="114733" z="-3520" heading="22744" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-93780" y="117342" z="-3608" heading="37007" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-94780" y="112596" z="-3696" heading="27150" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-93630" y="111533" z="-3704" heading="23683" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-91596" y="109618" z="-3544" heading="56913" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-97055" y="111027" z="-3472" heading="36940" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-93774" y="106849" z="-3696" heading="36860" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-90189" y="107521" z="-3520" heading="62313" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-90145" y="107502" z="-3504" heading="62466" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20495" x="-95489" y="102560" z="-3552" heading="45870" respawnTime="60sec" /> <!-- Turek Orc Prefect -->
+			<npc id="20496" x="-87307" y="113017" z="-3032" heading="2648" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-85981" y="113702" z="-2776" heading="55957" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-91600" y="113171" z="-3544" heading="14035" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-96154" y="111759" z="-3456" heading="19222" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-95432" y="110371" z="-3520" heading="36403" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-97962" y="108811" z="-3440" heading="17608" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-95248" y="104880" z="-3408" heading="47864" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-96081" y="101108" z="-3336" heading="25838" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20496" x="-92017" y="102351" z="-3408" heading="48490" respawnTime="60sec" /> <!-- Turek Orc Archer -->
+			<npc id="20497" x="-91628" y="99875" z="-3632" heading="34052" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-88777" y="100076" z="-3552" heading="45356" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-89078" y="99915" z="-3552" heading="18091" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-89201" y="100089" z="-3544" heading="48805" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-88842" y="114994" z="-3440" heading="50128" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-90910" y="112546" z="-3464" heading="21045" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-96042" y="111625" z="-3464" heading="15155" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-90574" y="107678" z="-3608" heading="32638" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-93594" y="104403" z="-3440" heading="53937" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-93764" y="104315" z="-3440" heading="53550" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-95930" y="103211" z="-3464" heading="14355" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-95643" y="102957" z="-3480" heading="4111" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-96257" y="102342" z="-3536" heading="55126" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-96062" y="100973" z="-3320" heading="18910" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-94227" y="101511" z="-3464" heading="56142" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-95419" y="101111" z="-3408" heading="26148" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-92843" y="101508" z="-3544" heading="61632" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-90753" y="101586" z="-3416" heading="64382" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-90755" y="101041" z="-3504" heading="61761" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-96678" y="100811" z="-3272" heading="16213" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-89883" y="101085" z="-3456" heading="22645" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-88228" y="102167" z="-3384" heading="63253" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-87714" y="102386" z="-3416" heading="18336" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-86871" y="102065" z="-3432" heading="49269" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20497" x="-89653" y="104446" z="-3440" heading="21489" respawnTime="60sec" /> <!-- Turek Orc Skirmisher -->
+			<npc id="20498" x="-91743" y="100086" z="-3632" heading="58175" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-90589" y="100200" z="-3552" heading="61914" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-89446" y="100146" z="-3536" heading="14059" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-86740" y="102380" z="-3432" heading="1717" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-88782" y="105164" z="-3312" heading="63206" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-88573" y="115269" z="-3424" heading="8766" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-96679" y="102322" z="-3520" heading="56856" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-95822" y="102815" z="-3512" heading="36263" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-90932" y="102870" z="-3464" heading="9009" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-94950" y="101555" z="-3488" heading="59793" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-95441" y="101757" z="-3552" heading="9394" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-88515" y="101326" z="-3440" heading="27410" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-89393" y="104038" z="-3432" heading="14575" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-87215" y="100323" z="-3536" heading="35592" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20498" x="-86954" y="102082" z="-3432" heading="16852" respawnTime="60sec" /> <!-- Turek Orc Supplier -->
+			<npc id="20499" x="-89990" y="113433" z="-3504" heading="64728" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-87186" y="113582" z="-3104" heading="20071" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-87606" y="115253" z="-3368" heading="32065" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-91732" y="111469" z="-3632" heading="17550" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-95608" y="114732" z="-3344" heading="28625" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-95518" y="116657" z="-3384" heading="25071" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-93985" y="114653" z="-3304" heading="40412" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-96332" y="111666" z="-3440" heading="22319" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-96663" y="112119" z="-3568" heading="2625" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-95166" y="110028" z="-3568" heading="28213" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-96398" y="108148" z="-3440" heading="14088" respawnTime="60sec" /> <!-- Turek Orc Footman -->
+			<npc id="20499" x="-95910" y="107950" z="-3456" heading="32886" respawnTime="60sec" /> <!-- Turek Orc Footman -->
+			<npc id="20499" x="-97890" y="104397" z="-3520" heading="36406" respawnTime="60sec" /> <!-- Turek Orc Footman -->
+			<npc id="20499" x="-96445" y="106501" z="-3384" heading="34759" respawnTime="60sec" /> <!-- Turek Orc Footman -->
+			<npc id="20499" x="-97913" y="105655" z="-3520" heading="52266" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-96269" y="105045" z="-3368" heading="43954" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-97848" y="108117" z="-3424" heading="47939" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-97996" y="107634" z="-3424" heading="42314" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-95783" y="102372" z="-3552" heading="35343" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-91352" y="102699" z="-3440" heading="29854" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-95298" y="101225" z="-3432" heading="4835" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-92466" y="101406" z="-3560" heading="25188" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-89559" y="101329" z="-3424" heading="29116" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-89136" y="104110" z="-3424" heading="39622" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-87525" y="101913" z="-3424" heading="56854" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20499" x="-87113" y="100235" z="-3528" heading="9596" respawnTime="60sec" /> <!-- Turek Orc Footman -->
+			<npc id="20499" x="-88112" y="100539" z="-3536" heading="27343" respawnTime="60sec"> <!-- Turek Orc Footman -->
+				<parameters>
+					<param name="hasMinions" value="true" />
+				</parameters>
+			</npc>
+			<npc id="20500" x="-88809" y="115128" z="-3440" heading="13800" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-91034" y="113885" z="-3544" heading="16500" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-91213" y="114986" z="-3544" heading="1741" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-90233" y="115088" z="-3504" heading="14632" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-91258" y="115318" z="-3544" heading="43464" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-90362" y="118553" z="-3328" heading="29079" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-95778" y="110857" z="-3480" heading="10250" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-97631" y="109530" z="-3456" heading="34873" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-94824" y="109472" z="-3704" heading="2863" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-95716" y="107404" z="-3528" heading="18408" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-95345" y="105393" z="-3408" heading="20698" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20500" x="-96449" y="104918" z="-3376" heading="26055" respawnTime="60sec" /> <!-- Turek Orc Sentinel -->
+			<npc id="20501" x="-90131" y="111426" z="-3456" heading="46702" respawnTime="60sec" /> <!-- Turek Orc Priest -->
+			<npc id="20501" x="-91127" y="109715" z="-3544" heading="25822" respawnTime="60sec" /> <!-- Turek Orc Priest -->
+			<npc id="20501" x="-93048" y="108312" z="-3872" heading="34109" respawnTime="60sec" /> <!-- Turek Orc Priest -->
+			<npc id="20501" x="-94161" y="106153" z="-3688" heading="5208" respawnTime="60sec" /> <!-- Turek Orc Priest -->
+			<npc id="20546" x="-90258" y="115059" z="-3512" heading="55957" respawnTime="60sec" /> <!-- Turek Orc Elder -->
+			<npc id="20546" x="-93529" y="107013" z="-3736" heading="36319" respawnTime="60sec" /> <!-- Turek Orc Elder -->
+			<npc id="20546" x="-96798" y="106632" z="-3392" heading="48075" respawnTime="60sec" /> <!-- Turek Orc Elder -->
+			<npc id="30597" x="-85700" y="106591" z="-3552" heading="16384" respawnTime="60sec" /> <!-- Piotur -->
+			<npc id="30617" x="-94368" y="110848" z="-3696" respawnTime="60sec" /> <!-- Burai -->
+			<npc id="30648" x="-85002" y="105749" z="-3592" heading="20480" respawnTime="60sec" /> <!-- Santiago -->
+			<npc id="30674" x="-97611" y="106574" z="-3400" respawnTime="60sec" /> <!-- Daurin Hammercrush -->
+		</group>
+	</spawn>
+</list>

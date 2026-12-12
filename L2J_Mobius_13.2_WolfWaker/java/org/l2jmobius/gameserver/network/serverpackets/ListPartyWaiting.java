@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of players currently waiting in the party matching system to the client.<br>
+ * It allows the client to display the current queue status.
  * @author Mobius
  */
 public class ListPartyWaiting extends ServerPacket
@@ -42,11 +44,20 @@ public class ListPartyWaiting extends ServerPacket
 	private final List<MatchingRoom> _rooms = new ArrayList<>();
 	private final int _size;
 	
+	/**
+	 * Creates a packet containing a list of party matching rooms.<br>
+	 * This method retrieves rooms based on the specified criteria and handles pagination.<br>
+	 * It limits the number of rooms returned to {@code 64} per page.
+	 * @param type The level type of the matching room.
+	 * @param location The map location identifier.
+	 * @param page The current page number for the results.
+	 * @param requestorLevel The level of the player requesting the list.
+	 */
 	public ListPartyWaiting(PartyMatchingRoomLevelType type, int location, int page, int requestorLevel)
 	{
 		final List<MatchingRoom> rooms = MatchingRoomManager.getInstance().getPartyMathchingRooms(location, type, requestorLevel);
 		_size = rooms.size();
-		final int startIndex = (page - 1) * NUM_PER_PAGE;
+		final int startIndex = (Math.max(page, 1) - 1) * NUM_PER_PAGE;
 		int chunkSize = _size - startIndex;
 		if (chunkSize > NUM_PER_PAGE)
 		{

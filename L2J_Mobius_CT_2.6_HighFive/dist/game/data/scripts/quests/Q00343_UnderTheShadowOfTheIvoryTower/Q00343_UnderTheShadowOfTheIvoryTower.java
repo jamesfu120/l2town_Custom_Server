@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00343_UnderTheShadowOfTheIvoryTower;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Under The Shadow Of The Ivory Tower (343)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 {
@@ -42,7 +46,7 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 	
 	// Rewards
 	private static final int TOWER_SHIELD = 103;
-	private static final int NICKLACE_OF_MAGIC = 118;
+	private static final int GHOST_STAFF = 188;
 	private static final int SAGES_BLOOD = 316;
 	private static final int SQUARE_SHIELD = 630;
 	private static final int SCROLL_OF_ESCAPE = 736;
@@ -85,7 +89,7 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 		{
 			case "30834-05.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && player.isInCategory(CategoryType.WIZARD_GROUP) && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.setMemoState(1);
 					qs.setMemoStateEx(1, 0);
@@ -104,6 +108,11 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			}
 			case "30834-08.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (hasQuestItems(player, NEBULITE_ORB))
 				{
 					giveAdena(player, (getQuestItemsCount(player, NEBULITE_ORB) * 120), true);
@@ -124,6 +133,11 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			}
 			case "30835-02.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				if (!hasQuestItems(player, ECTOPLASM_LIQUEUR))
 				{
 					htmltext = event;
@@ -157,7 +171,7 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 					}
 					else if (chance <= 579)
 					{
-						giveItems(player, NICKLACE_OF_MAGIC, 1);
+						giveItems(player, GHOST_STAFF, 1);
 					}
 					else if (chance <= 581)
 					{
@@ -185,15 +199,18 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			{
 				if (qs.isMemoState(1))
 				{
-					if (qs.getMemoStateEx(1) >= 25)
+					final int memoStateEx = qs.getMemoStateEx(1);
+					final long orbs = getQuestItemsCount(player, NEBULITE_ORB);
+					
+					if (memoStateEx >= 25)
 					{
 						htmltext = event;
 					}
-					else if ((qs.getMemoStateEx(1) >= 1) && (qs.getMemoStateEx(1) < 25) && (getQuestItemsCount(player, NEBULITE_ORB) < 10))
+					else if ((memoStateEx >= 1) && (memoStateEx < 25) && (orbs < 10))
 					{
 						htmltext = "30934-06.html";
 					}
-					else if ((qs.getMemoStateEx(1) >= 1) && (qs.getMemoStateEx(1) < 25) && (getQuestItemsCount(player, NEBULITE_ORB) > 10))
+					else if ((memoStateEx >= 1) && (memoStateEx < 25) && (orbs >= 10))
 					{
 						qs.setMemoState(2);
 						takeItems(player, NEBULITE_ORB, 10);
@@ -208,9 +225,15 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 				{
 					final int i0 = getRandom(100);
 					final int i1 = getRandom(3);
-					if ((i0 < 20) && (i1 == 0))
+					
+					// Retail pays the greed counter on every result but the last one.
+					if (i0 < 50)
 					{
 						qs.setMemoStateEx(1, qs.getMemoStateEx(1) + 4);
+					}
+					
+					if ((i0 < 20) && (i1 == 0))
+					{
 						qs.set("param1", 0);
 						htmltext = event;
 					}
@@ -275,17 +298,19 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			{
 				if (qs.isMemoState(2))
 				{
-					if (qs.getInt("param1") == 0)
+					final int param1 = qs.getInt("param1");
+					
+					if (param1 == 0)
 					{
 						giveItems(player, NEBULITE_ORB, 10);
 						qs.set("param1", 4);
 						htmltext = event;
 					}
-					else if (qs.getInt("param1") == 1)
+					else if (param1 == 1)
 					{
 						htmltext = "30934-11b.html";
 					}
-					else if (qs.getInt("param1") == 2)
+					else if (param1 == 2)
 					{
 						giveItems(player, NEBULITE_ORB, 20);
 						qs.set("param1", 4);
@@ -300,19 +325,21 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			{
 				if (qs.isMemoState(2))
 				{
-					if (qs.getInt("param1") == 0)
+					final int param1 = qs.getInt("param1");
+					
+					if (param1 == 0)
 					{
 						giveItems(player, NEBULITE_ORB, 20);
 						qs.set("param1", 4);
 						htmltext = event;
 					}
-					else if (qs.getInt("param1") == 1)
+					else if (param1 == 1)
 					{
 						giveItems(player, NEBULITE_ORB, 10);
 						qs.set("param1", 4);
 						htmltext = "30934-12b.html";
 					}
-					else if (qs.getInt("param1") == 2)
+					else if (param1 == 2)
 					{
 						htmltext = "30934-12c.html";
 					}
@@ -325,17 +352,19 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			{
 				if (qs.isMemoState(2))
 				{
-					if (qs.getInt("param1") == 0)
+					final int param1 = qs.getInt("param1");
+					
+					if (param1 == 0)
 					{
 						htmltext = event;
 					}
-					else if (qs.getInt("param1") == 1)
+					else if (param1 == 1)
 					{
 						giveItems(player, NEBULITE_ORB, 20);
 						qs.set("param1", 4);
 						htmltext = "30934-13b.html";
 					}
-					else if (qs.getInt("param1") == 2)
+					else if (param1 == 2)
 					{
 						giveItems(player, NEBULITE_ORB, 10);
 						qs.set("param1", 4);
@@ -361,45 +390,54 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			}
 			case "30935-05.html":
 			{
-				if ((qs.getInt("param1") == 0) && (qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				final int param1 = qs.getInt("param1");
+				final int param2 = qs.getInt("param2");
+				final long orbs = getQuestItemsCount(player, NEBULITE_ORB);
+				
+				if ((param1 == 0) && (param2 == 0) && (orbs >= 10))
 				{
 					qs.set("param1", 1);
 					qs.set("param2", 2);
 					htmltext = event;
 				}
-				else if ((qs.getInt("param1") == 1) && (qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 1) && (param2 == 0) && (orbs >= 10))
 				{
 					qs.set("param1", 2);
 					qs.set("param2", 2);
 					htmltext = "30935-05a.html";
 				}
-				else if ((qs.getInt("param1") == 2) && (qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 2) && (param2 == 0) && (orbs >= 10))
 				{
 					qs.set("param1", 3);
 					qs.set("param2", 2);
 					htmltext = "30935-05b.html";
 				}
-				else if ((qs.getInt("param1") == 3) && (qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 3) && (param2 == 0) && (orbs >= 10))
 				{
 					qs.set("param1", 4);
 					qs.set("param2", 2);
 					htmltext = "30935-05c.html";
 				}
-				else if ((qs.getInt("param1") == 4) && (qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 4) && (param2 == 0) && (orbs >= 10))
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					giveItems(player, NEBULITE_ORB, 310);
 					htmltext = "30935-05d.html";
 				}
-				else if ((qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param2 == 1) && (orbs >= 10))
 				{
 					takeItems(player, NEBULITE_ORB, 10);
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					htmltext = "30935-06.html";
 				}
-				else if (getQuestItemsCount(player, NEBULITE_ORB) < 10)
+				else if (orbs < 10)
 				{
 					htmltext = "30935-03.html";
 				}
@@ -407,45 +445,54 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			}
 			case "30935-07.html":
 			{
-				if ((qs.getInt("param2") == 0) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				final int param1 = qs.getInt("param1");
+				final int param2 = qs.getInt("param2");
+				final long orbs = getQuestItemsCount(player, NEBULITE_ORB);
+				
+				if ((param2 == 0) && (orbs >= 10))
 				{
 					takeItems(player, NEBULITE_ORB, 10);
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					htmltext = event;
 				}
-				else if ((qs.getInt("param1") == 0) && (qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 0) && (param2 == 1) && (orbs >= 10))
 				{
 					qs.set("param1", 1);
 					qs.set("param2", 2);
 					htmltext = "30935-08.html";
 				}
-				else if ((qs.getInt("param1") == 1) && (qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 1) && (param2 == 1) && (orbs >= 10))
 				{
 					qs.set("param1", 2);
 					qs.set("param2", 2);
 					htmltext = "30935-08a.html";
 				}
-				else if ((qs.getInt("param1") == 2) && (qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 2) && (param2 == 1) && (orbs >= 10))
 				{
 					qs.set("param1", 3);
 					qs.set("param2", 2);
 					htmltext = "30935-08b.html";
 				}
-				else if ((qs.getInt("param1") == 3) && (qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 3) && (param2 == 1) && (orbs >= 10))
 				{
 					qs.set("param1", 4);
 					qs.set("param2", 2);
 					htmltext = "30935-08c.html";
 				}
-				else if ((qs.getInt("param1") == 4) && (qs.getInt("param2") == 1) && (getQuestItemsCount(player, NEBULITE_ORB) >= 10))
+				else if ((param1 == 4) && (param2 == 1) && (orbs >= 10))
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					giveItems(player, NEBULITE_ORB, 310);
 					htmltext = "30935-08d.html";
 				}
-				else if (getQuestItemsCount(player, NEBULITE_ORB) < 10)
+				else if (orbs < 10)
 				{
 					htmltext = "30935-03.html";
 				}
@@ -453,28 +500,35 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 			}
 			case "30935-09.html":
 			{
-				if (qs.getInt("param1") == 1)
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
+				final int param1 = qs.getInt("param1");
+				
+				if (param1 == 1)
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					giveItems(player, NEBULITE_ORB, 10);
 					htmltext = event;
 				}
-				else if (qs.getInt("param1") == 2)
+				else if (param1 == 2)
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					giveItems(player, NEBULITE_ORB, 30);
 					htmltext = "30935-09a.html";
 				}
-				else if (qs.getInt("param1") == 3)
+				else if (param1 == 3)
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
 					giveItems(player, NEBULITE_ORB, 70);
 					htmltext = "30935-09b.html";
 				}
-				else if (qs.getInt("param1") == 4)
+				else if (param1 == 4)
 				{
 					qs.set("param1", 0);
 					qs.set("param2", 2);
@@ -510,61 +564,6 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(killer, false);
-		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
-		{
-			switch (npc.getId())
-			{
-				case MANASHEN_GARGOYLE:
-				case ENCHANTED_MONSTEREYE:
-				{
-					if (getRandom(100) < 63)
-					{
-						giveItems(killer, NEBULITE_ORB, 1);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					
-					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 12))
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
-					}
-					break;
-				}
-				case ENCHANTED_STONE_GOLEM:
-				{
-					if (getRandom(100) < 65)
-					{
-						giveItems(killer, NEBULITE_ORB, 1);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					
-					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 12))
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
-					}
-					break;
-				}
-				case ENCHANTED_IRON_GOLEM:
-				{
-					if (getRandom(100) < 68)
-					{
-						giveItems(killer, NEBULITE_ORB, 1);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-					
-					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 13))
-					{
-						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
-					}
-					break;
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -638,5 +637,60 @@ public class Q00343_UnderTheShadowOfTheIvoryTower extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs != null) && qs.isStarted() && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true))
+		{
+			switch (npc.getId())
+			{
+				case MANASHEN_GARGOYLE:
+				case ENCHANTED_MONSTEREYE:
+				{
+					if (getRandom(100) < 63)
+					{
+						giveItems(killer, NEBULITE_ORB, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					
+					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 12))
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
+					}
+					break;
+				}
+				case ENCHANTED_STONE_GOLEM:
+				{
+					if (getRandom(100) < 65)
+					{
+						giveItems(killer, NEBULITE_ORB, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					
+					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 12))
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
+					}
+					break;
+				}
+				case ENCHANTED_IRON_GOLEM:
+				{
+					if (getRandom(100) < 68)
+					{
+						giveItems(killer, NEBULITE_ORB, 1);
+						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+					}
+					
+					if ((qs.getMemoStateEx(1) > 1) && (getRandom(100) <= 13))
+					{
+						qs.setMemoStateEx(1, qs.getMemoStateEx(1) - 1);
+					}
+					break;
+				}
+			}
+		}
 	}
 }

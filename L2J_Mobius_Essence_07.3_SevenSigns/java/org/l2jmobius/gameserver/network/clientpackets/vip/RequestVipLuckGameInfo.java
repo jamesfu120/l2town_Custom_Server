@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.vip.ReceiveVipLuckyGameInfo;
 
+/**
+ * This packet is sent by the client to request information regarding VIP lucky game rewards.<br>
+ * It allows the server to identify which specific data the player wants to view.
+ */
 public class RequestVipLuckGameInfo extends ClientPacket
 {
 	@Override

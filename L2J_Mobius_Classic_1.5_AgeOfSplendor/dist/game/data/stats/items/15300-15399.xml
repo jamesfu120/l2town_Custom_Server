@@ -35,6 +35,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="15369" name="Copied Honey Watermelon Seed" type="EtcItem">
 		<!-- Giant Watermelon Event: double-click summons a Young Honey Watermelon. -->
@@ -45,5 +46,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

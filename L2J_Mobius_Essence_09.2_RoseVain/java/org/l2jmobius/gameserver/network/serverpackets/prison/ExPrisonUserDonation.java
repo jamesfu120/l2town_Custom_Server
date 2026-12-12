@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify them about a user donation in the prison system.<br>
+ * It handles the communication of donation details between the server and the player.
  * @author Fakee
  */
 public class ExPrisonUserDonation extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes the {@code ExPrisonUserDonation} packet.<br>
+	 * It sets whether the donation was successful.
+	 * @param success The status of the donation as a {@code boolean}.
+	 */
 	public ExPrisonUserDonation(boolean success)
 	{
 		_success = success;

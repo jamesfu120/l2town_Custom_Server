@@ -404,10 +404,10 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, KIRUNAS_REMAINS1, TONARS_REMAINS1))
 						{
 							giveItems(player, VENDETTA_TOTEM, 1);
-							takeItems(player, BRAKIS_REMAINS1, 1);
-							takeItems(player, TONARS_REMAINS1, 1);
-							takeItems(player, HERMODTS_REMAINS1, 1);
-							takeItems(player, KIRUNAS_REMAINS1, 1);
+							takeItems(player, BRAKIS_REMAINS1, -1);
+							takeItems(player, TONARS_REMAINS1, -1);
+							takeItems(player, HERMODTS_REMAINS1, -1);
+							takeItems(player, KIRUNAS_REMAINS1, -1);
 							qs.setCond(3);
 							htmltext = "30510-07.html";
 						}
@@ -424,7 +424,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						}
 						else
 						{
-							takeItems(player, VENDETTA_TOTEM, 1);
+							takeItems(player, VENDETTA_TOTEM, -1);
 							giveItems(player, WARSPIRIT_TOTEM, 1);
 							giveItems(player, BRAKIS_REMAINS2, 1);
 							giveItems(player, TONARS_REMAINS2, 1);
@@ -464,7 +464,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 				{
 					if (hasQuestItems(player, RACOYS_TOTEM, VIVIANTES_LETTER) && !hasQuestItems(player, INSECT_DIAGRAM_BOOK))
 					{
-						takeItems(player, VIVIANTES_LETTER, 1);
+						takeItems(player, VIVIANTES_LETTER, -1);
 						giveItems(player, INSECT_DIAGRAM_BOOK, 1);
 						htmltext = "30436-01.html";
 					}
@@ -496,13 +496,13 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, KIRUNAS_SKULL, KIRUNAS_RIB_BONE, KIRUNAS_SPINE, KIRUNAS_ARM_BONE, KIRUNAS_THIGH_BONE))
 						{
-							takeItems(player, RACOYS_TOTEM, 1);
-							takeItems(player, INSECT_DIAGRAM_BOOK, 1);
-							takeItems(player, KIRUNAS_SKULL, 1);
-							takeItems(player, KIRUNAS_RIB_BONE, 1);
-							takeItems(player, KIRUNAS_SPINE, 1);
-							takeItems(player, KIRUNAS_ARM_BONE, 1);
-							takeItems(player, KIRUNAS_THIGH_BONE, 1);
+							takeItems(player, RACOYS_TOTEM, -1);
+							takeItems(player, INSECT_DIAGRAM_BOOK, -1);
+							takeItems(player, KIRUNAS_SKULL, -1);
+							takeItems(player, KIRUNAS_RIB_BONE, -1);
+							takeItems(player, KIRUNAS_SPINE, -1);
+							takeItems(player, KIRUNAS_ARM_BONE, -1);
+							takeItems(player, KIRUNAS_THIGH_BONE, -1);
 							giveItems(player, KIRUNAS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, TONARS_REMAINS1))
 							{
@@ -532,12 +532,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, HERMODTS_SKULL, HERMODTS_RIB_BONE, HERMODTS_SPINE, HERMODTS_ARM_BONE, HERMODTS_THIGH_BONE))
 						{
-							takeItems(player, MANAKIAS_TOTEM, 1);
-							takeItems(player, HERMODTS_SKULL, 1);
-							takeItems(player, HERMODTS_RIB_BONE, 1);
-							takeItems(player, HERMODTS_SPINE, 1);
-							takeItems(player, HERMODTS_ARM_BONE, 1);
-							takeItems(player, HERMODTS_THIGH_BONE, 1);
+							takeItems(player, MANAKIAS_TOTEM, -1);
+							takeItems(player, HERMODTS_SKULL, -1);
+							takeItems(player, HERMODTS_RIB_BONE, -1);
+							takeItems(player, HERMODTS_SPINE, -1);
+							takeItems(player, HERMODTS_ARM_BONE, -1);
+							takeItems(player, HERMODTS_THIGH_BONE, -1);
 							giveItems(player, HERMODTS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, KIRUNAS_REMAINS1, TONARS_REMAINS1))
 							{
@@ -571,7 +571,7 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 						}
 						else
 						{
-							takeItems(player, ORIMS_CONTRACT, 1);
+							takeItems(player, ORIMS_CONTRACT, -1);
 							takeItems(player, PORTAS_EYE, -1);
 							takeItems(player, EXCUROS_SCALE, -1);
 							takeItems(player, MORDEOS_TALON, -1);
@@ -608,12 +608,12 @@ public class Q00233_TestOfTheWarSpirit extends Quest
 					{
 						if (hasQuestItems(player, TONARS_SKULL, TONARS_RIB_BONE, TONARS_SPINE, TONARS_ARM_BONE, TONARS_THIGH_BONE))
 						{
-							takeItems(player, PEKIRONS_TOTEM, 1);
-							takeItems(player, TONARS_SKULL, 1);
-							takeItems(player, TONARS_RIB_BONE, 1);
-							takeItems(player, TONARS_SPINE, 1);
-							takeItems(player, TONARS_ARM_BONE, 1);
-							takeItems(player, TONARS_THIGH_BONE, 1);
+							takeItems(player, PEKIRONS_TOTEM, -1);
+							takeItems(player, TONARS_SKULL, -1);
+							takeItems(player, TONARS_RIB_BONE, -1);
+							takeItems(player, TONARS_SPINE, -1);
+							takeItems(player, TONARS_ARM_BONE, -1);
+							takeItems(player, TONARS_THIGH_BONE, -1);
 							giveItems(player, TONARS_REMAINS1, 1);
 							if (hasQuestItems(player, BRAKIS_REMAINS1, HERMODTS_REMAINS1, KIRUNAS_REMAINS1))
 							{

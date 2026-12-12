@@ -29,10 +29,18 @@ import java.util.logging.LogRecord;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
+/**
+ * Formats log messages for item events.
+ */
 public class ItemLogFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd MMM H:mm:ss");
 	
+	/**
+	 * Formats an item log record, prefixing a timestamp and rendering item parameters specially.
+	 * @param record the log record to format
+	 * @return the formatted log entry
+	 */
 	@Override
 	public String format(LogRecord record)
 	{

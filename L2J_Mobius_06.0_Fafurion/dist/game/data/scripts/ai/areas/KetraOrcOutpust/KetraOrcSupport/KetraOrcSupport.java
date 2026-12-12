@@ -29,8 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
- * Ketra Orc Support AI.<br>
- * Original Jython script by Emperorc and Kerberos.
+ * This class defines the artificial intelligence behavior for {@code KetraOrcSupport} NPCs.<br>
+ * It handles the logic for support actions within the Ketra Orc Outpost area.<br>
+ * The original logic was ported from a Jython script by Emperorc and Kerberos.
  * @authors Nyaran
  */
 public class KetraOrcSupport extends Script
@@ -91,6 +92,10 @@ public class KetraOrcSupport extends Script
 		BUFF.put(8, new BuffsData(4357, 6)); // Haste: Requires 6 Buffalo Horns
 	}
 	
+	/**
+	 * Private constructor for the {@code KetraOrcSupport} class.<br>
+	 * This constructor initializes the NPC talk IDs and starting NPCs.
+	 */
 	private KetraOrcSupport()
 	{
 		addFirstTalkId(KADUN, WAHKAN, ASEFA, ATAN, JAFF, JUMARA, KURFA);
@@ -98,6 +103,13 @@ public class KetraOrcSupport extends Script
 		addStartNpc(KURFA, JAFF);
 	}
 	
+	/**
+	 * Determines the current alliance level of a player.<br>
+	 * This method checks for specific quest items in the inventory.<br>
+	 * It returns the highest level found or 0 if none exist.
+	 * @param player The {@code Player} to check.
+	 * @return The integer level of the alliance mark.
+	 */
 	private int getAllianceLevel(Player player)
 	{
 		for (int i = 0; i < KETRA_MARKS.length; i++)
@@ -111,6 +123,14 @@ public class KetraOrcSupport extends Script
 		return 0;
 	}
 	
+	/**
+	 * Handles specific events for the Ketra Orc support NPCs.<br>
+	 * This method processes buff requests and teleport actions.
+	 * @param event The name or ID of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string containing HTML text if an error occurs, otherwise {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -143,6 +163,14 @@ public class KetraOrcSupport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an NPC.<br>
+	 * It determines which HTML dialogue file to display based on the NPC ID.<br>
+	 * The selection depends on the {@code Player} alliance level.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return The filename of the HTML text to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -238,6 +266,11 @@ public class KetraOrcSupport extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code KetraOrcSupport} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new KetraOrcSupport();

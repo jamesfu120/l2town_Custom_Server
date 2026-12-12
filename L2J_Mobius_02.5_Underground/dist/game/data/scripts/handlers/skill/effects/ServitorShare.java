@@ -34,13 +34,20 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Servitor Share effect implementation.
+ * This class handles the {@code ServitorShare} skill effect.<br>
+ * It manages how stats are shared between entities when this effect is active.
  * @author Mobius
  */
 public class ServitorShare extends AbstractEffect
 {
 	private final Map<Stat, Float> _sharedStats = new EnumMap<>(Stat.class);
 	
+	/**
+	 * Creates a new {@code ServitorShare} effect.<br>
+	 * This constructor initializes the shared statistics from the provided parameters.<br>
+	 * It converts percentage values into decimal multipliers for each {@code Stat}.
+	 * @param params The {@code StatSet} containing the stats to be shared.
+	 */
 	public ServitorShare(StatSet params)
 	{
 		if (params.isEmpty())
@@ -54,12 +61,27 @@ public class ServitorShare extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the {@code effected} creature is eligible to receive a stat boost.<br>
+	 * This method returns {@code true} only if the target is a summon.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to apply the effect.
+	 * @return {@code true} if the target is a summon, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canPump(Creature effector, Creature effected, Skill skill)
 	{
 		return effected.isSummon();
 	}
 	
+	/**
+	 * Applies shared statistics from a {@code Player} to the {@code effected} creature.<br>
+	 * This method calculates values based on the multipliers stored in {@code _sharedStats}.<br>
+	 * It ensures that only valid {@code Player} objects are processed.
+	 * @param effected The {@code Creature} receiving the stat boost.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -78,6 +100,15 @@ public class ServitorShare extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect expires.<br>
+	 * It updates the stats of the affected creature and its servitors.<br>
+	 * If the target is a summon, it recalculates its own stats.<br>
+	 * If the target is a player, it also refreshes all their servitors.
+	 * @param effector The {@code Creature} that cast the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

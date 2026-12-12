@@ -718,7 +718,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 	</item>
 	<item id="14753" type="Armor" name="Shadow Item - Refined Chick Hat - Blessed Escape">
 		<!-- Refined chick shaped hat. Uses 2 hair accessory slots. Can use the skill Blessed Return after equipping. Cannot be exchanged or dropped. -->
@@ -732,7 +731,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -751,7 +749,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -770,7 +767,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -789,7 +785,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -808,7 +803,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -827,7 +821,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -846,7 +839,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -865,7 +857,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -884,7 +875,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -903,7 +893,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="30" />
 		<skills>
@@ -922,7 +911,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="10" />
 		<skills>
@@ -941,7 +929,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="duration" val="360" />
 		<set name="useSkillDisTime" val="5" />
 		<skills>
@@ -958,7 +945,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="handler" val="ItemSkills" />
 		<set name="time" val="1440" />
 		<skills>
@@ -1010,7 +996,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<capsuled_items>
@@ -1028,7 +1013,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -1045,7 +1029,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
@@ -1062,7 +1045,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="time" val="20160" />
 	</item>
 	<item id="14772" type="Armor" name="Coronet">
@@ -1089,7 +1071,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="time" val="20160" />
 		<stats>
 			<stat type="maxMp">15</stat>
@@ -1107,7 +1088,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="time" val="20160" />
 		<stats>
@@ -1133,7 +1113,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="time" val="20160" />
 		<skills>
 			<skill id="5763" level="1" /> <!-- Wink -->
@@ -1152,7 +1131,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
-		<set name="is_depositable" val="false" />
 		<set name="time" val="20160" />
 		<skills>
 			<skill id="6136" level="1" /> <!-- Agathion Cute Trick - Juju -->
@@ -1315,7 +1293,7 @@
 		<set name="weight" val="1790" />
 		<set name="soulshots" val="8" />
 		<set name="spiritshots" val="2" />
-		<set name="mp_consume" val="2" />
+		<set name="mp_consume" val="1" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_depositable" val="false" />
 		<stats>
@@ -1563,6 +1541,7 @@
 	<item id="14798" type="Armor" name="Afro Perm Wig - Black">
 		<!-- Lush Afro perm hair. Cannot undo equip -->
 		<set name="icon" val="icon.accessory_captain_cap_i00" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
@@ -1572,6 +1551,7 @@
 	<item id="14799" type="Armor" name="Afro Perm Wig - Gold">
 		<!-- Lush Afro perm hair. Cannot undo equip -->
 		<set name="icon" val="icon.accessory_captain_cap_i00" />
+		<set name="bodypart" val="hairall" />
 		<set name="immediate_effect" val="true" />
 		<set name="ex_immediate_effect" val="true" />
 		<set name="material" val="PAPER" />

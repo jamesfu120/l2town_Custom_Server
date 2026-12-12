@@ -304,6 +304,7 @@
 		<isDebuff>true</isDebuff>
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<trait>DISARM</trait>
 		<pvpEffects>
 			<effect name="MaxHp">
@@ -352,10 +353,16 @@
 		<coolTime>800</coolTime>
 		<effectRange>700</effectRange>
 		<hitTime>3000</hitTime>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">50</value>
+			<value level="2">60</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>76</magicLevel>
-		<mpConsume>101</mpConsume>
+		<mpConsume>
+			<value level="1">101</value>
+			<value level="2">150</value>
+		</mpConsume>
 		<reuseDelay>120000</reuseDelay>
 		<selfEffects>
 			<effect name="CallSkill" fromLevel="1" toLevel="1">
@@ -582,8 +589,10 @@
 		<hitTime>2000</hitTime>
 		<hpConsume>2000</hpConsume>
 		<itemConsumeCount>
-			<value level="1">10</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1003">15</value>
+			<value fromLevel="1" toLevel="1">10</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">12</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">14</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">15</value>
 		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
@@ -648,7 +657,12 @@
 		<effectPoint>-6100</effectPoint>
 		<effectRange>1000</effectRange>
 		<hitTime>1300</hitTime>
-		<itemConsumeCount>3</itemConsumeCount>
+		<itemConsumeCount>
+			<value fromLevel="1" toLevel="1">3</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">5</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">7</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">10</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
@@ -860,12 +874,12 @@
 		<hitTime>1300</hitTime>
 		<isMagic>0</isMagic>
 		<itemConsumeCount>
-			<value level="1">0</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">3</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">6</value>
-			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">9</value>
+			<value fromLevel="1" toLevel="1">3</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">6</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">9</value>
+			<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">12</value>
 		</itemConsumeCount>
-		<itemConsumeId>3031</itemConsumeId>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>85</magicLevel>
 		<mpConsume>112</mpConsume>
 		<reuseDelay>30000</reuseDelay>
@@ -1086,8 +1100,7 @@
 			<value level="4">94</value>
 		</magicLevel>
 		<magicLevel>84</magicLevel>
-		<mpConsume>82</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>102</mpConsume>
 		<reuseDelay>600000</reuseDelay>
 		<effects>
 			<effect name="MaxHp">
@@ -1893,6 +1906,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2316,6 +2330,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -2668,7 +2683,8 @@
 		<effectRange>400</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
-		<trait>KNOCKDOWN</trait>
+		<magicLevel>76</magicLevel>
+		<trait>KNOCKBACK</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>35016;461</allowedSkills>
@@ -2699,6 +2715,8 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
 		<hitTime>500</hitTime>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>76</magicLevel>
 		<mpConsume>50</mpConsume>
@@ -2922,6 +2940,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="FatalBlowRateDefence">
 				<amount>-50</amount>
@@ -3006,6 +3025,7 @@
 		<effectRange>1100</effectRange>
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>76</magicLevel>
 		<effects>
 			<effect name="SkillTurning">
 				<chance>70</chance>
@@ -3543,10 +3563,16 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>100</effectPoint>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">50</value>
+			<value level="2">60</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>76</magicLevel>
-		<mpConsume>200</mpConsume>
+		<mpConsume>
+			<value level="1">200</value>
+			<value level="2">250</value>
+		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -3631,6 +3657,8 @@
 		<icon>icon.hero_attack</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-810</effectPoint>
+		<itemConsumeCount>10</itemConsumeCount>
+		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 	</skill>
 	<skill id="47382" toLevel="20" name="Legendary Lethal Shot">
 		<!-- Level 1: Shoots a deadly arrow. Attacks the target <font color="FF8000">twice</font> with 5429 power. With a certain chance, attacks the target <font color="FF8000">thrice</font>. Ignores 10% of the target's defense. Critical. -->
@@ -3701,6 +3729,8 @@
 			<value level="16">82</value>
 			<value level="17">84</value>
 			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -3833,6 +3863,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -3888,10 +3923,16 @@
 		<affectScope>SINGLE</affectScope>
 		<effectPoint>100</effectPoint>
 		<isTriggeredSkill>true</isTriggeredSkill>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">50</value>
+			<value level="2">60</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicLevel>76</magicLevel>
-		<mpConsume>200</mpConsume>
+		<mpConsume>
+			<value level="1">200</value>
+			<value level="2">250</value>
+		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -4039,6 +4080,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -4145,6 +4191,11 @@
 			<value level="13">78</value>
 			<value level="14">79</value>
 			<value level="15">80</value>
+			<value level="16">82</value>
+			<value level="17">84</value>
+			<value level="18">86</value>
+			<value level="19">88</value>
+			<value level="20">90</value>
 		</mpConsume>
 		<reuseDelay>1500</reuseDelay>
 		<conditions>
@@ -4197,9 +4248,15 @@
 		<abnormalType>LEGENDARY_ARCHER</abnormalType>
 		<abnormalVisualEffect>H_P_GHOSTA_AVE</abnormalVisualEffect>
 		<effectPoint>100</effectPoint>
-		<itemConsumeCount>50</itemConsumeCount>
+		<itemConsumeCount>
+			<value level="1">50</value>
+			<value level="2">60</value>
+		</itemConsumeCount>
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
-		<mpConsume>200</mpConsume>
+		<mpConsume>
+			<value level="1">200</value>
+			<value level="2">250</value>
+		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -5044,8 +5101,6 @@
 				<allowWeapons>BOW</allowWeapons>
 				<skillId>47399</skillId> <!-- Aim Guidance -->
 				<skillLevel>
-					<value level="1">1</value>
-					<value level="2">2</value>
 					<value level="3">3</value>
 				</skillLevel>
 				<allowSkillAttack>true</allowSkillAttack>

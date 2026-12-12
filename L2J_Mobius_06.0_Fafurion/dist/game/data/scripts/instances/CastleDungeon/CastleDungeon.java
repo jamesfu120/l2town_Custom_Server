@@ -21,13 +21,13 @@
 package instances.CastleDungeon;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -38,11 +38,14 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 import quests.Q00512_BladeUnderFoot.Q00512_BladeUnderFoot;
 
 /**
- * <b>Castle dungeon</b> instance for quest <b>BladeUnderFoot (512)</b>
+ * This class defines the {@code CastleDungeon} instance.<br>
+ * It is used for the quest {@code BladeUnderFoot (512)}.<br>
+ * It handles the logic and scripts specific to this dungeon area.
  * @author Mobius
  */
 public class CastleDungeon extends InstanceScript
@@ -94,13 +97,19 @@ public class CastleDungeon extends InstanceScript
 	private static final long REENTER = 24 * 3600000; // 24 hours
 	private static final Map<Integer, Long> REENETER_HOLDER = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code CastleDungeon} instance script.<br>
+	 * This constructor registers all required NPCs and monster IDs.<br>
+	 * It also sets up the necessary event listeners for instance creation and destruction.
+	 */
 	public CastleDungeon()
 	{
 		super(NPCS.values().stream().mapToInt(Integer::valueOf).toArray());
 		
 		// NPCs
-		addStartNpc(NPCS.keySet());
-		addTalkId(NPCS.keySet());
+		final Set<Integer> npcKeys = NPCS.keySet();
+		addStartNpc(npcKeys);
+		addTalkId(npcKeys);
 		
 		// Monsters
 		addKillId(RAIDS1);
@@ -108,10 +117,52 @@ public class CastleDungeon extends InstanceScript
 		addKillId(RAIDS3);
 		
 		// Instance
-		addInstanceCreatedId(NPCS.values());
-		addInstanceDestroyId(NPCS.values());
+		final Collection<Integer> npcValues = NPCS.values();
+		addInstanceCreatedId(npcValues);
+		addInstanceDestroyId(npcValues);
 	}
 	
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("SPAWN_RAID_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			
+			// Get template id of raid.
+			final int npcId;
+			switch (instance.getStatus())
+			{
+				case 0:
+				{
+					npcId = getRandomEntry(RAIDS1);
+					break;
+				}
+				case 1:
+				{
+					npcId = getRandomEntry(RAIDS2);
+					break;
+				}
+				default:
+				{
+					npcId = getRandomEntry(RAIDS3);
+					break;
+				}
+			}
+			
+			// Spawn raid.
+			addSpawn(npcId, SPAWN_LOC, false, 0, false, instance.getId());
+		}
+	}
+	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It checks if the {@code Npc} is registered in the instance map.<br>
+	 * If valid, it triggers the entry into the specific instance.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Returns {@code null} after processing the interaction.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -125,6 +176,15 @@ public class CastleDungeon extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks if the defeated monster belongs to a specific raid group.<br>
+	 * If it does, it rewards eligible players and finishes the instance.<br>
+	 * Otherwise, it increments the status and spawns a new raid.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the monster was a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -165,6 +225,13 @@ public class CastleDungeon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It updates the re-entry time for the instance template.<br>
+	 * It also schedules the spawning of the first raid.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -175,6 +242,15 @@ public class CastleDungeon extends InstanceScript
 		spawnRaid(instance);
 	}
 	
+	/**
+	 * Checks if the players meet the requirements to enter the instance.<br>
+	 * Verifies that the {@code Npc} belongs to a valid castle.<br>
+	 * Ensures the group is not currently restricted by a re-entry cooldown.
+	 * @param group The list of {@code Player} objects attempting to enter.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param template The {@code InstanceTemplate} for the target instance.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean validateConditions(List<Player> group, Npc npc, InstanceTemplate template)
 	{
@@ -187,71 +263,51 @@ public class CastleDungeon extends InstanceScript
 		}
 		else if (REENETER_HOLDER.containsKey(template.getId()))
 		{
-			final long time = REENETER_HOLDER.get(template.getId());
+			final int templateId = template.getId();
+			final long time = REENETER_HOLDER.get(templateId);
 			if (time > System.currentTimeMillis())
 			{
 				showHtmlFile(groupLeader, "enterRestricted.html");
 				return false;
 			}
 			
-			REENETER_HOLDER.remove(template.getId());
+			REENETER_HOLDER.remove(templateId);
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * This method is called when the instance is destroyed.<br>
+	 * It cancels any active spawn tasks associated with the {@code Instance}.
+	 * @param instance The {@code Instance} being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
-		// Stop running spawn task
-		final ScheduledFuture<?> task = instance.getParameters().getObject("spawnTask", ScheduledFuture.class);
-		if ((task != null) && !task.isDone())
-		{
-			task.cancel(true);
-		}
-		
-		instance.setParameter("spawnTask", null);
+		// Stop running spawn task.
+		cancelScriptTimers("SPAWN_RAID_" + instance.getId());
 	}
 	
 	/**
-	 * Spawn raid boss according to instance status.
-	 * @param instance instance world where instance should be spawned
+	 * Schedules the spawning of a raid boss.<br>
+	 * The task runs after a delay of 120000 milliseconds.<br>
+	 * It selects an NPC ID based on the current status of the {@code Instance}.
+	 * @param instance The {@code Instance} where the raid will be spawned.
 	 */
 	private void spawnRaid(Instance instance)
 	{
-		final ScheduledFuture<?> spawnTask = ThreadPool.schedule(() ->
-		{
-			// Get template id of raid
-			final int npcId;
-			switch (instance.getStatus())
-			{
-				case 0:
-				{
-					npcId = getRandomEntry(RAIDS1);
-					break;
-				}
-				case 1:
-				{
-					npcId = getRandomEntry(RAIDS2);
-					break;
-				}
-				default:
-				{
-					npcId = getRandomEntry(RAIDS3);
-				}
-			}
-			
-			// Spawn raid
-			addSpawn(npcId, SPAWN_LOC, false, 0, false, instance.getId());
-			
-			// Unset spawn task reference
-			instance.setParameter("spawnTask", null);
-		}, 2 * 60 * 1000); // 2 minutes
-		
-		// Save timer to instance world
-		instance.setParameter("spawnTask", spawnTask);
+		// Two minutes until the raid appears.
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("SPAWN_RAID_" + instance.getId(), params, 2 * 60 * 1000, null, instance.getFirstPlayer());
 	}
 	
+	/**
+	 * This is the entry point for the {@code CastleDungeon} class.<br>
+	 * It initializes a new instance of the dungeon script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleDungeon();

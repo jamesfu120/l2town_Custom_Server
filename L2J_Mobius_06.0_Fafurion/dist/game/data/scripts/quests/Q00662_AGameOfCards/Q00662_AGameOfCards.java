@@ -20,23 +20,19 @@
  */
 package quests.Q00662_AGameOfCards;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
-import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
-import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * A Game of Cards (662)
- * @author Stayway
+ * @author Mobius
  */
 public class Q00662_AGameOfCards extends Quest
 {
@@ -58,16 +54,26 @@ public class Q00662_AGameOfCards extends Quest
 		MONSTERS.put(20672, 357); // Trives
 		MONSTERS.put(20673, 357); // Falibati
 		MONSTERS.put(20674, 583); // Doom Knight
+		// MONSTERS.put(20677, 435); // Tulben
 		MONSTERS.put(20955, 358); // Ghostly Warrior
 		MONSTERS.put(20958, 283); // Death Agent
 		MONSTERS.put(20959, 455); // Dark Guard
 		MONSTERS.put(20961, 365); // Bloody Knight
 		MONSTERS.put(20962, 348); // Bloody Priest
+		// MONSTERS.put(20965, 457); // Chimera Piece
+		// MONSTERS.put(20966, 493); // Changed Creation
+		// MONSTERS.put(20968, 418); // Nonexistent Man
+		// MONSTERS.put(20972, 350); // Shaman of Ancient Times
+		// MONSTERS.put(20973, 453); // Forgotten Ancient People
 		MONSTERS.put(21002, 315); // Doom Scout
 		MONSTERS.put(21004, 320); // Dismal Pole
 		MONSTERS.put(21006, 335); // Doom Servant
 		MONSTERS.put(21008, 462); // Doom Archer
 		MONSTERS.put(21010, 397); // Doom Warrior
+		// MONSTERS.put(21109, 507); // Hames Orc Scout
+		MONSTERS.put(21112, 552); // Hames Orc Footman
+		// MONSTERS.put(21114, 587); // Cursed Guardian
+		MONSTERS.put(21116, 812); // Hames Orc Overlord
 		MONSTERS.put(21278, 483); // Antelope
 		MONSTERS.put(21279, 483); // Antelope
 		MONSTERS.put(21280, 483); // Antelope
@@ -82,6 +88,7 @@ public class Q00662_AGameOfCards extends Quest
 		MONSTERS.put(21526, 552); // Wisdom of Splendor
 		MONSTERS.put(21530, 488); // Victory of Splendor
 		MONSTERS.put(21535, 573); // Signet of Splendor
+		MONSTERS.put(18001, 232); // Blood Queen
 	}
 	
 	public Q00662_AGameOfCards()
@@ -96,21 +103,29 @@ public class Q00662_AGameOfCards extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
 		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
+		
+		if (!event.equals("30845-03.htm") && !qs.isStarted())
+		{
+			return null;
+		}
+		
+		String htmltext = null;
 		
 		switch (event)
 		{
 			case "30845-03.htm":
 			{
-				if (player.getLevel() >= MIN_LEVEL)
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
 				{
-					qs.startQuest();
-					htmltext = event;
+					break;
 				}
+				
+				qs.startQuest();
+				htmltext = event;
 				break;
 			}
 			case "30845-06.html":
@@ -237,8 +252,8 @@ public class Q00662_AGameOfCards extends Quest
 						i5 -= 14;
 					}
 					
-					qs.setCond((i4 * 1000000) + (i3 * 10000) + (i2 * 100) + i1);
-					qs.set("ex", i5);
+					qs.set("v1", (i4 * 1000000) + (i3 * 10000) + (i2 * 100) + i1);
+					qs.set("ExMemoState", i5);
 					takeItems(player, RED_GEM, REQUIRED_CHIP_COUNT);
 					htmltext = event;
 				}
@@ -250,8 +265,8 @@ public class Q00662_AGameOfCards extends Quest
 			case "turncard4":
 			case "turncard5":
 			{
-				final int cond = qs.getCond();
-				int i1 = qs.getInt("ex");
+				final int cond = qs.getInt("v1");
+				int i1 = qs.getInt("ExMemoState");
 				final int i5 = i1 % 100;
 				int i9 = i1 / 100;
 				i1 = cond % 100;
@@ -269,7 +284,7 @@ public class Q00662_AGameOfCards extends Quest
 						
 						if ((i9 % 32) < 31)
 						{
-							qs.set("ex", (i9 * 100) + i5);
+							qs.set("ExMemoState", (i9 * 100) + i5);
 						}
 						break;
 					}
@@ -282,7 +297,7 @@ public class Q00662_AGameOfCards extends Quest
 						
 						if ((i9 % 32) < 31)
 						{
-							qs.set("ex", (i9 * 100) + i5);
+							qs.set("ExMemoState", (i9 * 100) + i5);
 						}
 						break;
 					}
@@ -295,7 +310,7 @@ public class Q00662_AGameOfCards extends Quest
 						
 						if ((i9 % 32) < 31)
 						{
-							qs.set("ex", (i9 * 100) + i5);
+							qs.set("ExMemoState", (i9 * 100) + i5);
 						}
 						break;
 					}
@@ -308,7 +323,7 @@ public class Q00662_AGameOfCards extends Quest
 						
 						if ((i9 % 32) < 31)
 						{
-							qs.set("ex", (i9 * 100) + i5);
+							qs.set("ExMemoState", (i9 * 100) + i5);
 						}
 						break;
 					}
@@ -321,7 +336,7 @@ public class Q00662_AGameOfCards extends Quest
 						
 						if ((i9 % 32) < 31)
 						{
-							qs.set("ex", (i9 * 100) + i5);
+							qs.set("ExMemoState", (i9 * 100) + i5);
 						}
 						break;
 					}
@@ -384,27 +399,24 @@ public class Q00662_AGameOfCards extends Quest
 								}
 							}
 						}
-						else if ((i6 % 10) == 0)
+						else if (((i6 % 10) == 0) && ((i8 % 16) < 8))
 						{
-							if ((i8 % 16) < 8)
+							if (((i8 % 8) < 4) && (i2 == i3))
 							{
-								if (((i8 % 8) < 4) && (i2 == i3))
-								{
-									i6 += 1;
-									i8 += 4;
-								}
-								
-								if (((i8 % 4) < 2) && (i2 == i4))
-								{
-									i6 += 1;
-									i8 += 2;
-								}
-								
-								if (((i8 % 2) < 1) && (i2 == i5))
-								{
-									i6 += 1;
-									i8 += 1;
-								}
+								i6 += 1;
+								i8 += 4;
+							}
+							
+							if (((i8 % 4) < 2) && (i2 == i4))
+							{
+								i6 += 1;
+								i8 += 2;
+							}
+							
+							if (((i8 % 2) < 1) && (i2 == i5))
+							{
+								i6 += 1;
+								i8 += 1;
 							}
 						}
 						
@@ -425,45 +437,33 @@ public class Q00662_AGameOfCards extends Quest
 								}
 							}
 						}
-						else if ((i6 % 10) == 0)
+						else if (((i6 % 10) == 0) && ((i8 % 8) < 4))
 						{
-							if ((i8 % 8) < 4)
+							if (((i8 % 4) < 2) && (i3 == i4))
 							{
-								if (((i8 % 4) < 2) && (i3 == i4))
-								{
-									i6 += 1;
-									i8 += 2;
-								}
-								
-								if (((i8 % 2) < 1) && (i3 == i5))
-								{
-									i6 += 1;
-									i8 += 1;
-								}
+								i6 += 1;
+								i8 += 2;
+							}
+							
+							if (((i8 % 2) < 1) && (i3 == i5))
+							{
+								i6 += 1;
+								i8 += 1;
 							}
 						}
 						
 						if ((i6 % 100) < 10)
 						{
-							if ((i8 % 4) < 2)
+							if (((i8 % 4) < 2) && ((i8 % 2) < 1) && (i4 == i5))
 							{
-								if (((i8 % 2) < 1) && (i4 == i5))
-								{
-									i6 += 10;
-									i8 += 1;
-								}
+								i6 += 10;
+								i8 += 1;
 							}
 						}
-						else if ((i6 % 10) == 0)
+						else if (((i6 % 10) == 0) && ((i8 % 4) < 2) && ((i8 % 2) < 1) && (i4 == i5))
 						{
-							if ((i8 % 4) < 2)
-							{
-								if (((i8 % 2) < 1) && (i4 == i5))
-								{
-									i6 += 1;
-									i8 += 1;
-								}
-							}
+							i6 += 1;
+							i8 += 1;
 						}
 					}
 					
@@ -472,16 +472,16 @@ public class Q00662_AGameOfCards extends Quest
 						giveItems(player, ZIGGOS_GEMSTONE, 43);
 						giveItems(player, 959, 3);
 						giveItems(player, 729, 1);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-13.html");
 					}
 					else if (i6 == 30)
 					{
 						giveItems(player, 959, 2);
 						giveItems(player, 951, 2);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-14.html");
 					}
 					else if ((i6 == 21) || (i6 == 12))
@@ -489,35 +489,35 @@ public class Q00662_AGameOfCards extends Quest
 						giveItems(player, 729, 1);
 						giveItems(player, 947, 2);
 						giveItems(player, 955, 1);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-15.html");
 					}
 					else if (i6 == 20)
 					{
 						giveItems(player, 951, 2);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-16.html");
 					}
 					else if (i6 == 11)
 					{
 						giveItems(player, 951, 1);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-17.html");
 					}
 					else if (i6 == 10)
 					{
 						giveItems(player, 956, 2);
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-18.html");
 					}
 					else if (i6 == 0)
 					{
-						qs.set("ex", 0);
-						qs.setCond(0);
+						qs.set("ExMemoState", 0);
+						qs.set("v1", 0);
 						htmltext = getHtm(player, "30845-19.html");
 					}
 				}
@@ -605,14 +605,14 @@ public class Q00662_AGameOfCards extends Quest
 			}
 			case State.STARTED:
 			{
-				if (qs.isCond(0))
+				if (qs.isCond(1))
 				{
-					htmltext = "30845-04.html";
+					htmltext = getQuestItemsCount(player, RED_GEM) < REQUIRED_CHIP_COUNT ? "30845-04.html" : "30845-05.html";
 				}
-				else if (qs.getInt("ex") != 0)
+				else if (qs.getInt("ExMemoState") != 0)
 				{
-					final int i0 = qs.getCond();
-					int i1 = qs.getInt("ex");
+					final int i0 = qs.getInt("v1");
+					int i1 = qs.getInt("ExMemoState");
 					final int i5 = i1 % 100;
 					final int i9 = i1 / 100;
 					i1 = i0 % 100;
@@ -690,31 +690,20 @@ public class Q00662_AGameOfCards extends Quest
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final List<Player> players = new ArrayList<>();
-		players.add(killer);
-		players.add(killer);
-		
-		if (killer.isInParty())
+		final QuestState qs = getRandomPartyMemberState(killer, -1, 1, npc);
+		if (qs == null)
 		{
-			for (Player member : killer.getParty().getMembers())
-			{
-				if (getQuestState(member, false) != null)
-				{
-					players.add(member);
-				}
-			}
+			return;
 		}
 		
-		final Player player = players.get(getRandom(players.size()));
-		if ((player != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false) && (MONSTERS.get(npc.getId()) < getRandom(1000)))
+		if (getRandom(1000) >= MONSTERS.get(npc.getId()))
 		{
-			final QuestState qs = getQuestState(player, false);
-			if (qs != null)
-			{
-				giveItems(player, RED_GEM, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
+			return;
 		}
+		
+		final Player member = qs.getPlayer();
+		giveItems(member, RED_GEM, 1);
+		playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 	
 	private static String setHtml(String htmltext, int var, String regex)
@@ -799,6 +788,6 @@ public class Q00662_AGameOfCards extends Quest
 			}
 		}
 		
-		return htmltext.replaceAll(regex, replacement);
+		return htmltext.replace(regex, replacement);
 	}
 }

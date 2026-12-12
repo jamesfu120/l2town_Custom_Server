@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.targets;
 
 /**
- * Target type enumerated.
+ * This enum defines the different types of targets that a skill can interact with.<br>
+ * It is used to determine how skills are applied to entities in the game world.
  * @author Zoey76
  */
 public enum TargetType

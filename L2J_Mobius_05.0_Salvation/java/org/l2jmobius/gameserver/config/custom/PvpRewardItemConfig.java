@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom PVP reward item related configurations.
+ * This class loads all configuration data for custom PVP reward items.<br>
+ * It allows administrators to define rewards granted during player vs player combat.
  * @author Mobius
  */
 public class PvpRewardItemConfig
@@ -43,6 +44,10 @@ public class PvpRewardItemConfig
 	public static boolean DISABLE_REWARDS_IN_INSTANCES;
 	public static boolean DISABLE_REWARDS_IN_PVP_ZONES;
 	
+	/**
+	 * Loads the custom PVP reward item configurations from the configuration file.<br>
+	 * This method populates all static fields in {@code PvpRewardItemConfig}.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PVP_REWARD_ITEM_CONFIG_FILE);

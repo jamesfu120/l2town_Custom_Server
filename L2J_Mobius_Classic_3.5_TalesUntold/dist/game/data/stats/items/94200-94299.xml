@@ -29,6 +29,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94210" name="Life Stone Lv. 2 - Weapon" additionalName="Event" type="EtcItem">
 		<!-- Can augment weapon when used. Augmentation Fee: Adena -->
@@ -40,6 +41,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94211" name="Life Stone Lv. 1 - Armor" additionalName="Event" type="EtcItem">
 		<!-- Can augment armor when used. Augmentation Fee: Adena -->
@@ -51,6 +53,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94212" name="Life Stone Lv. 2 - Armor" additionalName="Event" type="EtcItem">
 		<!-- Can augment armor when used. Augmentation Fee: Adena -->
@@ -62,6 +65,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94213" name="Heroic Circlet" type="Armor">
 		<!-- A circlet imbued with the energy of a hero. Can be enchanted up to +10 with the Heroic Circlet Enchant Scroll. If +1 or higher level enchantment fails, the circlet will disappear. Uses 2 hair accessory slots. -->
@@ -88,6 +92,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94215" name="Heroic Circlet Enchant Scroll" type="EtcItem">
 		<!-- Enchant scroll for Heroic Circlet. The scroll can enchant up to +10. -->
@@ -99,6 +104,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94216" name="Hero's Relic Box" type="EtcItem">
 		<!-- Use to obtain the following items. <Guaranteed>. - Dragon's Special Elixir Lv. 1. - Golden Fruit Buff Lv. 1. <Random>. - Frintezza's Necklace Lv. 4. - Antharas' Earring Lv. 4. - Queen Ant's Ring Lv. 4. - Orfen's Earring Lv. 4. - Zaken's Earring Lv. 4. - Queen Ant's Ring Lv. 4. - Ring of Core Lv. 4. - Codex - Armor Breaker. - Codex - Disarm. - Codex - Spell Break. - Codex - Flash. - Codex - Warp. - Codex - Berserker Mode. and other items -->
@@ -110,6 +116,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94268" name="P. Atk. Boost Scroll - Exchangeable" type="EtcItem">
 		<!-- The following effects are applied when used. <Use Effect>. P. Atk. +800. M. Atk. +800. Max HP +1000. All Critical Damage Received -100. - Duration: 20 minutes. - Cooldown: 1 minute. - Buff remains at death -->
@@ -170,6 +177,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94274" name="White Chocolate" additionalName="Event" type="EtcItem">
 		<!-- Chocolate that Marshmallow lost. Use it to upgrade a Chocolate Doll. -->
@@ -398,6 +406,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94291" name="White Day Gift Basket" additionalName="Event" type="EtcItem">
 		<!-- Gift that Marshmallow prepared for Dark Choco. You can check what's in it on White Day. -->
@@ -407,5 +416,6 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

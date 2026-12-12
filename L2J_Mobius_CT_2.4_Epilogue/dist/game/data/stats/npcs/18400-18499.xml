@@ -2328,6 +2328,12 @@
 			<param name="Threshold_Level_Min" value="2" />
 			<param name="Threshold_Level_Max" value="2" />
 			<param name="FieldCycle_Quantity" value="5" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="5332" level="4" /> <!-- NPC MP Burn -->
 			<skill name="Skill02_ID" id="5265" level="10" /> <!-- NPC - Soul Emission -->
 		</parameters>
@@ -2419,6 +2425,8 @@
 			<param name="Threshold_Level_Min" value="4" />
 			<param name="Threshold_Level_Max" value="4" />
 			<param name="FieldCycle_Quantity" value="10000" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5393" level="4" /> <!-- NPC MP Burn -->
 			<skill name="Skill02_ID" id="5372" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -2783,6 +2791,8 @@
 			<param name="Skill03_Type" value="3" />
 			<param name="Skill03_AttackSplash" value="1" />
 			<param name="Skill03_Dist_Max" value="800" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5316" level="4" /> <!-- NPC(party) -Magic Single Long Range DD - Water -->
 			<skill name="Skill02_ID" id="5318" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Water -->
 			<skill name="Skill03_ID" id="4613" level="10" /> <!-- NPC Clan Heal -->
@@ -2901,6 +2911,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5333" level="4" /> <!-- Poison -->
 			<skill name="Skill02_ID" id="5318" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Water -->
 		</parameters>
@@ -3005,6 +3017,8 @@
 			<param name="Skill03_Type" value="2" />
 			<param name="Skill03_Check_Dist" value="1" />
 			<param name="Skill03_Dist_Max" value="600" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5317" level="4" /> <!-- NPC(party) -Magic Range Long Range DD - Water -->
 			<skill name="Skill02_ID" id="5318" level="4" /> <!-- NPC(party) -Magic Range Close Range DD - Water -->
 			<skill name="Skill03_ID" id="4463" level="3" /> <!-- Surrender To Water -->
@@ -3347,6 +3361,8 @@
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="150" />
 			<param name="FieldCycle" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="4622" level="10" /> <!-- NPC AE - 80% HP Drain - Magic -->
 			<skill name="Skill02_ID" id="5311" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>
@@ -3715,6 +3731,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5328" level="5" /> <!-- NPC(party) -Magic Single Long Range DD - Dark -->
 			<skill name="Skill02_ID" id="5372" level="4" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 			<skill name="SelfExplosion" id="5528" level="1" /> <!-- Self-Destruct -->
@@ -3889,6 +3907,8 @@
 			<param name="Skill02_AttackSplash" value="1" />
 			<param name="Skill02_Check_Dist" value="1" />
 			<param name="Skill02_Dist_Max" value="200" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill02_Probablity" value="10000" />
 			<skill name="Skill01_ID" id="5383" level="5" /> <!-- NPC(party) -Magic Single Long Range DD - Earth -->
 			<skill name="Skill02_ID" id="5372" level="5" /> <!-- NPC(party) - Magic Close Range DD - less powerful -->
 		</parameters>

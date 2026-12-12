@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Birth of Draco
+ * Handles the logic for the {@code BirthOfDraco} event.<br>
+ * This class manages the progression and mechanics of the specific world event.
  * @URL http://www.lineage2.com/en/news/events/birth-of-draco.php
  * @author Mobius
  */
@@ -42,6 +43,10 @@ public class BirthOfDraco extends LongTimeEvent
 	private static final int SHINY_GIFT = 34868;
 	// private static final int AGATHION = 34869; // needs proper ExSendUIEvent
 	
+	/**
+	 * Initializes the {@code BirthOfDraco} event.<br>
+	 * Sets up the starting NPC and required dialogue IDs.
+	 */
 	private BirthOfDraco()
 	{
 		addStartNpc(ASLAN);
@@ -49,6 +54,14 @@ public class BirthOfDraco extends LongTimeEvent
 		addTalkId(ASLAN);
 	}
 	
+	/**
+	 * Handles specific event logic for the Birth of Draco quest.<br>
+	 * It processes item exchanges and spawns based on the provided {@code event} string.
+	 * @param event The identifier for the current action to perform.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -116,12 +129,24 @@ public class BirthOfDraco extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} representing the path to the HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-01.htm";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code BirthOfDraco} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new BirthOfDraco();

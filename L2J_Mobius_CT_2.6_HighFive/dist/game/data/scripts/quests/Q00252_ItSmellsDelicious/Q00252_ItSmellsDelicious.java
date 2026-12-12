@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00252_ItSmellsDelicious;
 
@@ -24,16 +28,16 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 /**
  * It Smells Delicious! (252)<br>
  * Updated by corbin12, thanks VlLight for help.
- * @author Dumpster, jurchiks
+ * @author Dumpster, jurchiks, Mobius
  */
 public class Q00252_ItSmellsDelicious extends Quest
 {
 	// NPC
-	public static final int STAN = 30200;
+	private static final int STAN = 30200;
 	
 	// Items
-	public static final int DIARY = 15500;
-	public static final int COOKBOOK_PAGE = 15501;
+	private static final int DIARY = 15500;
+	private static final int COOKBOOK_PAGE = 15501;
 	
 	// Monsters
 	private static final int[] MOBS =
@@ -49,6 +53,7 @@ public class Q00252_ItSmellsDelicious extends Quest
 	private static final int DIARY_MAX_COUNT = 10;
 	private static final double COOKBOOK_PAGE_CHANCE = 0.36;
 	private static final int COOKBOOK_PAGE_MAX_COUNT = 5;
+	private static final int MIN_LEVEL = 82;
 	
 	public Q00252_ItSmellsDelicious()
 	{
@@ -72,23 +77,23 @@ public class Q00252_ItSmellsDelicious extends Quest
 		
 		switch (event)
 		{
-			case "30200-04.htm":
+			case "stan_q0252_04.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30200-05.htm":
+			case "stan_q0252_05.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
 					htmltext = event;
 				}
 				break;
 			}
-			case "30200-08.html":
+			case "stan_q0252_08.html":
 			{
-				if (qs.isCond(2))
+				if (qs.isCond(2) && hasMaxDiaries(qs) && hasMaxCookbookPages(qs))
 				{
 					giveAdena(player, 147656, true);
 					addExpAndSp(player, 716238, 78324);
@@ -100,6 +105,40 @@ public class Q00252_ItSmellsDelicious extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.isCreated())
+		{
+			htmltext = ((player.getLevel() >= MIN_LEVEL) ? "stan_q0252_01.htm" : "stan_q0252_02.htm");
+		}
+		else if (qs.isStarted())
+		{
+			if (qs.isCond(1))
+			{
+				htmltext = "stan_q0252_06.html";
+			}
+			else if (qs.isCond(2) && hasMaxDiaries(qs) && hasMaxCookbookPages(qs))
+			{
+				htmltext = "stan_q0252_07.html";
+			}
+		}
+		else
+		{
+			htmltext = "stan_q0252_03.html";
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public boolean checkPartyMember(QuestState qs, Npc npc)
+	{
+		return !hasMaxDiaries(qs);
 	}
 	
 	@Override
@@ -122,48 +161,6 @@ public class Q00252_ItSmellsDelicious extends Quest
 				qs.setCond(2, true);
 			}
 		}
-	}
-	
-	@Override
-	public boolean checkPartyMember(QuestState qs, Npc npc)
-	{
-		return !hasMaxDiaries(qs);
-	}
-	
-	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.isCreated())
-		{
-			htmltext = ((player.getLevel() >= 82) ? "30200-01.htm" : "30200-02.htm");
-		}
-		else if (qs.isStarted())
-		{
-			switch (qs.getCond())
-			{
-				case 1:
-				{
-					htmltext = "30200-06.html";
-					break;
-				}
-				case 2:
-				{
-					if (hasMaxDiaries(qs) && hasMaxCookbookPages(qs))
-					{
-						htmltext = "30200-07.html";
-					}
-					break;
-				}
-			}
-		}
-		else
-		{
-			htmltext = "30200-03.html";
-		}
-		
-		return htmltext;
 	}
 	
 	private static boolean hasMaxDiaries(QuestState qs)

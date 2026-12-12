@@ -23,8 +23,8 @@ package quests.Q10534_HatchlingResearch;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -77,6 +77,11 @@ public class Q10534_HatchlingResearch extends Quest
 			}
 			case "34221-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -88,7 +93,7 @@ public class Q10534_HatchlingResearch extends Quest
 					if (player.getLevel() >= MIN_LEVEL)
 					{
 						addExpAndSp(player, 362_053_391, 19_840);
-						qs.exitQuest(QuestType.ONE_TIME, true);
+						qs.exitQuest(QuestFinishType.ONE_TIME, true);
 						htmltext = event;
 					}
 					else

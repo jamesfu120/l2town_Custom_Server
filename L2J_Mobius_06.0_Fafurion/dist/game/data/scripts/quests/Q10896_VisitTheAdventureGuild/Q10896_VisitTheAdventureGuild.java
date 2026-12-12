@@ -30,7 +30,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 /**
  * Visit the Adventure Guild (10896)
  * @URL https://l2wiki.com/Visit_the_Adventure_Guild
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q10896_VisitTheAdventureGuild extends Quest
 {
@@ -68,12 +68,22 @@ public class Q10896_VisitTheAdventureGuild extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				// Rewards
 				addExpAndSp(player, 20763540000L, 20763540);
 				addFactionPoints(player, Faction.ADVENTURE_GUILD, 100); // add FP points to ADVENTURE_GUILD Faction

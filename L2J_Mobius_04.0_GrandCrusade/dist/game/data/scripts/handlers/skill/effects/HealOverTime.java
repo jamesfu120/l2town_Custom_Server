@@ -30,12 +30,19 @@ import org.l2jmobius.gameserver.network.serverpackets.ExRegenMax;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal Over Time effect implementation.
+ * This class handles the logic for a heal over time effect.<br>
+ * It gradually restores health to a {@code Creature} over a specified duration.
  */
 public class HealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code HealOverTime} effect.<br>
+	 * This constructor initializes the healing power and duration from a {@code StatSet}.<br>
+	 * It will throw an exception if the {@code amount} key is present instead of {@code power}.
+	 * @param params The {@code StatSet} containing configuration values like {@code power} and {@code ticks}.
+	 */
 	public HealOverTime(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -47,6 +54,16 @@ public class HealOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the periodic application of a heal or damage effect over time.<br>
+	 * This method checks if the target is eligible to receive the effect.<br>
+	 * It calculates the new health value based on the effect power and item bonuses.
+	 * @param effector The {@code Creature} who initiated the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} involved in the action, if any.
+	 * @return {@code true} if the skill is a toggle, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -95,22 +112,32 @@ public class HealOverTime extends AbstractEffect
 		return skill.isToggle();
 	}
 	
+	/**
+	 * Handles the initial logic when a {@code HealOverTime} effect begins.<br>
+	 * It calculates the healing power and sends a regeneration packet to the player.<br>
+	 * This method checks for specific conditions like skill types and item bonuses.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to create the effect.
+	 * @param item The {@code Item} involved in the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isPlayer() && (getTicks() > 0) && (skill.getAbnormalType() == AbnormalType.HP_RECOVER))
 		{
+			final int ticks = getTicks();
 			double power = _power;
 			if ((item != null) && (item.isPotion() || item.isElixir()))
 			{
 				final double bonus = effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
 				if (bonus > 0)
 				{
-					power += bonus / getTicks();
+					power += bonus / ticks;
 				}
 			}
 			
-			effected.sendPacket(new ExRegenMax(skill.getAbnormalTime(), getTicks(), power));
+			effected.sendPacket(new ExRegenMax(skill.getAbnormalTime(), ticks, power));
 		}
 	}
 }

@@ -23,14 +23,25 @@ package org.l2jmobius.gameserver.mechanics.events.holders;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 
 /**
+ * This class represents an event triggered when the game server starts.<br>
+ * It allows for the execution of initialization logic during the startup sequence.
  * @author Mobius
  */
 public class OnServerStart implements IBaseEvent
 {
+	/**
+	 * This method creates a new instance of {@code OnServerStart}.<br>
+	 * It is used to initialize the server start event.
+	 */
 	public OnServerStart()
 	{
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return the {@code EventType} associated with this instance.
+	 */
 	@Override
 	public EventType getType()
 	{

@@ -23,18 +23,33 @@ package org.l2jmobius.gameserver.entity.item.holders;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class represents the default equipment set provided to a character upon creation.<br>
+ * It serves as a template for initial items held by new players.
  * @author Mobius
  */
 public class InitialEquipment extends ItemHolder
 {
 	private final boolean _equipped;
 	
+	/**
+	 * Creates a new {@code InitialEquipment} instance.<br>
+	 * This constructor initializes the item using data from a {@code StatSet}.<br>
+	 * It sets the ID and count from the provided set.<br>
+	 * It also determines if the item is equipped based on the boolean value in the set.
+	 * @param set The {@code StatSet} containing the initial equipment properties.
+	 */
 	public InitialEquipment(StatSet set)
 	{
 		super(set.getInt("id"), set.getInt("count"));
 		_equipped = set.getBoolean("equipped", false);
 	}
 	
+	/**
+	 * Checks if the item is currently equipped.<br>
+	 * Returns {@code true} if it is equipped.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the equipment status.
+	 */
 	public boolean isEquipped()
 	{
 		return _equipped;

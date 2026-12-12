@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} undergoes a transformation.<br>
+ * It holds the necessary data for handling transformation-related mechanics in the game engine.
  * @author UnAfraid
  */
 public class OnPlayerTransform implements IBaseEvent
@@ -28,22 +30,43 @@ public class OnPlayerTransform implements IBaseEvent
 	private final Player _player;
 	private final int _transformId;
 	
+	/**
+	 * Creates a new {@code OnPlayerTransform} event.<br>
+	 * This method initializes the event with a specific player and transformation ID.
+	 * @param player The {@code Player} who underwent the transformation.
+	 * @param transformId The unique identifier for the transformation type.
+	 */
 	public OnPlayerTransform(Player player, int transformId)
 	{
 		_player = player;
 		_transformId = transformId;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who triggered the transformation.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the player's transformation.<br>
+	 * This value is used to determine which form the {@code Player} has taken.
+	 * @return The integer ID of the current transformation.
+	 */
 	public int getTransformId()
 	{
 		return _transformId;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return the {@code EventType} associated with this transformation.
+	 */
 	@Override
 	public EventType getType()
 	{

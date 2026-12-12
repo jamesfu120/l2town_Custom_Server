@@ -23,7 +23,6 @@ package ai.bosses.Antharas;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -38,6 +37,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcInfo;
 
 /**
+ * This class manages the AI behavior for the boss {@code Antharas}.<br>
+ * It handles state transitions, cinematic sequences, and minion management.<br>
+ * The script also controls advanced skill rotations and scripted movement phases.
  * @author Notorion
  */
 public class Antharas extends InstanceScript
@@ -90,6 +92,10 @@ public class Antharas extends InstanceScript
 	private static final long BOSS_SPAWN_DELAY = 5000; // 5 seconds
 	private static final long CHECK_SYMBOL_INTERVAL = 1000; // 1 second
 	
+	/**
+	 * Initializes a new instance of the {@code Antharas} class.<br>
+	 * This constructor sets up the required IDs for talk, spawn, and combat events.
+	 */
 	public Antharas()
 	{
 		super(TEMPLATE_ID);
@@ -103,66 +109,16 @@ public class Antharas extends InstanceScript
 		addSpawnId(ANTHARAS_SYMBOL);
 	}
 	
+	/**
+	 * Handles various game events for the Antharas boss encounter.<br>
+	 * This method processes logic such as entering/exiting the nest, camera sequences, and combat mechanics.<br>
+	 * It manages player teleportation, quest timers, and NPC behaviors based on the provided event type.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the boss or encounter.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	protected void onEnter(Player player, Instance instance, boolean firstEnter)
-	{
-		super.onEnter(player, instance, firstEnter);
-		if (instance.getParameters().getBoolean(INSTANCE_COMPLETED, false))
-		{
-			return;
-		}
-		
-		if (firstEnter)
-		{
-			startQuestTimer("check_symbols", CHECK_SYMBOL_INTERVAL, null, null);
-		}
-		
-		final Npc fightAntharas = instance.getParameters().getObject("fightAntharas", Npc.class);
-		if ((fightAntharas != null) && fightAntharas.isSpawned())
-		{
-			ThreadPool.schedule(() ->
-			{
-				if (player.isOnline() && (player.getInstanceWorld() == instance))
-				{
-					player.sendPacket(new NpcInfo(fightAntharas));
-				}
-			}, 2000);
-		}
-	}
-	
-	@Override
-	public void onSpawn(Npc npc)
-	{
-		final Instance world = npc.getInstanceWorld();
-		if ((world != null) && (npc.getId() == ANTHARAS_SYMBOL))
-		{
-			// Timer buff Antharas.
-			startQuestTimer("add_symbol_buff", 10000, npc, null);
-			checkSymbols(world);
-		}
-	}
-	
-	@Override
-	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
-	{
-		if (npc.getId() == FIGHT_ANTHARAS)
-		{
-			final Instance world = npc.getInstanceWorld();
-			if (world != null)
-			{
-				if (!world.getParameters().getBoolean("earthScratchStarted", false))
-				{
-					world.getParameters().set("earthScratchStarted", true);
-					
-					startQuestTimer("manage_earth_scratch", 90000, npc, null);
-				}
-			}
-		}
-		super.onAttack(npc, attacker, damage, isSummon);
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance world = npc != null ? npc.getInstanceWorld() : player != null ? player.getInstanceWorld() : null;
 		if (world != null)
@@ -228,7 +184,7 @@ public class Antharas extends InstanceScript
 							}
 							count++;
 						}
-						startQuestTimer("manage_earth_scratch", 90000, fightAntharas, null);
+						startScriptTimer("manage_earth_scratch", 90000, fightAntharas);
 					}
 					break;
 				}
@@ -237,7 +193,7 @@ public class Antharas extends InstanceScript
 					final Npc fightAntharas = addSpawn(FIGHT_ANTHARAS, BOSS_SPAWN_LOC, false, 0, false, world.getId());
 					fightAntharas.setRandomWalking(false);
 					world.setParameter("fightAntharas", fightAntharas);
-					startQuestTimer("check_antharas_hp", 5000, fightAntharas, null, true);
+					startScriptTimer("check_antharas_hp", 5000, fightAntharas, true);
 					world.broadcastPacket(new NpcInfo(fightAntharas));
 					break;
 				}
@@ -268,12 +224,101 @@ public class Antharas extends InstanceScript
 					}
 					break;
 				}
+				case "SEND_FIGHT_ANTHARAS_INFO":
+				{
+					if ((player != null) && player.isOnline() && (player.getInstanceWorld() == world))
+					{
+						player.sendPacket(new NpcInfo(npc));
+					}
+					break;
+				}
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * It checks if the instance is already completed before proceeding.<br>
+	 * If it is the first time entering, it starts a quest timer.<br>
+	 * It also schedules an {@code NpcInfo} packet to be sent after 2000ms if the boss is spawned.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		super.onEnter(player, instance, firstEnter);
+		if (instance.getParameters().getBoolean(INSTANCE_COMPLETED, false))
+		{
+			return;
+		}
+		
+		if (firstEnter)
+		{
+			startScriptTimer("check_symbols", CHECK_SYMBOL_INTERVAL, player);
+		}
+		
+		final Npc fightAntharas = instance.getParameters().getObject("fightAntharas", Npc.class);
+		if ((fightAntharas != null) && fightAntharas.isSpawned())
+		{
+			startScriptTimer("SEND_FIGHT_ANTHARAS_INFO", 2000, fightAntharas, player);
+		}
+	}
+	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles the initialization logic for specific NPCs in the instance.<br>
+	 * If the NPC is a symbol, it starts a quest timer and checks all symbols.
+	 * @param npc The {@code Npc} instance that has just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if ((world != null) && (npc.getId() == ANTHARAS_SYMBOL))
+		{
+			// Timer buff Antharas.
+			startScriptTimer("add_symbol_buff", 10000, npc);
+			checkSymbols(world);
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the target is the main boss to trigger specific events.<br>
+	 * It ensures that certain quest timers are started only once per instance.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack was performed by a summoned entity.
+	 */
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
+	{
+		if (npc.getId() == FIGHT_ANTHARAS)
+		{
+			final Instance world = npc.getInstanceWorld();
+			if (world != null)
+			{
+				if (!world.getParameters().getBoolean("earthScratchStarted", false))
+				{
+					world.getParameters().set("earthScratchStarted", true);
+					
+					startScriptTimer("manage_earth_scratch", 90000, npc);
+				}
+			}
+		}
+		super.onAttack(npc, attacker, damage, isSummon);
+	}
+	
+	/**
+	 * Monitors the health of the boss to trigger specific events.<br>
+	 * It spawns symbols and clones based on HP percentage thresholds.<br>
+	 * This method updates world parameters and triggers quest timers.
+	 * @param mainBoss The {@code Npc} instance representing the primary boss.
+	 * @param world The {@code Instance} where the fight is taking place.
+	 */
 	private void checkBossHP(Npc mainBoss, Instance world)
 	{
 		if ((mainBoss != null) && !mainBoss.isDead())
@@ -297,7 +342,7 @@ public class Antharas extends InstanceScript
 				world.setParameter("symbols_spawned", true);
 				mainBoss.broadcastSay(ChatType.NPC_GENERAL, "It's been a while since I face worthy adversaries. I'll show you my power. I will receive the power of the earth once again.");
 				
-				startQuestTimer("spawn_extra_symbol", 60000, mainBoss, null);
+				startScriptTimer("spawn_extra_symbol", 60000, mainBoss);
 			}
 			
 			// 15% HP
@@ -326,12 +371,18 @@ public class Antharas extends InstanceScript
 			if ((currentHPPercentage <= 50) && !world.getParameters().getBoolean("clonesSpawned", false))
 			{
 				world.setParameter("clonesSpawned", true);
-				startQuestTimer("spawn_clones", 100, mainBoss, null);
+				startScriptTimer("spawn_clones", 100, mainBoss);
 				world.setParameter("clones_spawned", true);
 			}
 		}
 	}
 	
+	/**
+	 * Checks for the presence of symbols in the world.<br>
+	 * It manages the buff applied to the boss based on symbol count.<br>
+	 * This method updates the {@code buffApplied} parameter accordingly.
+	 * @param world The {@code Instance} where the check is performed.
+	 */
 	private void checkSymbols(Instance world)
 	{
 		final Npc fightAntharas = world.getNpc(FIGHT_ANTHARAS);
@@ -357,6 +408,15 @@ public class Antharas extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles the death logic for Antharas and his minions.<br>
+	 * If Antharas dies, it triggers respawn timers and visual effects.<br>
+	 * If a minion dies inside the nest zone, it updates the minion count.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -366,7 +426,8 @@ public class Antharas extends InstanceScript
 			return;
 		}
 		
-		if (npc.getId() == ANTHARAS_SYMBOL)
+		final int npcId = npc.getId();
+		if (npcId == ANTHARAS_SYMBOL)
 		{
 			final List<Npc> symbols = world.getParameters().getList("SYMBOLS", Npc.class, new ArrayList<>());
 			symbols.remove(npc);
@@ -410,7 +471,7 @@ public class Antharas extends InstanceScript
 				}
 			}
 		}
-		else if (npc.getId() == FIGHT_ANTHARAS)
+		else if (npcId == FIGHT_ANTHARAS)
 		{
 			world.getParameters().set(INSTANCE_COMPLETED, true);
 			for (Player player : world.getPlayers())
@@ -431,9 +492,9 @@ public class Antharas extends InstanceScript
 				clone.deleteMe();
 			}
 			
-			cancelQuestTimers("check_antharas_hp");
-			cancelQuestTimers("manage_earth_scratch");
-			cancelQuestTimers("spawn_extra_symbol");
+			cancelScriptTimers("check_antharas_hp");
+			cancelScriptTimers("manage_earth_scratch");
+			cancelScriptTimers("spawn_extra_symbol");
 			world.getParameters().remove("fightAntharas");
 			world.setParameter("symbolsSpawned15", false);
 			world.setParameter("clonesSpawned", false);
@@ -443,11 +504,18 @@ public class Antharas extends InstanceScript
 			world.setParameter("earthScratchStarted", false);
 			world.setParameter("msgWave1Sent", false);
 			world.setParameter("msgWave2Sent", false);
-			cancelQuestTimers("antharas_attack");
+			cancelScriptTimers("antharas_attack");
 			finishInstance(killer);
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} interacts with an {@code Npc}.<br>
+	 * It enters the instance and manages the boss spawn timer if necessary.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} result from the super class method.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -464,7 +532,7 @@ public class Antharas extends InstanceScript
 			final Npc fightAntharas = world.getParameters().getObject("fightAntharas", Npc.class);
 			if ((fightAntharas == null) || !fightAntharas.isSpawned())
 			{
-				startQuestTimer("spawn_fight_antharas", BOSS_SPAWN_DELAY, null, player);
+				startScriptTimer("spawn_fight_antharas", BOSS_SPAWN_DELAY, player);
 				world.setParameter("bossSpawned", true);
 			}
 		}
@@ -472,6 +540,11 @@ public class Antharas extends InstanceScript
 		return super.onTalk(npc, player);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Antharas} class.<br>
+	 * It initializes a new instance of the boss entity.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Antharas();

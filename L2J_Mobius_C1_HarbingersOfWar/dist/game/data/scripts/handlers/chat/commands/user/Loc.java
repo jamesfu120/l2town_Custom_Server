@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Loc user command.
+ * Handles the {@code Loc} user chat command.<br>
+ * This command allows a player to find and teleport to another player's current location.
  */
 public class Loc implements IUserCommandHandler
 {
@@ -38,6 +39,14 @@ public class Loc implements IUserCommandHandler
 		0
 	};
 	
+	/**
+	 * Handles the execution of a user command.<br>
+	 * This method determines and sends the current location to the {@code Player}.<br>
+	 * It checks if the player is in a respawn zone to decide which coordinates to display.
+	 * @param id The unique identifier for the command.
+	 * @param player The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(int id, Player player)
 	{
@@ -72,6 +81,11 @@ public class Loc implements IUserCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of command IDs for this handler.<br>
+	 * This method returns the internal {@code COMMAND_IDS} array.
+	 * @return an {@code int[]} containing all valid command identifiers.
+	 */
 	@Override
 	public int[] getCommandList()
 	{

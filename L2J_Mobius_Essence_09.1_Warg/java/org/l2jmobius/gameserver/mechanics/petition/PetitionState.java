@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.petition;
 
 /**
- * Enum with petition states.
+ * Represents the various possible states of a {@code Petition}.<br>
+ * This enum is used to track the progress and status of active petitions.
  * @author xban1x
  */
 public enum PetitionState

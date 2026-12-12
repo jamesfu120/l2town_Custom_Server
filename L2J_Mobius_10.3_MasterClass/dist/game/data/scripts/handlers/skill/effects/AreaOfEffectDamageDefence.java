@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of area-of-effect damage defense effects.<br>
+ * This class modifies the {@code Stat} values for entities within a specific range.
  * @author QuangNguyen
  */
 public class AreaOfEffectDamageDefence extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code AreaOfEffectDamageDefence}.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public AreaOfEffectDamageDefence(StatSet params)
 	{
 		super(params, Stat.AREA_OF_EFFECT_DAMAGE_DEFENCE, Stat.AREA_OF_EFFECT_DAMAGE_DEFENCE, true);

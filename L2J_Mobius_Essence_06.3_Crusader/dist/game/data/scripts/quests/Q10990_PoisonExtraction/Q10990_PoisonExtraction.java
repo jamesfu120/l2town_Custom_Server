@@ -88,6 +88,11 @@ public class Q10990_PoisonExtraction extends Quest
 		{
 			case "30650-01.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

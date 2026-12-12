@@ -76,7 +76,7 @@ public final class Q10845_BloodyBattleRescueTheSmiths extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			htmltext = "blackbird_hurak_q10845_05.htm";
 			qs.startQuest();

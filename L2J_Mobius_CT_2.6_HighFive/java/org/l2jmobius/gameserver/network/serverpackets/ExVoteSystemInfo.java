@@ -18,11 +18,13 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * ExVoteSystemInfo packet implementation.
+ * This class handles the {@code ExVoteSystemInfo} server packet.<br>
+ * It provides information regarding the current state of the voting system to the client.
  * @author Gnacik
  */
 public class ExVoteSystemInfo extends ServerPacket
@@ -33,10 +35,17 @@ public class ExVoteSystemInfo extends ServerPacket
 	private final int _bonusVal;
 	private final int _bonusType;
 	
+	/**
+	 * Creates a new {@code ExVoteSystemInfo} packet for a specific player.<br>
+	 * This constructor initializes the recommendation counts from the {@code Player} object.<br>
+	 * It sets all bonus related values to {@code 0}.
+	 * @param player The {@code Player} instance used to retrieve current data.
+	 */
 	public ExVoteSystemInfo(Player player)
 	{
-		_recomLeft = player.getRecomLeft();
-		_recomHave = player.getRecomHave();
+		final Recommendations recommendations = player.getRecommendations();
+		_recomLeft = recommendations.getLeft();
+		_recomHave = recommendations.getHave();
 		_bonusTime = player.getNevitHourglassTime();
 		_bonusVal = player.getNevitHourglassBonus();
 		_bonusType = player.getNevitHourglassStatus();

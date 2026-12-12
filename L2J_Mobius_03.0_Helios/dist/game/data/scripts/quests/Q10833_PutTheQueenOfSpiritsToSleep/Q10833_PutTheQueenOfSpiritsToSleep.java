@@ -32,7 +32,7 @@ import quests.Q10832_EnergyOfSadnessAndAnger.Q10832_EnergyOfSadnessAndAnger;
 /**
  * Put the Queen of Spirits to Sleep (10833)
  * @URL https://l2wiki.com/Put_the_Queen_of_Spirits_to_Sleep
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q10833_PutTheQueenOfSpiritsToSleep extends Quest
 {
@@ -81,12 +81,22 @@ public class Q10833_PutTheQueenOfSpiritsToSleep extends Quest
 			}
 			case "34054-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34054-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, GIANTS_CODEX, 1);
 				giveItems(player, ELCYUM_CRYSTAL, 1);
 				giveItems(player, SOE, 1);

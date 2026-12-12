@@ -31,6 +31,7 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import quests.Q00114_ResurrectionOfAnOldManager.Q00114_ResurrectionOfAnOldManager;
 
 /**
+ * Pavel's Last Research (120)
  * @author Mobius
  * @note Based on python script
  */
@@ -76,36 +77,68 @@ public class Q00120_PavelsLastResearch extends Quest
 		{
 			case "32041-03.htm":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				break;
 			}
 			case "32041-04.htm":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				break;
 			}
 			case "32041-12.htm":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				qs.setCond(8, true);
 				break;
 			}
 			case "32041-16.htm":
 			{
+				if (!qs.isCond(15))
+				{
+					break;
+				}
+				
 				qs.setCond(16, true);
 				giveItems(player, ENIGMA, 1);
 				break;
 			}
 			case "32041-22.htm":
 			{
+				if (!qs.isCond(16) || !hasQuestItems(player, ENIGMA))
+				{
+					break;
+				}
+				
 				qs.setCond(17, true);
 				takeItems(player, ENIGMA, 1);
 				break;
 			}
 			case "32041-32.htm":
 			{
-				takeItems(player, NECKLACE, 1);
+				if (!qs.isCond(25) || !hasQuestItems(player, NECKLACE))
+				{
+					break;
+				}
+				
+				takeItems(player, NECKLACE, -1);
 				giveItems(player, EAR_BINDING, 1);
-				qs.exitQuest(true, true);
+				giveAdena(player, 174160, true);
+				addExpAndSp(player, 766070, 60581);
+				qs.exitQuest(false, true);
 				break;
 			}
 			case "32042-06.htm":
@@ -159,6 +192,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32042-15.htm":
 			{
+				if (!qs.isCond(11))
+				{
+					break;
+				}
+				
 				qs.setCond(12, true);
 				qs.set("talk", "0");
 				qs.set("talk1", "0");
@@ -211,6 +249,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32043-30.htm":
 			{
+				if (!qs.isCond(18))
+				{
+					break;
+				}
+				
 				qs.setCond(19);
 				qs.set("talk", "0");
 				qs.set("talk1", "0");
@@ -259,6 +302,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32044-17.htm":
 			{
+				if (!qs.isCond(21))
+				{
+					break;
+				}
+				
 				qs.setCond(22, true);
 				qs.set("talk", "0");
 				qs.set("talk1", "0");
@@ -266,6 +314,11 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32045-02.htm":
 			{
+				if (!qs.isCond(14))
+				{
+					break;
+				}
+				
 				qs.setCond(15, true);
 				giveItems(player, REPORT2, 1);
 				npc.broadcastPacket(new MagicSkillUse(npc, qs.getPlayer(), 5073, 5, 1500, 0));
@@ -274,11 +327,21 @@ public class Q00120_PavelsLastResearch extends Quest
 			case "32046-04.htm":
 			case "32046-05.htm":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true);
 				break;
 			}
 			case "32046-06.htm":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				if (qs.getPlayer().getLevel() >= 50)
 				{
 					qs.startQuest();
@@ -292,65 +355,125 @@ public class Q00120_PavelsLastResearch extends Quest
 			}
 			case "32046-08.htm":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2);
 				break;
 			}
 			case "32046-12.htm":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(6, true);
 				giveItems(player, FLOWER, 1);
 				break;
 			}
 			case "32046-22.htm":
 			{
+				if (!qs.isCond(9))
+				{
+					break;
+				}
+				
 				qs.setCond(10, true);
 				break;
 			}
 			case "32046-29.htm":
 			{
+				if (!qs.isCond(12))
+				{
+					break;
+				}
+				
 				qs.setCond(13, true);
 				break;
 			}
 			case "32046-35.htm":
 			{
+				if (!qs.isCond(19))
+				{
+					break;
+				}
+				
 				qs.setCond(20, true);
 				break;
 			}
 			case "32046-38.htm":
 			{
+				if (!qs.isCond(22))
+				{
+					break;
+				}
+				
 				qs.setCond(23, true);
 				giveItems(player, HEART, 1);
 				break;
 			}
 			case "32047-06.htm":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				break;
 			}
 			case "32047-10.htm":
 			{
+				if (!qs.isCond(6) || !hasQuestItems(player, FLOWER))
+				{
+					break;
+				}
+				
 				qs.setCond(7, true);
-				takeItems(player, FLOWER, 1);
+				takeItems(player, FLOWER, -1);
 				break;
 			}
 			case "32047-15.htm":
 			{
+				if (!qs.isCond(8))
+				{
+					break;
+				}
+				
 				qs.setCond(9, true);
 				break;
 			}
 			case "32047-18.htm":
 			{
+				if (!qs.isCond(13))
+				{
+					break;
+				}
+				
 				qs.setCond(14, true);
 				break;
 			}
 			case "32047-26.htm":
 			{
+				if (!qs.isCond(23) || !hasQuestItems(player, HEART))
+				{
+					break;
+				}
+				
 				qs.setCond(24, true);
-				takeItems(player, HEART, 1);
+				takeItems(player, HEART, -1);
 				break;
 			}
 			case "32047-32.htm":
 			{
+				if (!qs.isCond(24))
+				{
+					break;
+				}
+				
 				qs.setCond(25, true);
 				giveItems(player, NECKLACE, 1);
 				break;

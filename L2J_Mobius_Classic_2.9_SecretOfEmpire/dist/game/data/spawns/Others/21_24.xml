@@ -12,6 +12,10 @@
 			<npc id="34037" x="49185" y="209164" z="-3728" heading="1113" respawnTime="60sec" /> <!-- Chortie -->
 			<npc id="34031" x="49352" y="209394" z="-3728" heading="49433" respawnTime="60sec" /> <!-- Rissuos -->
 			<npc id="34028" x="49642" y="209390" z="-3728" heading="49151" respawnTime="60sec" /> <!-- Sombrie -->
+			<npc id="34029" x="49642" y="209390" z="-3728" heading="49151" respawnTime="60sec" /> <!-- Sombrie, night form of 34028 -->
+			<npc id="34030" x="49352" y="209394" z="-3728" heading="49433" respawnTime="60sec" /> <!-- Rissuos, day form of 34031 -->
+			<npc id="34032" x="49779" y="208032" z="-3728" heading="22649" respawnTime="60sec" /> <!-- Gallu, day form of 34033 -->
+			<npc id="34034" x="49919" y="208255" z="-3728" heading="40492" respawnTime="60sec" /> <!-- Kukoni, day form of 34035 -->
 		</group>
 	</spawn>
 </list>

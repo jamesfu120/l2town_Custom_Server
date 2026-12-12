@@ -41,6 +41,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for the "Smash It Completely" event.<br>
+ * This class manages the interaction between players, NPCs, and items during the event period.
  * @URL https://l2central.info/main/events_and_promos/1444.html
  * @author CostyKiller
  * @apiNote You need to edit client file to add additional seed rewards to clan missions.
@@ -88,6 +90,11 @@ public class SmashItCompletely extends LongTimeEvent
 	private static final int PRIME_WATERMELON_BUFF_CHANCE = 60; // Prime Watermelon buff chance
 	private static final int SWEET_WATERMELON_BUFF_CHANCE = 40; // Sweet Watermelon buff chance
 	
+	/**
+	 * Initializes the {@code SmashItCompletely} event.<br>
+	 * This method registers all necessary NPCs and items for the event.<br>
+	 * It sets up starting points and spawn locations.
+	 */
 	public SmashItCompletely()
 	{
 		addStartNpc(DOODOODOO);
@@ -97,6 +104,14 @@ public class SmashItCompletely extends LongTimeEvent
 		addKillId(SWEET_WATERMELON, PRIME_WATERMELON, LARGE_PRIME_WATERMELON);
 	}
 	
+	/**
+	 * Handles specific events for the Smash It Completely mechanic.<br>
+	 * This method processes HTML responses and seed distribution logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The name of the HTML file to display to the player.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -141,12 +156,27 @@ public class SmashItCompletely extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns the filename based on the unique ID of the {@code Npc}.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the logic when a player kills a specific {@code Npc}.<br>
+	 * It checks if the killer grew the watermelon and grants rewards.<br>
+	 * Rewards may include buffs or auto-looted items based on the NPC type.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
@@ -203,12 +233,24 @@ public class SmashItCompletely extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It triggers a specific skill cast on the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		SkillCaster.triggerCast(npc, npc, BUFFS[2].getSkill()); // TODO: FIX death skill.
 	}
 	
+	/**
+	 * Handles the logic when a player uses an item during the event.<br>
+	 * It checks if the player already has certain buffs active.<br>
+	 * If they do, it returns the item and sends a warning message.<br>
+	 * Otherwise, it triggers a random skill based on a percentage chance.
+	 * @param event The {@code OnItemUse} event containing the player and item data.
+	 */
 	@RegisterEvent(EventType.ON_ITEM_USE)
 	@RegisterType(ListenerRegisterType.ITEM)
 	@Id(81782) // Watermelon Seed
@@ -243,6 +285,12 @@ public class SmashItCompletely extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the daily reset logic for the event.<br>
+	 * This method clears event variables for both online and offline players.<br>
+	 * It removes data from the database if the player is not currently logged in.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -273,6 +321,11 @@ public class SmashItCompletely extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code SmashItCompletely} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SmashItCompletely();

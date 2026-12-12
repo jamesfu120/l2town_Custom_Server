@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles the client request to check the probability of obtaining a Transcendent item in the Aden Laboratory.<br>
+ * This packet communicates with {@code AdenLaboratoryManager} to retrieve and send the relevant data back to the player.
  * @author SaltyMike
  */
 public class RequestAdenLabTranscendentProbability extends ClientPacket

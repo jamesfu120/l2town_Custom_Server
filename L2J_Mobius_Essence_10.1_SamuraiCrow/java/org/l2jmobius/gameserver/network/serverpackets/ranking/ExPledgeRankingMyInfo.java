@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the personal ranking information of a player to their client.<br>
+ * It is used to display the user's own statistics within the {@code ExPledgeRanking} interface.
  * @author Berezkin Nikolay
  */
 public class ExPledgeRankingMyInfo extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExPledgeRankingMyInfo} packet for a specific player.<br>
+	 * This packet contains the ranking information for the user.
+	 * @param player The {@code Player} object associated with this ranking info.
+	 */
 	public ExPledgeRankingMyInfo(Player player)
 	{
 		_player = player;
@@ -45,8 +52,9 @@ public class ExPledgeRankingMyInfo extends ServerPacket
 	{
 		ServerPackets.EX_PLEDGE_RANKING_MY_INFO.writeId(this, buffer);
 		final Clan clan = _player.getClan();
-		buffer.writeInt(clan != null ? RankManager.getInstance().getClanRankList().entrySet().stream().anyMatch(it -> it.getValue().getInt("clan_id") == _player.getClanId()) ? RankManager.getInstance().getClanRankList().entrySet().stream().filter(it -> it.getValue().getInt("clan_id") == _player.getClanId()).findFirst().orElse(null).getKey() : 0 : 0); // rank
-		buffer.writeInt(clan != null ? RankManager.getInstance().getSnapshotClanRankList().entrySet().stream().anyMatch(it -> it.getValue().getInt("clan_id") == _player.getClanId()) ? RankManager.getInstance().getSnapshotClanRankList().entrySet().stream().filter(it -> it.getValue().getInt("clan_id") == _player.getClanId()).findFirst().orElse(null).getKey() : 0 : 0); // snapshot
+		final int clanId = _player.getClanId();
+		buffer.writeInt(clan != null ? RankManager.getInstance().getClanRankList().entrySet().stream().anyMatch(it -> it.getValue().getInt("clan_id") == clanId) ? RankManager.getInstance().getClanRankList().entrySet().stream().filter(it -> it.getValue().getInt("clan_id") == clanId).findFirst().orElse(null).getKey() : 0 : 0); // rank
+		buffer.writeInt(clan != null ? RankManager.getInstance().getSnapshotClanRankList().entrySet().stream().anyMatch(it -> it.getValue().getInt("clan_id") == clanId) ? RankManager.getInstance().getSnapshotClanRankList().entrySet().stream().filter(it -> it.getValue().getInt("clan_id") == clanId).findFirst().orElse(null).getKey() : 0 : 0); // snapshot
 		buffer.writeInt(clan != null ? clan.getExp() : 0); // exp
 	}
 }

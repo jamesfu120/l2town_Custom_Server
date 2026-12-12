@@ -31,8 +31,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import ai.bosses.Valakas.Valakas;
 
 /**
- * Grand Bosses teleport AI.<br>
- * Original python script by Emperorc.
+ * Handles the teleportation logic for Grand Bosses.<br>
+ * This class implements the original Python script provided by Emperorc.
  * @author Plim
  */
 public class ValakasTeleporters extends Script
@@ -56,12 +56,26 @@ public class ValakasTeleporters extends Script
 	
 	private static int playerCount = 0;
 	
+	/**
+	 * Initializes the {@code ValakasTeleporters} script.<br>
+	 * Registers all required NPCs for teleportation events.<br>
+	 * Sets up the talk IDs for these specific NPCs.
+	 */
 	private ValakasTeleporters()
 	{
 		addStartNpc(NPCs);
 		addTalkId(NPCs);
 	}
 	
+	/**
+	 * Handles specific events for the Valakas teleporter script.<br>
+	 * It checks if a {@code Player} has the required items to proceed.<br>
+	 * If requirements are met, it teleports the player and updates their quest state.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} that triggered the event.
+	 * @param player The {@code Player} involved in the interaction.
+	 * @return A string containing the HTML text to display or an empty string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -80,6 +94,13 @@ public class ValakasTeleporters extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the interaction logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method manages teleportation, door opening, and dialogue based on the NPC ID.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the interaction.
+	 * @return A {@code String} containing the HTML text to display or an empty string.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -108,7 +129,7 @@ public class ValakasTeleporters extends Script
 							if (status == 0)
 							{
 								final GrandBoss valakas = GrandBossManager.getInstance().getBoss(29028);
-								valakasAI().startQuestTimer("VALAKAS_START_ENCOUNTER", GrandBossConfig.VALAKAS_WAIT_TIME * 60000, valakas, null);
+								valakasAI().startScriptTimer("VALAKAS_START_ENCOUNTER", GrandBossConfig.VALAKAS_WAIT_TIME * 60000, valakas);
 								GrandBossManager.getInstance().setStatus(29028, 1);
 							}
 						}
@@ -181,11 +202,21 @@ public class ValakasTeleporters extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Retrieves the quest script for the {@code Valakas} boss.<br>
+	 * This method fetches the script from the {@code ScriptManager}.
+	 * @return a {@code Quest} object associated with the {@code Valakas} class.
+	 */
 	private Quest valakasAI()
 	{
 		return ScriptManager.getInstance().getScript(Valakas.class.getSimpleName());
 	}
 	
+	/**
+	 * This is the entry point for the {@code ValakasTeleporters} class.<br>
+	 * It initializes a new instance of the script to start the teleportation logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new ValakasTeleporters();

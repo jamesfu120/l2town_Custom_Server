@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a collection of items that can be sent to the client.<br>
+ * It facilitates the transmission of multiple {@code Item} objects within a single network packet.
  * @author Mobius
  */
 public class PackageSendableList extends AbstractItemPacket
@@ -38,6 +40,13 @@ public class PackageSendableList extends AbstractItemPacket
 	private final long _adena;
 	private final int _sendType;
 	
+	/**
+	 * Creates a new {@code PackageSendableList} for a specific player.<br>
+	 * This constructor populates the list with available items from the player's inventory.
+	 * @param sendType The type of packet to be sent.
+	 * @param player The {@code Player} whose inventory will be accessed.
+	 * @param objectId The unique identifier for the object.
+	 */
 	public PackageSendableList(int sendType, Player player, int objectId)
 	{
 		_sendType = sendType;
@@ -53,8 +62,9 @@ public class PackageSendableList extends AbstractItemPacket
 		buffer.writeByte(_sendType);
 		if (_sendType == 2)
 		{
-			buffer.writeInt(_items.size());
-			buffer.writeInt(_items.size());
+			final int itemsSize = _items.size();
+			buffer.writeInt(itemsSize);
+			buffer.writeInt(itemsSize);
 			for (Item item : _items)
 			{
 				writeItem(item, buffer);

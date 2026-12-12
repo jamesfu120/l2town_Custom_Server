@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} receives a new {@code Item}.<br>
+ * It holds the necessary data for systems to react to item additions in the game world.
  * @author UnAfraid
  */
 public class OnPlayerItemAdd implements IBaseEvent
@@ -29,22 +31,44 @@ public class OnPlayerItemAdd implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * This constructor initializes a new {@code OnPlayerItemAdd} event.<br>
+	 * It stores the {@code Player} who received an item.<br>
+	 * It also stores the specific {@code Item} that was added.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @param item The {@code Item} instance being added to the player.
+	 */
 	public OnPlayerItemAdd(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who received an item.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was added to the player.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Returns the type of this event.<br>
+	 * This method identifies the specific {@code EventType} associated with adding an item to a player.
+	 * @return The {@code EventType} for this event.
+	 */
 	@Override
 	public EventType getType()
 	{

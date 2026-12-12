@@ -75,7 +75,7 @@ public final class Q10564_ProveProgress extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "herphah_q10564_05.htm";
@@ -217,6 +217,11 @@ public final class Q10564_ProveProgress extends Quest
 				}
 				case 9:
 				{
+					if ((qs == null) || !qs.isCond(3))
+					{
+						break;
+					}
+					
 					qs.exitQuest(false, true);
 					addExpAndSp(player, 20325099190L, 18292589);
 					giveItems(player, SOULSHOT_R_GRADE, 10000);

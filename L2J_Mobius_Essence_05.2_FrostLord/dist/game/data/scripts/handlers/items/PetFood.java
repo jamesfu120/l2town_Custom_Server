@@ -19,7 +19,7 @@ package handlers.items;
 import java.util.List;
 import java.util.Set;
 
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -35,10 +35,21 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the logic for items used to feed pets.<br>
+ * This class processes pet food interactions and updates the associated {@code Pet} status.
  * @author Kerberos, Zoey76
  */
 public class PetFood implements IItemHandler
 {
+	/**
+	 * Handles the logic for using an item on a {@code Playable} entity.<br>
+	 * This method checks if a pet can consume the specific item.<br>
+	 * It then executes any skills associated with that item.
+	 * @param playable The character or pet attempting to use the item.
+	 * @param item The item instance being used.
+	 * @param forceUse A flag indicating if the action should be forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -57,6 +68,16 @@ public class PetFood implements IItemHandler
 		return true;
 	}
 	
+	/**
+	 * Processes the consumption of food by a pet or a mounted player.<br>
+	 * Checks if the character is eligible to use the specific item.<br>
+	 * Applies skill effects and handles item destruction if successful.
+	 * @param activeChar The {@code Playable} entity attempting to use the food.
+	 * @param skillId The unique identifier for the skill associated with the food.
+	 * @param skillLevel The level of the skill to be applied.
+	 * @param item The {@code Item} instance being consumed.
+	 * @return {@code true} if the food was successfully used, otherwise {@code false}.
+	 */
 	private boolean useFood(Playable activeChar, int skillId, int skillLevel, Item item)
 	{
 		final Skill skill = SkillData.getInstance().getSkill(skillId, skillLevel);
@@ -83,7 +104,7 @@ public class PetFood implements IItemHandler
 				final Player player = activeChar.asPlayer();
 				if (player.isMounted())
 				{
-					final Set<Integer> foodIds = PetDataTable.getInstance().getPetData(player.getMountNpcId()).getFood();
+					final Set<Integer> foodIds = PetData.getInstance().getPetData(player.getMountNpcId()).getFood();
 					if (foodIds.contains(item.getId()) && player.destroyItem(ItemProcessType.NONE, item.getObjectId(), 1, null, false))
 					{
 						player.broadcastSkillPacket(new MagicSkillUse(player, player, skillId, skillLevel, 0, 0), player);

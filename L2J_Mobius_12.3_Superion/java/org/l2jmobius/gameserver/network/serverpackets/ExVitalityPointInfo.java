@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information regarding the vitality points of a character.<br>
+ * It is sent from the server to the client to update the user interface.
  * @author GodKratos
  */
 public class ExVitalityPointInfo extends ServerPacket
 {
 	private final int _vitalityPoints;
 	
+	/**
+	 * Creates a new {@code ExVitalityPointInfo} object.<br>
+	 * This constructor initializes the vitality points for the packet.
+	 * @param vitPoints The number of vitality points to set.
+	 */
 	public ExVitalityPointInfo(int vitPoints)
 	{
 		_vitalityPoints = vitPoints;

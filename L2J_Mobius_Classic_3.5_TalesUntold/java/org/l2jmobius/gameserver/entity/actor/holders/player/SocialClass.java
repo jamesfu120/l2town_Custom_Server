@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 /**
- * Enumerated for Social Classes.
+ * This enum represents the different social classes available to players.<br>
+ * It is used to categorize player roles within the game world.
  * @author Zoey76
  */
 public enum SocialClass

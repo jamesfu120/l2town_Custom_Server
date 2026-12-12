@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Luderic AI.
+ * Defines the artificial intelligence behavior for the {@code Luderic} NPC.<br>
+ * This class handles how the character interacts with players on Talking Island.
  * @author Gladicek
  */
 public class Luderic extends Script
@@ -38,13 +39,25 @@ public class Luderic extends Script
 		NpcStringId.IF_I_M_HERE_IT_FEELS_LIKE_TIME_HAS_STOPPED
 	};
 	
+	/**
+	 * Private constructor for the {@code Luderic} class.<br>
+	 * This constructor initializes the NPC spawn ID.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Luderic()
 	{
 		addSpawnId(LUDERIC);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Luderic} NPC.<br>
+	 * It processes text spam and social actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SPAM_TEXT") && (npc != null))
 		{
@@ -54,17 +67,25 @@ public class Luderic extends Script
 		{
 			npc.broadcastSocialAction(1);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It initializes several timers for the NPC to perform actions.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("SPAM_TEXT", 7000, npc, null, true);
-		startQuestTimer("SOCIAL_ACTION", 3000, npc, null, true);
+		startScriptTimer("SPAM_TEXT", 7000, npc, true);
+		startScriptTimer("SOCIAL_ACTION", 3000, npc, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code Luderic} class.<br>
+	 * It initializes a new instance of the {@code Luderic} script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Luderic();

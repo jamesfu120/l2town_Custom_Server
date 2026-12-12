@@ -1534,7 +1534,7 @@
 			<value level="13">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">64</value>
+			<value level="1">49</value>
 			<value level="2">66</value>
 			<value level="3">68</value>
 			<value level="4">70</value>
@@ -3150,10 +3150,10 @@
 			<value level="5">67</value>
 			<value level="6">69</value>
 			<value level="7">71</value>
-			<value level="8">72</value>
-			<value level="9">73</value>
-			<value level="10">75</value>
-			<value level="11">77</value>
+			<value level="8">73</value>
+			<value level="9">75</value>
+			<value level="10">77</value>
+			<value level="11">79</value>
 			<value level="12">81</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
@@ -3688,9 +3688,8 @@
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
-					<item>SWORD</item>
 					<item>BLUNT</item>
-					<item>DUAL</item>
+					<item>SWORD</item>
 				</weaponType>
 			</condition>
 		</conditions>
@@ -10765,6 +10764,8 @@
 			<value level="5">178</value>
 			<value level="6">185</value>
 			<value level="7">191</value>
+			<value level="8">197</value>
+			<value level="9">203</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
@@ -11576,7 +11577,17 @@
 			<value level="8">107</value>
 			<value level="9">109</value>
 		</magicLevel>
-		<mpConsume>96</mpConsume>
+		<mpConsume>
+			<value level="1">30</value>
+			<value level="2">35</value>
+			<value level="3">40</value>
+			<value level="4">44</value>
+			<value level="5">48</value>
+			<value level="6">51</value>
+			<value level="7">53</value>
+			<value level="8">55</value>
+			<value level="9">57</value>
+		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
 			<condition name="CanSummonCubic" />
@@ -12280,7 +12291,8 @@
 		<effectPoint>867</effectPoint>
 		<hitTime>200</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>35</mpConsume>
+		<mpConsume>28</mpConsume>
+		<mpInitialConsume>7</mpInitialConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>
 			<effect name="DispelByCategory">
@@ -13404,14 +13416,14 @@
 			<value level="8">109</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">185</value>
-			<value level="2">191</value>
-			<value level="3">197</value>
-			<value level="4">203</value>
-			<value level="5">209</value>
-			<value level="6">215</value>
-			<value level="7">219</value>
-			<value level="8">224</value>
+			<value level="1">49</value>
+			<value level="2">52</value>
+			<value level="3">54</value>
+			<value level="4">57</value>
+			<value level="5">60</value>
+			<value level="6">63</value>
+			<value level="7">66</value>
+			<value level="8">69</value>
 		</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<conditions>
@@ -13613,7 +13625,7 @@
 			<value level="2">21</value>
 			<value level="3">23</value>
 			<value level="4">24</value>
-			<value level="4">25</value>
+			<value level="5">25</value>
 		</mpConsume>
 		<reuseDelay>300000</reuseDelay>
 		<effects>

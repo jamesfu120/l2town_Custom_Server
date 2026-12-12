@@ -23,7 +23,6 @@ package instances.MonsterArena;
 import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -44,6 +43,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 
 /**
+ * Manages the logic and mechanics for the {@code MonsterArena} instance.<br>
+ * This class handles player interactions, NPC spawning, and arena rules within the zone.
  * @author Mobius
  * @URL https://www.l2central.info/essence/articles/793.html?lang=en
  */
@@ -98,6 +99,11 @@ public class MonsterArena extends InstanceScript
 	private static final Collection<Player> REWARDED_PLAYERS = ConcurrentHashMap.newKeySet();
 	private static final int TEMPLATE_ID = 192;
 	
+	/**
+	 * Initializes the {@code MonsterArena} instance script.<br>
+	 * Sets up the required NPCs and interaction IDs for the arena.<br>
+	 * Registers the boss entities that trigger specific events.
+	 */
 	public MonsterArena()
 	{
 		super(TEMPLATE_ID);
@@ -108,6 +114,14 @@ public class MonsterArena extends InstanceScript
 		addInstanceLeaveId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles various events within the Monster Arena instance.<br>
+	 * It manages entry requirements, quest timers, and reward distribution.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the action.
+	 * @return A {@code String} representing a UI message or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -179,52 +193,22 @@ public class MonsterArena extends InstanceScript
 					machine.setScriptValue(player.getClanId());
 					
 					// Initialize progress if it does not exist.
-					if (GlobalVariablesManager.getInstance().getInt(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + machine.getScriptValue(), -1) == -1)
+					final String varName = GlobalVariablesManager.MONSTER_ARENA_VARIABLE + machine.getScriptValue();
+					if (GlobalVariablesManager.getInstance().getInt(varName, -1) == -1)
 					{
-						GlobalVariablesManager.getInstance().set(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + machine.getScriptValue(), 1);
+						GlobalVariablesManager.getInstance().set(varName, 1);
 					}
 					
 					// On max progress, set last four bosses.
-					final int progress = GlobalVariablesManager.getInstance().getInt(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + machine.getScriptValue());
+					final int progress = GlobalVariablesManager.getInstance().getInt(varName);
 					if (progress > 17) // TODO: 22 for 25 total bosses.
 					{
-						GlobalVariablesManager.getInstance().set(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + machine.getScriptValue(), 17); // TODO: 22 for 25 total bosses.
+						GlobalVariablesManager.getInstance().set(varName, 17); // TODO: 22 for 25 total bosses.
 					}
 					
-					startQuestTimer("machine_talk", 10000, machine, null);
-					startQuestTimer("start_countdown", 60000, machine, null);
-					startQuestTimer("next_spawn", 60000, machine, null);
-				}
-				break;
-			}
-			case "machine_talk":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WELCOME_TO_THE_ARENA_TEST_YOUR_CLAN_S_STRENGTH);
-				}
-				break;
-			}
-			case "start_countdown":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					world.setStatus(1);
-					for (Player plr : world.getPlayers())
-					{
-						plr.sendPacket(new ExSendUIEvent(plr, false, false, 1800, 0, NpcStringId.TIME_LEFT));
-					}
-				}
-				break;
-			}
-			case "next_spawn":
-			{
-				final Instance world = npc.getInstanceWorld();
-				if (world != null)
-				{
-					world.spawnGroup("boss_" + GlobalVariablesManager.getInstance().getInt(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + npc.getScriptValue()));
+					startScriptTimer("machine_talk", 10000, machine);
+					startScriptTimer("start_countdown", 60000, machine);
+					startScriptTimer("next_spawn", 60000, machine);
 				}
 				break;
 			}
@@ -236,10 +220,7 @@ public class MonsterArena extends InstanceScript
 					npc.setScriptValue(1);
 					npc.doDie(npc);
 					REWARDED_PLAYERS.add(player);
-					ThreadPool.schedule(() ->
-					{
-						REWARDED_PLAYERS.remove(player);
-					}, 60000);
+					startScriptTimer("REMOVE_REWARDED", 60000, player);
 					
 					// Mandatory reward.
 					final Npc machine = world.getNpc(MACHINE);
@@ -277,6 +258,54 @@ public class MonsterArena extends InstanceScript
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the {@code MonsterArena} instance.<br>
+	 * It manages the machine talk, the countdown, the boss spawns, the supplies removal and the reward reset.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} object associated with the timer.
+	 * @param player The {@code Player} object associated with the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "machine_talk":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.WELCOME_TO_THE_ARENA_TEST_YOUR_CLAN_S_STRENGTH);
+				}
+				break;
+			}
+			case "start_countdown":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					world.setStatus(1);
+					for (Player plr : world.getPlayers())
+					{
+						plr.sendPacket(new ExSendUIEvent(plr, false, false, 1800, 0, NpcStringId.TIME_LEFT));
+					}
+				}
+				break;
+			}
+			case "next_spawn":
+			{
+				final Instance world = npc.getInstanceWorld();
+				if (world != null)
+				{
+					world.spawnGroup("boss_" + GlobalVariablesManager.getInstance().getInt(GlobalVariablesManager.MONSTER_ARENA_VARIABLE + npc.getScriptValue()));
+				}
+				break;
+			}
 			case "remove_supplies":
 			{
 				final Instance world = npc.getInstanceWorld();
@@ -292,17 +321,34 @@ public class MonsterArena extends InstanceScript
 				}
 				break;
 			}
+			case "REMOVE_REWARDED":
+			{
+				REWARDED_PLAYERS.remove(player);
+				break;
+			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It sends a UI event to the player to hide the remaining time.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, false, false, 0, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It updates the instance status and rewards the players.<br>
+	 * It also handles spawning new items or finishing the instance.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -321,12 +367,12 @@ public class MonsterArena extends InstanceScript
 			
 			// Spawn reward chests.
 			world.spawnGroup("supplies");
-			startQuestTimer("remove_supplies", 60000, machine, null);
+			startScriptTimer("remove_supplies", 60000, machine);
 			
 			// Next boss spawn.
 			if (world.getStatus() < 5)
 			{
-				startQuestTimer("next_spawn", 60000, machine, null);
+				startScriptTimer("next_spawn", 60000, machine);
 			}
 			else // Finish.
 			{
@@ -340,12 +386,25 @@ public class MonsterArena extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * It returns a string containing the unique identifier of the {@code Npc} followed by a suffix.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-01.htm";
 	}
 	
+	/**
+	 * Handles logic when a player logs into the game.<br>
+	 * This method checks if the player belongs to a clan.<br>
+	 * It updates the player's skills based on their clan's arena stage.
+	 * @param event The {@code OnPlayerLogin} event containing the player data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -375,6 +434,11 @@ public class MonsterArena extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player leaves their clan.<br>
+	 * This method removes the {@code CLAN_EXUBERANCE} skill from the player if they are online.
+	 * @param event The {@code OnPlayerClanLeft} event containing the member data.
+	 */
 	@RegisterEvent(EventType.ON_PLAYER_CLAN_LEFT)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerClanLeft(OnPlayerClanLeft event)
@@ -388,6 +452,11 @@ public class MonsterArena extends InstanceScript
 		member.getPlayer().removeSkill(CLAN_EXUBERANCE, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code MonsterArena} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new MonsterArena();

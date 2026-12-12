@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Primeval Isle AI.
+ * This class handles the artificial intelligence for the {@code PrimevalIsle} area.<br>
+ * It defines specific behaviors and scripts for NPCs within this region.
  * @author St3eT
  */
 public class PrimevalIsle extends Script
@@ -104,6 +105,11 @@ public class PrimevalIsle extends Script
 	private static final SkillHolder CREW_SKILL = new SkillHolder(6172, 1); // Presentation - Tyranno
 	private static final SkillHolder INVIN_BUFF_ON = new SkillHolder(5225, 1); // Invincible
 	
+	/**
+	 * Initializes the {@code PrimevalIsle} script.<br>
+	 * Registers all necessary spawn IDs and event handlers.<br>
+	 * Sets up behaviors for monsters, items, and creatures.
+	 */
 	private PrimevalIsle()
 	{
 		addSpawnId(TREX);
@@ -119,67 +125,15 @@ public class PrimevalIsle extends Script
 		addCreatureSeeId(MONSTERS);
 	}
 	
+	/**
+	 * Handles specific script events for the Primeval Isle area.<br>
+	 * This method processes logic for skills, despawns, and combat behaviors.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public void onSpellFinished(Npc npc, Player player, Skill skill)
-	{
-		if (skill.getId() == CREW_SKILL.getSkillId())
-		{
-			startQuestTimer("START_INVUL", 4000, npc, null);
-			final Npc target = npc.getTarget().asNpc();
-			if (target != null)
-			{
-				target.doDie(npc);
-			}
-		}
-		
-		if (npc.isInCombat())
-		{
-			final Attackable mob = npc.asAttackable();
-			final Creature target = mob.getMostHated();
-			if (((npc.getCurrentHp() / npc.getMaxHp()) * 100) < 60)
-			{
-				if (skill.getId() == SELFBUFF1.getSkillId())
-				{
-					npc.setScriptValue(3);
-					if (target != null)
-					{
-						npc.setTarget(target);
-						mob.setRunning();
-						mob.addDamageHate(target, 0, 555);
-						mob.getAI().setIntentionAttack(target);
-					}
-				}
-			}
-			else if (((npc.getCurrentHp() / npc.getMaxHp()) * 100) < 30)
-			{
-				if (skill.getId() == SELFBUFF1.getSkillId())
-				{
-					npc.setScriptValue(1);
-					if (target != null)
-					{
-						npc.setTarget(target);
-						mob.setRunning();
-						mob.addDamageHate(target, 0, 555);
-						mob.getAI().setIntentionAttack(target);
-					}
-				}
-				else if (skill.getId() == SELFBUFF2.getSkillId())
-				{
-					npc.setScriptValue(5);
-					if (target != null)
-					{
-						npc.setTarget(target);
-						mob.setRunning();
-						mob.addDamageHate(target, 0, 555);
-						mob.getAI().setIntentionAttack(target);
-					}
-				}
-			}
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -188,7 +142,7 @@ public class PrimevalIsle extends Script
 				if ((npc != null) && !npc.isDead())
 				{
 					npc.doCast((npc.getId() == SPRIGNANT[0] ? ANESTHESIA.getSkill() : DEADLY_POISON.getSkill()));
-					startQuestTimer("USE_SKILL", 15000, npc, null);
+					startScriptTimer("USE_SKILL", 15000, npc);
 				}
 				break;
 			}
@@ -202,7 +156,7 @@ public class PrimevalIsle extends Script
 					}
 					else
 					{
-						startQuestTimer("GHOST_DESPAWN", 1800000, npc, null);
+						startScriptTimer("GHOST_DESPAWN", 1800000, npc);
 					}
 				}
 				break;
@@ -226,7 +180,7 @@ public class PrimevalIsle extends Script
 				if ((npc != null) && !npc.isDead())
 				{
 					npc.doCast(INVIN_BUFF_ON.getSkill());
-					startQuestTimer("START_INVUL_2", 30000, npc, null);
+					startScriptTimer("START_INVUL_2", 30000, npc);
 				}
 				break;
 			}
@@ -239,10 +193,85 @@ public class PrimevalIsle extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic that occurs after a spell is completed.<br>
+	 * This method checks the {@code Skill} ID to trigger specific NPC behaviors.<br>
+	 * It can modify the target, health states, or movement of the {@code Npc}.
+	 * @param npc The {@code Npc} that cast the skill.
+	 * @param player The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
+	@Override
+	public void onSpellFinished(Npc npc, Player player, Skill skill)
+	{
+		final int skillId = skill.getId();
+		if (skillId == CREW_SKILL.getSkillId())
+		{
+			startScriptTimer("START_INVUL", 4000, npc);
+			final Npc target = npc.getTarget().asNpc();
+			if (target != null)
+			{
+				target.doDie(npc);
+			}
+		}
+		
+		if (npc.isInCombat())
+		{
+			final Attackable mob = npc.asAttackable();
+			final Creature target = mob.getMostHated();
+			final double currentHp = npc.getCurrentHp();
+			final int maxHp = npc.getMaxHp();
+			if (((currentHp / maxHp) * 100) < 60)
+			{
+				if (skillId == SELFBUFF1.getSkillId())
+				{
+					npc.setScriptValue(3);
+					if (target != null)
+					{
+						npc.setTarget(target);
+						mob.setRunning();
+						mob.addDamageHate(target, 0, 555);
+						mob.getAI().setIntentionAttack(target);
+					}
+				}
+			}
+			else if (((currentHp / maxHp) * 100) < 30)
+			{
+				if (skillId == SELFBUFF1.getSkillId())
+				{
+					npc.setScriptValue(1);
+					if (target != null)
+					{
+						npc.setTarget(target);
+						mob.setRunning();
+						mob.addDamageHate(target, 0, 555);
+						mob.getAI().setIntentionAttack(target);
+					}
+				}
+				else if (skillId == SELFBUFF2.getSkillId())
+				{
+					npc.setScriptValue(5);
+					if (target != null)
+					{
+						npc.setTarget(target);
+						mob.setRunning();
+						mob.addDamageHate(target, 0, 555);
+						mob.getAI().setIntentionAttack(target);
+					}
+				}
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method determines if the {@code Npc} should attack, flee, or use skills.<br>
+	 * It checks specific conditions based on the IDs of both entities.
+	 * @param npc The {@code Npc} that has spotted the creature.
+	 * @param creature The {@code Creature} that was seen by the {@code Npc}.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -257,7 +286,8 @@ public class PrimevalIsle extends Script
 				final SkillHolder physicalSpecial1 = npc.getParameters().getObject("PhysicalSpecial1", SkillHolder.class);
 				final SkillHolder physicalSpecial2 = npc.getParameters().getObject("PhysicalSpecial2", SkillHolder.class);
 				
-				if (((getRandom(100) < 30) && (npc.getId() == DEINO)) || ((npc.getId() == ORNIT) && npc.isScriptValue(0)))
+				final int npcId = npc.getId();
+				if (((getRandom(100) < 30) && (npcId == DEINO)) || ((npcId == ORNIT) && npc.isScriptValue(0)))
 				{
 					mob.clearAggroList();
 					npc.setScriptValue(1);
@@ -269,14 +299,18 @@ public class PrimevalIsle extends Script
 					final double radian = Math.toRadians(angle);
 					final double sin = Math.sin(radian);
 					final double cos = Math.cos(radian);
-					final int newX = (int) (npc.getX() + (cos * distance));
-					final int newY = (int) (npc.getY() + (sin * distance));
-					final Location loc = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), newX, newY, npc.getZ(), npc.getInstanceWorld());
+					final int npcX = (npc.getX());
+					final int npcY = (npc.getY());
+					final int npcZ = (npc.getZ());
+					final int newX = (int) (npcX + (cos * distance));
+					final int newY = (int) (npcY + (sin * distance));
+					final Location loc = GeoEngine.getInstance().getValidLocation(npcX, npcY, npcZ, newX, newY, npcZ, npc.getInstanceWorld());
 					npc.getAI().setIntentionMoveTo(loc);
 				}
 				else if (ag_type == 1)
 				{
-					if (getRandom(100) <= (probPhysicalSpecial1 * npc.getVariables().getInt("SKILL_MULTIPLER")))
+					final int skillMultiplier = npc.getVariables().getInt("SKILL_MULTIPLER");
+					if (getRandom(100) <= (probPhysicalSpecial1 * skillMultiplier))
 					{
 						if (!npc.isSkillDisabled(physicalSpecial1.getSkill()))
 						{
@@ -284,7 +318,7 @@ public class PrimevalIsle extends Script
 							npc.doCast(physicalSpecial1.getSkill());
 						}
 					}
-					else if ((getRandom(100) <= (probPhysicalSpecial2 * npc.getVariables().getInt("SKILL_MULTIPLER"))) && !npc.isSkillDisabled(physicalSpecial2.getSkill()))
+					else if ((getRandom(100) <= (probPhysicalSpecial2 * skillMultiplier)) && !npc.isSkillDisabled(physicalSpecial2.getSkill()))
 					{
 						npc.setTarget(creature);
 						npc.doCast(physicalSpecial2.getSkill());
@@ -301,6 +335,13 @@ public class PrimevalIsle extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Player} enters the aggro range of an {@code Npc}.<br>
+	 * This method triggers specific behaviors like broadcasting messages or clearing aggro lists.
+	 * @param npc The {@code Npc} that has detected the player.
+	 * @param player The {@code Player} who entered the range.
+	 * @param isSummon Indicates if the action involves a summoned entity.
+	 */
 	@Override
 	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
 	{
@@ -309,14 +350,24 @@ public class PrimevalIsle extends Script
 			npc.setScriptValue(1);
 			npc.broadcastSay(ChatType.NPC_GENERAL, "?");
 			npc.asAttackable().clearAggroList();
-			startQuestTimer("TREX_ATTACK", 6000, npc, player);
+			startScriptTimer("TREX_ATTACK", 6000, npc, player);
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method manages special behaviors for different NPC types like eggs and dinosaurs.<br>
+	 * It triggers skill usage based on health percentages and proximity to the attacker.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if (npc.getId() == EGG)
+		final int npcId = npc.getId();
+		if (npcId == EGG)
 		{
 			if ((getRandom(100) <= 80) && npc.isScriptValue(0))
 			{
@@ -331,12 +382,13 @@ public class PrimevalIsle extends Script
 				});
 			}
 		}
-		else if (ArrayUtil.contains(TREX, npc.getId()))
+		else if (ArrayUtil.contains(TREX, npcId))
 		{
 			final Attackable mob = npc.asAttackable();
 			final Creature target = mob.getMostHated();
 			
-			if (((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 30)
+			final double hpPercent = ((npc.getCurrentHp() / npc.getMaxHp()) * 100);
+			if (hpPercent <= 30)
 			{
 				if (npc.isScriptValue(3))
 				{
@@ -350,7 +402,7 @@ public class PrimevalIsle extends Script
 					npc.doCast(SELFBUFF2.getSkill());
 				}
 			}
-			else if ((((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 60) && (npc.isScriptValue(3)) && !npc.isSkillDisabled(SELFBUFF1.getSkill()))
+			else if ((hpPercent <= 60) && npc.isScriptValue(3) && !npc.isSkillDisabled(SELFBUFF1.getSkill()))
 			{
 				npc.doCast(SELFBUFF1.getSkill());
 			}
@@ -365,25 +417,26 @@ public class PrimevalIsle extends Script
 			}
 			else
 			{
-				if (!npc.isSkillDisabled(LONGRANGEDMAGIC1.getSkill()) && (getRandom(100) <= (10 * npc.getScriptValue())))
+				final int scriptValue = npc.getScriptValue();
+				if (!npc.isSkillDisabled(LONGRANGEDMAGIC1.getSkill()) && (getRandom(100) <= (10 * scriptValue)))
 				{
 					npc.setTarget(target);
 					npc.doCast(LONGRANGEDMAGIC1.getSkill());
 				}
 				
-				if (!npc.isSkillDisabled(PHYSICALSPECIAL1.getSkill()) && (getRandom(100) <= (5 * npc.getScriptValue())))
+				if (!npc.isSkillDisabled(PHYSICALSPECIAL1.getSkill()) && (getRandom(100) <= (5 * scriptValue)))
 				{
 					npc.setTarget(target);
 					npc.doCast(PHYSICALSPECIAL1.getSkill());
 				}
 				
-				if (!npc.isSkillDisabled(PHYSICALSPECIAL2.getSkill()) && (getRandom(100) <= (3 * npc.getScriptValue())))
+				if (!npc.isSkillDisabled(PHYSICALSPECIAL2.getSkill()) && (getRandom(100) <= (3 * scriptValue)))
 				{
 					npc.setTarget(target);
 					npc.doCast(PHYSICALSPECIAL2.getSkill());
 				}
 				
-				if (!npc.isSkillDisabled(PHYSICALSPECIAL3.getSkill()) && (getRandom(100) <= (5 * npc.getScriptValue())))
+				if (!npc.isSkillDisabled(PHYSICALSPECIAL3.getSkill()) && (getRandom(100) <= (5 * scriptValue)))
 				{
 					npc.setTarget(target);
 					npc.doCast(PHYSICALSPECIAL3.getSkill());
@@ -399,7 +452,8 @@ public class PrimevalIsle extends Script
 			final SkillHolder physicalSpecial1 = npc.getParameters().getObject("PhysicalSpecial1", SkillHolder.class);
 			final SkillHolder physicalSpecial2 = npc.getParameters().getObject("PhysicalSpecial2", SkillHolder.class);
 			
-			if (((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 50)
+			final double hpPercent = ((npc.getCurrentHp() / npc.getMaxHp()) * 100);
+			if (hpPercent <= 50)
 			{
 				npc.getVariables().set("SKILL_MULTIPLER", 2);
 			}
@@ -408,7 +462,7 @@ public class PrimevalIsle extends Script
 				npc.getVariables().set("SKILL_MULTIPLER", 1);
 			}
 			
-			if ((((npc.getCurrentHp() / npc.getMaxHp()) * 100) <= 30) && (npc.getVariables().getInt("SELFBUFF_USED") == 0))
+			if ((hpPercent <= 30) && (npc.getVariables().getInt("SELFBUFF_USED") == 0))
 			{
 				final Attackable mob = npc.asAttackable();
 				target = mob.getMostHated();
@@ -424,13 +478,14 @@ public class PrimevalIsle extends Script
 			
 			if (target != null)
 			{
-				if ((getRandom(100) <= (probPhysicalSpecial1 * npc.getVariables().getInt("SKILL_MULTIPLER"))) && !npc.isSkillDisabled(physicalSpecial1.getSkill()))
+				final int skillMultiplier = npc.getVariables().getInt("SKILL_MULTIPLER");
+				if ((getRandom(100) <= (probPhysicalSpecial1 * skillMultiplier)) && !npc.isSkillDisabled(physicalSpecial1.getSkill()))
 				{
 					npc.setTarget(target);
 					npc.doCast(physicalSpecial1.getSkill());
 				}
 				
-				if ((getRandom(100) <= (probPhysicalSpecial2 * npc.getVariables().getInt("SKILL_MULTIPLER"))) && !npc.isSkillDisabled(physicalSpecial2.getSkill()))
+				if ((getRandom(100) <= (probPhysicalSpecial2 * skillMultiplier)) && !npc.isSkillDisabled(physicalSpecial2.getSkill()))
 				{
 					npc.setTarget(target);
 					npc.doCast(physicalSpecial2.getSkill());
@@ -439,17 +494,25 @@ public class PrimevalIsle extends Script
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method may grant special items or summon pets based on specific conditions.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summoned entity.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if ((npc.getId() == DEINO) || ((npc.getId() == ORNIT) && !npc.isScriptValue(1)))
+		final int npcId = npc.getId();
+		if ((npcId == DEINO) || ((npcId == ORNIT) && !npc.isScriptValue(1)))
 		{
 			return;
 		}
 		
-		if ((npc.getId() == SAILREN) || (getRandom(100) < 3))
+		if ((npcId == SAILREN) || (getRandom(100) < 3))
 		{
-			final Player player = npc.getId() == SAILREN ? getRandomPartyMember(killer) : killer;
+			final Player player = npcId == SAILREN ? getRandomPartyMember(killer) : killer;
 			if (player.isInventoryUnder80(false))
 			{
 				giveItems(player, DEINONYCHUS, 1);
@@ -469,23 +532,28 @@ public class PrimevalIsle extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific quest timers and variables based on the NPC ID.<br>
+	 * It handles special logic for Sprigant and T-Rex types.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (ArrayUtil.contains(SPRIGNANT, npc.getId()))
+		final int npcId = npc.getId();
+		if (ArrayUtil.contains(SPRIGNANT, npcId))
 		{
-			cancelQuestTimer("USE_SKILL", npc, null);
-			startQuestTimer("USE_SKILL", 15000, npc, null);
+			startScriptTimer("USE_SKILL", 15000, npc);
 		}
-		else if (ArrayUtil.contains(TREX, npc.getId()))
+		else if (ArrayUtil.contains(TREX, npcId))
 		{
 			final int collectGhost = npc.getParameters().getInt("CollectGhost", 0);
 			final int collectDespawn = npc.getParameters().getInt("CollectGhostDespawnTime", 30);
 			
 			if (collectGhost == 1)
 			{
-				cancelQuestTimer("GHOST_DESPAWN", npc, null);
-				startQuestTimer("GHOST_DESPAWN", collectDespawn * 60000, npc, null);
+				startScriptTimer("GHOST_DESPAWN", collectDespawn * 60000, npc);
 			}
 		}
 		else
@@ -495,6 +563,11 @@ public class PrimevalIsle extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code PrimevalIsle} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PrimevalIsle();

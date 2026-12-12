@@ -22,16 +22,24 @@ package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.CubicList;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the transmission of extended user information for cubic data.<br>
+ * It allows the server to send specific player details to the client.
  * @author Sdw, Norvox
  */
 public class ExUserInfoCubic extends ServerPacket
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserInfoCubic} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference.
+	 * @param player The {@code Player} object associated with this packet.
+	 */
 	public ExUserInfoCubic(Player player)
 	{
 		_player = player;
@@ -41,23 +49,33 @@ public class ExUserInfoCubic extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_USER_INFO_CUBIC.writeId(this, buffer);
-		buffer.writeInt(_player.getObjectId());
+		buffer.writeInt(_player.getObjectId()); // nUserSID
+		buffer.writeInt(_player.getAgathionId()); // nMainAgathionNPCID
 		
-		if (_player.getAgathionId() > 0)
+		// subAgathionList
+		int secondaryCount = 0;
+		for (int i = 1; i < 5; i++)
 		{
-			buffer.writeInt(_player.getAgathionId());
-			
-			// subAgathionSlot array[] int , int
-			// slot / npcId
-			buffer.writeInt(0); // count
-		}
-		else
-		{
-			buffer.writeInt(0);
-			buffer.writeInt(0);
+			if (_player.getAgathionId(i) > 0)
+			{
+				secondaryCount++;
+			}
 		}
 		
-		buffer.writeInt(_player.getCubics().size());
-		_player.getCubics().keySet().forEach(buffer::writeInt);
+		buffer.writeInt(secondaryCount);
+		for (int i = 1; i < 5; i++)
+		{
+			final int npcId = _player.getAgathionId(i);
+			if (npcId > 0)
+			{
+				buffer.writeInt(i); // nSlot
+				buffer.writeInt(npcId); // nNpcID
+			}
+		}
+		
+		// cubicList
+		final CubicList cubicList = _player.getCubicList();
+		buffer.writeInt(cubicList.size());
+		cubicList.getCubics().keySet().forEach(buffer::writeShort);
 	}
 }

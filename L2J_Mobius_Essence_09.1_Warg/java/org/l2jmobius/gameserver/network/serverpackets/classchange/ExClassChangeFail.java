@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a character's class change attempt fails.<br>
+ * It informs the user that the requested action could not be completed.
  * @author Galagard
  */
 public class ExClassChangeFail extends ServerPacket

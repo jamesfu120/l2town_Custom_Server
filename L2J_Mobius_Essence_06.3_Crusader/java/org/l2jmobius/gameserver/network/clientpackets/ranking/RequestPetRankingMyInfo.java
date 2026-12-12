@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExPetRankingMyInfo;
 
 /**
+ * This packet is sent by the client to request information about the player's own pet ranking.<br>
+ * It allows the client to retrieve specific data for displaying personal ranking details.
  * @author Berezkin Nikolay
  */
 public class RequestPetRankingMyInfo extends ClientPacket

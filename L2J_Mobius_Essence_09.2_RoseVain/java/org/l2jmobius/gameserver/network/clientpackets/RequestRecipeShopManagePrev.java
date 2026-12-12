@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 
 /**
- * @version $Revision: 1.1.2.1.2.2 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to view the previous page of items in a recipe shop.<br>
+ * This packet allows players to navigate through large inventories of recipes.
  */
 public class RequestRecipeShopManagePrev extends ClientPacket
 {

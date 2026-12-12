@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information for the mercenary castle siege HUD.<br>
+ * It contains data required to display siege status to players.
  * @author Mobius
  */
 public class MercenaryCastleWarCastleSiegeHudInfo extends ServerPacket
 {
 	private final Castle _castle;
 	
+	/**
+	 * Creates a new HUD information packet for a specific castle.<br>
+	 * This constructor retrieves the {@code Castle} object using the provided ID.
+	 * @param castleId The unique identifier of the castle to load.
+	 */
 	public MercenaryCastleWarCastleSiegeHudInfo(int castleId)
 	{
 		_castle = CastleManager.getInstance().getCastleById(castleId);

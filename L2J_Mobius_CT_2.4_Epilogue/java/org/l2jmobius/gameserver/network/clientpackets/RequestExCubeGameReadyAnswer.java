@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.managers.HandysBlockCheckerManager;
 import org.l2jmobius.gameserver.network.PacketLogger;
 
 /**
- * Format: chddd d: Arena d: Answer
+ * This packet handles the response for a game ready request in the ExCube system.<br>
+ * It contains the arena identifier and the corresponding answer status.
  * @author mrTJO
  */
 public class RequestExCubeGameReadyAnswer extends ClientPacket

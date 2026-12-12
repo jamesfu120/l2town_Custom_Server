@@ -17,17 +17,24 @@
 package org.l2jmobius.gameserver.entity.actor.tasks.player;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * Task dedicated to increase player's recommendation bonus.
+ * This task is responsible for increasing the recommendation bonus of a {@code Player}.<br>
+ * It handles the logic required to update the player's reward status.
  * @author UnAfraid
  */
 public class RecoGiveTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to increase the recommendation bonus.<br>
+	 * This constructor initializes the task for a specific {@code Player}.
+	 * @param player The {@code Player} who will receive the bonus.
+	 */
 	public RecoGiveTask(Player player)
 	{
 		_player = player;
@@ -41,13 +48,14 @@ public class RecoGiveTask implements Runnable
 			// 10 recommendations to give out after 2 hours of being logged in.
 			// 1 more recommendation to give out every hour after that.
 			int recoToGive = 1;
-			if (!_player.isRecoTwoHoursGiven())
+			final Recommendations recommendations = _player.getRecommendations();
+			if (!recommendations.isTwoHoursGiven())
 			{
 				recoToGive = 10;
-				_player.setRecoTwoHoursGiven(true);
+				recommendations.setTwoHoursGiven(true);
 			}
 			
-			_player.setRecomLeft(_player.getRecomLeft() + recoToGive);
+			recommendations.setLeft(recommendations.getLeft() + recoToGive);
 			
 			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_OBTAINED_S1_RECOMMENDATION_S);
 			sm.addInt(recoToGive);

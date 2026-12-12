@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send the item score information to the client.<br>
+ * It allows the game client to display specific scoring data for items.
  * @author Mobius
  */
 public class ExItemScore extends ServerPacket
@@ -38,6 +40,11 @@ public class ExItemScore extends ServerPacket
 	private final int _ensoul;
 	private final int _bless;
 	
+	/**
+	 * Creates a new {@code ExItemScore} packet.<br>
+	 * This constructor extracts various combat power values from the provided holder.
+	 * @param combatPowerHolder The {@code CombatPowerHolder} containing the player's stats.
+	 */
 	public ExItemScore(CombatPowerHolder combatPowerHolder)
 	{
 		_total = combatPowerHolder.getTotalCombatPower();

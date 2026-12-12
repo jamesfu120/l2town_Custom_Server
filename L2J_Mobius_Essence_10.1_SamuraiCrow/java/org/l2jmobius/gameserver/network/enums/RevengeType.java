@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the different types of revenge available in the game.<br>
+ * This enum is used to categorize various revenge mechanics within the {@code network} system.
  * @author Mobius
  */
 public enum RevengeType

@@ -32,6 +32,11 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillUseHolder;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
+/**
+ * This class handles the artificial intelligence logic for {@code Player} entities.<br>
+ * It manages how players behave and interact with the game world when not under direct control.<br>
+ * It extends {@code PlayableAI} to provide specific behaviors for player-type actors.
+ */
 public class PlayerAI extends PlayableAI
 {
 	private boolean _thinking; // To prevent recursive thinking.
@@ -50,17 +55,31 @@ public class PlayerAI extends PlayableAI
 	private boolean _savedForceUse = false;
 	private boolean _savedDontMove = false;
 	
+	/**
+	 * Creates a new {@code PlayerAI} instance for a specific player.<br>
+	 * This constructor initializes the AI logic tied to the provided {@code Player}.
+	 * @param player The {@code Player} object that this AI will control.
+	 */
 	public PlayerAI(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Retrieves the intention that was saved during a cast.<br>
+	 * This is used to resume an action after a casting animation finishes.
+	 * @return the saved {@code Intention} object or {@code null} if none exists.
+	 */
 	@Override
 	public Intention getNextIntention()
 	{
 		return _savedIntention;
 	}
 	
+	/**
+	 * Resets all saved intention variables to their default values.<br>
+	 * This method clears the data stored for replaying actions after a cast.
+	 */
 	private void clearSavedIntention()
 	{
 		_savedIntention = null;
@@ -74,10 +93,11 @@ public class PlayerAI extends PlayableAI
 	}
 	
 	/**
-	 * Saves the current Intention (and its typed parameters) so it can be replayed after the active CAST finishes.<br>
-	 * Mirrors the prior {@code changeIntention} override that bundled the args into an {@code IntentionCommand}.
-	 * @param skill The skill of the incoming CAST intention (used to compare against the prior CAST)
-	 * @param target The world target of the incoming CAST intention
+	 * Saves the current intention so it can be resumed after a cast finishes.<br>
+	 * This method handles different types of intentions like {@code ATTACK}, {@code FOLLOW}, and {@code MOVE_TO}.<br>
+	 * It clears saved data if the new skill has a negative effect.
+	 * @param skill The {@code Skill} being used for the cast.
+	 * @param target The {@code WorldObject} targeted by the cast.
 	 */
 	private synchronized void saveCurrentIntentionForCast(Skill skill, WorldObject target)
 	{
@@ -148,7 +168,9 @@ public class PlayerAI extends PlayableAI
 	}
 	
 	/**
-	 * Replay the saved intention by calling the typed onIntention method directly.
+	 * Restores the previous intention after a cast is completed.<br>
+	 * This method checks if {@code _savedIntention} is not {@code null}.<br>
+	 * It then applies the saved parameters to set the correct state.
 	 */
 	private void replaySavedIntention()
 	{
@@ -237,12 +259,10 @@ public class PlayerAI extends PlayableAI
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action ReadyToAct.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * Signals that the AI is ready to perform its next action.<br>
+	 * This method checks if there is a saved intention to replay.<br>
+	 * If an intention exists, it calls {@code replaySavedIntention()}.<br>
+	 * It then calls the superclass method {@code notifyActionReadyToAct()}.
 	 */
 	@Override
 	public void notifyActionReadyToAct()
@@ -253,17 +273,21 @@ public class PlayerAI extends PlayableAI
 			replaySavedIntention();
 		}
 		
+		// Cancel the auto attack loop on a peaceful player, but keep following.
+		final WorldObject target = getTarget();
+		if ((_intention == Intention.ATTACK) && (target != null) && target.isPlayer() && !target.isAutoAttackable(_actor))
+		{
+			clientStopMoving(null);
+			setIntentionFollow(target);
+			return;
+		}
+		
 		super.notifyActionReadyToAct();
 	}
 	
 	/**
-	 * Launch actions corresponding to the Action Cancel.<br>
-	 * <br>
-	 * <b><u>Actions</u>:</b>
-	 * <ul>
-	 * <li>Stop an AI Follow Task</li>
-	 * <li>Launch actions corresponding to the Action Think</li>
-	 * </ul>
+	 * Notifies the system that the current action has been cancelled.<br>
+	 * This method clears any saved intentions and calls the superclass implementation.
 	 */
 	@Override
 	public void notifyActionCancel()
@@ -273,9 +297,10 @@ public class PlayerAI extends PlayableAI
 	}
 	
 	/**
-	 * Finalize the casting of a skill. This method overrides CreatureAI method.<br>
-	 * <b>What it does:</b><br>
-	 * Check if actual intention is set to CAST and, if so, retrieves latest intention before the actual CAST and set it as the current intention for the player.
+	 * This method is called when a casting action finishes.<br>
+	 * It checks if the current intention is {@code CAST}.<br>
+	 * If a saved intention exists, it replays that intention.<br>
+	 * Otherwise, it sets the intention to {@code IDLE}.
 	 */
 	@Override
 	public void notifyActionFinishCasting()
@@ -303,6 +328,12 @@ public class PlayerAI extends PlayableAI
 		}
 	}
 	
+	/**
+	 * Notifies the AI that it has been attacked by another object.<br>
+	 * This method triggers defensive behaviors for the player's summons.<br>
+	 * If a summon is in defending mode, it will react to the attacker.
+	 * @param attacker The {@code WorldObject} that initiated the attack.
+	 */
 	@Override
 	public void notifyActionAttacked(WorldObject attacker)
 	{
@@ -328,6 +359,11 @@ public class PlayerAI extends PlayableAI
 		}
 	}
 	
+	/**
+	 * Notifies the system that an action was evaded by a specific attacker.<br>
+	 * This method also triggers defending behavior for any active summons.
+	 * @param attacker The {@code WorldObject} that performed the attack.
+	 */
 	@Override
 	public void notifyActionEvaded(WorldObject attacker)
 	{
@@ -353,6 +389,10 @@ public class PlayerAI extends PlayableAI
 		}
 	}
 	
+	/**
+	 * Sets the current intention of the player to {@code REST}.<br>
+	 * This method clears any active targets and stops movement.
+	 */
 	@Override
 	public void setIntentionRest()
 	{
@@ -364,6 +404,10 @@ public class PlayerAI extends PlayableAI
 		}
 	}
 	
+	/**
+	 * Sets the current intention to idle.<br>
+	 * This method clears any active goals for the {@code PlayerAI}.
+	 */
 	@Override
 	public void setIntentionActive()
 	{
@@ -371,22 +415,18 @@ public class PlayerAI extends PlayableAI
 	}
 	
 	/**
-	 * Manage the Move To Intention : Stop current Attack and Launch a Move to Location Task.<br>
-	 * <br>
-	 * <b><u>Actions</u> : </b>
-	 * <ul>
-	 * <li>Stop the actor auto-attack server side AND client side by sending Server->Client packet AutoAttackStop (broadcast)</li>
-	 * <li>Set the Intention of this AI to MOVE_TO</li>
-	 * <li>Move the actor to Location (x,y,z) server side AND client side by sending Server->Client packet MoveToLocation (broadcast)</li>
-	 * </ul>
+	 * Sets the current intention of the AI to move to a specific location.<br>
+	 * If the actor is busy, it saves this destination to be replayed later.<br>
+	 * It also stops auto-attacks and aborts any current attacks.
+	 * @param loc The {@code ILocational} destination for the movement.
 	 */
 	@Override
- 	public void setIntentionMoveTo(ILocational loc)
- 	{
+	public void setIntentionMoveTo(ILocational loc)
+	{
 		// Stop the follow mode (MOVE_TO is neither FOLLOW nor ATTACK).
 		stopFollow();
 		
- 		if (getIntention() == Intention.REST)
+		if (getIntention() == Intention.REST)
 		{
 			// Cancel action client side by sending Server->Client packet ActionFailed to the Player actor.
 			clientActionFailed();
@@ -422,6 +462,15 @@ public class PlayerAI extends PlayableAI
 		moveTo(loc.getX(), loc.getY(), loc.getZ());
 	}
 	
+	/**
+	 * Sets the current intention to casting a specific skill.<br>
+	 * This method saves the previous action so it can be resumed after the cast finishes.
+	 * @param skill The {@code Skill} being cast.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @param item The {@code Item} used for the skill, if any.
+	 * @param forceUse Whether to use the skill even if it is not ready.
+	 * @param dontMove Whether the actor should remain stationary during the cast.
+	 */
 	@Override
 	public void setIntentionCast(Skill skill, WorldObject target, Item item, boolean forceUse, boolean dontMove)
 	{
@@ -431,6 +480,11 @@ public class PlayerAI extends PlayableAI
 		super.setIntentionCast(skill, target, item, forceUse, dontMove);
 	}
 	
+	/**
+	 * Notifies the client that the player has died.<br>
+	 * This method resets the movement offset to {@code 0}.<br>
+	 * It then calls the superclass implementation of {@code clientNotifyDead()}.
+	 */
 	@Override
 	protected void clientNotifyDead()
 	{
@@ -438,6 +492,12 @@ public class PlayerAI extends PlayableAI
 		super.clientNotifyDead();
 	}
 	
+	/**
+	 * Handles the logic for initiating an attack on a target.<br>
+	 * It checks if a queued skill should be used instead of attacking.<br>
+	 * If no skill is used, it verifies the target is valid and reachable.<br>
+	 * Finally, it triggers the auto-attack behavior.
+	 */
 	private void thinkAttack()
 	{
 		final Player player = _actor.asPlayer();
@@ -471,7 +531,8 @@ public class PlayerAI extends PlayableAI
 			return;
 		}
 		
-		if (checkTargetLostOrDead(target.asCreature()))
+		final Creature attackTarget = target.asCreature();
+		if (checkTargetLostOrDead(attackTarget))
 		{
 			// Notify the target
 			setTarget(null);
@@ -490,9 +551,15 @@ public class PlayerAI extends PlayableAI
 		}
 		
 		clientStopMoving(null);
-		_actor.doAutoAttack(target.asCreature());
+		_actor.doAutoAttack(attackTarget);
 	}
 	
+	/**
+	 * Handles the logic for casting a skill.<br>
+	 * It checks if the actor needs to move closer to the target.<br>
+	 * It verifies if the target is still valid before casting.<br>
+	 * It executes the cast using the current skill and item parameters.
+	 */
 	private void thinkCast()
 	{
 		final WorldObject target = getCastTarget();
@@ -535,6 +602,12 @@ public class PlayerAI extends PlayableAI
 		_actor.doCast(_skill, _item, _forceUse, _dontMove);
 	}
 	
+	/**
+	 * Evaluates if the actor should pick up a target item.<br>
+	 * It checks if skills are disabled or if the actor is currently casting.<br>
+	 * It verifies that the target has not been lost.<br>
+	 * If conditions are met, it moves toward the target and triggers the pickup action.
+	 */
 	private void thinkPickUp()
 	{
 		if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
@@ -557,6 +630,13 @@ public class PlayerAI extends PlayableAI
 		getActor().doPickupItem(target);
 	}
 	
+	/**
+	 * Handles the logic for interacting with a target object.<br>
+	 * It checks if the {@code _actor} is capable of performing actions.<br>
+	 * It verifies that the current target is still valid.<br>
+	 * If the target is not a {@code StaticObject}, it triggers an interaction.<br>
+	 * Finally, it sets the intention to idle.
+	 */
 	private void thinkInteract()
 	{
 		if (_actor.isAllSkillsDisabled() || _actor.isCastingNow())
@@ -583,10 +663,16 @@ public class PlayerAI extends PlayableAI
 		setIntentionIdle();
 	}
 	
+	/**
+	 * Triggers the AI logic to determine the next action.<br>
+	 * It checks the current {@code Intention} and calls the corresponding thinking method.<br>
+	 * This method prevents recursion by checking the {@code _thinking} flag.
+	 */
 	@Override
 	public void notifyActionThink()
 	{
-		if (_thinking && (getIntention() != Intention.CAST))
+		final Intention intention = getIntention();
+		if (_thinking && (intention != Intention.CAST))
 		{
 			return;
 		}
@@ -594,21 +680,28 @@ public class PlayerAI extends PlayableAI
 		_thinking = true;
 		try
 		{
-			if (getIntention() == Intention.ATTACK)
+			switch (intention)
 			{
-				thinkAttack();
-			}
-			else if (getIntention() == Intention.CAST)
-			{
-				thinkCast();
-			}
-			else if (getIntention() == Intention.PICK_UP)
-			{
-				thinkPickUp();
-			}
-			else if (getIntention() == Intention.INTERACT)
-			{
-				thinkInteract();
+				case ATTACK:
+				{
+					thinkAttack();
+					break;
+				}
+				case CAST:
+				{
+					thinkCast();
+					break;
+				}
+				case PICK_UP:
+				{
+					thinkPickUp();
+					break;
+				}
+				case INTERACT:
+				{
+					thinkInteract();
+					break;
+				}
 			}
 		}
 		finally
@@ -617,6 +710,11 @@ public class PlayerAI extends PlayableAI
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this AI.<br>
+	 * This method casts the underlying actor to a {@code Player}.
+	 * @return the {@code Player} instance.
+	 */
 	@Override
 	public Player getActor()
 	{

@@ -22,6 +22,9 @@ package org.l2jmobius.gameserver.entity.actor.holders.player;
 
 import org.l2jmobius.gameserver.entity.actor.enums.player.ShortcutType;
 
+/**
+ * Represents a player shortcut entry mapping a location or action to a hotkey slot.
+ */
 public class Shortcut
 {
 	/** Slot from 0 to 11. */
@@ -39,6 +42,15 @@ public class Shortcut
 	/** Shared reuse group. */
 	private int _sharedReuseGroup = -1;
 	
+	/**
+	 * Creates a shortcut with the given slot, page, type, id, level and character type.
+	 * @param slot The slot position (0-11).
+	 * @param page The page number (0-9).
+	 * @param type The {@code ShortcutType}.
+	 * @param id The shortcut id.
+	 * @param level The level (mainly for skills).
+	 * @param characterType The character type (1 player, 2 summon).
+	 */
 	public Shortcut(int slot, int page, ShortcutType type, int id, int level, int characterType)
 	{
 		_slot = slot;
@@ -50,8 +62,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut ID.
-	 * @return the ID
+	 * Retrieves the shortcut id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -59,8 +71,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut level.
-	 * @return the level
+	 * Retrieves the level of this shortcut (mainly for skills).
+	 * @return The level as an {@code int}.
 	 */
 	public int getLevel()
 	{
@@ -68,8 +80,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut page.
-	 * @return the page
+	 * Retrieves the page number.
+	 * @return The page as an {@code int}.
 	 */
 	public int getPage()
 	{
@@ -77,8 +89,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut slot.
-	 * @return the slot
+	 * Retrieves the slot index.
+	 * @return The slot as an {@code int}.
 	 */
 	public int getSlot()
 	{
@@ -86,8 +98,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut type.
-	 * @return the type
+	 * Retrieves the shortcut type.
+	 * @return The {@code ShortcutType}.
 	 */
 	public ShortcutType getType()
 	{
@@ -95,8 +107,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shortcut character type.
-	 * @return the character type
+	 * Retrieves the character type (1 player, 2 summon).
+	 * @return The character type as an {@code int}.
 	 */
 	public int getCharacterType()
 	{
@@ -104,8 +116,8 @@ public class Shortcut
 	}
 	
 	/**
-	 * Gets the shared reuse group.
-	 * @return the shared reuse group
+	 * Retrieves the shared reuse group.
+	 * @return The shared reuse group as an {@code int}.
 	 */
 	public int getSharedReuseGroup()
 	{
@@ -114,7 +126,7 @@ public class Shortcut
 	
 	/**
 	 * Sets the shared reuse group.
-	 * @param sharedReuseGroup the shared reuse group to set
+	 * @param sharedReuseGroup The shared reuse group to assign.
 	 */
 	public void setSharedReuseGroup(int sharedReuseGroup)
 	{

@@ -44,7 +44,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 /**
- * RequestSellItem client packet class.
+ * This class handles the client request to sell an item to a merchant.<br>
+ * It processes the logic for exchanging items for currency based on the merchant's buy list.
  */
 public class RequestSellItem extends ClientPacket
 {
@@ -158,15 +159,17 @@ public class RequestSellItem extends ClientPacket
 		long listPrice = 0;
 		for (UniqueItemHolder i : _items)
 		{
-			final Item item = player.checkItemManipulation(i.getObjectId(), i.getCount(), "sell");
+			final int objectId = i.getObjectId();
+			final int count = i.getCount();
+			final Item item = player.checkItemManipulation(objectId, count, "sell");
 			if ((item == null) || (!item.isSellable()))
 			{
 				continue;
 			}
 			
 			final int price = item.getReferencePrice() / 2;
-			listPrice += price * i.getCount();
-			if (((MAX_ADENA / i.getCount()) < price) || (listPrice > MAX_ADENA) || (!MerchantZeroSellPriceConfig.MERCHANT_ZERO_SELL_PRICE && (listPrice > (MAX_ADENA - player.getAdena()))))
+			listPrice += price * count;
+			if (((MAX_ADENA / count) < price) || (listPrice > MAX_ADENA) || (!MerchantZeroSellPriceConfig.MERCHANT_ZERO_SELL_PRICE && (listPrice > (MAX_ADENA - player.getAdena()))))
 			{
 				player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_YOUR_OUT_OF_POCKET_ADENA_LIMIT);
 				return;
@@ -176,27 +179,30 @@ public class RequestSellItem extends ClientPacket
 		// Proceed the sell
 		for (UniqueItemHolder i : _items)
 		{
-			final Item item = player.checkItemManipulation(i.getObjectId(), i.getCount(), "sell");
+			final int objectId = i.getObjectId();
+			final int count = i.getCount();
+			final Item item = player.checkItemManipulation(objectId, count, "sell");
 			if ((item == null) || (!item.isSellable()))
 			{
 				continue;
 			}
 			
 			final int price = item.getReferencePrice() / 2;
+			final long itemTotal = price * count;
 			final Item removedItem;
 			if (GeneralConfig.ALLOW_REFUND)
 			{
-				removedItem = player.getInventory().transferItem(ItemProcessType.TRANSFER, i.getObjectId(), i.getCount(), player.getRefund(), player, merchant);
+				removedItem = player.getInventory().transferItem(ItemProcessType.TRANSFER, objectId, count, player.getRefund(), player, merchant);
 			}
 			else
 			{
-				removedItem = player.getInventory().destroyItem(ItemProcessType.SELL, i.getObjectId(), i.getCount(), player, merchant);
+				removedItem = player.getInventory().destroyItem(ItemProcessType.SELL, objectId, count, player, merchant);
 			}
 			
-			// Paid only for what was removed.
+			// Credit the price only for items actually removed; a concurrent sell of the same item now fails its destroy and cannot be paid twice.
 			if (removedItem != null)
 			{
-				totalPrice += price * i.getCount();
+				totalPrice += itemTotal;
 			}
 		}
 		

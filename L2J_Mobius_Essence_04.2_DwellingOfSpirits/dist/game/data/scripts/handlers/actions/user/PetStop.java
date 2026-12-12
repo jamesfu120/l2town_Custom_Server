@@ -23,21 +23,31 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Pet stop action player action handler.
+ * This class handles the {@code PetStop} action for players.<br>
+ * It manages the logic when a player interacts with a pet to stop its current behavior.
  * @author Nik
  */
 public class PetStop implements IActionUserHandler
 {
+	/**
+	 * Handles the action when a player tries to stop their pet.<br>
+	 * It checks if the {@code Player} has a valid {@code Pet}.<br>
+	 * It also verifies if the pet is controllable before canceling its action.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed Whether the {@code Ctrl} key was pressed.
+	 * @param shiftPressed Whether the {@code Shift} key was pressed.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{
-		if ((player.getPet() == null) || !player.getPet().isPet())
+		final Pet pet = player.getPet();
+		if ((pet == null) || !pet.isPet())
 		{
 			player.sendPacket(SystemMessageId.YOU_DON_T_HAVE_A_PET);
 			return;
 		}
 		
-		final Pet pet = player.getPet();
 		if (pet.isUncontrollable())
 		{
 			player.sendPacket(SystemMessageId.WHEN_YOUR_PET_S_HUNGER_GAUGE_IS_AT_0_YOU_CANNOT_USE_YOUR_PET);
@@ -52,6 +62,11 @@ public class PetStop implements IActionUserHandler
 		}
 	}
 	
+	/**
+	 * Checks if the current action belongs to a {@code Pet}.<br>
+	 * This method identifies actions performed by pets.
+	 * @return {@code true} if it is a pet action, otherwise {@code false}
+	 */
 	@Override
 	public boolean isPetAction()
 	{

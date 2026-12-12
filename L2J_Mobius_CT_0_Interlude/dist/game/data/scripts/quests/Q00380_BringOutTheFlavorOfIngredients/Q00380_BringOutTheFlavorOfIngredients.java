@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Bring Out the Flavor of Ingredients! (380)
+ */
 public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 {
 	// Monsters
@@ -63,11 +66,11 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30069-04.htm"))
+		if (event.equals("30069-04.htm") && st.isCreated() && (player.getLevel() >= 24))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30069-12.htm"))
+		else if (event.equals("30069-12.htm") && st.isStarted())
 		{
 			giveItems(player, JELLY_RECIPE, 1);
 			st.exitQuest(true, true);
@@ -130,7 +133,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 				else if (cond == 6)
 				{
 					giveItems(player, RITRON_JELLY, 1);
-					if (getRandom(100) < 55)
+					if (getRandom(100) < 56)
 					{
 						htmltext = "30069-11.htm";
 					}
@@ -169,7 +172,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 					}
 					else
 					{
-						if ((getQuestItemsCount(player, MOON_FACE_FLOWER) == 20) && (getQuestItemsCount(player, LEECH_FLUIDS) == 10))
+						if ((getQuestItemsCount(player, MOON_FACE_FLOWER) >= 20) && (getQuestItemsCount(player, LEECH_FLUIDS) >= 10))
 						{
 							st.setCond(2, true);
 						}
@@ -192,7 +195,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 					}
 					else
 					{
-						if ((getQuestItemsCount(player, RITRON_FRUIT) == 4) && (getQuestItemsCount(player, LEECH_FLUIDS) == 10))
+						if ((getQuestItemsCount(player, RITRON_FRUIT) >= 4) && (getQuestItemsCount(player, LEECH_FLUIDS) >= 10))
 						{
 							st.setCond(2, true);
 						}
@@ -215,7 +218,7 @@ public class Q00380_BringOutTheFlavorOfIngredients extends Quest
 					}
 					else
 					{
-						if ((getQuestItemsCount(player, RITRON_FRUIT) == 4) && (getQuestItemsCount(player, MOON_FACE_FLOWER) == 20))
+						if ((getQuestItemsCount(player, RITRON_FRUIT) >= 4) && (getQuestItemsCount(player, MOON_FACE_FLOWER) >= 20))
 						{
 							st.setCond(2, true);
 						}

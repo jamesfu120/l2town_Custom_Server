@@ -50,6 +50,8 @@ import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEven
 import org.l2jmobius.gameserver.network.serverpackets.balthusevent.ExBalthusEventJackpotUser;
 
 /**
+ * Manages the logic and lifecycle of Balthus events within the game world.<br>
+ * This class handles event scheduling, rewards, and player notifications.
  * @author Index
  */
 public class BalthusEventManager
@@ -70,10 +72,19 @@ public class BalthusEventManager
 	private Player _winner = null;
 	private ItemChanceHolder _rewardItem;
 	
+	/**
+	 * Constructs a new instance of the {@code BalthusEventManager}.<br>
+	 * This constructor is protected to restrict instantiation.
+	 */
 	protected BalthusEventManager()
 	{
 	}
 	
+	/**
+	 * Initializes the event manager and sets up the initial state.<br>
+	 * It calculates the starting delay based on the current time.<br>
+	 * This method also schedules the winner selection task using {@code ThreadPool}.
+	 */
 	public void init()
 	{
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _templates.size() + " rewards.");
@@ -138,91 +149,178 @@ public class BalthusEventManager
 		ThreadPool.scheduleAtFixedRate(this::tryToGetWinner, startDelay, 720000);
 	}
 	
+	/**
+	 * Adds a {@code Player} to the list of active participants.<br>
+	 * This method registers the player for event tracking.
+	 * @param player The {@code Player} object to be added.
+	 */
 	public void addPlayer(Player player)
 	{
 		_players.add(player);
 	}
 	
+	/**
+	 * Removes a specific player from the active list.<br>
+	 * This method updates the internal collection of players.
+	 * @param player The {@code Player} object to be removed.
+	 */
 	public void removePlayer(Player player)
 	{
 		_players.remove(player);
 	}
 	
+	/**
+	 * Retrieves all players currently involved in the event.
+	 * @return a {@code Set} of {@code Player} objects.
+	 */
 	public Set<Player> getPlayers()
 	{
 		return _players;
 	}
 	
+	/**
+	 * Removes a specific player from the list of participants.<br>
+	 * This method updates the internal collection to exclude the provided {@code Player}.
+	 * @param player The {@code Player} object to be removed.
+	 */
 	public void removeParticipant(Player player)
 	{
 		_players.remove(player);
 	}
 	
+	/**
+	 * Checks if a specific player is currently participating in the event.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player is a participant, {@code false} otherwise.
+	 */
 	public boolean isPlayerParticipant(Player player)
 	{
 		return _players.contains(player);
 	}
 	
+	/**
+	 * Enables or disables the easy mode for the event.<br>
+	 * This setting adjusts the difficulty of the game mechanics.
+	 * @param isEasyMode The boolean value to set for easy mode.
+	 */
 	public void setEasyMode(boolean isEasyMode)
 	{
 		_isEasyMode = isEasyMode;
 	}
 	
+	/**
+	 * Retrieves the minimum level required for this event.
+	 * @return the current {@code minLevel} value.
+	 */
 	public int getMinLevel()
 	{
 		return _minLevel;
 	}
 	
+	/**
+	 * Sets the minimum level required to participate in the event.<br>
+	 * This value is stored in the {@code _minLevel} field.
+	 * @param minLevel The minimum level requirement for players.
+	 */
 	public void setMinLevel(int minLevel)
 	{
 		_minLevel = minLevel;
 	}
 	
+	/**
+	 * Retrieves the consolation item for the event.
+	 * @return the {@code ItemHolder} representing the consolation prize.
+	 */
 	public ItemHolder getConsolation()
 	{
 		return _consolation;
 	}
 	
+	/**
+	 * Sets the consolation item for the event.<br>
+	 * This method updates the {@code _consolation} field with the provided value.
+	 * @param consolation The {@code ItemHolder} to be set as the consolation prize.
+	 */
 	public void setConsolation(ItemHolder consolation)
 	{
 		_consolation = consolation;
 	}
 	
+	/**
+	 * Sets the subject text for the outgoing mail.<br>
+	 * This value will be used when sending notifications to players.
+	 * @param mailSubject The text to use as the mail subject.
+	 */
 	public void setMailSubject(String mailSubject)
 	{
 		_mailSubject = mailSubject;
 	}
 	
+	/**
+	 * Sets the main body text for the outgoing mail.<br>
+	 * This content will be displayed to players when they receive a message.
+	 * @param mailContent The {@code String} containing the text to be sent.
+	 */
 	public void setMailContent(String mailContent)
 	{
 		_mailContent = mailContent;
 	}
 	
+	/**
+	 * Retrieves the current progress of the event.<br>
+	 * This value represents how far the event has advanced.
+	 * @return The current progress as an {@code int}.
+	 */
 	public int getCurrentProgress()
 	{
 		return _currProgress;
 	}
 	
+	/**
+	 * Retrieves the current state of the event.<br>
+	 * This value represents the progress stage within the {@code BalthusEventManager}.
+	 * @return The current state as an {@code int}.
+	 */
 	public int getCurrentState()
 	{
 		return _currState;
 	}
 	
+	/**
+	 * Retrieves the unique identifier of the current reward item.<br>
+	 * This value is used to identify which item is currently being awarded.
+	 * @return The {@code int} ID of the current reward item.
+	 */
 	public int getCurrRewardItem()
 	{
 		return _rewardItem.getId();
 	}
 	
+	/**
+	 * Checks if the event is currently active.
+	 * @return {@code true} if the event is running, {@code false} otherwise.
+	 */
 	public boolean isRunning()
 	{
 		return _isRunning;
 	}
 	
+	/**
+	 * Retrieves the current event time in seconds.<br>
+	 * This value is calculated based on the current system minute.
+	 * @return The current time as an {@code int}.
+	 */
 	public int getTime()
 	{
 		return Calendar.getInstance().get(Calendar.MINUTE) * 60; // client makes 3600 - time
 	}
 	
+	/**
+	 * Attempts to determine and award a winner for the current event stage.<br>
+	 * This method checks if the event is finished and rolls for a reward based on the item chance.<br>
+	 * If a valid winner is found, it broadcasts the result and distributes rewards.<br>
+	 * It also updates the progress counter regardless of whether a winner was selected.
+	 */
 	private void tryToGetWinner()
 	{
 		_avoidMinutesIssue++;
@@ -245,9 +343,10 @@ public class BalthusEventManager
 			
 			if (_winner != null)
 			{
-				LOGGER.info(getClass().getSimpleName() + ": New winner for " + _currState + " of Balthus Event is " + _winner.getName() + " - " + _winner.getObjectId() + ". Player win " + ItemData.getInstance().getTemplate(_rewardItem.getId()).getName() + " - " + _rewardItem.getId() + " count: " + _rewardItem.getCount() + ".");
+				final int _rewardItemId = _rewardItem.getId();
+				LOGGER.info(getClass().getSimpleName() + ": New winner for " + _currState + " of Balthus Event is " + _winner.getName() + " - " + _winner.getObjectId() + ". Player win " + ItemData.getInstance().getTemplate(_rewardItemId).getName() + " - " + _rewardItemId + " count: " + _rewardItem.getCount() + ".");
 				World.broadcastToAllOnlinePlayers(new ExBalthusEventJackpotUser());
-				World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.S1_HAS_OBTAINED_S2_FROM_THE_FESTIVAL_FAIRY).addPcName(_winner).addItemName(_rewardItem.getId()));
+				World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.S1_HAS_OBTAINED_S2_FROM_THE_FESTIVAL_FAIRY).addPcName(_winner).addItemName(_rewardItemId));
 				_isRunning = true;
 				sendConsolationItemsToAll();
 				sendRewardToPlayer(_winner);
@@ -273,6 +372,12 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Resets the current stage of the event.<br>
+	 * Increments the {@code _currState} and resets progress variables.<br>
+	 * Sets {@code _isRunning} to {@code false}.<br>
+	 * Triggers the selection of a new reward item.
+	 */
 	private void resetCurrentStage()
 	{
 		_currState += 1;
@@ -294,6 +399,12 @@ public class BalthusEventManager
 		getNewRewardItem();
 	}
 	
+	/**
+	 * Distributes consolation items to all participants.<br>
+	 * This method skips the winner and updates the reward for everyone else.<br>
+	 * It adds the count from {@code _consolation} to each player's variables.<br>
+	 * A system message is sent to notify players of their new rewards.
+	 */
 	private void sendConsolationItemsToAll()
 	{
 		for (Player player : _players)
@@ -303,11 +414,18 @@ public class BalthusEventManager
 				continue;
 			}
 			
-			player.getVariables().set(PlayerVariables.BALTHUS_REWARD, player.getVariables().getInt(PlayerVariables.BALTHUS_REWARD, 0) + _consolation.getCount());
-			player.sendPacket(new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_LUCKY_COINS).addInt((int) _consolation.getCount()));
+			final long consolationCount = _consolation.getCount();
+			player.getVariables().set(PlayerVariables.BALTHUS_REWARD, player.getVariables().getInt(PlayerVariables.BALTHUS_REWARD, 0) + consolationCount);
+			player.sendPacket(new SystemMessage(SystemMessageId.YOU_VE_OBTAINED_S1_LUCKY_COINS).addInt((int) consolationCount));
 		}
 	}
 	
+	/**
+	 * Determines the next reward item for the current stage.<br>
+	 * It checks all available templates to find a valid reward based on the current time.<br>
+	 * A random selection is made from the possible items in that template.<br>
+	 * The selected item is stored in {@code _rewardItem}.
+	 */
 	private void getNewRewardItem()
 	{
 		while (_rewardItem == null)
@@ -322,7 +440,8 @@ public class BalthusEventManager
 				final Map<Integer, Integer> rewardTime = holder.getRewardTime();
 				final int firstParam = rewardTime.keySet().iterator().hasNext() ? rewardTime.keySet().iterator().next() : 0;
 				final Calendar calendar = Calendar.getInstance();
-				if ((firstParam <= calendar.get(Calendar.HOUR_OF_DAY)) && (calendar.get(Calendar.HOUR_OF_DAY) <= rewardTime.get(firstParam)))
+				final int hourOfDay = calendar.get(Calendar.HOUR_OF_DAY);
+				if ((firstParam <= hourOfDay) && (hourOfDay <= rewardTime.get(firstParam)))
 				{
 					final double random = Rnd.get(100d);
 					double chance = 0;
@@ -349,6 +468,12 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Sends a reward to the specified player.<br>
+	 * This method creates a new {@code MailMessage} with the current reward item.<br>
+	 * It then uses {@code MailManager} to deliver the mail to the player.
+	 * @param player The {@code Player} who will receive the reward.
+	 */
 	private void sendRewardToPlayer(Player player)
 	{
 		final MailMessage msg = new MailMessage(player.getObjectId(), _mailSubject, _mailContent, MailType.NEWS_INFORMER);
@@ -357,6 +482,12 @@ public class BalthusEventManager
 		MailManager.getInstance().sendMessage(msg);
 	}
 	
+	/**
+	 * Adds a new template to the internal collection.<br>
+	 * This method maps a specific value to its corresponding {@code BalthusEventHolder}.
+	 * @param value The unique identifier for the template.
+	 * @param holder The {@code BalthusEventHolder} associated with this value.
+	 */
 	public void addTemplate(int value, BalthusEventHolder holder)
 	{
 		_templates.put(value, holder);
@@ -387,6 +518,11 @@ public class BalthusEventManager
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code BalthusEventManager}.<br>
+	 * Use this method to access the global manager for balthus events.
+	 * @return The active {@code BalthusEventManager} instance.
+	 */
 	public static BalthusEventManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to handle the selection of a costume item.<br>
+ * It allows the player to choose a specific item from an available list.
  * @author JoeAlisson
  */
 public class ExChooseCostumeItem extends ServerPacket
 {
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExChooseCostumeItem} packet.<br>
+	 * This packet is used to notify the client about a specific costume item.
+	 * @param itemId The unique identifier for the costume item.
+	 */
 	public ExChooseCostumeItem(int itemId)
 	{
 		_itemId = itemId;

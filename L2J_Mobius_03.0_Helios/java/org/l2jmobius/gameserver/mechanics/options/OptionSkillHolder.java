@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.mechanics.options;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class acts as a container for {@code Skill} objects associated with specific options.<br>
+ * It allows the system to map and manage skills that are triggered or modified by game mechanics.
  * @author UnAfraid, Mobius
  */
 public class OptionSkillHolder
@@ -32,9 +34,11 @@ public class OptionSkillHolder
 	private final OptionSkillType _type;
 	
 	/**
-	 * @param skill
-	 * @param type
-	 * @param chance
+	 * Creates a new instance of {@code OptionSkillHolder}.<br>
+	 * This constructor initializes the skill, its trigger chance, and its type.
+	 * @param skill The {@code Skill} to be associated with this holder.
+	 * @param chance The probability value for the skill to trigger.
+	 * @param type The {@code OptionSkillType} category for this skill.
 	 */
 	public OptionSkillHolder(Skill skill, double chance, OptionSkillType type)
 	{
@@ -43,16 +47,30 @@ public class OptionSkillHolder
 		_type = type;
 	}
 	
+	/**
+	 * Retrieves the {@code Skill} associated with this holder.
+	 * @return the {@code Skill} object.
+	 */
 	public Skill getSkill()
 	{
 		return _skill;
 	}
 	
+	/**
+	 * Retrieves the probability of this option skill occurring.<br>
+	 * The value is returned as a {@code double}.
+	 * @return The chance value.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Retrieves the skill type associated with this holder.<br>
+	 * This method returns the {@code OptionSkillType} value stored in the object.
+	 * @return The {@code OptionSkillType} of the skill.
+	 */
 	public OptionSkillType getSkillType()
 	{
 		return _type;

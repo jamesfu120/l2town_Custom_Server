@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the admin command to transform a player into a specific {@code WorldObject}.<br>
+ * This allows administrators to change a player's appearance for visual effects or testing.
  * @author Mobius
  */
 public class AdminTransform implements IAdminCommandHandler
@@ -38,6 +40,13 @@ public class AdminTransform implements IAdminCommandHandler
 		"admin_transform_menu",
 	};
 	
+	/**
+	 * Processes admin commands for transforming players into different forms.<br>
+	 * This method handles the logic for transformation, untransformation, and opening the transform menu.
+	 * @param command The command string sent by the administrator.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -115,6 +124,11 @@ public class AdminTransform implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin transformation commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

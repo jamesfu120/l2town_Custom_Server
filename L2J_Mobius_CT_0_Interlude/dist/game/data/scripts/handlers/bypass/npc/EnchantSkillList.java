@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.instance.Folk;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 
 /**
+ * This class handles the bypass command for displaying a list of enchantment skills.<br>
+ * It allows players to view available skills through an NPC interaction.
  * @author Mobius
  */
 public class EnchantSkillList implements IBypassHandler
@@ -35,6 +37,15 @@ public class EnchantSkillList implements IBypassHandler
 		"EnchantSkillList"
 	};
 	
+	/**
+	 * Handles the command to display a list of enchantment skills.<br>
+	 * This method checks if the {@code target} is an instance of {@code Folk}.<br>
+	 * If valid, it triggers the skill list display for the {@code player}.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being interacted with.
+	 * @return {@code true} if the command was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -48,6 +59,11 @@ public class EnchantSkillList implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} objects containing the allowed commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

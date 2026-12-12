@@ -21,6 +21,8 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
+ * Defines the spatial range and target limitations for skill effects.<br>
+ * It determines which entities are affected by a specific {@code Skill} action.
  * @author NosBit
  */
 public enum EffectScope
@@ -42,16 +44,32 @@ public enum EffectScope
 	
 	private final String _xmlNodeName;
 	
+	/**
+	 * Creates a new {@code EffectScope} instance.<br>
+	 * This constructor maps the scope to a specific XML node name.
+	 * @param xmlNodeName The name of the XML node associated with this scope.
+	 */
 	EffectScope(String xmlNodeName)
 	{
 		_xmlNodeName = xmlNodeName;
 	}
 	
+	/**
+	 * Returns the name of the XML node associated with this {@code EffectScope}.<br>
+	 * This is used to map configuration files to specific effect types.
+	 * @return The string name of the XML node.
+	 */
 	public String getXmlNodeName()
 	{
 		return _xmlNodeName;
 	}
 	
+	/**
+	 * Finds an {@code EffectScope} based on its corresponding XML node name.<br>
+	 * This method looks up the provided string in the internal mapping.
+	 * @param xmlNodeName The name of the XML node to search for.
+	 * @return The matching {@code EffectScope} or {@code null} if no match is found.
+	 */
 	public static EffectScope findByXmlNodeName(String xmlNodeName)
 	{
 		return XML_NODE_NAME_TO_EFFECT_SCOPE.get(xmlNodeName);

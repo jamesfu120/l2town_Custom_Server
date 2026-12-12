@@ -16,118 +16,68 @@
  */
 package handlers.skill.effects;
 
+import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
-import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
-import org.l2jmobius.gameserver.mechanics.skill.enums.EffectCalculationType;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
-import org.l2jmobius.gameserver.mechanics.stats.functions.FuncAdd;
-import org.l2jmobius.gameserver.mechanics.stats.functions.FuncMul;
-import org.l2jmobius.gameserver.network.SystemMessageId;
-import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author Zealar
+ * Handles the application of effects that modify a creature's maximum health points.<br>
+ * This class manages how {@code Stat.MAX_HP} is adjusted by various skills or buffs.
+ * @author NosBit
  */
-public class MaxHp extends AbstractEffect
+public class MaxHp extends AbstractStatEffect
 {
-	private final double _power;
-	private final EffectCalculationType _type;
 	private final boolean _heal;
 	
-	public MaxHp(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code MaxHp} effect.<br>
+	 * This constructor initializes the effect using the provided stats.<br>
+	 * It sets the target stat to {@code Stat.MAX_HP}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
+	public MaxHp(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
-		_type = params.getEnum("type", EffectCalculationType.class, EffectCalculationType.DIFF);
-		switch (_type)
-		{
-			case DIFF:
-			{
-				_power = params.getInt("power", 0);
-				break;
-			}
-			default:
-			{
-				_power = 1 + (params.getInt("power", 0) / 100.0);
-			}
-		}
+		super(params, Stat.MAX_HP);
 		
 		_heal = params.getBoolean("heal", false);
-		if (params.isEmpty())
-		{
-			LOGGER.warning(getClass().getSimpleName() + ": must have parameters.");
-		}
 	}
 	
+	/**
+	 * Applies a continuous instant effect to a target.<br>
+	 * This method handles the logic for healing or modifying health based on the current mode.<br>
+	 * It schedules the update to occur after a short delay.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code Item} associated with the action.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		final CreatureStat charStat = effected.getStat();
-		final double currentHp = effected.getCurrentHp();
-		double amount = _power;
-		
-		synchronized (charStat)
-		{
-			switch (_type)
-			{
-				case DIFF:
-				{
-					charStat.getActiveChar().addStatFunc(new FuncAdd(Stat.MAX_HP, 1, this, _power, null));
-					if (_heal)
-					{
-						effected.setCurrentHp((currentHp + _power));
-					}
-					break;
-				}
-				case PER:
-				{
-					final double maxHp = effected.getMaxHp();
-					charStat.getActiveChar().addStatFunc(new FuncMul(Stat.MAX_HP, 1, this, _power, null));
-					if (_heal)
-					{
-						amount = (_power - 1) * maxHp;
-						effected.setCurrentHp(currentHp + amount);
-					}
-					break;
-				}
-			}
-		}
-		
 		if (_heal)
 		{
-			if ((effector != null) && (effector != effected))
+			ThreadPool.schedule(() ->
 			{
-				final SystemMessage sm = new SystemMessage(SystemMessageId.S2_HP_HAS_BEEN_RESTORED_BY_C1);
-				sm.addString(effector.getName());
-				sm.addInt((int) amount);
-				effected.sendPacket(sm);
-			}
-			else
-			{
-				final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HP_HAS_BEEN_RESTORED);
-				sm.addInt((int) amount);
-				effected.sendPacket(sm);
-			}
-		}
-	}
-	
-	@Override
-	public void onExit(Creature effector, Creature effected, Skill skill)
-	{
-		final CreatureStat charStat = effected.getStat();
-		synchronized (charStat)
-		{
-			charStat.getActiveChar().removeStatsOwner(this);
-		}
-		
-		// Ensure current HP does not exceed the new maximum after removing the effect.
-		if (effected.getCurrentHp() > effected.getMaxHp())
-		{
-			effected.setCurrentHp(effected.getMaxHp());
+				if (!effected.isHpBlocked())
+				{
+					switch (_mode)
+					{
+						case DIFF:
+						{
+							effected.setCurrentHp(effected.getCurrentHp() + _amount);
+							break;
+						}
+						case PER:
+						{
+							effected.setCurrentHp(effected.getCurrentHp() + (effected.getMaxHp() * (_amount / 100)));
+							break;
+						}
+					}
+				}
+			}, 100);
 		}
 	}
 }

@@ -26,6 +26,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Make Formal Wear (37)
+ */
 public class Q00037_MakeFormalWear extends Quest
 {
 	// NPCs
@@ -68,42 +71,77 @@ public class Q00037_MakeFormalWear extends Quest
 		{
 			case "30842-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31520-1.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, SIGNET_RING, 1);
 				break;
 			}
 			case "31521-1.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, SIGNET_RING))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, SIGNET_RING, 1);
+				takeItems(player, SIGNET_RING, -1);
 				giveItems(player, ICE_WINE, 1);
 				break;
 			}
 			case "31627-1.htm":
 			{
+				if (!st.isCond(3) || !hasQuestItems(player, ICE_WINE))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
-				takeItems(player, ICE_WINE, 1);
+				takeItems(player, ICE_WINE, -1);
 				break;
 			}
 			case "31521-3.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				giveItems(player, BOX_OF_COOKIES, 1);
 				break;
 			}
 			case "31520-3.htm":
 			{
+				if (!st.isCond(5) || !hasQuestItems(player, BOX_OF_COOKIES))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
-				takeItems(player, BOX_OF_COOKIES, 1);
+				takeItems(player, BOX_OF_COOKIES, -1);
 				break;
 			}
 			case "31520-5.htm":
 			{
+				if (!st.isCond(6) || !hasQuestItems(player, JEWEL_BOX, MYSTERIOUS_CLOTH, SEWING_KIT))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				takeItems(player, JEWEL_BOX, 1);
 				takeItems(player, MYSTERIOUS_CLOTH, 1);
@@ -112,6 +150,11 @@ public class Q00037_MakeFormalWear extends Quest
 			}
 			case "31520-7.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, DRESS_SHOES_BOX))
+				{
+					break;
+				}
+				
 				takeItems(player, DRESS_SHOES_BOX, 1);
 				giveItems(player, FORMAL_WEAR, 1);
 				st.exitQuest(false, true);

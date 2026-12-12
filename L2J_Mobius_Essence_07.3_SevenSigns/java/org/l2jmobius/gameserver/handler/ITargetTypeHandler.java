@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
+ * This interface defines the logic for handling different types of skill targets.<br>
+ * It allows for custom behavior based on the {@code TargetType} provided by a {@code Skill}.
  * @author Nik
  */
 public interface ITargetTypeHandler

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tower of Infinitum - Ranku Floor -->
+<instance id="143" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/instance.xsd">
+	<time duration="30" empty="10" />
+	<misc allowPlayerSummon="false" />
+	<locations>
+		<enter type="FIXED">
+			<location x="-19008" y="277024" z="-15000" />
+		</enter>
+		<exit type="FIXED">
+			<location x="-19006" y="277065" z="-13383" />
+		</exit>
+	</locations>
+	<conditions>
+		<condition type="Party" showMessageAndHtml="true">
+			<param name="html" value="gk-noparty.htm" />
+		</condition>
+		<condition type="PartyLeader" showMessageAndHtml="true">
+			<param name="html" value="gk-noleader.htm" />
+		</condition>
+		<condition type="Level">
+			<param name="min" value="78" />
+		</condition>
+		<condition type="Distance">
+			<param name="distance" value="500" />
+		</condition>
+		<condition type="Item">
+			<param name="id" value="15516" /> <!-- Seal Breaker Lv. 10 -->
+			<param name="count" value="1" />
+			<param name="take" value="true" />
+		</condition>
+		<condition type="Reenter" />
+	</conditions>
+	<reenter apply="ON_FINISH">
+		<reset day="WEDNESDAY" hour="6" minute="30" />
+		<reset day="SATURDAY" hour="6" minute="30" />
+	</reenter>
+	<spawnlist>
+		<group>
+			<npc id="25542" x="-19056" y="278732" z="-15000" heading="0" /> <!-- Ranku -->
+		</group>
+	</spawnlist>
+</instance>

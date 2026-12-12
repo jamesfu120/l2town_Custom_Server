@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package conquerablehalls.DevastatedCastle;
 
@@ -29,8 +33,9 @@ import org.l2jmobius.gameserver.mechanics.siege.clanhalls.ClanHallSiegeEngine;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Devastated Castle clan hall siege script.
- * @author BiggBoss
+ * This class handles the siege logic for the {@code DevastatedCastle} clan hall.<br>
+ * It manages the mechanics and progression of the siege event.
+ * @author BiggBoss, Mobius
  */
 public class DevastatedCastle extends ClanHallSiegeEngine
 {
@@ -40,6 +45,11 @@ public class DevastatedCastle extends ClanHallSiegeEngine
 	
 	private final Map<Integer, Integer> _damageToGustav = new ConcurrentHashMap<>();
 	
+	/**
+	 * Initializes the {@code DevastatedCastle} siege engine.<br>
+	 * It sets up the required NPC IDs for spawning and attacking.<br>
+	 * This constructor prepares the internal state of the siege.
+	 */
 	private DevastatedCastle()
 	{
 		super(DEVASTATED_CASTLE);
@@ -48,26 +58,49 @@ public class DevastatedCastle extends ClanHallSiegeEngine
 		addAttackId(GUSTAV);
 	}
 	
+	/**
+	 * This method is called when a new siege begins.<br>
+	 * It clears the {@code _damageToGustav} map to reset progress.<br>
+	 * It then calls the superclass {@code onSiegeStarts} method.
+	 */
 	@Override
 	public void onSiegeStarts()
 	{
 		_damageToGustav.clear();
+		
+		// The castle becomes a battleground, everyone inside is moved out.
+		_hall.banishForeigners();
 		super.onSiegeStarts();
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It triggers specific dialogue for certain NPCs based on their IDs.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		if (npc.getId() == MIKHAIL)
+		final int npcId = npc.getId();
+		if (npcId == MIKHAIL)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Glory to Aden, the Kingdom of the Lion! Glory to Sir Gustav, our immortal lord!");
 		}
-		else if (npc.getId() == DIETRICH)
+		else if (npcId == DIETRICH)
 		{
 			npc.broadcastSay(ChatType.NPC_SHOUT, "Soldiers of Gustav, go forth and destroy the invaders!");
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It updates damage totals for valid clans during a siege.<br>
+	 * It also triggers special NPC behavior if health is low.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -92,6 +125,14 @@ public class DevastatedCastle extends ClanHallSiegeEngine
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It checks if the siege is currently active.<br>
+	 * If active, it marks the mission as finished and ends the siege.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -105,6 +146,22 @@ public class DevastatedCastle extends ClanHallSiegeEngine
 		endSiege();
 	}
 	
+	/**
+	 * Registration closes two hours before the battle.
+	 * @return how long before the battle registration closes, in milliseconds
+	 */
+	@Override
+	protected long getRegistrationLeadTime()
+	{
+		return 7200000;
+	}
+	
+	/**
+	 * Determines the winning clan for the siege.<br>
+	 * It identifies the clan that dealt the most damage to {@code GUSTAV}.<br>
+	 * Returns {@code null} if no damage has been recorded yet.
+	 * @return The {@code Clan} object of the winner, or {@code null} if no data exists.
+	 */
 	@Override
 	public Clan getWinner()
 	{
@@ -117,6 +174,11 @@ public class DevastatedCastle extends ClanHallSiegeEngine
 		return ClanTable.getInstance().getClan(clanId);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DevastatedCastle} class.<br>
+	 * It initializes a new instance of the siege engine.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new DevastatedCastle();

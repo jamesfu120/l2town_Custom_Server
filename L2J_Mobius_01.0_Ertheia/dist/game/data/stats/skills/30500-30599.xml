@@ -564,8 +564,9 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>1</abnormalTime>
-		<activateRate>80</activateRate> <!-- Guessed -->
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<activateRate>90</activateRate>
 		<affectLimit>10-10</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
@@ -628,6 +629,7 @@
 				<speed>333</speed>
 				<animationSpeed>333</animationSpeed>
 			</effect>
+			<effect name="BlockActions" />
 		</effects>
 	</skill>
 	<skill id="30506" toLevel="14" name="Distant Kick">
@@ -651,7 +653,7 @@
 		<abnormalVisualEffect>KNOCKDOWN</abnormalVisualEffect>
 		<activateRate>
 			<value fromLevel="1" toLevel="14">80</value>
-			<value fromLevel="10" toLevel="14" fromSubLevel="2001" toSubLevel="2030">{base + base / 100 * subIndex}</value>
+			<value fromLevel="10" toLevel="14" fromSubLevel="201" toSubLevel="230">{base + base / 100 * subIndex}</value>
 		</activateRate>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
@@ -1152,7 +1154,7 @@
 		<targetType>SELF</targetType>
 		<abnormalLevel>1</abnormalLevel>
 		<abnormalTime>30</abnormalTime>
-		<abnormalType>NONE</abnormalType>
+		<abnormalType>GRAVITY_SPACE</abnormalType>
 		<abnormalVisualEffect>SPACEREF</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
@@ -1545,7 +1547,7 @@
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-100</effectPoint>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 	</skill>
 	<skill id="30526" toLevel="1" name="Heavy Punch">
 		<!-- Has a chance to inflict normal damage x 5. Requires a Fist Weapon to activate. -->

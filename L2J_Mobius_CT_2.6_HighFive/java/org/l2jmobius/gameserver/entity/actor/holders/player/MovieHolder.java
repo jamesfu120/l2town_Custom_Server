@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
+ * This class manages the collection of movies associated with a {@code Player}.<br>
+ * It provides a way to track and access active movie data for the player entity.
  * @author St3eT
  */
 public class MovieHolder
@@ -29,6 +31,13 @@ public class MovieHolder
 	private final Movie _movie;
 	private final Collection<Player> _players;
 	
+	/**
+	 * Creates a new {@code MovieHolder} instance.<br>
+	 * This constructor initializes the list of players and the movie to be played.<br>
+	 * It also triggers the movie playback for every player in the collection.
+	 * @param players The collection of {@code Player} objects who will watch the movie.
+	 * @param movie The {@code Movie} object that needs to be played.
+	 */
 	public MovieHolder(Collection<Player> players, Movie movie)
 	{
 		_players = players;
@@ -36,11 +45,21 @@ public class MovieHolder
 		_players.forEach(p -> p.playMovie(this));
 	}
 	
+	/**
+	 * Retrieves the {@code Movie} associated with this holder.<br>
+	 * This method returns the current movie object.
+	 * @return The {@code Movie} instance.
+	 */
 	public Movie getMovie()
 	{
 		return _movie;
 	}
 	
+	/**
+	 * Retrieves the list of players associated with this movie.<br>
+	 * This method returns all {@code Player} objects currently in the collection.
+	 * @return A {@code Collection} of {@code Player} objects.
+	 */
 	public Collection<Player> getPlayers()
 	{
 		return _players;

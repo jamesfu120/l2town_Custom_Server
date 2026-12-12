@@ -20,74 +20,35 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
-import java.util.Map;
-
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.enums.ArmorMagicalDefenceType;
-import org.l2jmobius.gameserver.data.enums.ArmorPhysicalDefenceType;
-import org.l2jmobius.gameserver.data.xml.EnchantItemHPBonusData;
+import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.creature.Position;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
-import org.l2jmobius.gameserver.entity.item.enums.BodyPart;
 import org.l2jmobius.gameserver.entity.item.enums.ItemGrade;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
-import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
-import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.entity.actor.transform.Transform;
-import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
+import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.mechanics.stats.TraitType;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This class represents a packet containing extended user view information.<br>
+ * It is used to synchronize specific player data with the client.
  * @author Mobius, Atronic
  */
 public class ExUserViewInfoParameter extends ServerPacket
 {
-	private static final IStatFunction STAT_FN = (creature, base, stat) -> 0;
-	
-	private static final int[] DEFENCE_SLOTS =
-	{
-		Inventory.PAPERDOLL_CHEST,
-		Inventory.PAPERDOLL_LEGS,
-		Inventory.PAPERDOLL_HEAD,
-		Inventory.PAPERDOLL_FEET,
-		Inventory.PAPERDOLL_GLOVES,
-		Inventory.PAPERDOLL_UNDER,
-		Inventory.PAPERDOLL_CLOAK,
-		Inventory.PAPERDOLL_HAIR
-	};
-	
-	private static final int[] ACCESSORY_SLOTS =
-	{
-		Inventory.PAPERDOLL_LFINGER,
-		Inventory.PAPERDOLL_RFINGER,
-		Inventory.PAPERDOLL_LEAR,
-		Inventory.PAPERDOLL_REAR,
-		Inventory.PAPERDOLL_NECK
-	};
-
-	private static final ArmorPhysicalDefenceType[] ARMOR_DEFENCE_SLOTS =
-	{
-		ArmorPhysicalDefenceType.HEAD,
-		ArmorPhysicalDefenceType.CHEST,
-		ArmorPhysicalDefenceType.LEGS,
-		ArmorPhysicalDefenceType.GLOVES,
-		ArmorPhysicalDefenceType.FEET
-	};
-	
-	private static final ArmorMagicalDefenceType[] ACCESSORY_DEFENCE_SLOTS =
-	{
-		ArmorMagicalDefenceType.EARRING,
-		ArmorMagicalDefenceType.RING,
-		ArmorMagicalDefenceType.NECKLACE
-	};
-	
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExUserViewInfoParameter} object.<br>
+	 * This constructor initializes the packet with specific player data.
+	 * @param player The {@code Player} instance to associate with this packet.
+	 */
 	public ExUserViewInfoParameter(Player player)
 	{
 		_player = player;
@@ -99,1236 +60,960 @@ public class ExUserViewInfoParameter extends ServerPacket
 		ServerPackets.EX_USER_VIEW_INFO_PARAMETER.writeId(this, buffer);
 		
 		final PlayerStat stat = _player.getStat();
-		final double shotsBonusPct = ((stat.getMul(Stat.SHOTS_BONUS) - 1.0) * 10000.0) + (stat.getAdd(Stat.SHOTS_BONUS) * 100.0);
 		int index = 0;
 		
 		// Number of parameters.
 		buffer.writeInt(237);
 		
-		// ################################## ATTACK ##############################
-		// [0] P. Atk. (%)
+		// Attack percentage.
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PHYSICAL_ATTACK));
+		buffer.writeInt((int) ((stat.getMul(Stat.PHYSICAL_ATTACK) - 1) * 10000));
 		
-		// [1] P. Atk. (+)
+		// P. Atk. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatPAtk(stat));
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_ATTACK));
 		
-		// [2] M. Atk. (%)
+		// M. Atk. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGIC_ATTACK));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_ATTACK) - 1) * 10000));
 		
-		// [3] M. Atk. (+)
+		// M. Atk. (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatMAtk(stat));
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_ATTACK));
 		
-		// [4] Soulshot Damage - Activation
+		// Soulshot Damage - Activation
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SOULSHOTS) || _player.isChargedShot(ShotType.SOULSHOTS)) ? (10000 + (_player.getActiveRubyJewel() != null ? (int) (_player.getActiveRubyJewel().getBonus() * 10000) : 0)) : 0);
+		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SOULSHOTS) || _player.isChargedShot(ShotType.SOULSHOTS)) ? (10000 + (_player.getActiveRubyJewel() != null ? (int) _player.getActiveRubyJewel().getBonus() * 1000 : 0)) : 0);
 		
-		// [5] Spiritshot Damage - Activation
+		// Spiritshot Damage - Activation
 		buffer.writeShort(index++);
-		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SPIRITSHOTS) || _player.isChargedShot(ShotType.SPIRITSHOTS)) ? (10000 + (_player.getActiveShappireJewel() != null ? (int) (_player.getActiveShappireJewel().getBonus() * 10000) : 0)) : 0);
+		buffer.writeInt((_player.isChargedShot(ShotType.BLESSED_SPIRITSHOTS) || _player.isChargedShot(ShotType.SPIRITSHOTS)) ? (10000 + (_player.getActiveSapphireJewel() != null ? (int) _player.getActiveSapphireJewel().getBonus() * 1000 : 0)) : 0);
 		
-		// [6] Soulshot Damage - Enchanted Weapons
-		buffer.writeShort(index++);
-		buffer.writeInt((((_player.getActiveWeaponInstance() != null) && _player.getActiveWeaponInstance().isEnchanted()) ? (int) (_player.getActiveWeaponInstance().getEnchantLevel() * (_player.getActiveWeaponItem().getItemGrade() == ItemGrade.S ? 1.6 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.A ? 1.4 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.B ? 0.7 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.C) ? 0.4 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.D) ? 0.4 : 0) * 100) : 0));
-		
-		// [7] Spiritshot Damage - Enchanted Weapons
+		// Soulshot Damage - Enchanted Weapons
 		buffer.writeShort(index++);
 		buffer.writeInt((((_player.getActiveWeaponInstance() != null) && _player.getActiveWeaponInstance().isEnchanted()) ? (int) (_player.getActiveWeaponInstance().getEnchantLevel() * (_player.getActiveWeaponItem().getItemGrade() == ItemGrade.S ? 1.6 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.A ? 1.4 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.B ? 0.7 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.C) ? 0.4 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.D) ? 0.4 : 0) * 100) : 0));
 		
-		// [8] Soulshot damage up
+		// Spiritshot Damage - Enchanted Weapons
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((_player.getActiveRubyJewel() != null ? _player.getActiveRubyJewel().getBonus() * 10000.0 : 0.0) + shotsBonusPct));
+		buffer.writeInt((((_player.getActiveWeaponInstance() != null) && _player.getActiveWeaponInstance().isEnchanted()) ? (int) (_player.getActiveWeaponInstance().getEnchantLevel() * (_player.getActiveWeaponItem().getItemGrade() == ItemGrade.S ? 1.6 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.A ? 1.4 : _player.getActiveWeaponItem().getItemGrade() == ItemGrade.B ? 0.7 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.C) ? 0.4 : _player.getActiveWeaponItem().getItemGrade().equals(ItemGrade.D) ? 0.4 : 0) * 100) : 0));
 		
-		// [9] Spiritshot damage up
+		// Soulshot Damage - Misc.
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((_player.getActiveShappireJewel() != null ? _player.getActiveShappireJewel().getBonus() * 10000.0 : 0.0) + shotsBonusPct));
+		buffer.writeInt((int) ((stat.getValue(Stat.SHOTS_BONUS) - 1) * 10000));
 		
-		// [10] PvP damage from basic attacks
+		// Spiritshot Damage - Misc.
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVP_PHYSICAL_ATTACK_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.SHOTS_BONUS) - 1) * 10000));
 		
-		// [11] P. Skill Damage in PvP
+		// Basic PvP Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVP_PHYSICAL_SKILL_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_PHYSICAL_ATTACK_DAMAGE, 100) - 100) * 100));
 		
-		// [12] M. Skill Damage in PvP
+		// P. Skill Damage in PvP
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVP_MAGICAL_SKILL_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_PHYSICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
-		// [13] Inflicted PvP Damage
+		// M. Skill Damage in PvP
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.PVP_MAGICAL_SKILL_DAMAGE, 100) - 100) * 100));
+		
+		// Inflicted PvP Damage
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PVP_PHYSICAL_ATTACK_DAMAGE, 0));
 		
-		// [14] PvP Damage Decrease Ignore
+		// PvP Damage Decrease Ignore
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [15] PvE damage from basic attacks
+		// Basic PvE Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVE_PHYSICAL_ATTACK_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_PHYSICAL_ATTACK_DAMAGE, 100) - 100) * 100));
 		
-		// [16] P. Skill Damage in PvE
+		// P. Skill Damage in PvE
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVE_PHYSICAL_SKILL_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_PHYSICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
-		// [17] M. Skill Damage in PvE
+		// M. Skill Damage in PvE
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PVE_MAGICAL_SKILL_DAMAGE));
+		buffer.writeInt((int) ((stat.getValue(Stat.PVE_MAGICAL_SKILL_DAMAGE, 100) - 100) * 100));
 		
-		// [18] PvE Damage
+		// PvE Damage
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PVE_DAMAGE_TAKEN) * 100);
 		
-		// [19] PvE Damage Decrease Ignore
+		// PvE Damage Decrease Ignore
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PVE_PHYSICAL_SKILL_DAMAGE) * 100);
 		
-		// [20] Basic Attack Power
+		// Basic Attack Power
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.AUTO_ATTACK_DAMAGE_BONUS));
+		buffer.writeInt((int) ((stat.getMul(Stat.AUTO_ATTACK_DAMAGE_BONUS) - 1) * 10000));
 		
-		// [21] P. Skill Power
+		// P. Skill Power
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PHYSICAL_SKILL_POWER));
+		buffer.writeInt((int) ((stat.getValue(Stat.PHYSICAL_SKILL_POWER, 100) - 100) * 100));
 		
-		// [22] M. Skill Power
+		// M. Skill Power
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGICAL_SKILL_POWER));
+		buffer.writeInt((int) ((stat.getValue(Stat.MAGICAL_SKILL_POWER, 100) - 100) * 100));
 		
-		// [23] AoE Skill Damage
+		// AoE Skill Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.AREA_OF_EFFECT_DAMAGE_MODIFY));
+		buffer.writeInt((int) stat.getValue(Stat.AREA_OF_EFFECT_DAMAGE_MODIFY) * 100);
 		
-		// [24] Damage Bonus - Sword
+		// Damage Bonus - Sword
 		buffer.writeShort(index++);
 		buffer.writeInt(((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.SWORD)) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [25] Damage Bonus - Sword Two hand
+		// Damage Bonus - Sword Two hand
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [26] Damage Bonus - Magic Sword
+		// Damage Bonus - Magic Sword
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [27] Damage Bonus - Ancient Sword
+		// Damage Bonus - Ancient Sword
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.ANCIENTSWORD) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [28] Damage Bonus - Dagger
+		// Damage Bonus - Dagger
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.DAGGER) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [29] Damage Bonus - Rapier
+		// Damage Bonus - Rapier
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.RAPIER) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [30] Damage Bonus - Blunt Weapon (one hand)
+		// Damage Bonus - Blunt Weapon (one hand)
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && ((_player.getActiveWeaponInstance().getItemType() == WeaponType.ETC) || (_player.getActiveWeaponInstance().getItemType() == WeaponType.BLUNT) || (_player.getActiveWeaponInstance().getItemType() == WeaponType.DUALBLUNT)) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [31] Damage Bonus - Blunt Weapon (two hand)
+		// Damage Bonus - Blunt Weapon (two hand)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [32] Damage Bonus - Magic Blunt Weapon (one hand)
+		// Damage Bonus - Magic Blunt Weapon (one hand)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [33] Damage Bonus - Magic Blunt Weapon (two hand)
+		// Damage Bonus - Magic Blunt Weapon (two hand)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [34] Damage Bonus - Spear
+		// Damage Bonus - Spear
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.POLE) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [35] Damage Bonus - Fists
+		// Damage Bonus - Fists
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && ((_player.getActiveWeaponInstance().getItemType() == WeaponType.FIST) || (_player.getActiveWeaponInstance().getItemType() == WeaponType.DUALFIST)) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [36] Damage Bonus - Dual Swords
+		// Damage Bonus - Dual Swords
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.DUAL) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [37] Damage Bonus - Bow
+		// Damage Bonus - Bow
 		buffer.writeShort(index++);
 		buffer.writeInt((_player.getActiveWeaponInstance() != null) && ((_player.getActiveWeaponInstance().getItemType() == WeaponType.BOW) || (_player.getActiveWeaponInstance().getItemType() == WeaponType.CROSSBOW) || (_player.getActiveWeaponInstance().getItemType() == WeaponType.TWOHANDCROSSBOW)) ? stat.getWeaponBonusPAtk() : 0);
 		
-		// [38] Damage Bonus - Firearms
+		// Damage Bonus - Firearms
 		buffer.writeShort(index++);
 		
 		// ESSENCE buffer.writeInt((_player.getActiveWeaponInstance() != null) && (_player.getActiveWeaponInstance().getItemType() == WeaponType.PISTOLS) ? stat.getWeaponBonusPAtk() : 0);
 		buffer.writeInt(0);
 		
-		// ################################## DEFENCE ##############################
-		// [39] P. Def. (%)
+		// Defense percentage.
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PHYSICAL_DEFENCE));
+		buffer.writeInt((int) ((stat.getMul(Stat.PHYSICAL_DEFENCE) - 1) * 10000));
 		
-		// [40] P. Def. (+)
+		// P. Def. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatPDef(stat));
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_DEFENCE));
 		
-		// [41] M. Def. (%)
+		// M. Def. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGICAL_DEFENCE));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGICAL_DEFENCE) - 1) * 10000));
 		
-		// [42] M. Def. (+)
+		// M. Def. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatMDef(stat));
+		buffer.writeInt((int) stat.getAdd(Stat.MAGICAL_DEFENCE));
 		
-		// [43] Soulshot Damage Resistance
+		// Soulshot Damage Resistance
 		buffer.writeShort(index++);
 		buffer.writeInt((int) (100 - (stat.getValue(Stat.SOULSHOT_RESISTANCE, 1) * 100)));
 		
-		// [44] Spiritshot Damage Resistance
+		// Spiritshot Damage Resistance
 		buffer.writeShort(index++);
 		buffer.writeInt((int) (100 - (stat.getValue(Stat.SPIRITSHOT_RESISTANCE, 1) * 100)));
 		
-		// [45] Received PvP damage from basic attacks
+		// Received PvP Damage from Basic Attacks
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVP_PHYSICAL_ATTACK_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVP_PHYSICAL_ATTACK_DEFENCE, 100)) * 100));
 		
-		// [46] Received P. Skill Damage in PvP
+		// Received PvP P. Skill Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVP_PHYSICAL_SKILL_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVP_PHYSICAL_SKILL_DEFENCE, 100)) * 100));
 		
-		// [47] Received M. Skill Damage in PvP
+		// Received PvP M. Skill Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVP_MAGICAL_SKILL_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVP_MAGICAL_SKILL_DEFENCE, 100)) * 100));
 		
-		// [48] Received PvP Damage
+		// Received PvP Damage
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PVP_DAMAGE_TAKEN) * 100);
 		
-		// [49] PvP Damage Decrease
+		// PvP Damage Decrease
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [50] Received PvE damage from basic attacks
+		// Received PvE Damage from Basic Attacks
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVE_PHYSICAL_ATTACK_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVE_PHYSICAL_ATTACK_DEFENCE, 100)) * 100));
 		
-		// [51] Received P. Skill Damage in PvE
+		// Received PvE P. Skill Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVE_PHYSICAL_SKILL_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVE_PHYSICAL_SKILL_DEFENCE, 100)) * 100));
 		
-		// [52] Received M. Skill Damage in PvE
+		// Received PvE M. Skill Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.PVE_MAGICAL_SKILL_DEFENCE));
+		buffer.writeInt((int) ((100 - stat.getValue(Stat.PVE_MAGICAL_SKILL_DEFENCE, 100)) * 100));
 		
-		// [53] Received PvE Damage
+		// Received PvE Damage
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PVE_DAMAGE_TAKEN) * 100);
 		
-		// [54] PvE Damage Decrease
+		// PvE Damage Decrease
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [55] Received basic damage power
+		// Received basic damage power
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [56] P. Skill Power when hit
+		// P. Skill Power when hit
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.PHYSICAL_SKILL_POWER) * 100);
 		
-		// [57] M. Skill Power when hit
+		// M. Skill Power when hit
 		buffer.writeShort(index++);
 		buffer.writeInt((int) stat.getValue(Stat.MAGICAL_SKILL_POWER) * 100);
 		
-		// [58] AoE Damage Resistance
+		// AOE Damage Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.AREA_OF_EFFECT_DAMAGE_DEFENCE));
+		buffer.writeInt((int) ((stat.getValue(Stat.AREA_OF_EFFECT_DAMAGE_DEFENCE, 100) - 100) * 100));
 		
-		// [59] Sword Resistance
+		// Sword Resistance Nr. 60
 		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.SWORD, TraitType.ANCIENTSWORD));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.SWORD) * 10000));
 		
-		// [60] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [61] Unused
+		// Shield Defense (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [62] Unused
+		// Shield Defence (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [63] Dagger Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.DAGGER));
-		
-		// [64] Unused
+		// Shield Defence Rate
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [65] Blunt Weapon Resistance
+		// Dagger Weapon Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.BLUNT));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DAGGER) * 10000));
 		
-		// [66] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [67] Unused
+		// Received Damage when Immobilized
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [68] Unused
+		// Blunt Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.BLUNT) * 10000));
+		
+		// TODO: Accessory P. Def.
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [69] Spear Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.POLE));
-		
-		// [70] Fist Weapon Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.DUALFIST, TraitType.FIST));
-		
-		// [71] Dual Swords Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.DUAL));
-		
-		// [72] Bow Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.BOW));
-		
-		// [73] Unused
+		// Accuracy percentage for evasion.
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [74] Shield Defense (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.SHIELD_DEFENCE));
-		
-		// [75] Shield Defense (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.SHIELD_DEFENCE));
-		
-		// [76] Shield Defense Rate
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(((stat.getMul(Stat.SHIELD_DEFENCE_RATE) - 1.0) * 10000.0) + (stat.getAdd(Stat.SHIELD_DEFENCE_RATE) * 100.0)));
-		
-		// [77] Unused
+		// P. Accuracy (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [78] Unused
+		// Spear Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.POLE) * 10000));
+		
+		// Fists Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DUALFIST) * 10000));
+		
+		// Dual Sword Resistance Nr. 72
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DUAL) * 10000));
+		
+		// Bow Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.BOW) * 10000));
+		
+		// M. Evasion (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [79] Unused
+		// Shield Defence (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.SHIELD_DEFENCE) - 1) * 10000));
+		
+		// Shield Defence (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.SHIELD_DEFENCE));
+		
+		// Shield Defence Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.SHIELD_DEFENCE_RATE) - 1) * 10000));
+		
+		// Casting Spd. (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [80] Unused
+		// Casting Spd. (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [81] Received fixed damage
-		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.REAL_DAMAGE_RESIST));
-		
-		// [82] Unused
+		// Speed (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [83] Unused
+		// Speed (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// ################################## ACCURACY / EVASION ##############################
-		// [84] P. Accuracy (%)
+		// Received fixed damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ACCURACY_COMBAT));
+		buffer.writeInt((int) ((1 - stat.getMul(Stat.REAL_DAMAGE_RESIST)) * 10000));
 		
-		// [85] P. Accuracy (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(_player.getAccuracy());
-		
-		// [86] M. Accuracy (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ACCURACY_MAGIC));
-		
-		// [87] M. Accuracy (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMagicAccuracy());
-		
-		// [88] Unused
+		// Basic Critical Rate (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [89] Unused
+		// P. Skill Critical Rate (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [90] P. Evasion (%)
+		// P. Accuracy (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ACCURACY_COMBAT) * 100);
+		
+		// P. Accuracy (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.ACCURACY_COMBAT));
+		
+		// M. Accuracy (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ACCURACY_MAGIC) * 100);
+		
+		// M. Accuracy (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.ACCURACY_MAGIC));
+		
+		// TODO: Received basic Critical Rate (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt(0);
+		
+		// Received P. Skill Critical Rate (%)
+		buffer.writeShort(index++);
+		buffer.writeInt(0);
+		
+		// P. Evasion (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(((_player.getEvasionRate() * 100) / PlayerConfig.MAX_EVASION));
 		
-		// [91] P. Evasion (+)
+		// P. Evasion (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getEvasionRate());
+		buffer.writeInt((int) stat.getAdd(Stat.EVASION_RATE));
 		
-		// [92] M. Evasion (%)
+		// M. Evasion (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(((_player.getMagicEvasionRate() * 100) / PlayerConfig.MAX_EVASION));
 		
-		// [93] M. Evasion (+)
+		// M. Evasion (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(_player.getMagicEvasionRate());
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_EVASION_RATE));
 		
-		// [94] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [95] Unused
+		// P. Skill Critical Damage (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [96] Unused
+		// M. Skill Critical Damage (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [97] Unused
+		// Received Basic Critical Damage (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// ################################## SPEED ##############################
-		// [98] Atk. Spd. (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PHYSICAL_ATTACK_SPEED));
-		
-		// [99] Atk. Spd. (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.PHYSICAL_ATTACK_SPEED));
-		
-		// [100] Casting Spd. (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGIC_ATTACK_SPEED));
-		
-		// [101] Casting Spd. (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.MAGIC_ATTACK_SPEED));
-		
-		// [102] Speed (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.RUN_SPEED));
-		
-		// [103] Speed (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.RUN_SPEED));
-		
-		// ################################## CRITICAL ##############################
-		// [104] Critical Rate for basic attacks (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.CRITICAL_RATE));
-		
-		// [105] Critical Rate for basic attacks (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.CRITICAL_RATE));
-		
-		// [106] P. Skill Critical Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.CRITICAL_RATE_SKILL));
-		
-		// [107] P. Skill Critical Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.CRITICAL_RATE_SKILL));
-		
-		// [108] M. Skill Critical Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGIC_CRITICAL_RATE));
-		
-		// [109] M. Skill Critical Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.MAGIC_CRITICAL_RATE));
-		
-		// [110] Received Critical Rate from basic attacks (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_CRITICAL_RATE));
-		
-		// [111] Received Critical Rate from basic attacks (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(-(int) Math.round(stat.getAdd(Stat.DEFENCE_CRITICAL_RATE_ADD)));
-		
-		// [112] Received P. Skill Critical Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE));
-		
-		// [113] Received P. Skill Critical Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(-(int) Math.round(stat.getAdd(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE_ADD)));
-		
-		// [114] Received M. Skill Critical Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_MAGIC_CRITICAL_RATE));
-		
-		// [115] Received M. Skill Critical Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(-(int) Math.round(stat.getAdd(Stat.DEFENCE_MAGIC_CRITICAL_RATE_ADD)));
-		
-		// [116] Critical Damage for basic attacks
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.CRITICAL_DAMAGE));
-		
-		// [117] Unused
+		// Received P. Skill Critical Damage (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [118] P. Skill Critical Damage
+		// Atk. Spd. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.PHYSICAL_SKILL_CRITICAL_DAMAGE));
+		buffer.writeInt((int) ((stat.getMul(Stat.PHYSICAL_ATTACK_SPEED) - 1) * 10000));
 		
-		// [119] Unused
+		// Atk. Spd. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.PHYSICAL_ATTACK_SPEED));
 		
-		// [120] M. Skill Critical Damage
+		// Casting Spd. (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAGIC_CRITICAL_DAMAGE));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_ATTACK_SPEED) - 1) * 10000));
 		
-		// [121] Unused
+		// Casting Spd. (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_ATTACK_SPEED));
 		
-		// [122] Received Critical Damage from basic attacks
+		// Speed (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_CRITICAL_DAMAGE));
+		buffer.writeInt((int) ((stat.getMul(Stat.RUN_SPEED) - 1) * 10000));
 		
-		// [123] Unused
+		// Speed (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.RUN_SPEED));
 		
-		// [124] Received P. Skill Critical Damage
+		// Basic Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_DAMAGE));
+		buffer.writeInt((int) ((stat.getMul(Stat.CRITICAL_RATE) - 1) * 10000));
 		
-		// [125] Unused
+		// Basic Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.CRITICAL_RATE));
 		
-		// [126] Received M. Skill Critical Damage
+		// P. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.DEFENCE_MAGIC_CRITICAL_DAMAGE));
+		buffer.writeInt((int) ((stat.getMul(Stat.CRITICAL_RATE_SKILL) - 1) * 10000));
 		
-		// [127] Unused
+		// P. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getAdd(Stat.CRITICAL_RATE_SKILL));
 		
-		// ################################## RECOVERY ##############################
-		// [128] HP Recovery Potions' Effect (%)
+		// M. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ADDITIONAL_POTION_HP));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAGIC_CRITICAL_RATE) - 1) * 10000));
 		
-		// [129] HP Recovery Potions' Effect (+)
+		// M. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.ADDITIONAL_POTION_HP));
+		buffer.writeInt((int) stat.getAdd(Stat.MAGIC_CRITICAL_RATE));
 		
-		// [130] MP Recovery Potions' Effect (%)
+		// Received basic Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.ADDITIONAL_POTION_MP));
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_CRITICAL_RATE, 100) - 100) * 100));
 		
-		// [131] MP Recovery Potions' Effect (+)
+		// Received basic Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.ADDITIONAL_POTION_MP));
+		buffer.writeInt((int) stat.getValue(Stat.DEFENCE_CRITICAL_RATE_ADD));
 		
-		// [132] HP Recovery Rate (%)
+		// Received P. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.REGENERATE_HP_RATE));
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE, 100) - 100) * 100));
 		
-		// [133] HP Recovery Rate (+)
+		// Received P. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.REGENERATE_HP_RATE));
+		buffer.writeInt((int) stat.getValue(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_RATE_ADD));
 		
-		// [134] Unused
+		// Received M. Skill Critical Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE, 100) - 100) * 100));
 		
-		// [135] Unused
+		// Received M. Skill Critical Rate (num.)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) stat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_RATE_ADD));
 		
-		// [136] Unused
+		// Basic Critical Damage (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) ((stat.getValue(Stat.CRITICAL_DAMAGE, 100) - 100) * 100));
 		
-		// [137] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [138] Unused
+		// MP Recovery Rate (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [139] Unused
+		// P. Skill Critical Damage
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.PHYSICAL_SKILL_CRITICAL_DAMAGE, 100) - 100) * 100));
+		
+		// CP Recovery Rate (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [140] Unused
+		// Assist M. Skill Critical Damage.
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.MAGIC_CRITICAL_DAMAGE, 100) - 100) * 100));
+		
+		// M. Skill Cooldown (%)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [141] Unused
+		// Received C. Damage from Basic Attacks
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_CRITICAL_DAMAGE, 100) - 100) * 100));
+		
+		// P. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [142] MP Recovery Rate (%)
+		// Received P. Skill Critical Damage
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.REGENERATE_MP_RATE));
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_PHYSICAL_SKILL_CRITICAL_DAMAGE, 100) - 100) * 100));
 		
-		// [143] MP Recovery Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.REGENERATE_MP_RATE));
-		
-		// [144] Unused
+		// M. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [145] Unused
+		// Received M. Skill Critical Damage
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.DEFENCE_MAGIC_CRITICAL_DAMAGE, 100) - 100) * 100));
+		
+		// TODO: XP
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [146] Unused
+		// HP ReCovery Potions' Effect (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.ADDITIONAL_POTION_HP, 100) - 100) * 100));
+		
+		// HP Recovery Potions' Effect (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ADDITIONAL_POTION_HP));
+		
+		// MP Recovery Potions' Effect (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.ADDITIONAL_POTION_MP, 100) - 100) * 100));
+		
+		// MP Recovery Potions' Effect (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ADDITIONAL_POTION_MP));
+		
+		// HP Recovery Rate (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.REGENERATE_HP_RATE) - 1) * 10000));
+		
+		// HP Recovery Rate (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.REGENERATE_HP_RATE));
+		
+		// TODO: Skill Mastery Rate (+)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [147] Unused
+		// Debuff Resistance (%).
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [148] Unused
+		// Debilitation Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.DEBILITATION) * 100));
+		
+		// Confusion Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.CONFUSION) * 100));
+		
+		// Stupor Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.STUPOR) * 100));
+		
+		// Danger Zone Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.DANGER_ZONE) * 100));
+		
+		// Pull Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.PULL) * 100));
+		
+		// Petrification Atk. Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getAttackTrait(TraitType.PETRIFICATION) * 100));
+		
+		// MP Recovery Rate (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.REGENERATE_MP_RATE) - 1) * 10000));
+		
+		// MP Recovery Rate (num.)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.REGENERATE_MP_RATE));
+		
+		// Debilitation Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DEBILITATION) * 100));
+		
+		// Confusion Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.CONFUSION) * 100));
+		
+		// Stupor Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.STUPOR) * 100));
+		
+		// Danger Zone Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DANGER_ZONE) * 100));
+		
+		// Pull Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.PULL) * 100));
+		
+		// Petrification Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.PETRIFICATION) * 100));
+		
+		// Infection Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.INFECTION) * 100));
+		
+		// Obstruction Resistance (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.OBSTRUCTION) * 100));
+		
+		// CP Recovery Rate (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.REGENERATE_CP_RATE) - 1) * 10000));
+		
+		// CP Recovery Rate (num.) nr. 153
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getAdd(Stat.REGENERATE_CP_RATE));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [149] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [150] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [151] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [152] CP Recovery Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.REGENERATE_CP_RATE));
-		
-		// [153] CP Recovery Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.REGENERATE_CP_RATE));
-		
-		// [154] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [155] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [156] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [157] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [158] Unused
+		// P. Skill Cooldown (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getReuseTypeValue(0) - 1) * 10000));
+		
+		// M. Skill Cooldown (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getReuseTypeValue(1) - 1) * 10000));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [159] Unused
+		// P. Skill MP Consumption Decrease (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMpConsumeTypeValue(0) - 1) * 10000));
+		
+		// M. Skill MP Consumption Decrease (%)
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMpConsumeTypeValue(1) - 1) * 10000));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [160] Unused
+		// P. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [161] Unused
+		// M. Skill MP Consumption Decrease (num.)
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// ################################## ASSIST ##############################
-		// [162] P. Skill Cooldown
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getReuseTypeValue(0) - 1.0) * 10000.0));
-		
-		// [163] M. Skill Cooldown
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getReuseTypeValue(1) - 1.0) * 10000.0));
-		
-		// [164] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [165] P. Skill MP Consumption (%)
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getMpConsumeTypeValue(0) - 1.0) * 10000.0));
-		
-		// [166] M. Skill MP Consumption (%)
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getMpConsumeTypeValue(1) - 1.0) * 10000.0));
-		
-		// [167] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [168] P. Skill MP Consumption (+)
+		// Debuff Resistance Nr. 173
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((1 - stat.getValue(Stat.RESIST_ABNORMAL_DEBUFF, 1)) * 10000));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [169] M. Skill MP Consumption (+)
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [170] Unused
+		// Confusion Attack Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.CONFUSION) - 1) * 100));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [171] Unused
+		// Stupor Attack Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.STUPOR) - 1) * 100));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// ################################## DEBUFFS ##############################
-		// [172] Debuff Resistance
+		// Pull Attack Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(calcInvertedPercentBonus(stat, Stat.RESIST_ABNORMAL_DEBUFF));
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.PULL) - 1) * 100));
 		
-		// [173] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [174] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [175] Confusion Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.SHOCK));
-		
-		// [176] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [177] Stupor Atk. Rate
+		// Obstruction Attack Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.SLEEP, TraitType.CHANGEBODY));
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.OBSTRUCTION) - 1) * 100));
 		
-		// [178] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [179] Pull Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.PULL));
-		
-		// [180] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [181] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [182] Obstruction Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.HOLD, TraitType.PARALYZE));
-		
-		// [183] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [184] Unused
+		// Confusion Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.CONFUSION) * 100));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [185] Unused
+		// Stupor Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.STUPOR) * 100));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [186] Confusion Resistance
+		// Pull Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.SHOCK));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.PULL) * 100));
 		
-		// [187] Unused
-		buffer.writeShort(index++);
-		buffer.writeInt(0);
-		
-		// [188] Stupor Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.SLEEP, TraitType.CHANGEBODY));
-		
-		// [189] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [190] Pull Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.PULL));
-		
-		// [191] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [192] Unused
+		// Obstruction Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.OBSTRUCTION) * 100));
+		
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [193] Obstruction Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.HOLD, TraitType.PARALYZE));
-		
-		// [194] Unused
+		// None
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [195] Unused
+		// Infection Attack Rate
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.INFECTION) - 1) * 100));
+		
+		// Infection Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.INFECTION) * 100));
+		
+		// Weapon P. Atk.
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.WEAPON_BONUS_PHYSICAL_ATTACK, 0));
+		
+		// Weapon M. Atk.
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.WEAPON_BONUS_MAGIC_ATTACK, 0));
+		
+		// Backstab Damage Up
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getPositionTypeValue(Stat.REAR_DAMAGE_RATE, Position.BACK) - 1) * 10000));
+		
+		// Damage to Immobilized Targets
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getValue(Stat.IMMOBILE_DAMAGE_BONUS, 100) - 100) * 100));
+		
+		// Received Damage when Immobilized
+		buffer.writeShort(index++);
+		buffer.writeInt((int) ((stat.getMul(Stat.IMMOBILE_DAMAGE_RESIST) - 1) * 10000));
+		
+		// Armor P. Def.
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ARMOR_BONUS_PHYSICAL_DEFENCE, 0));
+		
+		// Accessory M. Def.
+		buffer.writeShort(index++);
+		buffer.writeInt((int) stat.getValue(Stat.ARMOR_BONUS_MAGICAL_DEFENCE, 0));
+		
+		// Dual Blunt Weapon Resistance Nr. 206
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DUALBLUNT) * 10000));
+		
+		// Crossbow Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.CROSSBOW) * 10000));
+		
+		// Dual Daggers Weapon Resistance
+		buffer.writeShort(index++);
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DUALDAGGER) * 10000));
+		
+		// TODO: Perfection Defense
 		buffer.writeShort(index++);
 		buffer.writeInt(0);
 		
-		// [196] Infection Atk. Rate
+		// Perfection Trigger Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.POISON, TraitType.BLEED));
+		buffer.writeInt((int) stat.getValue(Stat.PERFECTION_RATE, 0));
 		
-		// [197] Infection Resistance
+		// Perfection Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.POISON, TraitType.BLEED));
+		buffer.writeInt((int) stat.getValue(Stat.PERFECTION_RESIST, 0));
 		
-		// ################################## EXTENDED ##############################
-		// [198] Weapon P. Atk.
+		// Perfection Power Nr. 212
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.WEAPON_BONUS_PHYSICAL_ATTACK, 0)));
+		buffer.writeInt((int) stat.getValue(Stat.PERFECTION_POWER, 0));
 		
-		// [199] Weapon M. Atk.
+		// Max Hp (%)
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.WEAPON_BONUS_MAGIC_ATTACK, 0)));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAX_HP) - 1) * 10000));
 		
-		// [200] Backstab damage up
+		// Max Hp (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.REAR_DAMAGE_RATE));
+		buffer.writeInt((int) stat.getAdd(Stat.MAX_HP));
 		
-		// [201] Damage to immobilized targets
+		// Max Mp (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.IMMOBILE_DAMAGE_BONUS));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAX_MP) - 1) * 10000));
 		
-		// [202] Received damage when immobilized
+		// Max Mp (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.IMMOBILE_DAMAGE_RESIST));
+		buffer.writeInt((int) stat.getAdd(Stat.MAX_MP));
 		
-		// [203] Armor P. Def.
+		// Max Cp (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcArmorBonusPDef(stat));
+		buffer.writeInt((int) ((stat.getMul(Stat.MAX_CP) - 1) * 10000));
 		
-		// [204] Accessory M. Def.
+		// Max Cp (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcAccessoryBonusMDef(stat));
+		buffer.writeInt((int) stat.getAdd(Stat.MAX_CP));
 		
-		// [205] Dual Blunt Weapons Resistance
+		// Max HP Limit
 		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.DUALBLUNT));
+		buffer.writeInt((int) stat.getAdd(Stat.HP_LIMIT));
 		
-		// [206] Crossbow Resistance
+		// Vitality Bonus
 		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.CROSSBOW, TraitType.TWOHANDCROSSBOW));
+		buffer.writeInt((int) Math.round(Math.max(stat.getVitalityExpBonus() - (_player.hasPremiumStatus() ? RatesConfig.RATE_VITALITY_EXP_PREMIUM_MULTIPLIER : RatesConfig.RATE_VITALITY_EXP_MULTIPLIER), 0) * 10000)); // Retail shows only what vitality skills add on top of the rate.
 		
-		// [207] Dual Daggers Resistance
+		// XP
 		buffer.writeShort(index++);
-		buffer.writeInt(calcWeaponResistance(stat, TraitType.DUALDAGGER));
+		buffer.writeInt((int) (stat.getValue(Stat.BONUS_EXP) * 100));
 		
-		// [208] Perfection Defense (+)
+		// SP
 		buffer.writeShort(index++);
-		buffer.writeInt(0);
+		buffer.writeInt((int) (stat.getValue(Stat.BONUS_SP) * 100));
 		
-		// [209] Perfection trigger rate (+)
+		// Adena Drop Rate
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.PERFECTION_RATE, 100) - 100));
+		buffer.writeInt((int) ((stat.getMul(Stat.BONUS_DROP_ADENA) - 1) * 10000));
 		
-		// [210] Perfection Resistance (+)
+		// Adena Drop Rate with Vitality
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.PERFECTION_RESIST, 100) - 100));
+		buffer.writeInt((int) ((stat.getMul(Stat.BONUS_DROP_ADENA) - 1) * 10000));
 		
-		// [211] Perfection power (+)
+		// Received Healing
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.PERFECTION_POWER, 100) - 100));
+		buffer.writeInt((int) ((stat.getValue(Stat.HEAL_EFFECT, 100) - 100) * 100));
 		
-		// [212] Max HP (%)
+		// Healing Power
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAX_HP));
+		buffer.writeInt((int) stat.getValue(Stat.HEAL_EFFECT_ADD, 0));
 		
-		// [213] Max HP (+)
+		// Skill Mastery Rate (%)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcMaxHpFlatBonus(stat));
+		buffer.writeInt((int) ((stat.getMul(Stat.SKILL_MASTERY_RATE) - 1) * 10000));
 		
-		// [214] Max MP (%)
+		// Skill Mastery Rate (num)
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAX_MP));
+		final int skillMastery = (int) stat.getAdd(Stat.SKILL_MASTERY, -1);
+		buffer.writeInt(skillMastery == -1 ? 0 : (int) (BaseStat.values()[skillMastery].calcBonus(_player) * 100));
 		
-		// [215] Max MP (+)
+		// Debilitation Attack Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(calcMaxMpFlatBonus(stat));
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.DEBILITATION) - 1) * 100));
 		
-		// [216] Max CP (%)
+		// Danger Zone Attack Rate
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.MAX_CP));
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.DANGER_ZONE) - 1) * 100));
 		
-		// [217] Max CP (+)
+		// Petrification Attack Rate Nr. 231
 		buffer.writeShort(index++);
-		buffer.writeInt(calcFlatBonus(stat, Stat.MAX_CP));
+		buffer.writeInt((int) ((stat.getAttackTrait(TraitType.PETRIFICATION) - 1) * 100));
 		
-		// [218] Max HP limit
+		// Debilitation Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((PlayerConfig.MAX_HP * stat.getMul(Stat.HP_LIMIT)) + stat.getAdd(Stat.HP_LIMIT)));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DEBILITATION) * 100));
 		
-		// [219] Vitality bonus
+		// Danger Zone Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.VITALITY_EXP_RATE));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.DANGER_ZONE) * 100));
 		
-		// [220] XP
+		// Petrification Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.BONUS_EXP, 0) * 100.0));
+		buffer.writeInt((int) (stat.getDefenceTrait(TraitType.PETRIFICATION) * 100));
 		
-		// [221] SP
+		// P. Debuff Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.BONUS_SP, 0) * 100.0));
+		buffer.writeInt((int) ((stat.getValue(Stat.ABNORMAL_RESIST_PHYSICAL, 100) - 100) * 100));
 		
-		// [222] Adena drop rate
+		// M. Debuff Resistance
 		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.BONUS_DROP_ADENA));
+		buffer.writeInt((int) ((stat.getValue(Stat.ABNORMAL_RESIST_MAGICAL, 100) - 100) * 100));
 		
-		// [223] Adena drop rate with Vitality
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.BONUS_DROP_ADENA));
-		
-		// [224] Received Healing
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.HEAL_EFFECT));
-		
-		// [225] Healing Power
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getValue(Stat.HEAL_EFFECT_ADD, 0)));
-		
-		// [226] Skill Mastery Rate (%)
-		buffer.writeShort(index++);
-		buffer.writeInt(calcPercentBonus(stat, Stat.SKILL_MASTERY_RATE));
-		
-		// [227] Skill Mastery Rate (+)
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round(stat.getAdd(Stat.SKILL_MASTERY_RATE) * 100.0));
-		
-		// [228] Debilitation Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.DERANGEMENT, TraitType.DISARM));
-		
-		// [229] Danger Zone Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.ZONE));
-		
-		// [230] Petrification Atk. Rate
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitAttackBonus(stat, TraitType.TURN_STONE));
-		
-		// [231] Debilitation Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.DERANGEMENT, TraitType.DISARM));
-		
-		// [232] Danger Zone Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.ZONE));
-		
-		// [233] Petrification Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt(calcTraitDefenceBonus(stat, TraitType.TURN_STONE));
-		
-		// [234] P. Debuff Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getValue(Stat.ABNORMAL_RESIST_PHYSICAL, 100) - 100.0) * 100.0));
-		
-		// [235] M. Debuff Resistance
-		buffer.writeShort(index++);
-		buffer.writeInt((int) Math.round((stat.getValue(Stat.ABNORMAL_RESIST_MAGICAL, 100) - 100.0) * 100.0));
-		
-		// [236] Accuracy Bonus (+)
+		// Accuracy Bonus
 		buffer.writeShort(index++);
 		buffer.writeInt((int) Math.round(stat.getValue(Stat.ACCURACY_BONUS)));
-	}
-	
-	private int calcPercentBonus(PlayerStat stat, Stat statType)
-	{
-		return (int) Math.round((stat.getMul(statType) - 1.0) * 10000.0);
-	}
-	
-	private int calcInvertedPercentBonus(PlayerStat stat, Stat statType)
-	{
-		return (int) Math.round((1.0 - stat.getMul(statType)) * 10000.0);
-	}
-	
-	private int calcFlatBonus(PlayerStat stat, Stat statType)
-	{
-		return (int) Math.round(stat.getAdd(statType) + stat.getMoveTypeValue(statType, _player.getMoveType()));
-	}
-	
-	private int calcMaxHpFlatBonus(PlayerStat stat)
-	{
-		double bonus = stat.getAdd(Stat.MAX_HP) + stat.getMoveTypeValue(Stat.MAX_HP, _player.getMoveType());
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				bonus += item.getTemplate().getStats(Stat.MAX_HP, 0);
-				if (item.isArmor() && item.isEnchanted())
-				{
-					final BodyPart bodyPart = item.getTemplate().getBodyPart();
-					if ((bodyPart != BodyPart.NECK) && (bodyPart != BodyPart.LR_EAR) && (bodyPart != BodyPart.LR_FINGER))
-					{
-						bonus += EnchantItemHPBonusData.getInstance().getHPBonus(item);
-					}
-				}
-			}
-		}
-		return (int) Math.round(bonus);
-	}
-	
-	private int calcMaxMpFlatBonus(PlayerStat stat)
-	{
-		double bonus = stat.getAdd(Stat.MAX_MP) + stat.getMoveTypeValue(Stat.MAX_MP, _player.getMoveType());
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				bonus += item.getTemplate().getStats(Stat.MAX_MP, 0);
-			}
-		}
-		return (int) Math.round(bonus);
-	}
-	
-	private int calcWeaponResistance(PlayerStat stat, TraitType... traits)
-	{
-		float best = 0.0f;
-		for (TraitType trait : traits)
-		{
-			if (stat.isInvulnerableTrait(trait))
-			{
-				return 10000;
-			}
-			if (stat.hasDefenceTrait(trait))
-			{
-				final float val = stat.getDefenceTrait(trait);
-				if (Math.abs(val) > Math.abs(best))
-				{
-					best = val;
-				}
-			}
-		}
-		return Math.round(best * 10000.0f);
-	}
-	
-	private int calcTraitAttackBonus(PlayerStat stat, TraitType... traits)
-	{
-		float best = 0.0f;
-		for (TraitType trait : traits)
-		{
-			if (stat.hasAttackTrait(trait))
-			{
-				final float val = stat.getAttackTrait(trait) - 1.0f;
-				if (Math.abs(val) > Math.abs(best))
-				{
-					best = val;
-				}
-			}
-		}
-		return Math.round(best * 100.0f);
-	}
-	
-	private int calcTraitDefenceBonus(PlayerStat stat, TraitType... traits)
-	{
-		float best = 0.0f;
-		for (TraitType trait : traits)
-		{
-			if (stat.isInvulnerableTrait(trait))
-			{
-				return 100;
-			}
-			if (stat.hasDefenceTrait(trait))
-			{
-				final float val = stat.getDefenceTrait(trait);
-				if (Math.abs(val) > Math.abs(best))
-				{
-					best = val;
-				}
-			}
-		}
-		return Math.round(best * 100.0f);
-	}
-	
-	private int calcArmorBonusPDef(PlayerStat stat)
-	{
-		final Map<ArmorPhysicalDefenceType, Integer> map = stat.getPhysicalDefenceTypes();
-		if (!map.isEmpty())
-		{
-			int sum = 0;
-			int count = 0;
-			for (ArmorPhysicalDefenceType type : ARMOR_DEFENCE_SLOTS)
-			{
-				final Integer val = map.get(type);
-				if (val != null)
-				{
-					sum += val.intValue();
-					count++;
-				}
-			}
-			if (count > 0)
-			{
-				return Math.round((float) sum / count);
-			}
-		}
-		return (int) Math.round(stat.getValue(Stat.ARMOR_BONUS_PHYSICAL_DEFENCE, 0) / 5.0);
-	}
-	
-	private int calcAccessoryBonusMDef(PlayerStat stat)
-	{
-		final Map<ArmorMagicalDefenceType, Integer> map = stat.getMagicalDefenceTypes();
-		if (!map.isEmpty())
-		{
-			int sum = 0;
-			int count = 0;
-			for (ArmorMagicalDefenceType type : ACCESSORY_DEFENCE_SLOTS)
-			{
-				final Integer val = map.get(type);
-				if (val != null)
-				{
-					sum += val.intValue();
-					count++;
-				}
-			}
-			if (count > 0)
-			{
-				return Math.round((float) sum / count);
-			}
-		}
-		return (int) Math.round(stat.getValue(Stat.ARMOR_BONUS_MAGICAL_DEFENCE, 0) / 5.0);
-	}
-	private int calcFlatPAtk(PlayerStat stat)
-	{
-		double bonus = STAT_FN.calcWeaponBaseValue(_player, Stat.PHYSICAL_ATTACK);
-		final Item weapon = _player.getActiveWeaponInstance();
-		if (weapon != null)
-		{
-			bonus += stat.getWeaponBonusPAtk();
-			bonus *= stat.getMul(Stat.WEAPON_BONUS_PHYSICAL_ATTACK_MULTIPIER, 1);
-		}
-		bonus += STAT_FN.calcEnchantedItemBonus(_player, Stat.PHYSICAL_ATTACK);
-		bonus += STAT_FN.calcEnchantBodyPart(_player, BodyPart.CHEST, BodyPart.FULL_ARMOR);
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				if (item != weapon)
-				{
-					bonus += item.getTemplate().getStats(Stat.PHYSICAL_ATTACK, 0);
-				}
-			}
-		}
-		bonus += stat.getAdd(Stat.PHYSICAL_ATTACK) + stat.getMoveTypeValue(Stat.PHYSICAL_ATTACK, _player.getMoveType());
-		return (int) Math.round(bonus);
-	}
-	
-	private int calcFlatMAtk(PlayerStat stat)
-	{
-		double bonus = STAT_FN.calcWeaponBaseValue(_player, Stat.MAGIC_ATTACK);
-		final Item weapon = _player.getActiveWeaponInstance();
-		if (weapon != null)
-		{
-			bonus += stat.getWeaponBonusMAtk();
-			bonus *= stat.getMul(Stat.WEAPON_BONUS_MAGIC_ATTACK_MULTIPIER, 1);
-		}
-		bonus += STAT_FN.calcEnchantedItemBonus(_player, Stat.MAGIC_ATTACK);
-		bonus += STAT_FN.calcEnchantBodyPart(_player, BodyPart.CHEST, BodyPart.FULL_ARMOR);
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				if (item != weapon)
-				{
-					bonus += item.getTemplate().getStats(Stat.MAGIC_ATTACK, 0);
-				}
-			}
-		}
-		bonus += stat.getAdd(Stat.MAGIC_ATTACK) + stat.getMoveTypeValue(Stat.MAGIC_ATTACK, _player.getMoveType());
-		return (int) Math.round(bonus);
-	}
-	
-	private int calcFlatPDef(PlayerStat stat)
-	{
-		double bonus = _player.getTemplate().getBaseValue(Stat.PHYSICAL_DEFENCE, 0);
-		bonus += STAT_FN.calcEnchantedItemBonus(_player, Stat.PHYSICAL_DEFENCE);
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				bonus += item.getTemplate().getStats(Stat.PHYSICAL_DEFENCE, 0);
-			}
-			final double armorPhysicalDefence = stat.getValue(Stat.ARMOR_BONUS_PHYSICAL_DEFENCE, 0) / 5;
-			final Transform transform = _player.getTransformation();
-			for (int slot : DEFENCE_SLOTS)
-			{
-				if (!inv.isPaperdollSlotEmpty(slot) || ((slot == Inventory.PAPERDOLL_LEGS) && !inv.isPaperdollSlotEmpty(Inventory.PAPERDOLL_CHEST) && (inv.getPaperdollItem(Inventory.PAPERDOLL_CHEST).getTemplate().getBodyPart() == BodyPart.FULL_ARMOR)))
-				{
-					bonus -= transform == null ? _player.getTemplate().getBaseDefBySlot(slot) : transform.getBaseDefBySlot(_player, slot);
-					if (armorPhysicalDefence > 0)
-					{
-						bonus += armorPhysicalDefence;
-					}
-				}
-			}
-		}
-		bonus += stat.getAdd(Stat.PHYSICAL_DEFENCE) + stat.getMoveTypeValue(Stat.PHYSICAL_DEFENCE, _player.getMoveType());
-		return (int) Math.round(bonus);
-	}
-	
-	private int calcFlatMDef(PlayerStat stat)
-	{
-		double bonus = _player.getTemplate().getBaseValue(Stat.MAGICAL_DEFENCE, 0);
-		bonus += STAT_FN.calcEnchantedItemBonus(_player, Stat.MAGICAL_DEFENCE);
-		final Inventory inv = _player.getInventory();
-		if (inv != null)
-		{
-			for (Item item : inv.getPaperdollItems())
-			{
-				bonus += item.getTemplate().getStats(Stat.MAGICAL_DEFENCE, 0);
-			}
-			final double accessoryMagicalDefence = stat.getValue(Stat.ARMOR_BONUS_MAGICAL_DEFENCE, 0) / 5;
-			final Transform transform = _player.getTransformation();
-			for (int slot : ACCESSORY_SLOTS)
-			{
-				if (!inv.isPaperdollSlotEmpty(slot))
-				{
-					bonus -= transform == null ? _player.getTemplate().getBaseDefBySlot(slot) : transform.getBaseDefBySlot(_player, slot);
-					if (accessoryMagicalDefence > 0)
-					{
-						bonus += accessoryMagicalDefence;
-					}
-				}
-			}
-		}
-		bonus += stat.getAdd(Stat.MAGICAL_DEFENCE) + stat.getMoveTypeValue(Stat.MAGICAL_DEFENCE, _player.getMoveType());
-		return (int) Math.round(bonus);
 	}
 }

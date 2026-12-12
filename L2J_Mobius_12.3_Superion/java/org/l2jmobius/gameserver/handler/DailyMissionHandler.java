@@ -24,27 +24,53 @@ import org.l2jmobius.gameserver.entity.actor.holders.player.DailyMissionDataHold
 import org.l2jmobius.gameserver.scripting.ScriptEngine;
 
 /**
+ * This class manages the logic for daily missions within the game.<br>
+ * It handles tracking progress and updating {@code DailyMissionDataHolder} records.
  * @author Sdw
  */
 public class DailyMissionHandler
 {
 	private final Map<String, Function<DailyMissionDataHolder, AbstractDailyMissionHandler>> _handlerFactories = new HashMap<>();
 	
+	/**
+	 * Registers a new mission handler factory with a specific name.<br>
+	 * This allows the system to create handlers dynamically based on their unique keys.
+	 * @param name The unique identifier for the handler.
+	 * @param handlerFactory A function that creates an {@code AbstractDailyMissionHandler} from {@code DailyMissionDataHolder}.
+	 */
 	public void registerHandler(String name, Function<DailyMissionDataHolder, AbstractDailyMissionHandler> handlerFactory)
 	{
 		_handlerFactories.put(name, handlerFactory);
 	}
 	
+	/**
+	 * Retrieves a factory function for a specific daily mission.<br>
+	 * This method looks up the handler based on the provided name.<br>
+	 * It returns {@code null} if no handler is registered for that name.
+	 * @param name The unique identifier of the daily mission.
+	 * @return A {@code Function} that creates an {@code AbstractDailyMissionHandler}, or {@code null}.
+	 */
 	public Function<DailyMissionDataHolder, AbstractDailyMissionHandler> getHandler(String name)
 	{
 		return _handlerFactories.get(name);
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count includes all entries in the internal map.
+	 * @return The number of active handlers.
+	 */
 	public int size()
 	{
 		return _handlerFactories.size();
 	}
 	
+	/**
+	 * Runs the daily mission reward script.<br>
+	 * This method calls {@code ScriptEngine.getInstance().executeScript()}.<br>
+	 * It uses the {@code ONE_DAY_REWARD_MASTER_HANDLER} constant.<br>
+	 * If an error occurs, it throws a new {@code Error}.
+	 */
 	public void executeScript()
 	{
 		try
@@ -57,6 +83,11 @@ public class DailyMissionHandler
 		}
 	}
 	
+	/**
+	 * Provides access to the singleton instance of {@code DailyMissionHandler}.<br>
+	 * Use this method to get the global handler for daily missions.
+	 * @return The single instance of {@code DailyMissionHandler}.
+	 */
 	public static DailyMissionHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

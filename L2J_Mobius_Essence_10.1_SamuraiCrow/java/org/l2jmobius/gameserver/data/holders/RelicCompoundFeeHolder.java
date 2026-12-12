@@ -24,18 +24,32 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
+ * This class holds the data for a relic compound fee.<br>
+ * It extends {@code ItemHolder} to manage specific properties related to relic crafting costs.
  * @author Brado
  */
 public class RelicCompoundFeeHolder extends ItemHolder
 {
 	private final RelicGrade _grade;
 	
+	/**
+	 * Creates a new instance of {@code RelicCompoundFeeHolder}.<br>
+	 * This constructor initializes the item data and its specific relic grade.
+	 * @param grade The {@code RelicGrade} assigned to this fee.
+	 * @param id The unique identifier for the item.
+	 * @param count The quantity of the item.
+	 */
 	public RelicCompoundFeeHolder(RelicGrade grade, int id, long count)
 	{
 		super(id, count);
 		_grade = grade;
 	}
 	
+	/**
+	 * Retrieves the {@code RelicGrade} associated with this fee holder.<br>
+	 * This value determines the specific grade of the relic.
+	 * @return The {@code RelicGrade} of the item.
+	 */
 	public RelicGrade getFeeGrade()
 	{
 		return _grade;

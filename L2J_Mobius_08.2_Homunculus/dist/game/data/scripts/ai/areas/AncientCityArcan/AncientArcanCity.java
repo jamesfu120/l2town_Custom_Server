@@ -40,7 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 
 /**
- * Ancient Arcan City AI.
+ * Handles the artificial intelligence and scripted behaviors for the Ancient Arcan City area.<br>
+ * This {@code ClassName} manages zone-specific events and NPC interactions within this region.
  * @author St3eT, Mobius
  */
 public class AncientArcanCity extends Script
@@ -62,6 +63,10 @@ public class AncientArcanCity extends Script
 	private static final int CHANGE_STATE_TIME = 1800000; // 30min
 	private static boolean _isCeremonyRunning = false;
 	
+	/**
+	 * Private constructor for the {@code AncientArcanCity} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private AncientArcanCity()
 	{
 		addEnterZoneId(TELEPORT_ZONE.getId());
@@ -69,12 +74,19 @@ public class AncientArcanCity extends Script
 		{
 			addSpawnId(CEREMONIAL_CAT);
 			addEnterZoneId(BROADCAST_ZONE.getId());
-			startQuestTimer("CHANGE_STATE", CHANGE_STATE_TIME, null, null, true);
+			startScriptTimer("CHANGE_STATE", CHANGE_STATE_TIME, true);
 		}
 	}
 	
+	/**
+	 * Handles specific events for the Ancient Arcan City script.<br>
+	 * This method manages state changes and social actions for NPCs and players.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("CHANGE_STATE"))
 		{
@@ -96,7 +108,7 @@ public class AncientArcanCity extends Script
 			}
 			else
 			{
-				cancelQuestTimers("SOCIAL_ACTION");
+				cancelScriptTimers("SOCIAL_ACTION");
 				CEREMONY_SPAWNS.despawnAll();
 				CEREMONIAL_CATS.clear();
 			}
@@ -108,10 +120,15 @@ public class AncientArcanCity extends Script
 				cat.broadcastSocialAction(2);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a {@code Player} and triggers relevant events.<br>
+	 * It manages teleportation, quest notifications, and movie playback based on the zone.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -135,14 +152,26 @@ public class AncientArcanCity extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the area.<br>
+	 * It adds the {@code npc} to a specific group.<br>
+	 * It disables random animations for the entity.<br>
+	 * It starts a quest timer for social actions.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		CEREMONIAL_CATS.add(npc);
 		npc.setRandomAnimation(false);
-		startQuestTimer("SOCIAL_ACTION", 4500, null, null, true);
+		startScriptTimer("SOCIAL_ACTION", 4500, true);
 	}
 	
+	/**
+	 * This is the entry point for the {@code AncientArcanCity} class.<br>
+	 * It initializes a new instance of the {@code AncientArcanCity} object.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AncientArcanCity();

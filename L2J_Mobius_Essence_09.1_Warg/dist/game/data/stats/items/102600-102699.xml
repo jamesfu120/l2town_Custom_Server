@@ -586,6 +586,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="40521" level="5" /> <!-- Kill Effect - Leaf Fall -->
+		</skills>
 	</item>
 	<item id="102644" name="Package: Fallen Maple Leaf (Time-limited)" type="EtcItem">
 		<!-- Double-click to obtain Fallen Maple Leaf <font color=ff6666>(unexchangeable)</font>. <font color=ff6666>Note!</font> The package can be traded, but its contents are <font color=ff6666>unexchangeable</font>. -->
@@ -1022,6 +1025,15 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="50568" level="10" type="ON_ENCHANT" type_value="4" /> <!-- +4 Blessed Piercing Mask -->
+			<skill id="50568" level="12" type="ON_ENCHANT" type_value="5" /> <!-- +5 Blessed Piercing Mask -->
+			<skill id="50568" level="14" type="ON_ENCHANT" type_value="6" /> <!-- +6 Blessed Piercing Mask -->
+			<skill id="50568" level="16" type="ON_ENCHANT" type_value="7" /> <!-- +7 Blessed Piercing Mask -->
+			<skill id="50568" level="18" type="ON_ENCHANT" type_value="8" /> <!-- +8 Blessed Piercing Mask -->
+			<skill id="50568" level="20" type="ON_ENCHANT" type_value="9" /> <!-- +9 Blessed Piercing Mask -->
+			<skill id="50568" level="22" type="ON_ENCHANT" type_value="10" /> <!-- +10 Blessed Piercing Mask -->
+		</skills>
 	</item>
 	<item id="102673" name="Blessed Phantom Mask" additionalName="Sealed" type="Armor">
 		<!-- A mask imbued with the energy of the phantom. Can be enchanted with Scroll: Enchant Ornaments. Max enchant value: +10 Greater Upgrade Stone can be used from +5 to +7. Transcendent Upgrade Stone can be used from +8 and higher. <font color=eeaa22>Equipped in the right head accessory slot.</font> -->

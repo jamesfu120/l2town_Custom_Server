@@ -60,24 +60,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class loads and manage the characters and pledges skills trees.<br>
- * Here can be found the following skill trees:<br>
- * <ul>
- * <li>Class skill trees: player skill trees for each class.</li>
- * <li>Transfer skill trees: player skill trees for each healer class.</li>
- * <li>Collect skill tree: player skill tree for Gracia related skills.</li>
- * <li>Fishing skill tree: player skill tree for fishing related skills.</li>
- * <li>Transform skill tree: player skill tree for transformation related skills.</li>
- * <li>Sub-Class skill tree: player skill tree for sub-class related skills.</li>
- * <li>Noble skill tree: player skill tree for noblesse related skills.</li>
- * <li>Hero skill tree: player skill tree for heroes related skills.</li>
- * <li>GM skill tree: player skill tree for Game Master related skills.</li>
- * <li>Common skill tree: custom skill tree for players, skills in this skill tree will be available for all players.</li>
- * <li>Pledge skill tree: clan skill tree for main clan.</li>
- * <li>Sub-Pledge skill tree: clan skill tree for sub-clans.</li>
- * </ul>
- * For easy customization of player class skill trees, the parent Id of each class is taken from the XML data, this means you can use a different class parent Id than in the normal game play, for example all 3rd class dagger users will have Treasure Hunter skills as 1st and 2nd class skills.<br>
- * For XML schema please refer to skillTrees.xsd in datapack in xsd folder and for parameters documentation refer to documentation.txt in skillTrees folder.<br>
+ * This class loads and manages the skill trees for characters and pledges from XML data.<br>
+ * It handles various categories including class-specific, common, and clan-related skills.<br>
+ * The {@code SkillTreeData} class allows for custom progression paths by defining parent IDs within the configuration.
  * @author Zoey76, Mobius
  */
 public class SkillTreeData implements IXmlReader
@@ -124,13 +109,19 @@ public class SkillTreeData implements IXmlReader
 	private boolean _loading = true;
 	
 	/**
-	 * Instantiates a new skill trees data.
+	 * Initializes a new instance of the {@code SkillTreeData} class.<br>
+	 * This constructor automatically calls the {@code load()} method to populate data.
 	 */
 	protected SkillTreeData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the skill tree data from the configuration files.<br>
+	 * This method clears all existing caches and parses the datapack directory.<br>
+	 * It also generates the complete class skill trees and check arrays.
+	 */
 	@Override
 	public void load()
 	{
@@ -188,7 +179,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Parse a skill tree file and store it into the correct skill tree.
+	 * Parses the skill tree data from an XML document.<br>
+	 * This method reads the {@code Document} and populates various internal skill maps.<br>
+	 * It identifies different types of trees such as class, race, and transfer skills.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
 	 */
 	@Override
 	public void parseDocument(Document document, File file)
@@ -213,8 +208,9 @@ public class SkillTreeData implements IXmlReader
 						final Map<Long, SkillLearn> transferSkillTree = new HashMap<>();
 						final Map<Long, SkillLearn> raceSkillTree = new HashMap<>();
 						final Map<Long, SkillLearn> revelationSkillTree = new HashMap<>();
-						type = d.getAttributes().getNamedItem("type").getNodeValue();
-						attr = d.getAttributes().getNamedItem("classId");
+						final NamedNodeMap dAttrs = d.getAttributes();
+						type = dAttrs.getNamedItem("type").getNodeValue();
+						attr = dAttrs.getNamedItem("classId");
 						if (attr != null)
 						{
 							cId = Integer.parseInt(attr.getNodeValue());
@@ -225,19 +221,19 @@ public class SkillTreeData implements IXmlReader
 							cId = -1;
 						}
 						
-						attr = d.getAttributes().getNamedItem("race");
+						attr = dAttrs.getNamedItem("race");
 						if (attr != null)
 						{
 							race = parseEnum(attr, Race.class);
 						}
 						
-						attr = d.getAttributes().getNamedItem("subType");
+						attr = dAttrs.getNamedItem("subType");
 						if (attr != null)
 						{
 							subType = parseEnum(attr, SubclassType.class);
 						}
 						
-						attr = d.getAttributes().getNamedItem("parentClassId");
+						attr = dAttrs.getNamedItem("parentClassId");
 						if (attr != null)
 						{
 							parentClassId = Integer.parseInt(attr.getNodeValue());
@@ -461,11 +457,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Method to get the complete skill tree for a given class id.<br>
-	 * Include all skills common to all classes.<br>
-	 * Includes all parent skill trees.
-	 * @param playerClass the class skill tree Id
-	 * @return the complete Class Skill Tree including skill trees from parent class for a given {@code playerClass}
+	 * Retrieves the full skill tree for a specific player class.<br>
+	 * This method returns all skills associated with the provided {@code PlayerClass}.<br>
+	 * If no data exists for the class, it returns an empty map.
+	 * @param playerClass The {@code PlayerClass} to look up.
+	 * @return A {@code Map} where keys are skill IDs and values are {@code SkillLearn} objects.
 	 */
 	public Map<Long, SkillLearn> getCompleteClassSkillTree(PlayerClass playerClass)
 	{
@@ -473,10 +469,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the transfer skill tree.<br>
-	 * If new classes are implemented over 3rd class, we use a recursive call.
-	 * @param playerClass the transfer skill tree Id
-	 * @return the complete Transfer Skill Tree for a given {@code playerClass}
+	 * Retrieves the skill tree associated with a specific player class.<br>
+	 * This method returns the transfer skills for the provided {@code PlayerClass}.
+	 * @param playerClass The {@code PlayerClass} to look up.
+	 * @return A {@code Map} containing the skill data, or {@code null} if not found.
 	 */
 	public Map<Long, SkillLearn> getTransferSkillTree(PlayerClass playerClass)
 	{
@@ -484,9 +480,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the race skill tree.
-	 * @param race the race skill tree Id
-	 * @return the complete race Skill Tree for a given {@code Race}
+	 * Retrieves the skill tree associated with a specific race.<br>
+	 * This method returns all skills that belong to the provided {@code Race}.<br>
+	 * If no skills are found for the race, it returns an empty collection.
+	 * @param race The {@code Race} type to look up in the skill tree.
+	 * @return A {@code Collection} of {@code SkillLearn} objects for the given race.
 	 */
 	public Collection<SkillLearn> getRaceSkillTree(Race race)
 	{
@@ -494,8 +492,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the common skill tree.
-	 * @return the complete Common Skill Tree
+	 * Retrieves the skill tree for common skills.<br>
+	 * This map contains all skills shared across different classes.
+	 * @return a {@code Map} where the key is the skill ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getCommonSkillTree()
 	{
@@ -503,8 +502,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the collect skill tree.
-	 * @return the complete Collect Skill Tree
+	 * Retrieves the collection skill tree data.<br>
+	 * This method returns all skills associated with the collection category.
+	 * @return A {@code Map} where the key is a {@code Long} ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getCollectSkillTree()
 	{
@@ -512,8 +512,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fishing skill tree.
-	 * @return the complete Fishing Skill Tree
+	 * Retrieves the skill tree for fishing.<br>
+	 * This method returns a map of all skills associated with the fishing category.
+	 * @return A {@code Map} where the key is the skill ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getFishingSkillTree()
 	{
@@ -521,8 +522,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the pledge skill tree.
-	 * @return the complete Clan Skill Tree
+	 * Retrieves the skill tree associated with the Pledge system.<br>
+	 * The skills are mapped by their unique identifier.
+	 * @return a {@code Map} containing the pledge skills and their learn data.
 	 */
 	public Map<Long, SkillLearn> getPledgeSkillTree()
 	{
@@ -530,8 +532,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the sub class skill tree.
-	 * @return the complete Sub-Class Skill Tree
+	 * Retrieves the skill tree associated with subclasses.<br>
+	 * This method returns a map of all subclass skills.
+	 * @return A {@code Map} where the key is the skill ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getSubClassSkillTree()
 	{
@@ -539,8 +542,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the sub pledge skill tree.
-	 * @return the complete Sub-Pledge Skill Tree
+	 * Retrieves the skill tree for sub-pledge classes.<br>
+	 * This method returns a map of skills associated with specific sub-pledges.
+	 * @return A {@code Map} where the key is a {@code Long} ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getSubPledgeSkillTree()
 	{
@@ -548,8 +552,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the transform skill tree.
-	 * @return the complete Transform Skill Tree
+	 * Retrieves the skill tree associated with transformations.<br>
+	 * This method returns a map of skills for transformation types.
+	 * @return A {@code Map} where the key is a {@code Long} ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getTransformSkillTree()
 	{
@@ -557,8 +562,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the ability skill tree.
-	 * @return the complete Ability Skill Tree
+	 * Retrieves the skill tree associated with abilities.<br>
+	 * This method returns a map of all ability skills.
+	 * @return A {@code Map} where the key is a {@code Long} ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getAbilitySkillTree()
 	{
@@ -566,8 +572,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the ability skill tree.
-	 * @return the complete Ability Skill Tree
+	 * Retrieves the skill tree for alchemy.<br>
+	 * This method returns a map of all skills associated with the alchemy category.
+	 * @return A {@code Map} where the key is the skill ID and the value is a {@code SkillLearn} object.
 	 */
 	public Map<Long, SkillLearn> getAlchemySkillTree()
 	{
@@ -575,8 +582,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the noble skill tree.
-	 * @return the complete Noble Skill Tree
+	 * Retrieves the list of skills belonging to the noble skill tree.<br>
+	 * This method iterates through all noble skill entries and fetches their data.
+	 * @return a {@code List} of {@code Skill} objects.
 	 */
 	public List<Skill> getNobleSkillTree()
 	{
@@ -590,8 +598,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the noble skill tree.
-	 * @return the complete Noble Skill Tree
+	 * Retrieves a list of noble skills that are automatically acquired.<br>
+	 * This method filters the {@code _nobleSkillTree} for entries where {@code isAutoGet()} is true.<br>
+	 * It returns the corresponding {@code Skill} objects from the {@code SkillData} instance.
+	 * @return A {@code List} of {@code Skill} objects that are automatically granted to nobles.
 	 */
 	public List<Skill> getNobleSkillAutoGetTree()
 	{
@@ -608,8 +618,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the hero skill tree.
-	 * @return the complete Hero Skill Tree
+	 * Retrieves the list of skills for the hero skill tree.<br>
+	 * This method iterates through all learned skills in the hero tree.<br>
+	 * It returns a list of {@code Skill} objects based on their IDs and levels.
+	 * @return A {@code List} of {@code Skill} objects belonging to the hero tree.
 	 */
 	public List<Skill> getHeroSkillTree()
 	{
@@ -623,8 +635,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the Game Master skill tree.
-	 * @return the complete Game Master Skill Tree
+	 * Retrieves the list of skills for the Game Master skill tree.<br>
+	 * This method iterates through all {@code SkillLearn} entries in the internal map.<br>
+	 * It fetches each corresponding {@code Skill} object using its ID and level.
+	 * @return A {@code List} containing all {@code Skill} objects in the GMSkillTree.
 	 */
 	public List<Skill> getGMSkillTree()
 	{
@@ -638,8 +652,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the Game Master Aura skill tree.
-	 * @return the complete Game Master Aura Skill Tree
+	 * Retrieves the list of skills for the Game Master Aura tree.<br>
+	 * This method iterates through all defined {@code SkillLearn} entries in the aura tree.<br>
+	 * It returns a list of {@code Skill} objects based on their IDs and levels.
+	 * @return A {@code List} containing all {@code Skill} objects for the Game Master Aura.
 	 */
 	public List<Skill> getGMAuraSkillTree()
 	{
@@ -653,21 +669,26 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * @param player
-	 * @param playerClass
-	 * @return {@code true} if player is able to learn new skills on his current level, {@code false} otherwise.
+	 * Checks if the {@code Player} can learn any new skills for their {@code PlayerClass}.<br>
+	 * It evaluates all available skills in the class tree.<br>
+	 * It ignores skills that are auto-obtained, learned by followers, or above the player's level.<br>
+	 * It returns {@code true} if at least one skill is ready to be learned.
+	 * @param player The {@code Player} object to check.
+	 * @param playerClass The {@code PlayerClass} of the character.
+	 * @return {@code true} if a new skill is available, otherwise {@code false}.
 	 */
 	public boolean hasAvailableSkills(Player player, PlayerClass playerClass)
 	{
 		final Map<Long, SkillLearn> skills = getCompleteClassSkillTree(playerClass);
 		for (SkillLearn skill : skills.values())
 		{
-			if ((skill.getSkillId() == CommonSkill.DIVINE_INSPIRATION.getId()) || skill.isAutoGet() || skill.isLearnedByFS() || (skill.getGetLevel() > player.getLevel()))
+			final int skillId = skill.getSkillId();
+			if ((skillId == CommonSkill.DIVINE_INSPIRATION.getId()) || skill.isAutoGet() || skill.isLearnedByFS() || (skill.getGetLevel() > player.getLevel()))
 			{
 				continue;
 			}
 			
-			final Skill oldSkill = player.getKnownSkill(skill.getSkillId());
+			final Skill oldSkill = player.getKnownSkill(skillId);
 			if ((oldSkill != null) && (oldSkill.getLevel() == (skill.getSkillLevel() - 1)))
 			{
 				return true;
@@ -682,12 +703,13 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available skills.
-	 * @param player the learning skill player
-	 * @param playerClass the learning skill class Id
-	 * @param includeByFs if {@code true} skills from Forgotten Scroll will be included
-	 * @param includeAutoGet if {@code true} Auto-Get skills will be included
-	 * @return all available skills for a given {@code player}, {@code playerClass}, {@code includeByFs} and {@code includeAutoGet}
+	 * Retrieves the list of skills available to a specific player.<br>
+	 * This method filters skills based on the player's class and other criteria.
+	 * @param player The {@code Player} object representing the current user.
+	 * @param playerClass The {@code PlayerClass} of the character.
+	 * @param includeByFs Whether to include skills granted by faction status.
+	 * @param includeAutoGet Whether to include skills that are automatically acquired.
+	 * @return A {@code Collection} of {@code SkillLearn} objects available to the player.
 	 */
 	public Collection<SkillLearn> getAvailableSkills(Player player, PlayerClass playerClass, boolean includeByFs, boolean includeAutoGet)
 	{
@@ -695,14 +717,15 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available skills.
-	 * @param player the learning skill player
-	 * @param playerClass the learning skill class Id
-	 * @param includeByFs if {@code true} skills from Forgotten Scroll will be included
-	 * @param includeAutoGet if {@code true} Auto-Get skills will be included
-	 * @param includeRequiredItems if {@code true} skills that have required items will be added
-	 * @param existingSkills the complete Map of currently known skills.
-	 * @return all available skills for a given {@code player}, {@code playerClass}, {@code includeByFs} and {@code includeAutoGet}
+	 * Retrieves a collection of skills that the player is currently able to learn.<br>
+	 * This method filters the class skill tree based on various requirements and flags.
+	 * @param player The {@code Player} object representing the current user.
+	 * @param playerClass The {@code PlayerClass} of the character.
+	 * @param includeByFs Whether to include skills learned via Forgotten Scrolls.
+	 * @param includeAutoGet Whether to include skills that are automatically granted.
+	 * @param includeRequiredItems Whether to include skills that require specific items.
+	 * @param existingSkills A map of the {@code Skill} IDs and their current levels for the player.
+	 * @return A {@code Collection} of {@code SkillLearn} objects available for learning.
 	 */
 	private Collection<SkillLearn> getAvailableSkills(Player player, PlayerClass playerClass, boolean includeByFs, boolean includeAutoGet, boolean includeRequiredItems, Map<Integer, Skill> existingSkills)
 	{
@@ -719,7 +742,8 @@ public class SkillTreeData implements IXmlReader
 		for (Entry<Long, SkillLearn> entry : skills.entrySet())
 		{
 			final SkillLearn skill = entry.getValue();
-			if (((skill.getSkillId() == CommonSkill.DIVINE_INSPIRATION.getId()) && (!PlayerConfig.AUTO_LEARN_DIVINE_INSPIRATION && includeAutoGet) && !player.isGM()) || (!includeAutoGet && skill.isAutoGet()) || (!includeByFs && skill.isLearnedByFS()) || isRemoveSkill(playerClass, skill.getSkillId()))
+			final int skillId = skill.getSkillId();
+			if (((skillId == CommonSkill.DIVINE_INSPIRATION.getId()) && (!PlayerConfig.AUTO_LEARN_DIVINE_INSPIRATION && includeAutoGet) && !player.isGM()) || (!includeAutoGet && skill.isAutoGet()) || (!includeByFs && skill.isLearnedByFS()) || isRemoveSkill(playerClass, skillId))
 			{
 				continue;
 			}
@@ -730,33 +754,34 @@ public class SkillTreeData implements IXmlReader
 				continue;
 			}
 			
-			if (isAwaken && !isCurrentClassSkillNoParent(playerClass, entry.getKey()) && !isAwakenSaveSkill(player.getPlayerClass(), skill.getSkillId()))
+			if (isAwaken && !isCurrentClassSkillNoParent(playerClass, entry.getKey()) && !isAwakenSaveSkill(player.getPlayerClass(), skillId))
 			{
 				continue;
 			}
 			
-			if (player.hasReplacedSkill(skill.getSkillId()))
+			if (player.hasReplacedSkill(skillId))
 			{
 				continue;
 			}
 			
 			if (player.getLevel() >= skill.getGetLevel())
 			{
-				if (skill.getSkillLevel() > SkillData.getInstance().getMaxLevel(skill.getSkillId()))
+				final int skillLevel = skill.getSkillLevel();
+				if (skillLevel > SkillData.getInstance().getMaxLevel(skillId))
 				{
-					LOGGER.severe(getClass().getSimpleName() + ": SkillTreesData found learnable skill " + skill.getSkillId() + " with level higher than max skill level!");
+					LOGGER.severe(getClass().getSimpleName() + ": SkillTreesData found learnable skill " + skillId + " with level higher than max skill level!");
 					continue;
 				}
 				
-				final Skill oldSkill = existingSkills.get(skill.getSkillId());
+				final Skill oldSkill = existingSkills.get(skillId);
 				if (oldSkill != null)
 				{
-					if (oldSkill.getLevel() == (skill.getSkillLevel() - 1))
+					if (oldSkill.getLevel() == (skillLevel - 1))
 					{
 						result.add(skill);
 					}
 				}
-				else if (skill.getSkillLevel() == 1)
+				else if (skillLevel == 1)
 				{
 					result.add(skill);
 				}
@@ -766,7 +791,9 @@ public class SkillTreeData implements IXmlReader
 		// Manage skill unlearn for player skills.
 		for (Skill knownSkill : player.getSkillList())
 		{
-			SkillLearn skillLearn = getClassSkill(knownSkill.getId(), knownSkill.getLevel(), playerClass);
+			final int knownId = knownSkill.getId();
+			final int knownLevel = knownSkill.getLevel();
+			SkillLearn skillLearn = getClassSkill(knownId, knownLevel, playerClass);
 			if (skillLearn == null)
 			{
 				continue;
@@ -775,10 +802,10 @@ public class SkillTreeData implements IXmlReader
 			Set<Integer> removeSkills = skillLearn.getRemoveSkills();
 			if (removeSkills.isEmpty())
 			{
-				if (knownSkill.getLevel() > 1)
+				if (knownLevel > 1)
 				{
 					// Check first skill level for removed skills.
-					skillLearn = getClassSkill(knownSkill.getId(), 1, playerClass);
+					skillLearn = getClassSkill(knownId, 1, playerClass);
 					if (skillLearn == null)
 					{
 						continue;
@@ -813,13 +840,15 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Used by auto learn configuration.
-	 * @param player
-	 * @param playerClass
-	 * @param includeByFs if {@code true} forgotten scroll skills present in the skill tree will be added
-	 * @param includeAutoGet if {@code true} auto-get skills present in the skill tree will be added
-	 * @param includeRequiredItems if {@code true} skills that have required items will be added
-	 * @return a list of auto learnable skills for the player.
+	 * Retrieves all skills that a specific player is currently able to learn.<br>
+	 * This method calculates the full list of available skills based on various filters.<br>
+	 * It handles complex dependencies where learning one skill may unlock or remove others.
+	 * @param player The {@code Player} object for whom the skills are being checked.
+	 * @param playerClass The {@code PlayerClass} of the character.
+	 * @param includeByFs Whether to include skills that can be learned via followers.
+	 * @param includeAutoGet Whether to include skills that are automatically granted.
+	 * @param includeRequiredItems Whether to include skills that require specific items.
+	 * @return A {@code Collection} of all available {@code Skill} objects.
 	 */
 	public Collection<Skill> getAllAvailableSkills(Player player, PlayerClass playerClass, boolean includeByFs, boolean includeAutoGet, boolean includeRequiredItems)
 	{
@@ -892,9 +921,10 @@ public class SkillTreeData implements IXmlReader
 					}
 				}
 				
-				if (!removed.contains(skillLearn.getSkillId()))
+				final int currentSkillId = skillLearn.getSkillId();
+				if (!removed.contains(currentSkillId))
 				{
-					final Skill skill = SkillData.getInstance().getSkill(skillLearn.getSkillId(), skillLearn.getSkillLevel());
+					final Skill skill = SkillData.getInstance().getSkill(currentSkillId, skillLearn.getSkillLevel());
 					result.put(skill.getId(), skill);
 				}
 			}
@@ -907,18 +937,21 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available auto get skills.
-	 * @param player the player requesting the Auto-Get skills
-	 * @return all the available Auto-Get skills for a given {@code player}
+	 * Retrieves a list of skills that the player can automatically learn.<br>
+	 * This method checks class, race, and level requirements for auto-get skills.<br>
+	 * It also handles skill removal logic based on current known skills.
+	 * @param player The {@code Player} object to check for available skills.
+	 * @return A {@code List} of {@code SkillLearn} objects that the player can currently acquire.
 	 */
 	public List<SkillLearn> getAvailableAutoGetSkills(Player player)
 	{
 		final List<SkillLearn> result = new ArrayList<>();
-		final Map<Long, SkillLearn> skills = getCompleteClassSkillTree(player.getPlayerClass());
+		final PlayerClass playerClass = player.getPlayerClass();
+		final Map<Long, SkillLearn> skills = getCompleteClassSkillTree(playerClass);
 		if (skills.isEmpty())
 		{
 			// The Skill Tree for this class is undefined, so we return an empty list.
-			LOGGER.warning(getClass().getSimpleName() + ": Skill Tree for this class Id(" + player.getPlayerClass() + ") is not defined!");
+			LOGGER.warning(getClass().getSimpleName() + ": Skill Tree for this class Id(" + playerClass + ") is not defined!");
 			return result;
 		}
 		
@@ -971,7 +1004,7 @@ public class SkillTreeData implements IXmlReader
 			{
 				final int maxLevel = SkillData.getInstance().getMaxLevel(skill.getSkillId());
 				final long hashCode = SkillData.getSkillHashCode(skill.getSkillId(), maxLevel);
-				if (!isAwaken || isCurrentClassSkillNoParent(player.getPlayerClass(), hashCode) || isAwakenSaveSkill(player.getPlayerClass(), skill.getSkillId()))
+				if (!isAwaken || isCurrentClassSkillNoParent(playerClass, hashCode) || isAwakenSaveSkill(playerClass, skill.getSkillId()))
 				{
 					result.add(skill);
 				}
@@ -981,7 +1014,9 @@ public class SkillTreeData implements IXmlReader
 		// Manage skill unlearn for player skills.
 		for (Skill knownSkill : player.getSkillList())
 		{
-			SkillLearn skillLearn = getClassSkill(knownSkill.getId(), knownSkill.getLevel(), player.getPlayerClass());
+			final int knownId = knownSkill.getId();
+			final int knownLevel = knownSkill.getLevel();
+			SkillLearn skillLearn = getClassSkill(knownId, knownLevel, playerClass);
 			if (skillLearn == null)
 			{
 				continue;
@@ -990,10 +1025,10 @@ public class SkillTreeData implements IXmlReader
 			Set<Integer> removeSkills = skillLearn.getRemoveSkills();
 			if (removeSkills.isEmpty())
 			{
-				if (knownSkill.getLevel() > 1)
+				if (knownLevel > 1)
 				{
 					// Check first skill level for removed skills.
-					skillLearn = getClassSkill(knownSkill.getId(), 1, player.getPlayerClass());
+					skillLearn = getClassSkill(knownId, 1, playerClass);
 					if (skillLearn == null)
 					{
 						continue;
@@ -1028,9 +1063,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Dwarvens will get additional dwarven only fishing skills.
-	 * @param player the player
-	 * @return all the available Fishing skills for a given {@code player}
+	 * Retrieves a list of fishing skills that the player is eligible to learn.<br>
+	 * This method filters the global fishing skill tree based on the player's race and current level.<br>
+	 * It also checks if the player meets the requirements for NPC-learned skills.
+	 * @param player The {@code Player} object used to check race, level, and current skills.
+	 * @return A {@code List} of {@code SkillLearn} objects available to the player.
 	 */
 	public List<SkillLearn> getAvailableFishingSkills(Player player)
 	{
@@ -1039,7 +1076,8 @@ public class SkillTreeData implements IXmlReader
 		for (SkillLearn skill : _fishingSkillTree.values())
 		{
 			// If skill is Race specific and the player's race isn't allowed, skip it.
-			if (!skill.getRaces().isEmpty() && !skill.getRaces().contains(playerRace))
+			final Set<Race> skillRaces = skill.getRaces();
+			if (!skillRaces.isEmpty() && !skillRaces.contains(playerRace))
 			{
 				continue;
 			}
@@ -1065,10 +1103,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available revelation skills
-	 * @param player the player requesting the revelation skills
-	 * @param type the player current subclass type
-	 * @return all the available revelation skills for a given {@code player}
+	 * Retrieves the list of revelation skills available for a specific player and subclass.<br>
+	 * This method filters out skills that the {@code Player} already possesses.
+	 * @param player The {@code Player} object to check for existing skills.
+	 * @param type The {@code SubclassType} used to determine which skill tree to query.
+	 * @return A {@code List} of {@code SkillLearn} objects that the player can still learn.
 	 */
 	public List<SkillLearn> getAvailableRevelationSkills(Player player, SubclassType type)
 	{
@@ -1087,10 +1126,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the complete revelation skill list.
-	 * @param player the player requesting the revelation skills
-	 * @param type the player current subclass type
-	 * @return all the available revelation skills for a given {@code player}
+	 * Retrieves all revelation skills for a specific subclass.<br>
+	 * This method returns the list of {@code SkillLearn} objects associated with the provided {@code SubclassType}.<br>
+	 * If no skills are found, it returns an empty collection.
+	 * @param player The {@code Player} object requesting the skills.
+	 * @param type The {@code SubclassType} to filter the revelation skills by.
+	 * @return A {@code Collection} of {@code SkillLearn} objects for the given subclass.
 	 */
 	public Collection<SkillLearn> getAllRevelationSkills(Player player, SubclassType type)
 	{
@@ -1099,9 +1140,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available alchemy skills, restricted to Ertheia
-	 * @param player the player requesting the alchemy skills
-	 * @return all the available alchemy skills for a given {@code player}
+	 * Retrieves a list of alchemy skills that the player is eligible to learn.<br>
+	 * It checks if the player meets the required level and has the correct previous skill level.
+	 * @param player The {@code Player} object used to check current levels and learned skills.
+	 * @return A {@code List} of {@code SkillLearn} objects representing available alchemy skills.
 	 */
 	public List<SkillLearn> getAvailableAlchemySkills(Player player)
 	{
@@ -1129,9 +1171,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Used in Gracia continent.
-	 * @param player the collecting skill learning player
-	 * @return all the available Collecting skills for a given {@code player}
+	 * Retrieves the list of collect skills that a player can currently learn.<br>
+	 * It checks if the player already knows the previous level or has no knowledge of the skill.
+	 * @param player The {@code Player} object to check for available skills.
+	 * @return A {@code List} of {@code SkillLearn} objects representing learnable skills.
 	 */
 	public List<SkillLearn> getAvailableCollectSkills(Player player)
 	{
@@ -1156,9 +1199,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available transfer skills.
-	 * @param player the transfer skill learning player
-	 * @return all the available Transfer skills for a given {@code player}
+	 * Retrieves a list of transfer skills available to a specific player.<br>
+	 * It checks the skill tree associated with the player's {@code PlayerClass}.<br>
+	 * Only skills that the player does not already know are included in the result.
+	 * @param player The {@code Player} object used to check current known skills and class type.
+	 * @return A {@code List} of {@code SkillLearn} objects representing available transfer skills.
 	 */
 	public List<SkillLearn> getAvailableTransferSkills(Player player)
 	{
@@ -1182,9 +1227,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Some transformations are not available for some races.
-	 * @param player the transformation skill learning player
-	 * @return all the available Transformation skills for a given {@code player}
+	 * Retrieves a list of transform skills that the player is eligible to learn.<br>
+	 * It checks if the player meets the required level and race requirements.<br>
+	 * It also verifies if the player has already learned the previous skill level.
+	 * @param player The {@code Player} object used to check current stats and skills.
+	 * @return A {@code List} of {@code SkillLearn} objects available for the player.
 	 */
 	public List<SkillLearn> getAvailableTransformSkills(Player player)
 	{
@@ -1192,7 +1239,8 @@ public class SkillTreeData implements IXmlReader
 		final Race race = player.getRace();
 		for (SkillLearn skill : _transformSkillTree.values())
 		{
-			if ((player.getLevel() >= skill.getGetLevel()) && (skill.getRaces().isEmpty() || skill.getRaces().contains(race)))
+			final Set<Race> skillRaces = skill.getRaces();
+			if ((player.getLevel() >= skill.getGetLevel()) && (skillRaces.isEmpty() || skillRaces.contains(race)))
 			{
 				final Skill oldSkill = player.getSkills().get(skill.getSkillId());
 				if (oldSkill != null)
@@ -1213,9 +1261,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available pledge skills.
-	 * @param clan the pledge skill learning clan
-	 * @return all the available Clan skills for a given {@code clan}
+	 * Retrieves the list of skills available for a specific clan to learn.<br>
+	 * It filters out residential skills and checks if the clan meets the required level.<br>
+	 * Only skills that are ready to be learned based on current skill levels are included.
+	 * @param clan The {@code Clan} object used to check requirements and current skills.
+	 * @return A {@code List} of {@code SkillLearn} objects available for the clan.
 	 */
 	public List<SkillLearn> getAvailablePledgeSkills(Clan clan)
 	{
@@ -1243,10 +1293,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available pledge skills.
-	 * @param clan the pledge skill learning clan
-	 * @param includeSquad if squad skill will be added too
-	 * @return all the available pledge skills for a given {@code clan}
+	 * Retrieves the maximum pledge skills for a specific clan.<br>
+	 * It checks if the clan meets the required level to learn each skill.<br>
+	 * The method also considers sub-pledge skills if requested.
+	 * @param clan The {@code Clan} object to check for skills.
+	 * @param includeSquad Whether to include sub-pledge skills in the result.
+	 * @return A map of skill IDs and their corresponding {@code SkillLearn} data.
 	 */
 	public Map<Integer, SkillLearn> getMaxPledgeSkills(Clan clan, boolean includeSquad)
 	{
@@ -1255,10 +1307,11 @@ public class SkillTreeData implements IXmlReader
 		{
 			if (!skill.isResidencialSkill() && (clan.getLevel() >= skill.getGetLevel()))
 			{
-				final Skill oldSkill = clan.getSkills().get(skill.getSkillId());
+				final Integer skillId = skill.getSkillId();
+				final Skill oldSkill = clan.getSkills().get(skillId);
 				if ((oldSkill == null) || (oldSkill.getLevel() < skill.getSkillLevel()))
 				{
-					result.put(skill.getSkillId(), skill);
+					result.put(skillId, skill);
 				}
 			}
 		}
@@ -1269,10 +1322,11 @@ public class SkillTreeData implements IXmlReader
 			{
 				if ((clan.getLevel() >= skill.getGetLevel()))
 				{
-					final Skill oldSkill = clan.getSkills().get(skill.getSkillId());
+					final Integer skillId = skill.getSkillId();
+					final Skill oldSkill = clan.getSkills().get(skillId);
 					if ((oldSkill == null) || (oldSkill.getLevel() < skill.getSkillLevel()))
 					{
-						result.put(skill.getSkillId(), skill);
+						result.put(skillId, skill);
 					}
 				}
 			}
@@ -1282,9 +1336,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available sub pledge skills.
-	 * @param clan the sub-pledge skill learning clan
-	 * @return all the available Sub-Pledge skills for a given {@code clan}
+	 * Retrieves the list of sub-pledge skills available for a specific clan.<br>
+	 * It checks if the {@code Clan} level meets the required skill level.<br>
+	 * It also verifies if the skill is learnable based on current conditions.
+	 * @param clan The {@code Clan} object to check for available skills.
+	 * @return A {@code List} of {@code SkillLearn} objects that the clan can currently learn.
 	 */
 	public List<SkillLearn> getAvailableSubPledgeSkills(Clan clan)
 	{
@@ -1301,9 +1357,10 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available sub class skills.
-	 * @param player the sub-class skill learning player
-	 * @return all the available Sub-Class skills for a given {@code player}
+	 * Retrieves the list of subclass skills that a player can currently learn.<br>
+	 * It checks if the skill is at level 1 and not yet learned, or if the player has already learned the previous level.
+	 * @param player The {@code Player} object to check for available skills.
+	 * @return A {@code List} of {@code SkillLearn} objects that are ready to be learned.
 	 */
 	public List<SkillLearn> getAvailableSubClassSkills(Player player)
 	{
@@ -1311,7 +1368,8 @@ public class SkillTreeData implements IXmlReader
 		for (SkillLearn skill : _subClassSkillTree.values())
 		{
 			final Skill oldSkill = player.getSkills().get(skill.getSkillId());
-			if (((oldSkill == null) && (skill.getSkillLevel() == 1)) || ((oldSkill != null) && (oldSkill.getLevel() == (skill.getSkillLevel() - 1))))
+			final int skillLevel = skill.getSkillLevel();
+			if (((oldSkill == null) && (skillLevel == 1)) || ((oldSkill != null) && (oldSkill.getLevel() == (skillLevel - 1))))
 			{
 				result.add(skill);
 			}
@@ -1321,9 +1379,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available dual class skills.
-	 * @param player the dual-class skill learning player
-	 * @return all the available Dual-Class skills for a given {@code player} sorted by skill ID
+	 * Retrieves the list of dual class skills available for a specific player.<br>
+	 * It checks if the player can learn the next level of each skill in the tree.<br>
+	 * The results are sorted by their unique skill ID.
+	 * @param player The {@code Player} object to check for skill eligibility.
+	 * @return A {@code List} of {@code SkillLearn} objects that the player can currently learn.
 	 */
 	public List<SkillLearn> getAvailableDualClassSkills(Player player)
 	{
@@ -1331,7 +1391,8 @@ public class SkillTreeData implements IXmlReader
 		for (SkillLearn skill : _dualClassSkillTree.values())
 		{
 			final Skill oldSkill = player.getSkills().get(skill.getSkillId());
-			if (((oldSkill == null) && (skill.getSkillLevel() == 1)) || ((oldSkill != null) && (oldSkill.getLevel() == (skill.getSkillLevel() - 1))))
+			final int skillLevel = skill.getSkillLevel();
+			if (((oldSkill == null) && (skillLevel == 1)) || ((oldSkill != null) && (oldSkill.getLevel() == (skillLevel - 1))))
 			{
 				result.add(skill);
 			}
@@ -1342,9 +1403,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the available residential skills.
-	 * @param residenceId the id of the Castle, Fort, Territory
-	 * @return all the available Residential skills for a given {@code residenceId}
+	 * Retrieves a list of residential skills for a specific residence.<br>
+	 * This method filters the pledge skill tree to find skills that are marked as residential.<br>
+	 * It checks if the provided {@code residenceId} is associated with each skill.
+	 * @param residenceId The unique identifier of the residence to check.
+	 * @return A {@code List} of {@code SkillLearn} objects matching the criteria.
 	 */
 	public List<SkillLearn> getAvailableResidentialSkills(int residenceId)
 	{
@@ -1361,12 +1424,13 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Just a wrapper for all skill trees.
-	 * @param skillType the skill type
-	 * @param id the skill Id
-	 * @param lvl the skill level
-	 * @param player the player learning the skill
-	 * @return the skill learn for the specified parameters
+	 * Retrieves a specific {@code SkillLearn} object based on the provided type and parameters.<br>
+	 * This method identifies the correct skill tree category to search for the requested data.
+	 * @param skillType The category of the skill to retrieve.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @param player The {@code Player} instance used to determine class-specific requirements.
+	 * @return The corresponding {@code SkillLearn} object or {@code null} if not found.
 	 */
 	public SkillLearn getSkillLearn(AcquireSkillType skillType, int id, int lvl, Player player)
 	{
@@ -1439,10 +1503,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the transform skill.
-	 * @param id the transformation skill Id
-	 * @param lvl the transformation skill level
-	 * @return the transform skill from the Transform Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific transform skill based on its unique identifier and level.<br>
+	 * This method looks up the data in the internal transformation skill tree map.
+	 * @param id The unique identifier of the skill.
+	 * @param lvl The current level of the skill.
+	 * @return The {@code SkillLearn} object corresponding to the provided ID and level, or {@code null} if not found.
 	 */
 	private SkillLearn getTransformSkill(int id, int lvl)
 	{
@@ -1450,10 +1515,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the ability skill.
-	 * @param id the ability skill Id
-	 * @param lvl the ability skill level
-	 * @return the ability skill from the Ability Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the ability skill tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The current level of the skill.
+	 * @return The {@code SkillLearn} object corresponding to the given parameters, or {@code null} if not found.
 	 */
 	public SkillLearn getAbilitySkill(int id, int lvl)
 	{
@@ -1461,10 +1527,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the alchemy skill.
-	 * @param id the alchemy skill Id
-	 * @param lvl the alchemy skill level
-	 * @return the alchemy skill from the Alchemy Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific alchemy skill based on its unique identifier and level.<br>
+	 * This method looks up the data in the internal alchemy skill tree map.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The current level of the skill.
+	 * @return The {@code SkillLearn} object corresponding to the provided parameters, or {@code null} if not found.
 	 */
 	private SkillLearn getAlchemySkill(int id, int lvl)
 	{
@@ -1472,11 +1539,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the class skill.
-	 * @param id the class skill Id
-	 * @param lvl the class skill level.
-	 * @param playerClass the class skill tree Id
-	 * @return the class skill from the Class Skill Trees for a given {@code playerClass}, {@code id} and {@code lvl}
+	 * Retrieves a specific skill learn object based on the provided parameters.<br>
+	 * This method looks up the skill within the complete class tree for the given {@code PlayerClass}.
+	 * @param id The unique identifier of the skill.
+	 * @param lvl The level of the skill.
+	 * @param playerClass The class of the player.
+	 * @return The {@code SkillLearn} object corresponding to the skill, or {@code null} if not found.
 	 */
 	public SkillLearn getClassSkill(int id, int lvl, PlayerClass playerClass)
 	{
@@ -1484,10 +1552,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the fishing skill.
-	 * @param id the fishing skill Id
-	 * @param lvl the fishing skill level
-	 * @return Fishing skill from the Fishing Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific fishing skill from the loaded tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object corresponding to the input parameters.
 	 */
 	private SkillLearn getFishingSkill(int id, int lvl)
 	{
@@ -1495,10 +1564,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the pledge skill.
-	 * @param id the pledge skill Id
-	 * @param lvl the pledge skill level
-	 * @return the pledge skill from the Clan Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the pledge skill tree.<br>
+	 * It uses the provided ID and level to find the correct entry.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object associated with the given parameters, or {@code null} if not found.
 	 */
 	public SkillLearn getPledgeSkill(int id, int lvl)
 	{
@@ -1506,10 +1576,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the sub pledge skill.
-	 * @param id the sub-pledge skill Id
-	 * @param lvl the sub-pledge skill level
-	 * @return the sub-pledge skill from the Sub-Pledge Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the sub-pledge tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object associated with the given parameters, or {@code null} if not found.
 	 */
 	public SkillLearn getSubPledgeSkill(int id, int lvl)
 	{
@@ -1517,11 +1588,13 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the transfer skill.
-	 * @param id the transfer skill Id
-	 * @param lvl the transfer skill level.
-	 * @param playerClass the transfer skill tree Id
-	 * @return the transfer skill from the Transfer Skill Trees for a given {@code playerClass}, {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the transfer tree for a given class.<br>
+	 * This method checks if the {@code PlayerClass} has an associated transfer tree.<br>
+	 * It then looks up the skill based on its unique hash code.
+	 * @param id The unique identifier of the skill.
+	 * @param lvl The level of the skill.
+	 * @param playerClass The class of the player.
+	 * @return The {@code SkillLearn} object if found, or {@code null} if it does not exist.
 	 */
 	private SkillLearn getTransferSkill(int id, int lvl, PlayerClass playerClass)
 	{
@@ -1534,11 +1607,13 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the race skill.
-	 * @param id the race skill Id
-	 * @param lvl the race skill level.
-	 * @param race the race skill tree Id
-	 * @return the transfer skill from the Race Skill Trees for a given {@code race}, {@code id} and {@code lvl}
+	 * Retrieves a specific {@code SkillLearn} based on its ID and level for a given race.<br>
+	 * This method searches through the entire race skill tree.<br>
+	 * It returns {@code null} if no matching skill is found.
+	 * @param id The unique identifier of the skill.
+	 * @param lvl The specific level of the skill to retrieve.
+	 * @param race The {@code Race} type associated with the skill tree.
+	 * @return The matching {@code SkillLearn} object or {@code null}.
 	 */
 	private SkillLearn getRaceSkill(int id, int lvl, Race race)
 	{
@@ -1554,10 +1629,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the sub class skill.
-	 * @param id the sub-class skill Id
-	 * @param lvl the sub-class skill level
-	 * @return the sub-class skill from the Sub-Class Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the subclass skill tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object associated with the given parameters.
 	 */
 	private SkillLearn getSubClassSkill(int id, int lvl)
 	{
@@ -1565,10 +1641,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the dual class skill.
-	 * @param id the dual-class skill Id
-	 * @param lvl the dual-class skill level
-	 * @return the dual-class skill from the Dual-Class Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the dual class skill tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object associated with the given parameters, or {@code null} if not found.
 	 */
 	public SkillLearn getDualClassSkill(int id, int lvl)
 	{
@@ -1576,10 +1653,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the common skill.
-	 * @param id the common skill Id.
-	 * @param lvl the common skill level
-	 * @return the common skill from the Common Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the common skill tree.<br>
+	 * It uses the unique hash code generated by the provided ID and level.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object associated with the given parameters, or {@code null} if not found.
 	 */
 	public SkillLearn getCommonSkill(int id, int lvl)
 	{
@@ -1587,10 +1665,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the collect skill.
-	 * @param id the collect skill Id
-	 * @param lvl the collect skill level
-	 * @return the collect skill from the Collect Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific skill from the collection tree.<br>
+	 * This method looks up the skill using its unique hash code.
+	 * @param id The unique identifier for the skill.
+	 * @param lvl The level of the skill.
+	 * @return The {@code SkillLearn} object corresponding to the provided ID and level.
 	 */
 	public SkillLearn getCollectSkill(int id, int lvl)
 	{
@@ -1598,11 +1677,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the revelation skill.
-	 * @param type the subclass type
-	 * @param id the revelation skill Id
-	 * @param lvl the revelation skill level
-	 * @return the revelation skill from the Revelation Skill Tree for a given {@code id} and {@code lvl}
+	 * Retrieves a specific revelation skill based on the subclass and its unique identifier.<br>
+	 * This method looks up the skill within the {@code _revelationSkillTree}.
+	 * @param type The {@code SubclassType} of the character.
+	 * @param id The unique identification number for the skill.
+	 * @param lvl The level of the skill to retrieve.
+	 * @return The corresponding {@code SkillLearn} object.
 	 */
 	public SkillLearn getRevelationSkill(SubclassType type, int id, int lvl)
 	{
@@ -1610,10 +1690,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the minimum level for new skill.
-	 * @param player the player that requires the minimum level
-	 * @param skillTree the skill tree to search the minimum get level
-	 * @return the minimum level for a new skill for a given {@code player} and {@code skillTree}
+	 * Calculates the minimum level required to learn a new skill.<br>
+	 * It checks all skills in the provided tree against the current player level.<br>
+	 * The method returns the lowest required level that is currently higher than the player's level.
+	 * @param player The {@code Player} object used to check the current character level.
+	 * @param skillTree A {@code Map} containing all {@code SkillLearn} data for the tree.
+	 * @return The minimum required level as an {@code int}. Returns 0 if no new skills are available.
 	 */
 	public int getMinLevelForNewSkill(Player player, Map<Long, SkillLearn> skillTree)
 	{
@@ -1624,11 +1706,13 @@ public class SkillTreeData implements IXmlReader
 		}
 		else
 		{
+			final int playerLevel = player.getLevel();
 			for (SkillLearn s : skillTree.values())
 			{
-				if ((player.getLevel() < s.getGetLevel()) && ((minLevel == 0) || (minLevel > s.getGetLevel())))
+				final int getLevel = s.getGetLevel();
+				if ((playerLevel < getLevel) && ((minLevel == 0) || (minLevel > getLevel)))
 				{
-					minLevel = s.getGetLevel();
+					minLevel = getLevel;
 				}
 			}
 		}
@@ -1636,6 +1720,16 @@ public class SkillTreeData implements IXmlReader
 		return minLevel;
 	}
 	
+	/**
+	 * Retrieves a collection of skills that the player is eligible to learn next.<br>
+	 * It filters skills based on the player's current level and class requirements.<br>
+	 * The method also handles skill unlearning logic by removing restricted skills from the result.
+	 * @param player The {@code Player} object representing the current character.
+	 * @param playerClass The {@code PlayerClass} of the character.
+	 * @param includeByFs Whether to include skills that are learned via FS.
+	 * @param includeAutoGet Whether to include skills that are automatically acquired.
+	 * @return A {@code Collection} of {@code SkillLearn} objects available for learning.
+	 */
 	public Collection<SkillLearn> getNextAvailableSkills(Player player, PlayerClass playerClass, boolean includeByFs, boolean includeAutoGet)
 	{
 		final Map<Long, SkillLearn> completeClassSkillTree = getCompleteClassSkillTree(playerClass);
@@ -1650,7 +1744,8 @@ public class SkillTreeData implements IXmlReader
 		{
 			for (SkillLearn skill : completeClassSkillTree.values())
 			{
-				if (skill.getGetLevel() > PlayerConfig.PLAYER_MAXIMUM_LEVEL)
+				final int skillGetLevel = skill.getGetLevel();
+				if (skillGetLevel > PlayerConfig.PLAYER_MAXIMUM_LEVEL)
 				{
 					continue;
 				}
@@ -1660,14 +1755,15 @@ public class SkillTreeData implements IXmlReader
 					continue;
 				}
 				
-				if (player.hasReplacedSkill(skill.getSkillId()))
+				final int skillId = skill.getSkillId();
+				if (player.hasReplacedSkill(skillId))
 				{
 					continue;
 				}
 				
-				if (minLevelForNewSkill <= skill.getGetLevel())
+				if (minLevelForNewSkill <= skillGetLevel)
 				{
-					final Skill oldSkill = player.getKnownSkill(skill.getSkillId());
+					final Skill oldSkill = player.getKnownSkill(skillId);
 					if (oldSkill != null)
 					{
 						if (oldSkill.getLevel() == (skill.getSkillLevel() - 1))
@@ -1686,7 +1782,9 @@ public class SkillTreeData implements IXmlReader
 		// Manage skill unlearn for player skills.
 		for (Skill knownSkill : player.getSkillList())
 		{
-			SkillLearn skillLearn = getClassSkill(knownSkill.getId(), knownSkill.getLevel(), playerClass);
+			final int knownId = knownSkill.getId();
+			final int knownLevel = knownSkill.getLevel();
+			SkillLearn skillLearn = getClassSkill(knownId, knownLevel, playerClass);
 			if (skillLearn == null)
 			{
 				continue;
@@ -1695,10 +1793,10 @@ public class SkillTreeData implements IXmlReader
 			Set<Integer> removeSkills = skillLearn.getRemoveSkills();
 			if (removeSkills.isEmpty())
 			{
-				if (knownSkill.getLevel() > 1)
+				if (knownLevel > 1)
 				{
 					// Check first skill level for removed skills.
-					skillLearn = getClassSkill(knownSkill.getId(), 1, playerClass);
+					skillLearn = getClassSkill(knownId, 1, playerClass);
 					if (skillLearn == null)
 					{
 						continue;
@@ -1732,6 +1830,12 @@ public class SkillTreeData implements IXmlReader
 		return result;
 	}
 	
+	/**
+	 * Removes skills from a {@code Player} that are no longer valid after awakening.<br>
+	 * This method checks if the skill belongs to the current class and is not an item skill.<br>
+	 * It ensures that specific protected skills like alchemy or saved skills remain intact.
+	 * @param player The {@code Player} whose skills need to be cleaned.
+	 */
 	public void cleanSkillUponAwakening(Player player)
 	{
 		PlayerClass currentClass = player.getPlayerClass();
@@ -1767,16 +1871,25 @@ public class SkillTreeData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to the alchemy tree.<br>
+	 * It uses the {@code skillId} and {@code skillLevel} to generate a unique hash code.<br>
+	 * The method returns {@code true} if the hash exists in the alchemy data map.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @return {@code true} if it is an alchemy skill, otherwise {@code false}.
+	 */
 	public boolean isAlchemySkill(int skillId, int skillLevel)
 	{
 		return _alchemySkillTree.containsKey(SkillData.getSkillHashCode(skillId, skillLevel));
 	}
 	
 	/**
-	 * Checks if is hero skill.
-	 * @param skillId the Id of the skill to check
-	 * @param skillLevel the level of the skill to check, if it's -1 only Id will be checked
-	 * @return {@code true} if the skill is present in the Hero Skill Tree, {@code false} otherwise
+	 * Checks if a specific skill belongs to the hero skill tree.<br>
+	 * It verifies the existence of the skill in the internal data map.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @return {@code true} if the skill is a hero skill, {@code false} otherwise.
 	 */
 	public boolean isHeroSkill(int skillId, int skillLevel)
 	{
@@ -1784,10 +1897,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if is GM skill.
-	 * @param skillId the Id of the skill to check
-	 * @param skillLevel the level of the skill to check, if it's -1 only Id will be checked
-	 * @return {@code true} if the skill is present in the Game Master Skill Trees, {@code false} otherwise
+	 * Checks if a specific skill belongs to the Game Master skill tree.<br>
+	 * This method verifies both standard skills and aura skills.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @return {@code true} if the skill is part of a Game Master tree, otherwise {@code false}.
 	 */
 	public boolean isGMSkill(int skillId, int skillLevel)
 	{
@@ -1796,10 +1910,11 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Checks if a skill is a Clan skill.
-	 * @param skillId the Id of the skill to check
-	 * @param skillLevel the level of the skill to check
-	 * @return {@code true} if the skill is present in the Clan or Subpledge Skill Trees, {@code false} otherwise
+	 * Checks if a specific skill belongs to the pledge or sub-pledge tree.<br>
+	 * This method verifies the skill by its unique hash code.
+	 * @param skillId The unique identifier of the skill.
+	 * @param skillLevel The current level of the skill.
+	 * @return {@code true} if the skill is part of a pledge tree, {@code false} otherwise.
 	 */
 	public boolean isClanSkill(int skillId, int skillLevel)
 	{
@@ -1807,25 +1922,48 @@ public class SkillTreeData implements IXmlReader
 		return _pledgeSkillTree.containsKey(hashCode) || _subPledgeSkillTree.containsKey(hashCode);
 	}
 	
+	/**
+	 * Checks if a specific skill is removed for a given player class.<br>
+	 * This method looks up the {@code skillId} in the removal cache for the provided {@code PlayerClass}.
+	 * @param playerClass The {@code PlayerClass} to check.
+	 * @param skillId The unique identifier of the skill.
+	 * @return {@code true} if the skill is removed, {@code false} otherwise.
+	 */
 	public boolean isRemoveSkill(PlayerClass playerClass, int skillId)
 	{
 		return _removeSkillCache.getOrDefault(playerClass, Collections.emptySet()).contains(skillId);
 	}
 	
+	/**
+	 * Checks if a specific skill belongs to the primary class tree.<br>
+	 * It verifies if the {@code hashCode} exists within the map for the given {@code PlayerClass}.
+	 * @param playerClass The {@code PlayerClass} to check against.
+	 * @param hashCode The unique identifier of the skill.
+	 * @return {@code true} if the skill is part of the class tree, {@code false} otherwise.
+	 */
 	public boolean isCurrentClassSkillNoParent(PlayerClass playerClass, Long hashCode)
 	{
 		return _classSkillTrees.getOrDefault(playerClass, Collections.emptyMap()).containsKey(hashCode);
 	}
 	
+	/**
+	 * Checks if a specific skill is part of the awakening save tree for a class.<br>
+	 * This method verifies if the {@code skillId} exists in the saved skills for the given {@code PlayerClass}.
+	 * @param playerClass The class of the player to check.
+	 * @param skillId The unique identifier of the skill.
+	 * @return {@code true} if the skill is in the awakening save tree, {@code false} otherwise.
+	 */
 	public boolean isAwakenSaveSkill(PlayerClass playerClass, int skillId)
 	{
 		return _awakeningSaveSkillTree.getOrDefault(playerClass, Collections.emptySet()).contains(skillId);
 	}
 	
 	/**
-	 * Adds the skills.
-	 * @param gmchar the player to add the Game Master skills
-	 * @param auraSkills if {@code true} it will add "GM Aura" skills, else will add the "GM regular" skills
+	 * Adds specific skills to a {@code Player} object.<br>
+	 * This method grants skills based on the Game Master skill trees.<br>
+	 * It determines which tree to use based on the {@code auraSkills} flag.
+	 * @param gmchar The {@code Player} receiving the skills.
+	 * @param auraSkills If {@code true}, uses the GM Aura skill tree; otherwise, uses the standard GM skill tree.
 	 */
 	public void addSkills(Player gmchar, boolean auraSkills)
 	{
@@ -1838,7 +1976,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Create and store hash values for skills for easy and fast checks.
+	 * Initializes the internal hash code arrays for skills.<br>
+	 * This method populates {@code _skillsByClassIdHashCodes}, {@code _skillsByRaceHashCodes}, and {@code _allSkillsHashCodes}.<br>
+	 * It processes class-specific, race-specific, and general skill trees to organize them by hash codes.
 	 */
 	private void generateCheckArrays()
 	{
@@ -1948,11 +2088,12 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Verify if the give skill is valid for the given player.<br>
-	 * GM's skills are excluded for GM players
-	 * @param player the player to verify the skill
-	 * @param skill the skill to be verified
-	 * @return {@code true} if the skill is allowed to the given player
+	 * Checks if a specific skill is allowed for the given player.<br>
+	 * This method verifies if the skill belongs to the player's class, race, or other valid categories.<br>
+	 * It also handles special cases like GM skills and excluded skills.
+	 * @param player The {@code Player} object to check.
+	 * @param skill The {@code Skill} object to validate.
+	 * @return {@code true} if the skill is allowed, otherwise {@code false}.
 	 */
 	public boolean isSkillAllowed(Player player, Skill skill)
 	{
@@ -1972,14 +2113,18 @@ public class SkillTreeData implements IXmlReader
 			return true;
 		}
 		
-		final int maxLevel = SkillData.getInstance().getMaxLevel(skill.getId());
-		final long hashCode = SkillData.getSkillHashCode(skill.getId(), Math.min(skill.getLevel(), maxLevel));
-		if (Arrays.binarySearch(_skillsByClassIdHashCodes.get(player.getPlayerClass().getId()), hashCode) >= 0)
+		final int skillId = skill.getId();
+		final int maxLevel = SkillData.getInstance().getMaxLevel(skillId);
+		final int safeLevel = Math.min(skill.getLevel(), maxLevel);
+		final long hashCode = SkillData.getSkillHashCode(skillId, safeLevel);
+		final PlayerClass playerClass = player.getPlayerClass();
+		if (Arrays.binarySearch(_skillsByClassIdHashCodes.get(playerClass.getId()), hashCode) >= 0)
 		{
 			return true;
 		}
 		
-		if (Arrays.binarySearch(_skillsByRaceHashCodes.get(player.getRace().ordinal()), hashCode) >= 0)
+		final Race race = player.getRace();
+		if (Arrays.binarySearch(_skillsByRaceHashCodes.get(race.ordinal()), hashCode) >= 0)
 		{
 			return true;
 		}
@@ -1990,13 +2135,13 @@ public class SkillTreeData implements IXmlReader
 		}
 		
 		// Exclude Transfer Skills from this check.
-		if (getTransferSkill(skill.getId(), Math.min(skill.getLevel(), maxLevel), player.getPlayerClass()) != null)
+		if (getTransferSkill(skillId, safeLevel, playerClass) != null)
 		{
 			return true;
 		}
 		
 		// Exclude Race skills from this check.
-		if (getRaceSkill(skill.getId(), Math.min(skill.getLevel(), maxLevel), player.getRace()) != null)
+		if (getRaceSkill(skillId, safeLevel, race) != null)
 		{
 			return true;
 		}
@@ -2005,7 +2150,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Logs current Skill Trees skills count.
+	 * Logs the total count of loaded skills for all tree types.<br>
+	 * This method provides a summary of data loaded into the {@code SkillTreeData} class.<br>
+	 * It prints information about classes, races, and special skill categories to the logger.
 	 */
 	private void report()
 	{
@@ -2053,22 +2200,39 @@ public class SkillTreeData implements IXmlReader
 		
 		final String className = getClass().getSimpleName();
 		LOGGER.info(className + ": Loaded " + classSkillTreeCount + " Class skills for " + _classSkillTrees.size() + " class skill trees.");
+		
 		LOGGER.info(className + ": Loaded " + _subClassSkillTree.size() + " sub-class skills.");
+		
 		LOGGER.info(className + ": Loaded " + _dualClassSkillTree.size() + " dual-class skills.");
+		
 		LOGGER.info(className + ": Loaded " + transferSkillTreeCount + " transfer skills for " + _transferSkillTrees.size() + " transfer skill trees.");
+		
 		LOGGER.info(className + ": Loaded " + raceSkillTreeCount + " race skills for " + _raceSkillTree.size() + " race skill trees.");
+		
 		LOGGER.info(className + ": Loaded " + _fishingSkillTree.size() + " fishing skills, " + dwarvenOnlyFishingSkillCount + " Dwarven only fishing skills.");
+		
 		LOGGER.info(className + ": Loaded " + _collectSkillTree.size() + " collect skills.");
+		
 		LOGGER.info(className + ": Loaded " + _pledgeSkillTree.size() + " clan skills, " + (_pledgeSkillTree.size() - resSkillCount) + " for clan and " + resSkillCount + " residential.");
+		
 		LOGGER.info(className + ": Loaded " + _subPledgeSkillTree.size() + " sub-pledge skills.");
+		
 		LOGGER.info(className + ": Loaded " + _transformSkillTree.size() + " transform skills.");
+		
 		LOGGER.info(className + ": Loaded " + _nobleSkillTree.size() + " noble skills.");
+		
 		LOGGER.info(className + ": Loaded " + _heroSkillTree.size() + " hero skills.");
+		
 		LOGGER.info(className + ": Loaded " + _gameMasterSkillTree.size() + " game master skills.");
+		
 		LOGGER.info(className + ": Loaded " + _gameMasterAuraSkillTree.size() + " game master aura skills.");
+		
 		LOGGER.info(className + ": Loaded " + _abilitySkillTree.size() + " ability skills.");
+		
 		LOGGER.info(className + ": Loaded " + _alchemySkillTree.size() + " alchemy skills.");
+		
 		LOGGER.info(className + ": Loaded " + _awakeningSaveSkillTree.size() + " class awaken save skills.");
+		
 		LOGGER.info(className + ": Loaded " + revelationSkillTreeCount + " Revelation skills.");
 		
 		final int commonSkills = _commonSkillTree.size();
@@ -2079,8 +2243,9 @@ public class SkillTreeData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of SkillTreesData.
-	 * @return the only instance of this class
+	 * Retrieves the singleton instance of {@code SkillTreeData}.<br>
+	 * This method provides a global access point to the skill tree data.
+	 * @return The single instance of {@code SkillTreeData}.
 	 */
 	public static SkillTreeData getInstance()
 	{

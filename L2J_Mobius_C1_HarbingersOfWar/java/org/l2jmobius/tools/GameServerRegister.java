@@ -67,17 +67,19 @@ import javax.swing.table.DefaultTableModel;
 import org.l2jmobius.commons.config.InterfaceConfig;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.ui.DarkTheme;
+import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
+import org.l2jmobius.commons.ui.WindowSize;
 import org.l2jmobius.commons.util.HexUtil;
 import org.l2jmobius.loginserver.data.GameServerTable;
 
 /**
+ * Provides a graphical user interface for registering new game servers.<br>
+ * This tool allows administrators to configure and add server entries into the database.
  * @author Skache
  */
 public class GameServerRegister extends JFrame
 {
-	private final Scanner _scanner = new Scanner(System.in);
-	
 	private JPanel _buttonPanel;
 	private JButton _btnRegister;
 	private JButton _btnList;
@@ -86,6 +88,12 @@ public class GameServerRegister extends JFrame
 	private JTable _serverTable;
 	private DefaultTableModel _serverTableModel;
 	
+	/**
+	 * Initializes the application entry point.<br>
+	 * It checks if the GUI is enabled in {@code InterfaceConfig}.<br>
+	 * If enabled, it configures graphics properties and starts the GUI.<br>
+	 * Otherwise, it launches the console interface.
+	 */
 	private GameServerRegister()
 	{
 		// GUI
@@ -100,6 +108,10 @@ public class GameServerRegister extends JFrame
 			{
 				DarkTheme.activate();
 			}
+			else
+			{
+				LightTheme.activate();
+			}
 			
 			gui();
 		}
@@ -109,6 +121,11 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Initializes and builds the graphical user interface for the game server registration tool.<br>
+	 * This method sets up the window properties, theme, icons, and main components like buttons and tables.<br>
+	 * It also configures event listeners for button clicks and right-click context menus.
+	 */
 	private void gui()
 	{
 		// Show Splash Screen for 3 seconds.
@@ -117,12 +134,20 @@ public class GameServerRegister extends JFrame
 		setTitle("Mobius - Game Server Register");
 		setMinimumSize(new Dimension(500, 300));
 		setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		WindowSize.applyDefault(this);
 		setLocationRelativeTo(null);
 		
 		// GUI
-		if (InterfaceConfig.ENABLE_GUI && InterfaceConfig.DARK_THEME)
+		if (InterfaceConfig.ENABLE_GUI)
 		{
-			DarkTheme.activate();
+			if (InterfaceConfig.DARK_THEME)
+			{
+				DarkTheme.activate();
+			}
+			else
+			{
+				LightTheme.activate();
+			}
 		}
 		
 		// Window Listener to properly close resources when the window is closed.
@@ -290,6 +315,11 @@ public class GameServerRegister extends JFrame
 		setIconImages(icons);
 	}
 	
+	/**
+	 * Updates the GUI table with the current list of game servers.<br>
+	 * It checks if any servers exist and displays an information dialog if none are found.<br>
+	 * If servers are found, it populates the {@code _serverTableModel} with their IDs, names, and statuses.
+	 */
 	private void serversList()
 	{
 		SwingUtilities.invokeLater(() ->
@@ -326,6 +356,11 @@ public class GameServerRegister extends JFrame
 		});
 	}
 	
+	/**
+	 * Prompts the user to enter a unique ID for a new game server.<br>
+	 * Validates the input and registers the server if it is not already active.<br>
+	 * Updates the server list upon successful registration.
+	 */
 	private void registerServer()
 	{
 		final JTextField idField = new JTextField(10);
@@ -360,7 +395,8 @@ public class GameServerRegister extends JFrame
 				}
 				
 				// Check if a server with the given ID exists.
-				final String serverName = GameServerTable.getInstance().getServerNameById(id);
+				final GameServerTable gameServerTable = GameServerTable.getInstance();
+				final String serverName = gameServerTable.getServerNameById(id);
 				
 				// If no server name is found.
 				if (serverName == null)
@@ -369,7 +405,7 @@ public class GameServerRegister extends JFrame
 				}
 				
 				// If the server ID is already registered.
-				else if (GameServerTable.getInstance().hasRegisteredGameServerOnId(id))
+				else if (gameServerTable.hasRegisteredGameServerOnId(id))
 				{
 					JOptionPane.showMessageDialog(null, "Server '" + serverName + "' with ID " + id + " is already registered.", "Error", JOptionPane.ERROR_MESSAGE);
 				}
@@ -394,6 +430,11 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Prompts the user to enter a game server ID to remove from the registry.<br>
+	 * It validates the input and asks for confirmation before deleting the server.<br>
+	 * The list of servers is refreshed after a successful removal.
+	 */
 	private void unregisterServer()
 	{
 		final JTextField idField = new JTextField(10);
@@ -417,12 +458,13 @@ public class GameServerRegister extends JFrame
 			try
 			{
 				final int id = Integer.parseInt(input);
-				final String serverName = GameServerTable.getInstance().getServerNameById(id);
+				final GameServerTable gameServerTable = GameServerTable.getInstance();
+				final String serverName = gameServerTable.getServerNameById(id);
 				if (serverName == null)
 				{
 					JOptionPane.showMessageDialog(null, "No Game Server found for ID: " + id, "Error", JOptionPane.ERROR_MESSAGE);
 				}
-				else if (GameServerTable.getInstance().hasRegisteredGameServerOnId(id))
+				else if (gameServerTable.hasRegisteredGameServerOnId(id))
 				{
 					final int confirm = JOptionPane.showConfirmDialog(null, "Are you sure you want to remove GameServer " + id + "  (" + serverName + ")?", "Confirm Removal", JOptionPane.YES_NO_OPTION);
 					if (confirm == JOptionPane.YES_OPTION)
@@ -448,10 +490,15 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Removes all registered game servers from the system.<br>
+	 * This method prompts the user for confirmation before proceeding.<br>
+	 * It calls {@code removeAllServers()} if the user confirms the action.
+	 */
 	private void unregisterAllServers()
 	{
 		// Check if there are any registered game servers.
-		if (GameServerTable.getInstance().getGameServerList().isEmpty())
+		if (GameServerTable.getInstance().getRegisteredGameServers().isEmpty())
 		{
 			JOptionPane.showMessageDialog(null, "No game servers are currently registered.", "Info", JOptionPane.INFORMATION_MESSAGE);
 			return;
@@ -478,10 +525,18 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Creates a new server entry and registers it in the database.<br>
+	 * This method generates a unique hex ID for the server.<br>
+	 * It also saves the configuration to a file in the specified directory.
+	 * @param id The unique identifier for the server.
+	 * @param outDir The directory path where the configuration file will be saved.
+	 * @throws IOException If an error occurs while creating or writing the file.
+	 */
 	private static void createAndRegister(int id, String outDir) throws IOException
 	{
 		final byte[] hexId = HexUtil.generateHexBytes(16); // Generate Hex ID.
-		GameServerTable.getInstance().createServer(GameServerTable.getInstance().new GameServer(hexId, id));
+		GameServerTable.getInstance().registerServerOnDB(hexId, id, ""); // Register the server in the database.
 		
 		final Properties hexSetting = new Properties();
 		final File file = new File(outDir, "hexid.txt"); // Create the hexid.txt file.
@@ -496,6 +551,13 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Removes a server from the database and the active registry.<br>
+	 * This method deletes the entry matching the provided {@code id}.<br>
+	 * It also updates the {@code GameServerTable} instance.
+	 * @param id The unique identifier of the server to remove.
+	 * @throws SQLException If a database error occurs during deletion.
+	 */
 	private static void removeServer(int id) throws SQLException
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -505,9 +567,14 @@ public class GameServerRegister extends JFrame
 			statement.executeUpdate();
 		}
 		
-		GameServerTable.getInstance().getGameServerList().remove(id); // Remove it from the GameServerTable.
+		GameServerTable.getInstance().getRegisteredGameServers().remove(id); // Remove it from the GameServerTable.
 	}
 	
+	/**
+	 * Deletes all entries from the {@code gameservers} table in the database.<br>
+	 * Clears the list of registered game servers from the {@code GameServerTable} instance.
+	 * @throws SQLException If a database access error occurs.
+	 */
 	private static void removeAllServers() throws SQLException
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -515,10 +582,15 @@ public class GameServerRegister extends JFrame
 		{
 			statement.executeUpdate("DELETE FROM gameservers");
 			
-			GameServerTable.getInstance().getGameServerList().clear();
+			GameServerTable.getInstance().getRegisteredGameServers().clear();
 		}
 	}
 	
+	/**
+	 * Starts the command-line interface for the game server registration tool.<br>
+	 * Displays the main menu and handles user input via a {@code Scanner}.<br>
+	 * This method manages the application loop until the user chooses to exit.
+	 */
 	private void console()
 	{
 		System.out.println("=========================================================");
@@ -566,7 +638,7 @@ public class GameServerRegister extends JFrame
 					case 4:
 					{
 						System.out.println(System.lineSeparator() + "[INFO] You selected: Remove All Servers");
-						removeAllServersConsole();
+						removeAllServersConsole(scanner);
 						break;
 					}
 					case 5:
@@ -578,7 +650,6 @@ public class GameServerRegister extends JFrame
 						}
 						catch (InterruptedException e)
 						{
-							
 						}
 						
 						System.exit(0);
@@ -602,6 +673,10 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Displays the available commands to the console.<br>
+	 * This method prints a numbered list of options for the user.
+	 */
 	private void showMenu()
 	{
 		System.out.println(System.lineSeparator() + "=========================================================");
@@ -615,6 +690,11 @@ public class GameServerRegister extends JFrame
 		System.out.println("---------------------------------------------------------");
 	}
 	
+	/**
+	 * Prints a list of all game servers to the console.<br>
+	 * Displays the server ID, name, and current status in a formatted table.<br>
+	 * If no servers are found, it notifies the user via the standard output.
+	 */
 	private void listServersConsole()
 	{
 		final Map<Integer, String> serverNames = GameServerTable.getInstance().getServerNames();
@@ -642,6 +722,12 @@ public class GameServerRegister extends JFrame
 		System.out.println("+----------------+------------------------+-----------+");
 	}
 	
+	/**
+	 * Registers a game server using input from the console.<br>
+	 * This method prompts the user for a valid ID and performs registration checks.<br>
+	 * It updates the server list upon successful registration.
+	 * @param scanner The {@code Scanner} object used to read user input from the console.
+	 */
 	private void registerServerConsole(Scanner scanner)
 	{
 		System.out.print("Enter Game Server ID to register: ");
@@ -667,7 +753,8 @@ public class GameServerRegister extends JFrame
 			}
 			
 			// Check if a server with the given ID exists.
-			final String serverName = GameServerTable.getInstance().getServerNameById(id);
+			final GameServerTable gameServerTable = GameServerTable.getInstance();
+			final String serverName = gameServerTable.getServerNameById(id);
 			
 			// If no server name is found.
 			if (serverName == null)
@@ -677,7 +764,7 @@ public class GameServerRegister extends JFrame
 			}
 			
 			// If the server ID is already registered.
-			if (GameServerTable.getInstance().hasRegisteredGameServerOnId(id))
+			if (gameServerTable.hasRegisteredGameServerOnId(id))
 			{
 				System.out.println("Server '" + serverName + "' with ID " + id + " is already registered.");
 				return;
@@ -698,6 +785,11 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * Prompts the user to remove a specific game server via the console.<br>
+	 * It validates the input and asks for confirmation before calling {@code removeServer}.
+	 * @param scanner The {@code Scanner} object used to read user input from the console.
+	 */
 	private void removeServerConsole(Scanner scanner)
 	{
 		System.out.print("Enter Server ID to remove: ");
@@ -713,13 +805,14 @@ public class GameServerRegister extends JFrame
 		try
 		{
 			final int serverId = Integer.parseInt(input);
-			if (!GameServerTable.getInstance().hasRegisteredGameServerOnId(serverId))
+			final GameServerTable gameServerTable = GameServerTable.getInstance();
+			if (!gameServerTable.hasRegisteredGameServerOnId(serverId))
 			{
 				System.out.println("No Game Server is registered with ID " + serverId + ".");
 				return;
 			}
 			
-			final String serverName = GameServerTable.getInstance().getServerNameById(serverId);
+			final String serverName = gameServerTable.getServerNameById(serverId);
 			
 			// Confirm the removal.
 			System.out.print("Are you sure you want to remove Game Server " + serverId + " (" + serverName + ")? (y/n): ");
@@ -747,11 +840,16 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
-	private void removeAllServersConsole()
+	/**
+	 * Prompts the user to confirm the removal of all servers via the console.<br>
+	 * It calls {@code removeAllServers()} if the user provides a positive response.
+	 * @param scanner The {@code Scanner} object used to read user input.
+	 */
+	private void removeAllServersConsole(Scanner scanner)
 	{
 		// Ask for confirmation.
 		System.out.print("Are you sure you want to remove all servers? (y/n): ");
-		final String response = _scanner.nextLine().trim().toLowerCase();
+		final String response = scanner.nextLine().trim().toLowerCase();
 		
 		// Early return if the user doesn't confirm.
 		if (!response.equals("y"))
@@ -808,6 +906,12 @@ public class GameServerRegister extends JFrame
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the application.<br>
+	 * It initializes the configuration and database connections.<br>
+	 * It then starts the graphical user interface on the event dispatch thread.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		SwingUtilities.invokeLater(() ->

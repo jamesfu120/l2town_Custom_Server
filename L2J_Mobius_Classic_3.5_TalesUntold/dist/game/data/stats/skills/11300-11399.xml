@@ -12,7 +12,7 @@
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -40,7 +40,7 @@
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpConsume>50</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -68,7 +68,7 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpConsume>10</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>
@@ -96,7 +96,7 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpInitialConsume>50</mpInitialConsume>
+		<mpConsume>50</mpConsume>
 		<reuseDelay>3000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<conditions>

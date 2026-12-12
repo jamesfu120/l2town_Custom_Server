@@ -22,6 +22,7 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.interfaces.IPositionable;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -29,7 +30,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Prison Guards AI.
+ * This class handles the artificial intelligence for {@code PrisonGuards}.<br>
+ * It defines the behaviors and logic for these NPCs within the game world.
  * @author St3eT
  */
 public class PrisonGuards extends Script
@@ -46,6 +48,11 @@ public class PrisonGuards extends Script
 	private static final SkillHolder STONE = new SkillHolder(4578, 1); // Petrification
 	private static final SkillHolder SILENCE = new SkillHolder(4098, 9); // Silence
 	
+	/**
+	 * Private constructor for the {@code PrisonGuards} class.<br>
+	 * It initializes the required IDs for attacks, spawns, and skills.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private PrisonGuards()
 	{
 		addAttackId(GUARD_HEAD, GUARD);
@@ -55,8 +62,15 @@ public class PrisonGuards extends Script
 		addSpellFinishedId(GUARD_HEAD, GUARD);
 	}
 	
+	/**
+	 * Handles specific events for the prison guard AI.<br>
+	 * This method processes logic like clearing status or checking home locations.
+	 * @param event The name of the timer event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("CLEAR_STATUS"))
 		{
@@ -64,17 +78,24 @@ public class PrisonGuards extends Script
 		}
 		else if (event.equals("CHECK_HOME"))
 		{
-			if ((npc.calculateDistance2D(npc.getSpawn().getLocation()) > 10) && !npc.isInCombat() && !npc.isDead())
+			final IPositionable spawnLocation = npc.getSpawn().getLocation();
+			if ((npc.calculateDistance2D(spawnLocation) > 10) && !npc.isInCombat() && !npc.isDead())
 			{
-				npc.teleToLocation(npc.getSpawn().getLocation());
+				npc.teleToLocation(spawnLocation);
 			}
 			
-			startQuestTimer("CHECK_HOME", 30000, npc, null);
+			startScriptTimer("CHECK_HOME", 30000, npc);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method checks for specific conditions to trigger quest items or skills.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -86,7 +107,7 @@ public class PrisonGuards extends Script
 				{
 					giveItems(player, STAMP, 1);
 					npc.setScriptValue(1);
-					startQuestTimer("CLEAR_STATUS", 600000, npc, null);
+					startScriptTimer("CLEAR_STATUS", 600000, npc);
 				}
 			}
 			else
@@ -104,6 +125,16 @@ public class PrisonGuards extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a skill being used.<br>
+	 * It checks if the {@code caster} is affected by the {@code TIMER} skill.<br>
+	 * If not, the {@code npc} targets the {@code caster} and casts the {@code SILENCE} skill.
+	 * @param npc The {@code Npc} that sees the skill.
+	 * @param caster The {@code Player} who cast the skill.
+	 * @param skill The {@code Skill} object being used.
+	 * @param targets A collection of {@code WorldObject} entities hit by the skill.
+	 * @param isSummon Indicates if the skill was cast by a summon.
+	 */
 	@Override
 	public void onSkillSee(Npc npc, Player caster, Skill skill, Collection<WorldObject> targets, boolean isSummon)
 	{
@@ -114,6 +145,14 @@ public class PrisonGuards extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a spell finishes casting.<br>
+	 * It checks if the skill used was {@code SILENCE} or {@code STONE}.<br>
+	 * If so, it clears the aggro list for the {@code Npc} and sets its target to itself.
+	 * @param npc The {@code Npc} that cast the spell.
+	 * @param player The {@code Player} who was targeted by the spell.
+	 * @param skill The {@code Skill} object representing the finished spell.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -124,12 +163,27 @@ public class PrisonGuards extends Script
 		}
 	}
 	
+	/**
+	 * Determines if an {@code Npc} should target a specific {@code Player}.<br>
+	 * This check is used to manage aggression behavior.
+	 * @param mob The {@code Attackable} entity that might initiate the attack.
+	 * @param player The {@code Player} being targeted by the {@code mob}.
+	 * @param isSummon Indicates if the action is performed by a summon.
+	 * @return {@code true} if the {@code player} is affected by the {@code TIMER} skill, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onNpcHate(Attackable mob, Player player, boolean isSummon)
 	{
 		return player.isAffectedBySkill(TIMER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets specific behaviors based on the NPC ID.<br>
+	 * The head guard becomes immobilized and invincible.<br>
+	 * Other guards start walking randomly and reset their quest timers.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -141,11 +195,15 @@ public class PrisonGuards extends Script
 		else
 		{
 			npc.setRandomWalking(true);
-			cancelQuestTimer("CHECK_HOME", npc, null);
-			startQuestTimer("CHECK_HOME", 30000, npc, null);
+			startScriptTimer("CHECK_HOME", 30000, npc);
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PrisonGuards} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PrisonGuards();

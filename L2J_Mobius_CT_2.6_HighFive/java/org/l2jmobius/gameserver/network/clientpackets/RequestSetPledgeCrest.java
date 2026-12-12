@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.entity.clan.enums.CrestType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Client packet for setting/deleting clan crest.
+ * This packet handles requests from the client to set or delete a clan crest.<br>
+ * It allows players to manage the visual representation of their pledge.
  */
 public class RequestSetPledgeCrest extends ClientPacket
 {

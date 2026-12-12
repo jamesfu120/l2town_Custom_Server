@@ -120,7 +120,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 			{
 				if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10))
 				{
-					takeItems(player, GOBLIN_DWELLING_MAP, 1);
+					takeItems(player, GOBLIN_DWELLING_MAP, -1);
 					takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 					giveItems(player, BETRAYER_UMBAR_REPORT, 1);
 					giveItems(player, BETRAYER_ZAKAN_REPORT, 1);
@@ -133,7 +133,7 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 			{
 				if (hasQuestItems(player, GOBLIN_DWELLING_MAP) && (getQuestItemsCount(player, KURUKA_RATMAN_TOOTH) >= 10))
 				{
-					takeItems(player, GOBLIN_DWELLING_MAP, 1);
+					takeItems(player, GOBLIN_DWELLING_MAP, -1);
 					takeItems(player, KURUKA_RATMAN_TOOTH, -1);
 					qs.setCond(5, true);
 					qs.setMemoState(2);
@@ -215,14 +215,14 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 						giveItems(killer, HEAD_OF_BETRAYER, 1);
 						if (hasQuestItems(killer, BETRAYER_ZAKAN_REPORT))
 						{
-							takeItems(killer, BETRAYER_ZAKAN_REPORT, 1);
+							takeItems(killer, BETRAYER_ZAKAN_REPORT, -1);
 						}
 						else if (hasQuestItems(killer, BETRAYER_UMBAR_REPORT))
 						{
-							takeItems(killer, BETRAYER_UMBAR_REPORT, 1);
+							takeItems(killer, BETRAYER_UMBAR_REPORT, -1);
 						}
 						
-						if (getQuestItemsCount(killer, HEAD_OF_BETRAYER) == 2)
+						if (getQuestItemsCount(killer, HEAD_OF_BETRAYER) >= 2)
 						{
 							qs.setCond(4, true);
 						}
@@ -289,11 +289,11 @@ public class Q00414_PathOfTheOrcRaider extends Quest
 					{
 						htmltext = "30501-01.htm";
 					}
-					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) == 1)
+					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) >= 1)
 					{
 						htmltext = "30501-02.htm";
 					}
-					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) == 2)
+					else if (getQuestItemsCount(player, HEAD_OF_BETRAYER) >= 2)
 					{
 						giveItems(player, MARK_OF_RAIDER, 1);
 						final int level = player.getLevel();

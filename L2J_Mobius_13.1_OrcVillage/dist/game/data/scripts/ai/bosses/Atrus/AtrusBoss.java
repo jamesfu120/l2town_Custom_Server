@@ -47,7 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.TargetUnselected;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 
 /**
- * Atrus RaidBoss AI - Version 2025
+ * This class handles the artificial intelligence for the {@code Atrus} raid boss.<br>
+ * It manages the boss behaviors, skill usage, and interactions during combat.
  * @author Notorion
  */
 public class AtrusBoss extends Script
@@ -127,6 +128,12 @@ public class AtrusBoss extends Script
 	private final List<Npc> _activeSeals = new ArrayList<>();
 	private final List<Npc> _powerSeals = new ArrayList<>();
 	
+	/**
+	 * Initializes the {@code AtrusBoss} instance.<br>
+	 * Sets up combat and visual zones.<br>
+	 * Registers necessary IDs for spawning, attacking, and killing.<br>
+	 * Resets global variables and starts the initial quest timer.
+	 */
 	public AtrusBoss()
 	{
 		_combatZone = ZoneManager.getInstance().getZoneByName(ZONE_NAME_COMBAT);
@@ -148,149 +155,19 @@ public class AtrusBoss extends Script
 		
 		GlobalVariablesManager.getInstance().set(ATRUS_VISUAL_VAR, false);
 		
-		startQuestTimer("CHECK_BOUNDARIES", 1000, null, null, true);
+		startScriptTimer("CHECK_BOUNDARIES", 1000, true);
 	}
 	
+	/**
+	 * Handles various boss mechanics and state changes based on specific event strings.<br>
+	 * This method manages visual status, boundary checks, skill loops, and rotation mechanics.<br>
+	 * It also coordinates the spawning of power seals and seal events during combat.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 */
 	@Override
-	public void onSpawn(Npc npc)
-	{
-		if (npc.getId() == ATRUS)
-		{
-			_atrus = npc;
-			_atrus.setRandomWalking(false);
-			_atrus.setTargetable(true);
-			
-			if (_atrus.isAttackable())
-			{
-				_atrus.asAttackable().setCanReturnToSpawnPoint(false);
-			}
-			
-			_isReturning = false;
-			_isMechanicActive = false;
-			_combatStarted = false;
-			_phase1PermanentlyDisabled = false;
-			
-			_hp90Triggered = false;
-			_hp70Triggered = false;
-			_hp60Triggered = false;
-			_hp50Triggered = false;
-			_hp40Triggered = false;
-			
-			_lastReturnAttempt = 0;
-			_comboStep = 0;
-			_outerStormWarmup = 0;
-			_innerStormWarmup = 0;
-			_nextStormAvailable = 0;
-			
-			_activeSeals.clear();
-			_powerSeals.clear();
-			
-			if (_combatZone != null)
-			{
-				World.forEachVisibleObject(npc, Npc.class, n ->
-				{
-					if ((n.getId() == CHAOS_SEAL) || (n.getId() == POWER_SEAL))
-					{
-						if (_combatZone.isInsideZone(n))
-						{
-							n.deleteMe();
-						}
-					}
-				});
-			}
-			// 1. Activates the local visual of Kasha Orc Fortress
-			setVisualActive(true);
-			startQuestTimer("WATCH_VISUAL_STATUS", 1000, null, null, true);
-		}
-		else if (npc.getId() == CHAOS_SEAL)
-		{
-			if ((_atrus != null) && !_atrus.isDead())
-			{
-				npc.setTarget(_atrus);
-				npc.setRunning();
-				startQuestTimer("SEAL_CAST_ACTION", 1000, npc, null);
-			}
-		}
-	}
-	
-	public String onDespawn(Npc npc)
-	{
-		if (npc.getId() == ATRUS)
-		{
-			performCleanup();
-		}
-		return null;
-	}
-	
-	private void performCleanup()
-	{
-		GlobalVariablesManager.getInstance().set(ATRUS_VISUAL_VAR, false);
-		// Turns off visual (Broadcast)
-		setVisualActive(false);
-		despawnSeals();
-		despawnPowerSeals();
-		cancelQuestTimers("WATCH_VISUAL_STATUS");
-		cancelQuestTimers("START_SEAL_EVENT");
-		cancelQuestTimers("FINISH_SAFETY_RETURN");
-		cancelQuestTimers("EXECUTE_PULL_TO_CENTER");
-		cancelQuestTimers("START_ROTATION_MECHANIC");
-		cancelQuestTimers("AUTO_SKILL_LOOP");
-		cancelQuestTimers("WARN_OUTER_STORM");
-		cancelQuestTimers("WARN_INNER_STORM");
-		
-		_atrus = null;
-		_isMechanicActive = false;
-		_isReturning = false;
-		_combatStarted = false;
-		_phase1PermanentlyDisabled = false;
-		_outerStormWarmup = 0;
-		_innerStormWarmup = 0;
-		_nextStormAvailable = 0;
-	}
-	
-	private void setVisualActive(boolean active)
-	{
-		GlobalVariablesManager.getInstance().set(ATRUS_VISUAL_VAR, active);
-		
-		if (_visualZone == null)
-		{
-			return;
-		}
-		
-		ExChangeClientEffectInfo packet = new ExChangeClientEffectInfo(0, 0, active ? 2 : 0);
-		
-		for (Player player : _visualZone.getPlayersInside())
-		{
-			if ((player != null) && player.isOnline())
-			{
-				player.broadcastPacket(packet);
-			}
-		}
-	}
-	
-	@Override
-	public void onEnterZone(Creature character, ZoneType zone)
-	{
-		if (character.isPlayer())
-		{
-			if ((_visualZone != null) && (zone.getId() == _visualZone.getId()))
-			{
-				boolean isActive = GlobalVariablesManager.getInstance().getBoolean(ATRUS_VISUAL_VAR, false);
-				if (isActive)
-				{
-					character.sendPacket(new ExChangeClientEffectInfo(0, 0, 2));
-				}
-				else
-				{
-					character.sendPacket(new ExChangeClientEffectInfo(0, 0, 0));
-				}
-			}
-		}
-		super.onEnterZone(character, zone);
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("WATCH_VISUAL_STATUS"))
 		{
@@ -303,9 +180,9 @@ public class AtrusBoss extends Script
 			}
 			else
 			{
-				cancelQuestTimers("WATCH_VISUAL_STATUS");
+				cancelScriptTimers("WATCH_VISUAL_STATUS");
 			}
-			startQuestTimer("WATCH_VISUAL_STATUS", 1000, null, null);
+			startScriptTimer("WATCH_VISUAL_STATUS", 1000);
 		}
 		else if (event.equals("CHECK_BOUNDARIES"))
 		{
@@ -326,7 +203,7 @@ public class AtrusBoss extends Script
 					startSafetyReturn();
 				}
 			}
-			startQuestTimer("CHECK_BOUNDARIES", 1000, null, null);
+			startScriptTimer("CHECK_BOUNDARIES", 1000);
 		}
 		else if (event.equals("AUTO_SKILL_LOOP"))
 		{
@@ -342,7 +219,7 @@ public class AtrusBoss extends Script
 					manageSkills(_atrus);
 				}
 				
-				startQuestTimer("AUTO_SKILL_LOOP", 100, _atrus, null);
+				startScriptTimer("AUTO_SKILL_LOOP", 100, _atrus);
 			}
 		}
 		
@@ -387,7 +264,7 @@ public class AtrusBoss extends Script
 				
 				_atrus.doCast(KASHA_VISUAL_JUMP.getSkill());
 				long jumpTime = KASHA_VISUAL_JUMP.getSkill().getHitTime() + 500;
-				startQuestTimer("EXECUTE_PULL_TO_CENTER", jumpTime, _atrus, null);
+				startScriptTimer("EXECUTE_PULL_TO_CENTER", jumpTime, _atrus);
 			}
 		}
 		else if (event.equals("EXECUTE_PULL_TO_CENTER"))
@@ -398,7 +275,7 @@ public class AtrusBoss extends Script
 				_atrus.setXYZ(SPAWN_LOC.getX(), SPAWN_LOC.getY(), SPAWN_LOC.getZ());
 				_atrus.broadcastPacket(new ValidateLocation(_atrus));
 				
-				startQuestTimer("SPAWN_POWER_SEAL_1", 2000, _atrus, null);
+				startScriptTimer("SPAWN_POWER_SEAL_1", 2000, _atrus);
 			}
 		}
 		
@@ -450,7 +327,7 @@ public class AtrusBoss extends Script
 				if (_isMechanicActive)
 				{
 					_atrus.setInvul(true);
-					startQuestTimer("SPAWN_SEALS_NOW", 500, _atrus, null);
+					startScriptTimer("SPAWN_SEALS_NOW", 500, _atrus);
 				}
 				else
 				{
@@ -482,7 +359,7 @@ public class AtrusBoss extends Script
 				{
 					npc.setTarget(_atrus);
 					npc.doCast(CHAOS_CURE.getSkill());
-					startQuestTimer("SEAL_CAST_ACTION", 1500, npc, null);
+					startScriptTimer("SEAL_CAST_ACTION", 1500, npc);
 				}
 				else
 				{
@@ -495,10 +372,183 @@ public class AtrusBoss extends Script
 		{
 			finishSealEvent(false);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Initializes the boss or seal when it enters the world.<br>
+	 * This method sets up initial states for {@code ATRUS}, {@code CHAOS_SEAL}, and {@code POWER_SEAL}.<br>
+	 * It also activates visual effects and clears previous combat data.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		final int npcId = npc.getId();
+		if (npcId == ATRUS)
+		{
+			_atrus = npc;
+			_atrus.setRandomWalking(false);
+			_atrus.setTargetable(true);
+			
+			if (_atrus.isAttackable())
+			{
+				_atrus.asAttackable().setCanReturnToSpawnPoint(false);
+			}
+			
+			_isReturning = false;
+			_isMechanicActive = false;
+			_combatStarted = false;
+			_phase1PermanentlyDisabled = false;
+			
+			_hp90Triggered = false;
+			_hp70Triggered = false;
+			_hp60Triggered = false;
+			_hp50Triggered = false;
+			_hp40Triggered = false;
+			
+			_lastReturnAttempt = 0;
+			_comboStep = 0;
+			_outerStormWarmup = 0;
+			_innerStormWarmup = 0;
+			_nextStormAvailable = 0;
+			
+			_activeSeals.clear();
+			_powerSeals.clear();
+			
+			if (_combatZone != null)
+			{
+				World.forEachVisibleObject(npc, Npc.class, n ->
+				{
+					final int nId = n.getId();
+					if ((nId == CHAOS_SEAL) || (nId == POWER_SEAL))
+					{
+						if (_combatZone.isInsideZone(n))
+						{
+							n.deleteMe();
+						}
+					}
+				});
+			}
+			// 1. Activates the local visual of Kasha Orc Fortress
+			setVisualActive(true);
+			startScriptTimer("WATCH_VISUAL_STATUS", 1000, true);
+		}
+		else if (npcId == CHAOS_SEAL)
+		{
+			if ((_atrus != null) && !_atrus.isDead())
+			{
+				npc.setTarget(_atrus);
+				npc.setRunning();
+				startScriptTimer("SEAL_CAST_ACTION", 1000, npc);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is removed from the world.<br>
+	 * This method checks if the entity is the boss and performs cleanup tasks.
+	 * @param npc The {@code Npc} instance that is despawning.
+	 * @return A {@code null} value.
+	 */
+	public String onDespawn(Npc npc)
+	{
+		if (npc.getId() == ATRUS)
+		{
+			performCleanup();
+		}
+		return null;
+	}
+	
+	/**
+	 * Resets the boss state and cleans up active mechanics.<br>
+	 * This method disables visuals, removes seals, and cancels all quest timers.<br>
+	 * It also resets internal boolean flags and numeric counters to their default values.
+	 */
+	private void performCleanup()
+	{
+		GlobalVariablesManager.getInstance().set(ATRUS_VISUAL_VAR, false);
+		// Turns off visual (Broadcast)
+		setVisualActive(false);
+		despawnSeals();
+		despawnPowerSeals();
+		cancelScriptTimers("WATCH_VISUAL_STATUS");
+		cancelScriptTimers("START_SEAL_EVENT");
+		cancelScriptTimers("FINISH_SAFETY_RETURN");
+		cancelScriptTimers("EXECUTE_PULL_TO_CENTER");
+		cancelScriptTimers("START_ROTATION_MECHANIC");
+		cancelScriptTimers("AUTO_SKILL_LOOP");
+		cancelScriptTimers("WARN_OUTER_STORM");
+		cancelScriptTimers("WARN_INNER_STORM");
+		
+		_atrus = null;
+		_isMechanicActive = false;
+		_isReturning = false;
+		_combatStarted = false;
+		_phase1PermanentlyDisabled = false;
+		_outerStormWarmup = 0;
+		_innerStormWarmup = 0;
+		_nextStormAvailable = 0;
+	}
+	
+	/**
+	 * Updates the visual state of the boss.<br>
+	 * This method toggles a global variable and sends packets to players in the visual zone.
+	 * @param active The status to set for the visuals. Use {@code true} to enable or {@code false} to disable.
+	 */
+	private void setVisualActive(boolean active)
+	{
+		GlobalVariablesManager.getInstance().set(ATRUS_VISUAL_VAR, active);
+		
+		if (_visualZone == null)
+		{
+			return;
+		}
+		
+		ExChangeClientEffectInfo packet = new ExChangeClientEffectInfo(0, 0, active ? 2 : 0);
+		
+		for (Player player : _visualZone.getPlayersInside())
+		{
+			if ((player != null) && player.isOnline())
+			{
+				player.broadcastPacket(packet);
+			}
+		}
+	}
+	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the character is a player and updates visual effects.<br>
+	 * It interacts with {@code GlobalVariablesManager} to determine active states.
+	 * @param character The {@code Creature} entering the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
+	@Override
+	public void onEnterZone(Creature character, ZoneType zone)
+	{
+		if (character.isPlayer())
+		{
+			if ((_visualZone != null) && (zone.getId() == _visualZone.getId()))
+			{
+				boolean isActive = GlobalVariablesManager.getInstance().getBoolean(ATRUS_VISUAL_VAR, false);
+				if (isActive)
+				{
+					character.sendPacket(new ExChangeClientEffectInfo(0, 0, 2));
+				}
+				else
+				{
+					character.sendPacket(new ExChangeClientEffectInfo(0, 0, 0));
+				}
+			}
+		}
+		super.onEnterZone(character, zone);
+	}
+	
+	/**
+	 * Handles the logic for choosing which routine to execute based on the NPC state.<br>
+	 * It checks if the {@code npc} is alive and capable of acting.<br>
+	 * It switches between phase routines depending on the current health percentage.
+	 * @param npc The {@code Npc} instance to manage.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if ((npc == null) || npc.isDead() || _isReturning || _isMechanicActive)
@@ -514,19 +564,26 @@ public class AtrusBoss extends Script
 			return;
 		}
 		
-		if (_phase1PermanentlyDisabled || (npc.getCurrentHpPercent() <= 50))
+		final int currentHpPercent = npc.getCurrentHpPercent();
+		if (_phase1PermanentlyDisabled || (currentHpPercent <= 50))
 		{
 			managePhase2Routine(npc);
 			return;
 		}
 		
-		if ((npc.getCurrentHpPercent() > 50) && !_phase1PermanentlyDisabled)
+		if ((currentHpPercent > 50) && !_phase1PermanentlyDisabled)
 		{
 			managePhase1Routine(npc);
 			return;
 		}
 	}
 	
+	/**
+	 * Handles the boss logic for phase 2 of the fight.<br>
+	 * It selects a valid target and manages storm skill cooldowns.<br>
+	 * The method also handles casting destruction skills when conditions are met.
+	 * @param npc The {@code Npc} instance representing the boss.
+	 */
 	private void managePhase2Routine(Npc npc)
 	{
 		Attackable monster = npc.asAttackable();
@@ -586,6 +643,12 @@ public class AtrusBoss extends Script
 		}
 	}
 	
+	/**
+	 * Handles the combat logic for phase one of the boss.<br>
+	 * It finds a valid target and selects a skill based on the current combo step.<br>
+	 * The method casts the selected skill if all conditions are met.
+	 * @param npc The {@code Npc} instance performing the actions.
+	 */
 	private void managePhase1Routine(Npc npc)
 	{
 		Attackable monster = npc.asAttackable();
@@ -603,30 +666,38 @@ public class AtrusBoss extends Script
 		switch (_comboStep)
 		{
 			case 0:
+			{
 				skillToCast = KASHA_WAVE;
 				break;
+			}
 			case 1:
+			{
 				skillToCast = KASHA_WAVE;
 				break;
+			}
 			case 2:
+			{
 				skillToCast = KASHA_PULL;
 				break;
+			}
 			case 3:
+			{
 				skillToCast = KASHA_SWEEP;
 				break;
+			}
 			case 4:
-				skillToCast = KASHA_BASIC_ATTACK;
-				break;
 			case 5:
-				skillToCast = KASHA_BASIC_ATTACK;
-				break;
 			case 6:
+			{
 				skillToCast = KASHA_BASIC_ATTACK;
 				break;
+			}
 			default:
+			{
 				skillToCast = KASHA_WAVE;
 				_comboStep = 0;
 				break;
+			}
 		}
 		
 		if ((skillToCast != null) && SkillCaster.checkUseConditions(npc, skillToCast.getSkill()))
@@ -640,6 +711,14 @@ public class AtrusBoss extends Script
 		}
 	}
 	
+	/**
+	 * Selects a valid {@code Creature} to attack based on specific rules.<br>
+	 * It prioritizes random players in the combat zone or the most hated monster.<br>
+	 * It also ensures that summons are redirected to their owners if applicable.<br>
+	 * Returns {@code null} if the selected target is dead or outside the combat zone.
+	 * @param monster The {@code Attackable} entity used to determine aggression.
+	 * @return The chosen {@code Creature} target or {@code null}.
+	 */
 	private Creature getValidTarget(Attackable monster)
 	{
 		Creature target = null;
@@ -684,6 +763,13 @@ public class AtrusBoss extends Script
 		return target;
 	}
 	
+	/**
+	 * Spawns a power seal and makes the boss attack it.<br>
+	 * This method handles the transition to the power seal event.<br>
+	 * It resets the boss actions and initiates movement toward the new target.
+	 * @param loc The location where the power seal will be spawned.
+	 * @param nextEvent The name of the event to trigger after this one finishes.
+	 */
 	private void spawnAndAttackPowerSeal(Location loc, String nextEvent)
 	{
 		if ((_atrus == null) || _atrus.isDead())
@@ -708,10 +794,20 @@ public class AtrusBoss extends Script
 		_atrus.broadcastPacket(new FlyToLocation(_atrus, jumpLoc, FlyType.CHARGE));
 		
 		_atrus.setTarget(seal);
-		startQuestTimer("ATTACK_POWER_SEAL", 800, seal, null);
-		startQuestTimer(nextEvent, 4000, _atrus, null);
+		startScriptTimer("ATTACK_POWER_SEAL", 800, seal);
+		startScriptTimer(nextEvent, 4000, _atrus);
 	}
 	
+	/**
+	 * Handles the logic triggered when an attack occurs.<br>
+	 * This method checks the health of the {@code Npc} to trigger specific boss phases and mechanics.<br>
+	 * It also handles target validation and teleportation for players outside the combat zone.
+	 * @param npc The {@code Npc} instance being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt in the attack.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -720,7 +816,7 @@ public class AtrusBoss extends Script
 			if (!_combatStarted)
 			{
 				_combatStarted = true;
-				startQuestTimer("AUTO_SKILL_LOOP", 1000, npc, null);
+				startScriptTimer("AUTO_SKILL_LOOP", 1000, npc);
 			}
 			
 			if (_isReturning)
@@ -771,7 +867,7 @@ public class AtrusBoss extends Script
 			if ((hpPercent <= 90) && (hpPercent > 68) && !_hp90Triggered)
 			{
 				_hp90Triggered = true;
-				startQuestTimer("START_ROTATION_MECHANIC", 100, npc, null);
+				startScriptTimer("START_ROTATION_MECHANIC", 100, npc);
 				return;
 			}
 			
@@ -779,7 +875,7 @@ public class AtrusBoss extends Script
 			if ((hpPercent <= 70) && (hpPercent > 62) && !_hp70Triggered)
 			{
 				_hp70Triggered = true;
-				startQuestTimer("START_ROTATION_MECHANIC", 100, npc, null);
+				startScriptTimer("START_ROTATION_MECHANIC", 100, npc);
 				return;
 			}
 			
@@ -787,7 +883,7 @@ public class AtrusBoss extends Script
 			if ((hpPercent <= 60) && (hpPercent > 53) && !_hp60Triggered)
 			{
 				_hp60Triggered = true;
-				startQuestTimer("START_ROTATION_MECHANIC", 100, npc, null);
+				startScriptTimer("START_ROTATION_MECHANIC", 100, npc);
 				return;
 			}
 			
@@ -801,6 +897,11 @@ public class AtrusBoss extends Script
 		}
 	}
 	
+	/**
+	 * Initiates the safety return sequence for the boss.<br>
+	 * This method resets the boss state and moves it back to its spawn location.<br>
+	 * It also makes the boss invulnerable and clears all active targets.
+	 */
 	private void startSafetyReturn()
 	{
 		_lastReturnAttempt = System.currentTimeMillis();
@@ -838,9 +939,15 @@ public class AtrusBoss extends Script
 		_atrus.setXYZ(SPAWN_LOC.getX(), SPAWN_LOC.getY(), SPAWN_LOC.getZ());
 		_atrus.broadcastPacket(new ValidateLocation(_atrus));
 		
-		startQuestTimer("FINISH_SAFETY_RETURN", 2000, _atrus, null);
+		startScriptTimer("FINISH_SAFETY_RETURN", 2000, _atrus);
 	}
 	
+	/**
+	 * Initiates the seal event mechanic for the boss.<br>
+	 * Checks if {@code _atrus} is alive before starting.<br>
+	 * Broadcasts a screen message to players in the {@code _combatZone}.<br>
+	 * Triggers either a safety return or a quest timer based on distance.
+	 */
 	private void startSealEvent()
 	{
 		if ((_atrus == null) || _atrus.isDead())
@@ -861,10 +968,15 @@ public class AtrusBoss extends Script
 		}
 		else
 		{
-			startQuestTimer("SPAWN_SEALS_NOW", 100, _atrus, null);
+			startScriptTimer("SPAWN_SEALS_NOW", 100, _atrus);
 		}
 	}
 	
+	/**
+	 * Spawns the chaos seals for the boss event.<br>
+	 * This method removes existing seals before adding new ones.<br>
+	 * It also starts a quest timer to check the event result.
+	 */
 	private void spawnSeals()
 	{
 		_isReturning = false;
@@ -876,12 +988,19 @@ public class AtrusBoss extends Script
 		_activeSeals.add(addSpawn(CHAOS_SEAL, SEAL_LOC_1, false, 0));
 		_activeSeals.add(addSpawn(CHAOS_SEAL, SEAL_LOC_2, false, 0));
 		
-		startQuestTimer("CHECK_EVENT_RESULT", 10000, _atrus, null);
+		startScriptTimer("CHECK_EVENT_RESULT", 10000, _atrus);
 	}
 	
+	/**
+	 * Handles the completion of the seal event.<br>
+	 * It broadcasts a message to the {@code _combatZone} based on the result.<br>
+	 * If the event fails, it damages players and heals {@code _atrus}.<br>
+	 * Finally, it cleans up the seals and resets the boss state.
+	 * @param success The boolean indicating if the seal was destroyed successfully.
+	 */
 	private void finishSealEvent(boolean success)
 	{
-		cancelQuestTimer("CHECK_EVENT_RESULT", _atrus, null);
+		cancelScriptTimer("CHECK_EVENT_RESULT", _atrus);
 		
 		if (_combatZone != null)
 		{
@@ -930,23 +1049,34 @@ public class AtrusBoss extends Script
 			_atrus.setInvul(false);
 			_atrus.setImmobilized(false);
 			_isMechanicActive = false;
-			startQuestTimer("START_SEAL_EVENT", 120000, _atrus, null);
+			startScriptTimer("START_SEAL_EVENT", 120000, _atrus);
 		}
 	}
 	
+	/**
+	 * Removes all currently active seals from the world.<br>
+	 * This method cancels any quest timers associated with each seal.<br>
+	 * It then deletes the {@code Npc} objects and clears the internal list.
+	 */
 	private void despawnSeals()
 	{
 		for (Npc seal : _activeSeals)
 		{
 			if (seal != null)
 			{
-				cancelQuestTimer("SEAL_CAST_ACTION", seal, null);
+				cancelScriptTimer("SEAL_CAST_ACTION", seal);
 				seal.deleteMe();
 			}
 		}
 		_activeSeals.clear();
 	}
 	
+	/**
+	 * Removes all active power seals from the world.<br>
+	 * This method iterates through the {@code _powerSeals} list.<br>
+	 * It calls {@code deleteMe()} on each non-null seal.<br>
+	 * Finally, it clears the {@code _powerSeals} list.
+	 */
 	private void despawnPowerSeals()
 	{
 		for (Npc seal : _powerSeals)
@@ -959,14 +1089,22 @@ public class AtrusBoss extends Script
 		_powerSeals.clear();
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * It performs cleanup for the boss or updates seal mechanics.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		if (npc.getId() == ATRUS)
+		final int npcId = npc.getId();
+		if (npcId == ATRUS)
 		{
 			performCleanup();
 		}
-		else if (npc.getId() == CHAOS_SEAL)
+		else if (npcId == CHAOS_SEAL)
 		{
 			_activeSeals.remove(npc);
 			if (_activeSeals.isEmpty() && _isMechanicActive)
@@ -976,6 +1114,11 @@ public class AtrusBoss extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code Atrus} class.<br>
+	 * It initializes a new instance of {@code AtrusBoss}.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new AtrusBoss();

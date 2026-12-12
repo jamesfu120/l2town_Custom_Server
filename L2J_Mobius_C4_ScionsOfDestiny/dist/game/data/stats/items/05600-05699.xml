@@ -166,7 +166,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">226</stat>
-			<stat type="mAtk">167</stat>
+			<stat type="mAtk">152</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -196,7 +196,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">226</stat>
-			<stat type="mAtk">167</stat>
+			<stat type="mAtk">152</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -227,7 +227,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">226</stat>
-			<stat type="mAtk">167</stat>
+			<stat type="mAtk">152</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -267,7 +267,6 @@
 		</stats>
 		<skills>
 			<skill id="3552" level="1" /> <!-- Special Ability: PvP Damage -->
-			<skill id="3498" level="1" />
 		</skills>
 	</item>
 	<item id="5609" type="Weapon" name="Carnage Bow">

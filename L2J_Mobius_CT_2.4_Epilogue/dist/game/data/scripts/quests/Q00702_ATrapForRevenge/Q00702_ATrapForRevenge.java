@@ -1,50 +1,85 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00702_ATrapForRevenge;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 import quests.Q10273_GoodDayToFly.Q10273_GoodDayToFly;
 
 /**
  * A Trap for Revenge (702)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00702_ATrapForRevenge extends Quest
 {
-	// NPC
+	// NPCs
 	private static final int PLENOS = 32563;
 	private static final int LEKON = 32557;
 	private static final int TENIUS = 32555;
-	private static final int[] MONSTERS =
+	
+	// Monsters
+	private static final int MUTANT_DRAKE_WING = 25626;
+	
+	// One row per drake: chance, count on a hit, count on a miss.
+	private static final Map<Integer, int[]> DRAKES = new HashMap<>();
+	// @formatter:off
+	static
 	{
-		22612,
-		22613,
-		25632,
-		22610,
-		22611,
-		25631,
-		25626
+		DRAKES.put(22612, new int[]{413, 2, 1}); // Drac lvl 1
+		DRAKES.put(22613, new int[]{440, 2, 1}); // Drac lvl 2
+		DRAKES.put(25632, new int[]{996, 1, 0}); // Drac lvl 3
+		DRAKES.put(22610, new int[]{485, 2, 1}); // Drake Wing Knave lvl 1
+		DRAKES.put(22611, new int[]{451, 2, 1}); // Drake Wing Knave lvl 2
+		DRAKES.put(25631, new int[]{485, 2, 1}); // Drake Wing Knave lvl 3
+	}
+	
+	// The mutant rolls one row: chance, spread, base.
+	private static final int[][] MUTANT_HORNS =
+	{
+		{ 708, 2,  1}, { 978, 3,  3}, { 994, 4,  6}, { 998, 4, 10}, {1000, 5, 14}
 	};
+	
+	// Tenius pays one row of crafting stones on top of the adena, three of each at most.
+	private static final int[][] HORN_PRIZES =
+	{
+		{ 210},
+		{ 340, 9628},
+		{ 470, 9629},
+		{ 600, 9630},
+		{ 720, 9628, 9629},
+		{ 840, 9629, 9630},
+		{ 960, 9628, 9630},
+		{1000, 9628, 9629, 9630}
+	};
+	// @formatter:on
 	
 	// Items
 	private static final int DRAKES_FLESH = 13877;
@@ -53,392 +88,303 @@ public class Q00702_ATrapForRevenge extends Quest
 	private static final int VARIANT_DRAKE_WING_HORNS = 13880;
 	private static final int EXTRACTED_RED_STAR_STONE = 14009;
 	
+	// Misc
+	private static final int MIN_LEVEL = 78;
+	private static final int DRAKES_FLESH_ADENA = 100;
+	private static final int VARIANT_DRAKE_WING_HORNS_ADENA = 200000;
+	private static final int BAIT_INGREDIENT_COUNT = 100;
+	
 	public Q00702_ATrapForRevenge()
 	{
 		super(702, "A Trap for Revenge");
 		addStartNpc(PLENOS);
 		addTalkId(PLENOS, LEKON, TENIUS);
-		addKillId(MONSTERS);
+		addKillId(MUTANT_DRAKE_WING);
+		addKillId(DRAKES.keySet());
 		registerQuestItems(DRAKES_FLESH, ROTTEN_BLOOD, BAIT_FOR_DRAKES, VARIANT_DRAKE_WING_HORNS);
 	}
 	
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
 		
-		if (event.equalsIgnoreCase("32563-04.htm"))
+		// Plenos explains the job on one page and takes the answer on the next.
+		final boolean briefing = event.equals("32563-03.htm");
+		if (briefing || event.equals("32563-04.htm"))
 		{
-			qs.startQuest();
-		}
-		else if (event.equalsIgnoreCase("32563-07.html"))
-		{
-			htmltext = hasQuestItems(player, DRAKES_FLESH) ? "32563-08.html" : "32563-07.html";
-		}
-		else if (event.equalsIgnoreCase("32563-09.html"))
-		{
-			giveAdena(player, getQuestItemsCount(player, DRAKES_FLESH) * 100, false);
-			takeItems(player, DRAKES_FLESH, -1);
-		}
-		else if (event.equalsIgnoreCase("32563-11.html"))
-		{
-			if (hasQuestItems(player, VARIANT_DRAKE_WING_HORNS))
+			if (!qs.isCreated() || !canStart(player))
 			{
-				giveAdena(player, getQuestItemsCount(player, VARIANT_DRAKE_WING_HORNS) * 200000, false);
-				takeItems(player, VARIANT_DRAKE_WING_HORNS, -1);
-				htmltext = "32563-12.html";
-			}
-			else
-			{
-				htmltext = "32563-11.html";
-			}
-		}
-		else if (event.equalsIgnoreCase("32563-14.html"))
-		{
-			qs.exitQuest(true, true);
-		}
-		else if (event.equalsIgnoreCase("32557-03.html"))
-		{
-			if (!hasQuestItems(player, ROTTEN_BLOOD) && (getQuestItemsCount(player, EXTRACTED_RED_STAR_STONE) < 100))
-			{
-				htmltext = "32557-03.html";
-			}
-			else if (hasQuestItems(player, ROTTEN_BLOOD) && (getQuestItemsCount(player, EXTRACTED_RED_STAR_STONE) < 100))
-			{
-				htmltext = "32557-04.html";
-			}
-			else if (!hasQuestItems(player, ROTTEN_BLOOD) && (getQuestItemsCount(player, EXTRACTED_RED_STAR_STONE) >= 100))
-			{
-				htmltext = "32557-05.html";
-			}
-			else if (hasQuestItems(player, ROTTEN_BLOOD) && (getQuestItemsCount(player, EXTRACTED_RED_STAR_STONE) >= 100))
-			{
-				giveItems(player, BAIT_FOR_DRAKES, 1);
-				takeItems(player, ROTTEN_BLOOD, 1);
-				takeItems(player, EXTRACTED_RED_STAR_STONE, 100);
-				htmltext = "32557-06.html";
-			}
-		}
-		else if (event.equalsIgnoreCase("32555-03.html"))
-		{
-			qs.setCond(2, true);
-		}
-		else if (event.equalsIgnoreCase("32555-05.html"))
-		{
-			qs.exitQuest(true, true);
-		}
-		else if (event.equalsIgnoreCase("32555-06.html"))
-		{
-			if (getQuestItemsCount(player, DRAKES_FLESH) < 100)
-			{
-				htmltext = "32555-06.html";
-			}
-			else
-			{
-				htmltext = "32555-07.html";
-			}
-		}
-		else if (event.equalsIgnoreCase("32555-08.html"))
-		{
-			giveItems(player, ROTTEN_BLOOD, 1);
-			takeItems(player, DRAKES_FLESH, 100);
-		}
-		else if (event.equalsIgnoreCase("32555-10.html"))
-		{
-			if (hasQuestItems(player, VARIANT_DRAKE_WING_HORNS))
-			{
-				htmltext = "32555-11.html";
-			}
-			else
-			{
-				htmltext = "32555-10.html";
-			}
-		}
-		else if (event.equalsIgnoreCase("32555-15.html"))
-		{
-			final int i0 = getRandom(1000);
-			final int i1 = getRandom(1000);
-			if ((i0 >= 500) && (i1 >= 600))
-			{
-				giveAdena(player, getRandom(49917) + 125000, false);
-				if (i1 < 720)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9629, getRandom(3) + 1);
-				}
-				else if (i1 < 840)
-				{
-					giveItems(player, 9629, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				else if (i1 < 960)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				else if (i1 < 1000)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9629, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				
-				htmltext = "32555-15.html";
-			}
-			else if ((i0 >= 500) && (i1 < 600))
-			{
-				giveAdena(player, getRandom(49917) + 125000, false);
-				if (i1 < 210)
-				{
-					// Do nothing.
-				}
-				else if (i1 < 340)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-				}
-				else if (i1 < 470)
-				{
-					giveItems(player, 9629, getRandom(3) + 1);
-				}
-				else if (i1 < 600)
-				{
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				
-				htmltext = "32555-16.html";
-			}
-			else if ((i0 < 500) && (i1 >= 600))
-			{
-				giveAdena(player, getRandom(49917) + 25000, false);
-				if (i1 < 720)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9629, getRandom(3) + 1);
-				}
-				else if (i1 < 840)
-				{
-					giveItems(player, 9629, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				else if (i1 < 960)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				else if (i1 < 1000)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-					giveItems(player, 9629, getRandom(3) + 1);
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				
-				htmltext = "32555-17.html";
-			}
-			else if ((i0 < 500) && (i1 < 600))
-			{
-				giveAdena(player, getRandom(49917) + 25000, false);
-				if (i1 < 210)
-				{
-					// Do nothing.
-				}
-				else if (i1 < 340)
-				{
-					giveItems(player, 9628, getRandom(3) + 1);
-				}
-				else if (i1 < 470)
-				{
-					giveItems(player, 9629, getRandom(3) + 1);
-				}
-				else if (i1 < 600)
-				{
-					giveItems(player, 9630, getRandom(3) + 1);
-				}
-				
-				htmltext = "32555-18.html";
+				return null;
 			}
 			
-			takeItems(player, VARIANT_DRAKE_WING_HORNS, 1);
+			if (!briefing)
+			{
+				qs.startQuest();
+			}
+			
+			return event;
 		}
 		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 2);
-		if (partyMember == null)
+		// Tenius does the same before he sends anyone after the drakes.
+		final boolean pitch = event.equals("32555-02.html");
+		if (pitch || event.equals("32555-03.html"))
 		{
-			return;
+			if (!qs.isCond(1))
+			{
+				return null;
+			}
+			
+			if (!pitch)
+			{
+				qs.setCond(2, true);
+			}
+			
+			return event;
 		}
 		
-		final int chance = getRandom(1000);
-		switch (npc.getId())
+		// Every page below hangs off a hunt page, the trades and the abort chain alike.
+		if (!qs.isCond(2))
 		{
-			case 22612:
+			return null;
+		}
+		
+		switch (event)
+		{
+			case "32563-07.html":
 			{
-				if (chance < 413)
-				{
-					giveItems(player, DRAKES_FLESH, 2);
-				}
-				else
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
+				return hasQuestItems(player, DRAKES_FLESH) ? "32563-08.html" : event;
 			}
-			case 22613:
+			case "32563-09.html":
 			{
-				if (chance < 440)
+				final long flesh = getQuestItemsCount(player, DRAKES_FLESH);
+				if (flesh < 1)
 				{
-					giveItems(player, DRAKES_FLESH, 2);
-				}
-				else
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
-			}
-			case 25632:
-			{
-				if (chance < 996)
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
-			}
-			case 22610:
-			{
-				if (chance < 485)
-				{
-					giveItems(player, DRAKES_FLESH, 2);
-				}
-				else
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
-			}
-			case 22611:
-			{
-				if (chance < 451)
-				{
-					giveItems(player, DRAKES_FLESH, 2);
-				}
-				else
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
-			}
-			case 25631:
-			{
-				if (chance < 485)
-				{
-					giveItems(player, DRAKES_FLESH, 2);
-				}
-				else
-				{
-					giveItems(player, DRAKES_FLESH, 1);
-				}
-				break;
-			}
-			case 25626:
-			{
-				int count = 0;
-				if (chance < 708)
-				{
-					count = getRandom(2) + 1;
-				}
-				else if (chance < 978)
-				{
-					count = getRandom(3) + 3;
-				}
-				else if (chance < 994)
-				{
-					count = getRandom(4) + 6;
-				}
-				else if (chance < 998)
-				{
-					count = getRandom(4) + 10;
-				}
-				else if (chance < 1000)
-				{
-					count = getRandom(5) + 14;
+					return null;
 				}
 				
-				giveItems(player, VARIANT_DRAKE_WING_HORNS, count);
-				break;
+				giveAdena(player, flesh * DRAKES_FLESH_ADENA, false);
+				takeItems(player, DRAKES_FLESH, -1);
+				return event;
+			}
+			case "32563-11.html":
+			{
+				final long horns = getQuestItemsCount(player, VARIANT_DRAKE_WING_HORNS);
+				if (horns < 1)
+				{
+					return event;
+				}
+				
+				giveAdena(player, horns * VARIANT_DRAKE_WING_HORNS_ADENA, false);
+				takeItems(player, VARIANT_DRAKE_WING_HORNS, -1);
+				return "32563-12.html";
+			}
+			case "32563-14.html":
+			case "32555-05.html":
+			{
+				qs.exitQuest(true, true);
+				return event;
+			}
+			case "32557-03.html":
+			{
+				final boolean blood = hasQuestItems(player, ROTTEN_BLOOD);
+				if (getQuestItemsCount(player, EXTRACTED_RED_STAR_STONE) < BAIT_INGREDIENT_COUNT)
+				{
+					return blood ? "32557-04.html" : event;
+				}
+				
+				if (!blood)
+				{
+					return "32557-05.html";
+				}
+				
+				giveItems(player, BAIT_FOR_DRAKES, 1);
+				takeItems(player, ROTTEN_BLOOD, -1);
+				takeItems(player, EXTRACTED_RED_STAR_STONE, BAIT_INGREDIENT_COUNT);
+				return "32557-06.html";
+			}
+			case "32555-06.html":
+			{
+				return getQuestItemsCount(player, DRAKES_FLESH) < BAIT_INGREDIENT_COUNT ? event : "32555-07.html";
+			}
+			case "32555-08.html":
+			{
+				if (getQuestItemsCount(player, DRAKES_FLESH) < BAIT_INGREDIENT_COUNT)
+				{
+					return null;
+				}
+				
+				giveItems(player, ROTTEN_BLOOD, 1);
+				takeItems(player, DRAKES_FLESH, BAIT_INGREDIENT_COUNT);
+				return event;
+			}
+			case "32555-10.html":
+			{
+				return hasQuestItems(player, VARIANT_DRAKE_WING_HORNS) ? "32555-11.html" : event;
+			}
+			case "32555-15.html":
+			{
+				return hasQuestItems(player, VARIANT_DRAKE_WING_HORNS) ? gambleHorn(player) : null;
+			}
+			case "32563-10.html":
+			{
+				return hasQuestItems(player, DRAKES_FLESH) ? event : null;
+			}
+			case "32555-09.html":
+			{
+				return getQuestItemsCount(player, DRAKES_FLESH) < BAIT_INGREDIENT_COUNT ? null : event;
+			}
+			case "32555-12.html":
+			case "32555-13.html":
+			case "32555-14.html":
+			{
+				return hasQuestItems(player, VARIANT_DRAKE_WING_HORNS) ? event : null;
+			}
+			case "32563-13.html":
+			{
+				return event;
 			}
 		}
 		
-		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (npc.getId() == PLENOS)
+		final int npcId = npc.getId();
+		if (qs.isCreated())
 		{
-			switch (qs.getState())
+			if (npcId != PLENOS)
 			{
-				case State.CREATED:
-				{
-					final QuestState prev = player.getQuestState(Q10273_GoodDayToFly.class.getSimpleName());
-					htmltext = ((prev != null) && prev.isCompleted() && (player.getLevel() >= 78)) ? "32563-01.htm" : "32563-02.htm";
-					break;
-				}
-				case State.STARTED:
-				{
-					htmltext = (qs.isCond(1)) ? "32563-05.html" : "32563-06.html";
-					break;
-				}
+				return getNoQuestMsg(player);
+			}
+			
+			return canStart(player) ? "32563-01.htm" : "32563-02.htm";
+		}
+		
+		final boolean hunting = qs.isCond(2);
+		if (!qs.isCond(1) && !hunting)
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		switch (npcId)
+		{
+			case PLENOS:
+			{
+				return hunting ? "32563-06.html" : "32563-05.html";
+			}
+			case LEKON:
+			{
+				return hunting ? "32557-02.html" : "32557-01.html";
+			}
+			case TENIUS:
+			{
+				return hunting ? "32555-04.html" : "32555-01.html";
 			}
 		}
 		
-		if (qs.getState() == State.STARTED)
+		return getNoQuestMsg(player);
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// The mutant pays every member who is on the hunt and close enough to see it fall.
+		final int npcId = npc.getId();
+		if (npcId == MUTANT_DRAKE_WING)
 		{
-			if (npc.getId() == LEKON)
+			final Party party = killer.getParty();
+			if (party == null)
 			{
-				switch (qs.getCond())
-				{
-					case 1:
-					{
-						htmltext = "32557-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "32557-02.html";
-						break;
-					}
-				}
+				rewardHorns(killer, npc);
+				return;
 			}
-			else if (npc.getId() == TENIUS)
+			
+			for (Player member : party.getMembers())
 			{
-				switch (qs.getCond())
+				rewardHorns(member, npc);
+			}
+			
+			return;
+		}
+		
+		// The drakes pay one drawn member, the killer counting twice in the draw.
+		final QuestState qs = getRandomPartyMemberState(killer, 2, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final int[] drop = DRAKES.get(npcId);
+		final int count = getRandom(1000) < drop[0] ? drop[1] : drop[2];
+		if (count < 1)
+		{
+			return;
+		}
+		
+		final Player winner = qs.getPlayer();
+		giveItems(winner, DRAKES_FLESH, count);
+		playSound(winner, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+	}
+	
+	private void rewardHorns(Player player, Npc npc)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isCond(2) || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, true))
+		{
+			return;
+		}
+		
+		final int roll = getRandom(1000);
+		for (int[] rung : MUTANT_HORNS)
+		{
+			if (roll < rung[0])
+			{
+				giveItems(player, VARIANT_DRAKE_WING_HORNS, getRandom(rung[1]) + rung[2]);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				return;
+			}
+		}
+	}
+	
+	private String gambleHorn(Player player)
+	{
+		// One roll picks the purse, a second picks the stones and the page that reports them.
+		final boolean rich = getRandom(1000) >= 500;
+		final int roll = getRandom(1000);
+		giveAdena(player, getRandom(49917) + (rich ? 125000 : 25000), false);
+		for (int[] prize : HORN_PRIZES)
+		{
+			if (roll < prize[0])
+			{
+				for (int i = 1; i < prize.length; i++)
 				{
-					case 1:
-					{
-						htmltext = "32555-01.html";
-						break;
-					}
-					case 2:
-					{
-						htmltext = "32555-04.html";
-						break;
-					}
+					giveItems(player, prize[i], getRandom(3) + 1);
 				}
+				
+				break;
 			}
 		}
 		
-		return htmltext;
+		takeItems(player, VARIANT_DRAKE_WING_HORNS, 1);
+		if (roll < 600)
+		{
+			return rich ? "32555-16.html" : "32555-18.html";
+		}
+		
+		return rich ? "32555-15.html" : "32555-17.html";
+	}
+	
+	private static boolean canStart(Player player)
+	{
+		final QuestState previous = player.getQuestState(Q10273_GoodDayToFly.class.getSimpleName());
+		return (player.getLevel() >= MIN_LEVEL) && (previous != null) && previous.isCompleted();
 	}
 }

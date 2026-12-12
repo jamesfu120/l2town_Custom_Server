@@ -24,12 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Increases power of skills that consume Momentum (charging skills).<br>
- * Applied by Brave Spear - Momentum Power (skill 31182).<br>
+ * Increases the power of skills that consume {@code Momentum} (charging skills).<br>
+ * This effect is applied by Brave Spear - Momentum Power (skill {@code 31182}).
  * @author michaldoroz7
  */
 public class ChargingSkillPower extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ChargingSkillPower} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the initial values.
+	 */
 	public ChargingSkillPower(StatSet params)
 	{
 		super(params, Stat.CHARGING_SKILL_POWER);

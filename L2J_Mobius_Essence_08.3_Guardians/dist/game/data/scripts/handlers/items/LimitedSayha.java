@@ -28,10 +28,21 @@ import org.l2jmobius.gameserver.handler.IItemHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
+ * Handles the logic for the {@code LimitedSayha} item.<br>
+ * This class manages specific behaviors and interactions when a player uses or interacts with this item.
  * @author Mode
  */
 public class LimitedSayha implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a specific item on a {@code Playable} entity.<br>
+	 * It checks if the user is a {@code Player} and updates their grace time.<br>
+	 * The item is destroyed if the update is successful.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} being used.
+	 * @param forceUse A boolean flag indicating if the use should be forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

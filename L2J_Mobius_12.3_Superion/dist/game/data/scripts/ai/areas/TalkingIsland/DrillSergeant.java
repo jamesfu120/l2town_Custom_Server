@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Drill Sergeant AI.
+ * This class defines the artificial intelligence behavior for the {@code DrillSergeant} NPC.<br>
+ * It handles the specific logic and interactions for this character on Talking Island.
  * @author St3eT
  */
 public class DrillSergeant extends Script
@@ -36,13 +37,25 @@ public class DrillSergeant extends Script
 	private final int[] SOCIAL_ACTIONS = {9, 10, 11, 1 };
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code DrillSergeant} class.<br>
+	 * This prevents other classes from creating new instances of this script.<br>
+	 * It initializes the spawn ID for the sergeant NPC.
+	 */
 	private DrillSergeant()
 	{
 		addSpawnId(SERGANT);
 	}
 	
+	/**
+	 * Handles specific events for the drill sergeant script.<br>
+	 * It manages social actions and updates nearby guards.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the interaction.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("SOCIAL_SHOW"))
 		{
@@ -54,7 +67,7 @@ public class DrillSergeant extends Script
 				if (chars.getId() == GUARD)
 				{
 					chars.getVariables().set("SOCIAL_ACTION_ID", socialActionId);
-					startQuestTimer("SOCIAL_ACTION", getRandom(500, 1500), chars, null);
+					startScriptTimer("SOCIAL_ACTION", getRandom(500, 1500), chars);
 				}
 			});
 		}
@@ -66,21 +79,31 @@ public class DrillSergeant extends Script
 				npc.broadcastSocialAction(socialActionId);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} enters the world.<br>
+	 * It checks if the {@code Npc} ID matches the sergeant.<br>
+	 * It starts a quest timer for specific actions.<br>
+	 * It disables random animations for the {@code Npc}.
+	 * @param npc The {@code Npc} instance that just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if (npc.getId() == SERGANT)
 		{
-			startQuestTimer("SOCIAL_SHOW", 10000, npc, null, true);
+			startScriptTimer("SOCIAL_SHOW", 10000, npc, true);
 		}
 		
 		npc.setRandomAnimation(false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code DrillSergeant} class.<br>
+	 * It initializes a new instance of the {@code DrillSergeant} object.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new DrillSergeant();

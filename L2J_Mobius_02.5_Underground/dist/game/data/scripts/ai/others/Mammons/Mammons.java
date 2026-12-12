@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Mammons AI.
+ * This class handles the artificial intelligence for {@code Mammon} NPCs.<br>
+ * It defines their behaviors and actions within the game world.
  * @author St3eT
  */
 public class Mammons extends Script
@@ -74,6 +75,11 @@ public class Mammons extends Script
 	private static final int TELEPORT_DELAY = 3600000; // 60min
 	private static final List<Npc> _mammons = new ArrayList<>();
 	
+	/**
+	 * Initializes the {@code Mammons} script.<br>
+	 * Registers the required NPCs and talk IDs.<br>
+	 * Starts the respawn timer for the teleport event.
+	 */
 	private Mammons()
 	{
 		addStartNpc(MAMMONS);
@@ -81,9 +87,18 @@ public class Mammons extends Script
 		addFirstTalkId(MAMMONS);
 		
 		onEvent("RESPAWN_MAMMONS", null, null);
-		startQuestTimer("RESPAWN_MAMMONS", TELEPORT_DELAY, null, null, true);
+		startScriptTimer("RESPAWN_MAMMONS", TELEPORT_DELAY, true);
 	}
 	
+	/**
+	 * Handles specific events for the Mammon NPCs.<br>
+	 * This method processes HTML responses and manages the spawning of Mammon entities.<br>
+	 * It can also clear existing spawns and create new ones in random locations.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -104,25 +119,7 @@ public class Mammons extends Script
 			}
 			case "RESPAWN_MAMMONS":
 			{
-				if (!_mammons.isEmpty())
-				{
-					_mammons.stream().filter(Objects::nonNull).forEach(Npc::deleteMe);
-					_mammons.clear();
-				}
-				
-				final int town = getRandom(3);
-				final Npc blacksmith = addSpawn(MAMMONS[0], BLACKSMITH_LOC[town]);
-				final Npc merchant = addSpawn(MAMMONS[1], MERCHANT_LOC[town]);
-				final Npc priest = addSpawn(MAMMONS[2], PRIEST_LOC[town]);
-				_mammons.addAll(Arrays.asList(blacksmith, merchant, priest));
-				if (blacksmith != null)
-				{
-					blacksmith.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(RANDOM_SAY));
-					if (NpcConfig.ANNOUNCE_MAMMON_SPAWN)
-					{
-						World.broadcastToAllOnlinePlayers("Mammon's has been spawned in Town of " + blacksmith.getCastle().getName() + ".", false);
-					}
-				}
+				respawnMammons();
 				break;
 			}
 		}
@@ -130,12 +127,70 @@ public class Mammons extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the script timers of the Mammon NPCs.<br>
+	 * It respawns the Mammons when the teleport timer fires.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} instance the timer runs on.
+	 * @param player The {@code Player} the timer runs for.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "RESPAWN_MAMMONS":
+			{
+				respawnMammons();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the specific HTML file path for the NPC.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * Respawns the Mammons in a random town and removes the previous ones.
+	 */
+	private void respawnMammons()
+	{
+		if (!_mammons.isEmpty())
+		{
+			_mammons.stream().filter(Objects::nonNull).forEach(Npc::deleteMe);
+			_mammons.clear();
+		}
+		
+		final int town = getRandom(3);
+		final Npc blacksmith = addSpawn(MAMMONS[0], BLACKSMITH_LOC[town]);
+		final Npc merchant = addSpawn(MAMMONS[1], MERCHANT_LOC[town]);
+		final Npc priest = addSpawn(MAMMONS[2], PRIEST_LOC[town]);
+		_mammons.addAll(Arrays.asList(blacksmith, merchant, priest));
+		if (blacksmith != null)
+		{
+			blacksmith.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(RANDOM_SAY));
+			if (NpcConfig.ANNOUNCE_MAMMON_SPAWN)
+			{
+				World.broadcastToAllOnlinePlayers("Mammon's has been spawned in Town of " + blacksmith.getCastle().getName() + ".", false);
+			}
+		}
+	}
+	
+	/**
+	 * This is the entry point for the {@code Mammons} class.<br>
+	 * It initializes a new instance of the {@code Mammons} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Mammons();

@@ -2,13 +2,22 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
 	<skill id="1048100" toLevel="1" name="Money Laundering">
 		<!-- Allows you to obtain money from mafia's funds. -->
-		<icon>icon.skill11030</icon>
-		<operateType>A1</operateType>
-		<castRange>800</castRange>
-		<effectPoint>-2</effectPoint>
+		<icon>Icon.start_washing</icon>
+		<castRange>150</castRange>
+		<effectRange>400</effectRange>
+		<isMagic>4</isMagic>
 		<hitTime>15000</hitTime>
-		<isDebuff>true</isDebuff>
-		<reuseDelay>30000</reuseDelay>
+		<magicLevel>85</magicLevel>
+		<operateType>A1</operateType>
+		<mpConsume>50</mpConsume>
+		<reuseDelay>15000</reuseDelay>
+		<staticReuse>true</staticReuse>
+		<targetType>TARGET</targetType>
+		<affectScope>SINGLE</affectScope>
+		<effects>
+			<effect name="ExchangeBloodCoin">
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048101" toLevel="1" name="Wanted">
 		<!-- Lets you find and inflict a mortal wound on Mafia Leader Luciano. Other players can attack you. All received Critical Damage +1000 -->
@@ -53,6 +62,11 @@
 		<effectPoint>-100</effectPoint>
 		<hitTime>1000</hitTime>
 		<reuseDelay>6000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>15000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048106" toLevel="1" name="Aura Spike">
 		<operateType>A1</operateType>
@@ -66,6 +80,12 @@
 		<castRange>600</castRange>
 		<effectPoint>-100</effectPoint>
 		<hitTime>3000</hitTime>
+		<reuseDelay>8000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>18000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048108" toLevel="1" name="Melee Advantage">
 		<!-- Speed +30. Acquired XP/ SP +30% -->
@@ -82,6 +102,12 @@
 		<effectPoint>-9</effectPoint>
 		<hitTime>300</hitTime>
 		<mpConsume>11</mpConsume>
+		<reuseDelay>4000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>12000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048110" toLevel="1" name="Heavy Burden">
 		<!-- <<font color="FF8000">Rush skill</font>> Attacks the target applying <font color="FFFFFF">Vulcan's Soul</font> that explodes in 3 sec. <font color="FFFFFF">Vulcan's Soul</font> deals AoE damage. -->
@@ -199,6 +225,12 @@
 		<coolTime>500</coolTime>
 		<effectPoint>-1000</effectPoint>
 		<hitTime>3500</hitTime>
+		<reuseDelay>12000</reuseDelay>
+		<effects>
+			<effect name="PhysicalDamage">
+				<power>22000</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048127" toLevel="1" name="Icing">
 		<!-- The avalanche has immobilized you. -->
@@ -248,9 +280,31 @@
 	<skill id="1048134" toLevel="1" name="Knocks nearby enemies down.">
 		<!-- Knocks the enemy back. -->
 		<icon>icon.skill0003</icon>
-		<operateType>A1</operateType>
-		<effectPoint>-250</effectPoint>
-		<hitTime>2000</hitTime>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<affectObject>NOT_FRIEND</affectObject>
+		<abnormalTime>3</abnormalTime>
+		<abnormalType>KNOCKDOWN</abnormalType>
+		<abnormalVisualEffect>KNOCKDOWN</abnormalVisualEffect>
+		<activateRate>50</activateRate>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectRange>300</affectRange>
+		<effectPoint>-1800</effectPoint>
+		<effectRange>1000</effectRange>
+		<isDebuff>true</isDebuff>
+		<lvlBonusRate>20</lvlBonusRate>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>80</magicLevel>
+		<trait>KNOCKBACK</trait>
+		<reuseDelay>20000</reuseDelay>
+		<effects>
+			<effect name="KnockBack">
+				<distance>700</distance>
+				<speed>600</speed>
+				<type>THROW_UP</type>
+				<chance>100</chance>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="1048135" toLevel="1" name="Berserker">
 		<!-- Increases the boss' stats. -->

@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 
 /**
+ * This class provides an admin command to identify missing {@code .htm} files in the game cache.<br>
+ * It scans the server's loaded assets and reports any missing resources to the console.
  * @author Mobius
  */
 public class AdminMissingHtmls implements IAdminCommandHandler
@@ -50,6 +52,13 @@ public class AdminMissingHtmls implements IAdminCommandHandler
 		"admin_next_missing_html"
 	};
 	
+	/**
+	 * Processes administrative commands to find NPCs with missing HTML files.<br>
+	 * It checks for specific NPC types and verifies if their required HTML paths exist in the cache.
+	 * @param command The command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -77,15 +86,18 @@ public class AdminMissingHtmls implements IAdminCommandHandler
 						&& !results.contains(obj.getId()))
 					{
 						final Npc npc = obj.asNpc();
-						if ((npc.getLocation().getX() > topLeftX) && (npc.getLocation().getX() < bottomRightX) && (npc.getLocation().getY() > topLeftY) && (npc.getLocation().getY() < bottomRightY) && npc.isTalkable() && !npc.hasListener(EventType.ON_NPC_FIRST_TALK))
+						final int npcId = npc.getId();
+						final int locX = npc.getLocation().getX();
+						final int locY = npc.getLocation().getY();
+						if ((locX > topLeftX) && (locX < bottomRightX) && (locY > topLeftY) && (locY < bottomRightY) && npc.isTalkable() && !npc.hasListener(EventType.ON_NPC_FIRST_TALK))
 						{
-							if ((npc.getHtmlPath(npc.getId(), 0, null).equals("data/html/npcdefault.htm"))//
-								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npc.getId() + ".htm") == null)) //
-								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npc.getId() + ".htm") == null)))
+							if ((npc.getHtmlPath(npcId, 0, null).equals("data/html/npcdefault.htm"))//
+								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npcId + ".htm") == null)) //
+								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npcId + ".htm") == null)))
 							{
-								results.add(npc.getId());
+								results.add(npcId);
 							}
 						}
 					}
@@ -114,15 +126,16 @@ public class AdminMissingHtmls implements IAdminCommandHandler
 						&& !results.contains(obj.getId()))
 					{
 						final Npc npc = obj.asNpc();
+						final int npcId = npc.getId();
 						if (npc.isTalkable() && !npc.hasListener(EventType.ON_NPC_FIRST_TALK))
 						{
-							if ((npc.getHtmlPath(npc.getId(), 0, null).equals("data/html/npcdefault.htm")) //
-								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npc.getId() + ".htm") == null)) //
-								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npc.getId() + ".htm") == null)))
+							if ((npc.getHtmlPath(npcId, 0, null).equals("data/html/npcdefault.htm")) //
+								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npcId + ".htm") == null)) //
+								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npcId + ".htm") == null)))
 							{
-								results.add(npc.getId());
+								results.add(npcId);
 							}
 						}
 					}
@@ -148,16 +161,17 @@ public class AdminMissingHtmls implements IAdminCommandHandler
 						&& !(obj instanceof FlyTerrainObject))
 					{
 						final Npc npc = obj.asNpc();
+						final int npcId = npc.getId();
 						if (npc.isTalkable() && !npc.hasListener(EventType.ON_NPC_FIRST_TALK))
 						{
-							if ((npc.getHtmlPath(npc.getId(), 0, null).equals("data/html/npcdefault.htm")) //
-								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npc.getId() + ".htm") == null)) //
-								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npc.getId() + ".htm") == null)) //
-								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npc.getId() + ".htm") == null)))
+							if ((npc.getHtmlPath(npcId, 0, null).equals("data/html/npcdefault.htm")) //
+								|| ((obj instanceof Fisherman) && (HtmCache.getInstance().getHtm(null, "data/html/fisherman/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Warehouse) && (HtmCache.getInstance().getHtm(null, "data/html/warehouse/" + npcId + ".htm") == null)) //
+								|| (((obj instanceof Merchant) && !(obj instanceof Fisherman)) && (HtmCache.getInstance().getHtm(null, "data/html/merchant/" + npcId + ".htm") == null)) //
+								|| ((obj instanceof Guard) && (HtmCache.getInstance().getHtm(null, "data/html/guard/" + npcId + ".htm") == null)))
 							{
 								activeChar.teleToLocation(npc);
-								activeChar.sendSysMessage("NPC " + npc.getId() + " does not have a default html.");
+								activeChar.sendSysMessage("NPC " + npcId + " does not have a default html.");
 								break;
 							}
 						}
@@ -170,6 +184,11 @@ public class AdminMissingHtmls implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

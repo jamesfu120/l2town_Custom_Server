@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -45,7 +44,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import quests.Q00144_PailakaInjuredDragon.Q00144_PailakaInjuredDragon;
 
 /**
- * Pailaka Injured Dragon instance zone.
+ * Defines the instance zone for the Pailaka (Varka Silenos Barracks) area.<br>
+ * This class handles the specific logic and scripts required for this instance.
  * @author Zoey76, Mobius
  */
 public class PailakaInjuredDragon extends InstanceScript
@@ -131,8 +131,14 @@ public class PailakaInjuredDragon extends InstanceScript
 	}
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code PailakaInjuredDragon} class.<br>
+	 * This constructor initializes the instance script with required spawn and kill IDs.<br>
+	 * It sets up specific behaviors for monsters like {@code LATANA}.
+	 */
 	private PailakaInjuredDragon()
 	{
+		super(INSTANCE_ID);
 		addSpawnId(LATANA, LATANA_SKILL_USE, INJURED_DRAGON_CAMERA_1, INJURED_DRAGON_CAMERA_2);
 		addCreatureSeeId(LATANA, INJURED_DRAGON_CAMERA_1);
 		addAttackId(LATANA);
@@ -142,17 +148,15 @@ public class PailakaInjuredDragon extends InstanceScript
 		addEnterZoneId(NOEXIT_ZONES.keySet());
 	}
 	
-	@Override
-	protected void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, ENTRY_POINT, world.getInstanceId(), false);
-	}
-	
+	/**
+	 * Handles specific events for the Pailaka Injured Dragon instance.<br>
+	 * This method processes logic for entering, re-entering, and exiting the instance.<br>
+	 * It updates the quest state and returns the corresponding HTML text file.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return The path to the HTML text file or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -160,30 +164,47 @@ public class PailakaInjuredDragon extends InstanceScript
 		{
 			case "enter":
 			{
-				enterInstance(player, INSTANCE_ID);
+				enterInstance(player, npc, INSTANCE_ID);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the Pailaka Injured Dragon instance.<br>
+	 * It moves Latana through her introduction, her stance and her fight, and runs the camera sequences.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} involved in the timer.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "LATANA_500":
 			{
 				// She stays on the ground until timer 502, which is the shot that lifts her.
 				spawnIntroTarget(npc);
-				startQuestTimer("LATANA_501", 3000, npc, player);
+				startScriptTimer("LATANA_501", 3000, npc, player);
 				break;
 			}
 			case "LATANA_STANCE":
 			{
 				// The client drops the standing pose whenever it redraws the npc,
-				//  and the cinematic camera makes it redraw, so the pose has to be reasserted until the cinematic is over.
+				// and the cinematic camera makes it redraw, so the pose has to be reasserted until the cinematic is over.
 				keepUpright(npc);
 				if (npc.getVariables().getBoolean("cinematic", false))
 				{
-					startQuestTimer("LATANA_STANCE", 1500, npc, player);
+					startScriptTimer("LATANA_STANCE", 1500, npc, player);
 				}
 				break;
 			}
 			case "LATANA_501":
 			{
-				startQuestTimer("LATANA_502", 3000, npc, player);
+				startScriptTimer("LATANA_502", 3000, npc, player);
 				break;
 			}
 			case "LATANA_502":
@@ -193,33 +214,33 @@ public class PailakaInjuredDragon extends InstanceScript
 				npc.disableCoreAI(false);
 				addAttackDesire(npc, player, 1);
 				startStanceLoop(npc, player);
-				startQuestTimer("LATANA_503", 9700, npc, player);
+				startScriptTimer("LATANA_503", 9700, npc, player);
 				break;
 			}
 			case "LATANA_503":
 			{
 				keepUpright(npc);
 				castOnIntroTarget(npc, STUN);
-				startQuestTimer("LATANA_504", 6030, npc, player);
+				startScriptTimer("LATANA_504", 6030, npc, player);
 				break;
 			}
 			case "LATANA_504":
 			{
 				keepUpright(npc);
-				startQuestTimer("LATANA_505", 4000, npc, player);
+				startScriptTimer("LATANA_505", 4000, npc, player);
 				break;
 			}
 			case "LATANA_505":
 			{
 				keepUpright(npc);
-				startQuestTimer("LATANA_2000", 1000, npc, player);
+				startScriptTimer("LATANA_2000", 1000, npc, player);
 				break;
 			}
 			case "LATANA_600":
 			{
 				startStanceLoop(npc, player);
 				spawnIntroTarget(npc);
-				startQuestTimer("LATANA_602", 2000, npc, player);
+				startScriptTimer("LATANA_602", 2000, npc, player);
 				break;
 			}
 			case "LATANA_602":
@@ -227,30 +248,30 @@ public class PailakaInjuredDragon extends InstanceScript
 				// Electric Flame is an aura, Latana casts it on herself.
 				npc.setTarget(npc);
 				npc.doCast(ELECTRIC_FLAME.getSkill());
-				startQuestTimer("LATANA_603", 2500, npc, player);
+				startScriptTimer("LATANA_603", 2500, npc, player);
 				break;
 			}
 			case "LATANA_603":
 			{
 				castOnIntroTarget(npc, STUN);
-				startQuestTimer("LATANA_604", 6030, npc, player);
+				startScriptTimer("LATANA_604", 6030, npc, player);
 				break;
 			}
 			case "LATANA_604":
 			{
-				startQuestTimer("LATANA_2000", 6000, npc, player);
+				startScriptTimer("LATANA_2000", 6000, npc, player);
 				break;
 			}
 			case "LATANA_2000":
 			{
 				// Both cinematic paths hand the fight back before this runs, but this loop is the one thing that always reaches her,
-				//  so it repeats the handover rather than trust a chain of timers.
+				// so it repeats the handover rather than trust a chain of timers.
 				npc.disableCoreAI(false);
 				keepUpright(npc);
-
+				
 				if (player == null)
 				{
-					startQuestTimer("LATANA_2000", 3000, npc, null);
+					startScriptTimer("LATANA_2000", 3000, npc);
 				}
 				else
 				{
@@ -281,7 +302,7 @@ public class PailakaInjuredDragon extends InstanceScript
 						npc.doCast(FIRE_BREATH.getSkill());
 					}
 					
-					startQuestTimer("LATANA_2000", 6000, npc, player);
+					startScriptTimer("LATANA_2000", 6000, npc, player);
 				}
 				break;
 			}
@@ -298,8 +319,8 @@ public class PailakaInjuredDragon extends InstanceScript
 			}
 			case "LATANA_SKILL_USE_1002":
 			{
-				startQuestTimer("SCE_BOSS_2ND_SKILL", 2000, npc, player);
-				startQuestTimer("LATANA_SKILL_USE_2002", 5000, npc, player);
+				startScriptTimer("SCE_BOSS_2ND_SKILL", 2000, npc, player);
+				startScriptTimer("LATANA_SKILL_USE_2002", 5000, npc, player);
 				break;
 			}
 			case "LATANA_SKILL_USE_2002":
@@ -311,75 +332,75 @@ public class PailakaInjuredDragon extends InstanceScript
 			case "INJURED_DRAGON_CAMERA_1_1000":
 			{
 				player.sendPacket(new SpecialCamera(npc, 600, 200, 5, 0, 15000, 10000, -10, 8, 1, 1, 1));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1001", 2000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1001", 2000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1001":
 			{
 				player.sendPacket(new SpecialCamera(npc, 400, 200, 5, 4000, 15000, 10000, -10, 8, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1002", 4000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1002", 4000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1002":
 			{
 				player.sendPacket(new SpecialCamera(npc, 300, 195, 4, 1500, 15000, 10000, -5, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1003", 1700, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1003", 1700, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1003":
 			{
 				player.sendPacket(new SpecialCamera(npc, 130, 2, 5, 0, 15000, 10000, 0, 0, 1, 0, 1));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1004", 2000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1004", 2000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1004":
 			{
 				player.sendPacket(new SpecialCamera(npc, 220, 0, 4, 800, 15000, 10000, 5, 10, 1, 0, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1005", 2000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1005", 2000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1005":
 			{
 				player.sendPacket(new SpecialCamera(npc, 250, 185, 5, 4000, 15000, 10000, -5, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1006", 4000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1006", 4000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1006":
 			{
 				player.sendPacket(new SpecialCamera(npc, 200, 0, 5, 2000, 15000, 10000, 0, 25, 1, 0, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_1007", 4530, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_1007", 4530, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_1007":
 			{
 				player.sendPacket(new SpecialCamera(npc, 300, -3, 5, 3500, 15000, 6000, 0, 6, 1, 0, 0));
 				endCinematic(npc);
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc, null);
+				startScriptTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_2000":
 			{
 				player.sendPacket(new SpecialCamera(npc, 250, 0, 6, 0, 15000, 10000, 2, 0, 1, 0, 1));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_2001", 2000, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_2001", 2000, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_2001":
 			{
 				player.sendPacket(new SpecialCamera(npc, 230, 0, 5, 2000, 15000, 10000, 0, 0, 1, 0, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_2002", 2500, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_2002", 2500, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_2002":
 			{
 				player.sendPacket(new SpecialCamera(npc, 180, 175, 2, 1500, 15000, 10000, 0, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_1_2003", 1500, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_1_2003", 1500, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_1_2003":
 			{
 				player.sendPacket(new SpecialCamera(npc, 300, 180, 5, 1500, 15000, 3000, 0, 6, 1, 1, 0));
 				endCinematic(npc);
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 3000, npc, null);
+				startScriptTimer("INJURED_DRAGON_CAMERA_9999", 3000, npc);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_9999":
@@ -389,31 +410,31 @@ public class PailakaInjuredDragon extends InstanceScript
 			}
 			case "INJURED_DRAGON_CAMERA_2_1000":
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
+				final Instance world = npc.getInstanceWorld();
 				if (world != null)
 				{
 					final Player plr = world.getAllowed().getFirst();
 					plr.sendPacket(new SpecialCamera(npc, 450, 200, 3, 0, 15000, 10000, -15, 20, 1, 1, 1));
-					startQuestTimer("INJURED_DRAGON_CAMERA_2_1001", 100, npc, plr);
+					startScriptTimer("INJURED_DRAGON_CAMERA_2_1001", 100, npc, plr);
 				}
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_2_1001":
 			{
 				player.sendPacket(new SpecialCamera(npc, 350, 200, 5, 5600, 15000, 10000, -15, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_2_1002", 5600, npc, player);
+				startScriptTimer("INJURED_DRAGON_CAMERA_2_1002", 5600, npc, player);
 				break;
 			}
 			case "INJURED_DRAGON_CAMERA_2_1002":
 			{
 				player.sendPacket(new SpecialCamera(npc, 360, 200, 5, 1000, 15000, 2000, -15, 10, 1, 1, 0));
-				startQuestTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc, null);
+				startScriptTimer("INJURED_DRAGON_CAMERA_9999", 10000, npc);
 				break;
 			}
 			case "SCE_BOSS_2ND_SKILL":
 			{
 				// Latana is the one casting. Retail aims at the marker, but the marker is a non attackable Folk, so the fan would resolve to nothing.
-				//  It stands on the player, so aim there instead.
+				// It stands on the player, so aim there instead.
 				final Npc latana = npc.getVariables().getObject("param1", Npc.class);
 				final Player victim = npc.getVariables().getObject("param2", Player.class);
 				if ((latana != null) && (victim != null) && (latana.calculateDistance2D(npc) <= 900))
@@ -425,38 +446,56 @@ public class PailakaInjuredDragon extends InstanceScript
 			}
 			case "SCE_RATANA_CAMERA_START":
 			{
-				final InstanceWorld world = InstanceManager.getInstance().getWorld(npc.getInstanceId());
+				final Instance world = npc.getInstanceWorld();
 				if (world == null)
 				{
 					break;
 				}
-
+				
 				// The shots are framed from the camera NPC, which stands still, not from the moving boss.
 				final Npc camera = world.getNpc(INJURED_DRAGON_CAMERA_1);
 				if (camera == null)
 				{
 					break;
 				}
-
+				
 				switch (npc.getScriptValue())
 				{
 					case 1:
 					{
-						startQuestTimer("INJURED_DRAGON_CAMERA_1_1000", 10, camera, player);
+						startScriptTimer("INJURED_DRAGON_CAMERA_1_1000", 10, camera, player);
 						break;
 					}
 					case 2:
 					{
-						startQuestTimer("INJURED_DRAGON_CAMERA_1_2000", 10, camera, player);
+						startScriptTimer("INJURED_DRAGON_CAMERA_1_2000", 10, camera, player);
 					}
 				}
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles logic when a player enters the instance.<br>
+	 * It teleports the player to the starting point.
+	 * @param player The {@code Player} entering the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean indicating if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		player.teleToLocation(ENTRY_POINT, instance);
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the interaction occurs within an instance.<br>
+	 * It triggers specific quest events or visibility changes based on the NPC type.
+	 * @param npc The {@code Npc} that performs the seeing action.
+	 * @param creature The {@code Creature} that is being seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -475,15 +514,15 @@ public class PailakaInjuredDragon extends InstanceScript
 					
 					if (qs.isCond(4))
 					{
-						startQuestTimer("LATANA_9000", 1000, npc, player);
+						startScriptTimer("LATANA_9000", 1000, npc, player);
 						npc.getVariables().set("i_ai0", true);
 					}
 					else
 					{
 						playSound(player, QuestSound.BS08_A);
 						npc.setScriptValue(1);
-						startQuestTimer("SCE_RATANA_CAMERA_START", 2000, npc, player);
-						startQuestTimer("LATANA_500", 1000, npc, player);
+						startScriptTimer("SCE_RATANA_CAMERA_START", 2000, npc, player);
+						startScriptTimer("LATANA_500", 1000, npc, player);
 						npc.getVariables().set("i_ai2", true);
 					}
 				}
@@ -500,6 +539,15 @@ public class PailakaInjuredDragon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method checks quest conditions and triggers specific animations or skills.<br>
+	 * It also manages special behaviors based on the NPC's health percentage.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -513,15 +561,15 @@ public class PailakaInjuredDragon extends InstanceScript
 			
 			if (qs.isCond(4))
 			{
-				startQuestTimer("LATANA_9000", 1000, npc, player);
+				startScriptTimer("LATANA_9000", 1000, npc, player);
 				npc.getVariables().set("i_ai0", true);
 			}
 			else
 			{
 				playSound(player, QuestSound.BS08_A);
 				npc.setScriptValue(2);
-				startQuestTimer("SCE_RATANA_CAMERA_START", 4000, npc, player);
-				startQuestTimer("LATANA_600", 1000, npc, player);
+				startScriptTimer("SCE_RATANA_CAMERA_START", 4000, npc, player);
+				startScriptTimer("LATANA_600", 1000, npc, player);
 				npc.getVariables().set("i_ai2", true);
 			}
 		}
@@ -531,16 +579,23 @@ public class PailakaInjuredDragon extends InstanceScript
 			npc.setTarget(player);
 			npc.doCast(ANGER.getSkill());
 			npc.getVariables().set("i_ai0", true);
-			startQuestTimer("LATANA_4000", 120000, npc, player);
+			startScriptTimer("LATANA_4000", 120000, npc, player);
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a living player in the correct instance.<br>
+	 * It teleports players back to a spawn point if they try to bypass monster walls.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
 		if (creature.isPlayer() && !creature.isDead() && !creature.isTeleporting() && creature.asPlayer().isOnline())
 		{
-			final InstanceWorld world = InstanceManager.getInstance().getWorld(creature);
+			final Instance world = creature.getInstanceWorld();
 			if ((world != null) && (world.getTemplateId() == INSTANCE_ID))
 			{
 				// If a player wants to go by a mob wall without kill it, he will be returned back to a spawn point.
@@ -555,8 +610,7 @@ public class PailakaInjuredDragon extends InstanceScript
 						}
 						
 						creature.getAI().setIntentionIdle();
-						creature.setInstanceId(world.getInstanceId());
-						creature.teleToLocation(zoneTeleport[0], zoneTeleport[1], zoneTeleport[2], true);
+						creature.teleToLocation(zoneTeleport[0], zoneTeleport[1], zoneTeleport[2], 0, true, world);
 						break;
 					}
 				}
@@ -564,6 +618,12 @@ public class PailakaInjuredDragon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is spawned in the instance.<br>
+	 * It sets specific parameters and timers based on the NPC ID.<br>
+	 * This method manages special behaviors like camera effects and skill desires.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -573,15 +633,15 @@ public class PailakaInjuredDragon extends InstanceScript
 			{
 				npc.setLethalable(false);
 				npc.disableCoreAI(true);
-
+				
 				// The template carries her retail walk and run speeds, but retail never issues a pursuit: its combat loop only asks for melee once the player is already within 100 units, and no handler delegates to the parent class.
-				//  Immobilizing her is how that reads here, and it puts the AI on the movementDisable path, which casts at range and melees what comes close.
+				// Immobilizing her is how that reads here, and it puts the AI on the movementDisable path, which casts at range and melees what comes close.
 				npc.setImmobilized(true);
 				break;
 			}
 			case LATANA_SKILL_USE:
 			{
-				startQuestTimer("LATANA_SKILL_USE_1002", 10, npc, null);
+				startScriptTimer("LATANA_SKILL_USE_1002", 10, npc);
 				final Npc latana = npc.getVariables().getObject("param1", Npc.class);
 				if (latana != null)
 				{
@@ -591,17 +651,25 @@ public class PailakaInjuredDragon extends InstanceScript
 			}
 			case INJURED_DRAGON_CAMERA_1:
 			{
-				// startQuestTimer("INJURED_DRAGON_CAMERA_1_3000", 10, npc, null);
+				// startScriptTimer("INJURED_DRAGON_CAMERA_1_3000", 10, npc);
 				break;
 			}
 			case INJURED_DRAGON_CAMERA_2:
 			{
-				startQuestTimer("INJURED_DRAGON_CAMERA_2_1000", 1, npc, null);
+				startScriptTimer("INJURED_DRAGON_CAMERA_2_1000", 1, npc);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks if the kill occurred inside an instance.<br>
+	 * It rewards items or spawns new entities based on the specific NPC type.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -609,8 +677,9 @@ public class PailakaInjuredDragon extends InstanceScript
 		{
 			case LATANA:
 			{
-				addSpawn(INJURED_DRAGON_CAMERA_2, 105974, -41794, -1784, 32768, false, 0, false, npc.getInstanceId());
-				addSpawn(KETRA_ORC_SUPPORTER_2, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 0, false, npc.getInstanceId());
+				final int npcInstanceId = npc.getInstanceId();
+				addSpawn(INJURED_DRAGON_CAMERA_2, 105974, -41794, -1784, 32768, false, 0, false, npcInstanceId);
+				addSpawn(KETRA_ORC_SUPPORTER_2, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 0, false, npcInstanceId);
 				break;
 			}
 			case GRAZING_ANTELOPE:
@@ -753,9 +822,9 @@ public class PailakaInjuredDragon extends InstanceScript
 		final Npc target = addSpawn(INJURED_DRAGON_TARGET, TARGET_POINT.getX(), TARGET_POINT.getY(), TARGET_POINT.getZ(), 0, false, 60000, false, latana.getInstanceId());
 		latana.getVariables().set("c_ai1", target);
 	}
-
+	
 	// The cinematic shots are display casts.
-	//  The marker is a non attackable Folk, so a real cast would resolve to an empty target list and every target type except AURA is dropped in that case.
+	// The marker is a non attackable Folk, so a real cast would resolve to an empty target list and every target type except AURA is dropped in that case.
 	private void castOnIntroTarget(Npc latana, SkillHolder holder)
 	{
 		final Npc target = latana.getVariables().getObject("c_ai1", Npc.class);
@@ -763,36 +832,36 @@ public class PailakaInjuredDragon extends InstanceScript
 		{
 			return;
 		}
-
+		
 		latana.setTarget(target);
 		latana.broadcastPacket(new MagicSkillUse(latana, target, holder.getSkillId(), holder.getSkillLevel(), holder.getSkill().getHitTime(), 0));
 	}
-
+	
 	// Latana lies on the ground whenever she is out of combat stance.
-	//  The task keeps the server from calling the stance off, and the packet is what actually puts the client in the standing pose.
-	//  AbstractAI.clientStartAutoAttack refuses to send it while the core AI is disabled, hence the direct broadcast.
+	// The task keeps the server from calling the stance off, and the packet is what actually puts the client in the standing pose.
+	// AbstractAI.clientStartAutoAttack refuses to send it while the core AI is disabled, hence the direct broadcast.
 	private void keepUpright(Npc latana)
 	{
 		AttackStanceTaskManager.getInstance().addAttackStanceTask(latana);
 		latana.broadcastPacket(new AutoAttackStart(latana.getObjectId()));
 	}
-
+	
 	private void startStanceLoop(Npc latana, Player player)
 	{
 		latana.getVariables().set("cinematic", true);
 		keepUpright(latana);
-		startQuestTimer("LATANA_STANCE", 1500, latana, player);
+		startScriptTimer("LATANA_STANCE", 1500, latana, player);
 	}
-
+	
 	// The last camera shot is where the cinematic really ends, so that is where Latana takes over.
 	private void endCinematic(Npc camera)
 	{
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(camera.getInstanceId());
+		final Instance world = camera.getInstanceWorld();
 		if (world == null)
 		{
 			return;
 		}
-
+		
 		final Npc latana = world.getNpc(LATANA);
 		if (latana != null)
 		{
@@ -801,8 +870,16 @@ public class PailakaInjuredDragon extends InstanceScript
 			keepUpright(latana);
 		}
 	}
-
+	
 	// Spawns Mage Type silenos behind the one that was killed. Aggro against the player that kill the mob.
+	/**
+	 * Spawns a mage NPC behind a specific target.<br>
+	 * This method calculates the position based on the {@code npc} heading.<br>
+	 * The new mage will be set to attack the {@code player}.
+	 * @param npc The source NPC used to determine spawn location.
+	 * @param player The player that the spawned mage should target.
+	 * @param mageId The ID of the mage type to spawn.
+	 */
 	private void spawnMageBehind(Npc npc, Player player, int mageId)
 	{
 		final double rads = Math.toRadians(LocationUtil.convertHeadingToDegree(npc.getSpawn().getHeading()) + 180);
@@ -813,6 +890,12 @@ public class PailakaInjuredDragon extends InstanceScript
 	}
 	
 	// This will check if there is other mob alive in this wall of mobs. If all mobs in the first row are dead then despawn the second row mobs, the mages.
+	/**
+	 * Checks if the specified {@code Npc} is the last one remaining in a wall.<br>
+	 * If no mobs from the first row are alive, it deletes the corresponding mobs in the second row.<br>
+	 * This method handles specific NPC IDs to manage group spawning logic.
+	 * @param npc The {@code Npc} object to check for its position and status.
+	 */
 	private void checkIfLastInWall(Npc npc)
 	{
 		final Collection<Npc> knowns = World.getVisibleObjectsInRange(npc, Npc.class, 700);
@@ -963,6 +1046,11 @@ public class PailakaInjuredDragon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code PailakaInjuredDragon} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new PailakaInjuredDragon();

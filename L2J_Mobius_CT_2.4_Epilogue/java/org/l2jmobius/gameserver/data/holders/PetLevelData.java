@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.holders;
 
@@ -20,14 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.MoveType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Stats definition for each pet level.
- * @author JIV
+ * This class defines the statistics associated with each individual pet level.<br>
+ * It serves as a data holder for scaling pet attributes based on their progression.
+ * @author JIV, Mobius
  */
 public class PetLevelData
 {
 	private final int _ownerExpTaken;
 	private final int _petFeedBattle;
 	private final int _petFeedNormal;
+	private final int _petFeedBattleOnRide;
+	private final int _petFeedNormalOnRide;
 	private final float _petMAtk;
 	private final long _petMaxExp;
 	private final int _petMaxFeed;
@@ -46,7 +53,15 @@ public class PetLevelData
 	private final double _fastSwimSpeedOnRide;
 	private final double _slowFlySpeedOnRide;
 	private final double _fastFlySpeedOnRide;
+	private final double _pAtkOnRide;
+	private final double _mAtkOnRide;
+	private final double _attackSpeedOnRide;
 	
+	/**
+	 * Creates a new {@code PetLevelData} instance using the provided stats.<br>
+	 * This constructor maps values from a {@code StatSet} to internal pet properties.
+	 * @param set The {@code StatSet} containing all required pet statistics.
+	 */
 	public PetLevelData(StatSet set)
 	{
 		_ownerExpTaken = set.getInt("get_exp_type");
@@ -60,6 +75,8 @@ public class PetLevelData
 		_petMaxFeed = set.getInt("max_meal");
 		_petFeedBattle = set.getInt("consume_meal_in_battle");
 		_petFeedNormal = set.getInt("consume_meal_in_normal");
+		_petFeedBattleOnRide = set.getInt("consume_meal_in_battle_on_ride", _petFeedBattle);
+		_petFeedNormalOnRide = set.getInt("consume_meal_in_normal_on_ride", _petFeedNormal);
 		_petRegenHP = set.getFloat("org_hp_regen");
 		_petRegenMP = set.getFloat("org_mp_regen");
 		_petSoulShot = set.getShort("soulshot_count");
@@ -70,10 +87,15 @@ public class PetLevelData
 		_fastSwimSpeedOnRide = set.getDouble("fastSwimSpeedOnRide", 0);
 		_slowFlySpeedOnRide = set.getDouble("slowFlySpeedOnRide", 0);
 		_fastFlySpeedOnRide = set.getDouble("fastFlySpeedOnRide", 0);
+		_pAtkOnRide = set.getDouble("pattack_on_ride", 0);
+		_mAtkOnRide = set.getDouble("mattack_on_ride", 0);
+		_attackSpeedOnRide = set.getDouble("attack_speed_on_ride", 0);
 	}
 	
 	/**
-	 * @return the owner's experience points consumed by the pet.
+	 * Returns the amount of experience gained by the owner.<br>
+	 * This value is specific to the current pet level data.
+	 * @return the owner experience taken as an {@code int}.
 	 */
 	public int getOwnerExpTaken()
 	{
@@ -81,7 +103,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's food consume rate at battle state.
+	 * Retrieves the amount of feed required for a battle. <br>
+	 * This value is specific to the pet's level data.
+	 * @return The {@code int} value representing the battle feed requirement.
 	 */
 	public int getPetFeedBattle()
 	{
@@ -89,7 +113,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's food consume rate at normal state.
+	 * Retrieves the normal feed amount for a pet.<br>
+	 * This value is used to determine how much food is consumed during regular feeding.
+	 * @return The integer value of the normal pet feed.
 	 */
 	public int getPetFeedNormal()
 	{
@@ -97,7 +123,54 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's Magical Attack.
+	 * Retrieves the feed consumed in battle while the pet is ridden.
+	 * @return The battle feed rate on ride, the plain battle rate when the data has none.
+	 */
+	public int getPetFeedBattleOnRide()
+	{
+		return _petFeedBattleOnRide;
+	}
+	
+	/**
+	 * Retrieves the feed consumed out of battle while the pet is ridden.
+	 * @return The normal feed rate on ride, the plain normal rate when the data has none.
+	 */
+	public int getPetFeedNormalOnRide()
+	{
+		return _petFeedNormalOnRide;
+	}
+	
+	/**
+	 * Retrieves the P. Atk. the mount attacks with while ridden.
+	 * @return the ridden P. Atk., or 0 if the mount has none.
+	 */
+	public double getPAtkOnRide()
+	{
+		return _pAtkOnRide;
+	}
+	
+	/**
+	 * Retrieves the M. Atk. the mount attacks with while ridden.
+	 * @return the ridden M. Atk., or 0 if the mount has none.
+	 */
+	public double getMAtkOnRide()
+	{
+		return _mAtkOnRide;
+	}
+	
+	/**
+	 * Retrieves the attack speed of the mount while ridden.
+	 * @return the ridden attack speed, or 0 if the mount has none.
+	 */
+	public double getAttackSpeedOnRide()
+	{
+		return _attackSpeedOnRide;
+	}
+	
+	/**
+	 * Retrieves the Magic Attack value for the pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The magic attack value as a {@code float}.
 	 */
 	public float getPetMAtk()
 	{
@@ -105,7 +178,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's maximum experience points.
+	 * Retrieves the maximum experience points for a pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The maximum experience as a {@code long}.
 	 */
 	public long getPetMaxExp()
 	{
@@ -113,7 +188,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's maximum feed points.
+	 * Retrieves the maximum feed amount for a pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The maximum number of feeds allowed.
 	 */
 	public int getPetMaxFeed()
 	{
@@ -121,7 +198,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's maximum HP.
+	 * Retrieves the maximum health points for a pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The maximum HP of the pet as a {@code float}.
 	 */
 	public float getPetMaxHP()
 	{
@@ -129,7 +208,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's maximum MP.
+	 * Retrieves the maximum mana points for a pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The maximum mana of the pet as a {@code float}.
 	 */
 	public float getPetMaxMP()
 	{
@@ -137,7 +218,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's Magical Defense.
+	 * Retrieves the magic defense value for the pet.<br>
+	 * This value determines how much magic damage the pet can resist.
+	 * @return The {@code float} value of the pet's magic defense.
 	 */
 	public float getPetMDef()
 	{
@@ -145,7 +228,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's Physical Attack.
+	 * Retrieves the physical attack power of the pet.<br>
+	 * This value is specific to the current level data.
+	 * @return The {@code float} value of the pet's physical attack.
 	 */
 	public float getPetPAtk()
 	{
@@ -153,7 +238,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's Physical Defense.
+	 * Retrieves the physical defense value for the pet.<br>
+	 * This value determines how much physical damage the pet can withstand.
+	 * @return The {@code float} value of the pet's physical defense.
 	 */
 	public float getPetPDef()
 	{
@@ -161,7 +248,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's HP regeneration rate.
+	 * Retrieves the health regeneration rate for a pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The health regeneration amount as a {@code float}.
 	 */
 	public float getPetRegenHP()
 	{
@@ -169,7 +258,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's MP regeneration rate.
+	 * Retrieves the mana regeneration rate for a pet.<br>
+	 * This value is specific to the current level data.
+	 * @return the {@code float} value of the pet's mana regeneration.
 	 */
 	public float getPetRegenMP()
 	{
@@ -177,7 +268,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's soulshot use count.
+	 * Retrieves the soul shot value for the pet.<br>
+	 * This value is specific to the current level data.
+	 * @return the {@code short} value of the pet soul shot.
 	 */
 	public short getPetSoulShot()
 	{
@@ -185,7 +278,9 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @return the pet's spiritshot use count.
+	 * Retrieves the spirit shot value for the pet.<br>
+	 * This value is specific to the current {@code PetLevelData}.
+	 * @return The {@code short} value of the pet's spirit shot.
 	 */
 	public short getPetSpiritShot()
 	{
@@ -193,8 +288,10 @@ public class PetLevelData
 	}
 	
 	/**
-	 * @param mt movement type
-	 * @return the base riding speed of given movement type.
+	 * Retrieves the movement speed for a specific ride type.<br>
+	 * This value depends on the {@code MoveType} provided.
+	 * @param mt The type of movement to check.
+	 * @return The speed value as a {@code double}.
 	 */
 	public double getSpeedOnRide(MoveType mt)
 	{
@@ -224,8 +321,10 @@ public class PetLevelData
 			{
 				return _fastFlySpeedOnRide;
 			}
+			default:
+			{
+				return 0;
+			}
 		}
-		
-		return 0;
 	}
 }

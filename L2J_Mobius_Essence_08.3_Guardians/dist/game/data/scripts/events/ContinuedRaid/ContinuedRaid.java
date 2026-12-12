@@ -40,6 +40,9 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
 /**
+ * Handles the logic for the Continued Raid event.<br>
+ * This class manages the progression and mechanics of a long-term raid activity.<br>
+ * It interacts with {@code Player} data and world locations to maintain the event state.
  * @URL https://l2wiki.com/essence/events_and_promos/2040.html
  * @author Serenitty
  */
@@ -60,6 +63,11 @@ public class ContinuedRaid extends LongTimeEvent
 	private static final int TRIAL_BEHEMOTH = 97785;
 	private static final int TRIAL_GLAKIAS = 97786;
 	
+	/**
+	 * Private constructor for the {@code ContinuedRaid} class.<br>
+	 * It initializes the required NPC and talk IDs.<br>
+	 * This method is not intended to be called from outside the class.
+	 */
 	private ContinuedRaid()
 	{
 		addStartNpc(MAKHI);
@@ -67,6 +75,14 @@ public class ContinuedRaid extends LongTimeEvent
 		addFirstTalkId(MAKHI);
 	}
 	
+	/**
+	 * Handles specific event logic for the Continued Raid.<br>
+	 * This method processes actions like teleportation and buff distribution based on the provided {@code event} string.
+	 * @param event The identifier of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the event.
+	 * @return The HTML text associated with the event or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -148,12 +164,25 @@ public class ContinuedRaid extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a player and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the interaction.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".htm";
 	}
 	
+	/**
+	 * Handles the daily reset logic for the event.<br>
+	 * This method clears reward variables for both online and offline players.<br>
+	 * It ensures that rewards are reset correctly every day.
+	 * @param event The {@code OnDailyReset} event object.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -186,6 +215,11 @@ public class ContinuedRaid extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the entry point for the {@code ContinuedRaid} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ContinuedRaid();

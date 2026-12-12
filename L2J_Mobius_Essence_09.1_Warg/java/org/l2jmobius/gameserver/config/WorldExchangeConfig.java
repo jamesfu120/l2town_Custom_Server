@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the world exchange related configurations.
+ * This class loads all the configuration settings related to the world exchange.<br>
+ * It provides access to various parameters used by the {@code WorldExchange} system.
  * @author Mobius
  */
 public class WorldExchangeConfig
@@ -44,6 +45,11 @@ public class WorldExchangeConfig
 	public static int WORLD_EXCHANGE_ITEM_BACK_PERIOD;
 	public static int WORLD_EXCHANGE_PAYMENT_TAKE_PERIOD;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static fields in {@code WorldExchangeConfig}.<br>
+	 * It uses a {@code ConfigReader} to read values from the local disk.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(WORLD_EXCHANGE_FILE);

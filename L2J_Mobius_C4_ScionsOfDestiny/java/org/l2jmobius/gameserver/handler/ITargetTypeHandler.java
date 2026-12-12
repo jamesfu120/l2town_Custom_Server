@@ -16,19 +16,19 @@
  */
 package org.l2jmobius.gameserver.handler;
 
-import java.util.List;
-
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
 /**
- * @author UnAfraid
+ * This interface defines the logic for handling different types of skill targets.<br>
+ * It allows for custom behavior based on the {@code TargetType} provided by a {@code Skill}.
+ * @author Nik
  */
 public interface ITargetTypeHandler
 {
-	List<WorldObject> getTargetList(Skill skill, Creature creature, boolean onlyFirst, Creature target);
+	WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage);
 	
 	Enum<TargetType> getTargetType();
 }

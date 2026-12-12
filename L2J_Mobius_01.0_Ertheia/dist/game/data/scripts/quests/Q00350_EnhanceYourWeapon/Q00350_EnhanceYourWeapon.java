@@ -51,7 +51,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * Enhance Your Weapon (350)
- * @author Gigiikun, Skache
+ * @author Gigiikun, Skache, Mobius
  */
 public class Q00350_EnhanceYourWeapon extends Quest
 {
@@ -69,6 +69,10 @@ public class Q00350_EnhanceYourWeapon extends Quest
 	private static final int RED_SOUL_CRYSTAL0_ID = 4629;
 	private static final int GREEN_SOUL_CRYSTAL0_ID = 4640;
 	private static final int BLUE_SOUL_CRYSTAL0_ID = 4651;
+	
+	// The three colours run in one unbroken id block, stage 0 through the last stage.
+	private static final int FIRST_SOUL_CRYSTAL = 4629;
+	private static final int LAST_SOUL_CRYSTAL = 4664;
 	
 	public Q00350_EnhanceYourWeapon()
 	{
@@ -88,27 +92,47 @@ public class Q00350_EnhanceYourWeapon extends Quest
 	{
 		final String htmltext = event;
 		final QuestState qs = getQuestState(player, false);
-		if (event.endsWith("-04.htm"))
+		if (qs == null)
+		{
+			return htmltext;
+		}
+		
+		if (event.endsWith("-04.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 		}
 		else if (event.endsWith("-09.htm"))
 		{
-			giveItems(player, RED_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if (qs.isStarted() && !check(player))
+			{
+				giveItems(player, RED_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
 		else if (event.endsWith("-10.htm"))
 		{
-			giveItems(player, GREEN_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if (qs.isStarted() && !check(player))
+			{
+				giveItems(player, GREEN_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
 		else if (event.endsWith("-11.htm"))
 		{
-			giveItems(player, BLUE_SOUL_CRYSTAL0_ID, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			if (qs.isStarted() && !check(player))
+			{
+				giveItems(player, BLUE_SOUL_CRYSTAL0_ID, 1);
+				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+			}
 		}
-		else if (event.equalsIgnoreCase("exit.htm"))
+		else if (event.equalsIgnoreCase("exit.htm") && qs.isStarted())
 		{
+			// Retail takes every soul crystal back when the player leaves the quest.
+			for (int crystalId = FIRST_SOUL_CRYSTAL; crystalId <= LAST_SOUL_CRYSTAL; crystalId++)
+			{
+				takeItems(player, crystalId, -1);
+			}
+			
 			qs.exitQuest(true, true);
 			
 			final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
@@ -122,12 +146,31 @@ public class Q00350_EnhanceYourWeapon extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
+	public String onTalk(Npc npc, Player player)
 	{
-		if (npc.isAttackable() && LevelUpCrystalData.getInstance().getNpcsSoulInfo().containsKey(npc.getId()))
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (qs.getState() == State.CREATED)
 		{
-			levelSoulCrystals(npc.asAttackable(), killer);
+			if (player.getLevel() < MIN_LEVEL)
+			{
+				htmltext = npc.getId() + "-lvl.htm";
+			}
+			else
+			{
+				htmltext = npc.getId() + "-01.htm";
+			}
 		}
+		else if (check(player))
+		{
+			htmltext = npc.getId() + "-03.htm";
+		}
+		else if (!hasQuestItems(player, RED_SOUL_CRYSTAL0_ID) && !hasQuestItems(player, GREEN_SOUL_CRYSTAL0_ID) && !hasQuestItems(player, BLUE_SOUL_CRYSTAL0_ID))
+		{
+			htmltext = npc.getId() + "-21.htm";
+		}
+		
+		return htmltext;
 	}
 	
 	@Override
@@ -161,36 +204,17 @@ public class Q00350_EnhanceYourWeapon extends Quest
 	}
 	
 	@Override
-	public String onTalk(Npc npc, Player player)
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (qs.getState() == State.CREATED)
+		if (npc.isAttackable() && LevelUpCrystalData.getInstance().getNpcsSoulInfo().containsKey(npc.getId()))
 		{
-			if (player.getLevel() < MIN_LEVEL)
-			{
-				htmltext = npc.getId() + "-lvl.htm";
-			}
-			else
-			{
-				htmltext = npc.getId() + "-01.htm";
-			}
+			levelSoulCrystals(npc.asAttackable(), killer);
 		}
-		else if (check(player))
-		{
-			htmltext = npc.getId() + "-03.htm";
-		}
-		else if (!hasQuestItems(player, RED_SOUL_CRYSTAL0_ID) && !hasQuestItems(player, GREEN_SOUL_CRYSTAL0_ID) && !hasQuestItems(player, BLUE_SOUL_CRYSTAL0_ID))
-		{
-			htmltext = npc.getId() + "-21.htm";
-		}
-		
-		return htmltext;
 	}
 	
 	private static boolean check(Player player)
 	{
-		for (int i = 4629; i < 4665; i++)
+		for (int i = FIRST_SOUL_CRYSTAL; i <= LAST_SOUL_CRYSTAL; i++)
 		{
 			if (hasQuestItems(player, i))
 			{
@@ -230,7 +254,7 @@ public class Q00350_EnhanceYourWeapon extends Quest
 			player.sendPacket(sms);
 			
 			// Send inventory update packet.
-			player.sendPacket(playerIU);
+			player.sendInventoryUpdate(playerIU);
 		}
 	}
 	

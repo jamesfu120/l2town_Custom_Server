@@ -23,7 +23,8 @@ package org.l2jmobius.commons.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the database related configurations.
+ * This class is responsible for loading all database-related configurations.<br>
+ * It provides access to settings required to connect to and manage the database.
  * @author Mobius
  */
 public class DatabaseConfig
@@ -43,6 +44,11 @@ public class DatabaseConfig
 	public static String BACKUP_PATH;
 	public static int BACKUP_DAYS;
 	
+	/**
+	 * Loads the database configuration from a file.<br>
+	 * This method populates all static fields in {@code DatabaseConfig}.<br>
+	 * It uses default values if specific keys are missing.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(DATABASE_CONFIG_FILE);

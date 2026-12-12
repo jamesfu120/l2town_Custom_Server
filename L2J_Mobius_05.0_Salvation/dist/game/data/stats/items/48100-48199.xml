@@ -281,6 +281,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48123" name="Agathion Charm - Nevit's Messenger Kanna" type="Armor">
 		<!-- Charm that summons a cute Agathion - Nevit's Messenger Kanna. -->
@@ -293,6 +294,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48124" name="Fairy Agathion Charm" type="Armor">
 		<!-- When equipped, you can summon a fairy Agathion. -->
@@ -373,6 +375,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="129600" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48130" name="Bae Kisung Agathion Charm" additionalName="1-day" type="Armor">
 		<!-- Charm that summons a Bae Kisung Agathion. 1-day limited item. Cannot be used in the Olympiad. <Active>. 1. Bae Kisung Agathion Teleport: Enables teleportation to Town of Aden/ Town of Rune/ Talking Island Village. (Cooldown 30 min). <Item Skill>. 1. Kisung's Mysterious Power: Physical/ magic skill MP consumption -3%. 2. Kisung's Great Power: Atk. Spd./ Casting Spd. +50. 3. Kisung's Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
@@ -385,6 +388,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="1440" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48131" name="Agathion Charm - Anakim Holly Barrier" type="Armor">
 		<!-- Charm that summons an Anakim Holy Barrier Agathion, which consists of Anakim's 5 spheres. <Item Skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Attribute Attack Boost: Fire/ Water/ Earth/ Wind/ Dark/ Holy attribute attack +30. 3. Anakim Blessing: XP and SP gained +3%. -->
@@ -395,6 +399,7 @@
 		<set name="material" val="SILVER" />
 		<set name="weight" val="150" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48132" name="Agathion Charm - Anakim Holly Barrier" additionalName="30-day" type="Armor">
 		<!-- Charm that summons an Anakim Holy Barrier Agathion, which consists of Anakim's 5 spheres. <Item Skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enchant Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy attribute attack +30. 3. Anakim Blessing: XP and SP gained +3%. -->
@@ -408,6 +413,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48133" name="Agathion - Joon Charm (30-day)" type="Armor">
 		<!-- Charm that summons an Agathion - Joon. 30-day limited item. Cannot be used in the Olympiad.. <Item Skill>. 1. Joon's Magic: For 30 min, XP/ SP gained +10%, Attack Attribute +100, P. Atk. +20%, M. Atk. +30%, Atk. Spd. +10%, Casting Spd. +10%, P. Accuracy +4, M. Accuracy +4, Speed +10, Max HP/ MP/ CP +10%, P. Def. +10%, M. Def. +10%, Skill MP consumption -10%. Cannot be stacked with Art of Seduction. Buff effect persists through death. <Active Skill>. 1. Joon's Resurrection: Enables using Blessed Resurrection. Cooldown of 3 hours. -->
@@ -423,6 +429,7 @@
 		<set name="weight" val="150" />
 		<set name="immediate_effect" val="true" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="18174" level="1" type="ON_EQUIP" /> <!-- Agathion - Joon -->
 			<skill id="3267" level="1" type="ON_UNEQUIP" /> <!-- Seal Agathion -->
@@ -453,6 +460,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48136" name="Agathion - Lantern Pack" additionalName="Event" type="EtcItem">
 		<!-- Double-click to receive an Agathion - Lantern. -->
@@ -489,6 +497,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48158" min="1" max="1" chance="100" /> <!-- Agathion Charm - Makeshift Bat -->
 		</capsuled_items>
@@ -505,6 +514,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48150" min="1" max="1" chance="100" /> <!-- Agathion Charm - Cow - 7-day -->
 		</capsuled_items>
@@ -521,6 +531,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48149" min="1" max="1" chance="100" /> <!-- Agathion Charm - Makeshift Bat - 7-day -->
 		</capsuled_items>
@@ -537,6 +548,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48151" min="1" max="1" chance="100" /> <!-- Agathion Charm - Griffin - 7-day -->
 		</capsuled_items>
@@ -553,6 +565,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48152" min="1" max="1" chance="100" /> <!-- Agathion Charm - Makeshift Bat - 30-day -->
 		</capsuled_items>
@@ -569,6 +582,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48153" min="1" max="1" chance="100" /> <!-- Agathion Charm - Cow -->
 		</capsuled_items>
@@ -585,6 +599,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48154" min="1" max="1" chance="100" /> <!-- Agathion Charm - Cow - 30-day -->
 		</capsuled_items>
@@ -601,6 +616,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48155" min="1" max="1" chance="100" /> <!-- Agathion Charm - Griffin - 30-day -->
 		</capsuled_items>
@@ -617,6 +633,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48156" min="1" max="1" chance="100" /> <!-- Agathion Charm - Griffin -->
 		</capsuled_items>
@@ -664,6 +681,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48150" name="Agathion Charm - Cow" additionalName="7-day" type="Armor">
 		<!-- Dimensional Item. Can summon a Cow Agathion when equipped. Can be used for 7 days. -->
@@ -678,6 +696,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48151" name="Agathion Charm - Griffin" additionalName="7-day" type="Armor">
 		<!-- Dimensional Item. Can summon a Griffin Agathion when equipped. Can be used for 7 days. -->
@@ -692,6 +711,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48152" name="Agathion Charm - Makeshift Bat" additionalName="30-day" type="Armor">
 		<!-- Dimensional Item. Can summon a Makeshift Bat Agathion when equipped. Can be used for 30 days. -->
@@ -706,6 +726,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48153" name="Agathion Charm - Cow" type="Armor">
 		<!-- Dimensional Item. Can summon a Cow Agathion when equipped. -->
@@ -719,6 +740,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48154" name="Agathion Charm - Cow" additionalName="30-day" type="Armor">
 		<!-- Dimensional Item. Can summon a Cow Agathion when equipped. Can be used for 30 days. -->
@@ -733,6 +755,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48155" name="Agathion Charm - Griffin" additionalName="30-day" type="Armor">
 		<!-- Dimensional Item. Can summon a Griffin Agathion when equipped. Can be used for 30 days. -->
@@ -747,6 +770,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48156" name="Agathion Charm - Griffin" type="Armor">
 		<!-- Dimensional Item. Can summon a Griffin Agathion when equipped. -->
@@ -760,6 +784,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48157" name="Agathion Charm - Pegasus" type="Armor">
 		<!-- Bracelet that summons a Pegasus Agathion. -->
@@ -786,6 +811,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48159" name="Secret Embryo Bait Wish Stone" additionalName="15-day" type="EtcItem">
 		<!-- Double-click to obtain 300 Secret Embryo Bait Coupons. Can be used once a day. -->
@@ -805,6 +831,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48161" name="R99 Bait Cube" additionalName="15-day" type="EtcItem">
 		<!-- Double-click to obtain 60 R99 Baits. There is a small chance of additionally obtain a Zodiac Cube Fragment. Can be used once a day. -->
@@ -828,6 +855,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48163" name="Dimensional Energy Fragment" type="EtcItem">
 		<!-- Fragments of the dimensional energy obtained in the Dimensional Rift and Dimensional Crack after receiving Tarti's advice. Gather them and take them to Tarti. -->
@@ -840,6 +868,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48164" name="Dimensional Exploration Report" type="EtcItem">
 		<!-- A report by Tarti on the status of the dimensional exploration. -->
@@ -852,6 +881,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48165" name="Proof of Freedom" type="EtcItem">
 		<!-- Proof obtained after defeating a giant who, under the orders of Mimir, came to find the Giant Trackers who planned to betray the giants. -->
@@ -863,6 +893,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48166" name="Hunter's Stone Piece" type="EtcItem">
 		<!-- One of the pieces used to craft the Hunter's Stone. After gathering 3 Hunter's Stone Pieces, talk to Histie to swap them for a Hunter's Stone. -->
@@ -874,6 +905,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48167" name="Hunter's Stone" type="EtcItem">
 		<!-- Item crafted by putting the Hunter's Stone Pieces together. Using it nullifies the effects of the Superion Barrier. -->
@@ -885,6 +917,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48168" name="Attribute Practice Long Sword" type="Weapon">
 		<!-- A crude weapon you received to practice applying attributes on a weapon. It is practically worthless in combat. -->
@@ -994,6 +1027,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48173" name="Certificate from Santiago" type="EtcItem">
 		<!-- Certificate received from Fishing Guild Leader Santiago after completing the fishing mission. Take it along with the rest of the certificates to Herphah in the Town of Aden. -->
@@ -1005,6 +1039,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48174" name="Certificate from Rupio" type="EtcItem">
 		<!-- Certificate received from Blacksmith Rupio after completing equipment enchanting mission. Take it along with the rest of the certificates to Herphah in the Town of Aden. -->
@@ -1016,6 +1051,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48175" name="Certificate from Flutter" type="EtcItem">
 		<!-- Certificate received from Head Blacksmith Flutter after completing the equipment augmenting mission. Take it along with the rest of the certificates to Herphah in the Town of Aden. -->
@@ -1027,6 +1063,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48176" name="Certificate from Vincenz" type="EtcItem">
 		<!-- Certificate received from Blacksmith Vincenz after completing the Soul Crystal enhancing mission. Take it along with the rest of the certificates to Herphah in the Town of Aden. -->
@@ -1038,6 +1075,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48177" name="Certificate from Ferris" type="EtcItem">
 		<!-- Certificate received from Head Blacksmith Ferris after completing the attribute assigning mission. Take it along with the rest of the certificates to Herphah in the Town of Aden. -->
@@ -1049,6 +1087,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48178" name="Seed of Fire" type="EtcItem">
 		<!-- Seed given to you by High Priestess Morelyn at Eva's Temple in Heine. It contains the Energy of Fire. -->
@@ -1060,6 +1099,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48179" name="Seed of Wind" type="EtcItem">
 		<!-- Seed given to you by High Priestess Morelyn at Eva's Temple in Heine. It contains the Energy of Wind. -->
@@ -1071,6 +1111,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48180" name="Seed of Earth" type="EtcItem">
 		<!-- Seed given to you by High Priestess Morelyn at Eva's Temple in Heine. It contains the Energy of Earth. -->
@@ -1082,6 +1123,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48181" name="Seed of Chaos" type="EtcItem">
 		<!-- Seed given to you by High Priestess Morelyn at Eva's Temple in Heine. It contains the Energy of Chaos. -->
@@ -1093,6 +1135,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48182" name="Tribute Flowers" type="EtcItem">
 		<!-- Flowers that bloomed from a planted Seed of Chaos. Lay them at the Nameless Tombstones. -->
@@ -1104,6 +1147,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48183" name="Worn Necklace" type="EtcItem">
 		<!-- An old, worn necklace was found after digging up a spot revealed by a Nameless Revenant. -->
@@ -1115,6 +1159,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48184" name="Trace of Evil Spirit" type="EtcItem">
 		<!-- Item obtained after defeating a mysterious plant monster that appeared when you planted a Seed of Earth in the Bloody Swampland. -->
@@ -1126,6 +1171,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48185" name="Blue Petal" type="EtcItem">
 		<!-- Petals of a flower that sprouted from a Seed of Wind that took root where it landed. -->
@@ -1137,6 +1183,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48186" name="Bloody Fruit" type="EtcItem">
 		<!-- Fruit obtained from a Pure Flame Flower. It is so vividly red that it looks like it is soaked in blood. -->
@@ -1148,6 +1195,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48187" name="Certificate of Maphr" type="EtcItem">
 		<!-- A certificate of Maphr you received from Daichir, Head Priest of the Earth in the Town of Schuttgart, as the proof that you have completed the Seed of Earth mission. -->
@@ -1159,6 +1207,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48188" name="Certificate of Pa'agrio" type="EtcItem">
 		<!-- A certificate of Pa'agrio you received from Pa'agrio Lord Kakai in the Talking Island Village as the proof that you have completed the Seed of Fire mission. -->
@@ -1170,6 +1219,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48189" name="Certificate of Einhasad" type="EtcItem">
 		<!-- A certificate of Einhasad you received from High Priest Orven in the Town of Aden as the proof that you have completed the Seed of Chaos mission. -->
@@ -1181,6 +1231,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48190" name="Certificate of Sayha" type="EtcItem">
 		<!-- A certificate of Sayha you received from Queen Navari in the Faeron Village as the proof that you have completed the Seed of Wind mission. -->
@@ -1192,6 +1243,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48191" name="Certificate of Eva" type="EtcItem">
 		<!-- A certificate of Eva you received from High Priestess Morelyn in Heine as the proof that you have completed all four Seed missions. -->
@@ -1203,6 +1255,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48192" name="Hatchling Scales" type="EtcItem">
 		<!-- Scales fell out from a hatchling. Take them to Stig Mach to join the Balthus Knights. -->
@@ -1214,6 +1267,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48193" name="Herphah's Summoning Scroll" type="EtcItem">
 		<!-- A summoning scroll Herphah asked you to deliver to the Balthus Knights. Double-clicking it takes you to Herphah. -->
@@ -1227,6 +1281,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48194" name="Antharas Shaper" additionalName="Balthus Knight" type="Weapon">
 		<!-- A weapon forged by the Balthus Knights, emulating the power of Antharas. Max HP/ MP/ CP +30%, Atk. Spd. +30%. -->
@@ -1245,6 +1300,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="rhand" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1877</stat>
 			<stat type="mAtk">935</stat>
@@ -1275,6 +1331,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2611</stat>
 			<stat type="mAtk">935</stat>
@@ -1305,6 +1362,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">4225</stat>
 			<stat type="mAtk">935</stat>
@@ -1337,6 +1395,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="rhand" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1716</stat>
 			<stat type="mAtk">1247</stat>
@@ -1367,6 +1426,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="bodypart" val="rhand" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>
@@ -1398,6 +1458,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="damage_range" val="0;0;66;120" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">2146</stat>
 			<stat type="mAtk">935</stat>

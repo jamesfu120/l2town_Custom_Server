@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for triggering a skill based on a creature's combat power.<br>
+ * It checks if the {@code Creature} meets specific requirements to execute the effect.
  * @author Mobius
  */
 public class TriggerSkillByCombatPower extends AbstractEffect
@@ -41,6 +43,12 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 	private final int _min;
 	private final int _max;
 	
+	/**
+	 * Initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the skill ID, levels, and combat power range.<br>
+	 * The {@code min} value must be a positive number.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public TriggerSkillByCombatPower(StatSet params)
 	{
 		_skillId = params.getInt("skillId", 0);
@@ -55,12 +63,25 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the pump action should be delayed.<br>
+	 * This method currently always returns {@code true}.
+	 * @return {@code true} to indicate that the delay is active.
+	 */
 	@Override
 	public boolean delayPump()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method triggers a specific skill on a target creature.<br>
+	 * It checks if the target is a {@code Player}.<br>
+	 * It verifies if the player's combat power falls within the required range.<br>
+	 * It ensures the player has not already reached the target skill level.
+	 * @param effected The {@code Creature} that will receive the effect.
+	 * @param skill The {@code Skill} to be triggered.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
@@ -95,6 +116,13 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 		ThreadPool.execute(() -> SkillCaster.triggerCast(effected, effected, SkillData.getInstance().getSkill(_skillId, _skillLevel, _skillSubLevel)));
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes a specific skill effect from the {@code effected} creature.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The skill being processed.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

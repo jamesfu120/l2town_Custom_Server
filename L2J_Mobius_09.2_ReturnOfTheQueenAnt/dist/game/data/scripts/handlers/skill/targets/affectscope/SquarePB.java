@@ -32,11 +32,21 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Square point blank affect scope implementation (actually more like a rectangle). Gathers objects around yourself except target itself.
+ * Implements a square point-blank affect scope that functions as a rectangular area.<br>
+ * It gathers all {@code WorldObject} instances around the caster, excluding the primary target.
  * @author Nik
  */
 public class SquarePB implements IAffectScopeHandler
 {
+	/**
+	 * Iterates through all creatures affected by the skill's scope.<br>
+	 * It calculates a rectangular area based on the creature's heading and position.<br>
+	 * Only living creatures within the range and line of sight are processed.
+	 * @param creature The source creature casting the skill.
+	 * @param target The primary target of the skill.
+	 * @param skill The {@code Skill} being executed.
+	 * @param action A {@code Consumer} to perform an operation on each affected {@code WorldObject}.
+	 */
 	@Override
 	public void forEachAffected(Creature creature, WorldObject target, Skill skill, Consumer<? super WorldObject> action)
 	{
@@ -100,6 +110,11 @@ public class SquarePB implements IAffectScopeHandler
 		});
 	}
 	
+	/**
+	 * Retrieves the specific type of affect scope for this handler.<br>
+	 * This method identifies how the area effect is calculated.
+	 * @return The {@code AffectScope} enum value representing the square point blank type.
+	 */
 	@Override
 	public Enum<AffectScope> getAffectScopeType()
 	{

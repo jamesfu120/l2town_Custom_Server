@@ -24,6 +24,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -38,6 +39,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 import org.l2jmobius.gameserver.taskmanagers.AutoPlayTaskManager;
@@ -45,6 +47,8 @@ import org.l2jmobius.gameserver.taskmanagers.AutoPotionTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
 
 /**
+ * This class handles the database operations for offline play functionality.<br>
+ * It manages saving and loading player data related to automated actions while they are disconnected.
  * @author Mobius
  */
 public class OfflinePlayTable
@@ -68,16 +72,24 @@ public class OfflinePlayTable
 	private static final int TYPE_AUTO_POTION_ITEM = 5;
 	private static final int TYPE_CUSTOM_AUTO_POTION_SYSTEM = 100; // config\Custom\AutoPotions.ini
 	
+	/**
+	 * Initializes a new instance of the {@code OfflinePlayTable} class.<br>
+	 * This constructor is protected to restrict instantiation to subclasses.
+	 */
 	protected OfflinePlayTable()
 	{
 	}
 	
 	/**
-	 * Restores all offline play players on server start.
+	 * Loads and initializes all players who are currently in offline play mode.<br>
+	 * This method retrieves player data from the database.<br>
+	 * It sets up their status, items, and auto-play tasks.<br>
+	 * It also restores any active parties if enabled in the configuration.
 	 */
 	public void restoreOfflinePlayers()
 	{
-		LOGGER.info(getClass().getSimpleName() + ": Loading offline auto players...");
+		final String className = getClass().getSimpleName();
+		LOGGER.info(className + ": Loading offline auto players...");
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			Statement statement = con.createStatement();
@@ -93,7 +105,12 @@ public class OfflinePlayTable
 				{
 					player = Player.load(result.getInt("charId"));
 					player.setOnlineStatus(true, false);
-					player.spawnMe(player.getX(), player.getY(), player.getZ());
+					if (!player.spawnMe(player.getX(), player.getY(), player.getZ()))
+					{
+						LOGGER.warning(className + ": Offline player " + player + " is out of the world at X:" + player.getX() + " Y:" + player.getY() + " Z:" + player.getZ() + ".");
+						player.deleteMe();
+						continue;
+					}
 					
 					try (PreparedStatement stmItems = con.prepareStatement(LOAD_PLAYER))
 					{
@@ -153,7 +170,7 @@ public class OfflinePlayTable
 						}
 					}
 					
-					player.setOfflinePlay(true);
+					player.getOfflineMode().setPlayRunning(true);
 					player.setOnlineStatus(true, true);
 					player.restoreEffects();
 					player.setRunning();
@@ -163,9 +180,10 @@ public class OfflinePlayTable
 						player.getAppearance().setNameColor(OfflinePlayConfig.OFFLINE_PLAY_NAME_COLOR);
 					}
 					
-					if (!OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.isEmpty())
+					final List<AbnormalVisualEffect> abnormalEffects = OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS;
+					if (!abnormalEffects.isEmpty())
 					{
-						player.getEffectList().startAbnormalVisualEffect(OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.get(Rnd.get(OfflinePlayConfig.OFFLINE_PLAY_ABNORMAL_EFFECTS.size())));
+						player.getEffectList().startAbnormalVisualEffect(abnormalEffects.get(Rnd.get(abnormalEffects.size())));
 					}
 					
 					// player.broadcastUserInfo();
@@ -178,7 +196,7 @@ public class OfflinePlayTable
 				}
 				catch (Exception e)
 				{
-					LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error loading auto player " + player, e);
+					LOGGER.log(Level.WARNING, className + ": Error loading auto player " + player, e);
 					if (player != null)
 					{
 						Disconnection.of(player).storeAndDeleteWith(LeaveWorld.STATIC_PACKET);
@@ -186,11 +204,11 @@ public class OfflinePlayTable
 				}
 			}
 			
-			LOGGER.info(getClass().getSimpleName() + ": Loaded " + nPlayers + " offline auto players.");
+			LOGGER.info(className + ": Loaded " + nPlayers + " offline auto players.");
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while loading offline auto players. " + e.getMessage(), e);
+			LOGGER.log(Level.WARNING, className + ": Error while loading offline auto players. " + e.getMessage(), e);
 		}
 		
 		// Restore parties.
@@ -237,11 +255,11 @@ public class OfflinePlayTable
 					}
 				}
 				
-				LOGGER.info(getClass().getSimpleName() + ": Loaded " + nParties + " offline groups.");
+				LOGGER.info(className + ": Loaded " + nParties + " offline groups.");
 			}
 			catch (Exception e)
 			{
-				LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error while restoring offline groups. " + e.getMessage(), e);
+				LOGGER.log(Level.WARNING, className + ": Error while restoring offline groups. " + e.getMessage(), e);
 			}
 		}
 		
@@ -253,13 +271,15 @@ public class OfflinePlayTable
 		}
 		catch (Exception e)
 		{
-			LOGGER.log(Level.WARNING, getClass().getSimpleName() + ": Error clearing offline group data. " + e.getMessage(), e);
+			LOGGER.log(Level.WARNING, className + ": Error clearing offline group data. " + e.getMessage(), e);
 		}
 	}
 	
 	/**
-	 * Stores the player entering offline play mode.
-	 * @param player the player
+	 * Saves the offline play settings for a specific player to the database.<br>
+	 * This method removes existing entries and stores new data for soulshots, supplies, buffs, skills, actions, and potions.<br>
+	 * It uses batch processing to ensure all settings are saved efficiently.
+	 * @param player The {@code Player} object whose settings need to be stored.
 	 */
 	public void storeOfflinePlay(Player player)
 	{
@@ -274,6 +294,7 @@ public class OfflinePlayTable
 			
 			try
 			{
+				final AutoUseSettingsHolder settings = player.getAutoUseSettings();
 				// Store active soulshot items.
 				for (int shotId : player.getAutoSoulShot())
 				{
@@ -284,7 +305,7 @@ public class OfflinePlayTable
 				}
 				
 				// Store auto supply items.
-				for (Integer itemId : player.getAutoUseSettings().getAutoSupplyItems())
+				for (Integer itemId : settings.getAutoSupplyItems())
 				{
 					statement2.setInt(1, playerObjectId);
 					statement2.setInt(2, TYPE_AUTO_SUPPLY_ITEM);
@@ -293,7 +314,7 @@ public class OfflinePlayTable
 				}
 				
 				// Store auto buffs.
-				for (Integer buffId : player.getAutoUseSettings().getAutoBuffs())
+				for (Integer buffId : settings.getAutoBuffs())
 				{
 					statement2.setInt(1, playerObjectId);
 					statement2.setInt(2, TYPE_AUTO_BUFF);
@@ -302,7 +323,7 @@ public class OfflinePlayTable
 				}
 				
 				// Store auto skills.
-				for (Integer skillId : player.getAutoUseSettings().getAutoSkills())
+				for (Integer skillId : settings.getAutoSkills())
 				{
 					statement2.setInt(1, playerObjectId);
 					statement2.setInt(2, TYPE_AUTO_SKILL);
@@ -311,7 +332,7 @@ public class OfflinePlayTable
 				}
 				
 				// Store auto actions.
-				for (Integer actionId : player.getAutoUseSettings().getAutoActions())
+				for (Integer actionId : settings.getAutoActions())
 				{
 					statement2.setInt(1, playerObjectId);
 					statement2.setInt(2, TYPE_AUTO_ACTION);
@@ -320,7 +341,7 @@ public class OfflinePlayTable
 				}
 				
 				// Store auto potion item.
-				final int autoPotionItem = player.getAutoUseSettings().getAutoPotionItem();
+				final int autoPotionItem = settings.getAutoPotionItem();
 				if (autoPotionItem > 0)
 				{
 					statement2.setInt(1, playerObjectId);
@@ -353,6 +374,11 @@ public class OfflinePlayTable
 		}
 	}
 	
+	/**
+	 * Saves the current party information for players who are auto-playing.<br>
+	 * This method identifies leaders and members of active parties.<br>
+	 * It stores their object IDs and distribution types into the database.
+	 */
 	public void storeOfflineGroups()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -388,8 +414,10 @@ public class OfflinePlayTable
 	}
 	
 	/**
-	 * Handles player removal of offline play mode.
-	 * @param player the player
+	 * Removes a player from the offline play database.<br>
+	 * This method deletes the record associated with the specific {@code Player}.<br>
+	 * It handles potential SQL exceptions by logging a warning message.
+	 * @param player The {@code Player} object to be removed from the database.
 	 */
 	public void removeOfflinePlay(Player player)
 	{
@@ -405,6 +433,11 @@ public class OfflinePlayTable
 		}
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code OfflinePlayTable}.<br>
+	 * This provides a global access point for managing offline play data.
+	 * @return The single instance of {@code OfflinePlayTable}.
+	 */
 	public static OfflinePlayTable getInstance()
 	{
 		return SingletonHolder.INSTANCE;

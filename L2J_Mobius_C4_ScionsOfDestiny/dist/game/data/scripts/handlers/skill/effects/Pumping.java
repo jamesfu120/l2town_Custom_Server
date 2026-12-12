@@ -22,7 +22,6 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.enums.ShotType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.fishing.Fishing;
@@ -34,17 +33,19 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Pumping effect implementation.
+ * This class handles the {@code Pumping} effect logic.<br>
+ * It manages how the pumping mechanic behaves during gameplay.
  * @author UnAfraid
  */
 public class Pumping extends AbstractEffect
 {
 	private final double _power;
 	
-	public Pumping(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public Pumping(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		if (params.getString("power", null) == null)
 		{
 			throw new IllegalArgumentException(getClass().getSimpleName() + ": effect without power!");
@@ -53,20 +54,39 @@ public class Pumping extends AbstractEffect
 		_power = params.getDouble("power");
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing fishing mechanics.
+	 * @return the {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.FISHING;
 	}
 	
+	/**
+	 * Handles the logic when a pumping effect begins.<br>
+	 * This method checks if the effector is fishing and calculates damage based on rod stats.<br>
+	 * It also applies penalties if the player's skill level is too low.
+	 * @param effector The {@code Creature} who initiates the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (!effector.isPlayer())
 		{
@@ -99,7 +119,7 @@ public class Pumping extends AbstractEffect
 		
 		final FishingRod fishingRod = FishingRodsData.getInstance().getFishingRod(weaponItem.getId());
 		final double gradeBonus = fishingRod.getFishingRodLevel() * 0.1; // TODO: Check this formula (is guessed)
-		int dmg = (int) ((fishingRod.getFishingRodDamage() + player.calcStat(Stat.FISHING_EXPERTISE, 1, null, null) + _power) * gradeBonus * ss);
+		int dmg = (int) ((fishingRod.getFishingRodDamage() + player.getStat().getValue(Stat.FISHING_EXPERTISE, 1) + _power) * gradeBonus * ss);
 		
 		// Penalty 5% less damage dealt
 		if (player.getSkillLevel(1315) < (skill.getLevel() - 2)) // 1315 - Fish Expertise

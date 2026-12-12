@@ -224,6 +224,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50638" level="1" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50638" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50638" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50638" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50638" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50638" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Death Knight's Flame Sword -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105313" name="Sword of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
@@ -252,6 +266,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50624" level="1" /> <!-- Sword of Immortality -->
+			<skill id="50624" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Sword of Immortality -->
+			<skill id="50624" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Sword of Immortality -->
+			<skill id="50624" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Sword of Immortality -->
+			<skill id="50624" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Sword of Immortality -->
+			<skill id="50624" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Sword of Immortality -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105314" name="Dual Swords of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -280,6 +308,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50629" level="1" /> <!-- Dual Swords of Immortality -->
+			<skill id="50629" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dual Swords of Immortality -->
+			<skill id="50629" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dual Swords of Immortality -->
+			<skill id="50629" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dual Swords of Immortality -->
+			<skill id="50629" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dual Swords of Immortality -->
+			<skill id="50629" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dual Swords of Immortality -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105315" name="Axe of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -308,6 +350,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50625" level="1" /> <!-- Axe of Immortality -->
+			<skill id="50625" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Axe of Immortality -->
+			<skill id="50625" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Axe of Immortality -->
+			<skill id="50625" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Axe of Immortality -->
+			<skill id="50625" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Axe of Immortality -->
+			<skill id="50625" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Axe of Immortality -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105316" name="Ancient Sword of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Humans/ Elves/ Dark Elves/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -336,6 +392,20 @@
 			<stat type="randomDamage">15</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50628" level="1" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50628" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50628" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50628" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50628" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50628" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Ancient Sword of Immortality -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105317" name="Magic Blunt Weapon of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -365,6 +435,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50634" level="1" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50634" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50634" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50634" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50634" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50634" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Magic Blunt Weapon of Immortality -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105318" name="Flame Fists of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Samurais></font> -->
@@ -393,6 +477,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50630" level="1" /> <!-- Flame Fists of Immortality -->
+			<skill id="50630" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Flame Fists of Immortality -->
+			<skill id="50630" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Flame Fists of Immortality -->
+			<skill id="50630" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Flame Fists of Immortality -->
+			<skill id="50630" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Flame Fists of Immortality -->
+			<skill id="50630" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Flame Fists of Immortality -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105319" name="Pistols of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=bbaa88><Sylph-exclusive weapon></font> -->
@@ -421,6 +519,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50637" level="1" /> <!-- Pistols of Immortality -->
+			<skill id="50637" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Pistols of Immortality -->
+			<skill id="50637" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Pistols of Immortality -->
+			<skill id="50637" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Pistols of Immortality -->
+			<skill id="50637" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Pistols of Immortality -->
+			<skill id="50637" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Pistols of Immortality -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105320" name="Rapier of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Orcs/ Sylphs/ Dwarves/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -449,6 +561,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50633" level="1" /> <!-- Rapier of Immortality -->
+			<skill id="50633" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Rapier of Immortality -->
+			<skill id="50633" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Rapier of Immortality -->
+			<skill id="50633" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Rapier of Immortality -->
+			<skill id="50633" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Rapier of Immortality -->
+			<skill id="50633" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Rapier of Immortality -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105321" name="Staff of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Divine Templars/ Wargs/ Samurais></font> -->
@@ -478,6 +604,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50635" level="1" /> <!-- Staff of Immortality -->
+			<skill id="50635" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Staff of Immortality -->
+			<skill id="50635" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Staff of Immortality -->
+			<skill id="50635" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Staff of Immortality -->
+			<skill id="50635" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Staff of Immortality -->
+			<skill id="50635" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Staff of Immortality -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105322" name="Dagger of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ High Elves/ Wargs/ Samurais></font> -->
@@ -506,6 +646,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50632" level="1" /> <!-- Dagger of Immortality -->
+			<skill id="50632" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Dagger of Immortality -->
+			<skill id="50632" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Dagger of Immortality -->
+			<skill id="50632" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Dagger of Immortality -->
+			<skill id="50632" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Dagger of Immortality -->
+			<skill id="50632" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Dagger of Immortality -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105323" name="Two-handed Sword of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -534,6 +688,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50626" level="1" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50626" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50626" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50626" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50626" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50626" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Two-handed Sword of Immortality -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105324" name="Spear of Immortality" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -557,6 +725,18 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50631" level="1" /> <!-- Spear of Immortality -->
+			<skill id="50631" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Spear of Immortality -->
+			<skill id="50631" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Spear of Immortality -->
+			<skill id="50631" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Spear of Immortality -->
+			<skill id="50631" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Spear of Immortality -->
+			<skill id="50631" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Spear of Immortality -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">747</stat>
@@ -594,6 +774,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
+		<skills>
+			<skill id="50636" level="1" /> <!-- Bow of Immortality -->
+			<skill id="50636" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Bow of Immortality -->
+			<skill id="50636" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Bow of Immortality -->
+			<skill id="50636" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Bow of Immortality -->
+			<skill id="50636" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Bow of Immortality -->
+			<skill id="50636" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Bow of Immortality -->
+			<skill id="50401" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105326" name="Fafurion's Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
@@ -622,6 +816,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50869" level="1" /> <!-- Fafurion's Sword -->
+			<skill id="50869" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Sword -->
+			<skill id="50869" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Sword -->
+			<skill id="50869" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Sword -->
+			<skill id="50869" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Sword -->
+			<skill id="50869" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Sword -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105327" name="Fafurion's Dagger" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ High Elves/ Wargs/ Samurais></font> -->
@@ -650,6 +858,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50876" level="1" /> <!-- Fafurion's Dagger -->
+			<skill id="50876" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Dagger -->
+			<skill id="50876" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Dagger -->
+			<skill id="50876" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Dagger -->
+			<skill id="50876" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Dagger -->
+			<skill id="50876" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Dagger -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105328" name="Fafurion's Two-handed Sword" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -678,6 +900,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50871" level="1" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50871" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50871" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50871" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50871" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50871" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Two-handed Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105329" name="Fafurion's Fists of Water" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Samurais></font> -->
@@ -706,6 +942,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50874" level="1" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50874" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50874" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50874" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50874" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50874" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Fists of Water -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105330" name="Fafurion's Spear" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -729,6 +979,18 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50875" level="1" /> <!-- Fafurion's Spear -->
+			<skill id="50875" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Spear -->
+			<skill id="50875" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Spear -->
+			<skill id="50875" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Spear -->
+			<skill id="50875" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Spear -->
+			<skill id="50875" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Spear -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">730</stat>
@@ -766,6 +1028,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
+		<skills>
+			<skill id="50880" level="1" /> <!-- Fafurion's Bow -->
+			<skill id="50880" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Bow -->
+			<skill id="50880" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Bow -->
+			<skill id="50880" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Bow -->
+			<skill id="50880" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Bow -->
+			<skill id="50880" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Bow -->
+			<skill id="50401" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105332" name="Fafurion's Axe" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -794,6 +1070,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50870" level="1" /> <!-- Fafurion's Axe -->
+			<skill id="50870" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Axe -->
+			<skill id="50870" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Axe -->
+			<skill id="50870" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Axe -->
+			<skill id="50870" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Axe -->
+			<skill id="50870" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Axe -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105333" name="Fafurion's Magic Blunt Weapon" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -823,6 +1113,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50878" level="1" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50878" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50878" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50878" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50878" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50878" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Magic Blunt Weapon -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105334" name="Fafurion's Staff" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Divine Templars/ Wargs/ Samurais></font> -->
@@ -852,6 +1156,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50879" level="1" /> <!-- Fafurion's Staff -->
+			<skill id="50879" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Staff -->
+			<skill id="50879" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Staff -->
+			<skill id="50879" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Staff -->
+			<skill id="50879" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Staff -->
+			<skill id="50879" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Staff -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105335" name="Fafurion Dual Swords" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -880,6 +1198,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50873" level="1" /> <!-- Fafurion Dual Swords -->
+			<skill id="50873" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion Dual Swords -->
+			<skill id="50873" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion Dual Swords -->
+			<skill id="50873" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion Dual Swords -->
+			<skill id="50873" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion Dual Swords -->
+			<skill id="50873" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion Dual Swords -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105336" name="Fafurion's Pistols" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=bbaa88><Sylph-exclusive weapon></font> -->
@@ -908,6 +1240,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50881" level="1" /> <!-- Fafurion's Pistols -->
+			<skill id="50881" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Pistols -->
+			<skill id="50881" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Pistols -->
+			<skill id="50881" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Pistols -->
+			<skill id="50881" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Pistols -->
+			<skill id="50881" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Pistols -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105337" name="Fafurion's Ancient Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Humans/ Elves/ Dark Elves/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -936,6 +1282,20 @@
 			<stat type="randomDamage">15</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50872" level="1" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50872" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50872" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50872" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50872" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50872" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Ancient Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105338" name="Fafurion's Rapier" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Orcs/ Sylphs/ Dwarves/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -964,6 +1324,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50877" level="1" /> <!-- Fafurion's Rapier -->
+			<skill id="50877" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Fafurion's Rapier -->
+			<skill id="50877" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Fafurion's Rapier -->
+			<skill id="50877" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Fafurion's Rapier -->
+			<skill id="50877" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Fafurion's Rapier -->
+			<skill id="50877" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Fafurion's Rapier -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105339" name="Antharas' Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
@@ -992,6 +1366,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50895" level="1" /> <!-- Antharas' Sword -->
+			<skill id="50895" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Sword -->
+			<skill id="50895" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Sword -->
+			<skill id="50895" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Sword -->
+			<skill id="50895" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Sword -->
+			<skill id="50895" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Sword -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105340" name="Antharas' Dagger" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ High Elves/ Wargs/ Samurais></font> -->
@@ -1020,6 +1408,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50902" level="1" /> <!-- Antharas' Dagger -->
+			<skill id="50902" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Dagger -->
+			<skill id="50902" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Dagger -->
+			<skill id="50902" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Dagger -->
+			<skill id="50902" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Dagger -->
+			<skill id="50902" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Dagger -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105341" name="Antharas' Two-handed Sword" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1048,6 +1450,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50897" level="1" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50897" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50897" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50897" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50897" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50897" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Two-handed Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105342" name="Antharas' Fists of Stone" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Samurais></font> -->
@@ -1076,6 +1492,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50900" level="1" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50900" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50900" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50900" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50900" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50900" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Fists of Stone -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105343" name="Antharas' Spear" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1099,6 +1529,18 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50901" level="1" /> <!-- Antharas' Spear -->
+			<skill id="50901" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Spear -->
+			<skill id="50901" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Spear -->
+			<skill id="50901" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Spear -->
+			<skill id="50901" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Spear -->
+			<skill id="50901" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Spear -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">730</stat>
@@ -1136,6 +1578,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
+		<skills>
+			<skill id="50906" level="1" /> <!-- Antharas' Bow -->
+			<skill id="50906" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Bow -->
+			<skill id="50906" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Bow -->
+			<skill id="50906" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Bow -->
+			<skill id="50906" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Bow -->
+			<skill id="50906" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Bow -->
+			<skill id="50401" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105345" name="Antharas' Axe" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1164,6 +1620,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50896" level="1" /> <!-- Antharas' Axe -->
+			<skill id="50896" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Axe -->
+			<skill id="50896" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Axe -->
+			<skill id="50896" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Axe -->
+			<skill id="50896" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Axe -->
+			<skill id="50896" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Axe -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105346" name="Antharas' Magic Blunt Weapon" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1193,6 +1663,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50904" level="1" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50904" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50904" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50904" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50904" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50904" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Magic Blunt Weapon -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105347" name="Antharas' Staff" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Divine Templars/ Wargs/ Samurais></font> -->
@@ -1222,6 +1706,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50905" level="1" /> <!-- Antharas' Staff -->
+			<skill id="50905" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Staff -->
+			<skill id="50905" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Staff -->
+			<skill id="50905" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Staff -->
+			<skill id="50905" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Staff -->
+			<skill id="50905" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Staff -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105348" name="Antharas Dual Swords" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1250,6 +1748,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50899" level="1" /> <!-- Antharas Dual Swords -->
+			<skill id="50899" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas Dual Swords -->
+			<skill id="50899" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas Dual Swords -->
+			<skill id="50899" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas Dual Swords -->
+			<skill id="50899" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas Dual Swords -->
+			<skill id="50899" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas Dual Swords -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105349" name="Antharas' Pistols" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=bbaa88><Sylph-exclusive weapon></font> -->
@@ -1278,6 +1790,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50907" level="1" /> <!-- Antharas' Pistols -->
+			<skill id="50907" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Pistols -->
+			<skill id="50907" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Pistols -->
+			<skill id="50907" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Pistols -->
+			<skill id="50907" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Pistols -->
+			<skill id="50907" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Pistols -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105350" name="Antharas' Ancient Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Humans/ Elves/ Dark Elves/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -1306,6 +1832,20 @@
 			<stat type="randomDamage">15</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50898" level="1" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50898" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50898" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50898" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50898" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50898" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Ancient Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105351" name="Antharas' Rapier" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Orcs/ Sylphs/ Dwarves/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1334,6 +1874,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50903" level="1" /> <!-- Antharas' Rapier -->
+			<skill id="50903" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Antharas' Rapier -->
+			<skill id="50903" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Antharas' Rapier -->
+			<skill id="50903" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Antharas' Rapier -->
+			<skill id="50903" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Antharas' Rapier -->
+			<skill id="50903" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Antharas' Rapier -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105352" name="Lindvior's Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
@@ -1362,6 +1916,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50882" level="1" /> <!-- Lindvior's Sword -->
+			<skill id="50882" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Sword -->
+			<skill id="50882" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Sword -->
+			<skill id="50882" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Sword -->
+			<skill id="50882" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Sword -->
+			<skill id="50882" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Sword -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105353" name="Lindvior's Dagger" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ High Elves/ Wargs/ Samurais></font> -->
@@ -1390,6 +1958,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50889" level="1" /> <!-- Lindvior's Dagger -->
+			<skill id="50889" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Dagger -->
+			<skill id="50889" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Dagger -->
+			<skill id="50889" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Dagger -->
+			<skill id="50889" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Dagger -->
+			<skill id="50889" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Dagger -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105354" name="Lindvior's Two-handed Sword" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1418,6 +2000,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50884" level="1" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50884" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50884" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50884" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50884" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50884" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Two-handed Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105355" name="Lindvior's Fists of Hurricane" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Samurais></font> -->
@@ -1446,6 +2042,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50887" level="1" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50887" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50887" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50887" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50887" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50887" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Fists of Hurricane -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105356" name="Lindvior's Spear" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1469,6 +2079,18 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50888" level="1" /> <!-- Lindvior's Spear -->
+			<skill id="50888" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Spear -->
+			<skill id="50888" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Spear -->
+			<skill id="50888" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Spear -->
+			<skill id="50888" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Spear -->
+			<skill id="50888" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Spear -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">730</stat>
@@ -1506,6 +2128,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
+		<skills>
+			<skill id="50893" level="1" /> <!-- Lindvior's Bow -->
+			<skill id="50893" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Bow -->
+			<skill id="50893" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Bow -->
+			<skill id="50893" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Bow -->
+			<skill id="50893" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Bow -->
+			<skill id="50893" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Bow -->
+			<skill id="50401" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105358" name="Lindvior's Axe" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1534,6 +2170,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50883" level="1" /> <!-- Lindvior's Axe -->
+			<skill id="50883" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Axe -->
+			<skill id="50883" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Axe -->
+			<skill id="50883" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Axe -->
+			<skill id="50883" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Axe -->
+			<skill id="50883" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Axe -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105359" name="Lindvior's Magic Blunt Weapon" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1564,6 +2214,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50891" level="1" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50891" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50891" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50891" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50891" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50891" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Magic Blunt Weapon -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105360" name="Lindvior's Staff" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Divine Templars/ Wargs/ Samurais></font> -->
@@ -1593,6 +2257,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50892" level="1" /> <!-- Lindvior's Staff -->
+			<skill id="50892" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Staff -->
+			<skill id="50892" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Staff -->
+			<skill id="50892" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Staff -->
+			<skill id="50892" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Staff -->
+			<skill id="50892" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Staff -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105361" name="Lindvior's Dual Swords" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1621,6 +2299,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50886" level="1" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50886" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50886" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50886" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50886" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50886" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Dual Swords -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105362" name="Lindvior's Pistols" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=bbaa88><Sylph-exclusive weapon></font> -->
@@ -1649,6 +2341,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50894" level="1" /> <!-- Lindvior's Pistols -->
+			<skill id="50894" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Pistols -->
+			<skill id="50894" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Pistols -->
+			<skill id="50894" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Pistols -->
+			<skill id="50894" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Pistols -->
+			<skill id="50894" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Pistols -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105363" name="Lindvior's Ancient Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Humans/ Elves/ Dark Elves/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -1677,6 +2383,20 @@
 			<stat type="randomDamage">15</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50885" level="1" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50885" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50885" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50885" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50885" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50885" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Ancient Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105364" name="Lindvior's Rapier" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Orcs/ Sylphs/ Dwarves/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1705,6 +2425,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50890" level="1" /> <!-- Lindvior's Rapier -->
+			<skill id="50890" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Lindvior's Rapier -->
+			<skill id="50890" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Lindvior's Rapier -->
+			<skill id="50890" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Lindvior's Rapier -->
+			<skill id="50890" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Lindvior's Rapier -->
+			<skill id="50890" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Lindvior's Rapier -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105365" name="Valakas' Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Element Weavers/ Wargs></font> -->
@@ -1733,6 +2467,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50856" level="1" /> <!-- Valakas' Sword -->
+			<skill id="50856" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Sword -->
+			<skill id="50856" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Sword -->
+			<skill id="50856" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Sword -->
+			<skill id="50856" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Sword -->
+			<skill id="50856" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Sword -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105366" name="Valakas' Dagger" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ High Elves/ Wargs/ Samurais></font> -->
@@ -1761,6 +2509,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50863" level="1" /> <!-- Valakas' Dagger -->
+			<skill id="50863" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Dagger -->
+			<skill id="50863" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Dagger -->
+			<skill id="50863" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Dagger -->
+			<skill id="50863" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Dagger -->
+			<skill id="50863" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Dagger -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105367" name="Valakas' Two-handed Sword" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1789,6 +2551,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50858" level="1" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50858" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50858" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50858" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50858" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50858" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Two-handed Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105368" name="Valakas' Lava Fists" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Samurais></font> -->
@@ -1817,6 +2593,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50861" level="1" /> <!-- Valakas' Lava Fists -->
+			<skill id="50861" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Lava Fists -->
+			<skill id="50861" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Lava Fists -->
+			<skill id="50861" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Lava Fists -->
+			<skill id="50861" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Lava Fists -->
+			<skill id="50861" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Lava Fists -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105369" name="Valakas' Spear" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1840,6 +2630,18 @@
 		<set name="is_stackable" val="true" />
 		<skills>
 			<skill id="3599" level="1" /> <!-- Polearm Multiattack -->
+			<skill id="50862" level="1" /> <!-- Valakas' Spear -->
+			<skill id="50862" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Spear -->
+			<skill id="50862" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Spear -->
+			<skill id="50862" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Spear -->
+			<skill id="50862" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Spear -->
+			<skill id="50862" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Spear -->
+			<skill id="50405" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
 		</skills>
 		<stats>
 			<stat type="pAtk">730</stat>
@@ -1877,6 +2679,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
+		<skills>
+			<skill id="50867" level="1" /> <!-- Valakas' Bow -->
+			<skill id="50867" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Bow -->
+			<skill id="50867" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Bow -->
+			<skill id="50867" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Bow -->
+			<skill id="50867" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Bow -->
+			<skill id="50867" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Bow -->
+			<skill id="50401" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105371" name="Valakas' Axe" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1905,6 +2721,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50857" level="1" /> <!-- Valakas' Axe -->
+			<skill id="50857" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Axe -->
+			<skill id="50857" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Axe -->
+			<skill id="50857" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Axe -->
+			<skill id="50857" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Axe -->
+			<skill id="50857" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Axe -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105372" name="Valakas' Magic Blunt Weapon" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1934,6 +2764,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50865" level="1" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50865" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50865" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50865" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50865" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50865" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Magic Blunt Weapon -->
+			<skill id="50397" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105373" name="Valakas' Staff" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ Divine Templars/ Wargs/ Samurais></font> -->
@@ -1963,6 +2807,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50866" level="1" /> <!-- Valakas' Staff -->
+			<skill id="50866" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Staff -->
+			<skill id="50866" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Staff -->
+			<skill id="50866" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Staff -->
+			<skill id="50866" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Staff -->
+			<skill id="50866" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Staff -->
+			<skill id="50399" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105374" name="Valakas' Dual Swords" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -1991,6 +2849,20 @@
 			<stat type="randomDamage">10</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50860" level="1" /> <!-- Valakas' Dual Swords -->
+			<skill id="50860" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Dual Swords -->
+			<skill id="50860" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Dual Swords -->
+			<skill id="50860" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Dual Swords -->
+			<skill id="50860" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Dual Swords -->
+			<skill id="50860" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Dual Swords -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105375" name="Valakas' Pistols" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=bbaa88><Sylph-exclusive weapon></font> -->
@@ -2019,6 +2891,20 @@
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">80</stat>
 		</stats>
+		<skills>
+			<skill id="50868" level="1" /> <!-- Valakas' Pistols -->
+			<skill id="50868" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Pistols -->
+			<skill id="50868" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Pistols -->
+			<skill id="50868" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Pistols -->
+			<skill id="50868" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Pistols -->
+			<skill id="50868" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Pistols -->
+			<skill id="50403" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105376" name="Valakas' Ancient Sword" additionalName="Sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Humans/ Elves/ Dark Elves/ Sylphs/ Vanguard Riders/ Assassins/ Blood Roses/ High Elves/ Wargs/ Samurais></font> -->
@@ -2047,6 +2933,20 @@
 			<stat type="randomDamage">15</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50859" level="1" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50859" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50859" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50859" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50859" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50859" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Ancient Sword -->
+			<skill id="50395" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105377" name="Valakas' Rapier" additionalName="Not available, sealed" type="Weapon">
 		<!-- <font color=ff6666><Unavailable to Orcs/ Sylphs/ Dwarves/ Assassins/ Blood Roses/ High Elves/ Wargs></font> -->
@@ -2075,6 +2975,20 @@
 			<stat type="randomDamage">19</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="50864" level="1" /> <!-- Valakas' Rapier -->
+			<skill id="50864" level="2" type="ON_ENCHANT" type_value="1" /> <!-- Valakas' Rapier -->
+			<skill id="50864" level="3" type="ON_ENCHANT" type_value="2" /> <!-- Valakas' Rapier -->
+			<skill id="50864" level="4" type="ON_ENCHANT" type_value="3" /> <!-- Valakas' Rapier -->
+			<skill id="50864" level="5" type="ON_ENCHANT" type_value="4" /> <!-- Valakas' Rapier -->
+			<skill id="50864" level="6" type="ON_ENCHANT" type_value="5" /> <!-- Valakas' Rapier -->
+			<skill id="50392" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Weapon -->
+			<skill id="50419" level="1" type="ON_BLESSING" type_value="1" /> <!-- Blessing Effect: +1 Enchanted Top-grade Weapon -->
+			<skill id="50420" level="1" type="ON_BLESSING" type_value="2" /> <!-- Blessing Effect: +2 Enchanted Top-grade Weapon -->
+			<skill id="50421" level="1" type="ON_BLESSING" type_value="3" /> <!-- Blessing Effect: +3 Enchanted Top-grade Weapon -->
+			<skill id="50422" level="1" type="ON_BLESSING" type_value="4" /> <!-- Blessing Effect: +4 Enchanted Top-grade Weapon -->
+			<skill id="50423" level="1" type="ON_BLESSING" type_value="5" /> <!-- Blessing Effect: +5 Enchanted Top-grade Weapon -->
+		</skills>
 	</item>
 	<item id="105378" name="Fire Dragon's Treasures (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -2535,7 +3449,7 @@
 		<set name="icon" val="BranchSys3.Icon.g_japan_shield" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="FIST" />
-		<set name="bodypart" val="lhand2" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="crystal_type" val="B" />
 		<set name="material" val="WOOD" />
@@ -2555,6 +3469,7 @@
 	<item id="105396" name="NPC only_Japanese Sigil" additionalName="Not available" type="Armor">
 		<!-- A Japanese sigil. Type: sigil. An item for changing a sigil's appearance. -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -2568,6 +3483,7 @@
 	<item id="105397" name="Fafurion's Ring" type="Armor">
 		<!-- A ring imbued with Fafurion's power. Can be enchanted with Scroll: Enchant Rare Accessories. Max enchant value: +6. <font color=ff6666>Note!</font>. Effects of two or more items with the same name do not stack -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_dropable" val="false" />
@@ -2577,10 +3493,20 @@
 		<stats>
 			<stat type="mDef">80</stat>
 		</stats>
+		<skills>
+			<skill id="50972" level="1" /> <!-- Fafurion's Ring -->
+			<skill id="50972" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Fafurion's Ring -->
+			<skill id="50972" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Fafurion's Ring -->
+			<skill id="50972" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Fafurion's Ring -->
+			<skill id="50972" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Fafurion's Ring -->
+			<skill id="50972" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Fafurion's Ring -->
+			<skill id="50972" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Fafurion's Ring -->
+		</skills>
 	</item>
 	<item id="105398" name="Fafurion's Ring" additionalName="Sealed" type="Armor">
 		<!-- A ring imbued with Fafurion's power. Can be enchanted with Scroll: Enchant Rare Accessories. Max enchant value: +6. <font color=ff6666>Note!</font>. Effects of two or more items with the same name do not stack -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />
@@ -2591,10 +3517,20 @@
 		<stats>
 			<stat type="mDef">80</stat>
 		</stats>
+		<skills>
+			<skill id="50972" level="1" /> <!-- Fafurion's Ring -->
+			<skill id="50972" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Fafurion's Ring -->
+			<skill id="50972" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Fafurion's Ring -->
+			<skill id="50972" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Fafurion's Ring -->
+			<skill id="50972" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Fafurion's Ring -->
+			<skill id="50972" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Fafurion's Ring -->
+			<skill id="50972" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Fafurion's Ring -->
+		</skills>
 	</item>
 	<item id="105399" name="Valakas' Ring" type="Armor">
 		<!-- A ring imbued with Valakas' power. Can be enchanted with Scroll: Enchant Rare Accessories. Max enchant value: +6. <font color=ff6666>Note!</font>. Effects of two or more items with the same name do not stack -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="rfinger;lfinger" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_dropable" val="false" />
@@ -2604,5 +3540,14 @@
 		<stats>
 			<stat type="mDef">80</stat>
 		</stats>
+		<skills>
+			<skill id="50974" level="1" /> <!-- Valakas' Ring -->
+			<skill id="50974" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Valakas' Ring -->
+			<skill id="50974" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Valakas' Ring -->
+			<skill id="50974" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Valakas' Ring -->
+			<skill id="50974" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Valakas' Ring -->
+			<skill id="50974" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Valakas' Ring -->
+			<skill id="50974" level="7" type="ON_ENCHANT" type_value="6" /> <!-- +6 Valakas' Ring -->
+		</skills>
 	</item>
 </list>

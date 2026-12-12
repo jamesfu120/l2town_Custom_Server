@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="dion01_qm2023_03" minZ="-2829" maxZ="-1929">
+				<node x="56743" y="141465" />
+				<node x="57926" y="142725" />
+				<node x="57423" y="143831" />
+				<node x="56481" y="142459" />
+			</territory>
+		</territories>
+		<npc id="27099" count="8" respawnTime="3min" /> <!-- Nameless Revenant - Quest Monster -->
+	</spawn>
 	<spawn name="ExecutionGrounds">
 		<group>
 			<npc id="22183" x="46448" y="153592" z="-2736" heading="46113" respawnTime="10sec" /> <!-- Training Dummy -->
@@ -1321,14 +1332,6 @@
 			<npc id="22187" x="56204" y="146892" z="-2880" heading="32407" respawnTime="60sec" /> <!-- Skeleton Hunter -->
 			<npc id="22187" x="56204" y="146892" z="-2880" heading="33946" respawnTime="60sec" /> <!-- Skeleton Hunter -->
 			<npc id="22187" x="56204" y="146962" z="-2912" heading="65493" respawnTime="60sec" /> <!-- Skeleton Hunter -->
-			<npc id="27099" x="56758" y="142060" z="-2632" heading="27522" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="56841" y="142173" z="-2584" heading="30399" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="56985" y="142527" z="-2504" heading="57729" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="56985" y="142999" z="-2576" heading="32767" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="57417" y="142999" z="-2512" heading="4099" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="57417" y="143589" z="-2568" heading="26212" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="57489" y="142291" z="-2320" heading="6132" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
-			<npc id="27099" x="57561" y="142881" z="-2464" heading="39501" respawnTime="60sec" /> <!-- Nameless Revenant - Quest Monster -->
 			<npc id="32478" x="49089" y="152604" z="-2744" heading="28257" respawnTime="60sec" /> <!-- Game Assistant - Special -->
 			<npc id="34138" x="47500" y="153749" z="-2720" heading="48656" respawnTime="60sec" /> <!-- Kilremange - Head Trainer -->
 			<npc id="34139" x="45984" y="152695" z="-2752" heading="58088" respawnTime="60sec" /> <!-- Mathorn - Quartermaster -->

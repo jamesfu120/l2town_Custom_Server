@@ -104,6 +104,11 @@ public class Q00782_UtilizeTheDarknessSeedOfHellfire extends Quest
 			}
 			case "sofa_sizraku_q0782_04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -202,7 +207,7 @@ public class Q00782_UtilizeTheDarknessSeedOfHellfire extends Quest
 					qs.setCond(2, true);
 				}
 				
-				if ((getQuestItemsCount(killer, DISABLED_PETRA) == MAX_COUNT) && qs.isCond(2))
+				if ((getQuestItemsCount(killer, DISABLED_PETRA) >= MAX_COUNT) && qs.isCond(2))
 				{
 					qs.setCond(3, true);
 				}

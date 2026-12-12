@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * This packet is sent by the client to request opening a steady box.<br>
+ * It handles the initial interaction when a player attempts to interact with a steady box object.
  * @author Serenitty
  */
 public class RequestSteadyOpenBox extends ClientPacket

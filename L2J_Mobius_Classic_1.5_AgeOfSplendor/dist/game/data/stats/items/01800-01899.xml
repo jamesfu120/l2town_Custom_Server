@@ -13,6 +13,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1801" name="Recipe: Piece Bone Gaiters" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Piece Bone Gaiters. Requires Create Item - Skill Lv. 1. The success rate is 100%. -->
@@ -27,6 +28,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1802" name="Recipe: Necklace of Anguish" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Necklace of Anguish. Requires Create Item - Skill Lv. 1. The success rate is 100%. -->
@@ -41,6 +43,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1803" name="Recipe: Necklace of Wisdom" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a Necklace of Wisdom. Requires Create Item - Skill Lv. 1. The success rate is 100%. -->
@@ -55,6 +58,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1804" name="Recipe: Soulshot (D-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a soulshot-D-grade. Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -69,6 +73,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1805" name="Recipe: Soulshot (C-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a soulshot-C-grade. Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -83,6 +88,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1806" name="Recipe: Soulshot (B-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a soulshot-B-grade. Requires Create Item - Skill Lv. 6. The success rate is 100%. -->
@@ -97,6 +103,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1807" name="Recipe: Soulshot (A-grade)" type="EtcItem">
 		<!-- For Dwarves only. Recipe for a soulshot-A-grade. Requires Create Item - Skill Lv. 7. The success rate is 100%. -->
@@ -111,6 +118,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="Recipes" />
 		<set name="commissionItemType" val="RECIPE" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1814" name="Recipe: Leather" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Leather. Requires Create Item - Skill Lv. 1. The success rate is 100%. -->
@@ -125,6 +133,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1817" name="Recipe: Cord" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Cord. Requires Create Item - Skill Lv. 2. The success rate is 100%. -->
@@ -139,6 +148,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1825" name="Recipe: Oriharukon" type="EtcItem">
 		<!-- For Dwarves only. Recipe for Oriharukon. Requires Create Item - Skill Lv. 4. The success rate is 100%. -->
@@ -153,6 +163,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1829" name="Scroll of Escape: Clan Hall" type="EtcItem">
 		<!-- Scroll that relocates you to your clan hall. If you don't have a clan hall, it will relocate you to the nearest village. -->
@@ -296,6 +307,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1837" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Kracha. He should be somewhere around the Nine obelisk, southwest of the Elven Village. -->
@@ -308,6 +320,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1838" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Batoh. He should be somewhere around the entrance of the underground fortress of the Elves. -->
@@ -320,6 +333,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1839" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Tanukia. He should be somewhere around the open-air theatre ruins, southwest of the Elven Village. -->
@@ -332,6 +346,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1840" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Turel. He should be somewhere around the seashore ruins, northwest of Lake Iris. -->
@@ -344,6 +359,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1841" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Roko. He should be somewhere around the seashore ruins, west of Lake Iris. -->
@@ -356,6 +372,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1842" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Kamut. He should be somewhere around the seashore ruins, south of Lake Iris. -->
@@ -368,6 +385,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1843" name="Kendell's 1st Order" type="EtcItem">
 		<!-- Punish Kaboo Chief Murtika. He should be somewhere around the seashore ruins, east of Lake Iris. -->
@@ -380,6 +398,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1844" name="Kaboo Chief's Necklace" type="EtcItem">
 		<!-- Necklace taken by killing the chief of Kaboo orcs. Take this to Sentinel Kendell. -->
@@ -392,6 +411,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1845" name="Kaboo Chief's Necklace" type="EtcItem">
 		<!-- Necklace taken by killing the chief of Kaboo orcs. Take this to Sentinel Kendell. -->
@@ -404,6 +424,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1846" name="Turek Dog Tag" type="EtcItem">
 		<!-- Military identification necklace of Turek orc fighters. Collect these and take them to Piotur for a reward. -->
@@ -416,6 +437,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1847" name="Turek Medallion" type="EtcItem">
 		<!-- Military identification necklace of Turek orc officers. Collect these and take them to Piotur for a reward. -->
@@ -428,6 +450,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1848" name="Clay Urn Fragment" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Piece of a broken Clay Urn. -->
@@ -440,6 +463,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1849" name="Brass Tiara Piece" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Part of a Brass Tiara. -->
@@ -452,6 +476,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1850" name="Bronze Mirror Piece" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Part of a Bronze Mirror. -->
@@ -464,6 +489,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1851" name="Jade Necklace Bead" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Part of a Jade Necklace. -->
@@ -476,6 +502,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1852" name="Ancient Clay Urn" type="EtcItem">
 		<!-- Clay Urn of the Elmoreden Empire. Can be sold at a store. -->
@@ -488,6 +515,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1853" name="Ancient Brass Tiara" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Formal Brass Tiara. Can be sold at a store. -->
@@ -500,6 +528,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1854" name="Ancient Bronze Mirror" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Bronze mirror. Can be sold at a store. -->
@@ -512,6 +541,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1855" name="Ancient Jade Necklace" type="EtcItem">
 		<!-- Relic of the Elmoreden Empire. Jade necklace. Can be sold at a store. -->
@@ -524,6 +554,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1856" name="Amulet: Chant of Life" type="EtcItem">
 		<!-- Amulet required for the Chant of Life spell. Used by Orc Shamans. Required level: 20 -->
@@ -534,6 +565,7 @@
 		<set name="price" val="800" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1857" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -546,6 +578,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1858" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -558,6 +591,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1859" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -570,6 +604,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1860" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -582,6 +617,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1861" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -594,6 +630,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1862" name="Keltir Fang" type="EtcItem">
 		<!-- Fang taken by killing keltirs. Collect 4 and take them to any of the Masters. -->
@@ -606,6 +643,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1863" name="Map: Elmore" type="EtcItem">
 		<!-- Ancient, obsolete map. Can be purchased at any shop. -->
@@ -615,6 +653,7 @@
 		<set name="price" val="1000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="Maps" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1864" name="Stem" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -626,6 +665,7 @@
 		<set name="price" val="20" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1865" name="Varnish" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -637,6 +677,7 @@
 		<set name="price" val="40" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1866" name="Suede" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -648,6 +689,7 @@
 		<set name="price" val="300" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1867" name="Animal Skin" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -659,6 +701,7 @@
 		<set name="price" val="150" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1868" name="Thread" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -670,6 +713,7 @@
 		<set name="price" val="100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1869" name="Iron Ore" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -681,6 +725,7 @@
 		<set name="price" val="200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1870" name="Coal" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -692,6 +737,7 @@
 		<set name="price" val="200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1871" name="Charcoal" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -703,6 +749,7 @@
 		<set name="price" val="200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1872" name="Animal Bone" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -714,6 +761,7 @@
 		<set name="price" val="150" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1873" name="Silver Nugget" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -725,6 +773,7 @@
 		<set name="price" val="500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1874" name="Oriharukon Ore" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -736,6 +785,7 @@
 		<set name="price" val="3000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1875" name="Stone of Purity" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -747,6 +797,7 @@
 		<set name="price" val="3000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1876" name="Mithril Ore" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -758,6 +809,7 @@
 		<set name="price" val="1000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1877" name="Adamantite Nugget" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -769,6 +821,7 @@
 		<set name="price" val="5000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1878" name="Durable Braid" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -780,6 +833,7 @@
 		<set name="price" val="500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1879" name="Cokes" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -791,6 +845,7 @@
 		<set name="price" val="1200" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1880" name="Steel" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -802,6 +857,7 @@
 		<set name="price" val="2000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1881" name="Coarse Bone Powder" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -813,6 +869,7 @@
 		<set name="price" val="1500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1882" name="Leather" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -824,6 +881,7 @@
 		<set name="price" val="900" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1883" name="Steel Mold" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -835,6 +893,7 @@
 		<set name="price" val="4500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1884" name="Cord" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -846,6 +905,7 @@
 		<set name="price" val="325" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1885" name="High-grade Suede" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -857,6 +917,7 @@
 		<set name="price" val="2400" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1886" name="Silver Mold" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -868,6 +929,7 @@
 		<set name="price" val="13500" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1887" name="Varnish of Purity" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -879,6 +941,7 @@
 		<set name="price" val="8100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1888" name="Synthetic Cokes" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -890,6 +953,7 @@
 		<set name="price" val="6600" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1889" name="Synthetic Braid" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -901,6 +965,7 @@
 		<set name="price" val="3000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1890" name="Mithril Alloy" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -912,6 +977,7 @@
 		<set name="price" val="13100" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1891" name="Artisan's Frame" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -923,6 +989,7 @@
 		<set name="price" val="95000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1892" name="Blacksmith' Frame" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -934,6 +1001,7 @@
 		<set name="price" val="64000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1893" name="Oriharukon" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -945,6 +1013,7 @@
 		<set name="price" val="24600" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1894" name="Crafted Leather" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -956,6 +1025,7 @@
 		<set name="price" val="5700" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1895" name="Metallic Fiber" type="EtcItem">
 		<!-- Used to make Dwarven items. Can be sold in any shop. -->
@@ -967,6 +1037,7 @@
 		<set name="price" val="700" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1896" name="Necklace of Anguish Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Necklace of Anguish. Can be sold. -->
@@ -978,6 +1049,7 @@
 		<set name="price" val="95" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1897" name="Necklace of Wisdom Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Necklace of Wisdom. Can be sold. -->
@@ -989,6 +1061,7 @@
 		<set name="price" val="168" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1898" name="Blue Diamond Necklace Gem" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Blue Diamond Necklace. Can be sold. -->
@@ -1000,6 +1073,7 @@
 		<set name="price" val="390" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="1899" name="Necklace of Devotion Chain" type="EtcItem">
 		<!-- Key material that Dwarves use to make the Necklace of Devotion. Can be sold. -->
@@ -1011,5 +1085,6 @@
 		<set name="price" val="256" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

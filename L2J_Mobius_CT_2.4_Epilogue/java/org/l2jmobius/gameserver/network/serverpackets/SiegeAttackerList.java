@@ -28,25 +28,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Populates the Siege Attacker List in the SiegeInfo Window<br>
- * <br>
- * c = ca<br>
- * d = CastleID<br>
- * d = unknown (0)<br>
- * d = unknown (1)<br>
- * d = unknown (0)<br>
- * d = Number of Attackers Clans?<br>
- * d = Number of Attackers Clans<br>
- * { //repeats<br>
- * d = ClanID<br>
- * S = ClanName<br>
- * S = ClanLeaderName<br>
- * d = ClanCrestID<br>
- * d = signed time (seconds)<br>
- * d = AllyID<br>
- * S = AllyName<br>
- * S = AllyLeaderName<br>
- * d = AllyCrestID<br>
+ * This packet populates the attacker list within the {@code SiegeInfo} window.<br>
+ * It contains data regarding clans, leaders, and allies participating in a siege.
  * @author KenM
  */
 public class SiegeAttackerList extends ServerPacket
@@ -54,11 +37,22 @@ public class SiegeAttackerList extends ServerPacket
 	private Castle _castle;
 	private SiegableHall _hall;
 	
+	/**
+	 * Creates a new {@code SiegeAttackerList} for a specific castle.<br>
+	 * This constructor populates the list of attacking clans.<br>
+	 * It retrieves each clan from the {@code ClanTable} based on the siege data.
+	 * @param castle The {@code Castle} object associated with the siege.
+	 */
 	public SiegeAttackerList(Castle castle)
 	{
 		_castle = castle;
 	}
 	
+	/**
+	 * Creates a new {@code SiegeAttackerList} packet for a specific hall.<br>
+	 * This constructor initializes the internal state using the provided {@code SiegableHall}.
+	 * @param hall The {@code SiegableHall} associated with this attacker list.
+	 */
 	public SiegeAttackerList(SiegableHall hall)
 	{
 		_hall = hall;

@@ -30,13 +30,20 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Dam Over Time effect implementation.
+ * This class handles the Damage Over Time (DoT) effect logic.<br>
+ * It applies periodic damage to a target creature over a specified duration.
  */
 public class DamOverTime extends AbstractEffect
 {
 	private final boolean _canKill;
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code DamOverTime} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the damage power, tick count, and whether the effect can kill the target.
+	 * @param params The {@code StatSet} containing all configuration values for this effect.
+	 */
 	public DamOverTime(StatSet params)
 	{
 		_canKill = params.getBoolean("canKill", false);
@@ -49,6 +56,14 @@ public class DamOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the initial logic when a damage over time effect begins.<br>
+	 * It checks for magic critical hits and applies immediate damage if applicable.
+	 * @param effector The {@code Creature} that triggered the effect.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} used to create the effect.
+	 * @param item The {@code Item} associated with the action, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -60,9 +75,10 @@ public class DamOverTime extends AbstractEffect
 			{
 				double damage = _power * 10; // Tests show that 10 times HP DOT is taken during magic critical.
 				
-				if (!_canKill && (damage >= (effected.getCurrentHp() - 1)))
+				final double currentHp = effected.getCurrentHp();
+				if (!_canKill && (damage >= (currentHp - 1)))
 				{
-					damage = effected.getCurrentHp() - 1;
+					damage = currentHp - 1;
 				}
 				
 				effected.reduceCurrentHp(damage, effector, skill, true, false, true, false);
@@ -70,12 +86,28 @@ public class DamOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for damage over time.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.DMG_OVER_TIME;
 	}
 	
+	/**
+	 * Handles the periodic damage logic for a Damage Over Time effect.<br>
+	 * This method calculates damage and applies it to the target.<br>
+	 * It checks if the target is alive before proceeding.<br>
+	 * It also ensures that non-lethal skills do not kill the target.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} associated with the action, if any.
+	 * @return {@code true} if the skill is a toggle and continues, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -85,7 +117,8 @@ public class DamOverTime extends AbstractEffect
 		}
 		
 		double damage = _power * getTicksMultiplier();
-		if (damage >= (effected.getCurrentHp() - 1))
+		final double currentHp = effected.getCurrentHp();
+		if (damage >= (currentHp - 1))
 		{
 			if (skill.isToggle())
 			{
@@ -97,12 +130,12 @@ public class DamOverTime extends AbstractEffect
 			if (!_canKill)
 			{
 				// Fix for players dying by DOTs if HP < 1 since reduceCurrentHP method will kill them.
-				if (effected.getCurrentHp() <= 1)
+				if (currentHp <= 1)
 				{
 					return skill.isToggle();
 				}
 				
-				damage = effected.getCurrentHp() - 1;
+				damage = currentHp - 1;
 			}
 		}
 		

@@ -22,13 +22,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 
 /**
- * NpcQuestHtmlMessage server packet implementation.
+ * This class handles the {@code NpcQuestHtmlMessage} server packet.<br>
+ * It is used to send HTML-formatted quest messages from an NPC to the client.
  * @author HorridoJoho
  */
 public class NpcQuestHtmlMessage extends AbstractHtmlPacket
 {
 	private final int _questId;
 	
+	/**
+	 * Creates a new {@code NpcQuestHtmlMessage} packet.<br>
+	 * This packet is used to display HTML content for a specific quest.
+	 * @param npcObjId The unique identifier of the NPC object.
+	 * @param questId The unique identifier of the quest.
+	 */
 	public NpcQuestHtmlMessage(int npcObjId, int questId)
 	{
 		super(npcObjId);
@@ -44,6 +51,11 @@ public class NpcQuestHtmlMessage extends AbstractHtmlPacket
 		buffer.writeInt(_questId);
 	}
 	
+	/**
+	 * Retrieves the scope for this HTML message.<br>
+	 * This identifies how the message should be displayed to the player.
+	 * @return the {@code HtmlActionScope} value associated with this packet.
+	 */
 	@Override
 	public HtmlActionScope getScope()
 	{

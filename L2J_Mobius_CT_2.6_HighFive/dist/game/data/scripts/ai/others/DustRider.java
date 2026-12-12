@@ -18,12 +18,14 @@ package ai.others;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
- * Dust Rider AI.
+ * This class defines the artificial intelligence behavior for the {@code DustRider} mob.<br>
+ * It handles the logic for how this entity interacts with players and other NPCs in the game world.
  * @author Zoey76
  * @since 2.6.0.0
  */
@@ -41,17 +43,31 @@ public class DustRider extends Script
 	private static final int MAX_CHASE_DIST = 2500;
 	private static final double MIN_HP_PERCENTAGE = 0.30;
 	
+	/**
+	 * Initializes a new instance of the {@code DustRider} class.<br>
+	 * This constructor registers the default attack ID for this entity.
+	 */
 	public DustRider()
 	{
 		addAttackId(DUST_RIDER);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked.<br>
+	 * It checks if the {@code Npc} needs to return to its spawn point.<br>
+	 * It also triggers a skill cast if the {@code Npc} health is low.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} who performed the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Indicates if the attack came from a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		if (LocationUtil.calculateDistance(npc, npc.getSpawn(), false, false) > MAX_CHASE_DIST)
+		final Spawn spawn = npc.getSpawn();
+		if (LocationUtil.calculateDistance(npc, spawn, false, false) > MAX_CHASE_DIST)
 		{
-			npc.teleToLocation(npc.getSpawn().getX(), npc.getSpawn().getY(), npc.getSpawn().getZ());
+			npc.teleToLocation(spawn.getX(), spawn.getY(), spawn.getZ());
 		}
 		
 		if (!npc.getVariables().getBoolean(CAST_FLAG, false) && (npc.getCurrentHp() < (npc.getMaxHp() * MIN_HP_PERCENTAGE)))
@@ -61,6 +77,11 @@ public class DustRider extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DustRider} script.<br>
+	 * It initializes a new instance of the {@code DustRider} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new DustRider();

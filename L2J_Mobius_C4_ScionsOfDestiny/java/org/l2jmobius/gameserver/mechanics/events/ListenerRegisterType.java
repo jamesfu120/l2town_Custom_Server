@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.events;
 
 /**
+ * Defines the types of registration used for event listeners.<br>
+ * This enum helps categorize how different {@code Listener} instances are handled by the system.
  * @author UnAfraid
  */
 public enum ListenerRegisterType

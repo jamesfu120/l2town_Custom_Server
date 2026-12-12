@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet handles the communication for {@code ExBRGamePoint} related actions.<br>
+ * It is used to synchronize game point data between the server and the client.
  * @author Gnacik, UnAfraid
  */
 public class ExBRGamePoint extends ServerPacket
@@ -30,6 +32,11 @@ public class ExBRGamePoint extends ServerPacket
 	private final int _charId;
 	private final int _charPoints;
 	
+	/**
+	 * Creates a new {@code ExBRGamePoint} packet for a specific player.<br>
+	 * This method extracts the character ID and prime points from the {@code Player}.
+	 * @param player The {@code Player} object used to populate the packet data.
+	 */
 	public ExBRGamePoint(Player player)
 	{
 		_charId = player.getObjectId();

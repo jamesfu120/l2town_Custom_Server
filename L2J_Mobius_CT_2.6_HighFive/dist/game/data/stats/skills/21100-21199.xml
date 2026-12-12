@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="21100" levels="1" name="Soul of a Wise Magician's Ability">
+	<skill id="21100" toLevel="1" name="Soul of a Wise Magician's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Decreases MP consumption for skill use by 5%. -->
 		<icon>BranchSys.icon.br_maid_hairband_i00</icon>
 		<operateType>A2</operateType>
@@ -14,15 +14,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21101" levels="1" name="Blessed Scroll of Escape">
+	<skill id="21101" toLevel="1" name="Blessed Scroll of Escape">
 		<!-- Allows the use of Blessed Escape. Reuse delay is 12 hours. -->
 		<icon>BranchSys.icon.br_babypanda_cap_i00</icon>
 		<operateType>A1</operateType>
@@ -32,13 +46,21 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -46,7 +68,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21102" levels="1" name="Blessed Resurrection">
+	<skill id="21102" toLevel="1" name="Blessed Resurrection">
 		<!-- Allows the use of Blessed Resurrection. Reuse delay is 12 hours. -->
 		<icon>BranchSys.icon.br_sexypanda_cap_i00</icon>
 		<operateType>A1</operateType>
@@ -60,7 +82,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>43200000</reuseDelay>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -68,7 +90,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21103" levels="1" name="Soul of an Adventurer of Immortality's Ability">
+	<skill id="21103" toLevel="1" name="Soul of an Adventurer of Immortality's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases Resistance to de-buffs by 10%. -->
 		<icon>BranchSys.icon.br_kungfupanda_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -82,15 +104,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21104" levels="1" name="Appetite for Destruction">
+	<skill id="21104" toLevel="1" name="Appetite for Destruction">
 		<!-- For 30 seconds, awakens the destructive instincts and increases P. Atk., Critical Rate and Critical Damage by 50%. -->
 		<icon>BranchSys.icon.br_gatekeeper_of_hat_i00</icon>
 		<operateType>A2</operateType>
@@ -104,7 +140,7 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 	</skill>
-	<skill id="21105" levels="1" name="Agathion Seal Cancel - Chon-chon">
+	<skill id="21105" toLevel="1" name="Agathion Seal Cancel - Chon-chon">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -118,7 +154,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21106" levels="1" name="Agathion Seal Cancel - Tang-tang">
+	<skill id="21106" toLevel="1" name="Agathion Seal Cancel - Tang-tang">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -132,7 +168,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21107" levels="1" name="Agathion Seal Cancel - Dancing Lucky Kid">
+	<skill id="21107" toLevel="1" name="Agathion Seal Cancel - Dancing Lucky Kid">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -146,7 +182,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21108" levels="1" name="Agathion Seal Cancel - Monkey King">
+	<skill id="21108" toLevel="1" name="Agathion Seal Cancel - Monkey King">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -160,7 +196,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21109" levels="1" name="Agathion Seal Cancel - Utanka">
+	<skill id="21109" toLevel="1" name="Agathion Seal Cancel - Utanka">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -174,7 +210,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21110" levels="1" name="Agathion Seal Cancel - Bonus B">
+	<skill id="21110" toLevel="1" name="Agathion Seal Cancel - Bonus B">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -188,7 +224,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21111" levels="1" name="Soul of an Adventurer of Immortality's Ability">
+	<skill id="21111" toLevel="1" name="Soul of an Adventurer of Immortality's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases Resistance to de-buffs by 10%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>A2</operateType>
@@ -202,15 +238,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21112" levels="1" name="Soul of a Strong Warrior's Ability">
+	<skill id="21112" toLevel="1" name="Soul of a Strong Warrior's Ability">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>A2</operateType>
@@ -224,15 +274,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<add stat="absorbDam">5</add>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21113" levels="1" name="Soul of a Wise Magician's Ability">
+	<skill id="21113" toLevel="1" name="Soul of a Wise Magician's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Decreases MP consumption for skill use by 5%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_headphone_i00</icon>
 		<operateType>A2</operateType>
@@ -246,15 +310,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21114" levels="1" name="Soul of an Adventurer of Immortality's Ability">
+	<skill id="21114" toLevel="1" name="Soul of an Adventurer of Immortality's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases Resistance to de-buffs by 10%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -268,15 +346,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<sub stat="debuffVuln">10</sub>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>debuffVuln</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21115" levels="1" name="Soul of a Strong Warrior's Ability">
+	<skill id="21115" toLevel="1" name="Soul of a Strong Warrior's Ability">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -290,15 +382,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<add stat="absorbDam">5</add>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21116" levels="1" name="Soul of a Wise Magician's Ability">
+	<skill id="21116" toLevel="1" name="Soul of a Wise Magician's Ability">
 		<!-- For 5 minutes, receives the soul's help to raise Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Decreases MP consumption for skill use by 5%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -312,15 +418,29 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21117" levels="1" name="Ability of Prominent Adventure's Soul">
+	<skill id="21117" toLevel="1" name="Ability of Prominent Adventure's Soul">
 		<!-- For 5 minutes, receives the soul's help to raise Max HP by 20%, Max MP by 20%, and Speed by 20%. Increases HP Recovery Bonus by 20% and MP Recovery Bonus by 20%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -334,16 +454,34 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="runSpd">1.2</mul>
-				<mul stat="regHp">1.2</mul>
-				<mul stat="regMp">1.2</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21118" levels="1" name="Soul of a Brave Warrior's Ability">
+	<skill id="21118" toLevel="1" name="Soul of a Brave Warrior's Ability">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Increases Critical Damage by 20% and critical rate by 20%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -357,16 +495,34 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="critRate">1.2</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21119" levels="1" name="Soul of a Great Magician's Ability">
+	<skill id="21119" toLevel="1" name="Soul of a Great Magician's Ability">
 		<!-- For 5 minutes, receives the soul's help to increase Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Increases the power of Prominent Damage through magic damage by 20% and the chance of prominent damage occurring through magic damage by 2. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_spirit_skill_i00</icon>
 		<operateType>A2</operateType>
@@ -380,37 +536,51 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="mCritRate">2</add>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21120" levels="1" name="Jack O'Lantern Card">
+	<skill id="21120" toLevel="1" name="Jack O'Lantern Card">
 		<!-- Jack's game Skill -->
 		<icon>BranchSys.icon.br_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>500</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21121" levels="1" name="Rotten Jack O'Lantern Card">
+	<skill id="21121" toLevel="1" name="Rotten Jack O'Lantern Card">
 		<!-- Jack's game Skill -->
 		<icon>BranchSys.icon.br_rotten_jack_ghost_i00</icon>
 		<operateType>A1</operateType>
-		<targetType>ONE</targetType>
+		<targetType>TARGET</targetType>
 		<castRange>400</castRange>
 		<effectPoint>-1</effectPoint>
 		<effectRange>500</effectRange>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21122" levels="1" name="Blessing of Skooldie: Protection of Darkness">
+	<skill id="21122" toLevel="1" name="Blessing of Skooldie: Protection of Darkness">
 		<!-- For 1 hour, increases Max HP by 20%, Max MP by 20%, P. Def. by 20%, and M. Def. by 20%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_scooldie_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -418,22 +588,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21123" levels="1" name="Blessing of Skooldie: Protection of Darkness">
+	<skill id="21123" toLevel="1" name="Blessing of Skooldie: Protection of Darkness">
 		<!-- For 1 hour, increases Max HP by 20%, Max MP by 20%, P. Def. by 20%, and M. Def. by 20%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_scooldie_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -441,22 +631,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21124" levels="1" name="Blessing of Skooldie: Protection of Darkness">
+	<skill id="21124" toLevel="1" name="Blessing of Skooldie: Protection of Darkness">
 		<!-- For 1 hour, increases Max HP by 20%, Max MP by 20%, P. Def. by 20%, and M. Def. by 20%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_scooldie_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -464,22 +674,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21125" levels="1" name="Blessing of Skooldie: Protection of Darkness">
+	<skill id="21125" toLevel="1" name="Blessing of Skooldie: Protection of Darkness">
 		<!-- For 1 hour, increases Max HP by 20%, Max MP by 20%, P. Def. by 20%, and M. Def. by 20%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_scooldie_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -487,22 +717,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21126" levels="1" name="Blessing of Skooldie: Protection of Darkness">
+	<skill id="21126" toLevel="1" name="Blessing of Skooldie: Protection of Darkness">
 		<!-- For 1 hour, increases Max HP by 20%, Max MP by 20%, P. Def. by 20%, and M. Def. by 20%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_scooldie_mask_i00</icon>
 		<operateType>A2</operateType>
@@ -510,22 +760,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.2</mul>
-				<mul stat="maxMp">1.2</mul>
-				<mul stat="pDef">1.2</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21127" levels="1" name="Blessing of Halloween">
+	<skill id="21127" toLevel="1" name="Blessing of Halloween">
 		<!-- For 1 hour, increases Max HP by 40% and Max MP by 40%. Increases Atk. Spd. by 20% and P. Atk. by 10%. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -533,22 +803,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21128" levels="1" name="Blessing of Halloween">
+	<skill id="21128" toLevel="1" name="Blessing of Halloween">
 		<!-- For 1 hour, increases Max HP by 40%, Max MP by 40%, Critical Rate by 10%, and Critical Damage by 10%. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -556,22 +846,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="critRate">1.1</mul>
-				<mul stat="critDmg">1.1</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21129" levels="1" name="Blessing of Halloween">
+	<skill id="21129" toLevel="1" name="Blessing of Halloween">
 		<!-- For 1 hour, increases Max HP by 40%, Max MP by 40%, and Speed by 10%. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -579,22 +889,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="runSpd">1.1</mul>
-				<add stat="absorbDam">5</add>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21130" levels="1" name="Blessing of Halloween">
+	<skill id="21130" toLevel="1" name="Blessing of Halloween">
 		<!-- For 1 hour, increases Max HP by 40%, Max MP by 40%, and Casting Spd. by 20%. Decreases MP consumption for skill use by 5%. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -602,24 +932,52 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="runSpd">1.2</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<mul stat="danceMpConsumeRate">0.95</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21131" levels="1" name="Blessing of Halloween">
+	<skill id="21131" toLevel="1" name="Blessing of Halloween">
 		<!-- For 1 hour, increases Max HP by 40%, Max MP by 40%, and Casting Spd. by 20%. Increases the rate of causing exceptional magic damage by 2. Increases Resistance to Dark by 20. Reuse delay is 2 hours. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -627,22 +985,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>3600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="mCritRate">2</add>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21132" levels="1" name="Shadow Ability">
+	<skill id="21132" toLevel="1" name="Shadow Ability">
 		<!-- For 2 minutes, decreases the user's Speed by 30%, and obtains the ability to prevent a monster's preemptive attack. Reuse delay is 1 hour. -->
 		<icon>icon.skill5739</icon>
 		<operateType>A2</operateType>
@@ -658,11 +1036,15 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="SilentMove">
-				<mul stat="runSpd">0.7</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21133" levels="1" name="Agathion Seal Cancel - Zombie">
+	<skill id="21133" toLevel="1" name="Agathion Seal Cancel - Zombie">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -676,7 +1058,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21134" levels="1" name="Agathion Seal Cancel - Baekyi Hwamae">
+	<skill id="21134" toLevel="1" name="Agathion Seal Cancel - Baekyi Hwamae">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -690,7 +1072,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21135" levels="1" name="Agathion Seal Cancel - Kwanwoo Hwamae">
+	<skill id="21135" toLevel="1" name="Agathion Seal Cancel - Kwanwoo Hwamae">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -704,11 +1086,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21136" levels="1" name="Golden Jack O'Lantern's Authority">
+	<skill id="21136" toLevel="1" name="Golden Jack O'Lantern's Authority">
 		<!-- For 10 minutes, increases party members' Max HP by 40%, Max MP by 40%, Max CP by 40%, P. Def. by 30%, M. Def. by 30%, and Speed by 30. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_golden_jack0_mask_i00</icon>
 		<operateType>A2</operateType>
-		<targetType>PARTY</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>PARTY</affectScope>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>BR_EVENT_BUF1</abnormalType>
@@ -720,17 +1103,39 @@
 		<reuseDelay>3600000</reuseDelay>
 		<trait>ETC</trait>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="maxCp">1.4</mul>
-				<mul stat="pDef">1.3</mul>
-				<mul stat="mDef">1.3</mul>
-				<mul stat="runSpd">1.3</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxCp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21137" levels="1" name="Blessing of Halloween">
+	<skill id="21137" toLevel="1" name="Blessing of Halloween">
 		<!-- For 10 minutes, increases Max HP by 40% and Max MP by 40%. Increases Atk. Spd. by 20% and P. Atk. by 10%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -738,22 +1143,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21138" levels="1" name="Blessing of Halloween">
+	<skill id="21138" toLevel="1" name="Blessing of Halloween">
 		<!-- For 10 minutes, increases Max HP by 40%, Max MP by 40%, Critical Rate by 10%, and Critical Damage by 10%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -761,22 +1186,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="critRate">1.1</mul>
-				<mul stat="critDmg">1.1</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21139" levels="1" name="Blessing of Halloween">
+	<skill id="21139" toLevel="1" name="Blessing of Halloween">
 		<!-- For 10 minutes, increases Max HP by 40%, Max MP by 40%, and Speed by 10%. Bestows the ability to recover as HP 5% of the standard short-range physical damage inflicted on the enemy. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -784,22 +1229,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="runSpd">1.1</mul>
-				<add stat="absorbDam">5</add>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>5</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21140" levels="1" name="Blessing of Halloween">
+	<skill id="21140" toLevel="1" name="Blessing of Halloween">
 		<!-- For 10 minutes, increases Max HP by 40%, Max MP by 40%, and Casting Spd. by 20%. Decreases MP consumption for skill use by 5%. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -807,24 +1272,52 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="runSpd">1.2</mul>
-				<mul stat="magicalMpConsumeRate">0.95</mul>
-				<mul stat="physicalMpConsumeRate">0.95</mul>
-				<mul stat="danceMpConsumeRate">0.95</mul>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>magicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>physicalMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>danceMpConsumeRate</stat>
+				<amount>-5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21141" levels="1" name="Blessing of Halloween">
+	<skill id="21141" toLevel="1" name="Blessing of Halloween">
 		<!-- For 10 minutes, increases Max HP by 40%, Max MP by 40%, and Casting Spd. by 20%. Increases the rate of causing exceptional magic damage by 2. Increases Resistance to Dark by 20. Reuse delay is 1 hour. -->
 		<icon>icon.skill1528</icon>
 		<operateType>A2</operateType>
@@ -832,22 +1325,42 @@
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>600</abnormalTime>
 		<abnormalType>MULTI_BUFF</abnormalType>
+		<attributeType>HOLY</attributeType>
+		<attributeValue>20</attributeValue>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.4</mul>
-				<mul stat="maxMp">1.4</mul>
-				<mul stat="mAtkSpd">1.2</mul>
-				<add stat="mCritRate">2</add>
-				<add stat="darkRes">20</add>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>40</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>darkRes</stat>
+				<amount>20</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21142" levels="1" name="Agathion Seal Cancel - Gwangong">
+	<skill id="21142" toLevel="1" name="Agathion Seal Cancel - Gwangong">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -861,7 +1374,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21143" levels="1" name="Agathion Seal Cancel - Gwanseum Nyang Nyang">
+	<skill id="21143" toLevel="1" name="Agathion Seal Cancel - Gwanseum Nyang Nyang">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -875,7 +1388,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21144" levels="1" name="Agathion Seal Cancel - Blue Opera">
+	<skill id="21144" toLevel="1" name="Agathion Seal Cancel - Blue Opera">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -889,7 +1402,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21145" levels="1" name="Agathion Seal Cancel - Blue Opera">
+	<skill id="21145" toLevel="1" name="Agathion Seal Cancel - Blue Opera">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -903,7 +1416,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21146" levels="1" name="Agathion Seal Cancel - Red Opera">
+	<skill id="21146" toLevel="1" name="Agathion Seal Cancel - Red Opera">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -917,7 +1430,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21147" levels="1" name="Agathion Seal Cancel - Opera">
+	<skill id="21147" toLevel="1" name="Agathion Seal Cancel - Opera">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -931,7 +1444,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21148" levels="1" name="Agathion Seal Cancel - Miss Chipao">
+	<skill id="21148" toLevel="1" name="Agathion Seal Cancel - Miss Chipao">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -945,7 +1458,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21149" levels="1" name="Agathion Seal Cancel - Nepal Snow">
+	<skill id="21149" toLevel="1" name="Agathion Seal Cancel - Nepal Snow">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -959,7 +1472,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21150" levels="1" name="Agathion Seal Cancel - Round Ball Snow">
+	<skill id="21150" toLevel="1" name="Agathion Seal Cancel - Round Ball Snow">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -973,7 +1486,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21151" levels="1" name="Agathion Seal Cancel - Ladder Snow">
+	<skill id="21151" toLevel="1" name="Agathion Seal Cancel - Ladder Snow">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -987,7 +1500,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21152" levels="1" name="Fireworks">
+	<skill id="21152" toLevel="1" name="Fireworks">
 		<!-- Sets off firecrackers. Re-use delay is 5 minutes. -->
 		<icon>BranchSys.icon.br_rocket_cap_i00</icon>
 		<operateType>A1</operateType>
@@ -996,7 +1509,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>300000</reuseDelay>
 	</skill>
-	<skill id="21153" levels="1" name="Blessed Body">
+	<skill id="21153" toLevel="1" name="Blessed Body">
 		<!-- Increases Max HP by 25% for 20 minutes. Reuse delay is 1 hour. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1008,12 +1521,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxHp">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxHp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21154" levels="1" name="Blessed Soul">
+	<skill id="21154" toLevel="1" name="Blessed Soul">
 		<!-- Increases Max MP by 25% for 20 minutes. Reuse delay is 1 hour. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1025,12 +1540,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21155" levels="1" name="Scent of Flavorful Cheese">
+	<skill id="21155" toLevel="1" name="Scent of Flavorful Cheese">
 		<!-- For 5 minutes, increases Atk. Spd. by 20%, P. Atk. by 10%, and P. Def. by 20% with the soul's help. Increases Critical Damage by 20% and critical rate by 20%. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_bigrat_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1044,16 +1561,34 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="pAtkSpd">1.2</mul>
-				<mul stat="pAtk">1.1</mul>
-				<mul stat="pDef">1.3</mul>
-				<mul stat="critDmg">1.2</mul>
-				<mul stat="critRate">1.2</mul>
+			<effect name="StatModify">
+				<stat>pAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>pDef</stat>
+				<amount>30</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>critRate</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21156" levels="1" name="Scent of Sweet Cheese">
+	<skill id="21156" toLevel="1" name="Scent of Sweet Cheese">
 		<!-- For 5 minutes, receives the soul's help to raise Casting Spd. by 20%, M. Atk. by 20%, and M. Def. by 20%. Increases the power of Prominent Damage through magic damage by 20% and the chance of prominent damage occurring through magic damage by 2. Reuse delay is 1 hour. -->
 		<icon>BranchSys.icon.br_goldrat_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1067,16 +1602,34 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="mAtkSpd">1.2</mul>
-				<mul stat="mAtk">1.1</mul>
-				<mul stat="mDef">1.2</mul>
-				<add stat="mCritRate">2</add>
-				<mul stat="mCritPower">1.2</mul>
+			<effect name="StatModify">
+				<stat>mAtkSpd</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mAtk</stat>
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mDef</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritRate</stat>
+				<amount>2</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>mCritPower</stat>
+				<amount>20</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21157" levels="1" name="Agathion Seal Cancel - Iken">
+	<skill id="21157" toLevel="1" name="Agathion Seal Cancel - Iken">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1090,7 +1643,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21158" levels="1" name="Agathion Seal Cancel - Lana">
+	<skill id="21158" toLevel="1" name="Agathion Seal Cancel - Lana">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1104,7 +1657,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21159" levels="1" name="Agathion Seal Cancel - Gnocian">
+	<skill id="21159" toLevel="1" name="Agathion Seal Cancel - Gnocian">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1118,7 +1671,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21160" levels="1" name="Agathion Seal Cancel - Orodriel">
+	<skill id="21160" toLevel="1" name="Agathion Seal Cancel - Orodriel">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1132,7 +1685,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21161" levels="1" name="Agathion Seal Cancel - Lakinos">
+	<skill id="21161" toLevel="1" name="Agathion Seal Cancel - Lakinos">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1146,7 +1699,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21162" levels="1" name="Agathion Seal Cancel - Mortia">
+	<skill id="21162" toLevel="1" name="Agathion Seal Cancel - Mortia">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1160,7 +1713,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21163" levels="1" name="Agathion Seal Cancel - Hayance">
+	<skill id="21163" toLevel="1" name="Agathion Seal Cancel - Hayance">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1174,7 +1727,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21164" levels="1" name="Agathion Seal Cancel - Meruril">
+	<skill id="21164" toLevel="1" name="Agathion Seal Cancel - Meruril">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1188,7 +1741,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21165" levels="1" name="Agathion Seal Cancel - Taman ze Lapatui">
+	<skill id="21165" toLevel="1" name="Agathion Seal Cancel - Taman ze Lapatui">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1202,7 +1755,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21166" levels="1" name="Agathion Seal Cancel - Kaurin">
+	<skill id="21166" toLevel="1" name="Agathion Seal Cancel - Kaurin">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1216,7 +1769,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21167" levels="1" name="Agathion Seal Cancel - Ahertbein">
+	<skill id="21167" toLevel="1" name="Agathion Seal Cancel - Ahertbein">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1230,7 +1783,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21168" levels="1" name="Agathion Seal Cancel - Naonin">
+	<skill id="21168" toLevel="1" name="Agathion Seal Cancel - Naonin">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1244,7 +1797,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21169" levels="1" name="Kadomas Transformation">
+	<skill id="21169" toLevel="1" name="Kadomas Transformation">
 		<!-- Transforms into a Kadomas. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1256,7 +1809,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1264,7 +1817,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21170" levels="1" name="Blessed Soul">
+	<skill id="21170" toLevel="1" name="Blessed Soul">
 		<!-- Increases Max MP by 25% for 20 minutes. Reuse delay is 1 hour. -->
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -1276,12 +1829,14 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
-			<effect name="Buff">
-				<mul stat="maxMp">1.25</mul>
+			<effect name="StatModify">
+				<stat>maxMp</stat>
+				<amount>25</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21171" levels="1" name="Jet Bike Mount">
+	<skill id="21171" toLevel="1" name="Jet Bike Mount">
 		<!-- Mounts a jet bike. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1294,7 +1849,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -1302,63 +1857,63 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21172" levels="1" name="Enhanced Authority - CON+1 STR+1">
+	<skill id="21172" toLevel="1" name="Enhanced Authority - CON+1 STR+1">
 		<!-- By enhance authority, CON+1 / STR+1 for 2 minutes. Consumes 240 energy. Reuse delay 3 minutes. -->
 		<icon>BranchSys2.icon.br_soulavatar_stat_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
-		<abnormalType>BR_EVENT_BUF10</abnormalType>
+		<abnormalType>BR_EVENT_BUF3</abnormalType>
 		<abnormalVisualEffect>BR_SOUL_AVATAR</abnormalVisualEffect>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21173" levels="1" name="Enhanced Authority - WIT+1 INT+1">
+	<skill id="21173" toLevel="1" name="Enhanced Authority - WIT+1 INT+1">
 		<!-- By enhance authority, WIT+1 / INT+1 for 2 minutes. Consumes 240 energy. Reuse delay 3 minutes. -->
 		<icon>BranchSys2.icon.br_soulavatar_stat_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
-		<abnormalType>BR_EVENT_BUF10</abnormalType>
+		<abnormalType>BR_EVENT_BUF3</abnormalType>
 		<abnormalVisualEffect>BR_SOUL_AVATAR</abnormalVisualEffect>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21174" levels="1" name="Enhanced Authority - WIT+1 MEN+1">
+	<skill id="21174" toLevel="1" name="Enhanced Authority - WIT+1 MEN+1">
 		<!-- By enhance authority, WIT+1 / MEN+1 for 2 minutes. Consumes 240 energy. Reuse delay 3 minutes. -->
 		<icon>BranchSys2.icon.br_soulavatar_stat_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
-		<abnormalType>BR_EVENT_BUF10</abnormalType>
+		<abnormalType>BR_EVENT_BUF3</abnormalType>
 		<abnormalVisualEffect>BR_SOUL_AVATAR</abnormalVisualEffect>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21175" levels="1" name="Enhanced Authority - CON+1 DEX+1">
+	<skill id="21175" toLevel="1" name="Enhanced Authority - CON+1 DEX+1">
 		<!-- By enhance authority, CON+1 / DEX+1 for 2 minutes. Consumes 240 energy. Reuse delay 3 minutes. -->
 		<icon>BranchSys2.icon.br_soulavatar_stat_i00</icon>
 		<operateType>A2</operateType>
 		<targetType>NONE</targetType>
 		<abnormalLevel>26</abnormalLevel>
 		<abnormalTime>120</abnormalTime>
-		<abnormalType>BR_EVENT_BUF10</abnormalType>
+		<abnormalType>BR_EVENT_BUF3</abnormalType>
 		<abnormalVisualEffect>BR_SOUL_AVATAR</abnormalVisualEffect>
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>180000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21176" levels="1" name="Divine Protection - Divinity">
+	<skill id="21176" toLevel="1" name="Divine Protection - Divinity">
 		<!-- Increases Holy P. Atk. and P. Def. by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1367,7 +1922,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21177" levels="1" name="Divine Protection - Water">
+	<skill id="21177" toLevel="1" name="Divine Protection - Water">
 		<!-- Increases the power of and Resistance to water attacks by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1376,7 +1931,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21178" levels="1" name="Divine Protection - Fire">
+	<skill id="21178" toLevel="1" name="Divine Protection - Fire">
 		<!-- Increases fire type P. Atk. and P. Def. by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1385,7 +1940,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21179" levels="1" name="Divine Protection - Wind">
+	<skill id="21179" toLevel="1" name="Divine Protection - Wind">
 		<!-- Increases the power of and Resistance to water attacks by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1394,7 +1949,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21180" levels="1" name="Divine Protection - Earth">
+	<skill id="21180" toLevel="1" name="Divine Protection - Earth">
 		<!-- Increases the power of and Resistance to earth attacks by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1403,7 +1958,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21181" levels="1" name="Divine Protection - Darkness">
+	<skill id="21181" toLevel="1" name="Divine Protection - Darkness">
 		<!-- Increases the power of and Resistance to Dark by 10 each. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_attr_i00</icon>
 		<operateType>T</operateType>
@@ -1412,7 +1967,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21182" levels="1" name="Blessing of Resistance - Hold">
+	<skill id="21182" toLevel="1" name="Blessing of Resistance - Hold">
 		<!-- Increases Resistance to hold by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1426,7 +1981,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21183" levels="1" name="Blessing of Resistance - Paralysis">
+	<skill id="21183" toLevel="1" name="Blessing of Resistance - Paralysis">
 		<!-- Increases Resistance to paralysis by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1440,7 +1995,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21184" levels="1" name="Blessing of Resistance - Sleep">
+	<skill id="21184" toLevel="1" name="Blessing of Resistance - Sleep">
 		<!-- Increases Resistance to sleep by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1454,7 +2009,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21185" levels="1" name="Blessing of Resistance - Movement Speed Decrease">
+	<skill id="21185" toLevel="1" name="Blessing of Resistance - Movement Speed Decrease">
 		<!-- Increases Resistance to decreased Speed by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1463,7 +2018,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21186" levels="1" name="Blessing of Resistance - Bleed">
+	<skill id="21186" toLevel="1" name="Blessing of Resistance - Bleed">
 		<!-- Increases Resistance to bleed by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1477,7 +2032,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21187" levels="1" name="Blessing of Resistance - Stun">
+	<skill id="21187" toLevel="1" name="Blessing of Resistance - Stun">
 		<!-- Increases Resistance to stun by 40%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_resist_i00</icon>
 		<operateType>T</operateType>
@@ -1491,7 +2046,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21188" levels="1" name="Recovery Power - HP">
+	<skill id="21188" toLevel="1" name="Recovery Power - HP">
 		<!-- Increases HP Recovery Bonus by 20%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_regen_i00</icon>
 		<operateType>T</operateType>
@@ -1500,7 +2055,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21189" levels="1" name="Recovery Power - MP">
+	<skill id="21189" toLevel="1" name="Recovery Power - MP">
 		<!-- Increases MP Recovery Bonus by 20%. Continuously consumes energy. -->
 		<icon>BranchSys2.icon.br_soulavatar_regen_i00</icon>
 		<operateType>T</operateType>
@@ -1509,7 +2064,7 @@
 		<blockedInOlympiad>true</blockedInOlympiad>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="21190" levels="1" name="Soul's Shield">
+	<skill id="21190" toLevel="1" name="Soul's Shield">
 		<!-- For 10 seconds, increases P. Def. and M. Def. by 60%. Consumes 500 energy. Reuse delay 20 minutes. -->
 		<icon>BranchSys2.icon.br_soulavatar_active_i00</icon>
 		<operateType>A2</operateType>
@@ -1523,7 +2078,7 @@
 		<reuseDelay>1200000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21191" levels="1" name="Agathion Seal Cancel - Phoenix">
+	<skill id="21191" toLevel="1" name="Agathion Seal Cancel - Phoenix">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1537,7 +2092,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21192" levels="1" name="Silent Move">
+	<skill id="21192" toLevel="1" name="Silent Move">
 		<!-- For 2 minutes, blocks receive preemptive attacks from monsters. Decreases Speed by 40%. Reuse delay is 4 hours. -->
 		<icon>BranchSys2.icon.br_fox_japan_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1554,11 +2109,15 @@
 		<staticReuse>true</staticReuse>
 		<effects>
 			<effect name="SilentMove">
-				<mul stat="runSpd">0.6</mul>
+			</effect>
+			<effect name="StatModify">
+				<stat>runSpd</stat>
+				<amount>-40</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21193" levels="1" name="Guardian Deity's Strength">
+	<skill id="21193" toLevel="1" name="Guardian Deity's Strength">
 		<!-- Increases Critical Damage by 35% for 10 minutes. Reuse delay is 1 hour. -->
 		<icon>BranchSys2.icon.br_paiwan_cap_i00</icon>
 		<operateType>A2</operateType>
@@ -1572,7 +2131,7 @@
 		<reuseDelay>3600000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="21194" levels="1" name="Agathion Seal Cancel - Three-headed Dragon">
+	<skill id="21194" toLevel="1" name="Agathion Seal Cancel - Three-headed Dragon">
 		<!-- Removes the seal of Agathion. -->
 		<icon>icon.etc_summon_aga_agit_i00</icon>
 		<operateType>A1</operateType>
@@ -1586,7 +2145,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21195" levels="1" name="Blessed Child Transformation Skill - Trejuo">
+	<skill id="21195" toLevel="1" name="Blessed Child Transformation Skill - Trejuo">
 		<!-- Transforms into the Blessed Child Trejuo. When transformed into Trejuo, recovers Vitality upon acquiring Exp. points. Reuse delay is 4 hours. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1601,16 +2160,20 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
 				<id>20002</id>
-				<sub stat="vitalityConsumeRate">1</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-1</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21196" levels="1" name="Blessed Child Transformation Skill - Sujin">
+	<skill id="21196" toLevel="1" name="Blessed Child Transformation Skill - Sujin">
 		<!-- Transforms into the Blessed Child Sujin. When transformed into Sujin, recovers Vitality upon acquiring Exp. points. Reuse delay is 4 hours. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -1625,16 +2188,20 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>14400000</reuseDelay>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
 				<id>20003</id>
-				<sub stat="vitalityConsumeRate">1</sub>
+			</effect>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-1</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="21197" levels="1" name="Induk's Buff">
+	<skill id="21197" toLevel="1" name="Induk's Buff">
 		<!-- Restores all HP, MP, and CP using the strength of Induk. Reuse delay 30 minutes. Can only be used when HP, MP, and CP are all below 30%. Consumes 1 Proof of a Warrior upon skill use. -->
 		<icon>BranchSys2.icon.br_pekingopera_mask_a_i00</icon>
 		<operateType>A1</operateType>
@@ -1646,7 +2213,7 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>1800000</reuseDelay>
 	</skill>
-	<skill id="21198" levels="1" name="Silence of Loyalty">
+	<skill id="21198" toLevel="1" name="Silence of Loyalty">
 		<!-- Through the power of loyalty, increases party members' P. Def., M. Def. by 30%, physical P. Atk. by 20%, M. Atk. by 45%, and Speed by 30 for 5 minutes. Reuse delay 30 minutes. Consumes 1 Proof of a Warrior upon skill use. -->
 		<icon>BranchSys2.icon.br_pekingopera_mask_b_i00</icon>
 		<operateType>A2</operateType>
@@ -1664,7 +2231,7 @@
 		<reuseDelay>1800000</reuseDelay>
 		<trait>ETC</trait>
 	</skill>
-	<skill id="21199" levels="1" name="Vitality of Excellence">
+	<skill id="21199" toLevel="1" name="Vitality of Excellence">
 		<!-- Restores all Vitality using the power of Excellence, and for 5 minutes, maintains the Vitality stage. Reuse delay 30 minutes. Consumes 1 Proof of a Warrior upon skill use. -->
 		<icon>BranchSys2.icon.br_pekingopera_mask_c_i00</icon>
 		<operateType>A2</operateType>
@@ -1682,10 +2249,12 @@
 		<reuseDelay>1800000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>20000</value>
+				<value fromLevel="1" toLevel="1">20000</value>
 			</effect>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">0</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>0</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

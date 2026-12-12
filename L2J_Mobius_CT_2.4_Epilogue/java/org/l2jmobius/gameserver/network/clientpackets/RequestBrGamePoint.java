@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.ExBrGamePoint;
 
 /**
+ * Handles a request from the client to obtain a {@code BrGamePoint}.<br>
+ * This packet is used to synchronize game point data between the player and the server.
  * @author Mobius
  */
 public class RequestBrGamePoint extends ClientPacket

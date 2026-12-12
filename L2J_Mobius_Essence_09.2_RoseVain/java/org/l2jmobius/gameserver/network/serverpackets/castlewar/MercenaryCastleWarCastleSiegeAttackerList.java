@@ -34,6 +34,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of attackers involved in a castle siege to the client.<br>
+ * It is specifically used for mercenary castle war events.<br>
+ * The {@code MercenaryCastleWarCastleSiegeAttackerList} class helps synchronize attacker data during active sieges.
  * @author Mobius
  */
 public class MercenaryCastleWarCastleSiegeAttackerList extends ServerPacket
@@ -42,6 +45,12 @@ public class MercenaryCastleWarCastleSiegeAttackerList extends ServerPacket
 	private final Castle _castle;
 	private final List<Clan> _attackers = new ArrayList<>();
 	
+	/**
+	 * Creates a new packet containing the list of clans attacking a specific castle.<br>
+	 * This constructor retrieves the {@code Castle} object using the provided ID.<br>
+	 * It then populates a list with all valid {@code Clan} objects currently attacking that castle.
+	 * @param castleId The unique identifier for the castle being attacked.
+	 */
 	public MercenaryCastleWarCastleSiegeAttackerList(int castleId)
 	{
 		_castleId = castleId;
@@ -73,8 +82,9 @@ public class MercenaryCastleWarCastleSiegeAttackerList extends ServerPacket
 		}
 		else
 		{
-			buffer.writeInt(_attackers.size());
-			buffer.writeInt(_attackers.size());
+			final int attackersSize = _attackers.size();
+			buffer.writeInt(attackersSize);
+			buffer.writeInt(attackersSize);
 			for (Clan clan : _attackers)
 			{
 				buffer.writeInt(clan.getId());

@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 
 /**
+ * This class handles the logic for the {@code FallenEmperorsThrone} instance.<br>
+ * It manages script events, NPC interactions, and progression within this specific zone.
  * @author CostyKiller
  * @URL: https://l2wiki.com/Fallen_Emperors_Throne
  */
@@ -68,6 +70,11 @@ public class FallenEmperorsThrone extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 283;
 	
+	/**
+	 * Initializes the {@code FallenEmperorsThrone} instance script.<br>
+	 * This constructor sets up the required NPCs and IDs for the instance.<br>
+	 * It registers the starting NPC and defines attack and kill events.
+	 */
 	public FallenEmperorsThrone()
 	{
 		super(TEMPLATE_ID);
@@ -78,23 +85,38 @@ public class FallenEmperorsThrone extends InstanceScript
 		addKillId(FE_HELIOS1, FE_HELIOS2, FE_HELIOS3);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance world, Player player)
-	{
-		world.setStatus(0);
-	}
-	
+	/**
+	 * Handles the entry of a player into the Fallen Emperors Throne instance.<br>
+	 * It starts the timer that spawns the first stage.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		if (event.equals("enterInstance"))
+		{
+			enterInstance(player, npc, TEMPLATE_ID);
+			startScriptTimer("beginning", 10000, player);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles various script events for the Fallen Emperors Throne instance.<br>
+	 * It manages spawning groups, timers, and specific NPC behaviors based on the event name.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} associated with the timer.
+	 * @param player The {@code Player} who triggered the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
 		switch (event)
 		{
-			case "enterInstance":
-			{
-				enterInstance(player, npc, TEMPLATE_ID);
-				startQuestTimer("beginning", 10000, null, player);
-				break;
-			}
 			case "beginning":
 			{
 				final Instance world = player.getInstanceWorld();
@@ -114,7 +136,7 @@ public class FallenEmperorsThrone extends InstanceScript
 					world.spawnGroup("FE_HELIOS2");
 					world.spawnGroup("MINIONS");
 					showOnScreenMsg(world, NpcStringId.HELIOS_APPEARANCE_CHANGES_AND_HE_BEGINS_TO_GROW_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, true);
-					startQuestTimer("spheresSpawn", 10000, null, player);
+					startScriptTimer("spheresSpawn", 10000, player);
 				}
 				break;
 			}
@@ -123,11 +145,10 @@ public class FallenEmperorsThrone extends InstanceScript
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
-					
 					world.getParameters().set("ACTIVATED", false);
 					world.spawnGroup("FE_HELIOS3");
 					showOnScreenMsg(world, NpcStringId.HELIOS_APPEARANCE_CHANGES_AND_HE_BEGINS_TO_GROW_STRONGER, ExShowScreenMessage.TOP_CENTER, 10000, true);
-					startQuestTimer("leopoldSpawn", 10000, null, player);
+					startScriptTimer("leopoldSpawn", 10000, player);
 				}
 				break;
 			}
@@ -141,7 +162,7 @@ public class FallenEmperorsThrone extends InstanceScript
 					world.getNpc(HELIOS_BLUE_LIGHTNING).setInvul(true);
 					world.getNpc(HELIOS_RED_LIGHTNING).setInvul(true);
 					showOnScreenMsg(world, NpcStringId.THE_ENUMA_ELISH_SPEAR_ON_THE_THRONE_OF_HELIOS_IS_PREPARED_AND_PLACED_IN_POSITION, ExShowScreenMessage.TOP_CENTER, 10000, true);
-					startQuestTimer("leopoldSpawn", 10000, null, player);
+					startScriptTimer("leopoldSpawn", 10000, player);
 				}
 				break;
 			}
@@ -253,10 +274,29 @@ public class FallenEmperorsThrone extends InstanceScript
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when the instance is first created.<br>
+	 * It sets the initial status of the {@code Instance}.
+	 * @param world The {@code Instance} where the event occurs.
+	 * @param player The {@code Player} who triggered the creation.
+	 */
+	@Override
+	public void onInstanceCreated(Instance world, Player player)
+	{
+		world.setStatus(0);
+	}
+	
+	/**
+	 * Handles logic triggered when a player attacks an {@code Npc}.<br>
+	 * This method checks the health and ID of the target to trigger specific boss phases.<br>
+	 * It manages quest timers, skill applications, and world announcements based on combat progress.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -270,50 +310,55 @@ public class FallenEmperorsThrone extends InstanceScript
 			final boolean HELIOS_50 = world.getParameters().getBoolean("HELIOS_50", false);
 			final boolean ANNOUNCE = world.getParameters().getBoolean("ANNOUNCE", false);
 			
-			if ((npc.getId() == FE_HELIOS1) && !ANNOUNCE)
+			final int npcId = npc.getId();
+			if ((npcId == FE_HELIOS1) && !ANNOUNCE)
 			{
 				world.getParameters().set("ANNOUNCE", true);
-				startQuestTimer("DEBUFF_TASK", 20000, npc, attacker);
+				startScriptTimer("DEBUFF_TASK", 20000, npc, attacker);
 				World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.THE_ADEN_WARRIORS_BEGIN_BATTLE_WITH_THE_GIANT_EMPEROR_HELIOS, ExShowScreenMessage.TOP_CENTER, 10000, true));
 			}
 			
-			if ((npc.getId() == FE_HELIOS1) && !STAGE1_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+			if ((npcId == FE_HELIOS1) && !STAGE1_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
 			{
 				world.getParameters().set("ANNOUNCE", true);
 				world.getParameters().set("STAGE1_50", true);
-				HELIOS_RAGE1.getSkill().applyEffects(world.getNpc(FE_HELIOS1), world.getNpc(FE_HELIOS1));
+				final Npc helios = world.getNpc(FE_HELIOS1);
+				HELIOS_RAGE1.getSkill().applyEffects(helios, helios);
 			}
 			
-			if ((npc.getId() == FE_HELIOS2) && !ACTIVATED)
+			if ((npcId == FE_HELIOS2) && !ACTIVATED)
 			{
 				world.getParameters().set("ACTIVATED", true);
-				HELIOS_RAGE1.getSkill().applyEffects(world.getNpc(FE_HELIOS2), world.getNpc(FE_HELIOS2));
-				startQuestTimer("BLUE_SPEAR_TASK", 120000, npc, attacker);
-				startQuestTimer("RED_SPEAR_TASK", 120000, npc, attacker);
-				startQuestTimer("LEOPOLD_TASK", 120000, npc, attacker);
+				final Npc helios2 = world.getNpc(FE_HELIOS2);
+				HELIOS_RAGE1.getSkill().applyEffects(helios2, helios2);
+				startScriptTimer("BLUE_SPEAR_TASK", 120000, npc, attacker);
+				startScriptTimer("RED_SPEAR_TASK", 120000, npc, attacker);
+				startScriptTimer("LEOPOLD_TASK", 120000, npc, attacker);
 			}
 			
-			if ((npc.getId() == FE_HELIOS2) && !STAGE2_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+			if ((npcId == FE_HELIOS2) && !STAGE2_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
 			{
 				world.getParameters().set("STAGE2_50", true);
-				HELIOS_RAGE2.getSkill().applyEffects(world.getNpc(FE_HELIOS2), world.getNpc(FE_HELIOS2));
+				final Npc helios2 = world.getNpc(FE_HELIOS2);
+				HELIOS_RAGE2.getSkill().applyEffects(helios2, helios2);
 			}
 			
-			if ((npc.getId() == FE_HELIOS3) && !ACTIVATED)
+			if ((npcId == FE_HELIOS3) && !ACTIVATED)
 			{
 				world.getParameters().set("ACTIVATED", true);
-				HELIOS_RAGE3.getSkill().applyEffects(world.getNpc(FE_HELIOS3), world.getNpc(FE_HELIOS3));
-				startQuestTimer("LEOPOLD_TASK", 120000, npc, attacker);
+				final Npc helios3 = world.getNpc(FE_HELIOS3);
+				HELIOS_RAGE3.getSkill().applyEffects(helios3, helios3);
+				startScriptTimer("LEOPOLD_TASK", 120000, npc, attacker);
 			}
 			
-			if ((npc.getId() == FE_HELIOS3) && !HELIOS_80 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)))
+			if ((npcId == FE_HELIOS3) && !HELIOS_80 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.8)))
 			{
 				world.getParameters().set("HELIOS_80", true);
 				world.spawnGroup("LEOPOLD_ORIGIN");
 				world.spawnGroup("ENUMA_ELISH_ORIGIN");
 				showOnScreenMsg(world, NpcStringId.THE_KAMAEL_ORIGINS_ABOVE_THE_THRONE_OF_HELIOS_BEGIN_TO_SOAR, ExShowScreenMessage.TOP_CENTER, 10000, true);
 			}
-			else if ((npc.getId() == FE_HELIOS3) && !HELIOS_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
+			else if ((npcId == FE_HELIOS3) && !HELIOS_50 && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.5)))
 			{
 				final Npc helios3 = world.getNpc(FE_HELIOS3);
 				world.getParameters().set("HELIOS_50", true);
@@ -325,6 +370,14 @@ public class FallenEmperorsThrone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method triggers specific events based on the unique ID of the defeated NPC.<br>
+	 * It manages movie playback, quest timers, and instance completion.
+	 * @param npc The {@code Npc} that was just defeated.
+	 * @param player The {@code Player} who killed the NPC.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -337,29 +390,32 @@ public class FallenEmperorsThrone extends InstanceScript
 				{
 					world.getNpc(FE_HELIOS1).deleteMe();
 					playMovie(world.getPlayers(), Movie.SC_HELIOS_TRANS_A);
-					startQuestTimer("stage2", 15000, null, player);
+					startScriptTimer("stage2", 15000, player);
 					break;
 				}
 				case FE_HELIOS2:
 				{
 					world.getNpc(FE_HELIOS2).deleteMe();
-					if (world.getNpc(LEOPOLD) != null)
+					final Npc leopold = world.getNpc(LEOPOLD);
+					if (leopold != null)
 					{
-						world.getNpc(LEOPOLD).deleteMe();
+						leopold.deleteMe();
 					}
 					
-					if (world.getNpc(HELIOS_RED_LIGHTNING) != null)
+					final Npc heliosRed = world.getNpc(HELIOS_RED_LIGHTNING);
+					if (heliosRed != null)
 					{
-						world.getNpc(HELIOS_RED_LIGHTNING).deleteMe();
+						heliosRed.deleteMe();
 					}
 					
-					if (world.getNpc(HELIOS_BLUE_LIGHTNING) != null)
+					final Npc heliosBlue = world.getNpc(HELIOS_BLUE_LIGHTNING);
+					if (heliosBlue != null)
 					{
-						world.getNpc(HELIOS_BLUE_LIGHTNING).deleteMe();
+						heliosBlue.deleteMe();
 					}
 					
 					playMovie(world.getPlayers(), Movie.SC_HELIOS_TRANS_B);
-					startQuestTimer("stage3", 15000, null, player);
+					startScriptTimer("stage3", 15000, player);
 					break;
 				}
 				case FE_HELIOS3:
@@ -369,24 +425,24 @@ public class FallenEmperorsThrone extends InstanceScript
 					{
 						mob.deleteMe();
 					});
-					if (getQuestTimer("BLUE_SPEAR_TASK", npc, player) != null)
+					if (hasScriptTimer("BLUE_SPEAR_TASK", npc, player))
 					{
-						cancelQuestTimer("BLUE_SPEAR_TASK", npc, player);
+						cancelScriptTimer("BLUE_SPEAR_TASK", npc, player);
 					}
 					
-					if (getQuestTimer("RED_SPEAR_TASK", npc, player) != null)
+					if (hasScriptTimer("RED_SPEAR_TASK", npc, player))
 					{
-						cancelQuestTimer("RED_SPEAR_TASK", npc, player);
+						cancelScriptTimer("RED_SPEAR_TASK", npc, player);
 					}
 					
-					if (getQuestTimer("LEOPOLD_TASK", npc, player) != null)
+					if (hasScriptTimer("LEOPOLD_TASK", npc, player))
 					{
-						cancelQuestTimer("LEOPOLD_TASK", npc, player);
+						cancelScriptTimer("LEOPOLD_TASK", npc, player);
 					}
 					
-					if (getQuestTimer("DEBUFF_TASK", npc, player) != null)
+					if (hasScriptTimer("DEBUFF_TASK", npc, player))
 					{
-						cancelQuestTimer("DEBUFF_TASK", npc, player);
+						cancelScriptTimer("DEBUFF_TASK", npc, player);
 					}
 					
 					world.finishInstance(2);
@@ -396,6 +452,11 @@ public class FallenEmperorsThrone extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FallenEmperorsThrone} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new FallenEmperorsThrone();

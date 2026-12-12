@@ -23,9 +23,9 @@ package quests.Q10441_ChasingMeccadan;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
+import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
@@ -34,7 +34,7 @@ import quests.Q10440_TheSealOfPunishmentTheFields.Q10440_TheSealOfPunishmentTheF
 /**
  * Chasing Meccadan (10441)
  * @URL https://l2wiki.com/Chasing_Meccadan
- * @author Gigi
+ * @author Gigi, Trevor The Third, Mobius
  */
 public class Q10441_ChasingMeccadan extends Quest
 {
@@ -44,12 +44,17 @@ public class Q10441_ChasingMeccadan extends Quest
 	private static final int DIMENSIONAL_DOOR = 33869;
 	private static final int AWAKENING_MECCADEN = 27505;
 	
-	// Reward
-	private static final int EAS = 960;
+	// Items
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 81;
 	private static final int MAX_LEVEL = 84;
+	
+	// Rewards
+	private static final int EXP_REWARD = 14120400;
+	private static final int SP_REWARD = 3388;
+	private static final int GUILD_COINS_REWARD = 30;
 	
 	public Q10441_ChasingMeccadan()
 	{
@@ -57,10 +62,9 @@ public class Q10441_ChasingMeccadan extends Quest
 		addStartNpc(HELVETICA, ATHENIA);
 		addTalkId(HELVETICA, ATHENIA, DIMENSIONAL_DOOR);
 		addKillId(AWAKENING_MECCADEN);
-		addCondLevel(MIN_LEVEL, MAX_LEVEL, "noCondition.htm");
-		addCondNotRace(Race.ERTHEIA, "noErtheia.htm");
-		addCondInCategory(CategoryType.MAGE_GROUP, "noCondition.htm");
-		addCondCompletedQuest(Q10440_TheSealOfPunishmentTheFields.class.getSimpleName(), "noCondition.htm");
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "conditions.htm");
+		addCondInCategory(CategoryType.MAGE_GROUP, "conditions.htm");
+		addCondCompletedQuest(Q10440_TheSealOfPunishmentTheFields.class.getSimpleName(), "conditions.htm");
 	}
 	
 	@Override
@@ -87,13 +91,25 @@ public class Q10441_ChasingMeccadan extends Quest
 			}
 			case "32641-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoState(1);
 				htmltext = event;
 				break;
 			}
 			case "32643-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				qs.setMemoState(2);
 				htmltext = event;
 				break;
 			}
@@ -104,35 +120,15 @@ public class Q10441_ChasingMeccadan extends Quest
 				addAttackPlayerDesire(maccaden, player);
 				break;
 			}
-			case "reward_9546":
-			case "reward_9547":
-			case "reward_9548":
-			case "reward_9549":
-			case "reward_9550":
-			case "reward_9551":
+			case "32641-08.html":
+			case "32643-08.html":
 			{
-				if (qs.isCond(2))
+				if (qs.isCond(2) || qs.isCond(3))
 				{
-					if (npc.getId() == HELVETICA)
-					{
-						final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
-						giveItems(player, stoneId, 15);
-						giveItems(player, EAS, 2);
-						giveStoryQuestReward(player, 30);
-						addExpAndSp(player, 14120400, 3388);
-						qs.exitQuest(false, true);
-						htmltext = "32641-08.html";
-					}
-					else if (npc.getId() == ATHENIA)
-					{
-						final int stoneId = Integer.parseInt(event.replaceAll("reward_", ""));
-						giveItems(player, stoneId, 15);
-						giveItems(player, EAS, 2);
-						giveStoryQuestReward(player, 30);
-						addExpAndSp(player, 14120400, 3388);
-						qs.exitQuest(false, true);
-						htmltext = "32643-08.html";
-					}
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
+					qs.exitQuest(false, true);
+					htmltext = event;
 				}
 				break;
 			}
@@ -146,58 +142,70 @@ public class Q10441_ChasingMeccadan extends Quest
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		switch (qs.getState())
 		{
-			case HELVETICA:
+			case State.CREATED:
 			{
-				if (qs.isCreated())
+				if (npc.getId() == HELVETICA)
 				{
 					htmltext = "32641-01.htm";
 				}
-				else if (qs.isCond(1))
-				{
-					htmltext = "32641-05.html";
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "32641-06.html";
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(player);
-				}
-				break;
-			}
-			case ATHENIA:
-			{
-				if (qs.isCreated())
+				else if (npc.getId() == ATHENIA)
 				{
 					htmltext = "32643-01.htm";
 				}
-				else if (qs.isCond(1))
+				break;
+			}
+			case State.STARTED:
+			{
+				switch (qs.getCond())
 				{
-					htmltext = "32643-05.html";
-				}
-				else if (qs.isCond(3))
-				{
-					htmltext = "32643-06.html";
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(player);
+					case 1:
+					{
+						if (npc.getId() == HELVETICA)
+						{
+							htmltext = "32641-05.html";
+						}
+						else if (npc.getId() == ATHENIA)
+						{
+							htmltext = "32643-05.html";
+						}
+						else if (npc.getId() == DIMENSIONAL_DOOR)
+						{
+							htmltext = "33869-01.html";
+						}
+						break;
+					}
+					case 2:
+					{
+						if (npc.getId() == HELVETICA)
+						{
+							htmltext = "32641-06.html";
+						}
+						else if (npc.getId() == ATHENIA)
+						{
+							htmltext = "32643-09.html";
+						}
+						break;
+					}
+					case 3:
+					{
+						if (npc.getId() == ATHENIA)
+						{
+							htmltext = "32643-06.html";
+						}
+						else if (npc.getId() == HELVETICA)
+						{
+							htmltext = "32641-09.html";
+						}
+						break;
+					}
 				}
 				break;
 			}
-			case DIMENSIONAL_DOOR:
+			case State.COMPLETED:
 			{
-				if (qs.isCond(1))
-				{
-					htmltext = "33869-01.html";
-				}
-				else if (qs.isCompleted())
-				{
-					htmltext = getAlreadyCompletedMsg(player);
-				}
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}
@@ -212,7 +220,15 @@ public class Q10441_ChasingMeccadan extends Quest
 		if ((qs != null) && qs.isCond(1))
 		{
 			npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.FOOLS_YOU_HAVE_ALSO_BEEN_USED_BY_SHILEN_ARGH_EVEN_IF_I_DIE_THE_SEAL_OF_PUNISHMENT_WILL_ARGHHH);
-			qs.setCond(2, true);
+			
+			if (qs.isMemoState(1))
+			{
+				qs.setCond(2, true);
+			}
+			else if (qs.isMemoState(2))
+			{
+				qs.setCond(3, true);
+			}
 		}
 	}
 }

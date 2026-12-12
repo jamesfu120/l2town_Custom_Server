@@ -50,6 +50,14 @@ import org.l2jmobius.gameserver.network.clientpackets.attendance.RequestVipAtten
 import org.l2jmobius.gameserver.network.clientpackets.attributechange.RequestChangeAttributeCancel;
 import org.l2jmobius.gameserver.network.clientpackets.attributechange.RequestChangeAttributeItem;
 import org.l2jmobius.gameserver.network.clientpackets.attributechange.SendChangeAttributeTargetItem;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.ExApplyVariationOption;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.ExVariationCloseUi;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.ExVariationOpenUi;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.RequestConfirmGemStone;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.RequestConfirmRefinerItem;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.RequestRefine;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.RequestRefineCancel;
+import org.l2jmobius.gameserver.network.clientpackets.augmentation.RequestVariationProbList;
 import org.l2jmobius.gameserver.network.clientpackets.autopeel.ExRequestItemAutoPeel;
 import org.l2jmobius.gameserver.network.clientpackets.autopeel.ExRequestReadyItemAutoPeel;
 import org.l2jmobius.gameserver.network.clientpackets.autopeel.ExRequestStopItemAutoPeel;
@@ -274,11 +282,6 @@ import org.l2jmobius.gameserver.network.clientpackets.teleports.ExRequestTelepor
 import org.l2jmobius.gameserver.network.clientpackets.teleports.ExRequestTeleportFavoritesAddDel;
 import org.l2jmobius.gameserver.network.clientpackets.teleports.ExRequestTeleportFavoritesUIToggle;
 import org.l2jmobius.gameserver.network.clientpackets.training.NotifyTrainingRoomEnd;
-import org.l2jmobius.gameserver.network.clientpackets.variation.ExApplyVariationOption;
-import org.l2jmobius.gameserver.network.clientpackets.variation.ExVariationCloseUi;
-import org.l2jmobius.gameserver.network.clientpackets.variation.ExVariationOpenUi;
-import org.l2jmobius.gameserver.network.clientpackets.variation.RequestConfirmGemStone;
-import org.l2jmobius.gameserver.network.clientpackets.variation.RequestRefine;
 import org.l2jmobius.gameserver.network.clientpackets.virtualItem.RequestExVirtualItemSystem;
 import org.l2jmobius.gameserver.network.clientpackets.worldexchange.ExWorldExchangeAveragePrice;
 import org.l2jmobius.gameserver.network.clientpackets.worldexchange.ExWorldExchangeBuyItem;
@@ -289,6 +292,9 @@ import org.l2jmobius.gameserver.network.clientpackets.worldexchange.ExWorldExcha
 import org.l2jmobius.gameserver.network.clientpackets.worldexchange.ExWorldExchangeTotalList;
 
 /**
+ * This class serves as a registry for various client-side packets.<br>
+ * It maps packet IDs to their corresponding {@code Request} implementations.<br>
+ * Use this class to handle incoming network requests from the game client.
  * @author Mobius
  */
 public enum ExClientPackets
@@ -378,7 +384,7 @@ public enum ExClientPackets
 	EX_NOTIFY_START_MINIGAME(0x53, null, ConnectionState.IN_GAME),
 	EX_REQUEST_REGISTER_DOMINION(0x54, null, ConnectionState.IN_GAME),
 	EX_REQUEST_DOMINION_INFO(0x55, null, ConnectionState.IN_GAME),
-	EX_CLEFT_ENTER(0x56, null, ConnectionState.IN_GAME),
+	EX_CLEFT_ENTER(0x56, RequestExCleftEnter::new, ConnectionState.IN_GAME),
 	EX_BLOCK_UPSET_ENTER(0x57, RequestExCubeGameChangeTeam::new, ConnectionState.IN_GAME),
 	EX_END_SCENE_PLAYER(0x58, EndScenePlayer::new, ConnectionState.IN_GAME),
 	EX_BLOCK_UPSET_VOTE(0x59, RequestExCubeGameReadyAnswer::new, ConnectionState.IN_GAME),
@@ -1019,7 +1025,7 @@ public enum ExClientPackets
 	EX_RAID_AUCTION_POST_LIST(0x2C5, null, ConnectionState.IN_GAME),
 	EX_RAID_AUCTION_POST_RECEIVE(0x2C6, null, ConnectionState.IN_GAME),
 	EX_RAID_AUCTION_POST_RECEIVE_ALL(0x2C7, null, ConnectionState.IN_GAME),
-	EX_REPAIR_ALL_EQUIPMENT(0x2C8, null, ConnectionState.IN_GAME),
+	EX_REPAIR_ALL_EQUIPMENT(0x2C8, ExRequestRepairAllEquipment::new, ConnectionState.IN_GAME),
 	EX_CLASS_CHANGE(0x2C9, null, ConnectionState.IN_GAME),
 	EX_CHAT_BAN_START(0x2CA, null, ConnectionState.IN_GAME),
 	EX_CHAT_BAN_END(0x2CB, null, ConnectionState.IN_GAME),
@@ -1048,6 +1054,14 @@ public enum ExClientPackets
 	private final Supplier<ClientPacket> _packetSupplier;
 	private final Set<ConnectionState> _connectionStates;
 	
+	/**
+	 * Registers a new client packet with the system.<br>
+	 * This method assigns an ID and defines which connection states allow the packet.<br>
+	 * It also stores a supplier to create new instances of the packet.
+	 * @param packetId The unique identifier for the packet, which must be between 0 and 65535.
+	 * @param packetSupplier A {@code Supplier} used to generate new {@code ClientPacket} objects.
+	 * @param connectionStates A variable number of {@code ConnectionState} values that permit this packet.
+	 */
 	ExClientPackets(int packetId, Supplier<ClientPacket> packetSupplier, ConnectionState... connectionStates)
 	{
 		// Packet id is an unsigned short.
@@ -1064,11 +1078,22 @@ public enum ExClientPackets
 		_connectionStates = states;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this packet.<br>
+	 * This ID is used to identify the type of network message.
+	 * @return The {@code int} value representing the packet ID.
+	 */
 	public int getPacketId()
 	{
 		return _packetId;
 	}
 	
+	/**
+	 * Creates a new instance of a {@code ClientPacket}.<br>
+	 * This method uses the internal supplier to generate the packet.<br>
+	 * It also logs debug information if enabled in the configuration.
+	 * @return A new {@code ClientPacket} instance or {@code null}.
+	 */
 	public ClientPacket newPacket()
 	{
 		final ClientPacket packet = _packetSupplier.get();
@@ -1091,6 +1116,11 @@ public enum ExClientPackets
 		return packet;
 	}
 	
+	/**
+	 * Retrieves the set of allowed connection states.<br>
+	 * This method returns all valid states for a specific packet.
+	 * @return A {@code Set} containing {@code ConnectionState} values.
+	 */
 	public Set<ConnectionState> getConnectionStates()
 	{
 		return _connectionStates;

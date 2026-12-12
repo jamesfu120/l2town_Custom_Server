@@ -75,7 +75,7 @@ public final class Q10565_NothingIsImpossible extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "herphah_q10565_05.htm";
@@ -217,6 +217,11 @@ public final class Q10565_NothingIsImpossible extends Quest
 				}
 				case 9:
 				{
+					if ((qs == null) || !qs.isCond(3))
+					{
+						break;
+					}
+					
 					qs.exitQuest(false, true);
 					addExpAndSp(player, 67680174062L, 60912157);
 					giveItems(player, SOULSHOT_R_GRADE, 20000);

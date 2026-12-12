@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of physical attack speed effects to a character.<br>
+ * This class modifies the {@code Stat} associated with physical attack speed.<br>
+ * It is used by various skills and items to influence combat timing.
  * @author Sdw
  */
 public class PhysicalAttackSpeed extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code PhysicalAttackSpeed} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public PhysicalAttackSpeed(StatSet params)
 	{
 		super(params, Stat.PHYSICAL_ATTACK_SPEED);

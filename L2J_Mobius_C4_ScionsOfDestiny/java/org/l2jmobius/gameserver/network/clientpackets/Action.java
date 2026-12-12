@@ -28,6 +28,10 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Represents a generic action packet sent from the client to the server.<br>
+ * This class handles various player interactions and commands within the game world.
+ */
 public class Action extends ClientPacket
 {
 	private int _objectId;
@@ -64,7 +68,7 @@ public class Action extends ClientPacket
 			return;
 		}
 		
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			player.sendPacket(SystemMessageId.OBSERVERS_CANNOT_PARTICIPATE);
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -89,14 +93,16 @@ public class Action extends ClientPacket
 			return;
 		}
 		
-		if (!obj.isTargetable() && !player.isGM())
+		final boolean isGm = player.isGM();
+		if (!obj.isTargetable() && !isGm)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
 		// Players can't interact with objects in the other instances, except from multiverse.
-		if ((obj.getInstanceId() != player.getInstanceId()) && (player.getInstanceId() != -1))
+		final int playerInstanceId = player.getInstanceId();
+		if ((obj.getInstanceId() != playerInstanceId) && (playerInstanceId != -1))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
@@ -128,7 +134,7 @@ public class Action extends ClientPacket
 			}
 			case 1:
 			{
-				if (!player.isGM() && (!(obj.isNpc() && NpcConfig.ALT_GAME_VIEWNPC) || obj.isFakePlayer()))
+				if (!isGm && (!(obj.isNpc() && NpcConfig.ALT_GAME_VIEWNPC) || obj.isFakePlayer()))
 				{
 					obj.onAction(player, false);
 				}

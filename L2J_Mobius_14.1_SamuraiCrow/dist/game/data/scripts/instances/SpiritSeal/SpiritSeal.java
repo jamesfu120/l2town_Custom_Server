@@ -38,6 +38,8 @@ import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for the {@code SpiritSeal} instance.<br>
+ * It manages script events, NPC interactions, and progression within this specific zone.
  * @author Tanatos
  */
 public class SpiritSeal extends InstanceScript
@@ -143,6 +145,11 @@ public class SpiritSeal extends InstanceScript
 	private static final int WATER_ENTER_ID = 202203;
 	private static final int WIND_ENTER_ID = 202204;
 	
+	/**
+	 * Initializes the {@code SpiritSeal} instance script.<br>
+	 * Sets up the required NPCs and event triggers for the instance.<br>
+	 * Configures starting conditions and zone entry requirements.
+	 */
 	public SpiritSeal()
 	{
 		super(TEMPLATE_ID);
@@ -155,6 +162,15 @@ public class SpiritSeal extends InstanceScript
 		addSpawnId(RUFES, CALLOR, MAREA, VERTEX);
 	}
 	
+	/**
+	 * Handles various script events for the Spirit Seal instance.<br>
+	 * It manages logic for entering and leaving instances.<br>
+	 * This method processes the event strings "enterInstance", "leaveZone" and "leaveInstance".
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A {@code String} value, which is usually {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -195,7 +211,7 @@ public class SpiritSeal extends InstanceScript
 				if ((instance != null) && !instance.getParameters().getBoolean("STARTED", false))
 				{
 					instance.getParameters().set("STARTED", true);
-					startQuestTimer("openPortals", 3000, null, player);
+					startScriptTimer("openPortals", 3000, player);
 				}
 				break;
 			}
@@ -221,12 +237,29 @@ public class SpiritSeal extends InstanceScript
 				instance.ejectPlayer(player);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timer events for the Spirit Seal instance.<br>
+	 * It spawns the portals, applies the environmental effects and runs the boss cycles.
+	 * @param event The name of the timer event to be processed.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "openPortals":
 			{
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				for (int i = 0; i < PORTAL_SPAWN_COORDINATES.length; i++)
@@ -251,7 +284,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				instance.getPlayers().forEach(p ->
@@ -268,7 +301,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				instance.getPlayers().forEach(p ->
@@ -285,7 +318,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				instance.getPlayers().forEach(p ->
@@ -322,7 +355,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				moveMonsters(instance.spawnGroup("WATER_SLIME"));
@@ -334,13 +367,13 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = npc.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				final Location loc = new Location(222801, 168335, -15457);
 				npc.setRunning();
 				addMoveToDesire(npc, loc, 4);
-				startQuestTimer("water_destruction", 8000, npc, null);
+				startScriptTimer("water_destruction", 8000, npc);
 				break;
 			}
 			case "water_destruction":
@@ -348,7 +381,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = npc.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				instance.getAliveNpcs(MAREA_SLIME).forEach(slime ->
@@ -358,7 +391,7 @@ public class SpiritSeal extends InstanceScript
 						slime.doCast(WATER_DESTRUCTION.getSkill());
 					}
 				});
-				startQuestTimer("water_heal", 1000, npc, null);
+				startScriptTimer("water_heal", 1000, npc);
 				break;
 			}
 			case "water_heal":
@@ -366,7 +399,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = npc.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				final Npc marea = instance.getNpc(MAREA);
@@ -386,12 +419,12 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				if (instance.getAliveNpcCount(VERTEX) == 0)
 				{
-					return null;
+					return;
 				}
 				
 				showOnScreenMsg(instance, NpcStringId.PROTECT_ME_MY_LOYAL_SERVANTS, ExShowScreenMessage.TOP_CENTER, 5000, true);
@@ -404,7 +437,7 @@ public class SpiritSeal extends InstanceScript
 					instance.getNpc(VERTEX).setInvul(true);
 				}
 				
-				startQuestTimer("wind_heal", 20000, npc, player);
+				startScriptTimer("wind_heal", 20000, npc, player);
 				break;
 			}
 			case "wind_heal":
@@ -412,7 +445,7 @@ public class SpiritSeal extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (!isInInstance(instance))
 				{
-					return null;
+					return;
 				}
 				
 				final Npc vertex = instance.getNpc(VERTEX);
@@ -433,14 +466,21 @@ public class SpiritSeal extends InstanceScript
 					instance.getNpc(VERTEX).setInvul(false);
 				}
 				
-				startQuestTimer("wind_cycle", 60000, npc, player);
+				startScriptTimer("wind_cycle", 60000, npc, player);
 				break;
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles special behaviors and skill triggers when an {@code Npc} is attacked.<br>
+	 * This method checks the health of specific bosses to trigger unique skills or effects.<br>
+	 * It also manages random chance events for casting area-of-effect attacks.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summoned unit.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -458,28 +498,30 @@ public class SpiritSeal extends InstanceScript
 				final boolean rufes90 = instance.getParameters().getBoolean("RUFES_90", false);
 				final boolean rufes60 = instance.getParameters().getBoolean("RUFES_60", false);
 				final boolean rufes30 = instance.getParameters().getBoolean("RUFES_30", false);
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.9)) && !rufes90)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.9)) && !rufes90)
 				{
 					EARTH_SPEED_1.getSkill().applyEffects(npc, npc);
 					instance.getParameters().set("RUFES_90", true);
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.6)) && !rufes60)
+				else if ((currentHp <= (maxHp * 0.6)) && !rufes60)
 				{
 					EARTH_SPEED_2.getSkill().applyEffects(npc, npc);
 					instance.getParameters().set("RUFES_60", true);
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)) && !rufes30)
+				else if ((currentHp <= (maxHp * 0.3)) && !rufes30)
 				{
 					EARTH_SPEED_3.getSkill().applyEffects(npc, npc);
 					instance.getParameters().set("RUFES_30", true);
 				}
 				
-				if ((getRandom(100) <= 20) && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)))
+				if ((getRandom(100) <= 20) && (currentHp <= (maxHp * 0.3)))
 				{
 					if (SkillCaster.checkUseConditions(npc, EARTH_FURY.getSkill()))
 					{
 						npc.doCast(EARTH_FURY.getSkill());
-						startQuestTimer("earth_give_debuff", 7500, null, attacker);
+						startScriptTimer("earth_give_debuff", 7500, attacker);
 					}
 				}
 				else
@@ -509,7 +551,7 @@ public class SpiritSeal extends InstanceScript
 					{
 						showOnScreenMsg(instance, NpcStringId.YOU_WILL_PAY_FOR_YOUR_ARROGANCE, ExShowScreenMessage.TOP_CENTER, 5000, true);
 						npc.doCast(FIRE_TEARS.getSkill());
-						startQuestTimer("fire_give_debuff", 1500, null, attacker);
+						startScriptTimer("fire_give_debuff", 1500, attacker);
 					}
 				}
 				else
@@ -527,7 +569,7 @@ public class SpiritSeal extends InstanceScript
 						if (SkillCaster.checkUseConditions(npc, FIRE_RAGE.getSkill()))
 						{
 							npc.doCast(FIRE_RAGE.getSkill());
-							startQuestTimer("fire_upgrade_debuff", 2500, null, attacker);
+							startScriptTimer("fire_upgrade_debuff", 2500, attacker);
 						}
 					}
 				}
@@ -537,21 +579,23 @@ public class SpiritSeal extends InstanceScript
 			{
 				final boolean marea60 = instance.getParameters().getBoolean("MAREA_60", false);
 				final boolean marea30 = instance.getParameters().getBoolean("MAREA_30", false);
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.6)) && !marea60)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.6)) && !marea60)
 				{
 					if (SkillCaster.checkUseConditions(npc, WATER_WAVE.getSkill()))
 					{
 						npc.doCast(WATER_WAVE.getSkill());
-						startQuestTimer("water_summon", 2500, null, attacker);
+						startScriptTimer("water_summon", 2500, attacker);
 						instance.getParameters().set("MAREA_60", true);
 					}
 				}
-				else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)) && !marea30)
+				else if ((currentHp <= (maxHp * 0.3)) && !marea30)
 				{
 					if (SkillCaster.checkUseConditions(npc, WATER_WAVE.getSkill()))
 					{
 						npc.doCast(WATER_WAVE.getSkill());
-						startQuestTimer("water_summon", 2500, null, attacker);
+						startScriptTimer("water_summon", 2500, attacker);
 						instance.getParameters().set("MAREA_30", true);
 					}
 				}
@@ -572,17 +616,19 @@ public class SpiritSeal extends InstanceScript
 			case VERTEX:
 			{
 				final boolean vertex60 = instance.getParameters().getBoolean("VERTEX_60", false);
-				if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.6)) && !vertex60)
+				final double currentHp = npc.getCurrentHp();
+				final long maxHp = npc.getMaxHp();
+				if ((currentHp <= (maxHp * 0.6)) && !vertex60)
 				{
 					if (SkillCaster.checkUseConditions(npc, WIND_WAVE.getSkill()))
 					{
 						npc.doCast(WIND_WAVE.getSkill());
-						startQuestTimer("wind_cycle", 2500, null, attacker);
+						startScriptTimer("wind_cycle", 2500, attacker);
 						instance.getParameters().set("VERTEX_60", true);
 					}
 				}
 				
-				if ((getRandom(100) <= 20) && (npc.getCurrentHp() <= (npc.getMaxHp() * 0.3)))
+				if ((getRandom(100) <= 20) && (currentHp <= (maxHp * 0.3)))
 				{
 					if (SkillCaster.checkUseConditions(npc, WIND_BOLT.getSkill()))
 					{
@@ -618,23 +664,32 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic based on the ID of the defeated {@code Npc}.<br>
+	 * It may show messages, spawn portals, or delete other entities.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final Instance instance = npc.getInstanceWorld();
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case RUFES:
 			{
 				showOnScreenMsg(instance, NpcStringId.EARTH_SPIRIT_KING_RUFES_IS_SEALED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				spawnExitPortal(instance, npc.getId());
+				spawnExitPortal(instance, npcId);
 				checkGeneralResidenceStages(npc, instance);
 				break;
 			}
 			case CALLOR:
 			{
 				showOnScreenMsg(instance, NpcStringId.FIRE_SPIRIT_QUEEN_CALLOR_IS_SEALED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				spawnExitPortal(instance, npc.getId());
+				spawnExitPortal(instance, npcId);
 				checkGeneralResidenceStages(npc, instance);
 				break;
 			}
@@ -642,7 +697,7 @@ public class SpiritSeal extends InstanceScript
 			{
 				showOnScreenMsg(instance, NpcStringId.WATER_SPIRIT_QUEEN_MAREA_IS_SEALED, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				instance.getAliveNpcs(MAREA_SLIME).forEach(slime -> slime.deleteMe());
-				spawnExitPortal(instance, npc.getId());
+				spawnExitPortal(instance, npcId);
 				checkGeneralResidenceStages(npc, instance);
 				break;
 			}
@@ -650,7 +705,7 @@ public class SpiritSeal extends InstanceScript
 			{
 				showOnScreenMsg(instance, NpcStringId.WIND_SPIRIT_KING_VERTEX_IS_SEALED, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				instance.getAliveNpcs(VERTEX_STORM).forEach(storm -> storm.deleteMe());
-				spawnExitPortal(instance, npc.getId());
+				spawnExitPortal(instance, npcId);
 				checkGeneralResidenceStages(npc, instance);
 				break;
 			}
@@ -662,6 +717,13 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It handles logic for players entering the central zone.<br>
+	 * It also manages teleportation through portals based on the current residence status.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -669,13 +731,14 @@ public class SpiritSeal extends InstanceScript
 		if ((instance != null) && creature.isPlayer())
 		{
 			final StatSet worldParameters = instance.getParameters();
-			if (zone.getId() == CENTRAL_ZONE)
+			final int zoneId = zone.getId();
+			if (zoneId == CENTRAL_ZONE)
 			{
 				worldParameters.set("InsideResidence", true);
 				handleCentralZone(instance, worldParameters);
 			}
 			
-			final int portalId = getPortalIdByZone(zone.getId());
+			final int portalId = getPortalIdByZone(zoneId);
 			if (portalId >= 0)
 			{
 				final boolean insideResidence = worldParameters.getBoolean("InsideResidence", false);
@@ -689,6 +752,14 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player talking to an {@code Npc} for the first time.<br>
+	 * This method checks if the player is inside an instance and returns the correct HTML file based on the NPC ID.<br>
+	 * If no matching NPC or instance condition is met, it returns {@code null}.
+	 * @param npc The {@code Npc} that the player is interacting with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML file path for the dialogue, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -723,6 +794,14 @@ public class SpiritSeal extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method creates an exit portal for a specific boss.<br>
+	 * It sets the required world parameters based on the {@code bossId}.<br>
+	 * The method determines the correct location and ID for the portal.<br>
+	 * Finally, it adds the portal to the current {@code Instance}.
+	 * @param instance The {@code Instance} where the portal will be spawned.
+	 * @param bossId The unique identifier of the boss associated with this portal.
+	 */
 	private void spawnExitPortal(Instance instance, int bossId)
 	{
 		final StatSet worldParameters = instance.getParameters();
@@ -765,6 +844,12 @@ public class SpiritSeal extends InstanceScript
 		addSpawn(portalId, portalLocation, false, 0, false, instance.getId());
 	}
 	
+	/**
+	 * Retrieves the unique portal identifier for a specific boss.<br>
+	 * This method maps the {@code bossId} to its corresponding portal index.
+	 * @param bossId The unique ID of the boss entity.
+	 * @return The integer ID of the portal, or -1 if no match is found.
+	 */
 	private int getPortalByBossId(int bossId)
 	{
 		switch (bossId)
@@ -792,6 +877,12 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the portal identifier based on a specific zone ID.<br>
+	 * It maps the provided {@code zoneId} to its corresponding portal index.
+	 * @param zoneId The unique identifier of the zone.
+	 * @return The integer ID of the portal, or -1 if no match is found.
+	 */
 	private int getPortalIdByZone(int zoneId)
 	{
 		switch (zoneId)
@@ -819,6 +910,13 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Retrieves the {@code Location} associated with a specific portal. <br>
+	 * It maps the provided {@code portalId} to predefined coordinates.<br>
+	 * If the ID is not recognized, it returns a default location.
+	 * @param portalId The unique identifier for the portal.
+	 * @return The {@code Location} of the requested portal.
+	 */
 	private Location getLocationsForPortal(int portalId)
 	{
 		switch (portalId)
@@ -839,11 +937,21 @@ public class SpiritSeal extends InstanceScript
 			{
 				return WIND_LOC;
 			}
+			default:
+			{
+				return new Location(-114323, -77276, -11444);
+			}
 		}
-		
-		return new Location(-114323, -77276, -11444);
 	}
 	
+	/**
+	 * Updates the boss defeat counts and checks for instance completion.<br>
+	 * It increments the count for a specific portal based on the {@code npc} ID.<br>
+	 * It calculates the total number of bosses defeated across all portals.<br>
+	 * If four bosses are defeated, it finishes the {@code instance}.
+	 * @param npc The {@code Npc} being interacted with to identify the boss.
+	 * @param instance The current {@code Instance} context for world parameters and completion.
+	 */
 	private void checkGeneralResidenceStages(Npc npc, Instance instance)
 	{
 		final StatSet worldParameters = instance.getParameters();
@@ -877,6 +985,12 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Processes the logic for the central zone.<br>
+	 * It broadcasts specific event triggers based on world parameters.
+	 * @param instance The {@code Instance} where the action occurs.
+	 * @param worldParameters The {@code StatSet} containing configuration values.
+	 */
 	private void handleCentralZone(Instance instance, StatSet worldParameters)
 	{
 		for (int id = 0; id < PORTAL_TRIGGER_IDS.length; id++)
@@ -891,6 +1005,12 @@ public class SpiritSeal extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Updates the movement behavior for a list of monsters.<br>
+	 * This method disables random walking and starts a quest timer for each attackable {@code Npc}.<br>
+	 * It also prevents these monsters from returning to their spawn points.
+	 * @param monsterList The list of {@code Npc} objects to be updated.
+	 */
 	private void moveMonsters(List<Npc> monsterList)
 	{
 		for (Npc monster : monsterList)
@@ -899,18 +1019,28 @@ public class SpiritSeal extends InstanceScript
 			if ((instance != null) && monster.isAttackable())
 			{
 				monster.setRandomWalking(false);
-				startQuestTimer("water_move_to_center", 500, monster, null);
+				startScriptTimer("water_move_to_center", 500, monster);
 				monster.asAttackable().setCanReturnToSpawnPoint(false);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It disables the random walking behavior for the spawned entity.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRandomWalking(false);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SpiritSeal} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SpiritSeal();

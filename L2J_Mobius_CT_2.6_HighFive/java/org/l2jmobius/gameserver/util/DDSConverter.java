@@ -30,6 +30,10 @@ import java.util.logging.Logger;
 
 import javax.imageio.ImageIO;
 
+/**
+ * Provides utility methods to convert image files into the {@code DDS} format.<br>
+ * This class helps in processing textures for use within the game engine.
+ */
 public class DDSConverter
 {
 	private static final Logger LOGGER = Logger.getLogger(DDSConverter.class.getName());
@@ -89,6 +93,13 @@ public class DDSConverter
 		}
 	}
 	
+	/**
+	 * Converts a {@code BufferedImage} into a DDS formatted {@code ByteBuffer}.<br>
+	 * This method automatically chooses the compression format based on transparency.<br>
+	 * It uses DXT3 if alpha is present and DXT1 otherwise.
+	 * @param bufferedimage The image to be converted.
+	 * @return A {@code ByteBuffer} containing the DDS data, or {@code null} if the input is {@code null}.
+	 */
 	public static ByteBuffer convertToDDS(BufferedImage bufferedimage)
 	{
 		if (bufferedimage == null)
@@ -104,6 +115,13 @@ public class DDSConverter
 		return convertToDxt1NoTransparency(bufferedimage);
 	}
 	
+	/**
+	 * Converts an image file into a {@code ByteBuffer} in DDS format.<br>
+	 * This method automatically chooses the compression type based on alpha transparency.<br>
+	 * It returns {@code null} if the file is missing, unreadable, or invalid.
+	 * @param file The {@code File} object to be converted.
+	 * @return A {@code ByteBuffer} containing the DDS data, or {@code null} if conversion fails.
+	 */
 	public static ByteBuffer convertToDDS(File file)
 	{
 		if (file == null)
@@ -145,6 +163,13 @@ public class DDSConverter
 		return convertToDxt1NoTransparency(bufferedimage);
 	}
 	
+	/**
+	 * Converts a {@code BufferedImage} to a DXT1 compressed format.<br>
+	 * This method does not support transparency.<br>
+	 * It returns the result as a {@code ByteBuffer}.
+	 * @param bufferedimage The image to convert.
+	 * @return A {@code ByteBuffer} containing the DXT1 data, or {@code null} if the input is {@code null}.
+	 */
 	public static ByteBuffer convertToDxt1NoTransparency(BufferedImage bufferedimage)
 	{
 		if (bufferedimage == null)
@@ -153,12 +178,14 @@ public class DDSConverter
 		}
 		
 		final int[] ai = new int[16];
-		final int i = 128 + ((bufferedimage.getWidth() * bufferedimage.getHeight()) / 2);
+		final int width = bufferedimage.getWidth();
+		final int height = bufferedimage.getHeight();
+		final int i = 128 + ((width * height) / 2);
 		final ByteBuffer bytebuffer = ByteBuffer.allocate(i);
 		bytebuffer.order(ByteOrder.LITTLE_ENDIAN);
-		buildHeaderDxt1(bytebuffer, bufferedimage.getWidth(), bufferedimage.getHeight());
-		final int j = bufferedimage.getWidth() / 4;
-		final int k = bufferedimage.getHeight() / 4;
+		buildHeaderDxt1(bytebuffer, width, height);
+		final int j = width / 4;
+		final int k = height / 4;
 		for (int l = 0; l < k; l++)
 		{
 			for (int i1 = 0; i1 < j; i1++)
@@ -185,12 +212,18 @@ public class DDSConverter
 				final long l1 = computeBitMask(acolor, ai1);
 				bytebuffer.putInt((int) l1);
 			}
-			
 		}
 		
 		return bytebuffer;
 	}
 	
+	/**
+	 * Converts a {@code BufferedImage} into a DXT3 compressed format.<br>
+	 * This method handles images with alpha channels.<br>
+	 * If the image has no alpha, it falls back to DXT1 compression.
+	 * @param bufferedimage The source image to convert.
+	 * @return A {@code ByteBuffer} containing the compressed data or {@code null} if the input is {@code null}.
+	 */
 	public static ByteBuffer convertToDxt3(BufferedImage bufferedimage)
 	{
 		if (bufferedimage == null)
@@ -204,12 +237,14 @@ public class DDSConverter
 		}
 		
 		final int[] ai = new int[16];
-		final int i = 128 + (bufferedimage.getWidth() * bufferedimage.getHeight());
+		final int width = bufferedimage.getWidth();
+		final int height = bufferedimage.getHeight();
+		final int i = 128 + (width * height);
 		final ByteBuffer bytebuffer = ByteBuffer.allocate(i);
 		bytebuffer.order(ByteOrder.LITTLE_ENDIAN);
-		buildHeaderDxt3(bytebuffer, bufferedimage.getWidth(), bufferedimage.getHeight());
-		final int j = bufferedimage.getWidth() / 4;
-		final int k = bufferedimage.getHeight() / 4;
+		buildHeaderDxt3(bytebuffer, width, height);
+		final int j = width / 4;
+		final int k = height / 4;
 		for (int l = 0; l < k; l++)
 		{
 			for (int i1 = 0; i1 < j; i1++)
@@ -246,6 +281,13 @@ public class DDSConverter
 		return bytebuffer;
 	}
 	
+	/**
+	 * Constructs the header for a DXT1 compressed texture.<br>
+	 * This method populates the {@code ByteBuffer} with specific magic numbers and dimensions.
+	 * @param bytebuffer The buffer where the header will be written.
+	 * @param i The height of the image.
+	 * @param j The width of the image.
+	 */
 	protected static void buildHeaderDxt1(ByteBuffer bytebuffer, int i, int j)
 	{
 		bytebuffer.rewind();
@@ -278,6 +320,13 @@ public class DDSConverter
 		bytebuffer.position(bytebuffer.position() + 12);
 	}
 	
+	/**
+	 * Constructs the header for a DXT3 compressed texture.<br>
+	 * This method populates the {@code ByteBuffer} with specific magic numbers and dimensions.
+	 * @param bytebuffer The buffer where the header data will be written.
+	 * @param i The height of the image.
+	 * @param j The width of the image.
+	 */
 	protected static void buildHeaderDxt3(ByteBuffer bytebuffer, int i, int j)
 	{
 		bytebuffer.rewind();
@@ -310,6 +359,12 @@ public class DDSConverter
 		bytebuffer.position(bytebuffer.position() + 12);
 	}
 	
+	/**
+	 * Finds the two colors with the greatest distance from each other in an array.<br>
+	 * This method identifies the most extreme color pair for compression purposes.
+	 * @param acolor An array of {@code Color} objects to analyze.
+	 * @return An array containing the indices of the two most distant colors.
+	 */
 	protected static int[] determineExtremeColors(Color acolor[])
 	{
 		int i = 0x80000000;
@@ -331,6 +386,15 @@ public class DDSConverter
 		return ai;
 	}
 	
+	/**
+	 * Calculates a bitmask based on the proximity of colors to specific reference points.<br>
+	 * This method compares each color in {@code acolor} against four calculated intermediate colors.<br>
+	 * It determines which of the four references is closest for every input color.<br>
+	 * The result is stored as a bitmask where each pair of bits represents one index.
+	 * @param acolor An array of {@code Color} objects to be processed.
+	 * @param ai An array of indices used to select the primary reference colors from {@code acolor}.
+	 * @return A {@code long} value representing the calculated bitmask.
+	 */
 	protected static long computeBitMask(Color[] acolor, int[] ai)
 	{
 		final Color[] acolor1 =
@@ -348,12 +412,19 @@ public class DDSConverter
 			return 0L;
 		}
 		
-		acolor1[2].r = ((2 * acolor1[0].r) + acolor1[1].r + 1) / 3;
-		acolor1[2].g = ((2 * acolor1[0].g) + acolor1[1].g + 1) / 3;
-		acolor1[2].b = ((2 * acolor1[0].b) + acolor1[1].b + 1) / 3;
-		acolor1[3].r = (acolor1[0].r + (2 * acolor1[1].r) + 1) / 3;
-		acolor1[3].g = (acolor1[0].g + (2 * acolor1[1].g) + 1) / 3;
-		acolor1[3].b = (acolor1[0].b + (2 * acolor1[1].b) + 1) / 3;
+		final int r0 = acolor1[0].r;
+		final int g0 = acolor1[0].g;
+		final int b0 = acolor1[0].b;
+		final int r1 = acolor1[1].r;
+		final int g1 = acolor1[1].g;
+		final int b1 = acolor1[1].b;
+		
+		acolor1[2].r = ((2 * r0) + r1 + 1) / 3;
+		acolor1[2].g = ((2 * g0) + g1 + 1) / 3;
+		acolor1[2].b = ((2 * b0) + b1 + 1) / 3;
+		acolor1[3].r = (r0 + (2 * r1) + 1) / 3;
+		acolor1[3].g = (g0 + (2 * g1) + 1) / 3;
+		acolor1[3].b = (b0 + (2 * b1) + 1) / 3;
 		
 		long l = 0L;
 		for (int i = 0; i < acolor.length; i++)
@@ -376,6 +447,12 @@ public class DDSConverter
 		return l;
 	}
 	
+	/**
+	 * Converts a {@code Color} object into a 16-bit RGB565 pixel value.<br>
+	 * This method reduces the color depth for use in specific image formats.
+	 * @param color The {@code Color} object to convert.
+	 * @return The resulting 16-bit integer representing the pixel in {@code 565} format.
+	 */
 	protected static int getPixel565(Color color)
 	{
 		final int i = color.r >> 3;
@@ -384,6 +461,12 @@ public class DDSConverter
 		return (i << 11) | (j << 5) | k;
 	}
 	
+	/**
+	 * Converts a 16-bit RGB565 integer into a {@code Color} object.<br>
+	 * This method extracts the red, green, and blue components from the input value.
+	 * @param i The 16-bit color value in RGB565 format.
+	 * @return A new {@code Color} object representing the extracted values.
+	 */
 	protected static Color getColor565(int i)
 	{
 		final Color color = new Color();
@@ -393,6 +476,12 @@ public class DDSConverter
 		return color;
 	}
 	
+	/**
+	 * Converts an array of integers into an array of {@code Color} objects.<br>
+	 * This method extracts the red, green, and blue components from 24-bit color values.
+	 * @param ai An array of integers representing colors in 888 format.
+	 * @return A new array of {@code Color} objects.
+	 */
 	protected static Color[] getColors888(int ai[])
 	{
 		final Color[] acolor = new Color[ai.length];
@@ -407,6 +496,13 @@ public class DDSConverter
 		return acolor;
 	}
 	
+	/**
+	 * Calculates the squared distance between two {@code Color} objects.<br>
+	 * This method uses the RGB values to determine how different the colors are.
+	 * @param color The first color to compare.
+	 * @param color1 The second color to compare.
+	 * @return The sum of the squared differences of the red, green, and blue components.
+	 */
 	protected static int distance(Color color, Color color1)
 	{
 		return ((color1.r - color.r) * (color1.r - color.r)) + ((color1.g - color.g) * (color1.g - color.g)) + ((color1.b - color.b) * (color1.b - color.b));

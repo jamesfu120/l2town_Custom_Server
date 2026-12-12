@@ -21,10 +21,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.util.ArrayUtil;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Tree of Life AI.
+ * This class handles the artificial intelligence for the {@code TreeOfLife} entity.<br>
+ * It defines the behaviors and logic for this specific NPC script.
  * @author St3eT
  */
 public class TreeOfLife extends Script
@@ -39,19 +39,36 @@ public class TreeOfLife extends Script
 		15154,
 	};
 	
+	/**
+	 * Private constructor for the {@code TreeOfLife} class.<br>
+	 * This constructor initializes the script and registers the required NPC IDs.
+	 */
 	private TreeOfLife()
 	{
 		addSummonSpawnId(TREE_OF_LIFE);
 	}
 	
+	/**
+	 * This method is called when a {@code Summon} is spawned.<br>
+	 * It initializes the healing timer for the owner of the summon.
+	 * @param summon The {@code Summon} instance that was just created.
+	 */
 	@Override
 	public void onSummonSpawn(Summon summon)
 	{
-		getTimers().addTimer("HEAL", 3000, null, summon.getOwner());
+		startScriptTimer("HEAL", 3000, summon.getOwner());
 	}
 	
+	/**
+	 * Handles periodic timer events for the Tree of Life script.<br>
+	 * This method checks if a specific event should trigger an action.<br>
+	 * It can cause a summon to cast a healing skill based on its ID.
+	 * @param event The name of the timer event being triggered.
+	 * @param npc The {@code Npc} entity associated with the script.
+	 * @param player The {@code Player} entity who owns the summon.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (player != null)
 		{
@@ -59,11 +76,16 @@ public class TreeOfLife extends Script
 			if (event.equals("HEAL") && (summon != null) && ArrayUtil.contains(TREE_OF_LIFE, summon.getId()))
 			{
 				summon.doCast(summon.getTemplate().getParameters().getSkillHolder("s_tree_heal").getSkill(), null, false, false);
-				getTimers().addTimer("HEAL", 8000, null, player);
+				startScriptTimer("HEAL", 8000, player);
 			}
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code TreeOfLife} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new TreeOfLife();

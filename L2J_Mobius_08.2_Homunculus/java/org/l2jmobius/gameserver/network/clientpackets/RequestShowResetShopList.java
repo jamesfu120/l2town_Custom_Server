@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.mechanics.beautyshop.BeautyItem;
 import org.l2jmobius.gameserver.network.serverpackets.ExResponseBeautyRegistReset;
 
 /**
+ * This packet is sent by the client to request a list of items for resetting beauty data.<br>
+ * It allows the player to view available options before performing a reset operation.
  * @author Sdw
  */
 public class RequestShowResetShopList extends ClientPacket

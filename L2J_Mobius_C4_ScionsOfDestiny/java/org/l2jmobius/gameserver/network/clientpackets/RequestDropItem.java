@@ -32,6 +32,7 @@ import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillUseHolder;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -39,7 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.util.GMAudit;
 
 /**
- * @version $Revision: 1.11.2.1.2.7 $ $Date: 2005/04/02 21:25:21 $
+ * Handles the request from a client to drop an item into the game world.<br>
+ * This packet processes the removal of an {@code Item} from the player's inventory and creates its corresponding world instance.
  */
 public class RequestDropItem extends ClientPacket
 {
@@ -141,46 +143,11 @@ public class RequestDropItem extends ClientPacket
 			return;
 		}
 		
-		if (player.isCastingNow())
+		// Cannot discard item that the skill is consuming.
+		if (player.isCastingNow(s -> (s.getSkill().getItemConsumeId() == item.getId()) && ((player.getInventory().getInventoryItemCount(item.getId(), -1) - s.getSkill().getItemConsumeCount()) < _count)))
 		{
-			final SkillUseHolder skill = player.getCurrentSkill();
-			if (skill != null)
-			{
-				// Cannot discard item that the skill is consuming.
-				if ((skill.getSkill().getItemConsumeId() == item.getId()) && ((player.getInventory().getInventoryItemCount(item.getId(), -1) - skill.getSkill().getItemConsumeCount()) < _count))
-				{
-					player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_DISCARDED);
-					return;
-				}
-				
-				// Do not drop items when casting known skills to avoid exploits.
-				if (player.getKnownSkill(skill.getSkillId()) != null)
-				{
-					player.sendMessage("You cannot drop an item while casting " + skill.getSkill().getName() + ".");
-					return;
-				}
-			}
-		}
-		
-		if (player.isCastingSimultaneouslyNow())
-		{
-			final Skill skill = player.getLastSimultaneousSkillCast();
-			if (skill != null)
-			{
-				// Cannot discard item that the skill is consuming.
-				if ((skill.getItemConsumeId() == item.getId()) && ((player.getInventory().getInventoryItemCount(item.getId(), -1) - skill.getItemConsumeCount()) < _count))
-				{
-					player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_DISCARDED);
-					return;
-				}
-				
-				// Do not drop items when casting known skills to avoid exploits.
-				if (player.getKnownSkill(skill.getId()) != null)
-				{
-					player.sendMessage("You cannot drop an item while casting " + skill.getName() + ".");
-					return;
-				}
-			}
+			player.sendPacket(SystemMessageId.THIS_ITEM_CANNOT_BE_DISCARDED);
+			return;
 		}
 		
 		if ((ItemTemplate.TYPE2_QUEST == item.getTemplate().getType2()) && !player.isGM())
@@ -198,6 +165,27 @@ public class RequestDropItem extends ClientPacket
 		if (!player.getInventory().canManipulateWithItemId(item.getId()))
 		{
 			player.sendMessage("You cannot use this item.");
+			return;
+		}
+		
+		// Do not drop items when casting known skills to avoid exploits.
+		if (player.isCastingNow())
+		{
+			for (SkillCaster skillCaster : player.getSkillCasters())
+			{
+				final Skill skill = skillCaster.getSkill();
+				if ((skill != null) && (player.getKnownSkill(skill.getId()) != null))
+				{
+					player.sendMessage("You cannot drop an item while casting " + skill.getName() + ".");
+					return;
+				}
+			}
+		}
+		
+		final SkillUseHolder skill = player.getQueuedSkill();
+		if ((skill != null) && (player.getKnownSkill(skill.getSkillId()) != null))
+		{
+			player.sendMessage("You cannot drop an item while casting " + skill.getSkill().getName() + ".");
 			return;
 		}
 		

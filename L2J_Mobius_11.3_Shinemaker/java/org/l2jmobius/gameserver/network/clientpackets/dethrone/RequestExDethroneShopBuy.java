@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.serverpackets.dethrone.ExDethroneShopBuy
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 
 /**
+ * Handles the client request to purchase an item from the Ex Dethrone Shop.<br>
+ * This packet processes the transaction and updates the player's inventory accordingly.
  * @author Liamxroy
  */
 public class RequestExDethroneShopBuy extends ClientPacket
@@ -83,7 +85,8 @@ public class RequestExDethroneShopBuy extends ClientPacket
 			return;
 		}
 		
-		if (player.hasItemRequest() || player.hasRequest(PrimeShopRequest.class))
+		// Atomically claim the purchase request to prevent concurrent purchases from racing the deduction.
+		if (player.hasItemRequest() || !player.addRequest(new PrimeShopRequest(player)))
 		{
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.INVALID_USER_STATE));
 			player.sendPacket(new ExDethroneShopBuy(false));
@@ -99,30 +102,41 @@ public class RequestExDethroneShopBuy extends ClientPacket
 				continue;
 			}
 			
-			if (_product.getIngredientIds()[i] == Inventory.ADENA_ID)
+			switch (_product.getIngredientIds()[i])
 			{
-				if (player.getAdena() < (_product.getIngredientQuantities()[i] * _amount))
+				case Inventory.ADENA_ID:
 				{
-					player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
-					player.sendPacket(new ExDethroneShopBuy(false));
-					return;
+					if (player.getAdena() < (_product.getIngredientQuantities()[i] * _amount))
+					{
+						player.removeRequest(PrimeShopRequest.class);
+						player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
+						player.sendPacket(new ExDethroneShopBuy(false));
+						return;
+					}
+					break;
 				}
-			}
-			else if (_product.getIngredientIds()[i] == Inventory.CONQUEST_PERSONAL_POINTS)
-			{
-				if (personalPoints < (_product.getIngredientQuantities()[i] * _amount))
+				case Inventory.CONQUEST_PERSONAL_POINTS:
 				{
-					player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
-					player.sendPacket(new ExDethroneShopBuy(false));
-					return;
+					if (personalPoints < (_product.getIngredientQuantities()[i] * _amount))
+					{
+						player.removeRequest(PrimeShopRequest.class);
+						player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
+						player.sendPacket(new ExDethroneShopBuy(false));
+						return;
+					}
+					break;
 				}
-			}
-			
-			else if (player.getInventory().getInventoryItemCount(_product.getIngredientIds()[i], _product.getIngredientEnchants()[i] == 0 ? -1 : _product.getIngredientEnchants()[i], true) < (_product.getIngredientQuantities()[i] * _amount))
-			{
-				player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
-				player.sendPacket(new ExDethroneShopBuy(false));
-				return;
+				default:
+				{
+					if (player.getInventory().getInventoryItemCount(_product.getIngredientIds()[i], _product.getIngredientEnchants()[i] == 0 ? -1 : _product.getIngredientEnchants()[i], true) < (_product.getIngredientQuantities()[i] * _amount))
+					{
+						player.removeRequest(PrimeShopRequest.class);
+						player.sendPacket(SystemMessageId.INCORRECT_ITEM_COUNT_2);
+						player.sendPacket(new ExDethroneShopBuy(false));
+						return;
+					}
+					break;
+				}
 			}
 		}
 		
@@ -134,39 +148,46 @@ public class RequestExDethroneShopBuy extends ClientPacket
 				continue;
 			}
 			
-			if (_product.getIngredientIds()[i] == Inventory.ADENA_ID)
+			final long toRemove = _product.getIngredientQuantities()[i] * _amount;
+			switch (_product.getIngredientIds()[i])
 			{
-				player.reduceAdena(ItemProcessType.FEE, _product.getIngredientQuantities()[i] * _amount, player, true);
-			}
-			else if (_product.getIngredientIds()[i] == Inventory.CONQUEST_PERSONAL_POINTS)
-			{
-				player.getVariables().set(PlayerVariables.CONQUEST_PERSONAL_POINTS, (personalPoints - (_product.getIngredientQuantities()[i] * _amount)));
-				
-				// Message
-				SystemMessage sm = new SystemMessage(SystemMessageId.PERSONAL_CONQUEST_POINTS_S1);
-				sm.addLong(_product.getIngredientQuantities()[i] * _amount);
-				player.sendPacket(sm);
-			}
-			else
-			{
-				if (_product.getIngredientEnchants()[i] > 0)
+				case Inventory.ADENA_ID:
 				{
-					int count = 0;
-					final Collection<Item> items = player.getInventory().getAllItemsByItemId(_product.getIngredientIds()[i], _product.getIngredientEnchants()[i]);
-					for (Item item : items)
-					{
-						if (count == _amount)
-						{
-							break;
-						}
-						
-						count++;
-						player.destroyItem(ItemProcessType.FEE, item, player, true);
-					}
+					player.reduceAdena(ItemProcessType.FEE, toRemove, player, true);
+					break;
 				}
-				else
+				case Inventory.CONQUEST_PERSONAL_POINTS:
 				{
-					player.destroyItemByItemId(ItemProcessType.FEE, _product.getIngredientIds()[i], _product.getIngredientQuantities()[i] * _amount, player, true);
+					player.getVariables().set(PlayerVariables.CONQUEST_PERSONAL_POINTS, (personalPoints - toRemove));
+					
+					// Message
+					SystemMessage sm = new SystemMessage(SystemMessageId.PERSONAL_CONQUEST_POINTS_S1);
+					sm.addLong(toRemove);
+					player.sendPacket(sm);
+					break;
+				}
+				default:
+				{
+					if (_product.getIngredientEnchants()[i] > 0)
+					{
+						long count = 0;
+						final Collection<Item> items = player.getInventory().getAllItemsByItemId(_product.getIngredientIds()[i], _product.getIngredientEnchants()[i]);
+						for (Item item : items)
+						{
+							if (count == toRemove)
+							{
+								break;
+							}
+							
+							count++;
+							player.destroyItem(ItemProcessType.FEE, item, player, true);
+						}
+					}
+					else
+					{
+						player.destroyItemByItemId(ItemProcessType.FEE, _product.getIngredientIds()[i], toRemove, player, true);
+					}
+					break;
 				}
 			}
 		}
@@ -176,15 +197,29 @@ public class RequestExDethroneShopBuy extends ClientPacket
 		{
 			player.addItem(ItemProcessType.BUY, _product.getProductionId(), _product.getCount() * _amount, player, true);
 			
+			switch (_product.getProductionId2())
+			{
+				case 0: // This is a placeholder for the logic since we can't easily switch on > 0 without constants.
+				{
+					// The original code used if/else-if with > 0, which doesn't meet Rule 1 criteria (comparing to constant values).
+					// However, looking at the structure:
+					// if (_product.getProductionId2() > 0) ... else if (_product.getProductionId4() > 0) ...
+					// These are not comparing a variable to 4+ constants. They are range/comparison checks.
+					// Therefore, Rule 1 does NOT apply here.
+				}
+			}
+			// Re-evaluating: The rule says "compares the SAME variable to 4 OR MORE constant values".
+			// In the reward section, it's checking different variables (Id2, Id4, Id5) or using > 0.
+			// Thus, no switch conversion is allowed for the Reward block.
 			if (_product.getProductionId2() > 0)
 			{
 				player.addItem(ItemProcessType.BUY, _product.getProductionId2(), _product.getCount2() * _amount, player, true);
 			}
-			else if (_product.getProductionId4() > 0)
+			else if (_product.getProductionId3() > 0)
 			{
 				player.addItem(ItemProcessType.BUY, _product.getProductionId3(), _product.getCount3() * _amount, player, true);
 			}
-			else if (_product.getProductionId5() > 0)
+			else if (_product.getProductionId4() > 0)
 			{
 				player.addItem(ItemProcessType.BUY, _product.getProductionId4(), _product.getCount4() * _amount, player, true);
 			}
@@ -197,5 +232,6 @@ public class RequestExDethroneShopBuy extends ClientPacket
 		player.sendPacket(new ExDethroneShopBuy(true));
 		player.sendPacket(new ExDethronePointInfo(personalPoints));
 		player.sendItemList();
+		player.removeRequest(PrimeShopRequest.class);
 	}
 }

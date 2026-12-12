@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00143_FallenAngelRequestOfDusk;
 
@@ -24,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Fallen Angel - Request of Dusk (143)
- * @author Nono
+ * @author Nonom, Mobius
  */
 public class Q00143_FallenAngelRequestOfDusk extends Quest
 {
@@ -43,7 +47,6 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 	private static final int ANGELS_MESSAGE = 10358;
 	
 	// Misc
-	private static final int MAX_REWARD_LEVEL = 43;
 	private boolean isAngelSpawned = false;
 	
 	public Q00143_FallenAngelRequestOfDusk()
@@ -62,7 +65,7 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 			return null;
 		}
 		
-		String htmltext = event;
+		String htmltext = null;
 		switch (event)
 		{
 			case "30894-02.html":
@@ -78,92 +81,119 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 			case "32369-09.html":
 			case "32369-10.html":
 			{
+				htmltext = event;
 				break;
 			}
 			case "30894-01.html":
 			{
-				qs.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "30894-03.html":
 			{
-				qs.setCond(2, true);
-				giveItems(player, SEALED_PROPHECY_PATH_OF_THE_GOD, 1);
+				if (qs.isCond(1))
+				{
+					qs.setCond(2, true);
+					giveItems(player, SEALED_PROPHECY_PATH_OF_THE_GOD, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30297-03.html":
 			{
-				takeItems(player, SEALED_PROPHECY_PATH_OF_THE_GOD, -1);
-				qs.set("talk", "1");
+				if (qs.isCond(2))
+				{
+					takeItems(player, SEALED_PROPHECY_PATH_OF_THE_GOD, -1);
+					qs.set("talk", "1");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30297-05.html":
 			{
-				qs.unset("talk");
-				qs.setCond(3, true);
-				giveItems(player, PROPHECY_PATH_OF_THE_GOD, 1);
-				giveItems(player, EMPTY_SOUND_CRYSTAL, 1);
+				if (qs.isCond(2))
+				{
+					qs.unset("talk");
+					qs.setCond(3, true);
+					giveItems(player, PROPHECY_PATH_OF_THE_GOD, 1);
+					giveItems(player, EMPTY_SOUND_CRYSTAL, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "30612-03.html":
 			{
-				takeItems(player, PROPHECY_PATH_OF_THE_GOD, -1);
-				qs.set("talk", "1");
+				if (qs.isCond(3))
+				{
+					takeItems(player, PROPHECY_PATH_OF_THE_GOD, -1);
+					qs.set("talk", "1");
+					htmltext = event;
+				}
 				break;
 			}
 			case "30612-09.html":
 			{
-				qs.unset("talk");
-				qs.setCond(4, true);
-				giveItems(player, ANGEL_MEDICINE, 1);
+				if (qs.isCond(3))
+				{
+					qs.unset("talk");
+					qs.setCond(4, true);
+					giveItems(player, ANGEL_MEDICINE, 1);
+					htmltext = event;
+				}
 				break;
 			}
 			case "32368-04.html":
 			{
-				if (isAngelSpawned)
+				if (qs.isCond(4))
 				{
-					return "32368-03.html";
+					if (isAngelSpawned)
+					{
+						htmltext = "32368-03.html";
+						break;
+					}
+					
+					addSpawn(ANGEL, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 120000);
+					startScriptTimer("despawn", 120000, player);
+					isAngelSpawned = true;
+					htmltext = event;
 				}
-				
-				addSpawn(ANGEL, npc.getX() + 100, npc.getY() + 100, npc.getZ(), 0, false, 120000);
-				startQuestTimer("despawn", 120000, null, player);
-				isAngelSpawned = true;
 				break;
 			}
 			case "32369-03.html":
 			{
-				takeItems(player, ANGEL_MEDICINE, -1);
-				qs.set("talk", "1");
+				if (qs.isCond(4))
+				{
+					takeItems(player, ANGEL_MEDICINE, -1);
+					qs.set("talk", "1");
+					htmltext = event;
+				}
 				break;
 			}
 			case "32369-06.html":
 			{
-				qs.set("talk", "2");
+				if (qs.isCond(4) && (qs.getInt("talk") == 1))
+				{
+					qs.set("talk", "2");
+					htmltext = event;
+				}
 				break;
 			}
 			case "32369-11.html":
 			{
-				qs.unset("talk");
-				takeItems(player, EMPTY_SOUND_CRYSTAL, -1);
-				giveItems(player, ANGELS_MESSAGE, 1);
-				qs.setCond(5, true);
-				npc.deleteMe();
-				isAngelSpawned = false;
-				break;
-			}
-			case "despawn":
-			{
-				if (isAngelSpawned)
+				if (qs.isCond(4) && (qs.getInt("talk") == 2))
 				{
+					qs.unset("talk");
+					takeItems(player, EMPTY_SOUND_CRYSTAL, -1);
+					giveItems(player, ANGELS_MESSAGE, 1);
+					qs.setCond(5, true);
+					npc.deleteMe();
 					isAngelSpawned = false;
+					htmltext = event;
 				}
-				
-				htmltext = null;
-				break;
-			}
-			default:
-			{
-				htmltext = null;
 				break;
 			}
 		}
@@ -172,11 +202,26 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "despawn":
+			{
+				if (isAngelSpawned)
+				{
+					isAngelSpawned = false;
+				}
+				break;
+			}
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		String htmltext = getNoQuestMsg(player);
 		final QuestState qs = getQuestState(player, true);
-		
+		String htmltext = getNoQuestMsg(player);
 		switch (npc.getId())
 		{
 			case NATOOLS:
@@ -233,10 +278,6 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 						case 5:
 						{
 							giveAdena(player, 89046, true);
-							if (player.getLevel() <= MAX_REWARD_LEVEL)
-							{
-								addExpAndSp(player, 223036, 13901);
-							}
 							
 							qs.exitQuest(false, true);
 							htmltext = "30297-07.html";
@@ -314,11 +355,12 @@ public class Q00143_FallenAngelRequestOfDusk extends Quest
 						}
 						case 4:
 						{
-							if (qs.getInt("talk") == 1)
+							final int talk = qs.getInt("talk");
+							if (talk == 1)
 							{
 								htmltext = "32369-04.html";
 							}
-							else if (qs.getInt("talk") == 2)
+							else if (talk == 2)
 							{
 								htmltext = "32369-07.html";
 							}

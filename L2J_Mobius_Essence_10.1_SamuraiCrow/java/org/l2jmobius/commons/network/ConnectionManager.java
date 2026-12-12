@@ -38,13 +38,10 @@ import org.l2jmobius.commons.network.handler.WriteHandler;
 import org.l2jmobius.commons.network.packet.PacketExecutor;
 import org.l2jmobius.commons.network.packet.PacketHandler;
 import org.l2jmobius.commons.network.packet.PacketThreadFactory;
-import org.l2jmobius.commons.network.packet.ReadablePacket;
 
 /**
- * Binds a server socket, accepts incoming TCP connections and initialises a {@link Client} for each one via a caller-supplied factory.<br>
- * <br>
- * The underlying {@link AsynchronousChannelGroup} uses a bounded thread pool sized by {@link ConnectionConfig#threadPoolSize}. A {@link LinkedBlockingQueue} work queue allows the pool to buffer short bursts of connection-accept events without spawning unbounded threads.
- * @param <T> the concrete client type created for each accepted connection
+ * Accepts incoming TCP connections asynchronously, creating a client per connection via a factory.
+ * @param <T> The client type created for each accepted connection.
  * @author Mobius
  */
 public class ConnectionManager<T extends Client<Connection<T>>>
@@ -57,11 +54,11 @@ public class ConnectionManager<T extends Client<Connection<T>>>
 	private final Function<Connection<T>, T> _clientFactory;
 	
 	/**
-	 * Binds the server to {@code address} and starts accepting connections.
-	 * @param address the local address and port to listen on
-	 * @param clientFactory function that creates a {@link Client} for a given {@link Connection}
-	 * @param packetHandler handler that maps incoming bytes to concrete {@link ReadablePacket}s
-	 * @throws IOException if the server socket cannot be opened or bound
+	 * Binds a listening socket and starts the asynchronous accept loop on a bounded thread pool.
+	 * @param address The {@code InetSocketAddress} to bind.
+	 * @param clientFactory The factory creating a client from a {@code Connection}.
+	 * @param packetHandler The {@code PacketHandler} for incoming packets.
+	 * @throws IOException If the server socket cannot be opened or bound.
 	 */
 	public ConnectionManager(InetSocketAddress address, Function<Connection<T>, T> clientFactory, PacketHandler<T> packetHandler) throws IOException
 	{
@@ -85,8 +82,7 @@ public class ConnectionManager<T extends Client<Connection<T>>>
 	}
 	
 	/**
-	 * Stops accepting new connections and shuts down the channel group.<br>
-	 * Waits up to {@link ConnectionConfig#shutdownWaitTime} ms for in-flight I/O to complete.
+	 * Closes the listening socket and shuts down the connection thread group.
 	 */
 	public void shutdown()
 	{

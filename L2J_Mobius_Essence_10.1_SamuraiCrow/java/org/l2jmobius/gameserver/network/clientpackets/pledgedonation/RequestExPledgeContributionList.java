@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.pledgedonation.ExPledgeContributionList;
 
 /**
+ * This packet is sent by the client to request a list of experience contributions.<br>
+ * It allows the server to return the {@code ExPledgeContributionList} for a specific pledge.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeContributionList extends ClientPacket

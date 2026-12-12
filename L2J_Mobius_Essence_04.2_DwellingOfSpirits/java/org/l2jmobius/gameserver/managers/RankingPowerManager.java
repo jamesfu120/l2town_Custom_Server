@@ -40,6 +40,8 @@ import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Manages the calculation and handling of power rankings for players.<br>
+ * This class provides logic to determine ranking scores based on various game statistics.
  * @author Serenitty
  */
 public class RankingPowerManager
@@ -51,28 +53,47 @@ public class RankingPowerManager
 	private Decoy _decoyInstance;
 	private ScheduledFuture<?> _decoyTask;
 	
+	/**
+	 * Initializes a new instance of the {@code RankingPowerManager}.<br>
+	 * This constructor calls the {@code reset()} method to clear existing data.
+	 */
 	protected RankingPowerManager()
 	{
 		reset();
 	}
 	
+	/**
+	 * Activates the ranking power for a specific player.<br>
+	 * This method updates the global coordinates and cooldown timer.<br>
+	 * It also creates a clone of the player and broadcasts a system message.
+	 * @param player The {@code Player} who is using the power.
+	 */
 	public void activatePower(Player player)
 	{
 		final Location location = player.getLocation();
 		final List<Integer> array = new ArrayList<>(3);
-		array.add(location.getX());
-		array.add(location.getY());
-		array.add(location.getZ());
+		final int x = location.getX();
+		final int y = location.getY();
+		final int z = location.getZ();
+		array.add(x);
+		array.add(y);
+		array.add(z);
 		GlobalVariablesManager.getInstance().setIntegerList(GlobalVariablesManager.RANKING_POWER_LOCATION, array);
 		GlobalVariablesManager.getInstance().set(GlobalVariablesManager.RANKING_POWER_COOLDOWN, System.currentTimeMillis() + COOLDOWN);
 		createClone(player);
 		cloneTask();
 		final SystemMessage msg = new SystemMessage(SystemMessageId.IN_C1_SERVER_S2_NO_1_CHARACTER_USED_RANKING_POWER);
-		msg.addZoneName(location.getX(), location.getY(), location.getZ());
+		msg.addZoneName(x, y, z);
 		msg.addString(player.getName());
 		World.broadcastToAllOnlinePlayers(msg);
 	}
 	
+	/**
+	 * Creates a clone of the specified player as a decoy.<br>
+	 * This method spawns an invincible and untargetable {@code Decoy} at the player's current location.<br>
+	 * It also registers the spawn in the quest system.
+	 * @param player The {@code Player} object to be cloned.
+	 */
 	private void createClone(Player player)
 	{
 		final Location location = player.getLocation();
@@ -89,16 +110,22 @@ public class RankingPowerManager
 		Quest.addSpawn(null, LEADER_STATUE, location, false, COOLDOWN);
 	}
 	
+	/**
+	 * Initializes the background task for the decoy instance.<br>
+	 * This method schedules a recurring thread to handle nearby player effects.<br>
+	 * It also sets up a cooldown timer to reset the manager.
+	 */
 	private void cloneTask()
 	{
 		_decoyTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
 			World.forEachVisibleObjectInRange(_decoyInstance, Player.class, 300, nearby ->
 			{
-				final BuffInfo info = nearby.getEffectList().getBuffInfoBySkillId(LEADER_POWER.getSkillId());
+				final int leaderPowerSkillId = LEADER_POWER.getSkillId();
+				final BuffInfo info = nearby.getEffectList().getBuffInfoBySkillId(leaderPowerSkillId);
 				if ((info == null) || (info.getTime() < (LEADER_POWER.getSkill().getAbnormalTime() - 60)))
 				{
-					nearby.sendPacket(new MagicSkillUse(_decoyInstance, nearby, LEADER_POWER.getSkillId(), LEADER_POWER.getSkillLevel(), 0, 0));
+					nearby.sendPacket(new MagicSkillUse(_decoyInstance, nearby, leaderPowerSkillId, LEADER_POWER.getSkillLevel(), 0, 0));
 					LEADER_POWER.getSkill().applyEffects(_decoyInstance, nearby);
 				}
 			});
@@ -112,6 +139,11 @@ public class RankingPowerManager
 		ThreadPool.schedule(this::reset, COOLDOWN);
 	}
 	
+	/**
+	 * Resets the current state of the ranking power system.<br>
+	 * This method cancels any active tasks and removes existing decoy instances.<br>
+	 * It also clears specific global variables related to cooldowns and locations.
+	 */
 	public void reset()
 	{
 		if (_decoyTask != null)
@@ -129,6 +161,11 @@ public class RankingPowerManager
 		GlobalVariablesManager.getInstance().remove(GlobalVariablesManager.RANKING_POWER_LOCATION);
 	}
 	
+	/**
+	 * Provides the global instance of the {@code RankingPowerManager}.<br>
+	 * This method follows the singleton pattern.
+	 * @return The active {@code RankingPowerManager} instance.
+	 */
 	public static RankingPowerManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

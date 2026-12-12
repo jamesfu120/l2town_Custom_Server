@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package ai.areas.DenOfEvil;
 
@@ -21,18 +25,29 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionHolder;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Ragna Orc Seer AI.
+ * This class defines the artificial intelligence behavior for the {@code RagnaOrcSeer} NPC.<br>
+ * It handles the specific actions and logic for this entity within the {@code DenOfEvil} area.
  * @author Zealar, Mobius
  */
 public class RagnaOrcSeer extends Script
 {
 	private static final int RAGNA_ORC_SEER = 22697;
 	
+	/**
+	 * Private constructor for the {@code RagnaOrcSeer} class.<br>
+	 * It initializes the spawn ID for this NPC script.
+	 */
 	private RagnaOrcSeer()
 	{
 		addSpawnId(RAGNA_ORC_SEER);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes the minions for the spawned entity.<br>
+	 * It selects a random group of minions based on the NPC's parameters.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -42,6 +57,11 @@ public class RagnaOrcSeer extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code RagnaOrcSeer} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RagnaOrcSeer();

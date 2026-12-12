@@ -606,14 +606,22 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>49460</itemConsumeId> <!-- Fish Stew: Might -->
+		<itemConsumeId>
+			<value level="1">49460</value>
+			<value level="2">90438</value>
+			<value level="3">90439</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalAttack">
-				<amount>8</amount>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -635,14 +643,22 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>49461</itemConsumeId> <!-- Fish Stew: Shield -->
+		<itemConsumeId>
+			<value level="1">49461</value>
+			<value level="2">90440</value>
+			<value level="3">90441</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="PhysicalDefence">
-				<amount>8</amount>
+				<amount>
+					<value level="1">8</value>
+					<value level="2">12</value>
+					<value level="3">15</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -663,14 +679,20 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>49462</itemConsumeId> <!-- Fish Stew: Magic Barrier -->
+		<itemConsumeId>
+			<value level="1">49462</value>
+			<value level="2">90444</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="MagicalDefence">
-				<amount>23</amount>
+				<amount>
+					<value level="1">23</value>
+					<value level="2">30</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -692,14 +714,22 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>49463</itemConsumeId> <!-- Fish Stew: Vampiric Rage -->
+		<itemConsumeId>
+			<value level="1">49463</value>
+			<value level="2">90445</value>
+			<value level="3">90446</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="VampiricAttack">
-				<amount>6</amount>
+				<amount>
+					<value level="1">6</value>
+					<value level="2">7</value>
+					<value level="3">8</value>
+				</amount>
 				<chance>80</chance>
 			</effect>
 		</effects>
@@ -721,14 +751,22 @@
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
-		<itemConsumeId>49464</itemConsumeId> <!-- Fish Stew: Empower -->
+		<itemConsumeId>
+			<value level="1">49464</value>
+			<value level="2">90442</value>
+			<value level="3">90443</value>
+		</itemConsumeId>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<effects>
 			<effect name="MagicalAttack">
-				<amount>55</amount>
+				<amount>
+					<value level="1">55</value>
+					<value level="2">65</value>
+					<value level="3">75</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 		</effects>
@@ -867,13 +905,13 @@
 		<effects>
 			<effect name="RestorationRandom">
 				<items>
-					<item chance="100.0">
+					<item chance="40">
 						<item id="29575" count="1" /> <!-- Queen Ant's Ring - 30 days -->
 					</item>
-					<item chance="100.0">
+					<item chance="35">
 						<item id="29576" count="1" /> <!-- Orfen's Earring - 30 days -->
 					</item>
-					<item chance="100.0">
+					<item chance="25">
 						<item id="29577" count="1" /> <!-- Ring of Core - 30 days -->
 					</item>
 				</items>
@@ -1033,8 +1071,21 @@
 		<!-- Teleports character to the nearest village. Cooldown - 2 hours. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<hitTime>200</hitTime>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 		<reuseDelay>7200000</reuseDelay>
+		<conditions>
+			<condition name="OpCanEscape" />
+		</conditions>
+		<effects>
+			<effect name="Escape">
+				<escapeType>TOWN</escapeType>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39063" toLevel="1" name="Solid Scroll: Enchant Armor (D-grade)">
 		<icon>icon.giant_scrl_of_ench_am_d</icon>
@@ -1277,10 +1328,10 @@
 		<reuseDelay>3000</reuseDelay>
 		<effects>
 			<effect name="ExpModify">
-				<amount>30</amount>
+				<amount>10</amount>
 			</effect>
 			<effect name="SpModify">
-				<amount>30</amount>
+				<amount>10</amount>
 			</effect>
 		</effects>
 	</skill>
@@ -1499,6 +1550,15 @@
 	<skill id="39089" toLevel="1" name="Pirate Healing Potion">
 		<icon>icon.etc_bm_hero_red_potion</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<isMagic>2</isMagic> <!-- Static Skill -->
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="HpCpHeal">
+				<power>600</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="39090" toLevel="1" name="Agathion Teleport - Giran Castle">
 		<!-- Teleport to the Town of Giran. -->

@@ -22,8 +22,15 @@ package org.l2jmobius.log.handler;
 
 import java.io.IOException;
 
+/**
+ * Asynchronous file log handler for accounting events.
+ */
 public class AccountingLogHandler extends AsyncFileHandler
 {
+	/**
+	 * Initializes the handler for processing accounting logs.
+	 * @throws IOException if the log file cannot be accessed
+	 */
 	public AccountingLogHandler() throws IOException
 	{
 		super();

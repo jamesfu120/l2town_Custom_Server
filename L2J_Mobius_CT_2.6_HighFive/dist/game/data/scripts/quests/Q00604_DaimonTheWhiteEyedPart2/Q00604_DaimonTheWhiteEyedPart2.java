@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00604_DaimonTheWhiteEyedPart2;
 
@@ -20,6 +24,7 @@ import org.l2jmobius.gameserver.config.NpcConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
+import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
@@ -33,7 +38,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Daimon the White-Eyed - Part 2 (604)
- * @author Adry_85
+ * @author Mobius
  */
 public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 {
@@ -77,17 +82,6 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			if (isDaimonSpawned())
-			{
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), NpcStringId.CAN_LIGHT_EXIST_WITHOUT_DARKNESS));
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -99,6 +93,11 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 		{
 			case "31683-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL) || !hasQuestItems(player, UNFINISHED_SUMMON_CRYSTAL))
+				{
+					break;
+				}
+				
 				takeItems(player, UNFINISHED_SUMMON_CRYSTAL, 1);
 				qs.startQuest();
 				qs.setMemoState(11);
@@ -108,72 +107,87 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 			}
 			case "31683-07.html":
 			{
-				if (hasQuestItems(player, ESSENCE_OF_DAIMON))
+				if (!qs.isStarted() || !hasQuestItems(player, ESSENCE_OF_DAIMON))
 				{
-					final int reward;
-					final int random = getRandom(1000);
-					takeItems(player, ESSENCE_OF_DAIMON, 1);
-					if (random < 167)
-					{
-						reward = DYE_I2M2_C;
-					}
-					else if (random < 334)
-					{
-						reward = DYE_I2W2_C;
-					}
-					else if (random < 501)
-					{
-						reward = DYE_M2I2_C;
-					}
-					else if (random < 668)
-					{
-						reward = DYE_M2W2_C;
-					}
-					else if (random < 835)
-					{
-						reward = DYE_W2I2_C;
-					}
-					else
-					{
-						reward = DYE_W2M2_C;
-					}
-					
-					rewardItems(player, reward, 5);
-					qs.exitQuest(true, true);
-					htmltext = event;
+					htmltext = "31683-08.html";
+					break;
+				}
+				
+				final int reward;
+				final int random = getRandom(1000);
+				takeItems(player, ESSENCE_OF_DAIMON, -1);
+				if (random < 167)
+				{
+					reward = DYE_I2M2_C;
+				}
+				else if (random < 334)
+				{
+					reward = DYE_I2W2_C;
+				}
+				else if (random < 501)
+				{
+					reward = DYE_M2I2_C;
+				}
+				else if (random < 668)
+				{
+					reward = DYE_M2W2_C;
+				}
+				else if (random < 835)
+				{
+					reward = DYE_W2I2_C;
 				}
 				else
 				{
-					htmltext = "31683-08.html";
+					reward = DYE_W2M2_C;
 				}
+				
+				rewardItems(player, reward, 5);
+				qs.exitQuest(true, true);
+				htmltext = event;
 				break;
 			}
 			case "31541-02.html":
 			{
-				if (hasQuestItems(player, SUMMON_CRYSTAL))
+				if (!qs.isMemoState(11))
 				{
-					if (!isDaimonSpawned())
-					{
-						takeItems(player, SUMMON_CRYSTAL, 1);
-						htmltext = event;
-						addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
-						qs.setMemoState(21);
-						qs.setCond(2, true);
-					}
-					else
-					{
-						htmltext = "31541-03.html";
-					}
+					break;
 				}
-				else
+				
+				if (!hasQuestItems(player, SUMMON_CRYSTAL))
 				{
 					htmltext = "31541-04.html";
+					break;
 				}
+				
+				if (isDaimonSpawned())
+				{
+					htmltext = "31541-03.html";
+					break;
+				}
+				
+				takeItems(player, SUMMON_CRYSTAL, -1);
+				addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
+				qs.setMemoState(21);
+				qs.setCond(2, true);
+				htmltext = event;
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN".equals(event))
+		{
+			if (isDaimonSpawned())
+			{
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), NpcStringId.CAN_LIGHT_EXIST_WITHOUT_DARKNESS));
+				npc.deleteMe();
+			}
+		}
 	}
 	
 	@Override
@@ -232,22 +246,15 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 				}
 				else if (qs.isMemoState(21))
 				{
-					if (!isDaimonSpawned())
+					// The crystal was already spent, so retail re-summons free of charge.
+					if (isDaimonSpawned())
 					{
-						if (hasQuestItems(player, SUMMON_CRYSTAL))
-						{
-							takeItems(player, SUMMON_CRYSTAL, 1);
-							addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
-							htmltext = "31541-02.html";
-						}
-						else
-						{
-							htmltext = "31541-04.html";
-						}
+						htmltext = "31541-03.html";
 					}
 					else
 					{
-						htmltext = "31541-03.html";
+						addSpawn(DAIMON_THE_WHITE_EYED, DAIMON_THE_WHITE_EYED_LOC);
+						htmltext = "31541-02.html";
 					}
 				}
 				else if (qs.getMemoState() >= 22)
@@ -263,7 +270,7 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	@Override
 	public void onSpawn(Npc npc)
 	{
-		startQuestTimer("DESPAWN", 1200000, npc, null);
+		startScriptTimer("DESPAWN", 1200000, npc);
 		npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getTemplate().getDisplayId(), NpcStringId.WHO_IS_CALLING_ME));
 	}
 	
@@ -272,24 +279,23 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	{
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 		
-		final int respawnMinDelay = (int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
-		final int respawnMaxDelay = (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
-		final int respawnDelay = getRandom(respawnMinDelay, respawnMaxDelay);
-		GlobalVariablesManager.getInstance().set(DAIMON_THE_WHITE_EYED_RESPAWN_TIME, System.currentTimeMillis() + respawnDelay);
+		GlobalVariablesManager.getInstance().set(DAIMON_THE_WHITE_EYED_RESPAWN_TIME, System.currentTimeMillis() + getRandom((int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER), (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER)));
 	}
 	
 	@Override
 	public void actionForEachPlayer(Player player, Npc npc, boolean isSummon)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && (qs.getMemoState() >= 11) && (qs.getMemoState() <= 21) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		if (qs == null)
 		{
-			// if (hasQuestItems(player, ESSENCE_OF_DAIMON))
-			// {
+			return;
+		}
+		
+		final int memoState = qs.getMemoState();
+		if ((memoState >= 11) && (memoState <= 21) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		{
 			qs.setCond(3, true);
 			qs.setMemoState(22);
-			// }
-			
 			giveItems(player, ESSENCE_OF_DAIMON, 1);
 			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
@@ -297,11 +303,19 @@ public class Q00604_DaimonTheWhiteEyedPart2 extends Quest
 	
 	private static boolean isDaimonSpawned()
 	{
-		if (System.currentTimeMillis() > GlobalVariablesManager.getInstance().getLong(DAIMON_THE_WHITE_EYED_RESPAWN_TIME, 0))
+		if (System.currentTimeMillis() <= GlobalVariablesManager.getInstance().getLong(DAIMON_THE_WHITE_EYED_RESPAWN_TIME, 0))
 		{
-			return World.getVisibleObjects().stream().anyMatch(object -> object.getId() == DAIMON_THE_WHITE_EYED);
+			return true;
 		}
 		
-		return true;
+		for (WorldObject object : World.getVisibleObjects())
+		{
+			if (object.getId() == DAIMON_THE_WHITE_EYED)
+			{
+				return true;
+			}
+		}
+		
+		return false;
 	}
 }

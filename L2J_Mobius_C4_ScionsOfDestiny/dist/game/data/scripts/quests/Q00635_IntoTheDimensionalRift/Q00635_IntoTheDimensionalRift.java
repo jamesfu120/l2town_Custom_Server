@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
+ * Into the Dimensional Rift (635)<br>
+ * NOTE: Dummy Quest shown in players' questlist when inside the rift
  * @author Mobius
  * @note Based on python script
  */
@@ -106,7 +108,7 @@ public class Q00635_IntoTheDimensionalRift extends Quest
 				qs.exitQuest(true);
 			}
 		}
-		else if (event.equals("6.htm"))
+		else if (event.equals("6.htm") && qs.isStarted())
 		{
 			qs.exitQuest(true);
 		}

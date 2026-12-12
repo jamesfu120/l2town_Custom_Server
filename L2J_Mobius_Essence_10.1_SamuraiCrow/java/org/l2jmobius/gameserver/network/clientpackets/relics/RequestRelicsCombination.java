@@ -24,8 +24,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map.Entry;
 import java.util.Map;
+import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.config.RelicSystemConfig;
 import org.l2jmobius.gameserver.data.holders.RelicCompoundFeeHolder;
@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.data.xml.RelicData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RelicGrade;
 import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerRelicData;
+import org.l2jmobius.gameserver.entity.actor.holders.player.RelicList;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -46,6 +47,8 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 
 /**
+ * Handles the client request to combine multiple relics into a new one.<br>
+ * This packet processes the combination logic and sends the resulting {@code ExRelicsCombination} response.
  * @author CostyKiller, Brado
  */
 public class RequestRelicsCombination extends ClientPacket
@@ -74,7 +77,14 @@ public class RequestRelicsCombination extends ClientPacket
 			return;
 		}
 		
-		final Collection<PlayerRelicData> storedRelics = player.getRelics();
+		// Validate client-supplied grade and relic count to prevent index/overflow abuse.
+		if ((_relicsUsedGrade < 0) || (_relicsUsedGrade >= RelicGrade.values().length) || (_relicsUsedCount < 4) || ((_relicsUsedCount % 4) != 0) || (_ingredientIds.size() != _relicsUsedCount))
+		{
+			return;
+		}
+		
+		final RelicList relicList = player.getRelicList();
+		final Collection<PlayerRelicData> storedRelics = relicList.getRelics();
 		final List<Integer> unconfirmedRelics = new ArrayList<>();
 		final int compoundAttempts = _relicsUsedCount / 4;
 		for (PlayerRelicData relic : storedRelics)
@@ -92,12 +102,17 @@ public class RequestRelicsCombination extends ClientPacket
 		}
 		
 		// Each ingredient must be an owned confirmed relic of the used grade, missing ones were skipped after the fee was taken.
-		if ((_relicsUsedGrade < 0) || (_relicsUsedGrade >= RelicGrade.values().length) || (_relicsUsedCount < 4) || ((_relicsUsedCount % 4) != 0) || (_ingredientIds.size() != _relicsUsedCount) || !hasIngredients(storedRelics, _ingredientIds, RelicGrade.values()[_relicsUsedGrade]))
+		if (!hasIngredients(storedRelics, _ingredientIds, RelicGrade.values()[_relicsUsedGrade]))
 		{
 			return;
 		}
 		
 		final RelicCompoundFeeHolder feeHolder = RelicData.getInstance().getCompoundFeeHolderByGrade(RelicGrade.values()[_relicsUsedGrade]);
+		if (feeHolder == null)
+		{
+			return;
+		}
+		
 		if (!player.destroyItemByItemId(ItemProcessType.FEE, feeHolder.getId(), feeHolder.getCount() * compoundAttempts, player, true))
 		{
 			player.sendPacket(SystemMessageId.AUTO_COMPOUNDING_IS_CANCELLED_NOT_ENOUGH_MONEY);
@@ -171,7 +186,7 @@ public class RequestRelicsCombination extends ClientPacket
 				
 				if (existingRelic.getRelicIndex() == 0)
 				{
-					if (!player.isRelicRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
+					if (!relicList.isRegistered(existingRelic.getRelicId(), existingRelic.getRelicLevel()))
 					{
 						player.sendPacket(new ExRelicsCollectionUpdate(player, existingRelic.getRelicId(), existingRelic.getRelicLevel())); // Update collection list.
 					}
@@ -183,7 +198,7 @@ public class RequestRelicsCombination extends ClientPacket
 				storedRelics.add(newRelic);
 				if (newRelic.getRelicIndex() == 0)
 				{
-					if (!player.isRelicRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
+					if (!relicList.isRegistered(newRelic.getRelicId(), newRelic.getRelicLevel()))
 					{
 						player.sendPacket(new ExRelicsCollectionUpdate(player, newRelic.getRelicId(), newRelic.getRelicLevel())); // Update collection list.
 					}
@@ -199,14 +214,14 @@ public class RequestRelicsCombination extends ClientPacket
 		}
 		
 		player.sendMessage("You obtained through compounding: " + compoundAttempts + " relics.");
-		player.sendMessage("Relics compound summary: " + successCompoundIds.size() + " succeded and " + failCompoundIds.size() + " failed.");
+		player.sendMessage("Relics compound summary: " + successCount + " succeded and " + failCount + " failed.");
 		player.sendPacket(new ExRelicsCombination(player, successCompoundIds, failCompoundIds));
 		player.sendPacket(new ExRelicsList(player)); // Update confirmed relic list relics count.
 		player.sendPacket(new ExRelicsExchangeList(player));
 		player.sendPacket(new ExRelicsPointInfo(player));
-		player.storeRelics();
+		relicList.store();
 	}
-
+	
 	/**
 	 * Checks that every listed id is a confirmed relic (index below 300) owned at least as many times as it is listed, and of the given grade unless it is null.
 	 * @param storedRelics the player's relics

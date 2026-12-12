@@ -31,6 +31,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Delicious Top Choice Meat (631)
+ */
 public class Q00631_DeliciousTopChoiceMeat extends Quest
 {
 	// NPC
@@ -72,30 +75,14 @@ public class Q00631_DeliciousTopChoiceMeat extends Quest
 	// Rewards
 	private static final int[][] REWARDS =
 	{
-		{
-			4039,
-			15
-		},
-		{
-			4043,
-			15
-		},
-		{
-			4044,
-			15
-		},
-		{
-			4040,
-			10
-		},
-		{
-			4042,
-			10
-		},
-		{
-			4041,
-			5
-		}
+		// @formatter:off
+		{ 4039, 15 },
+		{ 4043, 15 },
+		{ 4044, 15 },
+		{ 4040, 10 },
+		{ 4042, 10 },
+		{ 4041, 5 }
+		// @formatter:on
 	};
 	
 	public Q00631_DeliciousTopChoiceMeat()

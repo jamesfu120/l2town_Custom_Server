@@ -21,12 +21,19 @@ import org.l2jmobius.loginserver.enums.AccountKickedReason;
 import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
+ * This packet is sent to the client when an account has been kicked from the login server.<br>
+ * It contains the specific {@code AccountKickedReason} for the disconnection.
  * @author KenM
  */
 public class AccountKicked extends LoginServerPacket
 {
 	private final AccountKickedReason _reason;
 	
+	/**
+	 * Creates a new {@code AccountKicked} packet.<br>
+	 * This packet informs the user why they were disconnected.
+	 * @param reason The specific {@code AccountKickedReason} for the kick.
+	 */
 	public AccountKicked(AccountKickedReason reason)
 	{
 		_reason = reason;

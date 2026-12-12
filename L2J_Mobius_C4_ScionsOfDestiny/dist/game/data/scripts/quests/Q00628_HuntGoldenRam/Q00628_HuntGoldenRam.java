@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Hunt of the Golden Ram Mercenary Force (628)
+ */
 public class Q00628_HuntGoldenRam extends Quest
 {
 	// NPCs
@@ -80,6 +83,11 @@ public class Q00628_HuntGoldenRam extends Quest
 		{
 			case "31554-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 66))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -96,6 +104,11 @@ public class Q00628_HuntGoldenRam extends Quest
 			}
 			case "31554-07.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
@@ -140,7 +153,7 @@ public class Q00628_HuntGoldenRam extends Quest
 						playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
 						takeItems(player, SPLINTER_STAKATO_CHITIN, -1);
 						takeItems(player, NEEDLE_STAKATO_CHITIN, -1);
-						takeItems(player, GOLDEN_RAM_BADGE_RECRUIT, 1);
+						takeItems(player, GOLDEN_RAM_BADGE_RECRUIT, -1);
 						giveItems(player, GOLDEN_RAM_BADGE_SOLDIER, 1);
 					}
 					else if (!hasQuestItems(player, SPLINTER_STAKATO_CHITIN) && !hasQuestItems(player, NEEDLE_STAKATO_CHITIN))

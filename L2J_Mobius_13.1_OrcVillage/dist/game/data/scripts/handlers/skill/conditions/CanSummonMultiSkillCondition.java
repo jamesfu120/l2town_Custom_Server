@@ -25,17 +25,33 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a player is allowed to use a skill that summons multiple entities.<br>
+ * This condition ensures the requirements for multi-summoning skills are met.
  * @author Sdw
  */
 public class CanSummonMultiSkillCondition implements ISkillCondition
 {
 	private final int _summonPoints;
 	
+	/**
+	 * Creates a new condition to check for multi-skill summoning.<br>
+	 * It initializes the required points from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CanSummonMultiSkillCondition(StatSet params)
 	{
 		_summonPoints = params.getInt("summonPoints");
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method validates various conditions like summon points and player state.<br>
+	 * It returns {@code false} if any requirements are not met.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
@@ -56,7 +72,7 @@ public class CanSummonMultiSkillCondition implements ISkillCondition
 		{
 			canSummon = false;
 		}
-		else if (player.isFlyingMounted() || player.isMounted() || player.inObserverMode() || player.isTeleporting())
+		else if (player.isFlyingMounted() || player.isMounted() || player.getObserverMode().isActive() || player.isTeleporting())
 		{
 			canSummon = false;
 		}

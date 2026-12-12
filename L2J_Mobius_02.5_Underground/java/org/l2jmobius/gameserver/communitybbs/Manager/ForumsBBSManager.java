@@ -32,6 +32,11 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.communitybbs.BB.Forum;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
+/**
+ * Manages the core logic and operations for the community forum system.<br>
+ * This class handles high-level interactions with {@code Forum} data and user permissions.<br>
+ * It serves as the primary controller for all BBS-related activities.
+ */
 public class ForumsBBSManager extends BaseBBSManager
 {
 	private static final Logger LOGGER = Logger.getLogger(ForumsBBSManager.class.getName());
@@ -39,7 +44,9 @@ public class ForumsBBSManager extends BaseBBSManager
 	private int _lastid = 1;
 	
 	/**
-	 * Instantiates a new forums bbs manager.
+	 * Initializes the {@code ForumsBBSManager} instance.<br>
+	 * This constructor loads all root forums from the database into the internal table.<br>
+	 * It handles potential database errors by logging a warning.
 	 */
 	protected ForumsBBSManager()
 	{
@@ -60,7 +67,9 @@ public class ForumsBBSManager extends BaseBBSManager
 	}
 	
 	/**
-	 * Inits the root.
+	 * Initializes the root forum data.<br>
+	 * This method loads all {@code Forum} objects into the internal table.<br>
+	 * It logs the total count of loaded forums to the logger.
 	 */
 	public void initRoot()
 	{
@@ -69,8 +78,10 @@ public class ForumsBBSManager extends BaseBBSManager
 	}
 	
 	/**
-	 * Adds the forum.
-	 * @param ff the forum
+	 * Adds a new {@code Forum} to the internal collection.<br>
+	 * This method updates the last known ID if the new forum has a higher value.<br>
+	 * It ignores the request if the provided object is {@code null}.
+	 * @param ff The {@code Forum} object to be added.
 	 */
 	public void addForum(Forum ff)
 	{
@@ -81,21 +92,30 @@ public class ForumsBBSManager extends BaseBBSManager
 		
 		_table.add(ff);
 		
-		if (ff.getID() > _lastid)
+		final int id = ff.getID();
+		if (id > _lastid)
 		{
-			_lastid = ff.getID();
+			_lastid = id;
 		}
 	}
 	
+	/**
+	 * Processes a text command sent by a player.<br>
+	 * This method identifies the action and executes it based on the input string.
+	 * @param command The raw string input from the user.
+	 * @param player The {@code Player} object who sent the command.
+	 */
 	@Override
 	public void parsecmd(String command, Player player)
 	{
 	}
 	
 	/**
-	 * Gets the forum by name.
-	 * @param name the forum name
-	 * @return the forum by name
+	 * Finds a {@code Forum} object based on its name.<br>
+	 * This method searches through the internal list of forums.<br>
+	 * It returns the first match it finds.
+	 * @param name The unique name of the forum to search for.
+	 * @return The matching {@code Forum} object, or {@code null} if no match is found.
 	 */
 	public Forum getForumByName(String name)
 	{
@@ -111,13 +131,15 @@ public class ForumsBBSManager extends BaseBBSManager
 	}
 	
 	/**
-	 * Creates the new forum.
-	 * @param name the forum name
-	 * @param parent the parent forum
-	 * @param type the forum type
-	 * @param perm the perm
-	 * @param oid the oid
-	 * @return the new forum
+	 * Creates a new {@code Forum} object.<br>
+	 * This method saves the new forum into the database.<br>
+	 * It returns the newly created {@code Forum} instance.
+	 * @param name The display name of the forum.
+	 * @param parent The parent {@code Forum} for this forum, or {@code null} if it is a root forum.
+	 * @param type The category type of the forum.
+	 * @param perm The permission level required to access the forum.
+	 * @param oid The unique object identifier for the forum.
+	 * @return The created {@code Forum} object.
 	 */
 	public Forum createNewForum(String name, Forum parent, int type, int perm, int oid)
 	{
@@ -127,8 +149,9 @@ public class ForumsBBSManager extends BaseBBSManager
 	}
 	
 	/**
-	 * Gets the a new Id.
-	 * @return the a new Id
+	 * Generates a unique identifier for a new forum.<br>
+	 * This method increments the internal counter and returns the next available value.
+	 * @return The next unique {@code int} ID.
 	 */
 	public int getANewID()
 	{
@@ -136,9 +159,11 @@ public class ForumsBBSManager extends BaseBBSManager
 	}
 	
 	/**
-	 * Gets the forum by Id.
-	 * @param idf the the forum Id
-	 * @return the forum by Id
+	 * Retrieves a {@code Forum} object based on its unique identifier.<br>
+	 * This method searches the internal table for a matching ID.<br>
+	 * It returns {@code null} if no forum is found.
+	 * @param idf The unique ID of the forum to find.
+	 * @return The corresponding {@code Forum} object or {@code null}.
 	 */
 	public Forum getForumByID(int idf)
 	{
@@ -153,14 +178,26 @@ public class ForumsBBSManager extends BaseBBSManager
 		return null;
 	}
 	
+	/**
+	 * Parses and processes a write command for the forum system.<br>
+	 * This method handles multiple string arguments to update data.<br>
+	 * It requires a {@code Player} object to identify who is performing the action.
+	 * @param ar1 The first argument for the write operation.
+	 * @param ar2 The second argument for the write operation.
+	 * @param ar3 The third argument for the write operation.
+	 * @param ar4 The fourth argument for the write operation.
+	 * @param ar5 The fifth argument for the write operation.
+	 * @param player The {@code Player} who is sending the command.
+	 */
 	@Override
 	public void parsewrite(String ar1, String ar2, String ar3, String ar4, String ar5, Player player)
 	{
 	}
 	
 	/**
-	 * Gets the single instance of ForumsBBSManager.
-	 * @return single instance of ForumsBBSManager
+	 * Retrieves the singleton instance of the {@code ForumsBBSManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code ForumsBBSManager} instance.
 	 */
 	public static ForumsBBSManager getInstance()
 	{

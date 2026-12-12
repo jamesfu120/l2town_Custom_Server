@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of experience points gained from pets.<br>
+ * It allows for adjusting how much {@code Stat} is modified when a pet effect is active.
  * @author Mobius
  */
 public class ExpModifyPet extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code ExpModifyPet} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies changes to the {@code Stat.BONUS_EXP_PET} stat.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public ExpModifyPet(StatSet params)
 	{
 		super(params, Stat.BONUS_EXP_PET);

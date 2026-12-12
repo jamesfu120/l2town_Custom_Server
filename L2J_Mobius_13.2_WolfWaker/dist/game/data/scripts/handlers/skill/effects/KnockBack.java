@@ -48,7 +48,9 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Check if this effect is not counted as being stunned.
+ * Handles the knockback mechanic for skills.<br>
+ * This class ensures that the effect is not counted as a stun.<br>
+ * It manages the physical displacement of an entity when hit.
  * @author UnAfraid, Mobius, Atronic
  */
 public class KnockBack extends AbstractEffect
@@ -104,6 +106,11 @@ public class KnockBack extends AbstractEffect
 		KNOCKBACK_SKILLS.put(PlayerClass.WARG_4, 12000); // Heavy Hit
 	}
 	
+	/**
+	 * Creates a new {@code KnockBack} effect using the provided statistics.<br>
+	 * This constructor initializes values like distance, speed, and chance from the {@code StatSet}.
+	 * @param params The {@code StatSet} containing all configuration values for this effect.
+	 */
 	public KnockBack(StatSet params)
 	{
 		_distance = params.getInt("distance", 50);
@@ -115,30 +122,67 @@ public class KnockBack extends AbstractEffect
 		_type = params.getEnum("type", FlyType.class, _knockDown ? FlyType.PUSH_DOWN_HORIZONTAL : FlyType.PUSH_HORIZONTAL);
 	}
 	
+	/**
+	 * Determines if the effect should be applied successfully.<br>
+	 * It checks if the {@code _knockDown} flag is true.<br>
+	 * Otherwise, it calculates the success based on a probability formula.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return _knockDown || Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * Returns {@code true} if the effect does not cause a knock down.<br>
+	 * Returns {@code false} otherwise.
+	 * @return {@code true} if the effect is instant, {@code false} otherwise.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return !_knockDown;
 	}
 	
+	/**
+	 * Retrieves the current effect flags for this action.<br>
+	 * It checks if the {@code _knockDown} state is active.<br>
+	 * If true, it returns the mask for {@code EffectFlag.BLOCK_ACTIONS}.<br>
+	 * Otherwise, it returns the flags from the parent class.
+	 * @return The bitmask of active effect flags as a {@code long}.
+	 */
 	@Override
 	public long getEffectFlags()
 	{
 		return _knockDown ? EffectFlag.BLOCK_ACTIONS.getMask() : super.getEffectFlags();
 	}
 	
+	/**
+	 * Retrieves the type of effect for this action.<br>
+	 * It checks if the {@code _knockDown} flag is active.<br>
+	 * If true, it returns {@code EffectType.BLOCK_ACTIONS}.<br>
+	 * Otherwise, it returns the base effect type from the parent class.
+	 * @return The current {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return _knockDown ? EffectType.BLOCK_ACTIONS : super.getEffectType();
 	}
 	
+	/**
+	 * Applies an instant effect to a target creature.<br>
+	 * This method triggers the knock-back logic if the target is not knocked down.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -148,13 +192,29 @@ public class KnockBack extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect can be applied to the target.<br>
+	 * Raid bosses are immune, checked here so that the effect flag is not applied to them either.
+	 * @param effector The {@code Creature} casting the skill.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect can start, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canStart(Creature effector, Creature effected, Skill skill)
 	{
-		// Raids are immune, checked here so that the effect flag is not applied to them either.
 		return (effected != null) && !effected.isRaid();
 	}
 	
+	/**
+	 * Applies a continuous instant effect to the target.<br>
+	 * This method paralyzes the {@code effected} creature.<br>
+	 * It also triggers a knockback if the effect is configured for it.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item associated with the skill execution.
+	 */
 	@Override
 	public void continuousInstant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -172,6 +232,15 @@ public class KnockBack extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when a knockback effect ends.<br>
+	 * It removes the active status from the {@code effected} creature.<br>
+	 * It updates the visual effects for the target.<br>
+	 * If the target is not a player, it notifies the AI to think again.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
@@ -184,6 +253,14 @@ public class KnockBack extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Applies a physical knockback effect to a target creature.<br>
+	 * This method calculates the new position based on the distance and angle from the effector.<br>
+	 * It validates that the target is alive and not protected by specific status effects.<br>
+	 * The target is moved to the new location and notified via network packets.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the knockback effect.
+	 */
 	private void knockBack(Creature effector, Creature effected)
 	{
 		if ((effector == null) || (effected == null))
@@ -213,7 +290,7 @@ public class KnockBack extends AbstractEffect
 			final int x = (int) (effected.getX() + (_distance * Math.cos(radians)));
 			final int y = (int) (effected.getY() + (_distance * Math.sin(radians)));
 			final int z = effected.getZ();
-			final Location loc = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), effected.getZ(), x, y, z, effected.getInstanceWorld());
+			final Location loc = GeoEngine.getInstance().getValidLocation(effected.getX(), effected.getY(), z, x, y, z, effected.getInstanceWorld());
 			
 			effected.getAI().setIntentionIdle();
 			effected.broadcastPacket(new FlyToLocation(effected, loc, _type, _speed, _delay, _animationSpeed));

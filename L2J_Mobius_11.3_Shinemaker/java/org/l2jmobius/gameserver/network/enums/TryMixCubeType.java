@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.enums;
 
 /**
+ * Defines the different types of {@code TryMixCube} items available in the game.<br>
+ * This enumeration is used to identify specific cube variations for network and logic processing.
  * @author UnAfraid
  */
 public enum TryMixCubeType

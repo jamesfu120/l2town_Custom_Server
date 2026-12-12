@@ -22,9 +22,7 @@ package instances.LeonasDungeon;
 
 import java.util.Collection;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
@@ -47,8 +45,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the logic for the {@code LeonasDungeon} instance.<br>
+ * It manages the progression and events specific to this dungeon script.
  * @author Serenitty, Mobius
  */
 public class LeonasDungeon extends InstanceScript
@@ -81,6 +82,10 @@ public class LeonasDungeon extends InstanceScript
 	private static final int EVENT_TRIGGER_LEONAS_AREA = 18108866;
 	private static final int TEMPLATE_ID = 236;
 	
+	/**
+	 * Private constructor for the {@code LeonasDungeon} class.<br>
+	 * It initializes the script with required IDs and event triggers.
+	 */
 	private LeonasDungeon()
 	{
 		super(TEMPLATE_ID);
@@ -93,6 +98,15 @@ public class LeonasDungeon extends InstanceScript
 		addInstanceDestroyId(TEMPLATE_ID);
 	}
 	
+	/**
+	 * Handles various events for the Leona Dungeon instance.<br>
+	 * It processes logic for entering, exiting, and setting difficulty levels.<br>
+	 * It also manages item rewards, buffs, and transformations for players.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} triggering the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A string representing the HTML message to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -164,7 +178,8 @@ public class LeonasDungeon extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (instance != null)
 				{
-					if ((player.getInventory().getItemByItemId(57) != null) && (player.getInventory().getItemByItemId(57).getCount() >= 50000))
+					final Item item = player.getInventory().getItemByItemId(57);
+					if ((item != null) && (item.getCount() >= 50000))
 					{
 						if (player.destroyItemByItemId(ItemProcessType.FEE, 57, 50000, player, true))
 						{
@@ -197,7 +212,7 @@ public class LeonasDungeon extends InstanceScript
 				final Instance instance = player.getInstanceWorld();
 				if (instance != null)
 				{
-					if (player.getInventory().isItemEquipped(LEONA_WEAPON_SPEAR) || (player.getInventory().isItemEquipped(LEONA_WEAPON_GUN)))
+					if (player.getInventory().isItemEquipped(LEONA_WEAPON_SPEAR) || player.getInventory().isItemEquipped(LEONA_WEAPON_GUN))
 					{
 						player.doCast(TRANSFORM_SKILL.getSkill());
 					}
@@ -294,6 +309,27 @@ public class LeonasDungeon extends InstanceScript
 	}
 	
 	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.startsWith("RANKING_POINTS_"))
+		{
+			final Instance instance = params.getObject("instance", Instance.class);
+			final Collection<Player> members = instance.getPlayers();
+			for (Player member : members)
+			{
+				LeonasDungeonManager.getInstance().addPointsForPlayer(member, 60);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the dialogue returned when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * It checks if the instance is locked or if it has already started.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the HTML file path for the dialogue.
+	 */
+	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
@@ -312,6 +348,14 @@ public class LeonasDungeon extends InstanceScript
 		return instanceStarted ? "34357-02.htm" : "34357-01.htm";
 	}
 	
+	/**
+	 * Initializes the Leonas Dungeon event for a specific player.<br>
+	 * Sets the instance state to active and broadcasts the UI update.<br>
+	 * Triggers the area event and applies visual effects if applicable.<br>
+	 * Starts a recurring task to award points to all players in the instance.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	private void startEvent(Npc npc, Player player)
 	{
 		final Instance instance = player.getInstanceWorld();
@@ -323,18 +367,17 @@ public class LeonasDungeon extends InstanceScript
 			npc.setDisplayEffect(2);
 		}
 		
-		final ScheduledFuture<?> scheduledTask = ThreadPool.scheduleAtFixedRate(() ->
-		{
-			final Collection<Player> members = instance.getPlayers();
-			for (Player member : members)
-			{
-				LeonasDungeonManager.getInstance().addPointsForPlayer(member, 60);
-			}
-		}, 60000, 60000);
-		
-		instance.setParameter("RankingPointTask", scheduledTask);
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("RANKING_POINTS_" + instance.getId(), params, 60000, 60000, null, player);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It applies a buff to players and a debuff to non-player creatures.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} entered by the creature.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -349,6 +392,13 @@ public class LeonasDungeon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It checks if the instance is currently running.<br>
+	 * If it is running, it sends a time remaining packet to the player.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} that was entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -359,6 +409,13 @@ public class LeonasDungeon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It closes the UI and removes any active effects from the player.<br>
+	 * If the player is holding specific weapons, they are automatically unequipped.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
@@ -389,18 +446,22 @@ public class LeonasDungeon extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Instance} is destroyed.<br>
+	 * It cancels any active ranking point tasks associated with the instance.
+	 * @param instance The {@code Instance} being destroyed.
+	 */
 	@Override
 	public void onInstanceDestroy(Instance instance)
 	{
-		final ScheduledFuture<?> task = instance.getParameters().getObject("RankingPointTask", ScheduledFuture.class);
-		if ((task != null) && !task.isDone())
-		{
-			task.cancel(true);
-		}
-		
-		instance.setParameter("RankingPointTask", null);
+		cancelScriptTimers("RANKING_POINTS_" + instance.getId());
 	}
 	
+	/**
+	 * This is the entry point for the {@code LeonasDungeon} class.<br>
+	 * It initializes a new instance of the dungeon manager.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LeonasDungeon();

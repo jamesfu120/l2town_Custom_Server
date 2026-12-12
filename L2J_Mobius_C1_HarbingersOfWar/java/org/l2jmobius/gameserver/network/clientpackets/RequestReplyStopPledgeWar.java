@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * @version $Revision: 1.4.2.1.2.3 $ $Date: 2005/03/27 15:29:30 $
+ * Handles the client request to stop a pledge war.<br>
+ * This packet processes the transition of players out of the active war state.
  */
 public class RequestReplyStopPledgeWar extends ClientPacket
 {
@@ -56,6 +57,16 @@ public class RequestReplyStopPledgeWar extends ClientPacket
 		if (_answer == 1)
 		{
 			ClanTable.getInstance().deleteClanWars(requestor.getClanId(), player.getClanId());
+			requestor.sendPacket(SystemMessageId.THE_CEASE_WAR_REQUEST_HAS_BEEN_ACCEPTED);
+			for (Player member : requestor.getClan().getOnlineMembers(0))
+			{
+				member.broadcastUserInfo();
+			}
+			
+			for (Player member : player.getClan().getOnlineMembers(0))
+			{
+				member.broadcastUserInfo();
+			}
 		}
 		else
 		{

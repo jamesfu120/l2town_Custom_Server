@@ -24,6 +24,7 @@ import java.util.Set;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.enums.EvolveLevel;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.actor.instance.Servitor;
@@ -34,7 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * 12 - wolf, 13 - buffalo, 14 - tiger, 15-kukkabara, 17 - hawk, 16 - dragon
+ * This packet provides information about a summoned pet to the client.<br>
+ * It contains details such as the creature type and its current state.
  */
 public class PetSummonInfo extends ServerPacket
 {
@@ -53,6 +55,12 @@ public class PetSummonInfo extends ServerPacket
 	private int _curFed;
 	private int _statusMask = 0;
 	
+	/**
+	 * Creates a new {@code PetSummonInfo} object with the specified summon and value.<br>
+	 * This constructor initializes movement speeds, feeding status, and various state flags.
+	 * @param summon The {@code Summon} entity to be processed.
+	 * @param value The integer value associated with this summon.
+	 */
 	public PetSummonInfo(Summon summon, int value)
 	{
 		_summon = summon;
@@ -61,8 +69,9 @@ public class PetSummonInfo extends ServerPacket
 		_walkSpd = (int) Math.round(summon.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(summon.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(summon.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = summon.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = summon.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = summon.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 		_value = value;
 		if (summon.isPet())
 		{
@@ -115,8 +124,10 @@ public class PetSummonInfo extends ServerPacket
 		buffer.writeInt(_summon.getY());
 		buffer.writeInt(_summon.getZ());
 		buffer.writeInt(_summon.getHeading());
-		buffer.writeInt(_summon.getStat().getMAtkSpd());
-		buffer.writeInt(_summon.getStat().getPAtkSpd());
+		final int mAtkSpd = _summon.getStat().getMAtkSpd();
+		buffer.writeInt(mAtkSpd);
+		final int pAtkSpd = _summon.getStat().getPAtkSpd();
+		buffer.writeInt(pAtkSpd);
 		buffer.writeShort(_runSpd);
 		buffer.writeShort(_walkSpd);
 		buffer.writeShort(_swimRunSpd);
@@ -134,13 +145,19 @@ public class PetSummonInfo extends ServerPacket
 		buffer.writeInt(0); // left hand weapon
 		buffer.writeByte(_summon.isDead() ? 0 : _summon.isShowSummonAnimation() ? 2 : _value);
 		buffer.writeInt(-1); // High Five NPCString ID
+		
 		if (_summon.isPet())
 		{
-			buffer.writeString(_summon.getName()); // Pet name.
+			final String petName = _summon.getName() != null ? _summon.getName() : "";
+			buffer.writeString(petName); // Pet name.
 		}
-		else
+		else if (_summon.isServitor())
 		{
-			buffer.writeString(_summon.getTemplate().isUsingServerSideName() ? _summon.getName() : ""); // Summon name.
+			final Player owner = _summon.getOwner();
+			final Pet ownerPet = (owner != null) ? owner.getPet() : null;
+			final boolean matchPetNameState = (ownerPet != null) && (ownerPet.getName() != null);
+			final String servitorName = matchPetNameState ? _summon.getName() : ownerPet == null ? _summon.getName() : "";
+			buffer.writeString(servitorName); // Summon name.
 		}
 		
 		buffer.writeInt(-1); // High Five NPCString ID
@@ -153,10 +170,12 @@ public class PetSummonInfo extends ServerPacket
 		buffer.writeInt(_summon.getMaxHp()); // max hp
 		buffer.writeInt((int) _summon.getCurrentMp()); // current mp
 		buffer.writeInt(_summon.getMaxMp()); // max mp
-		buffer.writeLong(_summon.getStat().getSp()); // sp
+		final long sp = _summon.getStat().getSp();
+		buffer.writeLong(sp); // sp
 		buffer.writeShort(_summon.getLevel()); // level
-		buffer.writeLong(_summon.getStat().getExp()); // 0% absolute value
-		buffer.writeLong(Math.min(_summon.getExpForThisLevel(), _summon.getStat().getExp())); // 0% absolute value
+		final long exp = _summon.getStat().getExp();
+		buffer.writeLong(exp); // 0% absolute value
+		buffer.writeLong(Math.min(_summon.getExpForThisLevel(), exp)); // 0% absolute value
 		buffer.writeLong(_summon.getExpForNextLevel()); // 100% absoulte value
 		buffer.writeInt(_summon.isPet() ? _summon.getInventory().getTotalWeight() : 0); // weight
 		buffer.writeInt(_summon.getMaxLoad()); // max weight it can carry
@@ -171,8 +190,8 @@ public class PetSummonInfo extends ServerPacket
 		buffer.writeInt(_summon.getMagicEvasionRate()); // magic evasion
 		buffer.writeInt(_summon.getMCriticalHit()); // mcritical
 		buffer.writeInt((int) _summon.getStat().getMoveSpeed()); // speed
-		buffer.writeInt(_summon.getPAtkSpd()); // atkspeed
-		buffer.writeInt(_summon.getMAtkSpd()); // casting speed
+		buffer.writeInt(pAtkSpd); // atkspeed
+		buffer.writeInt(mAtkSpd); // casting speed
 		buffer.writeByte(0); // TODO: Check me, might be ride status
 		buffer.writeByte(_summon.getTeam().getId()); // Confirmed
 		buffer.writeByte(_summon.getSoulShotsPerHit()); // How many soulshots this servitor uses per hit - Confirmed

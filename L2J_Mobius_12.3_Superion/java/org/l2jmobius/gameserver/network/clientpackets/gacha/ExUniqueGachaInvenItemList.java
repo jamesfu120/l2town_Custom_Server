@@ -29,6 +29,11 @@ import org.l2jmobius.gameserver.managers.events.UniqueGachaManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaInvenItemList;
 
+/**
+ * This packet handles the transmission of unique gacha inventory items to the client.<br>
+ * It contains a list of {@code Item} objects received from the {@code UniqueGachaManager}.<br>
+ * The class is used to update the player's view of available rewards.
+ */
 public class ExUniqueGachaInvenItemList extends ClientPacket
 {
 	@Override

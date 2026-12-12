@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance item condition
+ * Represents a condition based on an item within an instance zone.<br>
+ * It checks for specific requirements related to items before allowing actions.
  * @author malyelfik
  */
 public class ConditionItem extends Condition
@@ -33,6 +34,15 @@ public class ConditionItem extends Condition
 	private final long _count;
 	private final boolean _take;
 	
+	/**
+	 * Creates a new {@code ConditionItem} instance.<br>
+	 * This constructor initializes the item requirements for an instance zone.<br>
+	 * It sets up the required item ID, count, and whether to remove the item.
+	 * @param template The {@code InstanceTemplate} associated with this condition.
+	 * @param parameters A {@code StatSet} containing the "id", "count", and "take" values.
+	 * @param onlyLeader Determines if this condition applies only to the party leader.
+	 * @param showMessageAndHtml Determines if a system message and HTML should be displayed.
+	 */
 	public ConditionItem(InstanceTemplate template, StatSet parameters, boolean onlyLeader, boolean showMessageAndHtml)
 	{
 		super(template, parameters, onlyLeader, showMessageAndHtml);
@@ -46,12 +56,25 @@ public class ConditionItem extends Condition
 		setSystemMessage(SystemMessageId.C1_DOES_NOT_MEET_ITEM_REQUIREMENTS_AND_CANNOT_ENTER, (msg, player) -> msg.addString(player.getName()));
 	}
 	
+	/**
+	 * Checks if the {@code Player} has enough items in their inventory.<br>
+	 * It compares the current count of a specific item ID against the required amount.
+	 * @param player The {@code Player} whose inventory will be checked.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @return {@code true} if the player has at least the required number of items, otherwise {@code false}.
+	 */
 	@Override
 	protected boolean test(Player player, Npc npc)
 	{
 		return player.getInventory().getInventoryItemCount(_itemId, -1) >= _count;
 	}
 	
+	/**
+	 * This method is called when the condition is successfully met.<br>
+	 * It handles any actions that should occur after success.<br>
+	 * If {@code _take} is true, it removes the required item from the player.
+	 * @param player The {@code Player} who triggered the successful condition.
+	 */
 	@Override
 	protected void onSuccess(Player player)
 	{

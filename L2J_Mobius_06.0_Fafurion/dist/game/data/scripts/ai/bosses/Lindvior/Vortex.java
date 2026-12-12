@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.network.serverpackets.FlyToLocation;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 
 /**
- * Vortex AI
+ * This class handles the artificial intelligence for the {@code Vortex} boss.<br>
+ * It defines the behaviors and logic used by this specific NPC during combat.
  * @author Gigi
  * @date 2017-07-23 - [10:32:50]
  */
@@ -41,6 +42,11 @@ public class Vortex extends Script
 	private static final int SMALL_VORTEX = 25898;
 	private static final int BIG_VORTEX = 19427;
 	
+	/**
+	 * Initializes a new instance of the {@code Vortex} class.<br>
+	 * This constructor registers the required spawn and creature see IDs.<br>
+	 * It sets up the initial state for the AI script.
+	 */
 	public Vortex()
 	{
 		super();
@@ -48,8 +54,16 @@ public class Vortex extends Script
 		addCreatureSeeId(SMALL_VORTEX, BIG_VORTEX);
 	}
 	
+	/**
+	 * Handles specific events for the Vortex AI script.<br>
+	 * This method processes logic for small and big vortex effects.<br>
+	 * It manages player movement, health reduction, and NPC despawning.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -69,8 +83,8 @@ public class Vortex extends Script
 						attackers.setXYZ(loc);
 						attackers.broadcastPacket(new ValidateLocation(attackers));
 						npc.getAI().setIntentionAttack(player);
-						startQuestTimer("stop_knock_down", 5000, npc, attackers);
-						startQuestTimer("despawn_small", 5000, npc, null);
+						startScriptTimer("stop_knock_down", 5000, npc, attackers);
+						startScriptTimer("despawn_small", 5000, npc);
 					}
 				});
 				break;
@@ -84,7 +98,7 @@ public class Vortex extends Script
 						attackers.setCurrentHp(attackers.getMaxHp() * 0.2);
 						attackers.setCurrentMp(attackers.getMaxMp() * 0.2);
 						attackers.setCurrentCp(1.0);
-						startQuestTimer("despawn_big", 60000, npc, null);
+						startScriptTimer("despawn_big", 60000, npc);
 					}
 				});
 				break;
@@ -93,7 +107,7 @@ public class Vortex extends Script
 			{
 				if (npc != null)
 				{
-					cancelQuestTimers("rnd_small");
+					cancelScriptTimers("rnd_small");
 					npc.getSpawn().stopRespawn();
 					npc.doDie(null);
 				}
@@ -103,17 +117,22 @@ public class Vortex extends Script
 			{
 				if (npc != null)
 				{
-					cancelQuestTimers("despawn_big");
+					cancelScriptTimers("despawn_big");
 					npc.getSpawn().stopRespawn();
 					npc.deleteMe();
 				}
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} sees a {@code Creature}.<br>
+	 * It triggers specific quest timers based on the NPC's ID.<br>
+	 * The behavior differs for {@code SMALL_VORTEX} and {@code BIG_VORTEX} types.
+	 * @param npc The {@code Npc} that spotted the creature.
+	 * @param creature The {@code Creature} that was seen.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -121,17 +140,23 @@ public class Vortex extends Script
 		{
 			case SMALL_VORTEX:
 			{
-				startQuestTimer("rnd_small", 5000, npc, null, true);
+				startScriptTimer("rnd_small", 5000, npc, true);
 				break;
 			}
 			case BIG_VORTEX:
 			{
-				startQuestTimer("rnd_big", 10000, npc, null, true);
+				startScriptTimer("rnd_big", 10000, npc, true);
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when the {@code Npc} first appears in the world.<br>
+	 * It triggers an initial attack and sets the movement state.<br>
+	 * The {@code Npc} will start running and walking randomly.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -140,11 +165,21 @@ public class Vortex extends Script
 		npc.setRunning();
 	}
 	
+	/**
+	 * This method finds a visible {@code Player} near the {@code Npc}.<br>
+	 * It adds an attack desire to the {@code Npc} for each player found.
+	 * @param npc The {@code Npc} that will perform the action.
+	 */
 	private void attackRandomTarget(Npc npc)
 	{
 		World.forFirstVisibleObject(npc, Player.class, p -> addAttackPlayerDesire(npc, p));
 	}
 	
+	/**
+	 * This is the entry point for the {@code Vortex} class.<br>
+	 * It initializes a new instance of the {@code Vortex} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Vortex();

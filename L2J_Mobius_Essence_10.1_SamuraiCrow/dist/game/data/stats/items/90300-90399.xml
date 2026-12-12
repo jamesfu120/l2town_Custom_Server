@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90301" name="Plunder Tarantula's Kidney Stone" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A transparent stone that can be found in a body of Plunder Tarantula. Very smooth and shiny, used as an adornment. -->
@@ -19,6 +20,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90302" name="New Cleaning Tool's Supply List" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Priest Gerald tries to make tools for decorating the inner parts of the Temple that is currently under repairs. This is the list of materials that he needs. -->
@@ -31,6 +33,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90303" name="Bat Bristle" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Bristles from the neck of a Barbed Bat. Very soft, used for making brushes. -->
@@ -41,6 +44,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90304" name="Trimden Web" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Trimden Web. When its sticky enzyme is removed, it becomes very smooth and gleaming. Used as a fiber for making expensive fabric. -->
@@ -51,6 +55,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90305" name="Kerope Werewolf's Twig Charm" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Kerope Werewolf Charm. -->
@@ -61,6 +66,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90306" name="Warrior's Armor" additionalName="Sealed" type="Armor">
 		<set name="icon" val="icon.armor_t33_u_i00" />
@@ -159,7 +165,6 @@
 		<set name="is_sellable" val="false" />
 		<skills>
 			<skill id="13660" level="1" /> <!-- Brooch Lv. 1 -->
-			<skill id="13661" level="1" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 		</skills>
 	</item>
 	<item id="90312" name="Brooch Lv. 2" type="Armor">
@@ -176,7 +181,6 @@
 			<skill id="13654" level="1" type="ON_EQUIP" /> <!-- Not used - Equip Brooch Lv. 2 -->
 			<skill id="13655" level="1" type="ON_UNEQUIP" /> <!-- Not used - Unequip Brooch Lv. 2 -->
 			<skill id="13660" level="2" /> <!-- Brooch Lv. 2 -->
-			<skill id="13661" level="2" /> <!-- Not used - Brooch: Additional Inventory Slots -->
 		</skills>
 	</item>
 	<item id="90313" name="Topaz Lv. 1" additionalName="Sealed" type="Armor">
@@ -828,6 +832,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90359" name="Fortune Chest" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -840,6 +845,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90360" min="1" max="1" chance="14.285714" /> <!-- Fortune Pack: Topaz - Not available -->
 			<item id="90361" min="1" max="1" chance="14.285714" /> <!-- Fortune Pack: Garnet - Not available -->
@@ -861,6 +867,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90313" min="1" max="1" chance="20" /> <!-- Topaz Lv. 1 - Sealed -->
 			<item id="90314" min="1" max="1" chance="20" /> <!-- Topaz Lv. 2 - Sealed -->
@@ -880,6 +887,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90318" min="1" max="1" chance="20" /> <!-- Garnet Lv. 1 - Sealed -->
 			<item id="90319" min="1" max="1" chance="20" /> <!-- Garnet Lv. 2 - Sealed -->
@@ -899,6 +907,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90323" min="1" max="1" chance="20" /> <!-- Jade Lv. 1 - Sealed -->
 			<item id="90324" min="1" max="1" chance="20" /> <!-- Jade Lv. 2 - Sealed -->
@@ -916,6 +925,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39246" level="1" /> <!-- Fortune Pack: Ruby -->
 		</skills>
@@ -931,6 +941,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90333" min="1" max="1" chance="20" /> <!-- Sapphire Lv. 1 - Sealed -->
 			<item id="90334" min="1" max="1" chance="20" /> <!-- Sapphire Lv. 2 - Sealed -->
@@ -950,6 +961,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90338" min="1" max="1" chance="20" /> <!-- Diamond Lv. 1 - Sealed -->
 			<item id="90339" min="1" max="1" chance="20" /> <!-- Diamond Lv. 2 - Sealed -->
@@ -969,6 +981,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90343" min="1" max="1" chance="20" /> <!-- Pearl Lv. 1 - Sealed -->
 			<item id="90344" min="1" max="1" chance="20" /> <!-- Pearl Lv. 2 - Sealed -->
@@ -988,6 +1001,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90353" min="1" max="1" chance="20" /> <!-- Vital Stone Lv. 1 - Sealed -->
 			<item id="90354" min="1" max="1" chance="20" /> <!-- Vital Stone Lv. 2 - Sealed -->
@@ -1008,6 +1022,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90369" min="1" max="1" chance="14.285714" /> <!-- Topaz Chest -->
 			<item id="90370" min="1" max="1" chance="14.285714" /> <!-- Garnet Chest -->
@@ -1028,6 +1043,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90313" min="1" max="1" chance="100" /> <!-- Topaz Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1042,6 +1058,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90318" min="1" max="1" chance="100" /> <!-- Garnet Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1056,6 +1073,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90323" min="1" max="1" chance="100" /> <!-- Jade Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1070,6 +1088,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90328" min="1" max="1" chance="100" /> <!-- Ruby Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1084,6 +1103,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90333" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1098,6 +1118,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90338" min="1" max="1" chance="100" /> <!-- Diamond Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1112,6 +1133,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90343" min="1" max="1" chance="100" /> <!-- Pearl Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1126,6 +1148,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90353" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 1 - Sealed -->
 		</capsuled_items>
@@ -1140,6 +1163,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90315" min="1" max="1" chance="100" /> <!-- Topaz Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1154,6 +1178,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90316" min="1" max="1" chance="100" /> <!-- Topaz Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1168,6 +1193,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90317" min="1" max="1" chance="100" /> <!-- Topaz Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1182,6 +1208,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90320" min="1" max="1" chance="100" /> <!-- Garnet Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1196,6 +1223,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90321" min="1" max="1" chance="100" /> <!-- Garnet Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1210,6 +1238,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90322" min="1" max="1" chance="100" /> <!-- Garnet Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1224,6 +1253,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90325" min="1" max="1" chance="100" /> <!-- Jade Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1238,6 +1268,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90326" min="1" max="1" chance="100" /> <!-- Jade Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1252,6 +1283,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90327" min="1" max="1" chance="100" /> <!-- Jade Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1266,6 +1298,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90330" min="1" max="1" chance="100" /> <!-- Ruby Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1280,6 +1313,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90331" min="1" max="1" chance="100" /> <!-- Ruby Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1294,6 +1328,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90332" min="1" max="1" chance="100" /> <!-- Ruby Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1307,6 +1342,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90335" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1321,6 +1357,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90336" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1335,6 +1372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90337" min="1" max="1" chance="100" /> <!-- Sapphire Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1349,6 +1387,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90340" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1363,6 +1402,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90341" min="1" max="1" chance="100" /> <!-- Diamond Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1377,6 +1417,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90342" min="1" max="1" chance="100" /> <!-- Diamond Lv. 5 - Sealed -->
 		</capsuled_items>
@@ -1391,6 +1432,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90340" min="1" max="1" chance="100" /> <!-- Diamond Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1405,6 +1447,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90345" min="1" max="1" chance="100" /> <!-- Pearl Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1419,6 +1462,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90346" min="1" max="1" chance="100" /> <!-- Pearl Lv. 4 - Sealed -->
 		</capsuled_items>
@@ -1433,6 +1477,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90355" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 3 - Sealed -->
 		</capsuled_items>
@@ -1447,6 +1492,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90356" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 4 - Sealed -->
 		</capsuled_items>

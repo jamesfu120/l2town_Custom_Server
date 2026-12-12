@@ -94,6 +94,11 @@ public class Q10952_ProtectAtAllCosts extends Quest
 			}
 			case "30602-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -162,7 +167,6 @@ public class Q10952_ProtectAtAllCosts extends Quest
 				qs.set(KILL_COUNT_VAR, killCount);
 				playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				sendNpcLogList(killer);
-				
 			}
 			else
 			{

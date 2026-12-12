@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player acquires a hidden skill through a dye effect.<br>
+ * It informs the {@code GameClient} to update the character's available skills accordingly.
  * @author CostyKiller, Mobius
  */
 public class DyeEffectAcquireHiddenSkill extends ServerPacket
@@ -36,6 +38,15 @@ public class DyeEffectAcquireHiddenSkill extends ServerPacket
 	private final int _hiddenSkillId;
 	private final int _hiddenSkillLevel;
 	
+	/**
+	 * This constructor creates a new {@code DyeEffectAcquireHiddenSkill} packet.<br>
+	 * It handles the data for acquiring a hidden skill via a dye effect.
+	 * @param category The category of the item or effect.
+	 * @param slotId The specific slot identifier.
+	 * @param success Whether the acquisition was successful.
+	 * @param hiddenSkillId The unique ID of the hidden skill.
+	 * @param hiddenSkillLevel The level of the acquired hidden skill.
+	 */
 	public DyeEffectAcquireHiddenSkill(int category, int slotId, boolean success, int hiddenSkillId, int hiddenSkillLevel)
 	{
 		_category = category;

@@ -67,6 +67,11 @@ public class Q10885_SaviorsPathDiscovery extends Quest
 		{
 			case "34057-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

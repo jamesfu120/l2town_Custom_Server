@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a player retires from an {@code ExPVPMatch}.<br>
+ * It handles the notification for canceling participation in the match.
+ */
 public class ExPVPMatchCCRetire extends ServerPacket
 {
 	public static final ServerPacket STATIC = new ExPVPMatchCCRetire();

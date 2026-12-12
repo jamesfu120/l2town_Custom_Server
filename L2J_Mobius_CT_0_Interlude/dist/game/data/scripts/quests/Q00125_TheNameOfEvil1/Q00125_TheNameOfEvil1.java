@@ -33,6 +33,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q00124_MeetingTheElroki.Q00124_MeetingTheElroki;
 
+/**
+ * The Name of Evil - 1 (125)
+ */
 public class Q00125_TheNameOfEvil1 extends Quest
 {
 	private static final int MUSHIKA = 32114;
@@ -48,16 +51,16 @@ public class Q00125_TheNameOfEvil1 extends Quest
 	private static final Map<Integer, Integer> DEINONYCHUS = new HashMap<>();
 	static
 	{
-		ORNITHOMIMUS.put(22200, 661);
-		ORNITHOMIMUS.put(22201, 330);
-		ORNITHOMIMUS.put(22202, 661);
-		ORNITHOMIMUS.put(22219, 327);
-		ORNITHOMIMUS.put(22224, 327);
-		DEINONYCHUS.put(22203, 651);
-		DEINONYCHUS.put(22204, 326);
-		DEINONYCHUS.put(22205, 651);
-		DEINONYCHUS.put(22220, 319);
-		DEINONYCHUS.put(22225, 319);
+		ORNITHOMIMUS.put(22200, 50);
+		ORNITHOMIMUS.put(22201, 50);
+		ORNITHOMIMUS.put(22202, 50);
+		ORNITHOMIMUS.put(22219, 50);
+		ORNITHOMIMUS.put(22224, 50);
+		DEINONYCHUS.put(22203, 50);
+		DEINONYCHUS.put(22204, 50);
+		DEINONYCHUS.put(22205, 50);
+		DEINONYCHUS.put(22220, 50);
+		DEINONYCHUS.put(22225, 50);
 	}
 	
 	public Q00125_TheNameOfEvil1()
@@ -84,37 +87,72 @@ public class Q00125_TheNameOfEvil1 extends Quest
 		{
 			case "32114-05.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 76))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "32114-09.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				giveItems(player, GAZKH_FRAGMENT, 1);
 				break;
 			}
 			case "32117-08.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				break;
 			}
 			case "32117-14.htm":
 			{
+				if (!st.isCond(4))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
 				break;
 			}
 			case "32119-14.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				break;
 			}
 			case "32120-15.htm":
 			{
+				if (!st.isCond(6))
+				{
+					break;
+				}
+				
 				st.setCond(7, true);
 				break;
 			}
 			case "32121-16.htm":
 			{
+				if (!st.isCond(7) || !hasQuestItems(player, GAZKH_FRAGMENT))
+				{
+					break;
+				}
+				
 				st.setCond(8, true);
 				takeItems(player, GAZKH_FRAGMENT, -1);
 				giveItems(player, EPITAPH_OF_WISDOM, 1);
@@ -290,7 +328,7 @@ public class Q00125_TheNameOfEvil1 extends Quest
 			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 		
-		if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) == 2) && (getQuestItemsCount(player, DEINONYCHUS_BONE) == 2))
+		if ((getQuestItemsCount(player, ORNITHOMIMUS_CLAW) >= 2) && (getQuestItemsCount(player, DEINONYCHUS_BONE) >= 2))
 		{
 			qs.setCond(4, true);
 		}

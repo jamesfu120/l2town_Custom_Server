@@ -30,7 +30,8 @@ import quests.Q00130_PathToHellbound.Q00130_PathToHellbound;
 import quests.Q00133_ThatsBloodyHot.Q00133_ThatsBloodyHot;
 
 /**
- * Warpgate teleport AI.
+ * This class handles the teleportation logic for {@code Warpgate} entities.<br>
+ * It manages how NPCs interact with warpgates to move between different areas.
  * @author DS
  */
 public class Warpgate extends Script
@@ -56,6 +57,11 @@ public class Warpgate extends Script
 	// Misc
 	private static final int ZONE = 40101;
 	
+	/**
+	 * Initializes the {@code Warpgate} script.<br>
+	 * This constructor registers the required NPCs and zone IDs.<br>
+	 * It sets up the starting points for player interactions.
+	 */
 	public Warpgate()
 	{
 		addStartNpc(WARPGATES);
@@ -64,6 +70,14 @@ public class Warpgate extends Script
 		addEnterZoneId(ZONE);
 	}
 	
+	/**
+	 * Handles specific events for the warpgate script.<br>
+	 * It processes teleportation logic based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the gate.
+	 * @return A string representing the response or HTML file to display.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -78,20 +92,47 @@ public class Warpgate extends Script
 				return "Warpgate-03.html";
 			}
 		}
-		else if (event.equals("TELEPORT"))
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers for the warpgate script.<br>
+	 * It processes teleportation logic based on the timer name.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance involved in the timer.
+	 * @param player The {@code Player} instance bound to the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("TELEPORT"))
 		{
 			player.teleToLocation(REMOVE_LOC, true);
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Determines which dialogue file to show when a player talks to the {@code Npc} for the first time.<br>
+	 * It checks if the {@code HellboundEngine} is currently locked.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string containing the name of the HTML file to display.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return HellboundEngine.getInstance().isLocked() ? "Warpgate-01.html" : "Warpgate-02.html";
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * It checks if the creature is a {@code Player} and validates their entry permissions.<br>
+	 * If the player cannot enter, it starts a teleport timer.<br>
+	 * It also enables the minimap for players who possess the required map item.
+	 * @param creature The {@code Creature} that entered the zone.
+	 * @param zone The type of {@code ZoneType} being entered.
+	 */
 	@Override
 	public void onEnterZone(Creature creature, ZoneType zone)
 	{
@@ -100,7 +141,7 @@ public class Warpgate extends Script
 			final Player player = creature.asPlayer();
 			if (!canEnter(player) && !player.isGM() && !player.isOnEvent())
 			{
-				startQuestTimer("TELEPORT", 1000, null, player);
+				startScriptTimer("TELEPORT", 1000, player);
 			}
 			else if (!player.isMinimapAllowed() && hasAtLeastOneQuestItem(player, MAP))
 			{
@@ -109,6 +150,13 @@ public class Warpgate extends Script
 		}
 	}
 	
+	/**
+	 * Checks if a {@code Player} is allowed to enter the area.<br>
+	 * Returns {@code false} if the player is flying.<br>
+	 * Returns {@code true} if the quest requirement is disabled or completed.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if the player can enter, {@code false} otherwise.
+	 */
 	private static boolean canEnter(Player player)
 	{
 		if (player.isFlying())

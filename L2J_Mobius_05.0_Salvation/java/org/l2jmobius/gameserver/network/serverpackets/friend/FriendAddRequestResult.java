@@ -23,6 +23,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to a player to notify them of the result of a friend request.<br>
+ * It informs the client whether the {@code Player} successfully added another user as a friend.
  * @author UnAfraid
  */
 public class FriendAddRequestResult extends ServerPacket
@@ -35,13 +37,19 @@ public class FriendAddRequestResult extends ServerPacket
 	private final int _charLevel;
 	private final int _charClassId;
 	
+	/**
+	 * Creates a new {@code FriendAddRequestResult} packet.<br>
+	 * This constructor initializes the result with data from the provided {@code Player}.
+	 * @param player The {@code Player} object used to populate character details.
+	 * @param result The status code of the friend request operation.
+	 */
 	public FriendAddRequestResult(Player player, int result)
 	{
 		_result = result;
 		_charId = player.getObjectId();
 		_charName = player.getName();
 		_isOnline = player.isOnlineInt();
-		_charObjectId = player.getObjectId();
+		_charObjectId = _charId;
 		_charLevel = player.getLevel();
 		_charClassId = player.getActiveClass();
 	}

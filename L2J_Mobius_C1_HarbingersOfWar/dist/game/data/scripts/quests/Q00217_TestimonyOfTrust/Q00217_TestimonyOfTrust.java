@@ -29,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Testimony Of Trust (217)
+ */
 public class Q00217_TestimonyOfTrust extends Quest
 {
 	// NPCs
@@ -94,7 +97,6 @@ public class Q00217_TestimonyOfTrust extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_TRUST = 2734;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00217_TestimonyOfTrust()
 	{
@@ -119,60 +121,94 @@ public class Q00217_TestimonyOfTrust extends Quest
 		{
 			case "30191-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 37))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, LETTER_TO_ELF, 1);
 				giveItems(player, LETTER_TO_DARK_ELF, 1);
-				if (!player.getVariables().getBoolean("secondClassChange37", false))
-				{
-					htmltext = "30191-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_37.get(player.getRace().ordinal()));
-					player.getVariables().set("secondClassChange37", true);
-				}
 				break;
 			}
 			case "30154-03.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, LETTER_TO_ELF))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, LETTER_TO_ELF, 1);
+				takeItems(player, LETTER_TO_ELF, -1);
 				giveItems(player, ORDER_OF_ASTERIOS, 1);
 				break;
 			}
 			case "30358-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_DARK_ELF))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, LETTER_TO_DARK_ELF, 1);
+				takeItems(player, LETTER_TO_DARK_ELF, -1);
 				giveItems(player, LETTER_FROM_THIFIELL, 1);
 				break;
 			}
 			case "30515-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_MANAKIA))
+				{
+					break;
+				}
+				
 				st.setCond(14, true);
-				takeItems(player, LETTER_TO_MANAKIA, 1);
+				takeItems(player, LETTER_TO_MANAKIA, -1);
 				break;
 			}
 			case "30531-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_DWARF))
+				{
+					break;
+				}
+				
 				st.setCond(18, true);
-				takeItems(player, LETTER_TO_DWARF, 1);
+				takeItems(player, LETTER_TO_DWARF, -1);
 				giveItems(player, LETTER_TO_NIKOLA, 1);
 				break;
 			}
 			case "30565-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_ORC))
+				{
+					break;
+				}
+				
 				st.setCond(13, true);
-				takeItems(player, LETTER_TO_ORC, 1);
+				takeItems(player, LETTER_TO_ORC, -1);
 				giveItems(player, LETTER_TO_MANAKIA, 1);
 				break;
 			}
 			case "30621-02.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_NIKOLA))
+				{
+					break;
+				}
+				
 				st.setCond(19, true);
-				takeItems(player, LETTER_TO_NIKOLA, 1);
+				takeItems(player, LETTER_TO_NIKOLA, -1);
 				giveItems(player, ORDER_OF_NIKOLA, 1);
 				break;
 			}
 			case "30657-03.htm":
 			{
+				if (!st.isStarted() || !hasQuestItems(player, LETTER_TO_SERESIN))
+				{
+					break;
+				}
+				
 				if (player.getLevel() < 38)
 				{
 					htmltext = "30657-02.htm";
@@ -184,7 +220,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 				else
 				{
 					st.setCond(12, true);
-					takeItems(player, LETTER_TO_SERESIN, 1);
+					takeItems(player, LETTER_TO_SERESIN, -1);
 					giveItems(player, LETTER_TO_DWARF, 1);
 					giveItems(player, LETTER_TO_ORC, 1);
 				}
@@ -238,8 +274,8 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30191-05.htm";
 							st.setCond(10, true);
-							takeItems(player, SCROLL_OF_DARK_ELF_TRUST, 1);
-							takeItems(player, SCROLL_OF_ELF_TRUST, 1);
+							takeItems(player, SCROLL_OF_DARK_ELF_TRUST, -1);
+							takeItems(player, SCROLL_OF_ELF_TRUST, -1);
 							giveItems(player, LETTER_TO_SERESIN, 1);
 						}
 						else if ((cond > 9) && (cond < 22))
@@ -250,8 +286,8 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30191-06.htm";
 							st.setCond(23, true);
-							takeItems(player, SCROLL_OF_DWARF_TRUST, 1);
-							takeItems(player, SCROLL_OF_ORC_TRUST, 1);
+							takeItems(player, SCROLL_OF_DWARF_TRUST, -1);
+							takeItems(player, SCROLL_OF_ORC_TRUST, -1);
 							giveItems(player, RECOMMENDATION_OF_HOLLINT, 1);
 						}
 						else if (cond == 23)
@@ -274,9 +310,9 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30154-05.htm";
 							st.setCond(4, true);
-							takeItems(player, BREATH_OF_WINDS, 1);
-							takeItems(player, SEED_OF_VERDURE, 1);
-							takeItems(player, ORDER_OF_ASTERIOS, 1);
+							takeItems(player, BREATH_OF_WINDS, -1);
+							takeItems(player, SEED_OF_VERDURE, -1);
+							takeItems(player, ORDER_OF_ASTERIOS, -1);
 							giveItems(player, SCROLL_OF_ELF_TRUST, 1);
 						}
 						else if (cond > 3)
@@ -299,9 +335,9 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30358-03.htm";
 							st.setCond(9, true);
-							takeItems(player, BASILIK_PLASMA, 1);
-							takeItems(player, HONEY_DEW, 1);
-							takeItems(player, STAKATO_ICHOR, 1);
+							takeItems(player, BASILIK_PLASMA, -1);
+							takeItems(player, HONEY_DEW, -1);
+							takeItems(player, STAKATO_ICHOR, -1);
 							giveItems(player, SCROLL_OF_DARK_ELF_TRUST, 1);
 						}
 						else if (cond > 8)
@@ -316,7 +352,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30464-01.htm";
 							st.setCond(6, true);
-							takeItems(player, LETTER_FROM_THIFIELL, 1);
+							takeItems(player, LETTER_FROM_THIFIELL, -1);
 							giveItems(player, ORDER_OF_CLAYTON, 1);
 						}
 						else if (cond == 6)
@@ -329,7 +365,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 							if (cond == 7)
 							{
 								st.setCond(8, true);
-								takeItems(player, ORDER_OF_CLAYTON, 1);
+								takeItems(player, ORDER_OF_CLAYTON, -1);
 							}
 						}
 						break;
@@ -364,7 +400,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 						{
 							htmltext = "30565-04.htm";
 							st.setCond(17, true);
-							takeItems(player, LETTER_OF_MANAKIA, 1);
+							takeItems(player, LETTER_OF_MANAKIA, -1);
 							giveItems(player, SCROLL_OF_ORC_TRUST, 1);
 						}
 						else if (cond > 16)
@@ -433,7 +469,7 @@ public class Q00217_TestimonyOfTrust extends Quest
 							htmltext = "30621-04.htm";
 							st.setCond(21, true);
 							takeItems(player, HEARTSTONE_OF_PORTA, -1);
-							takeItems(player, ORDER_OF_NIKOLA, 1);
+							takeItems(player, ORDER_OF_NIKOLA, -1);
 						}
 						else if (cond > 20)
 						{
@@ -446,9 +482,9 @@ public class Q00217_TestimonyOfTrust extends Quest
 						if (cond == 23)
 						{
 							htmltext = "30031-01.htm";
-							takeItems(player, RECOMMENDATION_OF_HOLLINT, 1);
+							takeItems(player, RECOMMENDATION_OF_HOLLINT, -1);
 							giveItems(player, MARK_OF_TRUST, 1);
-							addExpAndSp(player, 39571, 2500);
+							addExpAndSp(player, 32600, 4000);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}

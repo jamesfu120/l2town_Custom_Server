@@ -21,10 +21,10 @@ INSERT INTO `random_spawn_loc` VALUES
 
 -- Blacksmith of Mammon
 (12,-19360,13278,-4901,-1), -- Catacomb of Dark Omens
-(12,-53131,-250502,-7909,-1), -- Catacomb of the Heretic
+(12,43088,143712,-5379,-1), -- Catacomb of the Heretic
 (12,46303,170091,-4981,-1), -- Catacomb of the Branded
-(12,-20485,-251008,-8165,-1), -- Catacomb of the Apostate
-(12,12669,-248698,-9581,-1), -- Catacomb of Forbidden Path
+(12,77760,78176,-5123,-1), -- Catacomb of the Apostate
+(12,114000,84320,-6539,-1), -- Catacomb of Forbidden Path
 (12,140519,79464,-5429,-1), -- Catacomb of the Witch
 
 -- Orator of Revelations

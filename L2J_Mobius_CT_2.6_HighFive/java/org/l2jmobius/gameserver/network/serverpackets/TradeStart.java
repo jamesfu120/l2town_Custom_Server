@@ -28,12 +28,23 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
+import org.l2jmobius.gameserver.network.holders.TradeList;
 
+/**
+ * This packet is sent to the client to initiate a trade between two players.<br>
+ * It contains the necessary data to open the trade window and display items.
+ */
 public class TradeStart extends AbstractItemPacket
 {
 	private final Player _player;
 	private final Collection<Item> _itemList;
 	
+	/**
+	 * Initializes a new {@code TradeStart} packet for a specific player.<br>
+	 * This method identifies the trade partner and gathers available items.<br>
+	 * It also calculates a bitmask based on various social relationships.
+	 * @param player The {@code Player} who is initiating the trade.
+	 */
 	public TradeStart(Player player)
 	{
 		_player = player;
@@ -43,13 +54,14 @@ public class TradeStart extends AbstractItemPacket
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
-		if ((_player.getActiveTradeList() == null) || (_player.getActiveTradeList().getPartner() == null))
+		final TradeList activeTradeList = _player.getActiveTradeList();
+		if ((activeTradeList == null) || (activeTradeList.getPartner() == null))
 		{
 			return;
 		}
 		
 		ServerPackets.TRADE_START.writeId(this, buffer);
-		buffer.writeInt(_player.getActiveTradeList().getPartner().getObjectId());
+		buffer.writeInt(activeTradeList.getPartner().getObjectId());
 		buffer.writeShort(_itemList.size());
 		for (Item item : _itemList)
 		{

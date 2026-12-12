@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the request from a client to enable or toggle the auto-fishing feature.<br>
+ * This packet allows the {@code Player} to automate the fishing process.
  * @author St3eT
  */
 public class ExRequestAutoFish extends ClientPacket

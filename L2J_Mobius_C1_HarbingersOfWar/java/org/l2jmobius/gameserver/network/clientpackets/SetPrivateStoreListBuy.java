@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.network.serverpackets.PrivateStoreMsgBuy;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
- * @version $Revision: 1.2.2.1.2.5 $ $Date: 2005/03/27 15:29:30 $ CPU Disasm Packets: ddhhQQ cddb
+ * Handles the client request to set a specific list of items for purchase in a private store.<br>
+ * This packet updates the available items that other players can buy from the owner's shop.
  */
 public class SetPrivateStoreListBuy extends ClientPacket
 {
@@ -130,6 +131,15 @@ public class SetPrivateStoreListBuy extends ClientPacket
 		long totalCost = 0;
 		for (Item i : _items)
 		{
+			// The buy list offers only items the buyer already holds, anything else comes from a crafted packet.
+			if (player.getInventory().getItemByItemId(i.getItemId()) == null)
+			{
+				tradeList.clear();
+				player.sendPacket(new PrivateStoreManageListBuy(player));
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+				return;
+			}
+			
 			if (!i.addToTradeList(tradeList))
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to set price more than " + MAX_ADENA + " adena in Private Store - Buy.", GeneralConfig.DEFAULT_PUNISH);
@@ -180,6 +190,11 @@ public class SetPrivateStoreListBuy extends ClientPacket
 			
 			list.addItemByItemId(_itemId, _count, _price);
 			return true;
+		}
+		
+		public int getItemId()
+		{
+			return _itemId;
 		}
 		
 		public long getCost()

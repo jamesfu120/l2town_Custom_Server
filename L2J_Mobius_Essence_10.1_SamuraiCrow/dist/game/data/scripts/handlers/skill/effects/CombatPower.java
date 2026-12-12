@@ -31,7 +31,8 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Combat Power effect handler.
+ * This class handles the {@code CombatPower} effect for skills.<br>
+ * It manages how combat power modifiers are applied to a creature.
  * @author Naker
  */
 public class CombatPower extends AbstractEffect
@@ -40,12 +41,24 @@ public class CombatPower extends AbstractEffect
 	private final StatModifierType _mode;
 	private final AtomicInteger _appliedAmount = new AtomicInteger(0);
 	
+	/**
+	 * Creates a new {@code CombatPower} effect.<br>
+	 * This constructor initializes the power amount and mode from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CombatPower(StatSet params)
 	{
 		_amount = params.getInt("amount", 0);
 		_mode = params.getEnum("mode", StatModifierType.class, StatModifierType.DIFF);
 	}
 	
+	/**
+	 * Calculates the final value of the combat power effect.<br>
+	 * It checks if the mode is percentage or a flat value.<br>
+	 * If it is a percentage, it calculates a portion of the {@code Player} total combat power.
+	 * @param player The {@code Player} whose stats are being calculated.
+	 * @return The final calculated amount as an {@code int}.
+	 */
 	private int computeAmount(Player player)
 	{
 		if (_mode == StatModifierType.PER)
@@ -57,6 +70,15 @@ public class CombatPower extends AbstractEffect
 		return _amount;
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It applies a combat power bonus to the target player.<br>
+	 * The calculation only occurs if the affected creature is a {@code Player}.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger the effect.
+	 * @param item The {@code Item} used to trigger the effect.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -71,6 +93,14 @@ public class CombatPower extends AbstractEffect
 		player.getCombatPower().addSkillCombatPower(apply);
 	}
 	
+	/**
+	 * This method handles the removal of a combat power effect.<br>
+	 * It is called when an effect expires or is removed from a target.<br>
+	 * The logic only applies to {@code Player} entities.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that received the effect.
+	 * @param skill The skill used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{

@@ -808,10 +808,12 @@
 		<!-- Required for enchanting Aden Cloak. The maximum enchant value is +5. -->
 		<set name="icon" val="icon.sayha2017_scrl" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="etcitem_type" val="ENCHT_AM" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="EnchantScrolls" />
 	</item>
 	<item id="96355" name="STR Dye" additionalName="Lv. 1" type="EtcItem">
 		<!-- Required for applying STR Pattern. Applying the pattern requires 1 dye. <Effect>. STR +2. <font color=ff6666>Note!</font>. Requirements: all classes after the 1st class change. Hidden power: Lv. 1. Patterns and dyes can be upgraded through compounding. Costs for upgrading patterns and dyes differ. -->

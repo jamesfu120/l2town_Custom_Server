@@ -23,15 +23,28 @@ package org.l2jmobius.gameserver.entity.actor.request;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles the request sent by a {@code Player} to summon a relic.<br>
+ * This class processes the logic required to initiate the summoning action.
  * @author Mobius
  */
 public class RelicSummonRequest extends AbstractRequest
 {
+	/**
+	 * Creates a new {@code RelicSummonRequest} for a specific player.<br>
+	 * This constructor initializes the request with the provided {@code Player} object.
+	 * @param player The {@code Player} who is initiating the relic summon.
+	 */
 	public RelicSummonRequest(Player player)
 	{
 		super(player);
 	}
 	
+	/**
+	 * Checks if the request is currently being used by a specific object.<br>
+	 * This method always returns {@code false}.
+	 * @param objectId The unique identifier of the object to check.
+	 * @return {@code true} if the object is using the request, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isUsing(int objectId)
 	{

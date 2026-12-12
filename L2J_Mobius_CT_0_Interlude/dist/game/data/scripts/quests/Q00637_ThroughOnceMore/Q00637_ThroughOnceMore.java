@@ -20,6 +20,8 @@
  */
 package quests.Q00637_ThroughOnceMore;
 
+import java.util.List;
+
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
@@ -27,6 +29,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Through the Gate Once More (637)
+ */
 public class Q00637_ThroughOnceMore extends Quest
 {
 	// NPC
@@ -38,6 +43,9 @@ public class Q00637_ThroughOnceMore extends Quest
 	
 	// Reward
 	private static final int PAGAN_MARK = 8067;
+	
+	// Misc
+	private static final int DROP_CHANCE = 351; // Per mille.
 	
 	public Q00637_ThroughOnceMore()
 	{
@@ -58,11 +66,11 @@ public class Q00637_ThroughOnceMore extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("32010-04.htm"))
+		if (event.equals("32010-04.htm") && st.isCreated() && (player.getLevel() >= 73) && hasQuestItems(player, FADED_VISITOR_MARK))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("32010-10.htm"))
+		else if (event.equals("32010-10.htm") && st.isStarted())
 		{
 			st.exitQuest(true);
 		}
@@ -98,7 +106,7 @@ public class Q00637_ThroughOnceMore extends Quest
 			{
 				if (st.isCond(2))
 				{
-					if (getQuestItemsCount(player, NECROMANCER_HEART) == 10)
+					if (getQuestItemsCount(player, NECROMANCER_HEART) >= 10)
 					{
 						htmltext = "32010-06.htm";
 						takeItems(player, FADED_VISITOR_MARK, 1);
@@ -126,29 +134,23 @@ public class Q00637_ThroughOnceMore extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
-		if (qs == null)
+		// Every party member on the quest near the monster rolls for a Necromancer Heart.
+		for (Player member : player.isInParty() ? player.getParty().getMembers() : List.of(player))
 		{
-			return;
-		}
-		
-		final Player partyMember = qs.getPlayer();
-		final QuestState st = getQuestState(partyMember, false);
-		if (st == null)
-		{
-			return;
-		}
-		
-		if (getRandom(10) < 4)
-		{
-			giveItems(partyMember, NECROMANCER_HEART, 1);
-			if (getQuestItemsCount(partyMember, NECROMANCER_HEART) < 10)
+			final QuestState qs = member.getQuestState(getName());
+			if ((qs == null) || !qs.isCond(1) || !member.isInsideRadius3D(npc, 1500) || (getRandom(1000) >= DROP_CHANCE))
 			{
-				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				continue;
+			}
+			
+			giveItems(member, NECROMANCER_HEART, 1);
+			if (getQuestItemsCount(member, NECROMANCER_HEART) < 10)
+			{
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 			else
 			{
-				st.setCond(2, true);
+				qs.setCond(2, true);
 			}
 		}
 	}

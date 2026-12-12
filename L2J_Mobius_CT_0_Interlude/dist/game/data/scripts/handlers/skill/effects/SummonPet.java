@@ -18,16 +18,15 @@ package handlers.skill.effects;
 
 import java.util.logging.Level;
 
-import org.l2jmobius.gameserver.data.holders.PetData;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.holders.PetItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -36,30 +35,56 @@ import org.l2jmobius.gameserver.network.serverpackets.PetItemList;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Pet effect implementation.
+ * Handles the logic for the {@code SummonPet} skill effect.<br>
+ * This class manages the creation and spawning of a pet entity based on provided data.<br>
+ * It ensures the correct {@code Pet} instance is initialized and linked to the player.
  * @author UnAfraid
  */
 public class SummonPet extends AbstractEffect
 {
-	public SummonPet(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of the {@code SummonPet} effect.<br>
+	 * This constructor initializes the required conditions and statistics for summoning a pet.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public SummonPet(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for summoning a pet.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_PET;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the logic when a summon pet effect begins.<br>
+	 * This method validates the players and checks for existing pets or mounts.<br>
+	 * It removes the required item from the player to spawn the new {@code Pet}.<br>
+	 * Finally, it initializes the pet stats and spawns it near the player.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature who received the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effector == null) || (effected == null) || !effector.isPlayer() || !effected.isPlayer() || effected.isAlikeDead())
 		{
@@ -80,24 +105,24 @@ public class SummonPet extends AbstractEffect
 			return;
 		}
 		
-		final Item item = holder.getItem();
-		if (player.getInventory().getItemByObjectId(item.getObjectId()) != item)
+		final Item collar = holder.getItem();
+		if (player.getInventory().getItemByObjectId(collar.getObjectId()) != collar)
 		{
 			LOGGER.log(Level.WARNING, "Player: " + player + " is trying to summon pet from item that he doesn't owns.");
 			return;
 		}
 		
-		final PetData petData = PetDataTable.getInstance().getPetDataByItemId(item.getId());
+		final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(collar.getId());
 		if ((petData == null) || (petData.getNpcId() == -1))
 		{
 			return;
 		}
 		
 		final NpcTemplate npcTemplate = NpcData.getInstance().getTemplate(petData.getNpcId());
-		final Pet pet = Pet.spawnPet(npcTemplate, player, item);
+		final Pet pet = Pet.spawnPet(npcTemplate, player, collar);
 		if (pet == null)
 		{
-			LOGGER.log(Level.WARNING, "Could not spawn pet for player: " + player + " using item: " + item);
+			LOGGER.log(Level.WARNING, "Could not spawn pet for player: " + player + " using item: " + collar);
 			return;
 		}
 		
@@ -116,7 +141,7 @@ public class SummonPet extends AbstractEffect
 			pet.storeMe();
 		}
 		
-		item.setEnchantLevel(pet.getLevel());
+		collar.setEnchantLevel(pet.getLevel());
 		player.setPet(pet);
 		pet.spawnMe(player.getX() + 50, player.getY() + 100, player.getZ());
 		pet.startFeed();

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
+	<skill id="14800" toLevel="1" name="Master's Blessing - Elemental Resistance">
+		<!-- The GM is always with you. For 1 hour, increases Fire/Water/Wind/Earth Resistance by 30. -->
+		<icon>icon.skill11565</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>ARMOR_ELEMENT_ALL</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="DispelBySlotProbability">
+				<dispel>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>ARMOR_FIRE;ARMOR_WATER;ARMOR_WIND;ARMOR_EARTH;MD_UP_ATTR;DANCE_OF_AQUA_GUARD;DANCE_OF_EARTH_GUARD;SONG_OF_ELEMENTAL;SONG_OF_FLAME_GUARD;SONG_OF_STORM_GUARD;SONG_OF_WIND</slot>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>FIRE</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>WATER</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>WIND</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>EARTH</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14801" toLevel="1" name="Master's Blessing - Holy Attack Resistance">
+		<!-- The GM is always with you. For 1 hour, increases Holy/Dark Attack Resistance by 30, and Poison/Bleed Resistance by 50%. -->
+		<icon>icon.skill11567</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>ARMOR_HOLY</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="DefenceTrait">
+				<BLEED>50</BLEED>
+				<POISON>50</POISON>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>DANCE_OF_ALIGNMENT;ARMOR_UNHOLY;DANCE_OF_LIGHT;SONG_OF_INVOCATION;RESIST_BLEEDING</slot>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>HOLY</attribute>
+			</effect>
+			<effect name="DefenceAttribute">
+				<amount>30</amount>
+				<attribute>DARK</attribute>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14802" toLevel="1" name="Master's Blessing - Mental Attack Resistance">
+		<!-- The GM is always with you. For 1 hour, increases Hold/Sleep/Mental Attack Resistance by 50, Buff Cancellation Resistance by 30, and Debuff Resistance by 20. -->
+		<icon>icon.skill11824</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>5</abnormalLevel>
+		<abnormalTime>3600</abnormalTime>
+		<abnormalType>RESIST_DERANGEMENT</abnormalType>
+		<affectObject>FRIEND</affectObject>
+		<affectRange>2000</affectRange>
+		<affectScope>POINT_BLANK</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>1</effectPoint>
+		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>85</magicLevel>
+		<mpConsume>1</mpConsume>
+		<reuseDelay>1000</reuseDelay>
+		<effects>
+			<effect name="DefenceTrait">
+				<HOLD>50</HOLD>
+				<DERANGEMENT>50</DERANGEMENT>
+				<SLEEP>50</SLEEP>
+			</effect>
+			<effect name="DispelBySlotProbability">
+				<dispel>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</dispel>
+				<rate>100</rate>
+			</effect>
+			<effect name="BlockAbnormalSlot">
+				<slot>DANCE_OF_PROTECTION;RESIST_DEBUFF_DISPEL</slot>
+			</effect>
+			<effect name="ResistDispelByCategory">
+				<amount>30</amount>
+				<slot>BUFF</slot>
+			</effect>
+			<effect name="ResistAbnormalByCategory">
+				<amount>20</amount>
+				<slot>DEBUFF</slot>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14803" toLevel="1" name="Garden Dark Magic">
+		<!-- Body is rigid and paralyzed. -->
+		<icon>icon.skill0279</icon>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>1</abnormalLevel>
+		<abnormalTime>10</abnormalTime>
+		<abnormalType>PARALYZE</abnormalType>
+		<abnormalVisualEffect>PARALYZE</abnormalVisualEffect>
+		<affectScope>SINGLE</affectScope>
+		<basicProperty>NONE</basicProperty>
+		<effectPoint>1</effectPoint>
+		<isDebuff>true</isDebuff>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>99</magicLevel>
+		<trait>PARALYZE</trait>
+		<effects>
+			<effect name="BlockActions">
+				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912</allowedSkills>
+			</effect>
+			<effect name="DefenceTrait">
+				<PARALYZE>100</PARALYZE>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14804" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 10. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShieldResist">
+				<amount>10</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14805" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 20. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>20</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14806" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 30. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>30</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14807" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 40. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>40</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14808" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 50. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>50</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14809" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 60. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>60</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14810" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 70. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>70</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14811" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 80. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>80</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14812" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 90. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>90</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14813" toLevel="1" name="Damage Reflect Resistance">
+		<!-- Increases Damage Reflect Resistance by 100. -->
+		<icon>icon.skill0350</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="DamageShield">
+				<amount>100</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14814" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has slight resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>10</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14815" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has slight resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>20</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14816" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has slight resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>30</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14817" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>40</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14818" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>50</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14819" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>60</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14820" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has very strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>70</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14821" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has very strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>80</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14822" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Has very strong resistance to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>90</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14823" toLevel="1" name="Lethal Strike Resistance">
+		<!-- Immune to half-kill and lethal strike. -->
+		<icon>icon.skill0263</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="InstantKillResist">
+				<amount>100</amount>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="14824" toLevel="1" name="Event Neutralization Resistance">
+		<icon>icon.skill0000</icon>
+		<operateType>P</operateType>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>50</magicLevel>
+		<effects>
+			<!-- TODO p_abnormal_rate_limit -->
+			<effect name="DefenceTrait">
+				<HOLD>100</HOLD>
+				<DERANGEMENT>100</DERANGEMENT>
+				<SHOCK>100</SHOCK>
+				<PHYSICAL_BLOCKADE>100</PHYSICAL_BLOCKADE>
+				<KNOCKBACK>100</KNOCKBACK>
+				<PULL>100</PULL>
+				<DISARM>100</DISARM>
+				<TURN_STONE>100</TURN_STONE>
+				<SLEEP>100</SLEEP>
+				<BOSS>100</BOSS>
+				<AIRBIND>100</AIRBIND>
+				<DEPORT>100</DEPORT>
+				<PARALYZE>100</PARALYZE>
+				<CHANGEBODY>100</CHANGEBODY>
+				<KNOCKDOWN>100</KNOCKDOWN>
+			</effect>
+		</effects>
+	</skill>
+</list>

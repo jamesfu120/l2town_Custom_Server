@@ -21,10 +21,22 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * This class represents a condition that specifically targets a {@code Creature} player.<br>
+ * It is used to evaluate mechanics against players rather than non-player entities.
  * @author Sdw
  */
 public class ConditionTargetPlayer extends Condition
 {
+	/**
+	 * Checks if the target of an action is a player.<br>
+	 * This method returns {@code true} if the {@code effected} creature is a human character.<br>
+	 * It returns {@code false} otherwise.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the target is a player, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

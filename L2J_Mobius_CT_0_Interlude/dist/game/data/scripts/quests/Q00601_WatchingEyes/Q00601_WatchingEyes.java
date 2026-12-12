@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Watching Eyes (601)
+ */
 public class Q00601_WatchingEyes extends Quest
 {
 	// Items
@@ -62,7 +65,7 @@ public class Q00601_WatchingEyes extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31683-03.htm"))
+		if (event.equals("31683-03.htm") && st.isCreated())
 		{
 			if (player.getLevel() < 71)
 			{
@@ -73,7 +76,7 @@ public class Q00601_WatchingEyes extends Quest
 				st.startQuest();
 			}
 		}
-		else if (event.equals("31683-07.htm"))
+		else if (event.equals("31683-07.htm") && st.isCond(2))
 		{
 			takeItems(player, PROOF_OF_AVENGER, -1);
 			

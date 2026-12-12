@@ -47,7 +47,7 @@
 		<abnormalVisualEffect>STEALTH</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<magicCriticalRate>5</magicCriticalRate>
-		<mpConsume>1</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="ChameleonRest">
 				<power>2</power>

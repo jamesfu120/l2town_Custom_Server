@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.FortManager;
@@ -34,17 +35,35 @@ import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
+/**
+ * Represents a defensive entity within an instance.<br>
+ * This class handles the logic for entities that protect specific locations or objectives.<br>
+ * It extends {@code Attackable} to allow interaction with other actors.
+ */
 public class Defender extends Attackable
 {
 	private Castle _castle = null; // the castle which the instance should defend
 	private Fort _fort = null; // the fortress which the instance should defend
 	
+	/**
+	 * Creates a new {@code Defender} instance.<br>
+	 * This constructor initializes the defender using a provided template.<br>
+	 * It sets the {@code InstanceType} to {@code Defender}.
+	 * @param template The {@code NpcTemplate} used to create this defender.
+	 */
 	public Defender(NpcTemplate template)
 	{
 		super(template);
 		setInstanceType(InstanceType.Defender);
 	}
 	
+	/**
+	 * Applies damage to this entity from an attacker.<br>
+	 * This method also triggers a hate increase for nearby {@code Defender} objects.
+	 * @param attacker The {@code Creature} performing the attack.
+	 * @param damage The amount of damage to apply.
+	 * @param skill The {@code Skill} used to perform the attack.
+	 */
 	@Override
 	public void addDamage(Creature attacker, int damage, Skill skill)
 	{
@@ -53,8 +72,10 @@ public class Defender extends Attackable
 	}
 	
 	/**
-	 * Return True if a siege is in progress and the Creature attacker isn't a Defender.
-	 * @param attacker The Creature that the SiegeGuard try to attack
+	 * Checks if the defender can be attacked by a specific creature.<br>
+	 * This method validates if the attacker is a playable player and if they are an enemy during an active siege.
+	 * @param attacker The {@code Creature} attempting to perform the attack.
+	 * @return {@code true} if the attacker is allowed to hit this defender, {@code false} otherwise.
 	 */
 	@Override
 	public boolean isAutoAttackable(Creature attacker)
@@ -82,6 +103,11 @@ public class Defender extends Attackable
 		return false;
 	}
 	
+	/**
+	 * Checks if the defender uses random animations.<br>
+	 * This method currently always returns {@code false}.
+	 * @return {@code true} if random animations are enabled, otherwise {@code false}.
+	 */
 	@Override
 	public boolean hasRandomAnimation()
 	{
@@ -89,7 +115,9 @@ public class Defender extends Attackable
 	}
 	
 	/**
-	 * This method forces guard to return to home location previously set
+	 * Moves the defender back to its original spawn point.<br>
+	 * This method checks if the entity is too far from its spawn location.<br>
+	 * If it is outside the allowed radius, it clears aggro and moves home.
 	 */
 	@Override
 	public void returnHome()
@@ -99,29 +127,39 @@ public class Defender extends Attackable
 			return;
 		}
 		
-		if (getSpawn() == null)
+		final Spawn spawn = getSpawn();
+		if (spawn == null)
 		{
 			return;
 		}
 		
-		if (!isInsideRadius2D(getSpawn(), 40))
+		if (!isInsideRadius2D(spawn, 40))
 		{
 			clearAggroList();
 			
 			if (hasAI())
 			{
-				getAI().setIntentionMoveTo(getSpawn().getLocation());
+				getAI().setIntentionMoveTo(spawn.getLocation());
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when the {@code Defender} instance is first created.<br>
+	 * It initializes the associated {@code Fort} and {@code Castle} based on current coordinates.<br>
+	 * It logs a warning if the entity spawns outside of any valid zone.
+	 */
 	@Override
 	public void onSpawn()
 	{
 		super.onSpawn();
 		
-		_fort = FortManager.getInstance().getFort(getX(), getY(), getZ());
-		_castle = CastleManager.getInstance().getCastle(getX(), getY(), getZ());
+		final int x = getX();
+		final int y = getY();
+		final int z = getZ();
+		
+		_fort = FortManager.getInstance().getFort(x, y, z);
+		_castle = CastleManager.getInstance().getCastle(x, y, z);
 		if ((_fort == null) && (_castle == null))
 		{
 			LOGGER.warning("Defender spawned outside of Fortress or Castle zone!" + this);
@@ -129,7 +167,11 @@ public class Defender extends Attackable
 	}
 	
 	/**
-	 * Custom onAction behaviour. Note that super() is not called because guards need extra check to see if a player should interact or ATTACK them when clicked.
+	 * Handles actions performed by a {@code Player} on this defender.<br>
+	 * It checks if the player can target the entity and updates their AI intentions.<br>
+	 * If the interaction is successful, it sets the attack or interact intention based on distance.
+	 * @param player The {@code Player} performing the action.
+	 * @param interact Whether the player is attempting to interact with the defender.
 	 */
 	@Override
 	public void onAction(Player player, boolean interact)
@@ -165,6 +207,13 @@ public class Defender extends Attackable
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Executes a magic skill and updates the current target.<br>
+	 * This method finds the nearest {@code Defender} or eligible {@code Player} with the lowest health.<br>
+	 * It then sets this entity to attack that specific target.<br>
+	 * Finally, it calls the superclass {@code useMagic} method.
+	 * @param skill The {@code Skill} to be used by the defender.
+	 */
 	@Override
 	public void useMagic(Skill skill)
 	{
@@ -209,6 +258,14 @@ public class Defender extends Attackable
 		super.useMagic(skill);
 	}
 	
+	/**
+	 * Increases the hate level of a {@code Creature} based on damage dealt.<br>
+	 * This method updates how much an attacker is targeted by the defender.<br>
+	 * It handles specific logic to prevent unnecessary hate during siege events.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 * @param damage The amount of damage dealt to the defender.
+	 * @param aggro The amount of hate to add to the attacker.
+	 */
 	@Override
 	public void addDamageHate(Creature attacker, long damage, long aggro)
 	{

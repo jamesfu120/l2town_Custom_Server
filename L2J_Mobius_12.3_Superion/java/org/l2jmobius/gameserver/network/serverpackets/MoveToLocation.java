@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client to move a {@code Creature} to a specific location.<br>
+ * It updates the visual position of an entity on the player's screen.
+ */
 public class MoveToLocation extends ServerPacket
 {
 	private final int _objectId;
@@ -35,6 +39,11 @@ public class MoveToLocation extends ServerPacket
 	private final int _yDst;
 	private final int _zDst;
 	
+	/**
+	 * This packet updates the client on a {@code Creature} movement.<br>
+	 * It captures the current coordinates and the destination coordinates.
+	 * @param creature The {@code Creature} whose position is being updated.
+	 */
 	public MoveToLocation(Creature creature)
 	{
 		_objectId = creature.getObjectId();
@@ -59,6 +68,12 @@ public class MoveToLocation extends ServerPacket
 		buffer.writeInt(_z);
 	}
 	
+	/**
+	 * Checks if the packet can be dropped by the client.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

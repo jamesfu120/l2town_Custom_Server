@@ -21,22 +21,40 @@
 package org.l2jmobius.gameserver.managers.events;
 
 /**
+ * Manages the logic and lifecycle of event shrines within the game world.<br>
+ * This class handles the creation, updates, and removal of shrine objects.
  * @author Mobius
  */
 public class EventShrineManager
 {
 	private static boolean ENABLE_SHRINES = false;
 	
+	/**
+	 * Checks if the shrine events are currently active.<br>
+	 * This method returns the current state of the {@code ENABLE_SHRINES} flag.
+	 * @return {@code true} if shrines are enabled, {@code false} otherwise.
+	 */
 	public boolean areShrinesEnabled()
 	{
 		return ENABLE_SHRINES;
 	}
 	
+	/**
+	 * Updates the status of event shrines.<br>
+	 * Sets whether shrines are currently active or inactive.
+	 * @param enabled The {@code boolean} value to set for shrine activity.
+	 */
 	public void setEnabled(boolean enabled)
 	{
 		ENABLE_SHRINES = enabled;
 	}
 	
+	/**
+	 * Retrieves the global instance of the {@code EventShrineManager}.<br>
+	 * This method follows the singleton pattern.<br>
+	 * Use this to access shrine management features throughout the application.
+	 * @return The single instance of {@code EventShrineManager}.
+	 */
 	public static EventShrineManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

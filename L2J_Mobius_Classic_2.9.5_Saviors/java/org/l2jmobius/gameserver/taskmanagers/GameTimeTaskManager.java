@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.OnDayNightChange;
 
 /**
- * GameTime task manager class.
+ * Manages the progression of in-game time.<br>
+ * This {@code GameTimeTaskManager} handles periodic updates to the game world's clock.
  * @author Forsaiken, Mobius
  */
 public class GameTimeTaskManager extends Thread
@@ -45,6 +46,12 @@ public class GameTimeTaskManager extends Thread
 	private int _gameTime;
 	private int _gameHour;
 	
+	/**
+	 * Initializes the {@code GameTimeTaskManager}.<br>
+	 * Sets up the thread as a daemon with high priority.<br>
+	 * Establishes the initial reference time for game calculations.<br>
+	 * Starts the background execution of the task manager.
+	 */
 	protected GameTimeTaskManager()
 	{
 		super("GameTimeTaskManager");
@@ -91,34 +98,61 @@ public class GameTimeTaskManager extends Thread
 		}
 	}
 	
+	/**
+	 * Checks if the current game time is set to night.<br>
+	 * This method returns the state of the {@code _isNight} variable.
+	 * @return {@code true} if it is currently night, or {@code false} otherwise.
+	 */
 	public boolean isNight()
 	{
 		return _isNight;
 	}
 	
 	/**
-	 * @return The actual GameTime tick. Directly taken from current time.
+	 * Retrieves the current number of game ticks.<br>
+	 * This value represents the total elapsed time in ticks since the server started.
+	 * @return The current count of {@code _gameTicks}.
 	 */
 	public int getGameTicks()
 	{
 		return _gameTicks;
 	}
 	
+	/**
+	 * Retrieves the current time in the game world.<br>
+	 * This value represents the total elapsed time since the start of the game day.
+	 * @return The current {@code int} value for the game time.
+	 */
 	public int getGameTime()
 	{
 		return _gameTime;
 	}
 	
+	/**
+	 * Retrieves the current hour of the game world.<br>
+	 * This value is based on the internal game time clock.
+	 * @return The current game hour as an {@code int}.
+	 */
 	public int getGameHour()
 	{
 		return _gameHour;
 	}
 	
+	/**
+	 * Returns the current minute of the game time.<br>
+	 * This value is calculated based on the total {@code _gameTime}.
+	 * @return The current game minute as an {@code int}.
+	 */
 	public int getGameMinute()
 	{
 		return _gameTime % 60;
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code GameTimeTaskManager}.<br>
+	 * Use this method to access the global game time manager.
+	 * @return The single instance of {@code GameTimeTaskManager}.
+	 */
 	public static GameTimeTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

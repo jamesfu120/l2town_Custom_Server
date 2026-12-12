@@ -19,7 +19,8 @@ package org.l2jmobius.gameserver.interfaces;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
- * Object world location storage and update interface.
+ * This interface defines the methods for storing and updating an object's position in the game world.<br>
+ * It allows entities to manage their spatial coordinates and movement.
  * @author Zoey76
  */
 public interface IPositionable extends ILocational
@@ -43,12 +44,6 @@ public interface IPositionable extends ILocational
 	 * @param heading the new heading
 	 */
 	void setHeading(int heading);
-	
-	/**
-	 * Changes the instance zone ID of this object.
-	 * @param instanceId the ID of the instance zone to put this object in (0 - not in any instance)
-	 */
-	void setInstanceId(int instanceId);
 	
 	/**
 	 * Changes the location of this object.

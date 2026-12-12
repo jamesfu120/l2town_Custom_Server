@@ -29,12 +29,8 @@ import org.l2jmobius.loginserver.network.LoginClient;
 
 /**
  * Base implementation for all incoming login client packets.<br>
- * Provides a common, exception safe wrapper around the packet body parsing.
- * <ul>
- * <li>Delegates packet parsing to subclasses via {@link #readImpl()}.</li>
- * <li>Catches and logs unexpected exceptions during packet read.</li>
- * <li>Associates each packet with a {@link LoginClient} instance.</li>
- * </ul>
+ * Provides a common, exception-safe wrapper around the packet body parsing.<br>
+ * This class associates each packet with a {@code LoginClient} instance and delegates parsing to subclasses via {@code readImpl()}.
  * @author BazookaRpm
  */
 public abstract class LoginClientPacket extends ReadablePacket<LoginClient>
@@ -43,9 +39,10 @@ public abstract class LoginClientPacket extends ReadablePacket<LoginClient>
 	private static final Logger LOGGER = Logger.getLogger(LoginClientPacket.class.getName());
 	
 	/**
-	 * Executes the packet read logic with centralized exception handling.<br>
-	 * Subclasses implement their parsing in {@link #readImpl()}.
-	 * @return {@code true} if the packet was read successfully, {@code false} otherwise.
+	 * Reads the data for this packet.<br>
+	 * This method calls {@code readImpl()} and handles any exceptions.<br>
+	 * If an error occurs, it logs a severe message to the logger.
+	 * @return {@code true} if the packet was read successfully, or {@code false} if an exception occurred.
 	 */
 	@Override
 	public boolean read()

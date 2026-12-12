@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Handles a request from the client to save a specific bookmark slot.<br>
+ * This packet allows players to persist their chosen bookmarks in the game database.
  * @author Mobius
  */
 public class RequestSaveBookMarkSlot extends ClientPacket
@@ -53,6 +55,6 @@ public class RequestSaveBookMarkSlot extends ClientPacket
 			return;
 		}
 		
-		player.teleportBookmarkAdd(player.getX(), player.getY(), player.getZ(), icon, tag, name);
+		player.getTeleportBookmarkList().add(player.getX(), player.getY(), player.getZ(), icon, tag, name);
 	}
 }

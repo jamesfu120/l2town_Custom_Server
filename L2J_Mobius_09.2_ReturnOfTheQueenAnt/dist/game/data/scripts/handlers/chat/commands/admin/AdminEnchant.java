@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the admin command to enchant an item for a player.<br>
+ * This class allows administrators to manually apply enchantments to specific items in a player's inventory.
  * @author CostyKiller
  */
 public class AdminEnchant implements IAdminCommandHandler
@@ -99,6 +101,14 @@ public class AdminEnchant implements IAdminCommandHandler
 		"admin_enchant"
 	};
 	
+	/**
+	 * Processes admin commands related to enchanting equipment.<br>
+	 * It handles setting specific enchantment levels for various armor slots.<br>
+	 * It also displays the main enchantment menu when requested.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -375,6 +385,14 @@ public class AdminEnchant implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Sets the enchantment level for a specific equipment slot.<br>
+	 * This method identifies the target player and updates their item's enchantment.<br>
+	 * It also handles over-enchantment protection based on the item type.
+	 * @param activeChar The {@code Player} executing the command.
+	 * @param ench The new enchantment level to apply.
+	 * @param slot The inventory slot index of the equipment.
+	 */
 	private void setEnchant(Player activeChar, int ench, int slot)
 	{
 		// Get the target.
@@ -405,24 +423,27 @@ public class AdminEnchant implements IAdminCommandHandler
 			{
 				if (itemInstance.isWeapon())
 				{
-					if (enchant > EnchantItemGroupsData.getInstance().getMaxWeaponEnchant())
+					final int maxWeaponEnchant = EnchantItemGroupsData.getInstance().getMaxWeaponEnchant();
+					if (enchant > maxWeaponEnchant)
 					{
-						activeChar.sendSysMessage("Maximum enchantment for weapon items is " + EnchantItemGroupsData.getInstance().getMaxWeaponEnchant() + ".");
-						enchant = EnchantItemGroupsData.getInstance().getMaxWeaponEnchant();
+						activeChar.sendSysMessage("Maximum enchantment for weapon items is " + maxWeaponEnchant + ".");
+						enchant = maxWeaponEnchant;
 					}
 				}
 				else if (itemInstance.getTemplate().getType2() == ItemTemplate.TYPE2_ACCESSORY)
 				{
-					if (enchant > EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant())
+					final int maxAccessoryEnchant = EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant();
+					if (enchant > maxAccessoryEnchant)
 					{
-						activeChar.sendSysMessage("Maximum enchantment for accessory items is " + EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant() + ".");
-						enchant = EnchantItemGroupsData.getInstance().getMaxAccessoryEnchant();
+						activeChar.sendSysMessage("Maximum enchantment for accessory items is " + maxAccessoryEnchant + ".");
+						enchant = maxAccessoryEnchant;
 					}
 				}
 				else if (enchant > EnchantItemGroupsData.getInstance().getMaxArmorEnchant())
 				{
-					activeChar.sendSysMessage("Maximum enchantment for armor items is " + EnchantItemGroupsData.getInstance().getMaxArmorEnchant() + ".");
-					enchant = EnchantItemGroupsData.getInstance().getMaxArmorEnchant();
+					final int maxArmorEnchant = EnchantItemGroupsData.getInstance().getMaxArmorEnchant();
+					activeChar.sendSysMessage("Maximum enchantment for armor items is " + maxArmorEnchant + ".");
+					enchant = maxArmorEnchant;
 				}
 			}
 			
@@ -435,11 +456,19 @@ public class AdminEnchant implements IAdminCommandHandler
 			player.broadcastUserInfo();
 			
 			// Information.
-			activeChar.sendSysMessage("Changed enchantment of " + player.getName() + "'s " + itemInstance.getTemplate().getName() + " from " + curEnchant + " to " + enchant + ".");
-			player.sendMessage("Admin has changed the enchantment of your " + itemInstance.getTemplate().getName() + " from " + curEnchant + " to " + enchant + ".");
+			final String templateName = itemInstance.getTemplate().getName();
+			activeChar.sendSysMessage("Changed enchantment of " + player.getName() + "'s " + templateName + " from " + curEnchant + " to " + enchant + ".");
+			player.sendMessage("Admin has changed the enchantment of your " + templateName + " from " + curEnchant + " to " + enchant + ".");
 		}
 	}
 	
+	/**
+	 * Displays the admin enchantment interface to a player.<br>
+	 * The method determines which HTML page to show based on the provided page number.<br>
+	 * It handles target validation and populates specific item data for artifacts and agathions.
+	 * @param activeChar The {@code Player} who will receive the HTML message.
+	 * @param currentPage The integer representing the page index to display.
+	 */
 	private void showMainPage(Player activeChar, int currentPage)
 	{
 		final Player player = activeChar.getTarget() != null ? activeChar.getTarget().asPlayer() : activeChar;
@@ -449,132 +478,150 @@ public class AdminEnchant implements IAdminCommandHandler
 			return;
 		}
 		
-		if (currentPage == 1)
+		switch (currentPage)
 		{
-			AdminHtml.showAdminHtml(activeChar, "enchant.htm");
-		}
-		else if (currentPage == 2)
-		{
-			String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantArtifact.htm");
-			Item findItem = null;
-			int currentEnch = 0;
-			for (int i = 0; i < 21; i++)
+			case 1:
 			{
-				final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_ARTIFACT1 + i));
-				findItem = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_ARTIFACT1 + i);
-				if (findItem != null) // null check for unequipped slots
+				AdminHtml.showAdminHtml(activeChar, "enchant.htm");
+				break;
+			}
+			case 2:
+			{
+				String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantArtifact.htm");
+				Item findItem = null;
+				int currentEnch = 0;
+				for (int i = 0; i < 21; i++)
 				{
-					currentEnch = findItem.getEnchantLevel();
-				}
-				
-				// If no agathion in slot - returns blank square icon.
-				if (item == null)
-				{
-					getVars = getVars.replace("%ar" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
-					getVars = getVars.replace("%ar" + i + "_ench%", " ");
-				}
-				else
-				{
-					getVars = getVars.replace("%ar" + i + "_icon%", item.getIcon() == null ? "icon.etc_question_mark_i00" : item.getIcon());
-					
-					// If enchant value is 0 - show "blank instead of 0.
-					if (currentEnch != 0)
+					final int paperdollId = Inventory.PAPERDOLL_ARTIFACT1 + i;
+					final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(paperdollId));
+					findItem = player.getInventory().getPaperdollItem(paperdollId);
+					if (findItem != null) // null check for unequipped slots
 					{
-						getVars = getVars.replace("%ar" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						currentEnch = findItem.getEnchantLevel();
+					}
+					
+					// If no agathion in slot - returns blank square icon.
+					if (item == null)
+					{
+						getVars = getVars.replace("%ar" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
+						getVars = getVars.replace("%ar" + i + "_ench%", " ");
 					}
 					else
 					{
-						getVars = getVars.replace("%ar" + i + "_ench%", " "); // send "space" so displays icon correctly
+						final String icon = item.getIcon();
+						getVars = getVars.replace("%ar" + i + "_icon%", icon == null ? "icon.etc_question_mark_i00" : icon);
+						
+						// If enchant value is 0 - show "blank instead of 0.
+						if (currentEnch != 0)
+						{
+							getVars = getVars.replace("%ar" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						}
+						else
+						{
+							getVars = getVars.replace("%ar" + i + "_ench%", " "); // send "space" so displays icon correctly
+						}
 					}
 				}
-			}
-			
-			final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
-			html.setHtml(getVars);
-			activeChar.sendPacket(html);
-		}
-		else if (currentPage == 3)
-		{
-			String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantAgathion.htm");
-			Item findItem = null;
-			int currentEnch = 0;
-			for (int i = 0; i < 5; i++)
-			{
-				final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_AGATHION1 + i));
-				findItem = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_AGATHION1 + i);
-				if (findItem != null) // null check for unequipped slots
-				{
-					currentEnch = findItem.getEnchantLevel();
-				}
 				
-				// If no agathion in slot - returns blank square icon.
-				if (item == null)
+				final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+				html.setHtml(getVars);
+				activeChar.sendPacket(html);
+				break;
+			}
+			case 3:
+			{
+				String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantAgathion.htm");
+				Item findItem = null;
+				int currentEnch = 0;
+				for (int i = 0; i < 5; i++)
 				{
-					getVars = getVars.replace("%ag" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
-					getVars = getVars.replace("%ag" + i + "_ench%", " ");
-				}
-				else
-				{
-					getVars = getVars.replace("%ag" + i + "_icon%", item.getIcon() == null ? "icon.etc_question_mark_i00" : item.getIcon());
-					
-					// If enchant value is 0 - show "blank instead of 0.
-					if (currentEnch != 0)
+					final int paperdollId = Inventory.PAPERDOLL_AGATHION1 + i;
+					final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(paperdollId));
+					findItem = player.getInventory().getPaperdollItem(paperdollId);
+					if (findItem != null) // null check for unequipped slots
 					{
-						getVars = getVars.replace("%ag" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						currentEnch = findItem.getEnchantLevel();
+					}
+					
+					// If no agathion in slot - returns blank square icon.
+					if (item == null)
+					{
+						getVars = getVars.replace("%ag" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
+						getVars = getVars.replace("%ag" + i + "_ench%", " ");
 					}
 					else
 					{
-						getVars = getVars.replace("%ag" + i + "_ench%", " "); // send "space" so displays icon correctly
+						final String icon = item.getIcon();
+						getVars = getVars.replace("%ag" + i + "_icon%", icon == null ? "icon.etc_question_mark_i00" : icon);
+						
+						// If enchant value is 0 - show "blank instead of 0.
+						if (currentEnch != 0)
+						{
+							getVars = getVars.replace("%ag" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						}
+						else
+						{
+							getVars = getVars.replace("%ag" + i + "_ench%", " "); // send "space" so displays icon correctly
+						}
 					}
 				}
-			}
-			
-			final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
-			html.setHtml(getVars);
-			activeChar.sendPacket(html);
-		}
-		else if (currentPage == 4)
-		{
-			String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantTalisman.htm");
-			Item findItem = null;
-			int currentEnch = 0;
-			for (int i = 0; i < 6; i++)
-			{
-				final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(Inventory.PAPERDOLL_DECO1 + i));
-				findItem = player.getInventory().getPaperdollItem(Inventory.PAPERDOLL_DECO1 + i);
-				if (findItem != null) // null check for unequipped slots
-				{
-					currentEnch = findItem.getEnchantLevel();
-				}
 				
-				// If no talisman in slot - returns blank square icon.
-				if (item == null)
+				final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+				html.setHtml(getVars);
+				activeChar.sendPacket(html);
+				break;
+			}
+			case 4:
+			{
+				String getVars = HtmCache.getInstance().getHtm(activeChar, "data/html/admin/enchantTalisman.htm");
+				Item findItem = null;
+				int currentEnch = 0;
+				for (int i = 0; i < 6; i++)
 				{
-					getVars = getVars.replace("%t" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
-					getVars = getVars.replace("%t" + i + "_ench%", " ");
-				}
-				else
-				{
-					getVars = getVars.replace("%t" + i + "_icon%", item.getIcon() == null ? "icon.etc_question_mark_i00" : item.getIcon());
-					
-					// If enchant value is 0 - show "blank instead of 0.
-					if (currentEnch != 0)
+					final int paperdollId = Inventory.PAPERDOLL_DECO1 + i;
+					final ItemTemplate item = ItemData.getInstance().getTemplate(player.getInventory().getPaperdollItemId(paperdollId));
+					findItem = player.getInventory().getPaperdollItem(paperdollId);
+					if (findItem != null) // null check for unequipped slots
 					{
-						getVars = getVars.replace("%t" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						currentEnch = findItem.getEnchantLevel();
+					}
+					
+					// If no talisman in slot - returns blank square icon.
+					if (item == null)
+					{
+						getVars = getVars.replace("%t" + i + "_icon%", "L2UI_CT1.Windows.Windows_DF_TooltipBG");
+						getVars = getVars.replace("%t" + i + "_ench%", " ");
 					}
 					else
 					{
-						getVars = getVars.replace("%t" + i + "_ench%", " "); // send "space" so displays icon correctly
+						final String icon = item.getIcon();
+						getVars = getVars.replace("%t" + i + "_icon%", icon == null ? "icon.etc_question_mark_i00" : icon);
+						
+						// If enchant value is 0 - show "blank instead of 0.
+						if (currentEnch != 0)
+						{
+							getVars = getVars.replace("%t" + i + "_ench%", Integer.toString(currentEnch)); // send ench value
+						}
+						else
+						{
+							getVars = getVars.replace("%t" + i + "_ench%", " "); // send "space" so displays icon correctly
+						}
 					}
 				}
+				
+				final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
+				html.setHtml(getVars);
+				activeChar.sendPacket(html);
+				break;
 			}
-			
-			final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
-			html.setHtml(getVars);
-			activeChar.sendPacket(html);
 		}
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

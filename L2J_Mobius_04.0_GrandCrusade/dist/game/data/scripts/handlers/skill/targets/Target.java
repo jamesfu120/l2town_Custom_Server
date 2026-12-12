@@ -25,17 +25,34 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Any friendly selected target or enemy if force use. Works on dead targets or doors as well.
+ * This class handles skill targets for any selected entity.<br>
+ * It supports friendly targets, enemies, dead entities, and doors when forced use is active.
  * @author Nik
  */
 public class Target implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this object.<br>
+	 * This method returns the {@code TARGET} value from the {@code TargetType} enum.
+	 * @return The {@code TargetType} of this handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.TARGET;
 	}
 	
+	/**
+	 * Determines the valid {@code WorldObject} for a skill based on several conditions.<br>
+	 * It validates if the target is a creature, within range, and visible by the caster.
+	 * @param creature The {@code Creature} attempting to use the skill.
+	 * @param selectedTarget The {@code WorldObject} currently targeted by the user.
+	 * @param skill The {@code Skill} being executed.
+	 * @param forceUse Whether to ignore certain target restrictions.
+	 * @param dontMove If {@code true}, prevents moving toward the target to reach cast range.
+	 * @param sendMessage Whether to send a system message if the target is invalid.
+	 * @return The validated {@code WorldObject} or {@code null} if the target is invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -62,6 +79,17 @@ public class Target implements ITargetTypeHandler
 			return target;
 		}
 		
+		// You cannot target dead creatures, the body skills declare their own target type.
+		if (target.isDead() && !skill.isStayAfterDeath())
+		{
+			if (sendMessage)
+			{
+				creature.sendPacket(SystemMessageId.INVALID_TARGET);
+			}
+			
+			return null;
+		}
+		
 		// Check for cast range if character cannot move. TODO: char will start follow until within castrange, but if his moving is blocked by geodata, this msg will be sent.
 		if (dontMove && (creature.calculateDistance2D(target) > skill.getCastRange()))
 		{
@@ -73,7 +101,8 @@ public class Target implements ITargetTypeHandler
 			return null;
 		}
 		
-		if (skill.isFlyType() && !GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), target.getX(), target.getY(), target.getZ(), creature.getInstanceWorld()))
+		final boolean isFlyType = skill.isFlyType();
+		if (isFlyType && !GeoEngine.getInstance().canMoveToTarget(creature.getX(), creature.getY(), creature.getZ(), target.getX(), target.getY(), target.getZ(), creature.getInstanceWorld()))
 		{
 			if (sendMessage)
 			{
@@ -84,7 +113,7 @@ public class Target implements ITargetTypeHandler
 		}
 		
 		// Geodata check when character is within range.
-		if (!GeoEngine.getInstance().canSeeTarget(creature, target) || (skill.isFlyType() && !GeoEngine.getInstance().canMoveToTarget(creature, target)))
+		if (!GeoEngine.getInstance().canSeeTarget(creature, target) || (isFlyType && !GeoEngine.getInstance().canMoveToTarget(creature, target)))
 		{
 			if (sendMessage)
 			{

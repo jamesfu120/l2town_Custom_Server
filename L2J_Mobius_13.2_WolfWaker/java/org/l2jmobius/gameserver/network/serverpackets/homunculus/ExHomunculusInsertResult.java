@@ -27,12 +27,19 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExHomunculus} insertion attempt.<br>
+ * It informs the player whether the action was successful or failed.
  * @author Mobius
  */
 public class ExHomunculusInsertResult extends ServerPacket
 {
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code ExHomunculusInsertResult} packet.<br>
+	 * This constructor initializes the result with a specific type.
+	 * @param type The integer value representing the result type.
+	 */
 	public ExHomunculusInsertResult(int type)
 	{
 		_type = type;

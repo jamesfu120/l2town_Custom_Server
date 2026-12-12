@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="rion_t18_14_001">
+		<territories>
+			<territory name="rion_t18_14_001" minZ="-388" maxZ="-88">
+				<node x="-51344" y="-113300" />
+				<node x="-47452" y="-113280" />
+				<node x="-47452" y="-109232" />
+				<node x="-49824" y="-107692" />
+				<node x="-52148" y="-109344" />
+			</territory>
+		</territories>
+		<npc id="18003" count="9" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20531" count="3" respawnTime="15sec" /> <!-- Young Prairie Keltir -->
+		<npc id="20535" count="3" respawnTime="15sec" /> <!-- Prairie Keltir -->
+		<npc id="20538" count="3" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+	</spawn>
+	<spawn name="rion_t18_14_002">
+		<territories>
+			<territory name="rion_t18_14_002" minZ="-844" maxZ="-144">
+				<node x="-48060" y="-108820" />
+				<node x="-45772" y="-109180" />
+				<node x="-45080" y="-107524" />
+				<node x="-46448" y="-106120" />
+				<node x="-49292" y="-108036" />
+			</territory>
+		</territories>
+		<npc id="20538" count="4" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="4" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_003">
+		<territories>
+			<territory name="rion_t18_14_003" minZ="-2264" maxZ="-1464">
+				<node x="-49100" y="-106012" />
+				<node x="-44748" y="-104048" />
+				<node x="-44984" y="-102752" />
+				<node x="-47524" y="-101604" />
+				<node x="-50636" y="-102012" />
+				<node x="-51388" y="-105812" />
+			</territory>
+		</territories>
+		<npc id="20475" count="6" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20311" count="6" respawnTime="15sec" /> <!-- Rakeclaw Imp -->
+		<npc id="20365" count="6" respawnTime="15sec" /> <!-- Mountain Fungus -->
+	</spawn>
+	<spawn name="rion_t18_14_004">
+		<territories>
+			<territory name="rion_t18_14_004" minZ="-2244" maxZ="-1244">
+				<node x="-52944" y="-108320" />
+				<node x="-51900" y="-107744" />
+				<node x="-50464" y="-105952" />
+				<node x="-51524" y="-105884" />
+				<node x="-52840" y="-107260" />
+			</territory>
+		</territories>
+		<npc id="20363" count="4" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+	</spawn>
+	<spawn name="rion_t18_14_005">
+		<territories>
+			<territory name="rion_t18_14_005" minZ="-356" maxZ="-56">
+				<node x="-49360" y="-117304" />
+				<node x="-47552" y="-117340" />
+				<node x="-47548" y="-113956" />
+				<node x="-51276" y="-113952" />
+				<node x="-51096" y="-116048" />
+			</territory>
+		</territories>
+		<npc id="18003" count="6" respawnTime="15sec" /> <!-- Bearded Keltir -->
+		<npc id="20531" count="2" respawnTime="15sec" /> <!-- Young Prairie Keltir -->
+		<npc id="20535" count="2" respawnTime="15sec" /> <!-- Prairie Keltir -->
+		<npc id="20538" count="2" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+	</spawn>
+	<spawn name="rion_t18_14_006">
+		<territories>
+			<territory name="rion_t18_14_006" minZ="-340" maxZ="-40">
+				<node x="-44912" y="-120980" />
+				<node x="-44152" y="-119864" />
+				<node x="-45008" y="-117840" />
+				<node x="-47560" y="-117400" />
+				<node x="-49224" y="-117336" />
+				<node x="-46804" y="-120552" />
+			</territory>
+		</territories>
+		<npc id="20538" count="5" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="6" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_007">
+		<territories>
+			<territory name="rion_t18_14_007" minZ="-788" maxZ="-38">
+				<node x="-44724" y="-120768" />
+				<node x="-41572" y="-123288" />
+				<node x="-38420" y="-124536" />
+				<node x="-38364" y="-124356" />
+				<node x="-44104" y="-119924" />
+			</territory>
+		</territories>
+		<npc id="20538" count="5" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="5" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_008">
+		<territories>
+			<territory name="rion_t18_14_008" minZ="-2000" maxZ="-1150">
+				<node x="-43820" y="-106404" />
+				<node x="-41380" y="-107636" />
+				<node x="-40524" y="-107472" />
+				<node x="-43376" y="-104892" />
+			</territory>
+		</territories>
+		<npc id="20538" count="2" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="3" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_009">
+		<territories>
+			<territory name="rion_t18_14_009" minZ="-2368" maxZ="-1618">
+				<node x="-40532" y="-107376" />
+				<node x="-38764" y="-107280" />
+				<node x="-37932" y="-106592" />
+				<node x="-39672" y="-106480" />
+				<node x="-40892" y="-107100" />
+			</territory>
+		</territories>
+		<npc id="20538" count="2" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="1" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="oren_t18_14_010">
+		<territories>
+			<territory name="oren_t18_14_010" minZ="-2932" maxZ="-2532">
+				<node x="-41128" y="-104868" />
+				<node x="-39720" y="-104368" />
+				<node x="-39756" y="-100792" />
+				<node x="-43728" y="-101936" />
+				<node x="-43296" y="-103496" />
+			</territory>
+		</territories>
+		<npc id="20475" count="2" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="2" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_011">
+		<territories>
+			<territory name="rion_t18_14_011" minZ="-2860" maxZ="-2460">
+				<node x="-40628" y="-105884" />
+				<node x="-37900" y="-105876" />
+				<node x="-38308" y="-105216" />
+				<node x="-39752" y="-104468" />
+				<node x="-41100" y="-104904" />
+			</territory>
+		</territories>
+		<npc id="20311" count="6" respawnTime="15sec" /> <!-- Rakeclaw Imp -->
+		<npc id="20477" count="6" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_013">
+		<territories>
+			<territory name="rion_t18_14_013" minZ="-3724" maxZ="-2624">
+				<node x="-38992" y="-103980" />
+				<node x="-38064" y="-104896" />
+				<node x="-37232" y="-103972" />
+				<node x="-37692" y="-101816" />
+				<node x="-38704" y="-101676" />
+				<node x="-39144" y="-102924" />
+			</territory>
+		</territories>
+		<npc id="20311" count="3" respawnTime="15sec" /> <!-- Rakeclaw Imp -->
+		<npc id="20477" count="3" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_014">
+		<territories>
+			<territory name="rion_t18_14_014" minZ="-3108" maxZ="-2508">
+				<node x="-37192" y="-103796" />
+				<node x="-35076" y="-102292" />
+				<node x="-35088" y="-101536" />
+				<node x="-35972" y="-101532" />
+				<node x="-36996" y="-101976" />
+			</territory>
+		</territories>
+		<npc id="20477" count="3" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+		<npc id="20312" count="2" respawnTime="15sec" /> <!-- Rakeclaw Imp Hunter -->
+	</spawn>
+	<spawn name="riom_t18_14_015">
+		<territories>
+			<territory name="riom_t18_14_015" minZ="-3020" maxZ="-2620">
+				<node x="-35048" y="-102236" />
+				<node x="-33020" y="-102276" />
+				<node x="-33044" y="-101620" />
+				<node x="-34916" y="-101436" />
+			</territory>
+		</territories>
+		<npc id="20477" count="1" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+		<npc id="20312" count="2" respawnTime="15sec" /> <!-- Rakeclaw Imp Hunter -->
+	</spawn>
+	<spawn name="rion_t18_14_016">
+		<territories>
+			<territory name="rion_t18_14_016" minZ="-1876" maxZ="-1426">
+				<node x="-38044" y="-122996" />
+				<node x="-35900" y="-123416" />
+				<node x="-36740" y="-119868" />
+				<node x="-38972" y="-119444" />
+				<node x="-40452" y="-120852" />
+				<node x="-39252" y="-122448" />
+			</territory>
+		</territories>
+		<npc id="20475" count="9" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="13" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_017">
+		<territories>
+			<territory name="rion_t18_14_017" minZ="-2024" maxZ="-1424">
+				<node x="-40516" y="-120840" />
+				<node x="-39020" y="-119344" />
+				<node x="-38852" y="-116552" />
+				<node x="-40828" y="-114648" />
+				<node x="-42840" y="-118556" />
+			</territory>
+		</territories>
+		<npc id="20475" count="8" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="9" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_018">
+		<territories>
+			<territory name="rion_t18_14_018" minZ="-1988" maxZ="-1588">
+				<node x="-38972" y="-119336" />
+				<node x="-36768" y="-119796" />
+				<node x="-35688" y="-118092" />
+				<node x="-36288" y="-116032" />
+				<node x="-37724" y="-115116" />
+				<node x="-38816" y="-116428" />
+			</territory>
+		</territories>
+		<npc id="20475" count="8" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="6" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_019">
+		<territories>
+			<territory name="rion_t18_14_019" minZ="-1884" maxZ="-1384">
+				<node x="-43340" y="-109932" />
+				<node x="-42080" y="-111408" />
+				<node x="-40940" y="-108212" />
+				<node x="-42904" y="-107148" />
+				<node x="-43696" y="-108380" />
+			</territory>
+		</territories>
+		<npc id="20475" count="4" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="6" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_020">
+		<territories>
+			<territory name="rion_t18_14_020" minZ="-2140" maxZ="-1540">
+				<node x="-41360" y="-112740" />
+				<node x="-36324" y="-109260" />
+				<node x="-36520" y="-108044" />
+				<node x="-39848" y="-107660" />
+				<node x="-40924" y="-108052" />
+				<node x="-42028" y="-111392" />
+			</territory>
+		</territories>
+		<npc id="20475" count="8" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="8" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_021">
+		<territories>
+			<territory name="rion_t18_14_021" minZ="-2208" maxZ="-1608">
+				<node x="-40296" y="-113976" />
+				<node x="-35624" y="-114336" />
+				<node x="-34580" y="-112472" />
+				<node x="-35296" y="-110504" />
+				<node x="-36268" y="-109328" />
+				<node x="-41388" y="-112776" />
+			</territory>
+		</territories>
+		<npc id="20475" count="8" respawnTime="15sec" /> <!-- Kasha Wolf -->
+		<npc id="20319" count="9" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_022">
+		<territories>
+			<territory name="rion_t18_14_022" minZ="-2236" maxZ="-1786">
+				<node x="-34116" y="-119540" />
+				<node x="-33032" y="-118132" />
+				<node x="-33072" y="-112792" />
+				<node x="-34004" y="-112772" />
+				<node x="-35000" y="-117272" />
+			</territory>
+		</territories>
+		<npc id="20311" count="3" respawnTime="15sec" /> <!-- Rakeclaw Imp -->
+		<npc id="20477" count="5" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+	</spawn>
+	<spawn name="oren_t18_14_023">
+		<territories>
+			<territory name="oren_t18_14_023" minZ="-2292" maxZ="-1892">
+				<node x="-34036" y="-112580" />
+				<node x="-33072" y="-112676" />
+				<node x="-33044" y="-107744" />
+				<node x="-35808" y="-107876" />
+			</territory>
+		</territories>
+		<npc id="20311" count="4" respawnTime="15sec" /> <!-- Rakeclaw Imp -->
+		<npc id="20477" count="5" respawnTime="15sec" /> <!-- Kasha Timber Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_024">
+		<territories>
+			<territory name="rion_t18_14_024" minZ="-284" maxZ="-84">
+				<node x="-50396" y="-115956" />
+				<node x="-48316" y="-116952" />
+				<node x="-48076" y="-115460" />
+				<node x="-49636" y="-115048" />
+			</territory>
+		</territories>
+		<npc id="20538" count="3" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="2" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_025">
+		<territories>
+			<territory name="rion_t18_14_025" minZ="-360" maxZ="-160">
+				<node x="-50444" y="-112240" />
+				<node x="-48956" y="-112352" />
+				<node x="-48032" y="-111572" />
+				<node x="-48080" y="-110392" />
+				<node x="-48980" y="-109384" />
+				<node x="-50064" y="-109380" />
+				<node x="-50796" y="-109948" />
+				<node x="-50996" y="-111008" />
+			</territory>
+		</territories>
+		<npc id="20538" count="5" respawnTime="15sec" /> <!-- Elder Prairie Keltir -->
+		<npc id="20475" count="3" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_026">
+		<territories>
+			<territory name="rion_t18_14_026" minZ="-2184" maxZ="-1584">
+				<node x="-50404" y="-104320" />
+				<node x="-49124" y="-105272" />
+				<node x="-47556" y="-104088" />
+				<node x="-47836" y="-102384" />
+				<node x="-49832" y="-102496" />
+			</territory>
+		</territories>
+		<npc id="20363" count="5" respawnTime="15sec" /> <!-- Maraku Werewolf -->
+	</spawn>
+	<spawn name="oren_t18_14_027">
+		<territories>
+			<territory name="oren_t18_14_027" minZ="-2900" maxZ="-2600">
+				<node x="-42428" y="-102760" />
+				<node x="-41088" y="-103868" />
+				<node x="-40408" y="-102604" />
+				<node x="-40740" y="-101636" />
+				<node x="-42100" y="-101900" />
+			</territory>
+		</territories>
+		<npc id="20312" count="3" respawnTime="15sec" /> <!-- Rakeclaw Imp Hunter -->
+	</spawn>
+	<spawn name="rion_t18_14_028">
+		<territories>
+			<territory name="rion_t18_14_028" minZ="-1852" maxZ="-1552">
+				<node x="-39400" y="-121576" />
+				<node x="-38464" y="-121320" />
+				<node x="-38208" y="-120188" />
+				<node x="-39444" y="-120004" />
+				<node x="-39936" y="-120524" />
+				<node x="-39988" y="-121360" />
+			</territory>
+		</territories>
+		<npc id="20319" count="3" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_029">
+		<territories>
+			<territory name="rion_t18_14_029" minZ="-1996" maxZ="-1696">
+				<node x="-41724" y="-117844" />
+				<node x="-40844" y="-119112" />
+				<node x="-39680" y="-118880" />
+				<node x="-39612" y="-116988" />
+				<node x="-40944" y="-116636" />
+			</territory>
+		</territories>
+		<npc id="20475" count="3" respawnTime="15sec" /> <!-- Kasha Wolf -->
+	</spawn>
+	<spawn name="rion_t18_14_030">
+		<territories>
+			<territory name="rion_t18_14_030" minZ="-1896" maxZ="-1496">
+				<node x="-38344" y="-118740" />
+				<node x="-37044" y="-119312" />
+				<node x="-36420" y="-118028" />
+				<node x="-37412" y="-116632" />
+				<node x="-38244" y="-117544" />
+			</territory>
+		</territories>
+		<npc id="20319" count="1" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+		<npc id="20312" count="2" respawnTime="15sec" /> <!-- Rakeclaw Imp Hunter -->
+	</spawn>
+	<spawn name="rion_t18_14_031">
+		<territories>
+			<territory name="rion_t18_14_031" minZ="-1968" maxZ="-1668">
+				<node x="-40328" y="-110508" />
+				<node x="-38920" y="-109932" />
+				<node x="-38592" y="-109020" />
+				<node x="-39324" y="-108320" />
+				<node x="-40388" y="-108492" />
+				<node x="-40908" y="-109056" />
+				<node x="-40964" y="-109680" />
+			</territory>
+		</territories>
+		<npc id="20319" count="3" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+	<spawn name="rion_t18_14_032">
+		<territories>
+			<territory name="rion_t18_14_032" minZ="-2080" maxZ="-1680">
+				<node x="-38328" y="-113608" />
+				<node x="-36908" y="-113368" />
+				<node x="-36168" y="-112104" />
+				<node x="-37644" y="-111340" />
+				<node x="-39344" y="-111476" />
+				<node x="-40084" y="-112332" />
+				<node x="-39684" y="-113380" />
+			</territory>
+		</territories>
+		<npc id="20319" count="6" respawnTime="15sec" /> <!-- Goblin Grave Robber -->
+	</spawn>
+</list>

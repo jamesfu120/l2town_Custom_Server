@@ -27,8 +27,8 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
@@ -59,7 +59,7 @@ public class Q00583_MeaningOfSurvival extends Quest
 	private static final String KILL_COUNT_VAR = "KillCount";
 	private static final int KILLING_NPCSTRING_ID1 = NpcStringId.LV_86_96_MEANING_OF_SURVIVAL_IN_PROGRESS.getId();
 	private static final int KILLING_NPCSTRING_ID2 = NpcStringId.LV_86_96_MEANING_OF_SURVIVAL_2.getId();
-	private static final QuestType QUEST_TYPE = QuestType.DAILY; // REPEATABLE, ONE_TIME, DAILY
+	private static final QuestFinishType QUEST_TYPE = QuestFinishType.DAILY; // REPEATABLE, ONE_TIME, DAILY
 	private static final boolean PARTY_QUEST = true;
 	private static final int KILLING_COND = 1;
 	private static final int FINISH_COND = 2;
@@ -101,6 +101,11 @@ public class Q00583_MeaningOfSurvival extends Quest
 			}
 			case "30137-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}

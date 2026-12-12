@@ -46,7 +46,7 @@ import quests.Q10753_WindsOfFateChoices.Q10753_WindsOfFateChoices;
 
 /**
  * This class handles the logic for the {@code ChamberOfProphecies} instance.<br>
- * It manages the scripts and events specific to this dungeon area.
+ * It manages the scripts and events required for players to complete this specific dungeon.
  * @author Gigi, Mobius, Shifu
  */
 public class ChamberOfProphecies extends InstanceScript
@@ -124,6 +124,616 @@ public class ChamberOfProphecies extends InstanceScript
 		addStartNpc(KAIN_VAN_HALTER);
 		addFirstTalkId(KAIN_VAN_HALTER, GRAIL, MYSTERIOUS_WIZARD);
 		addTalkId(KAIN_VAN_HALTER, GRAIL, MYSTERIOUS_WIZARD);
+	}
+	
+	/**
+	 * Handles various events within the Chamber of Prophecies instance.<br>
+	 * It manages quest progression, NPC behaviors, and world state changes.
+	 * @param event The unique identifier for the script event to execute.
+	 * @param npc The {@code Npc} object involved in the current event.
+	 * @param player The {@code Player} object interacting with the instance.
+	 * @return A {@code String} representing the HTML text to display, or {@code null}.
+	 */
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		switch (event)
+		{
+			case "31639-01.html":
+			case "33996-01.html":
+			case "33980-01.html":
+			case "33980-02.html":
+			{
+				htmltext = event;
+				break;
+			}
+			case "33996-02.html":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return null;
+				}
+				
+				world.openCloseDoor(DOOR_4, false);
+				world.broadcastPacket(ExShowUsm.USM_Q015_E);
+				world.despawnGroup("q10753_16_instance_grail");
+				world.spawnGroup("q10753_16_instance_wizard");
+				final Npc wizard = world.getNpc(MYSTERIOUS_WIZARD);
+				if (wizard != null)
+				{
+					wizard.setSummoner(player);
+					wizard.setTitle(player.getAppearance().getVisibleName());
+					wizard.broadcastInfo();
+				}
+				giveItems(player, ATELIA, 1);
+				showOnScreenMsg(player, NpcStringId.TALK_TO_THE_MYSTERIOUS_WIZARD, ExShowScreenMessage.TOP_CENTER, 6000);
+				htmltext = event;
+				break;
+			}
+			case "33980-03.html":
+			case "33980-04.html":
+			{
+				showOnScreenMsg(player, NpcStringId.THIS_CHOICE_CANNOT_BE_REVERSED, ExShowScreenMessage.TOP_CENTER, 6000);
+				htmltext = event;
+				break;
+			}
+			case "33980-05.html":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return null;
+				}
+				
+				world.spawnGroup("q10753_16_instance_halter_2");
+				changeInstanceStatus(world, RoomState.FINAL_PHASE);
+				startScriptTimer("DESPAWN_WIZARD", 2000, npc, player);
+				htmltext = event;
+				break;
+			}
+			case "enterInstance":
+			{
+				final QuestState qs = player.getQuestState(Q10753_WindsOfFateChoices.class.getSimpleName());
+				if (qs != null)
+				{
+					enterInstance(player, npc, TEMPLATE_ID);
+					if (hasQuestItems(player, PROPHECY_MACHINE))
+					{
+						takeItems(player, PROPHECY_MACHINE, 1);
+					}
+					
+					qs.setCond(16, true);
+				}
+				break;
+			}
+			case "teleport":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return null;
+				}
+				
+				cancelAllHelperTimers(world.getNpc(HELPER_VAN_HALTER), world.getNpc(HELPER_FERIN), player);
+				deleteAllNpcs(world, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
+				
+				final RoomState teleportState = getState(world);
+				if ((teleportState != null) && (teleportState.ordinal() < RoomState.ROOM3_SPAWNED.ordinal()))
+				{
+					player.teleToLocation(FIRST_ROOM_LOC);
+				}
+				else
+				{
+					player.teleToLocation(THIRD_ROOM_LOC);
+				}
+				
+				addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, world.getId());
+				addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
+				
+				if ((getState(world) == RoomState.ROOM1_COMBAT) && world.getAliveNpcs(Monster.class).isEmpty())
+				{
+					world.spawnGroup("wof_room1");
+				}
+				
+				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
+				final Npc ferin = world.getNpc(HELPER_FERIN);
+				if (vanHalter != null)
+				{
+					initHelperNpc(vanHalter, player);
+				}
+				if (ferin != null)
+				{
+					initHelperNpc(ferin, player);
+				}
+				startHelperTimers(vanHalter, ferin, player);
+				
+				if (vanHalter != null)
+				{
+					startCombatMonitoring(vanHalter, player);
+				}
+				break;
+			}
+			case "status":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return null;
+				}
+				
+				final RoomState statusState = getState(world);
+				if ((statusState != null) && (statusState.ordinal() < RoomState.CHOICE_PHASE.ordinal()))
+				{
+					htmltext = "31639-01.html";
+				}
+				else
+				{
+					htmltext = "31639-02.html";
+				}
+				break;
+			}
+			case "exit":
+			{
+				final Instance exitWorld = player.getInstanceWorld();
+				if (isInInstance(exitWorld))
+				{
+					cancelAllHelperTimers(exitWorld.getNpc(HELPER_VAN_HALTER), exitWorld.getNpc(HELPER_FERIN), player);
+				}
+				startScriptTimer("finish", 3000, npc, player);
+				player.sendPacket(new SystemMessage(SystemMessageId.THIS_DUNGEON_WILL_EXPIRE_IN_S1_MINUTE_S_YOU_WILL_BE_FORCED_OUT_OF_THE_DUNGEON_WHEN_THE_TIME_EXPIRES).addInt(1));
+				final QuestState qs = player.getQuestState(Q10753_WindsOfFateChoices.class.getSimpleName());
+				if (qs != null)
+				{
+					qs.setCond(17, true);
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	/**
+	 * Handles the timer events within the Chamber of Prophecies instance.<br>
+	 * It drives helper movement, combat monitoring, dialogue sequences and door handling.
+	 * @param event The unique identifier for the timer event to execute.
+	 * @param npc The {@code Npc} object involved in the current event.
+	 * @param player The {@code Player} object interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "CHECK_STATUS":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final Npc ferin = world.getNpc(HELPER_FERIN);
+				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
+				final RoomState state = getState(world);
+				if (state == null)
+				{
+					return;
+				}
+				
+				if (!world.getAliveNpcs(Monster.class).isEmpty())
+				{
+					if ((state == RoomState.ROOM1_COMBAT) || (state == RoomState.ROOM2_SPAWNED) || (state == RoomState.ROOM2_COMBAT) || (state == RoomState.ROOM3_SPAWNED) || (state == RoomState.ROOM3_BOSS))
+					{
+						startCombatMonitoring(npc, player);
+					}
+					break;
+				}
+				
+				switch (state)
+				{
+					case ROOM1_COMBAT:
+					{
+						cancelScriptTimer("SEY2", ferin, player);
+						cancelScriptTimer("SEY_KAIN", vanHalter, player);
+						startScriptTimer("SEY2", 14000, ferin, player);
+						startScriptTimer("SEY_KAIN", 24000, vanHalter, player);
+						startScriptTimer("OPEN_DOOR1", 5000, npc, player);
+						break;
+					}
+					case ROOM2_SPAWNED:
+					{
+						world.spawnGroup("wof_room2_1");
+						changeInstanceStatus(world, RoomState.ROOM2_COMBAT);
+						startCombatMonitoring(npc, player);
+						break;
+					}
+					case ROOM2_COMBAT:
+					{
+						startScriptTimer("SEY3", 8000, ferin, player);
+						startScriptTimer("OPEN_DOOR2", 5000, npc, player);
+						break;
+					}
+					case ROOM3_SPAWNED:
+					{
+						changeInstanceStatus(world, RoomState.ROOM3_BOSS);
+						world.spawnGroup("wof_room3_2");
+						world.openCloseDoor(DOOR_3, false);
+						startScriptTimer("SEY_KAIN_1", 5000, vanHalter, player);
+						startCombatMonitoring(npc, player);
+						break;
+					}
+					case ROOM3_BOSS:
+					{
+						changeInstanceStatus(world, RoomState.CHOICE_PHASE);
+						world.spawnGroup("wof_room4");
+						cancelScriptTimer("FOLLOW", vanHalter, player);
+						cancelScriptTimer("ATTACK", vanHalter, player);
+						cancelScriptTimer("ATTACK1", vanHalter, player);
+						cancelScriptTimer("ATTACK2", vanHalter, player);
+						if (vanHalter != null)
+						{
+							vanHalter.getAI().setIntentionIdle();
+						}
+						cancelScriptTimer("FOLLOW", ferin, player);
+						cancelScriptTimer("HEAL_CHECK", ferin, player);
+						if ((ferin != null) && (vanHalter != null))
+						{
+							ferin.setRunning();
+							ferin.setTarget(vanHalter);
+							ferin.getAI().setIntentionFollow(vanHalter);
+						}
+						final Npc makkum = world.getNpc(MAKKUM);
+						if (makkum != null)
+						{
+							makkum.setInvul(true);
+						}
+						startScriptTimer("SEY_KAIN_2", 3000, vanHalter, player);
+						startScriptTimer("SEY4", 7000, ferin, player);
+						break;
+					}
+					default:
+					{
+						break;
+					}
+				}
+				break;
+			}
+			case "FOLLOW":
+			{
+				if (npc == null)
+				{
+					break;
+				}
+				final Instance followWorld = player.getInstanceWorld();
+				if (!isInInstance(followWorld))
+				{
+					break;
+				}
+				final boolean isFerin = npc.getId() == HELPER_FERIN;
+				final boolean monstersAlive = !followWorld.getAliveNpcs(Monster.class).isEmpty();
+				if (isFerin || !monstersAlive)
+				{
+					if (!npc.isCastingNow())
+					{
+						npc.setRunning();
+						npc.setTarget(player);
+						npc.getAI().setIntentionFollow(player);
+					}
+					startScriptTimer("FOLLOW", 2000, npc, player, false);
+				}
+				break;
+			}
+			case "ATTACK":
+			case "ATTACK1":
+			case "ATTACK2":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world) || (npc == null))
+				{
+					return;
+				}
+				
+				npc.setRunning();
+				final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
+				if (npc.getId() == HELPER_FERIN)
+				{
+					npc.setTarget(player);
+					npc.getAI().setIntentionFollow(player);
+				}
+				else if (!monstersAlive)
+				{
+					npc.setTarget(player);
+					npc.getAI().setIntentionFollow(player);
+				}
+				else
+				{
+					boolean found = false;
+					for (Monster monster : world.getAliveNpcs(Monster.class))
+					{
+						if (monster.calculateDistance2D(npc) <= 2500)
+						{
+							addAttackDesire(npc, monster);
+							found = true;
+							break;
+						}
+					}
+					if (!found)
+					{
+						npc.setTarget(player);
+						npc.getAI().setIntentionFollow(player);
+					}
+				}
+				if (monstersAlive)
+				{
+					startScriptTimer(event, 500, npc, player, false);
+				}
+				break;
+			}
+			case "OPEN_DOOR1":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				changeInstanceStatus(world, RoomState.ROOM2_SPAWNED);
+				world.openCloseDoor(DOOR_2, true);
+				world.spawnGroup("wof_room2");
+				startCombatMonitoring(npc, player);
+				break;
+			}
+			case "OPEN_DOOR2":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
+				cancelScriptTimer("ATTACK", vanHalter, player);
+				cancelScriptTimer("ATTACK1", vanHalter, player);
+				startScriptTimer("ATTACK2", 200, vanHalter, player, true);
+				changeInstanceStatus(world, RoomState.ROOM3_SPAWNED);
+				world.spawnGroup("wof_room3");
+				world.openCloseDoor(DOOR_3, true);
+				startCombatMonitoring(npc, player);
+				break;
+			}
+			case "BROADCAST_TEXT":
+			{
+				if (npc == null)
+				{
+					break;
+				}
+				npc.setTarget(player);
+				npc.setRunning();
+				npc.getAI().setIntentionFollow(player);
+				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_GUY_KAIN_HAS_A_SMARMY_FACE));
+				player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_7", 0, 0, 0, 0, 0));
+				break;
+			}
+			case "SEY2":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_FERIN))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_CAN_T_DIE_HERE_I_DIDN_T_LEARN_RESURRECT_YET));
+					player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_4", 0, 0, 0, 0, 0));
+				}
+				break;
+			}
+			case "SEY_KAIN":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GISELLE_WAS_SUCH_A_SWEET_CHILD));
+					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_1", 0, 0, 0, 0, 0));
+					startScriptTimer("ATTACK1", 200, npc, player, true);
+				}
+				break;
+			}
+			case "SEY3":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_FERIN))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.DO_YOU_THINK_I_LL_GROW_TALLER_IF_I_EAT_LOTS_AND_LOTS));
+					player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_6", 0, 0, 0, 0, 0));
+				}
+				break;
+			}
+			case "SEY_KAIN_1":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.SUCH_MONSTERS_IN_A_PLACE_LIKE_THIS_UNBELIEVABLE));
+					startScriptTimer("ATTACK2", 200, npc, player, true);
+				}
+				break;
+			}
+			case "SEY_KAIN_2":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_S_THE_MONSTER_THAT_ATTACKED_FAERON_YOU_RE_OUTMATCHED_HERE_GO_AHEAD_I_LL_CATCH_UP));
+					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_6", 0, 0, 0, 0, 0));
+					startScriptTimer("SEY_KAIN_3", 7000, npc, player);
+				}
+				break;
+			}
+			case "SEY4":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_FERIN))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GO_NOW_KAIN_CAN_HANDLE_THIS));
+				}
+				
+				startScriptTimer("REST", 5000, npc, player);
+				break;
+			}
+			case "SEY_KAIN_3":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
+				{
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LEAVE_THIS_TO_ME_GO));
+					startScriptTimer("ATTACK2", 200, npc, player, false);
+					startScriptTimer("SEY_KAIN_4", 1000, npc, player);
+				}
+				break;
+			}
+			case "REST":
+			{
+				if ((npc != null) && (npc.getId() == HELPER_FERIN))
+				{
+					npc.getAI().setIntentionIdle();
+					cancelScriptTimer("BROADCAST_TEXT", npc, player);
+				}
+				break;
+			}
+			case "SEY_KAIN_4":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.spawnGroup("q10753_16_instance_grail");
+				showOnScreenMsg(player, NpcStringId.LEAVE_THIS_PLACE_TO_KAIN_NGO_TO_THE_NEXT_ROOM, ExShowScreenMessage.TOP_CENTER, 6000);
+				world.openCloseDoor(DOOR_4, true);
+				startScriptTimer("CLOSE", 0, player);
+				break;
+			}
+			case "CLOSE":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				final Npc grail = world.getNpc(GRAIL);
+				if (grail == null)
+				{
+					break;
+				}
+				if (player.calculateDistance2D(grail) < 390)
+				{
+					world.openCloseDoor(DOOR_4, false);
+					world.despawnGroup("q10753_16_instance_halter_1_1");
+					world.despawnGroup("wof_room4");
+					deleteAllNpcs(world, HELPER_VAN_HALTER, HELPER_FERIN);
+				}
+				else
+				{
+					startScriptTimer("CLOSE", 3000, npc, player);
+				}
+				break;
+			}
+			case "DESPAWN_WIZARD":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.despawnGroup("q10753_16_instance_wizard");
+				break;
+			}
+			case "HEAL_CHECK":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					break;
+				}
+				
+				Npc ferin = world.getNpc(HELPER_FERIN);
+				if ((ferin == null) || ferin.isDead())
+				{
+					if (ferin == null)
+					{
+						for (Npc npcCandidate : world.getNpcs())
+						{
+							if ((npcCandidate != null) && !npcCandidate.isDead())
+							{
+								ferin = npcCandidate;
+								break;
+							}
+						}
+					}
+					if (ferin != null)
+					{
+						startScriptTimer("HEAL_CHECK", 5000, ferin, player);
+					}
+					break;
+				}
+				
+				if (player.isDead() || !player.isOnline())
+				{
+					startScriptTimer("HEAL_CHECK", 5000, ferin, player);
+					break;
+				}
+				
+				if (player.getCurrentHpPercent() < 80)
+				{
+					final Skill healSkill = SkillData.getInstance().getSkill(HEAL_SKILL_ID, HEAL_SKILL_LEVEL);
+					if (healSkill != null)
+					{
+						if (!GeoEngine.getInstance().canSeeTarget(ferin, player))
+						{
+							LOGGER.info("[HEAL_CHECK] Geodata blocked, respawning Ferin for " + player.getName());
+							cancelScriptTimer("FOLLOW", ferin, player);
+							cancelScriptTimer("HEAL_CHECK", ferin, player);
+							deleteAllNpcs(world, HELPER_FERIN);
+							ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
+							initHelperNpc(ferin, player);
+							startScriptTimer("FOLLOW", 200, ferin, player, false);
+						}
+						ferin.setTarget(player);
+						ferin.removeSkillCaster(SkillCastingType.NORMAL);
+						ferin.doCast(healSkill);
+						ferin.broadcastPacket(new NpcSay(ferin.getObjectId(), ChatType.NPC_GENERAL, HELPER_FERIN, NpcStringId.DID_SOMEONE_CRY_MEDIC_HERE_BE_HEALED));
+					}
+				}
+				startScriptTimer("HEAL_CHECK", 5000, ferin, player);
+				break;
+			}
+			case "SEY_KAIN_REENTRY":
+			{
+				if ((npc != null) && (npc.getId() == KAIN_VAN_HALTER))
+				{
+					final Instance world = player.getInstanceWorld();
+					if (!isInInstance(world))
+					{
+						break;
+					}
+					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LEAVE_THIS_TO_ME_GO));
+					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_6", 0, 0, 0, 0, 0));
+					final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
+					if (monstersAlive)
+					{
+						startScriptTimer("SEY_KAIN_REENTRY", 10000, npc, player);
+					}
+				}
+				break;
+			}
+			case "finish":
+			{
+				final Instance world = player.getInstanceWorld();
+				if (!isInInstance(world))
+				{
+					return;
+				}
+				
+				world.finishInstance(0);
+				break;
+			}
+		}
 	}
 	
 	private boolean changeInstanceStatus(Instance world, RoomState newState)
@@ -212,7 +822,7 @@ public class ChamberOfProphecies extends InstanceScript
 					final Npc vanHalter = addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, instance.getId());
 					final Npc ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, instance.getId());
 					initHelperNpc(vanHalter, player);
-					startQuestTimer("ATTACK2", 200, vanHalter, player, false);
+					startScriptTimer("ATTACK2", 200, vanHalter, player, false);
 					
 					if (ferin != null)
 					{
@@ -220,7 +830,7 @@ public class ChamberOfProphecies extends InstanceScript
 						ferin.setTarget(vanHalter);
 						ferin.getAI().setIntentionFollow(vanHalter);
 					}
-					startQuestTimer("CLOSE", 0, null, player);
+					startScriptTimer("CLOSE", 0, player);
 				}
 			}
 			else if (enterState == RoomState.FINAL_PHASE)
@@ -254,17 +864,17 @@ public class ChamberOfProphecies extends InstanceScript
 	{
 		if (vanHalter != null)
 		{
-			cancelQuestTimer("FOLLOW", vanHalter, player);
-			cancelQuestTimer("CHECK_STATUS", vanHalter, player);
-			cancelQuestTimer("ATTACK", vanHalter, player);
-			cancelQuestTimer("ATTACK1", vanHalter, player);
-			cancelQuestTimer("ATTACK2", vanHalter, player);
+			cancelScriptTimer("FOLLOW", vanHalter, player);
+			cancelScriptTimer("CHECK_STATUS", vanHalter, player);
+			cancelScriptTimer("ATTACK", vanHalter, player);
+			cancelScriptTimer("ATTACK1", vanHalter, player);
+			cancelScriptTimer("ATTACK2", vanHalter, player);
 		}
 		if (ferin != null)
 		{
-			cancelQuestTimer("FOLLOW", ferin, player);
-			cancelQuestTimer("HEAL_CHECK", ferin, player);
-			cancelQuestTimer("BROADCAST_TEXT", ferin, player);
+			cancelScriptTimer("FOLLOW", ferin, player);
+			cancelScriptTimer("HEAL_CHECK", ferin, player);
+			cancelScriptTimer("BROADCAST_TEXT", ferin, player);
 		}
 	}
 	
@@ -283,20 +893,20 @@ public class ChamberOfProphecies extends InstanceScript
 	{
 		if (vanHalter != null)
 		{
-			startQuestTimer("FOLLOW", 200, vanHalter, player, false);
-			startQuestTimer("ATTACK", 500, vanHalter, player, false);
+			startScriptTimer("FOLLOW", 200, vanHalter, player, false);
+			startScriptTimer("ATTACK", 500, vanHalter, player, false);
 		}
 		if (ferin != null)
 		{
-			startQuestTimer("FOLLOW", 200, ferin, player, false);
-			startQuestTimer("HEAL_CHECK", 5000, ferin, player);
-			startQuestTimer("BROADCAST_TEXT", 12000, ferin, player);
+			startScriptTimer("FOLLOW", 200, ferin, player, false);
+			startScriptTimer("HEAL_CHECK", 5000, ferin, player);
+			startScriptTimer("BROADCAST_TEXT", 12000, ferin, player);
 		}
 	}
 	
 	private void startCombatMonitoring(Npc npc, Player player)
 	{
-		startQuestTimer("CHECK_STATUS", 7000, npc, player);
+		startScriptTimer("CHECK_STATUS", 7000, npc, player);
 	}
 	
 	private static Location getOffsetLocation(Player player, int offset)
@@ -305,603 +915,6 @@ public class ChamberOfProphecies extends InstanceScript
 		final double perpX = -Math.sin(headingRad);
 		final double perpY = Math.cos(headingRad);
 		return new Location((int) (player.getX() + (perpX * offset)), (int) (player.getY() + (perpY * offset)), player.getZ(), player.getHeading());
-	}
-	
-	/**
-	 * Handles various events within the Chamber of Prophecies instance.<br>
-	 * It manages quest progression, NPC behaviors, and world state changes.
-	 * @param event The unique identifier for the script event to execute.
-	 * @param npc The {@code Npc} object involved in the current event.
-	 * @param player The {@code Player} object interacting with the instance.
-	 * @return A {@code String} representing the HTML text to display, or {@code null}.
-	 */
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
-		switch (event)
-		{
-			case "31639-01.html":
-			case "33996-01.html":
-			case "33980-01.html":
-			case "33980-02.html":
-			{
-				htmltext = event;
-				break;
-			}
-			case "33996-02.html":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.openCloseDoor(DOOR_4, false);
-				world.broadcastPacket(ExShowUsm.USM_Q015_E);
-				world.despawnGroup("q10753_16_instance_grail");
-				world.spawnGroup("q10753_16_instance_wizard");
-				final Npc wizard = world.getNpc(MYSTERIOUS_WIZARD);
-				if (wizard != null)
-				{
-					wizard.setSummoner(player);
-					wizard.setTitle(player.getAppearance().getVisibleName());
-					wizard.broadcastInfo();
-				}
-				giveItems(player, ATELIA, 1);
-				showOnScreenMsg(player, NpcStringId.TALK_TO_THE_MYSTERIOUS_WIZARD, ExShowScreenMessage.TOP_CENTER, 6000);
-				htmltext = event;
-				break;
-			}
-			case "33980-03.html":
-			case "33980-04.html":
-			{
-				showOnScreenMsg(player, NpcStringId.THIS_CHOICE_CANNOT_BE_REVERSED, ExShowScreenMessage.TOP_CENTER, 6000);
-				htmltext = event;
-				break;
-			}
-			case "33980-05.html":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.spawnGroup("q10753_16_instance_halter_2");
-				changeInstanceStatus(world, RoomState.FINAL_PHASE);
-				startQuestTimer("DESPAWN_WIZARD", 2000, npc, player);
-				htmltext = event;
-				break;
-			}
-			case "enterInstance":
-			{
-				final QuestState qs = player.getQuestState(Q10753_WindsOfFateChoices.class.getSimpleName());
-				if (qs != null)
-				{
-					enterInstance(player, npc, TEMPLATE_ID);
-					if (hasQuestItems(player, PROPHECY_MACHINE))
-					{
-						takeItems(player, PROPHECY_MACHINE, 1);
-					}
-					
-					qs.setCond(16, true);
-				}
-				break;
-			}
-			case "teleport":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				cancelAllHelperTimers(world.getNpc(HELPER_VAN_HALTER), world.getNpc(HELPER_FERIN), player);
-				deleteAllNpcs(world, KAIN_VAN_HALTER, HELPER_VAN_HALTER, HELPER_FERIN);
-				
-				final RoomState teleportState = getState(world);
-				if ((teleportState != null) && (teleportState.ordinal() < RoomState.ROOM3_SPAWNED.ordinal()))
-				{
-					player.teleToLocation(FIRST_ROOM_LOC);
-				}
-				else
-				{
-					player.teleToLocation(THIRD_ROOM_LOC);
-				}
-				
-				addSpawn(HELPER_VAN_HALTER, getOffsetLocation(player, -SPAWN_OFFSET), false, 0, false, world.getId());
-				addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
-				
-				if ((getState(world) == RoomState.ROOM1_COMBAT) && world.getAliveNpcs(Monster.class).isEmpty())
-				{
-					world.spawnGroup("wof_room1");
-				}
-				
-				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
-				final Npc ferin = world.getNpc(HELPER_FERIN);
-				if (vanHalter != null)
-				{
-					initHelperNpc(vanHalter, player);
-				}
-				if (ferin != null)
-				{
-					initHelperNpc(ferin, player);
-				}
-				startHelperTimers(vanHalter, ferin, player);
-				
-				if (vanHalter != null)
-				{
-					startCombatMonitoring(vanHalter, player);
-				}
-				break;
-			}
-			case "status":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final RoomState statusState = getState(world);
-				if ((statusState != null) && (statusState.ordinal() < RoomState.CHOICE_PHASE.ordinal()))
-				{
-					htmltext = "31639-01.html";
-				}
-				else
-				{
-					htmltext = "31639-02.html";
-				}
-				break;
-			}
-			case "CHECK_STATUS":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final Npc ferin = world.getNpc(HELPER_FERIN);
-				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
-				final RoomState state = getState(world);
-				if (state == null)
-				{
-					return null;
-				}
-				
-				if (!world.getAliveNpcs(Monster.class).isEmpty())
-				{
-					if ((state == RoomState.ROOM1_COMBAT) || (state == RoomState.ROOM2_SPAWNED) || (state == RoomState.ROOM2_COMBAT) || (state == RoomState.ROOM3_SPAWNED) || (state == RoomState.ROOM3_BOSS))
-					{
-						startCombatMonitoring(npc, player);
-					}
-					break;
-				}
-				
-				switch (state)
-				{
-					case ROOM1_COMBAT:
-					{
-						cancelQuestTimer("SEY2", ferin, player);
-						cancelQuestTimer("SEY_KAIN", vanHalter, player);
-						startQuestTimer("SEY2", 14000, ferin, player);
-						startQuestTimer("SEY_KAIN", 24000, vanHalter, player);
-						startQuestTimer("OPEN_DOOR1", 5000, npc, player);
-						break;
-					}
-					case ROOM2_SPAWNED:
-					{
-						world.spawnGroup("wof_room2_1");
-						changeInstanceStatus(world, RoomState.ROOM2_COMBAT);
-						startCombatMonitoring(npc, player);
-						break;
-					}
-					case ROOM2_COMBAT:
-					{
-						cancelQuestTimer("SEY3", ferin, player);
-						startQuestTimer("SEY3", 8000, ferin, player);
-						startQuestTimer("OPEN_DOOR2", 5000, npc, player);
-						break;
-					}
-					case ROOM3_SPAWNED:
-					{
-						changeInstanceStatus(world, RoomState.ROOM3_BOSS);
-						world.spawnGroup("wof_room3_2");
-						world.openCloseDoor(DOOR_3, false);
-						startQuestTimer("SEY_KAIN_1", 5000, vanHalter, player);
-						startCombatMonitoring(npc, player);
-						break;
-					}
-					case ROOM3_BOSS:
-					{
-						changeInstanceStatus(world, RoomState.CHOICE_PHASE);
-						world.spawnGroup("wof_room4");
-						cancelQuestTimer("FOLLOW", vanHalter, player);
-						cancelQuestTimer("ATTACK", vanHalter, player);
-						cancelQuestTimer("ATTACK1", vanHalter, player);
-						cancelQuestTimer("ATTACK2", vanHalter, player);
-						if (vanHalter != null)
-						{
-							vanHalter.getAI().setIntentionIdle();
-						}
-						cancelQuestTimer("FOLLOW", ferin, player);
-						cancelQuestTimer("HEAL_CHECK", ferin, player);
-						if ((ferin != null) && (vanHalter != null))
-						{
-							ferin.setRunning();
-							ferin.setTarget(vanHalter);
-							ferin.getAI().setIntentionFollow(vanHalter);
-						}
-						final Npc makkum = world.getNpc(MAKKUM);
-						if (makkum != null)
-						{
-							makkum.setInvul(true);
-						}
-						startQuestTimer("SEY_KAIN_2", 3000, vanHalter, player);
-						startQuestTimer("SEY4", 7000, ferin, player);
-						break;
-					}
-					default:
-					{
-						break;
-					}
-				}
-				break;
-			}
-			case "FOLLOW":
-			{
-				if (npc == null)
-				{
-					break;
-				}
-				final Instance followWorld = player.getInstanceWorld();
-				if (!isInInstance(followWorld))
-				{
-					break;
-				}
-				final boolean isFerin = npc.getId() == HELPER_FERIN;
-				final boolean monstersAlive = !followWorld.getAliveNpcs(Monster.class).isEmpty();
-				if (isFerin || !monstersAlive)
-				{
-					if (!npc.isCastingNow())
-					{
-						npc.setRunning();
-						npc.setTarget(player);
-						npc.getAI().setIntentionFollow(player);
-					}
-					startQuestTimer("FOLLOW", 2000, npc, player, false);
-				}
-				break;
-			}
-			case "ATTACK":
-			case "ATTACK1":
-			case "ATTACK2":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world) || (npc == null))
-				{
-					return null;
-				}
-				
-				npc.setRunning();
-				final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
-				if (npc.getId() == HELPER_FERIN)
-				{
-					npc.setTarget(player);
-					npc.getAI().setIntentionFollow(player);
-				}
-				else if (!monstersAlive)
-				{
-					npc.setTarget(player);
-					npc.getAI().setIntentionFollow(player);
-				}
-				else
-				{
-					boolean found = false;
-					for (Monster monster : world.getAliveNpcs(Monster.class))
-					{
-						if (monster.calculateDistance2D(npc) <= 2500)
-						{
-							addAttackDesire(npc, monster);
-							found = true;
-							break;
-						}
-					}
-					if (!found)
-					{
-						npc.setTarget(player);
-						npc.getAI().setIntentionFollow(player);
-					}
-				}
-				if (monstersAlive)
-				{
-					startQuestTimer(event, 500, npc, player, false);
-				}
-				break;
-			}
-			case "OPEN_DOOR1":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				changeInstanceStatus(world, RoomState.ROOM2_SPAWNED);
-				world.openCloseDoor(DOOR_2, true);
-				world.spawnGroup("wof_room2");
-				startCombatMonitoring(npc, player);
-				break;
-			}
-			case "OPEN_DOOR2":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final Npc vanHalter = world.getNpc(HELPER_VAN_HALTER);
-				cancelQuestTimer("ATTACK", vanHalter, player);
-				cancelQuestTimer("ATTACK1", vanHalter, player);
-				startQuestTimer("ATTACK2", 200, vanHalter, player, true);
-				changeInstanceStatus(world, RoomState.ROOM3_SPAWNED);
-				world.spawnGroup("wof_room3");
-				world.openCloseDoor(DOOR_3, true);
-				startCombatMonitoring(npc, player);
-				break;
-			}
-			case "BROADCAST_TEXT":
-			{
-				if (npc == null)
-				{
-					break;
-				}
-				npc.setTarget(player);
-				npc.setRunning();
-				npc.getAI().setIntentionFollow(player);
-				npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_GUY_KAIN_HAS_A_SMARMY_FACE));
-				player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_7", 0, 0, 0, 0, 0));
-				break;
-			}
-			case "SEY2":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_FERIN))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.YOU_CAN_T_DIE_HERE_I_DIDN_T_LEARN_RESURRECT_YET));
-					player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_4", 0, 0, 0, 0, 0));
-				}
-				break;
-			}
-			case "SEY_KAIN":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GISELLE_WAS_SUCH_A_SWEET_CHILD));
-					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_1", 0, 0, 0, 0, 0));
-					startQuestTimer("ATTACK1", 200, npc, player, true);
-				}
-				break;
-			}
-			case "SEY3":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_FERIN))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.DO_YOU_THINK_I_LL_GROW_TALLER_IF_I_EAT_LOTS_AND_LOTS));
-					player.sendPacket(new PlaySound(3, "Npcdialog1.apple_quest_6", 0, 0, 0, 0, 0));
-				}
-				break;
-			}
-			case "SEY_KAIN_1":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.SUCH_MONSTERS_IN_A_PLACE_LIKE_THIS_UNBELIEVABLE));
-					startQuestTimer("ATTACK2", 200, npc, player, true);
-				}
-				break;
-			}
-			case "SEY_KAIN_2":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THAT_S_THE_MONSTER_THAT_ATTACKED_FAERON_YOU_RE_OUTMATCHED_HERE_GO_AHEAD_I_LL_CATCH_UP));
-					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_6", 0, 0, 0, 0, 0));
-					startQuestTimer("SEY_KAIN_3", 7000, npc, player);
-				}
-				break;
-			}
-			case "SEY4":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_FERIN))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.GO_NOW_KAIN_CAN_HANDLE_THIS));
-				}
-				
-				startQuestTimer("REST", 5000, npc, player);
-				break;
-			}
-			case "SEY_KAIN_3":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_VAN_HALTER))
-				{
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LEAVE_THIS_TO_ME_GO));
-					cancelQuestTimer("ATTACK2", npc, player);
-					startQuestTimer("ATTACK2", 200, npc, player, false);
-					startQuestTimer("SEY_KAIN_4", 1000, npc, player);
-				}
-				break;
-			}
-			case "REST":
-			{
-				if ((npc != null) && (npc.getId() == HELPER_FERIN))
-				{
-					npc.getAI().setIntentionIdle();
-					cancelQuestTimer("BROADCAST_TEXT", npc, player);
-				}
-				break;
-			}
-			case "SEY_KAIN_4":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.spawnGroup("q10753_16_instance_grail");
-				showOnScreenMsg(player, NpcStringId.LEAVE_THIS_PLACE_TO_KAIN_NGO_TO_THE_NEXT_ROOM, ExShowScreenMessage.TOP_CENTER, 6000);
-				world.openCloseDoor(DOOR_4, true);
-				startQuestTimer("CLOSE", 0, null, player);
-				break;
-			}
-			case "CLOSE":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				final Npc grail = world.getNpc(GRAIL);
-				if (grail == null)
-				{
-					break;
-				}
-				if (player.calculateDistance2D(grail) < 390)
-				{
-					world.openCloseDoor(DOOR_4, false);
-					world.despawnGroup("q10753_16_instance_halter_1_1");
-					world.despawnGroup("wof_room4");
-					deleteAllNpcs(world, HELPER_VAN_HALTER, HELPER_FERIN);
-				}
-				else
-				{
-					startQuestTimer("CLOSE", 3000, npc, player);
-				}
-				break;
-			}
-			case "DESPAWN_WIZARD":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.despawnGroup("q10753_16_instance_wizard");
-				break;
-			}
-			case "HEAL_CHECK":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					break;
-				}
-				
-				Npc ferin = world.getNpc(HELPER_FERIN);
-				if ((ferin == null) || ferin.isDead())
-				{
-					if (ferin == null)
-					{
-						for (Npc npcCandidate : world.getNpcs())
-						{
-							if ((npcCandidate != null) && !npcCandidate.isDead())
-							{
-								ferin = npcCandidate;
-								break;
-							}
-						}
-					}
-					if (ferin != null)
-					{
-						startQuestTimer("HEAL_CHECK", 5000, ferin, player);
-					}
-					break;
-				}
-				
-				if (player.isDead() || !player.isOnline())
-				{
-					startQuestTimer("HEAL_CHECK", 5000, ferin, player);
-					break;
-				}
-				
-				if (player.getCurrentHpPercent() < 80)
-				{
-					final Skill healSkill = SkillData.getInstance().getSkill(HEAL_SKILL_ID, HEAL_SKILL_LEVEL);
-					if (healSkill != null)
-					{
-						if (!GeoEngine.getInstance().canSeeTarget(ferin, player))
-						{
-							LOGGER.info("[HEAL_CHECK] Geodata blocked, respawning Ferin for " + player.getName());
-							cancelQuestTimer("FOLLOW", ferin, player);
-							cancelQuestTimer("HEAL_CHECK", ferin, player);
-							deleteAllNpcs(world, HELPER_FERIN);
-							ferin = addSpawn(HELPER_FERIN, getOffsetLocation(player, SPAWN_OFFSET), false, 0, false, world.getId());
-							initHelperNpc(ferin, player);
-							startQuestTimer("FOLLOW", 200, ferin, player, false);
-						}
-						ferin.setTarget(player);
-						ferin.removeSkillCaster(SkillCastingType.NORMAL);
-						ferin.doCast(healSkill);
-						ferin.broadcastPacket(new NpcSay(ferin.getObjectId(), ChatType.NPC_GENERAL, HELPER_FERIN, NpcStringId.DID_SOMEONE_CRY_MEDIC_HERE_BE_HEALED));
-					}
-				}
-				startQuestTimer("HEAL_CHECK", 5000, ferin, player);
-				break;
-			}
-			case "SEY_KAIN_REENTRY":
-			{
-				if ((npc != null) && (npc.getId() == KAIN_VAN_HALTER))
-				{
-					final Instance world = player.getInstanceWorld();
-					if (!isInInstance(world))
-					{
-						break;
-					}
-					npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.LEAVE_THIS_TO_ME_GO));
-					player.sendPacket(new PlaySound(3, "Npcdialog1.holter_quest_6", 0, 0, 0, 0, 0));
-					final boolean monstersAlive = !world.getAliveNpcs(Monster.class).isEmpty();
-					if (monstersAlive)
-					{
-						startQuestTimer("SEY_KAIN_REENTRY", 10000, npc, player);
-					}
-				}
-				break;
-			}
-			case "exit":
-			{
-				final Instance exitWorld = player.getInstanceWorld();
-				if (isInInstance(exitWorld))
-				{
-					cancelAllHelperTimers(exitWorld.getNpc(HELPER_VAN_HALTER), exitWorld.getNpc(HELPER_FERIN), player);
-				}
-				startQuestTimer("finish", 3000, npc, player);
-				player.sendPacket(new SystemMessage(SystemMessageId.THIS_DUNGEON_WILL_EXPIRE_IN_S1_MINUTE_S_YOU_WILL_BE_FORCED_OUT_OF_THE_DUNGEON_WHEN_THE_TIME_EXPIRES).addInt(1));
-				final QuestState qs = player.getQuestState(Q10753_WindsOfFateChoices.class.getSimpleName());
-				if (qs != null)
-				{
-					qs.setCond(17, true);
-				}
-				break;
-			}
-			case "finish":
-			{
-				final Instance world = player.getInstanceWorld();
-				if (!isInInstance(world))
-				{
-					return null;
-				}
-				
-				world.finishInstance(0);
-				break;
-			}
-		}
-		
-		return htmltext;
 	}
 	
 	/**

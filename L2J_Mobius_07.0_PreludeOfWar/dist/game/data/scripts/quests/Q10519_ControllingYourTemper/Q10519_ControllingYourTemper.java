@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 import quests.Q10518_SucceedingThePriestess.Q10518_SucceedingThePriestess;
@@ -83,7 +83,7 @@ public final class Q10519_ControllingYourTemper extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			htmltext = "okayti_q10519_05.htm";
@@ -161,7 +161,7 @@ public final class Q10519_ControllingYourTemper extends Quest
 					{
 						if (qs.isCond(2))
 						{
-							qs.exitQuest(QuestType.ONE_TIME, true);
+							qs.exitQuest(QuestFinishType.ONE_TIME, true);
 							giveItems(player, SUPERIOR_GIANT_CODEX_CHAPTER_1, 1);
 							addExpAndSp(player, 333371214000L, 333371160);
 							showHtmlFile(player, "okayti_q10519_08.htm", npc);

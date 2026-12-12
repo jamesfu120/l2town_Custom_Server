@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the absorption of an {@code ElementalSpirit}.<br>
+ * It is sent to the client to update the UI or state when a player uses an {@code ElementalSpiritAbsorbItemHolder}.
  * @author JoeAlisson
  */
 public class ElementalSpiritAbsorbInfo extends ServerPacket
@@ -40,6 +42,12 @@ public class ElementalSpiritAbsorbInfo extends ServerPacket
 	private final Player _player;
 	private final byte _type;
 	
+	/**
+	 * Creates a new {@code ElementalSpiritAbsorbInfo} packet.<br>
+	 * This packet sends information about an elemental spirit absorption to the client.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param type The {@code byte} representing the specific type of the spirit.
+	 */
 	public ElementalSpiritAbsorbInfo(Player player, byte type)
 	{
 		_player = player;
@@ -71,9 +79,10 @@ public class ElementalSpiritAbsorbInfo extends ServerPacket
 		buffer.writeInt(absorbItems.size());
 		for (ElementalSpiritAbsorbItemHolder absorbItem : absorbItems)
 		{
-			buffer.writeInt(absorbItem.getId());
+			final int absorbItemId = absorbItem.getId();
+			buffer.writeInt(absorbItemId);
 			
-			final Item item = _player.getInventory().getItemByItemId(absorbItem.getId());
+			final Item item = _player.getInventory().getItemByItemId(absorbItemId);
 			final int itemCount = item != null ? (int) item.getCount() : 0;
 			buffer.writeInt(itemCount);
 			

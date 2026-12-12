@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00126_TheNameOfEvil2;
 
@@ -28,7 +32,7 @@ import quests.Q00125_TheNameOfEvil1.Q00125_TheNameOfEvil1;
 
 /**
  * The Name of Evil - 2 (126)
- * @author Adry_85
+ * @author Adry_85, Mobius, Altur
  */
 public class Q00126_TheNameOfEvil2 extends Quest
 {
@@ -67,153 +71,387 @@ public class Q00126_TheNameOfEvil2 extends Quest
 		
 		switch (event)
 		{
+			case "32115-0c.htm":
+			case "32115-0d.htm":
+			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "32115-1.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < 77))
+				{
+					break;
+				}
+				
 				qs.startQuest();
+				break;
+			}
+			case "32115-1a.html":
+			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32115-1b.html":
 			{
-				if (qs.isCond(1))
+				if (!qs.isCond(1))
 				{
-					qs.setCond(2, true);
+					return null;
 				}
+				
+				qs.setCond(2, true);
 				break;
 			}
 			case "32119-3.html":
 			{
-				if (qs.isCond(2))
+				if (!qs.isCond(2))
 				{
-					qs.setCond(3, true);
+					return null;
 				}
+				
+				qs.setCond(3, true);
+				break;
+			}
+			case "32119-3a.html":
+			case "32119-3b.html":
+			{
+				if (!qs.isCond(3))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32119-4.html":
 			{
-				if (qs.isCond(3))
+				if (!qs.isCond(3))
 				{
-					qs.setCond(4, true);
+					return null;
 				}
+				
+				qs.setCond(4, true);
 				break;
 			}
 			case "32119-4a.html":
 			case "32119-5b.html":
 			{
+				if (qs.getCond() < 4)
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ETCSOUND_ELROKI_SONG_1ST);
+				break;
+			}
+			case "32119-4b.html":
+			{
+				if (!qs.isCond(4))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32119-5.html":
 			{
-				if (qs.isCond(4))
+				if (!qs.isCond(4))
 				{
-					qs.setCond(5, true);
+					return null;
 				}
+				
+				qs.setCond(5, true);
 				break;
 			}
 			case "32120-3.html":
 			{
-				if (qs.isCond(5))
+				if (!qs.isCond(5))
 				{
-					qs.setCond(6, true);
+					return null;
 				}
+				
+				qs.setCond(6, true);
+				break;
+			}
+			case "32120-3a.html":
+			case "32120-3b.html":
+			{
+				if (!qs.isCond(6))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32120-4.html":
 			{
-				if (qs.isCond(6))
+				if (!qs.isCond(6))
 				{
-					qs.setCond(7, true);
+					return null;
 				}
+				
+				qs.setCond(7, true);
 				break;
 			}
 			case "32120-4a.html":
 			case "32120-5b.html":
 			{
+				if (qs.getCond() < 7)
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ETCSOUND_ELROKI_SONG_2ND);
+				break;
+			}
+			case "32120-4b.html":
+			{
+				if (!qs.isCond(7))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32120-5.html":
 			{
-				if (qs.isCond(7))
+				if (!qs.isCond(7))
 				{
-					qs.setCond(8, true);
+					return null;
 				}
+				
+				qs.setCond(8, true);
 				break;
 			}
 			case "32121-3.html":
 			{
-				if (qs.isCond(8))
+				if (!qs.isCond(8))
 				{
-					qs.setCond(9, true);
+					return null;
 				}
+				
+				qs.setCond(9, true);
+				break;
+			}
+			case "32121-3a.html":
+			case "32121-3b.html":
+			case "32121-3c.html":
+			case "32121-3d.html":
+			{
+				if (!qs.isCond(9))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32121-4.html":
 			{
-				if (qs.isCond(9))
+				if (!qs.isCond(9))
 				{
-					qs.setCond(10, true);
+					return null;
 				}
+				
+				qs.setCond(10, true);
 				break;
 			}
 			case "32121-4a.html":
 			case "32121-5b.html":
 			{
+				if (qs.getCond() < 10)
+				{
+					return null;
+				}
+				
 				playSound(player, QuestSound.ETCSOUND_ELROKI_SONG_3RD);
+				break;
+			}
+			case "32121-4b.html":
+			case "32121-4c.html":
+			case "32121-4d.html":
+			{
+				if (!qs.isCond(10))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32121-5.html":
 			{
-				if (qs.isCond(10))
+				if (!qs.isCond(10))
 				{
-					giveItems(player, GAZKH_FRAGMENT, 1);
-					qs.setCond(11, true);
+					return null;
 				}
+				
+				giveItems(player, GAZKH_FRAGMENT, 1);
+				qs.setCond(11, true);
 				break;
 			}
 			case "32122-2a.html":
 			{
+				if (!qs.isCond(12))
+				{
+					return null;
+				}
+				
 				npc.broadcastPacket(new MagicSkillUse(npc, player, 5089, 1, 1000, 0));
+				break;
+			}
+			case "32122-2b.html":
+			case "32122-2c.html":
+			{
+				if (!qs.isCond(12))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32122-2d.html":
 			{
+				if (!qs.isCond(12))
+				{
+					return null;
+				}
+				
 				takeItems(player, GAZKH_FRAGMENT, -1);
+				break;
+			}
+			case "32122-2e.html":
+			case "32122-2f.html":
+			case "32122-2g.html":
+			case "32122-2h.html":
+			case "32122-2i.html":
+			case "32122-2j.html":
+			case "32122-2k.html":
+			{
+				if (!qs.isCond(12))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32122-3.html":
 			{
-				if (qs.isCond(12))
+				if (!qs.isCond(12))
 				{
-					qs.setCond(13, true);
+					return null;
 				}
+				
+				qs.setCond(13, true);
+				break;
+			}
+			case "32122-3a.html":
+			{
+				if (!qs.isCond(13))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32122-4.html":
 			{
-				if (qs.isCond(13))
+				if (!qs.isCond(13))
 				{
-					qs.setCond(14, true);
+					return null;
 				}
+				
+				qs.setCond(14, true);
+				break;
+			}
+			case "32122-4a.html":
+			case "32122-4b.html":
+			case "32122-4c.html":
+			case "32122-4e.html":
+			case "32122-4g.html":
+			case "32122-4i.html":
+			case "32122-4d.html":
+			case "32122-4f.html":
+			case "32122-4h.html":
+			case "32122-4j.html":
+			case "32122-4k.html":
+			case "32122-4l.html":
+			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
+				break;
+			}
+			case "32122-5.html":
+			case "32122-5a.html":
+			case "32122-5c.html":
+			case "32122-5e.html":
+			case "32122-5g.html":
+			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
+				break;
+			}
+			case "32122-6.html":
+			case "32122-6a.html":
+			case "32122-6c.html":
+			case "32122-6e.html":
+			case "32122-6g.html":
+			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "DO_One":
 			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
 				qs.set("DO", "1");
 				return "32122-4d.html";
 			}
 			case "MI_One":
 			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
 				qs.set("MI", "1");
 				return "32122-4f.html";
 			}
 			case "FA_One":
 			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
 				qs.set("FA", "1");
 				return "32122-4h.html";
 			}
 			case "SOL_One":
 			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
 				qs.set("SOL", "1");
 				return "32122-4j.html";
 			}
@@ -240,6 +478,11 @@ public class Q00126_TheNameOfEvil2 extends Quest
 			}
 			case "32122-4m.html":
 			{
+				if (!qs.isCond(14))
+				{
+					return null;
+				}
+				
 				qs.unset("DO");
 				qs.unset("MI");
 				qs.unset("FA");
@@ -247,23 +490,55 @@ public class Q00126_TheNameOfEvil2 extends Quest
 				qs.unset("FA2");
 				break;
 			}
+			case "32122-5b.html":
+			case "32122-5d.html":
+			case "32122-5f.html":
+			case "32122-5h.html":
+			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "FA_Two":
 			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
 				qs.set("FA", "1");
 				return "32122-5a.html";
 			}
 			case "SOL_Two":
 			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
 				qs.set("SOL", "1");
 				return "32122-5c.html";
 			}
 			case "TI_Two":
 			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
 				qs.set("TI", "1");
 				return "32122-5e.html";
 			}
 			case "SOL2_Two":
 			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
 				qs.set("SOL2", "1");
 				return "32122-5g.html";
 			}
@@ -290,6 +565,11 @@ public class Q00126_TheNameOfEvil2 extends Quest
 			}
 			case "32122-5i.html":
 			{
+				if (!qs.isCond(15))
+				{
+					return null;
+				}
+				
 				qs.unset("FA");
 				qs.unset("SOL");
 				qs.unset("TI");
@@ -297,23 +577,55 @@ public class Q00126_TheNameOfEvil2 extends Quest
 				qs.unset("FA2");
 				break;
 			}
+			case "32122-6b.html":
+			case "32122-6d.html":
+			case "32122-6f.html":
+			case "32122-6h.html":
+			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "SOL_Three":
 			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				qs.set("SOL", "1");
 				return "32122-6a.html";
 			}
 			case "FA_Three":
 			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				qs.set("FA", "1");
 				return "32122-6c.html";
 			}
 			case "MI_Three":
 			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				qs.set("MI", "1");
 				return "32122-6e.html";
 			}
 			case "FA2_Three":
 			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				qs.set("FA2", "1");
 				return "32122-6g.html";
 			}
@@ -340,6 +652,11 @@ public class Q00126_TheNameOfEvil2 extends Quest
 			}
 			case "32122-6i.html":
 			{
+				if (!qs.isCond(16))
+				{
+					return null;
+				}
+				
 				qs.unset("SOL");
 				qs.unset("FA");
 				qs.unset("MI");
@@ -349,67 +666,160 @@ public class Q00126_TheNameOfEvil2 extends Quest
 			}
 			case "32122-7.html":
 			{
+				if (!qs.isCond(17))
+				{
+					return null;
+				}
+				
 				giveItems(player, BONE_POWDER, 1);
 				playSound(player, QuestSound.ETCSOUND_ELROKI_SONG_FULL);
 				npc.broadcastPacket(new MagicSkillUse(npc, player, 5089, 1, 1000, 0));
 				break;
 			}
+			case "32122-7a.html":
+			{
+				if (!qs.isCond(17))
+				{
+					return null;
+				}
+				
+				break;
+			}
 			case "32122-8.html":
 			{
-				if (qs.isCond(17))
+				if (!qs.isCond(17))
 				{
-					qs.setCond(18, true);
+					return null;
 				}
+				
+				qs.setCond(18, true);
 				break;
 			}
 			case "32109-2.html":
 			{
-				if (qs.isCond(18))
+				if (!qs.isCond(18))
 				{
-					qs.setCond(19, true);
+					return null;
 				}
+				
+				qs.setCond(19, true);
+				break;
+			}
+			case "32109-2a.html":
+			case "32109-2b.html":
+			case "32109-2c.html":
+			case "32109-2d.html":
+			case "32109-2e.html":
+			case "32109-2f.html":
+			case "32109-2g.html":
+			case "32109-2h.html":
+			case "32109-2i.html":
+			case "32109-2j.html":
+			case "32109-2k.html":
+			{
+				if (!qs.isCond(19))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32109-3.html":
 			{
-				if (qs.isCond(19))
+				if (!qs.isCond(19))
 				{
-					takeItems(player, BONE_POWDER, -1);
-					qs.setCond(20, true);
+					return null;
 				}
+				
+				takeItems(player, BONE_POWDER, -1);
+				qs.setCond(20, true);
+				break;
+			}
+			case "32115-3a.html":
+			{
+				if (!qs.isCond(20))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32115-4.html":
 			{
-				if (qs.isCond(20))
+				if (!qs.isCond(20))
 				{
-					qs.setCond(21, true);
+					return null;
 				}
+				
+				qs.setCond(21, true);
+				break;
+			}
+			case "32115-4a.html":
+			case "32115-4b.html":
+			case "32115-4c.html":
+			case "32115-4d.html":
+			case "32115-4e.html":
+			case "32115-4f.html":
+			case "32115-4g.html":
+			case "32115-4h.html":
+			case "32115-4i.html":
+			{
+				if (!qs.isCond(21))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32115-5.html":
 			{
-				if (qs.isCond(21))
+				if (!qs.isCond(21))
 				{
-					qs.setCond(22, true);
+					return null;
 				}
+				
+				qs.setCond(22, true);
 				break;
 			}
 			case "32114-2.html":
 			{
-				if (qs.isCond(22))
+				if (!qs.isCond(22))
 				{
-					qs.setCond(23, true);
+					return null;
 				}
+				
+				qs.setCond(23, true);
+				break;
+			}
+			case "32114-2a.html":
+			case "32114-2b.html":
+			case "32114-2c.html":
+			case "32114-2d.html":
+			case "32114-2e.html":
+			{
+				if (!qs.isCond(23))
+				{
+					return null;
+				}
+				
 				break;
 			}
 			case "32114-3.html":
 			{
+				if (!qs.isCond(23))
+				{
+					return null;
+				}
+				
 				giveItems(player, ENCHANT_WEAPON_A, 1);
-				giveAdena(player, 460483, true);
-				addExpAndSp(player, 1015973, 102802);
+				giveAdena(player, 484990, true);
+				addExpAndSp(player, 2264190, 543);
 				qs.exitQuest(false, true);
 				break;
+			}
+			default:
+			{
+				return null;
 			}
 		}
 		

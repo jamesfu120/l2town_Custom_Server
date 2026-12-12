@@ -32,12 +32,19 @@ import org.l2jmobius.gameserver.network.holders.RevengeHistoryHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of revenge history to the client.<br>
+ * It is specifically used for sharing PvP book information with other players.
  * @author Mobius
  */
 public class ExPvpBookShareRevengeList extends ServerPacket
 {
 	private final Collection<RevengeHistoryHolder> _history;
 	
+	/**
+	 * Creates a new packet containing the revenge history for a specific player.<br>
+	 * This method retrieves the history from the {@code RevengeHistoryManager}.
+	 * @param player The {@code Player} whose revenge history will be included in the packet.
+	 */
 	public ExPvpBookShareRevengeList(Player player)
 	{
 		_history = RevengeHistoryManager.getInstance().getHistory(player);

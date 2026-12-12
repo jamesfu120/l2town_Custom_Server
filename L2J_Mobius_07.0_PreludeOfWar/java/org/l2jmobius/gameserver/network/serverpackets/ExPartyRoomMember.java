@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to a client when a member leaves or is removed from a party matching room.<br>
+ * It informs the {@code GameClient} to update the local UI and state regarding the specific {@code PartyMatchingRoom} membership.
  * @author Gnacik
  */
 public class ExPartyRoomMember extends ServerPacket
@@ -37,6 +39,13 @@ public class ExPartyRoomMember extends ServerPacket
 	private final PartyMatchingRoom _room;
 	private final MatchingMemberType _type;
 	
+	/**
+	 * Creates a new {@code ExPartyRoomMember} packet.<br>
+	 * This packet identifies a member within a specific matching room.<br>
+	 * It automatically determines the member type based on the provided {@code Player}.
+	 * @param player The {@code Player} who is being identified as a member.
+	 * @param room The {@code PartyMatchingRoom} where the member is located.
+	 */
 	public ExPartyRoomMember(Player player, PartyMatchingRoom room)
 	{
 		_room = room;

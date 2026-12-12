@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.mechanics.variables.NpcVariables;
 import org.l2jmobius.gameserver.util.MathUtil;
 
 /**
+ * This class handles the artificial intelligence and behavior for the {@code Anakim} boss.<br>
+ * It manages combat logic, skill usage, and unique mechanics for this specific encounter.
  * @author NviX
  */
 public class AnakimBoss extends Script
@@ -50,14 +52,25 @@ public class AnakimBoss extends Script
 	private boolean _hp50 = false;
 	private boolean _hp25 = false;
 	
+	/**
+	 * Initializes the {@code AnakimBoss} script.<br>
+	 * Registers the required attack and spell finished IDs for the boss.
+	 */
 	private AnakimBoss()
 	{
 		addAttackId(ANAKIM);
 		addSpellFinishedId(ANAKIM);
 	}
 	
+	/**
+	 * Handles specific events for the boss script.<br>
+	 * It checks if the {@code event} is {@code "MANAGE_SKILLS"} and calls the corresponding logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -70,10 +83,18 @@ public class AnakimBoss extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method updates AI parameters based on current health and damage.<br>
+	 * It also triggers skill management for the boss.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack, or {@code null}.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -104,11 +125,26 @@ public class AnakimBoss extends Script
 		}
 	}
 	
+	/**
+	 * Updates the AI parameters based on an attack.<br>
+	 * This method recalculates internal states for the {@code Npc}.
+	 * @param attacker The {@code Creature} that performed the action.
+	 * @param npc The {@code Npc} whose AI is being updated.
+	 * @param damage The amount of {@code int} damage dealt.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage)
 	{
 		refreshAiParams(attacker, npc, damage, damage);
 	}
 	
+	/**
+	 * Updates the AI parameters for the boss based on combat actions.<br>
+	 * This method recalculates aggro values and tracks the primary target.
+	 * @param attacker The {@code Creature} performing the action.
+	 * @param npc The {@code Npc} instance being attacked.
+	 * @param damage The amount of damage dealt in the current action.
+	 * @param aggro The current base aggro value for the target.
+	 */
 	private void refreshAiParams(Creature attacker, Npc npc, int damage, int aggro)
 	{
 		final int newAggroVal = damage + getRandom(3000);
@@ -131,12 +167,25 @@ public class AnakimBoss extends Script
 		vars.set("c_quest" + index, attacker);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} on a {@code Player} has finished.<br>
+	 * It triggers the start of a quest timer to manage skills.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
-		startQuestTimer("MANAGE_SKILLS", 1000, npc, null);
+		startScriptTimer("MANAGE_SKILLS", 1000, npc);
 	}
 	
+	/**
+	 * Handles the logic for choosing and casting skills.<br>
+	 * It checks health thresholds to trigger defensive abilities.<br>
+	 * It also selects offensive skills based on random chances.
+	 * @param npc The {@code Npc} instance to manage.
+	 */
 	private void manageSkills(Npc npc)
 	{
 		if (npc.isCastingNow(SkillCaster::isAnyNormalType) || npc.isCoreAIDisabled() || !npc.isInCombat())
@@ -162,9 +211,9 @@ public class AnakimBoss extends Script
 			vars.set("i_quest" + index, 500);
 		}
 		
-		SkillHolder skillToCast = null;
-		int chance = getRandom(100);
-		if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.75)) && !_hp75)
+		final double currentHp = npc.getCurrentHp();
+		final int maxHp = npc.getMaxHp();
+		if ((currentHp <= (maxHp * 0.75)) && !_hp75)
 		{
 			_hp75 = true;
 			npc.abortCast();
@@ -173,7 +222,7 @@ public class AnakimBoss extends Script
 			npc.doCast(HOLY_SHIELD.getSkill());
 			return;
 		}
-		else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.50)) && !_hp50)
+		else if ((currentHp <= (maxHp * 0.50)) && !_hp50)
 		{
 			_hp50 = true;
 			npc.abortCast();
@@ -182,7 +231,7 @@ public class AnakimBoss extends Script
 			npc.doCast(HOLY_SHIELD.getSkill());
 			return;
 		}
-		else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.25)) && !_hp25)
+		else if ((currentHp <= (maxHp * 0.25)) && !_hp25)
 		{
 			_hp25 = true;
 			npc.abortCast();
@@ -192,8 +241,10 @@ public class AnakimBoss extends Script
 			return;
 		}
 		
+		SkillHolder skillToCast = null;
 		if ((player != null) && !player.isDead())
 		{
+			final int chance = getRandom(100);
 			if (chance < 15)
 			{
 				skillToCast = HOLY_DIMENSION;
@@ -220,6 +271,11 @@ public class AnakimBoss extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AnakimBoss} class.<br>
+	 * It initializes a new instance of the boss.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AnakimBoss();

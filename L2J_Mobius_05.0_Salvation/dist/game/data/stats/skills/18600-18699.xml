@@ -838,8 +838,76 @@
 	<skill id="18617" toLevel="1" name="Histie's Reward Box">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
 		<coolTime>500</coolTime>
+		<hitCancelTime>0.5</hitCancelTime>
 		<hitTime>500</hitTime>
+		<isMagic>2</isMagic>
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>47213</itemConsumeId>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>10</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
+		</conditions>
+		<effects>
+			<effect name="RestorationRandom">
+				<items>
+					<item chance="0.5">
+						<item id="35327" count="1" /> <!-- Helios Shaper Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35328" count="1" /> <!-- Helios Cutter Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35329" count="1" /> <!-- Helios Slasher Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35330" count="1" /> <!-- Helios Avenger Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35331" count="1" /> <!-- Helios Fighter Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35332" count="1" /> <!-- Helios Stormer Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35333" count="1" /> <!-- Helios Thrower Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35334" count="1" /> <!-- Helios Shooter Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35335" count="1" /> <!-- Helios Buster Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35336" count="1" /> <!-- Helios Caster Fragment -->
+					</item>
+					<item chance="0.5">
+						<item id="35337" count="1" /> <!-- Helios Retributer Fragment -->
+					</item>
+					<item chance="30">
+						<item id="36548" count="1" /> <!-- Weapon Fragment (Mid-grade) -->
+					</item>
+					<item chance="10">
+						<item id="36549" count="1" /> <!-- Weapon Fragment (High-grade) -->
+					</item>
+					<item chance="18">
+						<item id="35563" count="1" /> <!-- Giant's Energy -->
+					</item>
+					<item chance="11.5">
+						<item id="19440" count="1" /> <!-- Gemstone (R-grade) -->
+					</item>
+					<item chance="25">
+						<item id="2134" count="1" /> <!-- Gemstone (S-grade) -->
+					</item>
+				</items>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="18618" toLevel="10" name="Scroll of Escape: Blackbird Campsite">
 		<icon>icon.skill0000</icon>
@@ -1215,7 +1283,7 @@
 				<xp>100000000000</xp>
 			</effect>
 			<effect name="GiveSp">
-				<xp>240000000</xp>
+				<sp>240000000</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -1584,6 +1652,12 @@
 	<skill id="18652" toLevel="1" name="Destruction Scroll: Enchant Elemental Shirt">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 	</skill>
 	<skill id="18653" toLevel="1" name="Lias Supply Items">
 		<icon>icon.skill0000</icon>

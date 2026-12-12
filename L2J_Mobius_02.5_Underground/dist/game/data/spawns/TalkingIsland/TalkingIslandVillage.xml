@@ -2,6 +2,7 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
 	<spawn name="TalkingIslandVillage">
 		<group>
+			<npc id="8625" x="-115045" y="253708" z="-1496" respawnTime="60sec" /> <!-- Diana - Contest Participant -->
 			<npc id="19218" x="-113551" y="253831" z="-1496" heading="16384" respawnTime="60sec" /> <!-- -->
 			<npc id="27457" x="-111476" y="253710" z="-1720" respawnTime="10sec" /> <!-- Scarecrow -->
 			<npc id="27457" x="-111466" y="253590" z="-1744" respawnTime="10sec" /> <!-- Scarecrow -->

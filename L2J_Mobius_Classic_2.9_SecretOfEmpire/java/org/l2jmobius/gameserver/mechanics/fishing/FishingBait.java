@@ -22,6 +22,8 @@ import java.util.List;
 import org.l2jmobius.commons.util.Rnd;
 
 /**
+ * Represents an item used to attract fish during the fishing process.<br>
+ * This class handles the logic for bait effects and interactions within {@code FishingBait}.
  * @author bit
  */
 public class FishingBait
@@ -38,6 +40,20 @@ public class FishingBait
 	private final boolean _isPremiumOnly;
 	private final List<FishingCatch> _rewards = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code FishingBait} object with specific fishing rules.<br>
+	 * This constructor sets all the requirements and probabilities for catching fish.
+	 * @param itemId The unique identifier for the bait item.
+	 * @param level The required level of the bait itself.
+	 * @param minPlayerLevel The minimum player level allowed to use this bait.
+	 * @param maxPlayerLevel The maximum player level allowed to use this bait.
+	 * @param chance The probability of successfully catching a fish.
+	 * @param timeMin The minimum time in seconds for the fishing action.
+	 * @param timeMax The maximum time in seconds for the fishing action.
+	 * @param waitMin The minimum waiting time between catches.
+	 * @param waitMax The maximum waiting time between catches.
+	 * @param isPremiumOnly Set to {@code true} if only premium players can use this bait.
+	 */
 	public FishingBait(int itemId, byte level, byte minPlayerLevel, byte maxPlayerLevel, double chance, int timeMin, int timeMax, int waitMin, int waitMax, boolean isPremiumOnly)
 	{
 		_itemId = itemId;
@@ -52,77 +68,145 @@ public class FishingBait
 		_isPremiumOnly = isPremiumOnly;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this bait.<br>
+	 * This value corresponds to the item ID in the game database.
+	 * @return The {@code int} ID of the fishing bait.
+	 */
 	public int getItemId()
 	{
 		return _itemId;
 	}
 	
+	/**
+	 * Retrieves the level associated with this bait.<br>
+	 * This value determines the difficulty or tier of the fishing item.
+	 * @return the {@code byte} level of the bait.
+	 */
 	public byte getLevel()
 	{
 		return _level;
 	}
 	
+	/**
+	 * Gets the minimum player level required to use this bait.<br>
+	 * This value is used to check if a player meets the requirements.
+	 * @return the minimum player level as a {@code byte}
+	 */
 	public byte getMinPlayerLevel()
 	{
 		return _minPlayerLevel;
 	}
 	
+	/**
+	 * Retrieves the maximum player level allowed for this bait.<br>
+	 * This value determines the upper limit of a player's level to use it.
+	 * @return the maximum player level as a {@code byte}.
+	 */
 	public byte getMaxPlayerLevel()
 	{
 		return _maxPlayerLevel;
 	}
 	
+	/**
+	 * Retrieves the success probability for this bait.<br>
+	 * The value is returned as a {@code double}.
+	 * @return The chance value of the bait.
+	 */
 	public double getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Returns the minimum time for fishing.<br>
+	 * This value is used to determine the duration of a fishing action.
+	 * @return The minimum time as an {@code int}.
+	 */
 	public int getTimeMin()
 	{
 		return _timeMin;
 	}
 	
+	/**
+	 * Retrieves the maximum time for this bait.<br>
+	 * This value represents the upper limit of the fishing duration.
+	 * @return The maximum time as an {@code int}.
+	 */
 	public int getTimeMax()
 	{
 		return _timeMax;
 	}
 	
+	/**
+	 * Gets the minimum wait time for this bait.<br>
+	 * This value is used to determine how long a player must wait before fishing again.
+	 * @return The minimum wait time as an {@code int}.
+	 */
 	public int getWaitMin()
 	{
 		return _waitMin;
 	}
 	
+	/**
+	 * Gets the maximum waiting time for this bait.<br>
+	 * This value represents the upper limit of the random wait period.
+	 * @return The maximum wait time as an {@code int}.
+	 */
 	public int getWaitMax()
 	{
 		return _waitMax;
 	}
 	
+	/**
+	 * Checks if this bait is restricted to premium players.<br>
+	 * Returns {@code true} if the bait requires a premium account.<br>
+	 * Returns {@code false} if any player can use it.
+	 * @return The premium status of the bait.
+	 */
 	public boolean isPremiumOnly()
 	{
 		return _isPremiumOnly;
 	}
 	
+	/**
+	 * Retrieves the list of rewards for this bait.<br>
+	 * This method returns all {@code FishingCatch} objects associated with the bait.
+	 * @return a {@code List} of {@code FishingCatch} objects.
+	 */
 	public List<FishingCatch> getRewards()
 	{
 		return _rewards;
 	}
 	
+	/**
+	 * Adds a new reward to the bait's reward list.<br>
+	 * This method updates the internal collection of {@code FishingCatch} objects.
+	 * @param catchData The {@code FishingCatch} object to be added.
+	 */
 	public void addReward(FishingCatch catchData)
 	{
 		_rewards.add(catchData);
 	}
 	
+	/**
+	 * Selects a random reward from the available list.<br>
+	 * It uses a weighted random system based on individual chances.<br>
+	 * If no reward is selected, it returns {@code null}.
+	 * @return The selected {@code FishingCatch} object or {@code null}.
+	 */
 	public FishingCatch getRandom()
 	{
 		float random = Rnd.get(100);
 		for (FishingCatch fishingCatchData : _rewards)
 		{
-			if (fishingCatchData.getChance() > random)
+			final float chance = fishingCatchData.getChance();
+			if (chance > random)
 			{
 				return fishingCatchData;
 			}
 			
-			random -= fishingCatchData.getChance();
+			random -= chance;
 		}
 		
 		return null;

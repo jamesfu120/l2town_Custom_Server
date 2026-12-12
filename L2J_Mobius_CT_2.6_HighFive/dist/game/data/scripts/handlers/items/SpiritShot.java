@@ -34,8 +34,23 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
+/**
+ * Handles the logic for the {@code SpiritShot} item.<br>
+ * This class processes the special effects and actions triggered when a player uses this specific weapon.<br>
+ * It ensures that all associated skills and mechanics are executed correctly.
+ */
 public class SpiritShot implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a SpiritShot item.<br>
+	 * Validates if the user is a {@code Player} and has sufficient resources.<br>
+	 * Checks for correct weapon grade and active shot status.<br>
+	 * Consumes the item and triggers the corresponding visual effects.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific {@code Item} instance being used.
+	 * @param forceUse A boolean flag indicating if the use is forced.
+	 * @return {@code true} if the item was successfully used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{

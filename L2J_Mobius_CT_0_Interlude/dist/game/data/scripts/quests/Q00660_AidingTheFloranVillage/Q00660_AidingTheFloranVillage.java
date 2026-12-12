@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Aiding the Floran Village (660)
+ */
 public class Q00660_AidingTheFloranVillage extends Quest
 {
 	// NPCs
@@ -75,11 +78,21 @@ public class Q00660_AidingTheFloranVillage extends Quest
 		{
 			case "30608-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 30))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30291-02.htm":
 			{
+				if (!st.isCreated())
+				{
+					break;
+				}
+				
 				if (player.getLevel() < 30)
 				{
 					htmltext = "30291-02a.htm";
@@ -103,24 +116,34 @@ public class Q00660_AidingTheFloranVillage extends Quest
 					takeItems(player, GOLEM_SHARD, -1);
 					takeItems(player, LIZARDMEN_SCALE, -1);
 					takeItems(player, WATCHING_EYES, -1);
-					rewardItems(player, ADENA, (count * 100) + ((count >= 45) ? 9000 : 0));
+					rewardItems(player, ADENA, count * 100);
 				}
 				break;
 			}
 			case "30291-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
 			case "30291-11.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (!verifyAndRemoveItems(player, 100))
 				{
 					htmltext = "30291-11a.htm";
 				}
 				else
 				{
-					if (getRandom(10) < 8)
+					if (getRandom(99) <= 50)
 					{
 						rewardItems(player, ADENA, 1000);
 					}
@@ -134,18 +157,22 @@ public class Q00660_AidingTheFloranVillage extends Quest
 			}
 			case "30291-12.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (!verifyAndRemoveItems(player, 200))
 				{
 					htmltext = "30291-12a.htm";
 				}
 				else
 				{
-					final int luck = getRandom(15);
-					if (luck < 8)
+					if (getRandom(100) < 50)
 					{
 						rewardItems(player, ADENA, 2000);
 					}
-					else if (luck < 12)
+					else if (getRandom(2) == 0)
 					{
 						rewardItems(player, ADENA, 20000);
 						rewardItems(player, ENCHANT_ARMOR_D, 1);
@@ -159,13 +186,18 @@ public class Q00660_AidingTheFloranVillage extends Quest
 			}
 			case "30291-13.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (!verifyAndRemoveItems(player, 500))
 				{
 					htmltext = "30291-13a.htm";
 				}
 				else
 				{
-					if (getRandom(10) < 8)
+					if (getRandom(100) < 50)
 					{
 						rewardItems(player, ADENA, 5000);
 					}
@@ -186,7 +218,7 @@ public class Q00660_AidingTheFloranVillage extends Quest
 					takeItems(player, WATCHING_EYES, -1);
 					takeItems(player, LIZARDMEN_SCALE, -1);
 					takeItems(player, GOLEM_SHARD, -1);
-					rewardItems(player, ADENA, (count * 100) + ((count >= 45) ? 9000 : 0));
+					rewardItems(player, ADENA, count * 100);
 				}
 				
 				st.exitQuest(true, true);
@@ -270,9 +302,17 @@ public class Q00660_AidingTheFloranVillage extends Quest
 		switch (npc.getId())
 		{
 			case PLAIN_WATCHMAN:
+			{
+				if (getRandom(100) < 50)
+				{
+					giveItems(partyMember, WATCHING_EYES, 1);
+					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				break;
+			}
 			case CURSED_SEER:
 			{
-				if (getRandom(100) < 79)
+				if (getRandom(100) < 63)
 				{
 					giveItems(partyMember, WATCHING_EYES, 1);
 					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -281,7 +321,7 @@ public class Q00660_AidingTheFloranVillage extends Quest
 			}
 			case ROCK_GOLEM:
 			{
-				if (getRandom(100) < 75)
+				if (getRandom(100) < 52)
 				{
 					giveItems(partyMember, GOLEM_SHARD, 1);
 					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
@@ -290,14 +330,28 @@ public class Q00660_AidingTheFloranVillage extends Quest
 			}
 			case LIZARDMEN_SHAMAN:
 			case LIZARDMEN_SUPPLIER:
-			case LIZARDMEN_AGENT:
-			case LIZARDMEN_COMMANDER:
 			{
-				if (getRandom(100) < 67)
+				if (getRandom(100) < 65)
 				{
 					giveItems(partyMember, LIZARDMEN_SCALE, 1);
 					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
+				break;
+			}
+			case LIZARDMEN_AGENT:
+			{
+				if (getRandom(100) < 75)
+				{
+					giveItems(partyMember, LIZARDMEN_SCALE, 1);
+					playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+				break;
+			}
+			case LIZARDMEN_COMMANDER:
+			{
+				// The commander always sheds a scale, and a third of the time it sheds two.
+				giveItems(partyMember, LIZARDMEN_SCALE, getRandom(100) < 33 ? 2 : 1);
+				playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				break;
 			}
 		}

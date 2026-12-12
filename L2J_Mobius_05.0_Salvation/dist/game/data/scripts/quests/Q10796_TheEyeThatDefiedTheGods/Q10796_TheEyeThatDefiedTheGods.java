@@ -91,6 +91,11 @@ public class Q10796_TheEyeThatDefiedTheGods extends Quest
 			}
 			case "31616-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

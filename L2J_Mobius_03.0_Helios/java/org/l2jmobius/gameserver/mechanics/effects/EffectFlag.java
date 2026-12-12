@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.effects;
 
 /**
+ * Defines various flags that modify the behavior of game effects.<br>
+ * These constants are used to toggle specific properties like visibility or stackability.
  * @author UnAfraid
  */
 public enum EffectFlag
@@ -60,6 +62,12 @@ public enum EffectFlag
 	DUELIST_FURY,
 	FEAR;
 	
+	/**
+	 * Retrieves the bitmask for this {@code EffectFlag}.<br>
+	 * Each flag is represented by a unique bit position.<br>
+	 * This value is used to check if an effect is active.
+	 * @return The {@code long} bitmask corresponding to this enum constant.
+	 */
 	public long getMask()
 	{
 		return 1L << ordinal();

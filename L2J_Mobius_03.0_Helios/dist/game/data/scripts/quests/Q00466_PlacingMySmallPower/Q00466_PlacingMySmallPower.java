@@ -23,9 +23,9 @@ package quests.Q00466_PlacingMySmallPower;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
  * Placing My Small Power (466)
  * @URL https://l2wiki.com/Placing_My_Small_Power
  * @VIDEO http://www.dailymotion.com/video/x24y1jl_quest-placing-my-small-power_videogames
- * @author Gigi
+ * @author Gigi, Mobius
  */
 public class Q00466_PlacingMySmallPower extends Quest
 {
@@ -109,23 +109,54 @@ public class Q00466_PlacingMySmallPower extends Quest
 			}
 			case "30154-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "32895-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "30154-05.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				giveItems(player, CERTIFICATE_OF_PROMISE, 1);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		switch (event)
+		{
 			case "32895-07.html":
 			{
 				if (qs.isCond(4))
@@ -133,11 +164,10 @@ public class Q00466_PlacingMySmallPower extends Quest
 					qs.setCond(5);
 				}
 				
-				htmltext = event;
+				showResult(player, event, npc);
+				break;
 			}
 		}
-		
-		return htmltext;
 	}
 	
 	@Override
@@ -211,7 +241,7 @@ public class Q00466_PlacingMySmallPower extends Quest
 									htmltext = "32895-07.html";
 									
 									// TODO: Remove timer.
-									startQuestTimer("32895-07.html", 100, npc, player, false);
+									startScriptTimer("32895-07.html", 100, npc, player, false);
 								}
 								break;
 							}
@@ -256,7 +286,7 @@ public class Q00466_PlacingMySmallPower extends Quest
 			}
 		}
 		
-		if ((getQuestItemsCount(player, COCOON_FRAGMENT) == 5) && (getQuestItemsCount(player, FAIRY_WING) == 5) && (getQuestItemsCount(player, KIMERIANS_BREATH) == 5))
+		if ((getQuestItemsCount(player, COCOON_FRAGMENT) >= 5) && (getQuestItemsCount(player, FAIRY_WING) >= 5) && (getQuestItemsCount(player, KIMERIANS_BREATH) >= 5))
 		{
 			qs.setCond(1);
 			qs.setCond(3, true);

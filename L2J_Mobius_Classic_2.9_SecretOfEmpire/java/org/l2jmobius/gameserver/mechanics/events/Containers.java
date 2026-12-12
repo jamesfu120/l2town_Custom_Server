@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.events;
 
 /**
+ * This class handles events related to {@code Container} objects.<br>
+ * It provides a centralized way to manage interactions with various types of containers in the game world.
  * @author UnAfraid
  */
 public class Containers
@@ -26,12 +28,18 @@ public class Containers
 	private static final ListenersContainer _globalMonstersContainer = new ListenersContainer();
 	private static final ListenersContainer _globalPlayersContainer = new ListenersContainer();
 	
+	/**
+	 * Protected constructor for the {@code Containers} class.<br>
+	 * This prevents direct instantiation of this utility class.
+	 */
 	protected Containers()
 	{
 	}
 	
 	/**
-	 * @return global listeners container
+	 * Provides access to the global listener container.<br>
+	 * This container holds listeners that apply to all game entities.
+	 * @return The {@code ListenersContainer} instance for global events.
 	 */
 	public static ListenersContainer Global()
 	{
@@ -39,7 +47,9 @@ public class Containers
 	}
 	
 	/**
-	 * @return global npc listeners container
+	 * Retrieves the container for NPC related events.<br>
+	 * This provides access to listeners specifically for non-player characters.
+	 * @return The {@code ListenersContainer} for NPCs.
 	 */
 	public static ListenersContainer Npcs()
 	{
@@ -47,7 +57,9 @@ public class Containers
 	}
 	
 	/**
-	 * @return global monster listeners container
+	 * Retrieves the global container for monster-related events.<br>
+	 * This allows you to register listeners specifically for monsters.
+	 * @return a {@code ListenersContainer} instance for monsters.
 	 */
 	public static ListenersContainer Monsters()
 	{
@@ -55,7 +67,9 @@ public class Containers
 	}
 	
 	/**
-	 * @return global player listeners container
+	 * Returns the container for player-related listeners.<br>
+	 * This is used to manage events specifically for {@code Players}.
+	 * @return a {@code ListenersContainer} containing all player event listeners.
 	 */
 	public static ListenersContainer Players()
 	{

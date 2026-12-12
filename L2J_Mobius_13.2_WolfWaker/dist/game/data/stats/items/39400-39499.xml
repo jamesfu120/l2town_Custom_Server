@@ -8,6 +8,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39401" name="Legendary WIT Dye Lv. 2 (Charisma)" additionalName="WIT +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (WIT +4, CHA +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -16,6 +17,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39402" name="Legendary MEN Dye Lv. 2 (Charisma)" additionalName="MEN +4, CHA +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (MEN +4, CHA +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -24,6 +26,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39403" name="Legendary STR Dye Lv. 3 (Charisma)" additionalName="STR +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (STR +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -32,6 +35,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39404" name="Legendary DEX Dye Lv. 3 (Charisma)" additionalName="DEX +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (DEX +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -40,6 +44,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39405" name="Legendary CON Dye Lv. 3 (Charisma)" additionalName="CON +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (CON +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -48,6 +53,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39406" name="Legendary INT Dye Lv. 3 (Charisma)" additionalName="INT +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (INT +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -56,6 +62,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39407" name="Legendary WIT Dye Lv. 3 (Charisma)" additionalName="WIT +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (WIT +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -64,6 +71,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39408" name="Legendary MEN Dye Lv. 3 (Charisma)" additionalName="MEN +4, CHA +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (MEN +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -72,6 +80,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39409" name="Legendary STR Dye Lv. 4 (Charisma)" additionalName="STR +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (STR +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -81,6 +90,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39410" name="Legendary DEX Dye Lv. 4 (Charisma)" additionalName="DEX +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (DEX +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -89,6 +99,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39411" name="Legendary CON Dye Lv. 4 (Charisma)" additionalName="CON +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (CON +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -97,6 +108,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39412" name="Legendary INT Dye Lv. 4 (Charisma)" additionalName="INT +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (INT +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -105,6 +117,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39413" name="Legendary WIT Dye Lv. 4 (Charisma)" additionalName="WIT +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (WIT +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -113,6 +126,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39414" name="Legendary MEN Dye Lv. 4 (Charisma)" additionalName="MEN +5, CHA +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (MEN +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -121,6 +135,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39415" name="Legendary STR Dye Lv. 5 (Charisma)" additionalName="STR +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (STR +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -129,6 +144,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39416" name="Legendary DEX Dye Lv. 5 (Charisma)" additionalName="DEX +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (DEX +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -137,6 +153,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39417" name="Legendary CON Dye Lv. 5 (Charisma)" additionalName="CON +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (CON +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -145,6 +162,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39418" name="Legendary INT Dye Lv. 5 (Charisma)" additionalName="INT +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (INT +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -153,6 +171,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39419" name="Legendary WIT Dye Lv. 5 (Charisma)" additionalName="WIT +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (WIT +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -161,6 +180,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39420" name="Legendary MEN Dye Lv. 5 (Charisma)" additionalName="MEN +5, CHA +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (MEN +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -169,6 +189,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39421" name="Legendary STR Dye Lv. 1 (Luck)" additionalName="STR +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (STR +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -178,6 +199,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39422" name="Legendary DEX Dye Lv. 1 (Luck)" additionalName="DEX +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (DEX +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -187,6 +209,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39423" name="Legendary CON Dye Lv. 1 (Luck)" additionalName="CON +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (CON +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -196,6 +219,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39424" name="Legendary INT Dye Lv. 1 (Luck)" additionalName="INT +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (INT +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -205,6 +229,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39425" name="Legendary WIT Dye Lv. 1 (Luck)" additionalName="WIT +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (WIT +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -214,6 +239,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39426" name="Legendary MEN Dye Lv. 1 (Luck)" additionalName="MEN +3, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 1 (MEN +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -222,6 +248,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39427" name="Legendary STR Dye Lv. 2 (Luck)" additionalName="STR +4, LUC +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (STR +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -231,6 +258,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39428" name="Legendary DEX Dye Lv. 2 (Luck)" additionalName="DEX +4, LUC +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (DEX +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -240,6 +268,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39429" name="Legendary CON Dye Lv. 2 (Luck)" additionalName="CON +4, LUC +1" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (CON +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -249,6 +278,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39430" name="Legendary INT Dye Lv. 2 (Luck)" additionalName="INT +4, LUC +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (INT +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -258,6 +288,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39431" name="Legendary WIT Dye Lv. 2 (Luck)" additionalName="WIT +4, LUC +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (WIT +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -267,6 +298,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39432" name="Legendary MEN Dye Lv. 2 (Luck)" additionalName="MEN +4, LUC +2" type="EtcItem">
 		<!-- Legendary Dye Lv. 2 (MEN +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -275,6 +307,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39433" name="Legendary STR Dye Lv. 3 (Luck)" additionalName="STR +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (STR +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -284,6 +317,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39434" name="Legendary DEX Dye Lv. 3 (Luck)" additionalName="DEX +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (DEX +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -292,6 +326,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39435" name="Legendary CON Dye Lv. 3 (Luck)" additionalName="CON +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (CON +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -300,6 +335,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39436" name="Legendary INT Dye Lv. 3 (Luck)" additionalName="INT +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (INT +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -308,6 +344,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39437" name="Legendary WIT Dye Lv. 3 (Luck)" additionalName="WIT +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (WIT +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -316,6 +353,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39438" name="Legendary MEN Dye Lv. 3 (Luck)" additionalName="MEN +4, LUC +3" type="EtcItem">
 		<!-- Legendary Dye Lv. 3 (MEN +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -324,6 +362,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39439" name="Legendary STR Dye Lv. 4 (Luck)" additionalName="STR +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (STR +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -332,6 +371,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39440" name="Legendary DEX Dye Lv. 4 (Luck)" additionalName="DEX +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (DEX +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -340,6 +380,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39441" name="Legendary CON Dye Lv. 4 (Luck)" additionalName="CON +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (CON +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -348,6 +389,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39442" name="Legendary INT Dye Lv. 4 (Luck)" additionalName="INT +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (INT +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -356,6 +398,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39443" name="Legendary WIT Dye Lv. 4 (Luck)" additionalName="WIT +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (WIT +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -364,6 +407,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39444" name="Legendary MEN Dye Lv. 4 (Luck)" additionalName="MEN +5, LUC +4" type="EtcItem">
 		<!-- Legendary Dye Lv. 4 (MEN +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -372,6 +416,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39445" name="Legendary STR Dye Lv. 5 (Luck)" additionalName="STR +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (STR +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -380,6 +425,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39446" name="Legendary DEX Dye Lv. 5 (Luck)" additionalName="DEX +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (DEX +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -388,6 +434,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39447" name="Legendary CON Dye Lv. 5 (Luck)" additionalName="CON +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (CON +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -396,6 +443,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39448" name="Legendary INT Dye Lv. 5 (Luck)" additionalName="INT +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (INT +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -404,6 +452,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39449" name="Legendary WIT Dye Lv. 5 (Luck)" additionalName="WIT +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (WIT +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -412,6 +461,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39450" name="Legendary MEN Dye Lv. 5 (Luck)" additionalName="MEN +5, LUC +5" type="EtcItem">
 		<!-- Legendary Dye Lv. 5 (MEN +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -420,6 +470,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39451" name="Windy CHA Dye Lv. 1 (Luck)" additionalName="CHA +3, LUC +1" type="EtcItem">
 		<!-- Windy Dye Lv. 1 (CHA +3, LUC +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -429,6 +480,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39452" name="Windy CHA Dye Lv. 2 (Luck)" additionalName="CHA +4, LUC +2" type="EtcItem">
 		<!-- Windy Dye Lv. 2 (CHA +4, LUC +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -438,6 +490,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="commissionItemType" val="DYES" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39453" name="Windy CHA Dye Lv. 3 (Luck)" additionalName="CHA +4, LUC +3" type="EtcItem">
 		<!-- Windy Dye Lv. 3 (CHA +4, LUC +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -446,6 +499,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39454" name="Windy CHA Dye Lv. 4 (Luck)" additionalName="CHA +5, LUC +4" type="EtcItem">
 		<!-- Windy Dye Lv. 4 (CHA +5, LUC +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -454,6 +508,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39455" name="Windy CHA Dye Lv. 5 (Luck)" additionalName="CHA +5, LUC +5" type="EtcItem">
 		<!-- Windy Dye Lv. 5 (CHA +5, LUC +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -462,6 +517,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39456" name="Windy LUC Dye Lv. 1 (Charisma)" additionalName="LUC +3, CHA +1" type="EtcItem">
 		<!-- Windy Dye Lv. 1 (LUC +3, CHA +1). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -470,6 +526,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39457" name="Windy LUC Dye Lv. 2 (Charisma)" additionalName="LUC +4, CHA +2" type="EtcItem">
 		<!-- Windy Dye Lv. 2 (LUC +4, CHA +2). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -478,6 +535,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39458" name="Windy LUC Dye Lv. 3 (Charisma)" additionalName="LUC +4, CHA +3" type="EtcItem">
 		<!-- Windy Dye Lv. 3 (LUC +4, CHA +3). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -486,6 +544,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39459" name="Windy LUC Dye Lv. 4 (Charisma)" additionalName="LUC +5, CHA +4" type="EtcItem">
 		<!-- Windy Dye Lv. 4 (LUC +5, CHA +4). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -494,6 +553,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39460" name="Windy LUC Dye Lv. 5 (Charisma)" additionalName="LUC +5, CHA +5" type="EtcItem">
 		<!-- Windy Dye Lv. 5 (LUC +5, CHA +5). Collect 10 units and take them to the Dye Merchant to get a tattoo that boosts your stats. Requirements: all classes after the Awakening and the 3rd Liberation. -->
@@ -502,6 +562,7 @@
 		<set name="etcitem_type" val="DYE" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39461" name="Air Stone" type="EtcItem">
 		<!-- Obtained by dissecting the material realm's elements. Used for alchemy experiments. -->
@@ -510,6 +571,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="GEMSTONE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39462" name="Giant's Stone: Enchant R-grade Armor" type="EtcItem">
 		<!-- Success rate +15% for R-grade armor when using the Giant's Scroll: Enchant Armor. Only for items enchanted between +3 and +9. -->
@@ -520,6 +582,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17900" level="1" /> <!-- Giant's Stone: Enchant R-grade Armor -->
 		</skills>
@@ -533,6 +596,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17901" level="1" /> <!-- Giant's Stone: Enchant R-grade Weapon -->
 		</skills>
@@ -546,6 +610,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17902" level="1" /> <!-- Windy Stone: Enchant R-grade Armor -->
 		</skills>
@@ -559,6 +624,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17903" level="1" /> <!-- Windy Stone: Enchant R-grade Weapon -->
 		</skills>
@@ -878,6 +944,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="weight" val="120" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39483" name="Alchemic Tome: Enchant Scroll" type="EtcItem">
 		<!-- Contains enchanting secrets to Transmutation Alchemy. Go to the Alchemist in the Town of Rune or Faeron Village to become a Master Alchemist. -->
@@ -885,12 +952,14 @@
 		<set name="weight" val="120" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39484" name="Alchemic Tome: Life Stone" type="EtcItem">
 		<!-- Contains Life Stone secrets to Transmutation Alchemy. Go to the Alchemist in the Town of Rune or Faeron Village to become a Master Alchemist. -->
 		<set name="icon" val="icon.alchemy_master_dye" />
 		<set name="weight" val="120" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39485" name="Alchemic Tome: Dye" type="EtcItem">
 		<!-- Contains Dye secrets to Transmutation Alchemy. Go to the Alchemist in the Town of Rune or Faeron Village to become a Master Alchemist. -->
@@ -898,6 +967,7 @@
 		<set name="weight" val="120" />
 		<set name="commissionItemType" val="SPELLBOOK" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39486" name="Scroll of Escape: Gludin Village" type="EtcItem">
 		<!-- Teleports you to Levian in Gludin Village. -->
@@ -910,6 +980,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -928,6 +999,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -946,6 +1018,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39489" name="Magic Chain Key 2" type="EtcItem">
 		<!-- Seems like a key to undoing the magic chains binding the spirits. -->
@@ -958,6 +1031,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39490" name="Magic Chain Key Bundle" type="EtcItem">
 		<!-- A bundle of keys that can undo the magic chains binding the spirits. -->
@@ -970,6 +1044,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39491" name="Scroll of Escape: Gludin Village" type="EtcItem">
 		<!-- Teleports you to Levian in Gludin Village. -->
@@ -982,6 +1057,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1000,6 +1076,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1018,6 +1095,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="39494" name="Scroll of Escape: Bloody Swampland" type="EtcItem">
 		<!-- Teleports you to the Bloody Swampland. -->
@@ -1030,6 +1108,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1048,6 +1127,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1066,6 +1146,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1084,6 +1165,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1102,6 +1184,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1120,6 +1203,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>

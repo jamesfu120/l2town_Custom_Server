@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to send information about a fake player to the client.<br>
+ * It allows the server to simulate player presence for visual or mechanical purposes.
  * @author Mobius
  */
 public class FakePlayerInfo extends ServerPacket
@@ -62,6 +64,12 @@ public class FakePlayerInfo extends ServerPacket
 	private final String _name;
 	private final String _title;
 	
+	/**
+	 * Creates a new {@code FakePlayerInfo} object from an {@code Npc}.<br>
+	 * This constructor initializes all movement and combat statistics.<br>
+	 * It also retrieves the associated clan information.
+	 * @param npc The {@code Npc} used to populate the data.
+	 */
 	public FakePlayerInfo(Npc npc)
 	{
 		_npc = npc;
@@ -78,8 +86,9 @@ public class FakePlayerInfo extends ServerPacket
 		_walkSpd = (int) Math.round(npc.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(npc.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(npc.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = npc.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = npc.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = npc.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 		_fpcHolder = npc.getTemplate().getFakePlayerInfo();
 		
 		_abnormalVisualEffects = npc.getEffectList().getCurrentAbnormalVisualEffects();
@@ -99,7 +108,7 @@ public class FakePlayerInfo extends ServerPacket
 	{
 		ServerPackets.EX_CHAR_INFO.writeId(this, buffer);
 		
-		// CachedParameters block size. ((8 * 2) + (71 * 4) + (22 * 1) + (4 * 4) + ((_title.length() * 2) + 2) + (_player.getCubics().size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2))
+		// CachedParameters block size. ((8 * 2) + (71 * 4) + (22 * 1) + (4 * 4) + ((_title.length() * 2) + 2) + (_player.getCubicList().size() * 2) + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2))
 		buffer.writeShort(340 + (_title.length() * 2) + 0 + ((_abnormalVisualEffects.size() + _additionalAbnormalVisualEffects.size()) * 2));
 		
 		// CachedParameters block data.
@@ -108,18 +117,21 @@ public class FakePlayerInfo extends ServerPacket
 		buffer.writeByte(_npc.getTemplate().getSex() == Sex.FEMALE);
 		buffer.writeInt(_fpcHolder.getPlayerClass().getRootClass().getId());
 		
+		// A mounted fake player hides its weapon and shield. A dismounted one shows them again.
+		final boolean mounted = (_fpcHolder.getMountType() > 0) && !_npc.isDismounted();
+		
 		// Paperdoll item display id.
 		buffer.writeShort(50); // (12 * 4) + 2
 		buffer.writeInt(0); // Inventory.PAPERDOLL_UNDER
 		buffer.writeInt(_fpcHolder.getEquipHead());
-		buffer.writeInt(_fpcHolder.getEquipRHand());
-		buffer.writeInt(_fpcHolder.getEquipLHand());
+		buffer.writeInt(mounted ? 0 : _fpcHolder.getEquipRHand());
+		buffer.writeInt(mounted ? 0 : _fpcHolder.getEquipLHand());
 		buffer.writeInt(_fpcHolder.getEquipGloves());
 		buffer.writeInt(_fpcHolder.getEquipChest());
 		buffer.writeInt(_fpcHolder.getEquipLegs());
 		buffer.writeInt(_fpcHolder.getEquipFeet());
 		buffer.writeInt(_fpcHolder.getEquipCloak());
-		buffer.writeInt(_fpcHolder.getEquipRHand()); // dual hand
+		buffer.writeInt(mounted ? 0 : _fpcHolder.getEquipRHand()); // dual hand
 		buffer.writeInt(_fpcHolder.getEquipHair());
 		buffer.writeInt(_fpcHolder.getEquipHair2());
 		
@@ -184,7 +196,7 @@ public class FakePlayerInfo extends ServerPacket
 		buffer.writeByte(!_fpcHolder.isSitting());
 		buffer.writeByte(_npc.isRunning());
 		buffer.writeByte(_npc.isInCombat());
-		buffer.writeByte(0); // 1-on Strider, 2-on Wyvern, 3-on Great Wolf, 0-no mount
+		buffer.writeByte(mounted ? _fpcHolder.getMountType() : 0); // 1-on Strider, 2-on Wyvern, 3-on Great Wolf, 0-no mount
 		buffer.writeByte(_fpcHolder.getPrivateStoreType());
 		
 		buffer.writeInt(0); // getCubics().size()
@@ -193,10 +205,10 @@ public class FakePlayerInfo extends ServerPacket
 		buffer.writeByte(0); // isInMatchingRoom
 		buffer.writeByte(_npc.isInsideZone(ZoneId.WATER));
 		buffer.writeShort(_fpcHolder.getRecommends());
-		buffer.writeInt(0); // getMountNpcId() == 0 ? 0 : getMountNpcId() + 1000000
+		buffer.writeInt((mounted && (_fpcHolder.getMountNpcId() > 0)) ? _fpcHolder.getMountNpcId() + 1000000 : 0);
 		buffer.writeInt(_fpcHolder.getPlayerClass().getId());
 		buffer.writeInt(0);
-		buffer.writeByte(_fpcHolder.getWeaponEnchantLevel()); // isMounted() ? 0 : _enchantLevel
+		buffer.writeByte(mounted ? 0 : _fpcHolder.getWeaponEnchantLevel()); // isMounted() ? 0 : _enchantLevel
 		buffer.writeByte(_npc.getTeam().getId());
 		buffer.writeInt(_clan != null ? _clan.getCrestLargeId() : 0);
 		buffer.writeByte(_fpcHolder.getNobleLevel());

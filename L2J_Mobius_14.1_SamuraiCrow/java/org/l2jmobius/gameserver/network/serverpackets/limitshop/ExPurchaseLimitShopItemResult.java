@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of an {@code ExPurchaseLimitShopItem} action.<br>
+ * It informs the player whether their purchase was successful or failed.
  * @author Norvox
  */
 public class ExPurchaseLimitShopItemResult extends ServerPacket
@@ -38,6 +40,15 @@ public class ExPurchaseLimitShopItemResult extends ServerPacket
 	private final int _remainingInfo;
 	private final Collection<LimitShopRandomCraftReward> _rewards;
 	
+	/**
+	 * Creates a new {@code ExPurchaseLimitShopItemResult} packet.<br>
+	 * This constructor initializes the result of an item purchase in the limit shop.
+	 * @param isSuccess The status of the purchase operation.
+	 * @param category The category ID of the purchased item.
+	 * @param productId The unique identifier for the product.
+	 * @param remainingInfo Additional information regarding the remaining stock or limits.
+	 * @param rewards A collection of {@code LimitShopRandomCraftReward} objects granted to the player.
+	 */
 	public ExPurchaseLimitShopItemResult(boolean isSuccess, int category, int productId, int remainingInfo, Collection<LimitShopRandomCraftReward> rewards)
 	{
 		_isSuccess = isSuccess;

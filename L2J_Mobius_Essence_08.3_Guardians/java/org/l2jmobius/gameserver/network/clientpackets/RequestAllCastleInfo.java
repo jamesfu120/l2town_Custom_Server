@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowCastleInfo;
 import org.l2jmobius.gameserver.network.serverpackets.PartyMemberPosition;
 
 /**
+ * This packet is sent by the client to request information about all castles.<br>
+ * It allows the server to gather and send relevant data for castle displays.
  * @author KenM
  */
 public class RequestAllCastleInfo extends ClientPacket

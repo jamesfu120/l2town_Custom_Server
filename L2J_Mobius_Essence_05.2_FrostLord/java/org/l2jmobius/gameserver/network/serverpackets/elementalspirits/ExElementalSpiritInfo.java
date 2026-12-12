@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information about the {@code ExElementalSpirit} to the client.<br>
+ * It is used to synchronize spirit data during gameplay.
  * @author Mobius
  */
 public class ExElementalSpiritInfo extends ServerPacket

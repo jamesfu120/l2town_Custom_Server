@@ -24,10 +24,19 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when an action or skill fails to execute.<br>
+ * It informs the user that their requested interaction was unsuccessful.
+ */
 public class ActionFailed extends ServerPacket
 {
 	public static final ActionFailed STATIC_PACKET = new ActionFailed();
 	
+	/**
+	 * Private constructor for the {@code ActionFailed} class.<br>
+	 * This constructor initializes a default instance with a casting type of {@code 0}.<br>
+	 * It is intended for internal use only.
+	 */
 	private ActionFailed()
 	{
 	}
@@ -38,8 +47,7 @@ public class ActionFailed extends ServerPacket
 		ServerPackets.ACTION_FAIL.writeId(this, buffer);
 	}
 	
-	// @Override
-	// public boolean canBeDropped(GameClient client)
+	// Checks if the item can be dropped by the game client.
 	// {
 	// return true;
 	// }

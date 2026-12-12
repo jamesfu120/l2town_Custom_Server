@@ -25,21 +25,46 @@ import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
+/**
+ * Represents the status effects and states specific to a {@code Pet}.<br>
+ * This class handles pet-related logic inherited from {@code SummonStatus}.
+ */
 public class PetStatus extends SummonStatus
 {
 	private int _currentFed = 0; // Current Fed of the Pet
 	
+	/**
+	 * Creates a new {@code PetStatus} instance.<br>
+	 * This constructor initializes the status for a specific pet.
+	 * @param activeChar The {@code Pet} associated with this status.
+	 */
 	public PetStatus(Pet activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Reduces the health of a {@code Creature}.<br>
+	 * This method handles damage calculation and updates.
+	 * @param value The amount of health to subtract.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker)
 	{
 		reduceHp(value, attacker, true, false, false);
 	}
 	
+	/**
+	 * Reduces the health of the pet associated with this status.<br>
+	 * This method handles damage logic and notifies the owner if applicable.<br>
+	 * It also triggers AI reactions based on the attacker information.
+	 * @param value The amount of health to subtract from the pet.
+	 * @param attacker The {@code Creature} that dealt the damage.
+	 * @param awake Whether the pet is currently in an awake state.
+	 * @param isDOT Whether the damage is from a Damage Over Time effect.
+	 * @param isHpConsumption Whether the damage is caused by health consumption.
+	 */
 	@Override
 	public void reduceHp(double value, Creature attacker, boolean awake, boolean isDOT, boolean isHpConsumption)
 	{
@@ -67,16 +92,31 @@ public class PetStatus extends SummonStatus
 		pet.getAI().notifyActionAttacked(attacker);
 	}
 	
+	/**
+	 * Retrieves the current fed value of the pet.<br>
+	 * This value represents how much food the pet has currently consumed.
+	 * @return The current fed amount as an {@code int}.
+	 */
 	public int getCurrentFed()
 	{
 		return _currentFed;
 	}
 	
+	/**
+	 * Updates the current fed value for the pet.<br>
+	 * This method sets the internal {@code _currentFed} field to a new value.
+	 * @param value The new integer value to set.
+	 */
 	public void setCurrentFed(int value)
 	{
 		_currentFed = value;
 	}
 	
+	/**
+	 * Retrieves the {@code Pet} currently associated with this status.<br>
+	 * This method calls the parent class to get the active character and converts it.
+	 * @return the current {@code Pet} object.
+	 */
 	@Override
 	public Pet getActiveChar()
 	{

@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Modifies the cost associated with resurrecting a character.<br>
+ * This class handles specific adjustments to resurrection fees applied via effects.
  * @author Mobius
  */
 public class ResurrectionFeeModifier extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code ResurrectionFeeModifier} instance.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the modification values.
+	 */
 	public ResurrectionFeeModifier(StatSet params)
 	{
 		super(params, Stat.RESURRECTION_FEE_MODIFIER);

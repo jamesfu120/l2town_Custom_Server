@@ -24,7 +24,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Modify vital effect implementation.
+ * This class handles the logic for effects that modify a creature's vital statistics.<br>
+ * It provides an implementation of {@code AbstractEffect} to adjust various stats.
  * @author malyelfik
  */
 public class ModifyVital extends AbstractEffect
@@ -43,6 +44,12 @@ public class ModifyVital extends AbstractEffect
 	private final int _mp;
 	private final int _cp;
 	
+	/**
+	 * Creates a new {@code ModifyVital} effect.<br>
+	 * This constructor initializes the vital statistics based on the provided parameters.<br>
+	 * It sets the modification type and values for HP, MP, and CP.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ModifyVital(StatSet params)
 	{
 		_type = params.getEnum("type", ModifyType.class);
@@ -60,18 +67,41 @@ public class ModifyVital extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect is applied instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Checks if the effect can be successfully applied to a target.<br>
+	 * This method returns {@code false} if the target is a raid boss or a raid minion.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @return {@code true} if the effect is successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return !effected.isRaid() && !effected.isRaidMinion();
 	}
 	
+	/**
+	 * Applies the vital modification effect immediately to a target.<br>
+	 * This method updates the HP, MP, and CP of the {@code effected} creature based on the defined type.<br>
+	 * It checks if the target is alive before applying any changes.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The skill being used to trigger the effect.
+	 * @param item The item involved in the interaction, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

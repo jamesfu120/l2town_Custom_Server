@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.entity.clan.enums;
 
 /**
+ * Defines the different types of halls available for clans.<br>
+ * This enumeration is used to categorize and identify specific clan hall variations.
  * @author St3eT
  */
 public enum ClanHallType
@@ -27,13 +29,20 @@ public enum ClanHallType
 	
 	private final int _clientVal;
 	
+	/**
+	 * This is a private constructor for the {@code ClanHallType} enum.<br>
+	 * It initializes the internal value used by the game client.
+	 * @param clientVal The integer value assigned to this specific hall type.
+	 */
 	private ClanHallType(int clientVal)
 	{
 		_clientVal = clientVal;
 	}
 	
 	/**
-	 * @return the client value.
+	 * Retrieves the internal value used by the game client.<br>
+	 * This value corresponds to the {@code _clientVal} field.
+	 * @return The integer value associated with this {@code ClanHallType}.
 	 */
 	public int getClientVal()
 	{

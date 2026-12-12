@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillLi
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExCloseAPListWnd;
 
 /**
+ * This packet is sent by the client to request closing the ability window.<br>
+ * It triggers the server to send an {@code ExCloseAPListWnd} response.
  * @author Mobius
  */
 public class RequestAbilityWndClose extends ClientPacket

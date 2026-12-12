@@ -20,16 +20,21 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.PlayerFreight;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items available for withdrawal from the warehouse.<br>
+ * It allows the player to see which {@code Item} instances can be retrieved.
  * @author Mobius
  */
 public class WareHouseWithdrawalList extends ServerPacket
@@ -52,6 +57,13 @@ public class WareHouseWithdrawalList extends ServerPacket
 	@SuppressWarnings("unused")
 	private int _whType;
 	
+	/**
+	 * Creates a new {@code WareHouseWithdrawalList} packet for a specific player.<br>
+	 * This constructor initializes the warehouse type and retrieves the items from the active warehouse.<br>
+	 * It also checks if the player has an active warehouse before processing.
+	 * @param player The {@code Player} who is requesting to withdraw items.
+	 * @param type The integer representing the type of warehouse.
+	 */
 	public WareHouseWithdrawalList(Player player, int type)
 	{
 		if (player.getActiveWarehouse() == null)
@@ -62,6 +74,22 @@ public class WareHouseWithdrawalList extends ServerPacket
 		
 		_playerAdena = player.getAdena();
 		_items = player.getActiveWarehouse().getItems();
+		
+		// Freight only lists the packages waiting at this warehouse.
+		if (type == FREIGHT)
+		{
+			final int location = PlayerFreight.getFreightLocation(player.getLastFolkNPC());
+			final List<Item> packages = new ArrayList<>();
+			for (Item item : _items)
+			{
+				if (PlayerFreight.isCollectableAt(item, location))
+				{
+					packages.add(item);
+				}
+			}
+			
+			_items = packages;
+		}
 		_whType = type;
 	}
 	

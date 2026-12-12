@@ -46,6 +46,8 @@ import org.l2jmobius.gameserver.network.serverpackets.achievementbox.ExSteadyBox
 import org.l2jmobius.gameserver.network.serverpackets.achievementbox.ExSteadyBoxUiInit;
 
 /**
+ * Manages the state and logic for player achievement boxes.<br>
+ * This class handles opening rewards, tracking progress, and updating the box status in the database.
  * @author Serenitty, nlyyn, MacuK, Rudelitobr
  */
 public class AchievementBoxHolder
@@ -66,16 +68,31 @@ public class AchievementBoxHolder
 	private final List<AchievementBoxInfoHolder> _achievementBox = new ArrayList<>();
 	private ScheduledFuture<?> _boxOpenTask;
 	
+	/**
+	 * Creates a new {@code AchievementBoxHolder} for a specific player.<br>
+	 * This constructor links the holder to the provided {@code Player} object.
+	 * @param owner The {@code Player} who owns this achievement box.
+	 */
 	public AchievementBoxHolder(Player owner)
 	{
 		_owner = owner;
 	}
 	
+	/**
+	 * Retrieves the end date for the {@code pvp} event.
+	 * @return The current {@code pvpEndDate} as an integer.
+	 */
 	public int pvpEndDate()
 	{
 		return _pvpEndDate;
 	}
 	
+	/**
+	 * Adds a specific amount of points to the current monster point total.<br>
+	 * This method checks if the new total reaches the required threshold for a reward.<br>
+	 * If the threshold is met, it attempts to add a new box or sets the points to the maximum allowed.
+	 * @param value The number of points to add.
+	 */
 	public void addPoints(int value)
 	{
 		final int newPoints = Math.min(AchievementBoxConfig.ACHIEVEMENT_BOX_POINTS_FOR_REWARD, _monsterPoints + value);
@@ -95,6 +112,12 @@ public class AchievementBoxHolder
 		_monsterPoints += value;
 	}
 	
+	/**
+	 * Adds a specific amount of PvP points to the current total.<br>
+	 * This method checks if the new total meets the requirements for a reward.<br>
+	 * If the threshold is met, it attempts to grant a new achievement box.
+	 * @param value The number of points to add.
+	 */
 	public void addPvpPoints(int value)
 	{
 		final int newPoints = Math.min(AchievementBoxConfig.ACHIEVEMENT_BOX_PVP_POINTS_FOR_REWARD, _pvpPoints);
@@ -114,6 +137,12 @@ public class AchievementBoxHolder
 		_pvpPoints += value;
 	}
 	
+	/**
+	 * Restores the achievement box data from the database.<br>
+	 * This method updates all internal fields for the {@code Player}.<br>
+	 * It calls {@code tryFinishBox} and {@code refreshPvpEndDate} before loading.<br>
+	 * If no record exists, it initializes a new box using {@code storeNew}.
+	 */
 	public void restore()
 	{
 		tryFinishBox();
@@ -164,6 +193,11 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Saves a new achievement box record to the database.<br>
+	 * This method inserts the current owner and progress data into the {@code achievement_box} table.<br>
+	 * It handles any {@code SQLException} by logging a warning message.
+	 */
 	public void storeNew()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -190,6 +224,11 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Saves the current state of the achievement box to the database.<br>
+	 * This method updates all relevant fields including points and slot information.<br>
+	 * It uses a {@code PreparedStatement} to execute the update query.
+	 */
 	public void store()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -224,11 +263,21 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Retrieves the current achievement box information.
+	 * @return a {@code List} of {@code AchievementBoxInfoHolder} objects.
+	 */
 	public List<AchievementBoxInfoHolder> getAchievementBox()
 	{
 		return _achievementBox;
 	}
 	
+	/**
+	 * Attempts to add a new achievement box to the player.<br>
+	 * It searches for an available slot and assigns a random time type.<br>
+	 * The method updates the state and notifies the client if successful.
+	 * @return {@code true} if a new box was successfully added, otherwise {@code false}.
+	 */
 	public boolean addNewBox()
 	{
 		AchievementBoxInfoHolder free = null;
@@ -268,6 +317,12 @@ public class AchievementBoxHolder
 		return false;
 	}
 	
+	/**
+	 * Opens a specific achievement box based on the provided slot index.<br>
+	 * This method checks if the box is available and starts the unlocking process.<br>
+	 * It updates the state of the box to {@code UNLOCK_IN_PROGRESS} and sets the required time.
+	 * @param slotId The 1-based index of the achievement box to open.
+	 */
 	public void openBox(int slotId)
 	{
 		if ((slotId < 1) || (slotId > getBoxOwned()))
@@ -315,6 +370,13 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Skips the waiting time for a specific achievement box.<br>
+	 * This method consumes a fee to unlock a box immediately.<br>
+	 * It checks if the requested slot is valid before processing.
+	 * @param slotId The index of the box to open.
+	 * @param fee The amount of currency required to skip the time.
+	 */
 	public void skipBoxOpenTime(int slotId, long fee)
 	{
 		if ((slotId < 1) || (slotId > getBoxOwned()))
@@ -358,6 +420,14 @@ public class AchievementBoxHolder
 		return (typeIndex >= 0) && (typeIndex < ExSteadyBoxUiInit.OPEN_PRICE.length) ? ExSteadyBoxUiInit.OPEN_PRICE[typeIndex] : Long.MAX_VALUE;
 	}
 	
+	/**
+	 * Sets the time when a box can be opened.<br>
+	 * This method updates the internal timer based on the provided duration.<br>
+	 * It returns {@code false} if there is an active task already running.<br>
+	 * Otherwise, it returns {@code true}.
+	 * @param time The amount of time to add to the current system time.
+	 * @return {@code true} if the time was successfully updated, or {@code false} otherwise.
+	 */
 	public boolean setBoxTimeForOpen(long time)
 	{
 		if ((_boxOpenTask != null) && !(_boxOpenTask.isDone() || _boxOpenTask.isCancelled()))
@@ -369,6 +439,11 @@ public class AchievementBoxHolder
 		return true;
 	}
 	
+	/**
+	 * Attempts to complete the current achievement box.<br>
+	 * This method checks if the required time has passed and if the owner is online.<br>
+	 * If both conditions are met, it calls {@code finishAndUnlockChest}.
+	 */
 	public void tryFinishBox()
 	{
 		if ((_boxTimeForOpen == 0) || (_boxTimeForOpen >= System.currentTimeMillis()))
@@ -388,31 +463,59 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Retrieves the number of boxes owned by the player.
+	 * @return The total count of boxes owned.
+	 */
 	public int getBoxOwned()
 	{
 		return _boxOwned;
 	}
 	
+	/**
+	 * Retrieves the current number of monster points.
+	 * @return The total amount of monster points.
+	 */
 	public int getMonsterPoints()
 	{
 		return _monsterPoints;
 	}
 	
+	/**
+	 * Retrieves the current amount of PVP points.
+	 * @return The total number of {@code pvpPoints}.
+	 */
 	public int getPvpPoints()
 	{
 		return _pvpPoints;
 	}
 	
+	/**
+	 * Retrieves the ID of the box slot currently awaiting an action.<br>
+	 * This value is used to track which specific slot is being processed.
+	 * @return The {@code int} identifier for the pending box slot.
+	 */
 	public int getPendingBoxSlotId()
 	{
 		return _pendingBoxSlotId;
 	}
 	
+	/**
+	 * Retrieves the time remaining until the box can be opened.<br>
+	 * This value is used to track the cooldown for opening a specific achievement box.
+	 * @return The current open time as a {@code long}.
+	 */
 	public long getBoxOpenTime()
 	{
 		return _boxTimeForOpen;
 	}
 	
+	/**
+	 * Completes the process for a specific achievement box.<br>
+	 * This method unlocks the chest and sets its state to {@code RECEIVE_REWARD}.<br>
+	 * It updates the pending status if the provided ID matches the current pending slot.
+	 * @param id The unique identifier of the achievement box to finish.
+	 */
 	public void finishAndUnlockChest(int id)
 	{
 		if (id > getBoxOwned())
@@ -430,11 +533,20 @@ public class AchievementBoxHolder
 		sendBoxUpdate();
 	}
 	
+	/**
+	 * Sends a packet to the player owner.<br>
+	 * This updates the client with all current achievement box information.
+	 */
 	public void sendBoxUpdate()
 	{
 		_owner.sendPacket(new ExSteadyAllBoxUpdate(_owner));
 	}
 	
+	/**
+	 * Cancels the scheduled task for opening a box.<br>
+	 * This method checks if {@code _boxOpenTask} is not {@code null}.<br>
+	 * It then calls {@code cancel(false)} on the task and sets it to {@code null}.
+	 */
 	public void cancelTask()
 	{
 		if (_boxOpenTask == null)
@@ -446,6 +558,13 @@ public class AchievementBoxHolder
 		_boxOpenTask = null;
 	}
 	
+	/**
+	 * Unlocks a specific achievement box slot.<br>
+	 * This method checks if the {@code slotId} is valid and owned by the player.<br>
+	 * It handles payment requirements for slots 2, 3, and 4.<br>
+	 * If successful, it creates a new locked box and updates the player.
+	 * @param slotId The unique identifier of the slot to unlock.
+	 */
 	public void unlockSlot(int slotId)
 	{
 		if (((slotId - 1) != getBoxOwned()) || (slotId > 4))
@@ -493,6 +612,12 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Grants a random reward to the player for a specific achievement box.<br>
+	 * This method checks if the box at {@code slotId} is ready to be claimed.<br>
+	 * It determines the reward based on the box type and adds it to the owner's inventory.
+	 * @param slotId The index of the achievement box slot.
+	 */
 	public void getReward(int slotId)
 	{
 		if ((slotId < 1) || (slotId > getAchievementBox().size()))
@@ -582,6 +707,11 @@ public class AchievementBoxHolder
 		}
 	}
 	
+	/**
+	 * Updates the {@code _pvpEndDate} value based on the current system time.<br>
+	 * It calculates the timestamp for the first day of the next month at 6 AM.<br>
+	 * This ensures the PvP period is refreshed correctly.
+	 */
 	public void refreshPvpEndDate()
 	{
 		final long currentTime = System.currentTimeMillis();

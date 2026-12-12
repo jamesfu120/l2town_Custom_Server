@@ -17,7 +17,7 @@
 package org.l2jmobius.gameserver.entity.item.holders;
 
 /**
- * A simple DTO for items; contains item ID and count.
+ * Simple holder for an item id and count.
  * @author UnAfraid
  */
 public class ItemHolder
@@ -25,6 +25,11 @@ public class ItemHolder
 	private final int _id;
 	private final long _count;
 	
+	/**
+	 * Creates a holder for the given item id and count.
+	 * @param id The item id.
+	 * @param count The item count.
+	 */
 	public ItemHolder(int id, long count)
 	{
 		_id = id;
@@ -32,7 +37,8 @@ public class ItemHolder
 	}
 	
 	/**
-	 * @return the ID of the item contained in this object
+	 * Retrieves the item id.
+	 * @return The id as an {@code int}.
 	 */
 	public int getId()
 	{
@@ -40,13 +46,18 @@ public class ItemHolder
 	}
 	
 	/**
-	 * @return the count of items contained in this object
+	 * Retrieves the item count.
+	 * @return The count as a {@code long}.
 	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Returns a string with the class name, id and count.
+	 * @return The string representation.
+	 */
 	@Override
 	public String toString()
 	{

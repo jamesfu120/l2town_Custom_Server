@@ -45,7 +45,7 @@ public class Q10415_KekropusLetterWithWisdom extends LetterQuest
 	// Items
 	private static final int SOE_WALL_OF_ARGOS = 37032; // Scroll of Escape: Wall of Argos
 	private static final int SOE_TOWN_OF_GODDARD = 37119; // Scroll of Escape: Town of Goddard
-	private static final int EAA = 730; // Scroll: Enchant Armor (A-grade)
+	private static final int EAA = 26351; // Scroll: Enchant Armor (A-grade)
 	
 	// Requirements
 	private static final int MIN_LEVEL = 70;
@@ -98,7 +98,7 @@ public class Q10415_KekropusLetterWithWisdom extends LetterQuest
 				if (qs.isCond(3))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAA, 5);
+					giveItems(player, EAA, 2);
 					giveStoryQuestReward(player, 123);
 					if (player.getLevel() >= MIN_LEVEL)
 					{

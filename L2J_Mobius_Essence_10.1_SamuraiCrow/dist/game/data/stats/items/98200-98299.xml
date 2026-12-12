@@ -148,6 +148,7 @@
 			<skill id="50390" level="8" type="ON_ENCHANT" type_value="7" /> <!-- Blessed Circlet of Hero +7 -->
 			<skill id="50390" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Blessed Circlet of Hero +8 -->
 			<skill id="50390" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Blessed Circlet of Hero +9 -->
+			<skill id="50390" level="11" type="ON_ENCHANT" type_value="10" /> <!-- +10 Blessed Circlet of Hero -->
 		</skills>
 	</item>
 	<item id="98206" name="Dye Coupon Lv. 11 (Time-limited)" additionalName="Sealed" type="EtcItem">
@@ -354,7 +355,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="soulshots" val="2" />
@@ -372,7 +373,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="soulshots" val="2" />
@@ -597,7 +598,7 @@
 		<set name="icon" val="icon.weapon_monster_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="lhand" />
+		<set name="bodypart" val="rhand" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="FINE_STEEL" />
 		<set name="weight" val="1560" />
@@ -676,6 +677,8 @@
 		<skills>
 			<skill id="50664" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Dragon Egg -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50663" level="1" /> <!-- Agathion Dragon Egg -->
 			<skill id="50663" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Dragon Egg -->
 			<skill id="50663" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Dragon Egg -->
@@ -708,12 +711,14 @@
 		<skills>
 			<skill id="50665" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Valakas -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
-			<skill id="50663" level="1" /> <!-- Agathion Dragon Egg -->
-			<skill id="50663" level="2" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Dragon Egg -->
-			<skill id="50663" level="3" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Dragon Egg -->
-			<skill id="50663" level="4" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Dragon Egg -->
-			<skill id="50663" level="5" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Dragon Egg -->
-			<skill id="50663" level="6" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Dragon Egg -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
+			<skill id="50663" level="12" /> <!-- Agathion Valakas -->
+			<skill id="50663" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 Agathion Valakas -->
+			<skill id="50663" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 Agathion Valakas -->
+			<skill id="50663" level="15" type="ON_ENCHANT" type_value="3" /> <!-- +3 Agathion Valakas -->
+			<skill id="50663" level="16" type="ON_ENCHANT" type_value="4" /> <!-- +4 Agathion Valakas -->
+			<skill id="50663" level="17" type="ON_ENCHANT" type_value="5" /> <!-- +5 Agathion Valakas -->
 		</skills>
 	</item>
 	<item id="98237" name="Black/ Red Wyvern Spellbook Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">

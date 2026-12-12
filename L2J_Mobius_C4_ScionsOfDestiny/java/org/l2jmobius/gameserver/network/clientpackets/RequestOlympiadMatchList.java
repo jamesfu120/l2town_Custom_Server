@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 
 /**
- * format ch c: (id) 0xD0 h: (subid) 0x13
+ * This packet is sent by the client to request a list of available Olympiad matches.<br>
+ * It uses the identifier {@code 0xD0} and sub-identifier {@code 0x13}.
  * @author -Wooden-
  */
 public class RequestOlympiadMatchList extends ClientPacket
@@ -34,7 +35,7 @@ public class RequestOlympiadMatchList extends ClientPacket
 	protected void runImpl()
 	{
 		final Player player = getPlayer();
-		if ((player == null) || !player.inObserverMode())
+		if ((player == null) || !player.getObserverMode().isActive())
 		{
 			return;
 		}

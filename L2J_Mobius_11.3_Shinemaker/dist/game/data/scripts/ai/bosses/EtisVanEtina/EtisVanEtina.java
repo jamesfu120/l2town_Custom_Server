@@ -22,9 +22,7 @@ package ai.bosses.EtisVanEtina;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ScheduledFuture;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.data.holders.SpawnHolder;
 import org.l2jmobius.gameserver.data.xml.MapRegionData;
@@ -40,7 +38,6 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.entity.zone.type.NoRestartZone;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
-import org.l2jmobius.gameserver.mechanics.script.QuestTimer;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.NpcStringId;
@@ -51,6 +48,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the artificial intelligence and behavior logic for the {@code EtisVanEtina} boss.<br>
+ * It manages specific combat mechanics, movements, and interactions during encounters.
  * @author NviX
  */
 public class EtisVanEtina extends Script
@@ -299,18 +298,6 @@ public class EtisVanEtina extends Script
 	// Camille -> Horseshoe Trampling, Horizon Bash, Joust Lunge, Call of Etina (summon minions?)
 	// Vars
 	private static long _lastAction;
-	protected ScheduledFuture<?> _collapseTask;
-	protected ScheduledFuture<?> _gnosisCastTask;
-	protected ScheduledFuture<?> _strifeCastTask;
-	protected ScheduledFuture<?> _avariceCastTask;
-	protected ScheduledFuture<?> _punishmentCastTask;
-	protected ScheduledFuture<?> _awakeningCastTask;
-	
-	// summon 5 black holes, that uses skill Explosion of Calamity(32029, 1)
-	protected ScheduledFuture<?> _calamityCastTask;
-	
-	// summon 5 black holes, that uses skill Cyclone of Chaos(32028, 1)
-	protected ScheduledFuture<?> _destructionCastTask;
 	private static List<Npc> _spawns = new ArrayList<>();
 	private static List<Npc> _barricadeSpawns = new ArrayList<>();
 	private static List<Npc> _minionSpawns = new ArrayList<>();
@@ -330,6 +317,11 @@ public class EtisVanEtina extends Script
 	private boolean _etina80 = false;
 	private boolean _etina15 = false;
 	
+	/**
+	 * Initializes the {@code EtisVanEtina} boss script.<br>
+	 * Registers zone IDs and attack targets for the boss.<br>
+	 * Sets up kill conditions and handles the initial unlock status.
+	 */
 	public EtisVanEtina()
 	{
 		addEnterZoneId(ZONE_ID);
@@ -347,7 +339,7 @@ public class EtisVanEtina extends Script
 			final long time = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (time > 0)
 			{
-				startQuestTimer("unlock_etina", time, null, null);
+				startScriptTimer("unlock_etina", time);
 			}
 			else
 			{
@@ -360,6 +352,14 @@ public class EtisVanEtina extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific game events for the Etis Van Etina boss encounter.<br>
+	 * This method processes logic such as spawning bosses, playing movies, and managing timers.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the superclass {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -367,92 +367,24 @@ public class EtisVanEtina extends Script
 		{
 			case "unlock_etina":
 			{
-				GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, ALIVE);
-				break;
-			}
-			case "check_activity_task":
-			{
-				if ((_lastAction + 900000) < System.currentTimeMillis())
-				{
-					if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) != ALIVE)
-					{
-						GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, ALIVE);
-					}
-					
-					for (Creature creature : BOSS_ZONE.getCharactersInside())
-					{
-						if (creature != null)
-						{
-							if (creature.isNpc())
-							{
-								creature.deleteMe();
-							}
-							else if (creature.isPlayer())
-							{
-								creature.teleToLocation(MapRegionData.getInstance().getTeleToLocation(creature, TeleportWhereType.TOWN));
-							}
-						}
-					}
-					
-					startQuestTimer("end_etina", 2000, null, null);
-				}
-				else if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == FIGHTING)
-				{
-					startQuestTimer("check_activity_task", 60000, null, null);
-				}
-				break;
-			}
-			case "openInnerDoor":
-			{
-				openDoor(DOOR3, 0);
-				openDoor(DOOR4, 0);
-				startQuestTimer("show_intro_movie", 60000, null, null);
-				break;
-			}
-			case "show_intro_movie":
-			{
-				BOSS_ZONE.getPlayersInside().forEach(p ->
-				{
-					playMovie(p, Movie.SC_INZONE_KAIN_INTRO);
-				});
-				startQuestTimer("spawn_kain", 23000, null, null);
+				unlockEtina();
 				break;
 			}
 			case "spawn_kain":
 			{
-				closeDoor(DOOR1, 0);
-				closeDoor(DOOR2, 0);
-				closeDoor(DOOR3, 0);
-				closeDoor(DOOR4, 0);
-				_kain = (GrandBoss) addSpawn(KAIN_VAN_HALTER, KAIN_LOC, false, 0, true);
-				_etina = (GrandBoss) addSpawn(ETIS_VAN_ETINA1, ETINA_LOC, false, 0, true);
-				_etina.setInvul(true);
-				_etina.setTargetable(false);
-				_etina.setImmobilized(true);
-				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.ETIS_VAN_ETINA_AND_HIS_APOSTLES_HAVE_APPEARED, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				break;
-			}
-			case "spawnTransformedEtina":
-			{
-				_etina = (GrandBoss) addSpawn(ETIS_VAN_ETINA2, KAIN_LOC, false, 0, true);
-				for (SpawnHolder spawn : SPAWNS_MINIONS)
-				{
-					_minionSpawns.add(addSpawn(spawn.getNpcId(), spawn.getLocation()));
-				}
+				spawnKain();
 				break;
 			}
 			case "cancel_timers":
 			{
-				final QuestTimer activityTimer = getQuestTimer("check_activity_task", null, null);
-				if (activityTimer != null)
+				if (hasScriptTimer("check_activity_task"))
 				{
-					activityTimer.cancel();
+					cancelScriptTimer("check_activity_task");
 				}
 				
-				QuestTimer forceEnd = getQuestTimer("end_etina", null, null);
-				if (forceEnd != null)
+				if (hasScriptTimer("end_etina"))
 				{
-					forceEnd.cancel();
+					cancelScriptTimer("end_etina");
 				}
 				break;
 			}
@@ -465,8 +397,8 @@ public class EtisVanEtina extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == WAITING)
 				{
-					cancelQuestTimer("show_intro_movie", null, null);
-					cancelQuestTimer("spawn_kain", null, null);
+					cancelScriptTimer("show_intro_movie");
+					cancelScriptTimer("spawn_kain");
 					notifyEvent("spawn_kain", null, null);
 					player.sendMessage(getClass().getSimpleName() + ": Skipping waiting time ...");
 				}
@@ -480,7 +412,7 @@ public class EtisVanEtina extends Script
 			{
 				if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == DEAD)
 				{
-					cancelQuestTimer("unlock_etina", null, null);
+					cancelScriptTimer("unlock_etina");
 					notifyEvent("unlock_etina", null, null);
 					player.sendMessage(getClass().getSimpleName() + ": Etis Van Etina has been respawned.");
 				}
@@ -495,8 +427,8 @@ public class EtisVanEtina extends Script
 				if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == FIGHTING)
 				{
 					GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, ALIVE);
-					cancelQuestTimer("cancel_timers", null, null);
-					cancelQuestTimer("end_etina", null, null);
+					cancelScriptTimer("cancel_timers");
+					cancelScriptTimer("end_etina");
 					notifyEvent("end_etina", null, null);
 					player.sendMessage(getClass().getSimpleName() + ": Fight has been aborted!");
 				}
@@ -529,12 +461,228 @@ public class EtisVanEtina extends Script
 				}
 				break;
 			}
-			
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles specific game events for the Etis Van Etina boss encounter.<br>
+	 * This method processes logic such as spawning bosses, playing movies, and managing timers.
+	 * @param event The name of the event to be processed.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unlock_etina":
+			{
+				unlockEtina();
+				break;
+			}
+			case "check_activity_task":
+			{
+				if ((_lastAction + 900000) < System.currentTimeMillis())
+				{
+					if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) != ALIVE)
+					{
+						GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, ALIVE);
+					}
+					
+					for (Creature creature : BOSS_ZONE.getCharactersInside())
+					{
+						if (creature != null)
+						{
+							if (creature.isNpc())
+							{
+								creature.deleteMe();
+							}
+							else if (creature.isPlayer())
+							{
+								creature.teleToLocation(MapRegionData.getInstance().getTeleToLocation(creature, TeleportWhereType.TOWN));
+							}
+						}
+					}
+					
+					startScriptTimer("end_etina", 2000);
+				}
+				else if (GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == FIGHTING)
+				{
+					startScriptTimer("check_activity_task", 60000);
+				}
+				break;
+			}
+			case "openInnerDoor":
+			{
+				openDoor(DOOR3, 0);
+				openDoor(DOOR4, 0);
+				startScriptTimer("show_intro_movie", 60000);
+				break;
+			}
+			case "show_intro_movie":
+			{
+				BOSS_ZONE.getPlayersInside().forEach(p ->
+				{
+					playMovie(p, Movie.SC_INZONE_KAIN_INTRO);
+				});
+				startScriptTimer("spawn_kain", 23000);
+				break;
+			}
+			case "spawn_kain":
+			{
+				spawnKain();
+				break;
+			}
+			case "spawnTransformedEtina":
+			{
+				_etina = (GrandBoss) addSpawn(ETIS_VAN_ETINA2, KAIN_LOC, false, 0, true);
+				for (SpawnHolder spawn : SPAWNS_MINIONS)
+				{
+					_minionSpawns.add(addSpawn(spawn.getNpcId(), spawn.getLocation()));
+				}
+				break;
+			}
+			case "end_etina":
+			{
+				clean();
+				break;
+			}
+			case "GNOSIS_CAST":
+			{
+				npc.setDisplayEffect(3);
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 1, 10000, 0));
+				int rnd = getRandom(BOSS_ZONE.getPlayersInside().size());
+				Player member = BOSS_ZONE.getPlayersInside().get(rnd);
+				STIGMA_OF_REVELATION.getSkill().applyEffects(member, member);
+				_minionSpawns.forEach(minion ->
+				{
+					if (minion != null)
+					{
+						ETINA_REVELATION.getSkill().applyEffects(minion, minion);
+						minion.asAttackable().addDamageHate(member, 0, 999999999);
+					}
+				});
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_GNOSIS_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "STRIFE_CAST":
+			{
+				npc.setDisplayEffect(3);
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 2, 10000, 0));
+				_minionSpawns.forEach(minion ->
+				{
+					if (minion != null)
+					{
+						CRY_OF_HOLY_WAR.getSkill().applyEffects(minion, minion);
+					}
+				});
+				BOSS_ZONE.getPlayersInside().forEach(p -> STIGMA_OF_MARTYR.getSkill().applyEffects(p, p));
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_STRIFE_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "AVARICE_CAST":
+			{
+				npc.setDisplayEffect(3);
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 3, 10000, 0));
+				_minionSpawns.forEach(minion ->
+				{
+					if (minion != null)
+					{
+						UNDEAD_CREATURE.getSkill().applyEffects(minion, minion);
+					}
+				});
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_AVARICE_IS_ACTIVATED_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "PUNISHMENT_CAST":
+			{
+				npc.setDisplayEffect(3);
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 4, 10000, 0));
+				_minionSpawns.forEach(minion ->
+				{
+					if (minion != null)
+					{
+						ETINA_DIVINE_PUNISHMENT.getSkill().applyEffects(minion, minion);
+					}
+				});
+				BOSS_ZONE.getPlayersInside().forEach(p -> ETINA_OBSERVATION.getSkill().applyEffects(p, p));
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_SCOURGE_IS_ACTIVATED_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "AWAKENING_CAST":
+			{
+				npc.setDisplayEffect(3);
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 5, 10000, 0));
+				_minionSpawns.forEach(minion ->
+				{
+					if (minion != null)
+					{
+						RAGE_OF_THE_OPEN_EYE.getSkill().applyEffects(minion, minion);
+					}
+				});
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_AWAKENING_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "CALAMITY_CAST":
+			{
+				npc.setDisplayEffect(3);
+				
+				// TODO: Seal of Calamity skill cast.
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 6, 10000, 0));
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_CALAMITY_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "DESTRUCTION_CAST":
+			{
+				npc.setDisplayEffect(3);
+				
+				// TODO: Seal of Destruction skill cast.
+				npc.broadcastPacket(new MagicSkillUse(npc, npc, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 7, 10000, 0));
+				BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_DESTRUCTION_IS_ACTIVATED_AND_ETINA_S_GRAND_TEMPLE_IS_NOW_UNDER_ITS_INFLUENCE, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+				break;
+			}
+			case "COLLAPSE":
+			{
+				clean();
+				break;
+			}
+		}
+	}
+	
+	/**
+	 * Makes Etis Van Etina available again after the respawn delay.
+	 */
+	private void unlockEtina()
+	{
+		GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, ALIVE);
+	}
+	
+	/**
+	 * Closes the boss doors and spawns Kain Van Halter with Etis Van Etina.
+	 */
+	private void spawnKain()
+	{
+		closeDoor(DOOR1, 0);
+		closeDoor(DOOR2, 0);
+		closeDoor(DOOR3, 0);
+		closeDoor(DOOR4, 0);
+		_kain = (GrandBoss) addSpawn(KAIN_VAN_HALTER, KAIN_LOC, false, 0, true);
+		_etina = (GrandBoss) addSpawn(ETIS_VAN_ETINA1, ETINA_LOC, false, 0, true);
+		_etina.setInvul(true);
+		_etina.setTargetable(false);
+		_etina.setImmobilized(true);
+		BOSS_ZONE.getPlayersInside().forEach(p -> p.sendPacket(new ExShowScreenMessage(NpcStringId.ETIS_VAN_ETINA_AND_HIS_APOSTLES_HAVE_APPEARED, ExShowScreenMessage.TOP_CENTER, 7000, true)));
+	}
+	
+	/**
+	 * Cleans up the boss instance state.<br>
+	 * Removes all NPCs from the {@code BOSS_ZONE}.<br>
+	 * Cancels all active cast tasks and timers.<br>
+	 * Ousts players and closes all doors.
+	 */
 	private void clean()
 	{
 		BOSS_ZONE.getCharactersInside().forEach(mob ->
@@ -544,53 +692,21 @@ public class EtisVanEtina extends Script
 				mob.deleteMe();
 			}
 		});
-		if (_gnosisCastTask != null)
-		{
-			_gnosisCastTask.cancel(false);
-			_gnosisCastTask = null;
-		}
+		cancelScriptTimers("GNOSIS_CAST");
 		
-		if (_strifeCastTask != null)
-		{
-			_strifeCastTask.cancel(false);
-			_strifeCastTask = null;
-		}
+		cancelScriptTimers("STRIFE_CAST");
 		
-		if (_avariceCastTask != null)
-		{
-			_avariceCastTask.cancel(false);
-			_avariceCastTask = null;
-		}
+		cancelScriptTimers("AVARICE_CAST");
 		
-		if (_punishmentCastTask != null)
-		{
-			_punishmentCastTask.cancel(false);
-			_punishmentCastTask = null;
-		}
+		cancelScriptTimers("PUNISHMENT_CAST");
 		
-		if (_awakeningCastTask != null)
-		{
-			_awakeningCastTask.cancel(false);
-			_awakeningCastTask = null;
-		}
+		cancelScriptTimers("AWAKENING_CAST");
 		
-		if (_calamityCastTask != null)
-		{
-			_calamityCastTask.cancel(false);
-			_calamityCastTask = null;
-		}
+		cancelScriptTimers("CALAMITY_CAST");
 		
-		if (_destructionCastTask != null)
-		{
-			_destructionCastTask.cancel(false);
-			_destructionCastTask = null;
-		}
+		cancelScriptTimers("DESTRUCTION_CAST");
 		
-		if (_collapseTask != null)
-		{
-			_collapseTask.cancel(false);
-			_collapseTask = null;
-		}
+		cancelScriptTimer("COLLAPSE");
 		
 		notifyEvent("cancel_timers", null, null);
 		BOSS_ZONE.oustAllPlayers();
@@ -604,6 +720,15 @@ public class EtisVanEtina extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic triggered when an entity attacks a boss.<br>
+	 * It validates if both the attacker and the {@code Npc} are inside the correct zone.<br>
+	 * This method also triggers specific boss phases and summons based on current health percentages.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -668,93 +793,15 @@ public class EtisVanEtina extends Script
 				_sealOfAwakening = addSpawn(SEAL_OF_AWAKENING, SEAL_OF_AWAKENING_LOC);
 				_sealOfCalamity = addSpawn(SEAL_OF_CALAMITY, SEAL_OF_CALAMITY_LOC);
 				_sealOfDestruction = addSpawn(SEAL_OF_DESTRUCTION, SEAL_OF_DESTRUCTION_LOC);
-				_gnosisCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfGnosis.setDisplayEffect(3);
-					_sealOfGnosis.broadcastPacket(new MagicSkillUse(_sealOfGnosis, _sealOfGnosis, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 1, 10000, 0));
-					int rnd = getRandom(BOSS_ZONE.getPlayersInside().size());
-					Player member = BOSS_ZONE.getPlayersInside().get(rnd);
-					STIGMA_OF_REVELATION.getSkill().applyEffects(member, member);
-					_minionSpawns.forEach(minion ->
-					{
-						if (minion != null)
-						{
-							ETINA_REVELATION.getSkill().applyEffects(minion, minion);
-							minion.asAttackable().addDamageHate(member, 0, 999999999);
-						}
-					});
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_GNOSIS_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 10000, 120000);
-				_strifeCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfStrife.setDisplayEffect(3);
-					_sealOfStrife.broadcastPacket(new MagicSkillUse(_sealOfStrife, _sealOfStrife, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 2, 10000, 0));
-					_minionSpawns.forEach(minion ->
-					{
-						if (minion != null)
-						{
-							CRY_OF_HOLY_WAR.getSkill().applyEffects(minion, minion);
-						}
-					});
-					BOSS_ZONE.getPlayersInside().forEach(player -> STIGMA_OF_MARTYR.getSkill().applyEffects(player, player));
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_STRIFE_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 20000, 120000);
-				_avariceCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfAvarice.setDisplayEffect(3);
-					_sealOfAvarice.broadcastPacket(new MagicSkillUse(_sealOfAvarice, _sealOfAvarice, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 3, 10000, 0));
-					_minionSpawns.forEach(minion ->
-					{
-						if (minion != null)
-						{
-							UNDEAD_CREATURE.getSkill().applyEffects(minion, minion);
-						}
-					});
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_AVARICE_IS_ACTIVATED_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 30000, 120000);
-				_punishmentCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfPunishment.setDisplayEffect(3);
-					_sealOfPunishment.broadcastPacket(new MagicSkillUse(_sealOfPunishment, _sealOfPunishment, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 4, 10000, 0));
-					_minionSpawns.forEach(minion ->
-					{
-						if (minion != null)
-						{
-							ETINA_DIVINE_PUNISHMENT.getSkill().applyEffects(minion, minion);
-						}
-					});
-					BOSS_ZONE.getPlayersInside().forEach(player -> ETINA_OBSERVATION.getSkill().applyEffects(player, player));
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_SCOURGE_IS_ACTIVATED_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 40000, 120000);
-				_awakeningCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfAwakening.setDisplayEffect(3);
-					_sealOfAwakening.broadcastPacket(new MagicSkillUse(_sealOfAwakening, _sealOfAwakening, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 5, 10000, 0));
-					_minionSpawns.forEach(minion ->
-					{
-						if (minion != null)
-						{
-							RAGE_OF_THE_OPEN_EYE.getSkill().applyEffects(minion, minion);
-						}
-					});
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_AWAKENING_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 50000, 120000);
-				_calamityCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfCalamity.setDisplayEffect(3);
-					
-					// TODO: Seal of Calamity skill cast.
-					_sealOfCalamity.broadcastPacket(new MagicSkillUse(_sealOfCalamity, _sealOfCalamity, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 6, 10000, 0));
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_CALAMITY_ACTIVATES_AND_ENORMOUS_POWER_BEGINS_TO_FLOW_OUT, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 60000, 120000);
-				_destructionCastTask = ThreadPool.scheduleAtFixedRate(() ->
-				{
-					_sealOfDestruction.setDisplayEffect(3);
-					
-					// TODO: Seal of Destruction skill cast.
-					_sealOfDestruction.broadcastPacket(new MagicSkillUse(_sealOfDestruction, _sealOfDestruction, CALL_OF_SEVEN_SIGNS_SEAL_N.getSkillId(), 7, 10000, 0));
-					BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_SEAL_OF_DESTRUCTION_IS_ACTIVATED_AND_ETINA_S_GRAND_TEMPLE_IS_NOW_UNDER_ITS_INFLUENCE, ExShowScreenMessage.TOP_CENTER, 7000, true)));
-				}, 70000, 120000);
+				startScriptTimer("GNOSIS_CAST", 10000, 120000, _sealOfGnosis);
+				startScriptTimer("STRIFE_CAST", 20000, 120000, _sealOfStrife);
+				startScriptTimer("AVARICE_CAST", 30000, 120000, _sealOfAvarice);
+				startScriptTimer("PUNISHMENT_CAST", 40000, 120000, _sealOfPunishment);
+				startScriptTimer("AWAKENING_CAST", 50000, 120000, _sealOfAwakening);
+				// Summon 5 black holes, that uses skill Explosion of Calamity(32029, 1).
+				startScriptTimer("CALAMITY_CAST", 60000, 120000, _sealOfCalamity);
+				// Summon 5 black holes, that uses skill Cyclone of Chaos(32028, 1).
+				startScriptTimer("DESTRUCTION_CAST", 70000, 120000, _sealOfDestruction);
 			}
 			else if ((npc.getCurrentHp() <= (npc.getMaxHp() * 0.15)) && !_etina15)
 			{
@@ -770,16 +817,19 @@ public class EtisVanEtina extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters a specific zone.<br>
+	 * It checks if the entered zone matches the boss area.<br>
+	 * If it matches, it handles spawning logic and updates the boss status.
+	 * @param character The {@code Creature} that entered the zone.
+	 * @param zone The {@code ZoneType} of the zone entered.
+	 */
 	@Override
 	public void onEnterZone(Creature character, ZoneType zone)
 	{
 		if (zone.getId() == ZONE_ID)
 		{
-			if (_collapseTask != null)
-			{
-				_collapseTask.cancel(true);
-				_collapseTask = null;
-			}
+			cancelScriptTimer("COLLAPSE");
 			
 			if ((GrandBossManager.getInstance().getStatus(ETIS_VAN_ETINA1) == WAITING) && !_spawned)
 			{
@@ -801,29 +851,45 @@ public class EtisVanEtina extends Script
 				BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_CAN_T_DEFEAT_PARAGON_WHILE_PARAGON_S_MINIONS_ARE_ALIVE, ExShowScreenMessage.TOP_CENTER, 7000, true)));
 				GrandBossManager.getInstance().setStatus(ETIS_VAN_ETINA1, FIGHTING);
 				_lastAction = System.currentTimeMillis();
-				startQuestTimer("check_activity_task", 60000, null, null);
+				startScriptTimer("check_activity_task", 60000);
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves a specific zone.<br>
+	 * It checks if the character left the main boss zone and if no players remain inside.<br>
+	 * If the zone is empty, it schedules a cleanup task to run after 900000 milliseconds.
+	 * @param character The {@code Creature} that exited the zone.
+	 * @param zone The {@code ZoneType} that was exited.
+	 */
 	@Override
 	public void onExitZone(Creature character, ZoneType zone)
 	{
 		if ((zone.getId() == ZONE_ID) && zone.getPlayersInside().isEmpty())
 		{
-			_collapseTask = ThreadPool.schedule(this::clean, 900000);
+			startScriptTimer("COLLAPSE", 900000);
 		}
 	}
 	
+	/**
+	 * This method handles the logic triggered when an {@code Npc} is killed.<br>
+	 * It executes specific actions based on which {@code Npc} was defeated.<br>
+	 * These actions include playing movies, starting timers, or updating boss statuses.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isPet Whether the kill was performed by a pet.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isPet)
 	{
-		if (npc.getId() == ETIS_VAN_ETINA1)
+		final int npcId = npc.getId();
+		if (npcId == ETIS_VAN_ETINA1)
 		{
 			BOSS_ZONE.getPlayersInside().forEach(player -> playMovie(player, Movie.SC_ETIS_VAN_ETINA_TRANS));
-			startQuestTimer("spawnTransformedEtina", 15000, null, null);
+			startScriptTimer("spawnTransformedEtina", 15000);
 		}
-		else if (npc.getId() == ETIS_VAN_ETINA2)
+		else if (npcId == ETIS_VAN_ETINA2)
 		{
 			notifyEvent("cancel_timers", null, null);
 			BOSS_ZONE.getPlayersInside().forEach(player -> playMovie(player, Movie.SC_ETIS_VAN_ETINA_ENDING));
@@ -836,10 +902,10 @@ public class EtisVanEtina extends Script
 			final StatSet info = GrandBossManager.getInstance().getStatSet(ETIS_VAN_ETINA1);
 			info.set("respawn_time", System.currentTimeMillis() + respawnTime);
 			GrandBossManager.getInstance().setStatSet(ETIS_VAN_ETINA1, info);
-			startQuestTimer("unlock_etina", respawnTime, null, null);
-			startQuestTimer("end_etina", 900000, null, null);
+			startScriptTimer("unlock_etina", respawnTime);
+			startScriptTimer("end_etina", 900000);
 		}
-		else if (ArrayUtil.contains(CORRIDOR_MOBS, npc.getId()))
+		else if (ArrayUtil.contains(CORRIDOR_MOBS, npcId))
 		{
 			_spawns.remove(npc);
 			if (_spawns.isEmpty())
@@ -848,13 +914,13 @@ public class EtisVanEtina extends Script
 				BOSS_ZONE.getPlayersInside().forEach(player -> player.sendPacket(new ExShowScreenMessage(NpcStringId.PARAGON_IS_NO_LONGER_INVINCIBLE, ExShowScreenMessage.TOP_CENTER, 7000, true)));
 			}
 		}
-		else if (npc.getId() == PARAGON)
+		else if (npcId == PARAGON)
 		{
 			openDoor(DOOR1, 0);
 			openDoor(DOOR2, 0);
-			startQuestTimer("openInnerDoor", 30000, null, null);
+			startScriptTimer("openInnerDoor", 30000);
 		}
-		else if (npc.getId() == KAIN_VAN_HALTER)
+		else if (npcId == KAIN_VAN_HALTER)
 		{
 			_minionSpawns.forEach(minion ->
 			{
@@ -872,6 +938,11 @@ public class EtisVanEtina extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code EtisVanEtina} class.<br>
+	 * It initializes a new instance of the boss.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new EtisVanEtina();

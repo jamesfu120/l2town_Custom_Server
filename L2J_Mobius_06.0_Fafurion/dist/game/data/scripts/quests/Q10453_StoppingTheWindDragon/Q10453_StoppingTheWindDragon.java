@@ -23,11 +23,11 @@ package quests.Q10453_StoppingTheWindDragon;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 /**
- * @author hlwrave
+ * @author hlwrave, Mobius
  */
 public class Q10453_StoppingTheWindDragon extends Quest
 {
@@ -66,14 +66,24 @@ public class Q10453_StoppingTheWindDragon extends Quest
 		{
 			case "adens_wizard_jenna_q10453_2.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
 			case "adens_wizard_jenna_q10453_5.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addExpAndSp(player, 2147483500, 37047780);
 				giveItems(player, LINDVIOR_SLAYERS_HELMET, 1);
-				qs.exitQuest(QuestType.ONE_TIME, true);
+				qs.exitQuest(QuestFinishType.ONE_TIME, true);
 				break;
 			}
 		}

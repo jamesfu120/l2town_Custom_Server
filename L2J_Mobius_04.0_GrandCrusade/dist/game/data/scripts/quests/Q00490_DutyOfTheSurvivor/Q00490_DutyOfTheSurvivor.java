@@ -23,9 +23,9 @@ package quests.Q00490_DutyOfTheSurvivor;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -109,6 +109,11 @@ public class Q00490_DutyOfTheSurvivor extends Quest
 			}
 			case "30137-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -141,7 +146,7 @@ public class Q00490_DutyOfTheSurvivor extends Quest
 					else
 					{
 						giveAdena(player, ADENA_REWARD, true);
-						qs.exitQuest(QuestType.DAILY, true);
+						qs.exitQuest(QuestFinishType.DAILY, true);
 						if (player.getLevel() >= MIN_LEVEL)
 						{
 							addExpAndSp(player, EXP_REWARD, SP_REWARD);
@@ -189,7 +194,7 @@ public class Q00490_DutyOfTheSurvivor extends Quest
 					giveItems(player, ROTTEN_BLOOD, 1);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				}
-				else if ((getQuestItemsCount(player, PUTREFIED_EXTRACT) == ITEM_COUNT) && (getQuestItemsCount(player, ROTTEN_BLOOD) == ITEM_COUNT))
+				else if ((getQuestItemsCount(player, PUTREFIED_EXTRACT) >= ITEM_COUNT) && (getQuestItemsCount(player, ROTTEN_BLOOD) >= ITEM_COUNT))
 				{
 					qs.setCond(2);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);

@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.HennaItemRemoveInfo;
 
 /**
+ * This packet is sent by the client to request the removal of a {@code Henna} item.<br>
+ * It informs the server which specific henna instance should be removed from the player.
  * @author Zoey76
  */
 public class RequestHennaItemRemoveInfo extends ClientPacket

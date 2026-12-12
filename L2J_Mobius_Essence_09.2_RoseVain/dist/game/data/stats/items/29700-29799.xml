@@ -9,6 +9,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55088" level="1" /> <!-- Minor Blessed Scroll of Resurrection -->
 		</skills>
@@ -23,6 +24,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55043" level="1" /> <!-- Rare Accessory Pack -->
 		</skills>
@@ -37,6 +39,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29703" name="Body of Avatar Chest" additionalName="Not Available" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -48,6 +51,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29704" name="Fire Dragon Pendant" additionalName="Not Available" type="Armor">
 		<!-- The item is not available. A pendant that contains the Fire Dragon's energy. Can be enchanted up to +10 with Pendant Polish/ Shining Pendant Polish. Two pendants of the same level can be combined by the Game Assistant to add new effects, their number is increased with each enchant value. Enchanting is safe up to +1 -->
@@ -59,6 +63,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -85,6 +90,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -111,6 +117,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -139,6 +146,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -166,6 +174,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -192,6 +201,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -218,6 +228,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -244,6 +255,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -272,6 +284,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -299,6 +312,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -325,6 +339,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -351,6 +366,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -377,6 +393,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -405,6 +422,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -432,6 +450,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -458,6 +477,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -484,6 +504,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -510,6 +531,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -538,6 +560,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
 		<set name="enchant_limit" val="10" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -565,6 +588,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="enchant_enabled" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">28</stat>
 		</stats>
@@ -590,6 +614,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29704" min="1" max="1" chance="100" /> <!-- Fire Dragon Pendant - Not Available - Not available -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -604,6 +629,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29709" min="1" max="1" chance="100" /> <!-- Water Dragon Pendant - Not Available - Not available -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -618,6 +644,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29714" min="1" max="1" chance="100" /> <!-- Wind Dragon Pendant - Not Available - Not available -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -632,6 +659,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29719" min="1" max="1" chance="100" /> <!-- Earth Dragon Pendant - Not Available - Not available -->
 			<item id="49469" min="10" max="10" chance="100" /> <!-- Pendant Polish -->
@@ -646,6 +674,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29724" min="10" max="10" chance="100" /> <!-- Fire Dragon Pendant Pack - Not Available - Not available -->
 		</capsuled_items>
@@ -659,6 +688,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29725" min="10" max="10" chance="100" /> <!-- Water Dragon Pendant Chest - Not Available - Not available -->
 		</capsuled_items>
@@ -672,6 +702,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29726" min="10" max="10" chance="100" /> <!-- Wind Dragon Pendant Chest - Not Available - Not available -->
 		</capsuled_items>
@@ -685,6 +716,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29727" min="10" max="10" chance="100" /> <!-- Earth Dragon Pendant Pack - Not Available - Not available -->
 		</capsuled_items>
@@ -698,6 +730,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29724" min="30" max="30" chance="100" /> <!-- Fire Dragon Pendant Pack - Not Available - Not available -->
 			<item id="90138" min="1" max="1" chance="100" /> <!-- Glittering Pendant Polish -->
@@ -712,6 +745,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29725" min="30" max="30" chance="100" /> <!-- Water Dragon Pendant Chest - Not Available - Not available -->
 			<item id="49470" min="1" max="1" chance="100" /> <!-- Shining Pendant Polish -->
@@ -726,6 +760,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29726" min="30" max="30" chance="100" /> <!-- Wind Dragon Pendant Chest - Not Available - Not available -->
 			<item id="49470" min="1" max="1" chance="100" /> <!-- Shining Pendant Polish -->
@@ -740,6 +775,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29727" min="30" max="30" chance="100" /> <!-- Earth Dragon Pendant Pack - Not Available - Not available -->
 			<item id="49470" min="1" max="1" chance="100" /> <!-- Shining Pendant Polish -->
@@ -753,6 +789,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29737" name="Diana's Ring" additionalName="Quest" type="EtcItem">
 		<!-- Diana's sapphire ring. Take it to Diana in the Talking Island Village. -->
@@ -762,6 +799,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29738" name="Diana's Necklace" additionalName="Quest" type="EtcItem">
 		<!-- Diana's ruby necklace. Take it to Diana in the Talking Island Village. -->
@@ -771,6 +809,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29739" name="Diana's recommendation" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Allows to participate in the Mr. and Ms. Lineage 2 contest. Save it until the very end of the contest. -->
@@ -780,6 +819,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29740" name="Scroll: Enchant B-grade Weapon" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For B-grade weapons. P. Atk. +4 for one-handed swords/ blunts, daggers, spears. P. Atk. +5 for two-handed swords/ blunts, fists, dual swords. P. Atk. +8 for bows. M. Atk. +3 for all weapons. Starting from +4, P./ M. Atk. bonus is doubled. Can be safely enchanted up to +3. -->
@@ -789,6 +829,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55134" level="1" /> <!-- Scroll: Enchant B-grade Weapon -->
 		</skills>
@@ -801,6 +842,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55135" level="1" /> <!-- Scroll: Enchant B-grade Armor -->
 		</skills>
@@ -813,6 +855,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55136" level="1" /> <!-- Protecting Scroll: Enchant B-grade Weapon -->
 		</skills>
@@ -825,6 +868,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55137" level="1" /> <!-- Protecting Scroll: Enchant B-grade Armor -->
 		</skills>
@@ -836,6 +880,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29745" name="Premium Coin" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A coin given as a bonus for buying event items. Can be exchanged for various items by the Game Assistant. -->
@@ -846,6 +891,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29746" name="Mysterious B-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Soulshots increase a weapon's power. Used with B-grade weapons. Take it to the Game Assistant to exchange for a new Soulshot. -->
@@ -857,6 +903,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="SoulShots" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55139" level="1" /> <!-- Player Commendation - Soulshot (B-grade) -->
 		</skills>
@@ -872,6 +919,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="BlessedSpiritShot" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="8906" level="1" /> <!-- Mysterious Blessed B-grade Spiritshot -->
 		</skills>
@@ -885,6 +933,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29746" min="100" max="100" chance="100" /> <!-- Mysterious B-grade Soulshot - Not Available - Not available -->
 		</capsuled_items>
@@ -898,6 +947,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29747" min="100" max="100" chance="100" /> <!-- Mysterious Blessed B-grade Spiritshot - Not Available - Not available -->
 		</capsuled_items>
@@ -914,6 +964,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29746" min="3000" max="3000" chance="100" /> <!-- Mysterious B-grade Soulshot - Not Available - Not available -->
 			<item id="29648" min="12" max="12" chance="100" /> <!-- XP/SP Scroll - Normal - Not Available - Not available -->
@@ -932,6 +983,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29747" min="1000" max="1000" chance="100" /> <!-- Mysterious Blessed B-grade Spiritshot - Not Available - Not available -->
 			<item id="29648" min="12" max="12" chance="100" /> <!-- XP/SP Scroll - Normal - Not Available - Not available -->
@@ -950,6 +1002,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29753" name="Blue Talisman - P. Crit." additionalName="1 hour" type="Armor">
 		<!-- A 1-hour item. P. Critical Rate +10. Effects from two such talismans do not stack. Cannot be exchanged, dropped, or sold in a private store. Can be stored in a private warehouse. -->

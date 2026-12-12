@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the illusory equipment related configurations.
+ * This class handles the loading of all configuration data related to illusory equipment.<br>
+ * It provides a centralized way to manage these settings within the {@code IllusoryEquipmentConfig} class.
  * @author Mobius
  */
 public class IllusoryEquipmentConfig
@@ -37,6 +38,11 @@ public class IllusoryEquipmentConfig
 	public static boolean ILLUSORY_EQUIPMENT_EVENT_DEBUG_ENABLED;
 	public static int ILLUSORY_EQUIPMENT_EVENT_POINTS_LIMIT;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates all static variables in {@code IllusoryEquipmentConfig}.<br>
+	 * It reads values for enabled status, duration, debug mode, and point limits.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(ILLUSORY_EQUIPMENT_CONFIG_FILE);

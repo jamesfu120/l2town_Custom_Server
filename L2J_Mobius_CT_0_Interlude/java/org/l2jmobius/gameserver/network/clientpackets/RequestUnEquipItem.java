@@ -31,19 +31,18 @@ import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
- * @version $Revision: 1.8.2.3.2.7 $ $Date: 2005/03/27 15:29:30 $
+ * Handles a request from the client to remove an item from a character's equipment slot.<br>
+ * This packet identifies the specific {@code BodyPart} and the corresponding {@code Item} to be unequipped.
  */
 public class RequestUnEquipItem extends ClientPacket
 {
 	private BodyPart _slot;
 	
-	/**
-	 * Packet type id 0x16 format: cd
-	 */
 	@Override
 	protected void readImpl()
 	{
-		_slot = BodyPart.fromPaperdollSlot(readInt());
+		// The client names the body part by its mask, a paperdoll slot would take a shirt for a helmet.
+		_slot = BodyPart.fromMask(readInt());
 	}
 	
 	@Override
@@ -51,6 +50,11 @@ public class RequestUnEquipItem extends ClientPacket
 	{
 		final Player player = getPlayer();
 		if (player == null)
+		{
+			return;
+		}
+		
+		if (_slot == null)
 		{
 			return;
 		}
@@ -64,7 +68,7 @@ public class RequestUnEquipItem extends ClientPacket
 		}
 		
 		// The English system message say weapon, but it's applied to any equipped item.
-		if (player.isAttackingNow() || player.isCastingNow() || player.isCastingSimultaneouslyNow())
+		if (player.isAttackingNow() || player.isCastingNow())
 		{
 			player.sendPacket(SystemMessageId.YOU_MAY_NOT_EQUIP_ITEMS_WHILE_CASTING_OR_PERFORMING_A_SKILL);
 			return;

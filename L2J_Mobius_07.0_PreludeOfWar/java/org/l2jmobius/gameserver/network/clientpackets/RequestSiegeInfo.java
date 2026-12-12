@@ -17,7 +17,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
- * Format: (c) (no data, trigger)
+ * This packet is sent by the client to request information about current sieges.<br>
+ * It triggers a response containing relevant siege data from the server.
  * @author -Wooden-
  */
 public class RequestSiegeInfo extends ClientPacket

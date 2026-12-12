@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
 /**
+ * Handles a special request for the Aden Laboratory system.<br>
+ * This packet is used to apply specific fixes or overrides related to {@code AdenLaboratoryConfig}.
  * @author SaltyMike
  */
 public class RequestAdenLabSpecialFix extends ClientPacket

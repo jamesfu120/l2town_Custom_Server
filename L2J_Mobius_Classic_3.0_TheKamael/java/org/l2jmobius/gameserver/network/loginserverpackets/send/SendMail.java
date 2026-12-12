@@ -23,12 +23,8 @@ package org.l2jmobius.gameserver.network.loginserverpackets.send;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Requests the login server to send a templated mail to a given account.<br>
- * Includes a variable-length list of string arguments.
- * <ul>
- * <li>Opcode: 0x09.</li>
- * <li>Payload: account (String), templateId (String), argsCount (byte), args (String[]).</li>
- * </ul>
+ * Requests the login server to send a templated mail to a specific account.<br>
+ * This packet includes a {@code templateId} and a variable-length list of string arguments.
  * @author BazookaRpm
  */
 public class SendMail extends SimpleWritablePacket
@@ -42,9 +38,11 @@ public class SendMail extends SimpleWritablePacket
 	private final String[] _args;
 	
 	/**
-	 * @param accountName target account
-	 * @param mailId template identifier
-	 * @param args template parameters
+	 * Sends a templated email to a specific account.<br>
+	 * This method initializes the packet with the required data.
+	 * @param accountName The name of the target account.
+	 * @param mailId The unique identifier for the mail template.
+	 * @param args A variable list of strings used as parameters for the template.
 	 */
 	public SendMail(String accountName, String mailId, String... args)
 	{
@@ -54,7 +52,9 @@ public class SendMail extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes opcode, account, template, count and all parameters.
+	 * Writes the packet data to the network stream.<br>
+	 * This method serializes the {@code OPCODE}, account name, and mail ID.<br>
+	 * It also writes the length of the arguments array and each individual argument.
 	 */
 	@Override
 	public void write()

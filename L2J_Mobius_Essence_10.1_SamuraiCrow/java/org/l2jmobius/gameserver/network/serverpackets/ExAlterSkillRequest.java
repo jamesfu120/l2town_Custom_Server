@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client when one skill may be altered into another.<br>
+ * It names the current skill, the skill it can change into, and how long the window lasts.
  * @author UnAfraid
  */
 public class ExAlterSkillRequest extends ServerPacket
@@ -33,6 +35,13 @@ public class ExAlterSkillRequest extends ServerPacket
 	private final int _nextSkillId;
 	private final int _alterTime;
 	
+	/**
+	 * Creates a new {@code ExAlterSkillRequest} object.<br>
+	 * This constructor initializes the skill data for an alteration request.
+	 * @param currentSkill The ID of the current skill.
+	 * @param nextSkill The ID of the target skill.
+	 * @param alterTime The time associated with the alteration.
+	 */
 	public ExAlterSkillRequest(int currentSkill, int nextSkill, int alterTime)
 	{
 		_currentSkillId = currentSkill;

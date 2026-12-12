@@ -7,6 +7,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28345" level="1" /> <!-- Krishna Crafting Recipe Box -->
+		</skills>
 	</item>
 	<item id="29501" name="Freya's Appearance" type="Armor">
 		<!-- Freya's appearance. -->
@@ -26,23 +30,35 @@
 		<!-- Changes the appearance of the entire armor to that of Freya's. Used with upper or full-body armor. -->
 		<set name="icon" val="BranchSys3.icon1.g_scrl_change_chest" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="28346" level="1" /> <!-- Appearance Stone: Freya's Outfit -->
+		</skills>
 	</item>
 	<item id="29503" name="Freya's Ice Flower Appearance Stone" type="EtcItem">
 		<!-- An appearance stone that gives a shield/ sigil Freya's Ice Flower Shield appearance. -->
 		<set name="icon" val="icon.shape_shifting_shield_i00" />
 		<set name="default_action" val="SKILL_REDUCE" />
+		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="etcitem_type" val="SHAPE_SHIFTING_AM_FIXED" />
+		<set name="handler" val="Appearance" />
+		<skills>
+			<skill id="28347" level="1" /> <!-- Appearance Stone: Freya's Ice Flower -->
+		</skills>
 	</item>
 	<item id="29504" name="Freya's Fortune Stick" type="EtcItem">
 		<!-- Double-click Freya's Fortune Stick to obtain Freya's Frozen Scroll/ Freya's Recovery Potion x3 and Freya's Art of Seduction XP/ Barrier or Pa'agrio's Blessing XP/ Might. Additionally, you can randomly earn 1 Freya's/ Sirra's/ Snowman's Fortune Box. -->
@@ -59,6 +75,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28348" level="1" /> <!-- Freya's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29506" name="Sirra's Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain a random rare item. -->
@@ -67,6 +87,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28349" level="1" /> <!-- Sirra's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29507" name="Snowman's Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain a random item. -->
@@ -75,6 +99,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28350" level="1" /> <!-- Snowman's Lucky Pack -->
+		</skills>
 	</item>
 	<item id="29508" name="Transformation Sealbook: Sales Part-timer" additionalName="Kat the Cat" type="EtcItem">
 		<!-- Sealbook for learning the skill of transforming yourself into Kat the Cat. -->
@@ -86,6 +114,10 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="28352" level="1" /> <!-- Transformation Scroll: Kat the Cat -->
+		</skills>
 	</item>
 	<item id="29509" name="Expertise Rune - ALL (7-day) Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain an Expertise Rune - ALL (7-day) Box. -->
@@ -107,6 +139,19 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29009" min="30" max="30" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+			<item id="29579" min="1" max="1" chance="100" /> <!-- Immortal Ring Fortune Box -->
+			<item id="736" min="30" max="30" chance="100" /> <!-- Scroll of Escape -->
+			<item id="734" min="30" max="30" chance="100" /> <!-- Wind Walk Potion -->
+			<item id="735" min="30" max="30" chance="100" /> <!-- Haste Potion -->
+			<item id="29511" min="1" max="1" chance="100" /> <!-- Rookie Box -->
+		</capsuled_items>
+		<skills>
+			<skill id="28353" level="1" /> <!-- Expertise Rune - ALL -->
+		</skills>
 	</item>
 	<item id="29511" name="Rookie Box" type="EtcItem">
 		<!-- Pack containing items for new heroes. Double-click to obtain Nevit's Rune (Dragon's Ascension) - 7 days, Freya's Art of Seduction - EXP (10 pcs.), Dandy's Home Run Ball (3 pcs.), Hero's Mark (250 pcs.), Hero's Support Cube, New User Sprout (30-day). -->
@@ -120,6 +165,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29011" min="30" max="30" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29512" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing -->
+		</capsuled_items>
 	</item>
 	<item id="29512" name="Angel Cat's Blessing" type="EtcItem">
 		<!-- For 60 min., P. Atk. +5%, M. Atk. by 20%, P. Def. by 5%, M. Def. by 5%, Atk. Spd. by 5%, Casting Spd. by 5%, Max HP/ MP by 5%, and XP and SP acquired through hunting by 30%. Cannot be used in the Olympiad. Cannot be applied along with event buffs such as Letter Collector's Gift. -->
@@ -131,6 +181,15 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29527" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Magic Bait (102) -->
+			<item id="29513" min="1" max="1" chance="100" /> <!-- Passion Treasure Chest -->
+		</capsuled_items>
+		<skills>
+			<skill id="28354" level="1" /> <!-- Angel Cat's Blessing -->
+		</skills>
 	</item>
 	<item id="29513" name="Passion Treasure Chest" type="EtcItem">
 		<!-- Treasure Chest with Pomona's gift. -->
@@ -141,6 +200,14 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29529" min="1" max="1" chance="100" /> <!-- Shiny Gold Bar Box -->
+			<item id="29514" min="1" max="1" chance="100" /> <!-- Festival Ticket -->
+		</capsuled_items>
+		<skills>
+			<skill id="28355" level="1" /> <!-- Passion Treasure Chest -->
+		</skills>
 	</item>
 	<item id="29514" name="Festival Ticket" type="EtcItem">
 		<!-- Ticket to participate in the Festival. -->
@@ -148,6 +215,11 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29530" min="1" max="1" chance="100" /> <!-- Happy Growth Scroll - Event -->
+			<item id="29515" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Magic Bait Coupon -->
+		</capsuled_items>
 	</item>
 	<item id="29515" name="Golden Mermaid Bait Coupon" type="EtcItem">
 		<!-- Exchange for 1 Golden Bait that you want through Peeves. -->
@@ -155,6 +227,11 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29519" min="20" max="20" chance="100" /> <!-- Golden Mermaid's Magic Bait (105) -->
+			<item id="29516" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Magic Bait (85) -->
+		</capsuled_items>
 	</item>
 	<item id="29516" name="Golden Mermaid Bait (85)" type="EtcItem">
 		<!-- Fishing Time: 45s. Fishing Waiting Time: 15s. Fishing Bait. Used to acquire Golden Treasure Chests. Can be used only above level 85. -->
@@ -220,6 +297,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29023" min="1000" max="1000" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 3 -->
+		</capsuled_items>
 	</item>
 	<item id="29522" name="Maphr's Rune 300%" additionalName="1-hour" type="EtcItem">
 		<!-- Have it in your inventory to have Item Drop Rate +300% when hunting. -->
@@ -262,6 +343,9 @@
 		<capsuled_items>
 			<item id="80334" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Dragon's Earring -->
 		</capsuled_items>
+		<skills>
+			<skill id="28358" level="1" /> <!-- +3 Dragon's Earring Pack -->
+		</skills>
 	</item>
 	<item id="29525" name="+3 Dragon Ring Box" type="EtcItem">
 		<!-- Double-click to obtain Dragon's Ring enchanted to +3. -->
@@ -276,6 +360,9 @@
 		<capsuled_items>
 			<item id="80335" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Dragon's Ring -->
 		</capsuled_items>
+		<skills>
+			<skill id="28359" level="1" /> <!-- +3 Dragon's Ring Pack -->
+		</skills>
 	</item>
 	<item id="29526" name="+3 Dragon Necklace Box" type="EtcItem">
 		<!-- Double-click to obtain Dragon's Necklace enchanted to +3. -->
@@ -290,6 +377,9 @@
 		<capsuled_items>
 			<item id="80333" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Dragon's Necklace -->
 		</capsuled_items>
+		<skills>
+			<skill id="28360" level="1" /> <!-- +3 Dragon's Necklace Pack -->
+		</skills>
 	</item>
 	<item id="29527" name="Golden Mermaid Bait (102)" type="EtcItem">
 		<!-- Fishing Time: 45s. Fishing Waiting Time: 15s. Fishing Bait. Used to acquire Golden Treasure Chests. Can be used only above level 102. -->
@@ -310,6 +400,60 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29529" min="1" max="1" chance="2.173913" /> <!-- Shiny Gold Bar Box -->
+			<item id="80663" min="1" max="1" chance="2.173913" /> <!-- High-grade Dragon Weapon Pack -->
+			<item id="48667" min="1" max="1" chance="2.173913" /> <!-- Mid-grade Dragon Weapon Pack -->
+			<item id="39657" min="1" max="1" chance="2.173913" /> <!-- Venir's Talisman Lv. 24 -->
+			<item id="48862" min="1" max="1" chance="2.173913" /> <!-- +10 Fallen Angel's Ring Pack -->
+			<item id="80958" min="1" max="1" chance="2.173913" /> <!-- Sealed Heavenly Talisman -->
+			<item id="80959" min="1" max="1" chance="2.173913" /> <!-- Epic Talisman -->
+			<item id="48861" min="1" max="1" chance="2.173913" /> <!-- +9 Fallen Angel's Ring Pack -->
+			<item id="81696" min="1" max="1" chance="2.173913" /> <!-- Unique Artifact Book - Lv. 3 -->
+			<item id="80931" min="1" max="1" chance="2.173913" /> <!-- Greater Zodiac Agathion Cube -->
+			<item id="80335" min="1" max="1" chance="2.173913" /> <!-- Dragon's Ring -->
+			<item id="82271" min="1" max="1" chance="2.173913" /> <!-- Tersi's Soul Crystal Lv. 7 - Armor -->
+			<item id="82192" min="1" max="1" chance="2.173913" /> <!-- Artifact - Basic Attack Power - Balance -->
+			<item id="82194" min="1" max="1" chance="2.173913" /> <!-- Artifact - P./ M. Def. - Balance -->
+			<item id="48982" min="1" max="1" chance="2.173913" /> <!-- Artifact - Received Damage When Immobilized (No upgrade) - Balance -->
+			<item id="48983" min="1" max="1" chance="2.173913" /> <!-- Artifact - P. Skill Power - Balance -->
+			<item id="48984" min="1" max="1" chance="2.173913" /> <!-- Artifact - M. Skill Power - Balance -->
+			<item id="28766" min="1" max="1" chance="2.173913" /> <!-- Stable Scroll: Enchant Legendary Cloak -->
+			<item id="80334" min="1" max="1" chance="2.173913" /> <!-- Dragon's Earring -->
+			<item id="82049" min="1" max="1" chance="2.173913" /> <!-- Shining Sayha's Energy -->
+			<item id="80333" min="1" max="1" chance="2.173913" /> <!-- Dragon's Necklace -->
+			<item id="29163" min="1" max="1" chance="2.173913" /> <!-- Stable Scroll: Enchant Cloak -->
+			<item id="37717" min="1" max="1" chance="2.173913" /> <!-- Talisman of Seven Signs -->
+			<item id="39573" min="1" max="1" chance="2.173913" /> <!-- Sealed Talisman of Insanity -->
+			<item id="80501" min="1" max="1" chance="2.173913" /> <!-- Royal Gold Save Ticket -->
+			<item id="36414" min="1" max="1" chance="2.173913" /> <!-- Dragon Claw -->
+			<item id="82343" min="1" max="1" chance="2.173913" /> <!-- Augmenting Stone: Artifact Book -->
+			<item id="81135" min="1" max="1" chance="2.173913" /> <!-- Dark Augmenting Stone -->
+			<item id="48418" min="1" max="1" chance="2.173913" /> <!-- Authority Ornament -->
+			<item id="80449" min="1" max="1" chance="2.173913" /> <!-- Royal Black Save Ticket -->
+			<item id="80839" min="1" max="1" chance="2.173913" /> <!-- Crystal of Dawn -->
+			<item id="80636" min="1" max="1" chance="2.173913" /> <!-- Artifact Crystal -->
+			<item id="47866" min="2" max="2" chance="2.173913" /> <!-- Star Sign -->
+			<item id="36515" min="1" max="1" chance="2.173913" /> <!-- Elcyum -->
+			<item id="48876" min="1" max="1" chance="2.173913" /> <!-- Forgotten Spellbook - Chapter 1 -->
+			<item id="29204" min="200" max="200" chance="2.173913" /> <!-- Shiny Gold Bar -->
+			<item id="48910" min="1" max="1" chance="2.173913" /> <!-- Shillien's Soul Crystal Box -->
+			<item id="80130" min="1" max="1" chance="2.173913" /> <!-- Superior Augmenting Stone: Weapon -->
+			<item id="80000" min="1" max="1" chance="2.173913" /> <!-- Artifact Fragment -->
+			<item id="82265" min="1" max="1" chance="2.173913" /> <!-- Tersi's Soul Crystal Lv. 1 - Armor -->
+			<item id="82215" min="1" max="1" chance="2.173913" /> <!-- Fallen Angel's Earring Pack -->
+			<item id="48860" min="2" max="2" chance="2.173913" /> <!-- Fallen Angel's Ring Pack -->
+			<item id="81759" min="2" max="2" chance="2.173913" /> <!-- Glowing Royal Dragon's Attribute Potion - XP -->
+			<item id="81747" min="2" max="2" chance="2.173913" /> <!-- Royal Honey Dark Beer -->
+			<item id="29677" min="2" max="2" chance="2.173913" /> <!-- Freya's Glittering Ice Rose -->
+			<item id="29204" min="50" max="50" chance="2.173913" /> <!-- Shiny Gold Bar -->
+		</capsuled_items>
+		<skills>
+			<skill id="28361" level="1" /> <!-- Suspicious Safe -->
+		</skills>
 	</item>
 	<item id="29529" name="Shiny Gold Bar Box" type="EtcItem">
 		<!-- Double-click to obtain 3 to 1000 Shiny Gold Bars. -->
@@ -318,6 +462,21 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29204" min="3" max="3" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="5" max="5" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="10" max="10" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="15" max="15" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="20" max="20" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="30" max="30" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="50" max="50" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="100" max="100" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="500" max="500" chance="10" /> <!-- Shiny Gold Bar -->
+			<item id="29204" min="1000" max="1000" chance="10" /> <!-- Shiny Gold Bar -->
+		</capsuled_items>
 	</item>
 	<item id="29530" name="Lucky Growth Scroll" additionalName="Event" type="EtcItem">
 		<!-- When used, for 30 min., acquired XP/ SP +30%, Vitality bonus +30%, P. Atk./ M. Atk./ P. Def./ M. Def. +30%. -->
@@ -326,6 +485,18 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="1901" min="6" max="6" chance="100" /> <!-- Tiger's Eye Stone -->
+			<item id="1886" min="1" max="1" chance="100" /> <!-- Corroded Silver Mold -->
+			<item id="1884" min="30" max="30" chance="100" /> <!-- Corroded Cord -->
+			<item id="1865" min="6" max="6" chance="100" /> <!-- Corroded Varnish -->
+			<item id="1458" min="22" max="22" chance="100" /> <!-- D-grade Crystal -->
+			<item id="2130" min="4" max="4" chance="100" /> <!-- D-grade Gemstone -->
+		</capsuled_items>
+		<skills>
+			<skill id="28363" level="1" /> <!-- Happy Growth Scroll -->
+		</skills>
 	</item>
 	<item id="29531" name="Anniversary Pitapat Box" type="EtcItem">
 		<!-- A generous gift box prepared by Bright Snow for the 15th Anniversary. It is said to contain a number of valuable items. -->
@@ -336,6 +507,14 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
+		<skills>
+			<skill id="28364" level="1" /> <!-- Amazing Anniversary Gift -->
+		</skills>
 	</item>
 	<item id="29532" name="Anniversary Attendance Box" type="EtcItem">
 		<!-- A box issued at every login after logging in on at least 5 days during the 15th Anniversary event. Use it to obtain Bright Snow's gifts. -->
@@ -346,6 +525,14 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="100" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
+		<skills>
+			<skill id="28365" level="1" /> <!-- Anniversary Attendance Box -->
+		</skills>
 	</item>
 	<item id="29533" name="Anniversary Earring Gift Box" type="EtcItem">
 		<!-- A reward for eating Anniversary Cake. Double-click to obtain one of the following items: Dragon's Earring, Lindvior's Earring, Ramona's Fancy Earring, Helios' Majestic Earring, Orfen's Soul Earring. -->
@@ -356,6 +543,16 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
+		<skills>
+			<skill id="28366" level="1" /> <!-- Anniversary Earring Gift Box -->
+		</skills>
 	</item>
 	<item id="29534" name="Anniversary Ring Gift Box" type="EtcItem">
 		<!-- A reward for eating Anniversary Cake. Double-click to obtain one of the following items: Dragon's Ring, Ring of Creation, Tauti's Ring, Earth Wyrm's Heart Ring, Baium's Soul Ring, Forgotten Ring of Core, Mimir's Soul Ring, Queen Ant's Soul Ring. -->
@@ -366,6 +563,16 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
+		<skills>
+			<skill id="28367" level="1" /> <!-- Anniversary Ring Gift Box -->
+		</skills>
 	</item>
 	<item id="29535" name="Anniversary Necklace Gift Box" type="EtcItem">
 		<!-- A reward for eating Anniversary Cake. Double-click to obtain one of the following items: Dragon's Necklace, Blessed Valakas' Necklace, Harnak's Transformed Necklace, Frintezza's Soul Necklace. -->
@@ -376,6 +583,16 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
+		<skills>
+			<skill id="28368" level="1" /> <!-- Anniversary Necklace Gift Box -->
+		</skills>
 	</item>
 	<item id="29536" name="Blazing Sun Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Ring of the Truth-Seeker, Ruler's Ring of Authority, +10 Fallen Angel's Ring Box, +5 Dragon Rind Leather Shirt Box, Sayha's Talisman Pack Lv. 8, Talisman of Seven Signs, Radiant Circlet Upgrade Stone, Sayha's Talisman Pack Lv. 7, Radiant Rind Upgrade Stone, +8 Shiny Elemental Shirt Pack, +8 Physical Reflect Shirt Pack, +8 Magical Reflect Shirt Pack, Noble Circlet Upgrade Stone, Noble Leather Upgrade Stone, Sayha's Energy/ Blessing, Destruction Scroll: Enchant Elemental Shirt, Venir's Talisman Lv. 11, Giant's Energy 100-unit Pack, Giant's Energy 20-unit Pack, Angel's Necklace/ Earring, Superior Giant's Codex - Mastery Chapter 1, Blessed Scroll: Enchant Elemental Shirt x3, Circlet Spirit Stone, Shirt Pack, Forgotten Spellbook Chapter 1, Rune Stone x2, Superior Giant's Codex - Chapter 1, Superior Giant's Codex - Mastery, Sayha's Talisman Pack, Energy of Destruction 20-unit Pack, Freya's Dark/ Bloody Rune Pack (2-hour), Elcyum Crystal. -->
@@ -384,6 +601,13 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<set name="extractableCountMin" val="1" />
+		<set name="extractableCountMax" val="1" />
+		<capsuled_items>
+			<item id="29011" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 3 -->
+			<item id="29009" min="15" max="15" chance="50" /> <!-- Agathion Charm: Twinkling Aquarius - Lv. 1 -->
+		</capsuled_items>
 	</item>
 	<item id="29537" name="Hardin's Miracle Sack" type="EtcItem">
 		<!-- Double-click to obtain a random item. -->
@@ -417,6 +641,9 @@
 			<stat type="randomDamage">1</stat>
 			<stat type="pAtkRange">40</stat>
 		</stats>
+		<skills>
+			<skill id="39169" level="1" /> <!-- Inspiring Crackers -->
+		</skills>
 	</item>
 	<item id="29539" name="Dragon Power Crystal" type="EtcItem">
 		<!-- A stone imbued with arcane power of Dragons. Required for crafting Dragon Augmenting Stone. -->
@@ -441,6 +668,52 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="48315" min="5" max="5" chance="100" /> <!-- Shiny Gold Bar -->
+			<item id="60275" min="1" max="1" chance="100" /> <!-- Valakas Weapon Pack - High-grade -->
+			<item id="60271" min="1" max="1" chance="100" /> <!-- Valakas Weapon Pack - Standard -->
+			<item id="27678" min="1" max="1" chance="100" /> <!-- Gran Kain's Necklace Lv. 1 -->
+			<item id="27684" min="1" max="1" chance="100" /> <!-- Einhasad's Necklace Lv. 1 -->
+			<item id="27690" min="1" max="1" chance="100" /> <!-- Pa'agrio's Earring Lv. 1 -->
+			<item id="27696" min="1" max="1" chance="100" /> <!-- Eva's Earring Lv. 1 -->
+			<item id="27702" min="1" max="1" chance="100" /> <!-- Sayha's Ring Lv. 1 -->
+			<item id="27708" min="1" max="1" chance="100" /> <!-- Maphr's Ring Lv. 1 -->
+			<item id="48861" min="1" max="1" chance="100" /> <!-- +9 Fallen Angel's Ring Pack -->
+			<item id="48907" min="1" max="1" chance="100" /> <!-- Shillien's Soul Crystal Lv. 9 - Weapon -->
+			<item id="81453" min="1" max="1" chance="100" /> <!-- Enhanced Rune Stone -->
+			<item id="80333" min="1" max="1" chance="100" /> <!-- Dragon's Necklace -->
+			<item id="80334" min="1" max="1" chance="100" /> <!-- Dragon's Earring -->
+			<item id="80335" min="1" max="1" chance="100" /> <!-- Dragon's Ring -->
+			<item id="80901" min="1" max="1" chance="100" /> <!-- Zariche's Blood -->
+			<item id="80902" min="1" max="1" chance="100" /> <!-- Akamanah's Blood -->
+			<item id="19463" min="1" max="1" chance="100" /> <!-- Blessed Antharas' Earring -->
+			<item id="19464" min="1" max="1" chance="100" /> <!-- Blessed Valakas' Necklace -->
+			<item id="17623" min="1" max="1" chance="100" /> <!-- Earth Wyrm's Heart Ring -->
+			<item id="35570" min="1" max="1" chance="100" /> <!-- Tauti's Ring -->
+			<item id="29823" min="1" max="1" chance="100" /> <!-- High-grade Stable Scroll: Enchant Cloak - Legendary -->
+			<item id="60206" min="1" max="1" chance="100" /> <!-- Gran Kain's Scroll: Enchant R-grade Weapon -->
+			<item id="60207" min="1" max="1" chance="100" /> <!-- Gran Kain's Scroll: Enchant R-grade Armor -->
+			<item id="48498" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Dragon Shirt -->
+			<item id="48211" min="1" max="1" chance="100" /> <!-- Blessed Scroll: Enchant Circlet -->
+			<item id="48215" min="1" max="1" chance="100" /> <!-- Augmenting Stone: Circlet -->
+			<item id="81931" min="1" max="1" chance="100" /> <!-- Augmenting Stone: Dragon Leather Shirt -->
+			<item id="28454" min="1" max="1" chance="100" /> <!-- Sayha's Blessing -->
+			<item id="80000" min="1" max="1" chance="100" /> <!-- Artifact Fragment -->
+			<item id="82288" min="1" max="1" chance="100" /> <!-- Tersi's Soul Crystal Pack -->
+			<item id="36515" min="1" max="1" chance="100" /> <!-- Elcyum -->
+			<item id="48831" min="1" max="1" chance="100" /> <!-- Jewel Energy -->
+			<item id="80636" min="1" max="1" chance="100" /> <!-- Artifact Crystal -->
+			<item id="60319" min="1" max="1" chance="100" /> <!-- Forgotten Lord's Crystal of Dyes -->
+			<item id="47817" min="1" max="1" chance="100" /> <!-- Sayha's Talisman Pack -->
+			<item id="81729" min="1" max="1" chance="100" /> <!-- Augmenting Stone: Accessory -->
+			<item id="48642" min="2" max="2" chance="100" /> <!-- Shining Nevit's Gold Hourglass -->
+			<item id="80842" min="2" max="2" chance="100" /> <!-- Honey Dark Beer -->
+			<item id="48497" min="2" max="2" chance="100" /> <!-- Glowing Dragon's Attribute Potion - XP -->
+			<item id="48830" min="2" max="2" chance="100" /> <!-- Freya's Ice Rose -->
+			<item id="37562" min="1" max="1" chance="100" /> <!-- Emperor's Vitality Tonic (Large) -->
+			<item id="80817" min="2" max="2" chance="100" /> <!-- Emperor's Special Cocktail -->
+		</capsuled_items>
 	</item>
 	<item id="29542" name="Gold Bar Pouch" type="EtcItem">
 		<!-- Double-click to obtain Shiny Gold Bar Box and other rare items. -->
@@ -449,6 +722,10 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="29372" level="1" /> <!-- Suspicious Safe -->
+		</skills>
 	</item>
 	<item id="29543" name="Treasure Chest of Ancient Kingdom" type="EtcItem">
 		<!-- Double-click to obtain a rare valuable item at random. -->
@@ -457,6 +734,10 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="29373" level="1" /> <!-- Treasure Chest of Ancient Kingdom -->
+		</skills>
 	</item>
 	<item id="29544" name="Antharas Treasure Chest" type="EtcItem">
 		<!-- Precious treasure chest obtained after the campaign against Antharas. Double-click to get one rare item, Emperor's Special Cocktail and Freya's Ice Rose. -->
@@ -619,6 +900,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29023" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 3 -->
+		</capsuled_items>
 	</item>
 	<item id="29558" name="Requiem Caster Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain Requiem Caster with a 60% chance. In case of failure you will get nothing. -->
@@ -628,6 +913,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29024" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 4 -->
+		</capsuled_items>
 	</item>
 	<item id="29559" name="Requiem Retributer Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain Requiem Retributer with a 60% chance. In case of failure you will get nothing. -->
@@ -637,6 +926,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29025" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 5 -->
+		</capsuled_items>
 	</item>
 	<item id="29560" name="Immortal Helmet Fortune Box" additionalName="Heavy armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Helmet (Heavy) with a 60% chance. In case of failure you will get nothing. -->
@@ -646,6 +939,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29026" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 6 -->
+		</capsuled_items>
 	</item>
 	<item id="29561" name="Immortal Breastplate Fortune Box" additionalName="Heavy armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Breastplate (Heavy) with a 60% chance. In case of failure you will get nothing. -->
@@ -655,6 +952,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29027" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 7 -->
+		</capsuled_items>
 	</item>
 	<item id="29562" name="Immortal Gaiters Fortune Box" additionalName="Heavy armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Gaiters (Heavy) with a 60% chance. In case of failure you will get nothing. -->
@@ -664,6 +965,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29028" min="100" max="100" chance="100" /> <!-- Agathion Charm: Twinkling Pisces - Lv. 8 -->
+		</capsuled_items>
 	</item>
 	<item id="29563" name="Immortal Gauntlets Fortune Box" additionalName="Heavy armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Gauntlets (Heavy) with a 60% chance. In case of failure you will get nothing. -->
@@ -709,6 +1014,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29545" min="1" max="1" chance="100" /> <!-- Letter D - Event -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29554" min="2" max="2" chance="100" /> <!-- Requiem Stormer Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29568" name="Immortal Leather Leggings Fortune Box" additionalName="Light armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Leather Leggings with a 60% chance. In case of failure you will get nothing. -->
@@ -718,6 +1029,11 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29546" min="1" max="1" chance="100" /> <!-- La Vie En Rose's Enhanced Brooch -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29569" name="Immortal Leather Gloves Fortune Box" additionalName="Light armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Leather Gloves (Light) with a 60% chance. In case of failure you will get nothing. -->
@@ -727,6 +1043,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29545" min="1" max="1" chance="100" /> <!-- Letter D - Event -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29554" min="2" max="2" chance="100" /> <!-- Requiem Stormer Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29570" name="Immortal Leather Boots Fortune Box" additionalName="Light armor" type="EtcItem">
 		<!-- Double-click to obtain Immortal Leather Boots (Light) with a 60% chance. In case of failure you will get nothing. -->
@@ -736,6 +1058,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29546" min="1" max="1" chance="100" /> <!-- La Vie En Rose's Enhanced Brooch -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29556" min="1" max="1" chance="100" /> <!-- Requiem Guardian Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29571" name="Immortal Circlet Fortune Box" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Immortal Circlet (Robe) with a 60% chance. In case of failure you will get nothing. -->
@@ -745,6 +1073,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29545" min="1" max="1" chance="100" /> <!-- Letter D - Event -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29554" min="3" max="3" chance="100" /> <!-- Requiem Stormer Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29572" name="Immortal Tunic Fortune Box" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Immortal Tunic (Robe) with a 60% chance. In case of failure you will get nothing. -->
@@ -754,6 +1088,11 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29546" min="1" max="1" chance="100" /> <!-- La Vie En Rose's Enhanced Brooch -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29573" name="Immortal Stockings Fortune Box" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Immortal Stockings (Robe) with a 60% chance. In case of failure you will get nothing. -->
@@ -763,6 +1102,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29545" min="1" max="1" chance="100" /> <!-- Letter D - Event -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29554" min="3" max="3" chance="100" /> <!-- Requiem Stormer Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29574" name="Immortal Gloves Fortune Box" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Immortal Gloves (Robe) with a 60% chance. In case of failure you will get nothing. -->
@@ -772,6 +1117,12 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29546" min="1" max="1" chance="100" /> <!-- La Vie En Rose's Enhanced Brooch -->
+			<item id="29565" min="1" max="1" chance="100" /> <!-- Immortal Shield Fortune Box -->
+			<item id="29578" min="1" max="1" chance="100" /> <!-- Immortal Earring Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29575" name="Immortal Shoes Fortune Box" additionalName="Robe" type="EtcItem">
 		<!-- Double-click to obtain Immortal Shoes (Robe) with a 60% chance. In case of failure you will get nothing. -->
@@ -862,6 +1213,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="35669" min="1" max="1" chance="100" /> <!-- Angel Cat's Blessing -->
+		</capsuled_items>
 	</item>
 	<item id="29585" name="Apocalypse Stormer Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain Apocalypse Stormer with a 60% chance. In case of failure you will get nothing. -->
@@ -880,6 +1235,10 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="handler" val="ExtractableItems" />
+		<capsuled_items>
+			<item id="29585" min="1" max="1" chance="100" /> <!-- Apocalypse Stormer Fortune Box -->
+		</capsuled_items>
 	</item>
 	<item id="29587" name="Apocalypse Guardian Fortune Box" type="EtcItem">
 		<!-- Double-click to obtain Apocalypse Guardian with a 60% chance. In case of failure you will get nothing. -->

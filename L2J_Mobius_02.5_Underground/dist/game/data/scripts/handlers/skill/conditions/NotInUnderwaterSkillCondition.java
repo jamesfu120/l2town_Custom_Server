@@ -24,14 +24,29 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature is not currently in an underwater state.<br>
+ * This condition returns {@code true} if the target is above water.
  * @author UnAfraid
  */
 public class NotInUnderwaterSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition to check if the user is not underwater.<br>
+	 * This constructor initializes the condition using provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public NotInUnderwaterSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a specific {@code skill}.<br>
+	 * This method returns {@code true} only if the {@code caster} is not in an underwater zone.
+	 * @param caster The {@code Creature} attempting to cast the skill.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the caster is not underwater, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

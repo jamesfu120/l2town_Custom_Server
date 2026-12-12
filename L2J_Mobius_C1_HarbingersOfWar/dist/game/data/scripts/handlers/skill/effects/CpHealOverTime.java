@@ -21,27 +21,43 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cp Heal Over Time effect implementation.
+ * This class handles the {@code CpHealOverTime} effect.<br>
+ * It manages the logic for healing a target over a period of time.
  */
 public class CpHealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
-	public CpHealOverTime(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code CpHealOverTime} effect.<br>
+	 * This constructor initializes the healing logic with specific conditions and stats.<br>
+	 * It extracts the power value from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public CpHealOverTime(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_power = params.getDouble("power", 0);
+		setTicks(params.getInt("ticks", 0));
 	}
 	
+	/**
+	 * This method handles the periodic update of a heal over time effect.<br>
+	 * It checks if the {@code effected} creature is alive and has room to gain more CP.<br>
+	 * If valid, it increases the current CP by the effect power.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param item The {@code Item} used in the action, if any.
+	 * @return {@code true} if the CP was successfully updated, otherwise {@code false}.
+	 */
 	@Override
-	public boolean onActionTime(Creature effector, Creature effected, Skill skill)
+	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effected.isDead())
 		{

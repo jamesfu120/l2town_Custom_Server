@@ -26,13 +26,20 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cp Heal Percent effect implementation.
+ * This class handles the {@code CpHealPercent} effect.<br>
+ * It calculates and applies healing based on a percentage of the target's maximum CP.
  * @author UnAfraid
  */
 public class CpHealPercent extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code CpHealPercent} effect.<br>
+	 * This constructor initializes the healing power from the provided stats.<br>
+	 * It ensures that the {@code power} key is used instead of {@code amount}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public CpHealPercent(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -43,12 +50,26 @@ public class CpHealPercent extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the instant effect to a target creature.<br>
+	 * This method calculates and restores CP based on the defined power.<br>
+	 * It handles potion bonuses and prevents overhealing.
+	 * @param effector The {@code Creature} who performs the action.
+	 * @param effected The {@code Creature} who receives the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} used, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -68,10 +89,11 @@ public class CpHealPercent extends AbstractEffect
 		}
 		
 		// Prevents overheal and negative amount.
-		amount = Math.max(Math.min(amount, effected.getMaxRecoverableCp() - effected.getCurrentCp()), 0);
+		final double currentCp = effected.getCurrentCp();
+		amount = Math.max(Math.min(amount, effected.getMaxRecoverableCp() - currentCp), 0);
 		if (amount != 0)
 		{
-			final double newCp = amount + effected.getCurrentCp();
+			final double newCp = amount + currentCp;
 			effected.setCurrentCp(newCp, false);
 			effected.broadcastStatusUpdate(effector);
 		}

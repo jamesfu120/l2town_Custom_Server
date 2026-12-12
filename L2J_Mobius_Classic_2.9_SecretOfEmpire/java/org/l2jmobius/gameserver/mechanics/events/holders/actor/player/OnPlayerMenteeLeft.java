@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This event is triggered when a {@code Player} leaves their current {@code Mentee} status.<br>
+ * It handles the necessary cleanup and logic associated with ending a mentorship.
  * @author UnAfraid
  */
 public class OnPlayerMenteeLeft implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerMenteeLeft implements IBaseEvent
 	private final Mentee _mentor;
 	private final Player _mentee;
 	
+	/**
+	 * This constructor initializes the event when a {@code Player} leaves their mentor.<br>
+	 * It stores the references for both the {@code Mentee} and the {@code Player}.
+	 * @param mentor The {@code Mentee} object representing the mentor.
+	 * @param mentee The {@code Player} object representing the student who left.
+	 */
 	public OnPlayerMenteeLeft(Mentee mentor, Player mentee)
 	{
 		_mentor = mentor;
 		_mentee = mentee;
 	}
 	
+	/**
+	 * Retrieves the {@code Mentee} object associated with this event.<br>
+	 * This method returns the mentor who was involved in the action.
+	 * @return The {@code Mentee} object representing the mentor.
+	 */
 	public Mentee getMentor()
 	{
 		return _mentor;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} who was a mentee.<br>
+	 * This method returns the specific player associated with this event.
+	 * @return the {@code Player} object representing the mentee.
+	 */
 	public Player getMentee()
 	{
 		return _mentee;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from the {@code EventType} enum.
+	 * @return the {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

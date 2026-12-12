@@ -65,7 +65,7 @@ public class Q00154_SacrificeToTheSea extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equals("30312-03.htm"))
+		if ((qs != null) && event.equals("30312-03.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			return event;

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Help Rood Raise A New Pet! (352)
+ */
 public class Q00352_HelpRoodRaiseANewPet extends Quest
 {
 	// Items
@@ -52,11 +55,11 @@ public class Q00352_HelpRoodRaiseANewPet extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31067-04.htm"))
+		if (event.equals("31067-04.htm") && st.isCreated() && (player.getLevel() >= 39))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31067-09.htm"))
+		else if (event.equals("31067-09.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

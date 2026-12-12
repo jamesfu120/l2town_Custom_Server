@@ -24,13 +24,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.Future;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.Door;
 import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
@@ -43,9 +42,11 @@ import org.l2jmobius.gameserver.network.serverpackets.Earthquake;
 import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Instance Altar of Shilen
+ * This class handles the logic for the {@code AltarOfShilen} instance.<br>
+ * It manages the script events and interactions within this specific zone.
  * @URL https://l2wiki.com/Altar_of_Shilen
  * @author Gigi
  * @date 2018-04-13 - [23:27:28]
@@ -116,9 +117,13 @@ public class AltarOfShilen extends InstanceScript
 	final List<Player> _playersInside = new ArrayList<>();
 	final Map<Integer, Integer> _killedMonsters = new ConcurrentHashMap<>();
 	static List<Npc> _firstFloorVictims = new ArrayList<>();
-	public static Future<?> _timer;
 	public Npc _altar;
 	
+	/**
+	 * Initializes the {@code AltarOfShilen} instance script.<br>
+	 * This constructor sets up all required IDs for NPCs and events.<br>
+	 * It registers specific actions for spawning, talking, attacking, and killing.
+	 */
 	public AltarOfShilen()
 	{
 		super(TEMPLATE_ID);
@@ -129,14 +134,14 @@ public class AltarOfShilen extends InstanceScript
 		addKillId(EXECUTOR_CAPTAIN, CORRUPTED_CAPTAIN, ETINA_BLADESMAN, CORRUPTED_HIGH_PRIEST, ETINA_GOSPEL, ETINA_PROTECTORS, ETINA_PUNISHERS, MELISSA0, MELISSA, ISADORA);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance instance, Player player)
-	{
-		instance.spawnGroup("general");
-		instance.spawnGroup("first_floor");
-		instance.setStatus(1);
-	}
-	
+	/**
+	 * Handles specific events for the Altar of Shilen instance.<br>
+	 * It manages door interactions, teleportation logic, and NPC spawning based on world status.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return The result of the super class {@code onEvent} method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -159,29 +164,6 @@ public class AltarOfShilen extends InstanceScript
 			}
 		}
 		
-		if (event.equals("check_player"))
-		{
-			World.forEachVisibleObjectInRange(npc, Player.class, 400, p ->
-			{
-				if ((p != null) && p.isPlayer() && !p.isDead())
-				{
-					npc.setScriptValue(1);
-					final Npc gospel = addSpawn(ETINA_GOSPEL, npc, true, 0, false, world.getId());
-					final Npc priest = addSpawn(ETINA_PRIEST, npc, true, 0, false, world.getId());
-					final Npc protectors = addSpawn(ETINA_PROTECTORS, npc, true, 0, false, world.getId());
-					final Npc punishers = addSpawn(ETINA_PUNISHERS, npc, true, 0, false, world.getId());
-					final Npc commination = addSpawn(ETINA_COMMINATION, npc, true, 0, false, world.getId());
-					final Npc darkmonagers = addSpawn(ETINA_DARKMONAGERS, npc, true, 0, false, world.getId());
-					addAttackPlayerDesire(gospel, p);
-					addAttackPlayerDesire(priest, p);
-					addAttackPlayerDesire(protectors, p);
-					addAttackPlayerDesire(punishers, p);
-					addAttackPlayerDesire(commination, p);
-					addAttackPlayerDesire(darkmonagers, p);
-				}
-			});
-		}
-		
 		if (isInInstance(world))
 		{
 			switch (npc.getId())
@@ -190,38 +172,45 @@ public class AltarOfShilen extends InstanceScript
 				{
 					if (event.equals("open_door"))
 					{
-						if (world.getStatus() == 1)
+						final int status = world.getStatus();
+						switch (status)
 						{
-							if (world.getDoor(DOORS[0]) != null)
+							case 1:
 							{
-								world.getDoor(DOORS[0]).openMe();
+								final Door door = world.getDoor(DOORS[0]);
+								if (door != null)
+								{
+									door.openMe();
+								}
+								
+								world.setStatus(2);
+								onStatusChanged(world);
+								break;
 							}
-							
-							world.setStatus(2);
-							onStatusChanged(world);
-							break;
-						}
-						else if (world.getStatus() == 3)
-						{
-							if (world.getDoor(DOORS[1]) != null)
+							case 3:
 							{
-								world.getDoor(DOORS[1]).openMe();
+								final Door door1 = world.getDoor(DOORS[1]);
+								if (door1 != null)
+								{
+									door1.openMe();
+								}
+								
+								world.setStatus(4);
+								onStatusChanged(world);
+								break;
 							}
-							
-							world.setStatus(4);
-							onStatusChanged(world);
-							break;
-						}
-						else if (world.getStatus() == 5)
-						{
-							if (world.getDoor(DOORS[2]) != null)
+							case 5:
 							{
-								world.getDoor(DOORS[2]).openMe();
+								final Door door2 = world.getDoor(DOORS[2]);
+								if (door2 != null)
+								{
+									door2.openMe();
+								}
+								
+								world.setStatus(6);
+								onStatusChanged(world);
+								break;
 							}
-							
-							world.setStatus(6);
-							onStatusChanged(world);
-							break;
 						}
 					}
 					break;
@@ -268,14 +257,15 @@ public class AltarOfShilen extends InstanceScript
 				{
 					if ((world.getStatus() == 6) && event.equals("final_door"))
 					{
-						if ((world.getDoor(DOORS[6]) != null) || !world.getDoor(DOORS[6]).isOpen())
+						final Door door6 = world.getDoor(DOORS[6]);
+						if ((door6 != null) && !door6.isOpen())
 						{
-							world.getDoor(DOORS[6]).openMe();
+							door6.openMe();
 						}
 						
 						world.setStatus(7);
 						onStatusChanged(world);
-						cancelQuestTimer("check_player", npc, null);
+						cancelScriptTimer("check_player", npc);
 						npc.deleteMe();
 					}
 					break;
@@ -283,9 +273,229 @@ public class AltarOfShilen extends InstanceScript
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * Handles the timers of the instance.<br>
+	 * The invisible NPC checks the players around it and the Etina attackers come for the first one found. It also closes the third floor doors, runs the sacrifice and altar countdowns and ends the instance.
+	 * @param event The name of the timer event being triggered.
+	 * @param params The parameters of the timer.
+	 * @param npc The {@code Npc} that owns the timer.
+	 * @param player The {@code Player} associated with this action.
+	 */
+	@Override
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	{
+		if (event.equals("check_player"))
+		{
+			final int worldId = npc.getInstanceWorld().getId();
+			World.forEachVisibleObjectInRange(npc, Player.class, 400, p ->
+			{
+				if ((p != null) && p.isPlayer() && !p.isDead())
+				{
+					npc.setScriptValue(1);
+					final Npc gospel = addSpawn(ETINA_GOSPEL, npc, true, 0, false, worldId);
+					final Npc priest = addSpawn(ETINA_PRIEST, npc, true, 0, false, worldId);
+					final Npc protectors = addSpawn(ETINA_PROTECTORS, npc, true, 0, false, worldId);
+					final Npc punishers = addSpawn(ETINA_PUNISHERS, npc, true, 0, false, worldId);
+					final Npc commination = addSpawn(ETINA_COMMINATION, npc, true, 0, false, worldId);
+					final Npc darkmonagers = addSpawn(ETINA_DARKMONAGERS, npc, true, 0, false, worldId);
+					addAttackPlayerDesire(gospel, p);
+					addAttackPlayerDesire(priest, p);
+					addAttackPlayerDesire(protectors, p);
+					addAttackPlayerDesire(punishers, p);
+					addAttackPlayerDesire(commination, p);
+					addAttackPlayerDesire(darkmonagers, p);
+				}
+			});
+		}
+		else if (event.startsWith("CLOSE_DOOR_"))
+		{
+			params.getObject("door", Door.class).closeMe();
+		}
+		else if (event.startsWith("FINISH_INSTANCE_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			for (Player member : world.getPlayers())
+			{
+				member.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_OFFERINGS_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_EMBRYO_COLONY_IN_THAT_FLOOR, ExShowScreenMessage.MIDDLE_CENTER, 3000));
+			}
+			
+			cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+			cancelScriptTimers("ALTAR_TIMER_" + world.getId());
+			world.finishInstance(1);
+		}
+		else if (event.startsWith("ALTAR_START_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			startScriptTimer("ALTAR_TIMER_" + world.getId(), params, 0, 1000, null, world.getFirstPlayer());
+		}
+		else if (event.startsWith("VICTIM_TIMER_"))
+		{
+			final Instance world = params.getObject("world", Instance.class);
+			int victims = params.getInt("victims");
+			int time = params.getInt("time");
+			for (Player member : world.getPlayers())
+			{
+				member.sendPacket(new ExSendUIEvent(member, ExSendUIEvent.TYPE_GP_TIMER, (time--), 0, NpcStringId.SACRIFICE_LEFT_S1, String.valueOf(victims)));
+			}
+			
+			if (time <= 0)
+			{
+				time = ALTAR_TIME;
+				--victims;
+				for (Player member : world.getPlayers())
+				{
+					member.sendPacket(new Earthquake(member.getX(), member.getY(), member.getZ(), 20, 5));
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.SACRIFICE_HAS_BEEN_KILLED_SACRIFICE_LEFT_S1, ExShowScreenMessage.MIDDLE_CENTER, 3000, String.valueOf(victims)));
+				}
+			}
+			
+			if ((world.getStatus() == 2) && !_firstFloorVictims.isEmpty())
+			{
+				_firstFloorVictims.get(0).deleteMe();
+				_firstFloorVictims.remove(0);
+			}
+			
+			if ((victims == 1) && (world.getStatus() == 2))
+			{
+				for (Player member : world.getPlayers())
+				{
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.FOUR_LIVES_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_CORRUPTED_CAPTAIN, ExShowScreenMessage.MIDDLE_CENTER, 10000));
+				}
+			}
+			
+			if ((victims == 1) && (world.getStatus() == 4))
+			{
+				for (Player member : world.getPlayers())
+				{
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.FOUR_LIVES_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_CORRUPTED_HIGH_PRIEST, ExShowScreenMessage.MIDDLE_CENTER, 10000));
+				}
+			}
+			
+			if (victims <= 0)
+			{
+				startScriptTimer("FINISH_INSTANCE_" + world.getId(), params, 3000, null, world.getFirstPlayer());
+			}
+			
+			params.set("victims", victims);
+			params.set("time", time);
+		}
+		else if (event.startsWith("ALTAR_TIMER_"))
+		{
+			int time = params.getInt("time");
+			if (time <= 0)
+			{
+				return;
+			}
+			
+			final Instance world = params.getObject("world", Instance.class);
+			boolean defeated = false;
+			if (_killedMonsters.containsKey(MELISSA0) && (_killedMonsters.get(MELISSA0) == 1) && _killedMonsters.containsKey(ISADORA) && (_killedMonsters.get(ISADORA) == 1))
+			{
+				defeated = true;
+				for (Player member : _playersInside)
+				{
+					member.sendPacket(new ExSendUIEvent(member, ExSendUIEvent.TYPE_NORNIL, (time--), 0, 0, 0, 0, 2518008));
+					member.sendPacket(new ExSendUIEvent(member, 0x01, 0, 0, 0, 0, 0, 2518008));
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_HAS_STOPPED, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+					addSpawn(MELISSA, MELISSA_SPAWN.getX(), MELISSA_SPAWN.getY(), MELISSA_SPAWN.getZ(), 0, false, 0, true, world.getId());
+					cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+					cancelScriptTimers("ALTAR_TIMER_" + world.getId());
+					
+					_altar.deleteMe();
+					world.setStatus(8);
+				}
+			}
+			else
+			{
+				for (Player member : world.getPlayers())
+				{
+					if (time == ALTAR_TIME)
+					{
+						member.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_OF_SHILEN_IS_STARTING_MUST_FOCUS_FIRE_THE_ALTAR, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+					}
+					
+					member.sendPacket(new ExSendUIEvent(member, ExSendUIEvent.TYPE_NORNIL, (time--), 0, 0, 0, 0, 2518008));
+				}
+			}
+			
+			if (!defeated && (time == 9))
+			{
+				for (Player member : _playersInside)
+				{
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.THE_ALTAR_OF_SHILEN_WILL_BECOME_ACTIVATED_IN_10_SECONDS, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+				}
+			}
+			
+			if (!defeated && (time == 4))
+			{
+				for (Player member : _playersInside)
+				{
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.THE_ALTAR_OF_SHILEN_WILL_BECOME_ACTIVATED_IN_5_SECONDS, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+				}
+			}
+			
+			if (!defeated && (time <= 0))
+			{
+				for (Player member : _playersInside)
+				{
+					member.sendPacket(new ExShowScreenMessage(NpcStringId.FOCUS_FIRE_THE_ALTAR_TO_STOP_BLESSING_OF_SHILEN, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+				}
+				
+				if (isInInstance(world))
+				{
+					World.forEachVisibleObjectInRange(_altar, Monster.class, 8000, boss ->
+					{
+						if ((boss != null) && !boss.isDead())
+						{
+							_altar.doCast(PROTECTED_ALTAR.getSkill());
+							boss.setCurrentHp(boss.getCurrentHp() + (boss.getMaxHp() / 2));
+							for (Player member : _playersInside)
+							{
+								member.sendPacket(new Earthquake(member.getX(), member.getY(), member.getZ(), 30, 5));
+							}
+						}
+					});
+				}
+			}
+			
+			if ((time <= 0) && world.isStatus(7))
+			{
+				startScriptTimer("RESET_ALTAR_TIME_" + world.getId(), params, 15000, null, world.getFirstPlayer());
+			}
+			
+			params.set("time", time);
+		}
+		else if (event.startsWith("RESET_ALTAR_TIME_"))
+		{
+			params.set("time", ALTAR_TIME);
+		}
+	}
+	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It spawns the required NPC groups and sets the initial status.
+	 * @param instance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance instance, Player player)
+	{
+		instance.spawnGroup("general");
+		instance.spawnGroup("first_floor");
+		instance.setStatus(1);
+	}
+	
+	/**
+	 * Handles logic when a {@code Player} attacks an {@code Npc}.<br>
+	 * This method may trigger random dialogue from the {@code Npc}.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -295,6 +505,14 @@ public class AltarOfShilen extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method updates the kill count and checks for floor progression.<br>
+	 * It also triggers specific events like opening doors or finishing the instance.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -311,108 +529,129 @@ public class AltarOfShilen extends InstanceScript
 				_killedMonsters.put(npcId, _killedMonsters.get(npcId) + 1);
 			}
 			
-			// 1st Floor
-			if (world.getStatus() == 2)
+			switch (world.getStatus())
 			{
-				if (_killedMonsters.containsKey(EXECUTOR_CAPTAIN) && (_killedMonsters.get(EXECUTOR_CAPTAIN) >= 3))
+				case 2:
 				{
-					final int boos1 = world.getTemplateParameters().getInt("boss1");
-					final Npc captain = world.getNpc(boos1);
-					if (captain != null)
+					// 1st Floor.
+					if (_killedMonsters.containsKey(EXECUTOR_CAPTAIN) && (_killedMonsters.get(EXECUTOR_CAPTAIN) >= 3))
 					{
-						captain.setInvul(false);
-					}
-				}
-				
-				if (_killedMonsters.containsKey(CORRUPTED_CAPTAIN) && (_killedMonsters.get(CORRUPTED_CAPTAIN) >= 1))
-				{
-					for (Player player : _playersInside)
-					{
-						player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_CAN_MOVE_TO_THE_NEXT_FLOOR_THROUGH_THE_ALTAR_OF_SACRIFICE, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-					}
-					
-					world.setStatus(3);
-					_killedMonsters.clear();
-					onStatusChanged(world);
-				}
-			}
-			// 2st Floor
-			else if (world.getStatus() == 4)
-			{
-				if (_killedMonsters.containsKey(ETINA_BLADESMAN) && (_killedMonsters.get(ETINA_BLADESMAN) >= 3))
-				{
-					final int boos2 = world.getTemplateParameters().getInt("boss2");
-					final Npc priest = world.getNpc(boos2);
-					if (priest != null)
-					{
-						priest.setInvul(false);
-					}
-				}
-				
-				if (_killedMonsters.containsKey(CORRUPTED_HIGH_PRIEST) && (_killedMonsters.get(CORRUPTED_HIGH_PRIEST) >= 1))
-				{
-					for (Player player : _playersInside)
-					{
-						player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_CAN_MOVE_TO_THE_NEXT_FLOOR_THROUGH_THE_ALTAR_OF_SACRIFICE, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-					}
-					
-					world.setStatus(5);
-					_killedMonsters.clear();
-					onStatusChanged(world);
-					
-				}
-			}
-			// 3st Floor
-			else if (world.getStatus() == 6)
-			{
-				switch (npc.getId())
-				{
-					case ETINA_GOSPEL:
-					{
-						if (world.getDoor(DOORS[3]) != null)
+						final int boos1 = world.getTemplateParameters().getInt("boss1");
+						final Npc captain = world.getNpc(boos1);
+						if (captain != null)
 						{
-							world.getDoor(DOORS[3]).openMe();
-							ThreadPool.schedule(() -> world.getDoor(DOORS[3]).closeMe(), 5000);
+							captain.setInvul(false);
 						}
-						break;
-					}
-					case ETINA_PROTECTORS:
-					{
-						if (world.getDoor(DOORS[4]) != null)
-						{
-							world.getDoor(DOORS[4]).openMe();
-							ThreadPool.schedule(() -> world.getDoor(DOORS[4]).closeMe(), 5000);
-						}
-						break;
-					}
-					case ETINA_PUNISHERS:
-					{
-						if (world.getDoor(DOORS[5]) != null)
-						{
-							world.getDoor(DOORS[5]).openMe();
-							ThreadPool.schedule(() -> world.getDoor(DOORS[5]).closeMe(), 5000);
-						}
-						break;
-					}
-				}
-			}
-			else if (world.getStatus() == 8)
-			{
-				if (_killedMonsters.containsKey(MELISSA) && (_killedMonsters.get(MELISSA) == 1))
-				{
-					for (Player player : _playersInside)
-					{
-						player.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_OF_SHILEN_HAS_BEEN_DESTROYED_YOU_VE_WON, ExShowScreenMessage.TOP_CENTER, 5000, true));
 					}
 					
-					_playersInside.clear();
-					_killedMonsters.clear();
-					world.finishInstance(1);
+					if (_killedMonsters.containsKey(CORRUPTED_CAPTAIN) && (_killedMonsters.get(CORRUPTED_CAPTAIN) >= 1))
+					{
+						for (Player player : _playersInside)
+						{
+							player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_CAN_MOVE_TO_THE_NEXT_FLOOR_THROUGH_THE_ALTAR_OF_SACRIFICE, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+						}
+						
+						world.setStatus(3);
+						_killedMonsters.clear();
+						onStatusChanged(world);
+					}
+					break;
+				}
+				case 4:
+				{
+					// 2st Floor.
+					if (_killedMonsters.containsKey(ETINA_BLADESMAN) && (_killedMonsters.get(ETINA_BLADESMAN) >= 3))
+					{
+						final int boos2 = world.getTemplateParameters().getInt("boss2");
+						final Npc priest = world.getNpc(boos2);
+						if (priest != null)
+						{
+							priest.setInvul(false);
+						}
+					}
+					
+					if (_killedMonsters.containsKey(CORRUPTED_HIGH_PRIEST) && (_killedMonsters.get(CORRUPTED_HIGH_PRIEST) >= 1))
+					{
+						for (Player player : _playersInside)
+						{
+							player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_CAN_MOVE_TO_THE_NEXT_FLOOR_THROUGH_THE_ALTAR_OF_SACRIFICE, ExShowScreenMessage.MIDDLE_CENTER, 5000));
+						}
+						
+						world.setStatus(5);
+						_killedMonsters.clear();
+						onStatusChanged(world);
+					}
+					break;
+				}
+				case 6:
+				{
+					// 3st Floor.
+					switch (npcId)
+					{
+						case ETINA_GOSPEL:
+						{
+							final Door door3 = world.getDoor(DOORS[3]);
+							if (door3 != null)
+							{
+								door3.openMe();
+								final StatSet doorParams = new StatSet();
+								doorParams.set("door", door3);
+								startScriptTimer("CLOSE_DOOR_" + DOORS[3] + "_" + world.getId(), doorParams, 5000, null, killer);
+							}
+							break;
+						}
+						case ETINA_PROTECTORS:
+						{
+							final Door door4 = world.getDoor(DOORS[4]);
+							if (door4 != null)
+							{
+								door4.openMe();
+								final StatSet doorParams = new StatSet();
+								doorParams.set("door", door4);
+								startScriptTimer("CLOSE_DOOR_" + DOORS[4] + "_" + world.getId(), doorParams, 5000, null, killer);
+							}
+							break;
+						}
+						case ETINA_PUNISHERS:
+						{
+							final Door door5 = world.getDoor(DOORS[5]);
+							if (door5 != null)
+							{
+								door5.openMe();
+								final StatSet doorParams = new StatSet();
+								doorParams.set("door", door5);
+								startScriptTimer("CLOSE_DOOR_" + DOORS[5] + "_" + world.getId(), doorParams, 5000, null, killer);
+							}
+							break;
+						}
+					}
+					break;
+				}
+				case 8:
+				{
+					if (_killedMonsters.containsKey(MELISSA) && (_killedMonsters.get(MELISSA) == 1))
+					{
+						for (Player player : _playersInside)
+						{
+							player.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_OF_SHILEN_HAS_BEEN_DESTROYED_YOU_VE_WON, ExShowScreenMessage.TOP_CENTER, 5000, true));
+						}
+						
+						_playersInside.clear();
+						_killedMonsters.clear();
+						world.finishInstance(1);
+					}
+					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It handles specific logic for different NPC types based on their IDs.<br>
+	 * For example, it can set invulnerability or start quest timers.
+	 * @param npc The {@code Npc} object that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -430,7 +669,7 @@ public class AltarOfShilen extends InstanceScript
 				{
 					if (npc.isScriptValue(0))
 					{
-						startQuestTimer("check_player", 2000, npc, null, true);
+						startScriptTimer("check_player", 2000, npc, true);
 					}
 					break;
 				}
@@ -443,6 +682,13 @@ public class AltarOfShilen extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Determines the correct dialogue text for a player's first interaction with an {@code Npc}.<br>
+	 * This method checks the current instance status to return specific HTML files.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -454,15 +700,16 @@ public class AltarOfShilen extends InstanceScript
 			{
 				case LOGART_VAN_DYKE:
 				{
-					if ((world.getStatus() > 0) && (world.getStatus() < 3))
+					final int status = world.getStatus();
+					if ((status > 0) && (status < 3))
 					{
 						return "34331.html";
 					}
-					else if ((world.getStatus() >= 3) && (world.getStatus() < 5))
+					else if ((status >= 3) && (status < 5))
 					{
 						return "34331-01.html";
 					}
-					else if (world.getStatus() >= 5)
+					else if (status >= 5)
 					{
 						return "34331-02.html";
 					}
@@ -498,83 +745,12 @@ public class AltarOfShilen extends InstanceScript
 		return htmltext;
 	}
 	
-	public static class VictimDefeatTask implements Runnable
-	{
-		private final Instance _world;
-		private int _victims;
-		private final int _initialTime;
-		private int _time;
-		
-		VictimDefeatTask(int victims, int time, Instance world)
-		{
-			_world = world;
-			_victims = victims;
-			_initialTime = time;
-			_time = time;
-		}
-		
-		@Override
-		public void run()
-		{
-			for (Player player : _world.getPlayers())
-			{
-				player.sendPacket(new ExSendUIEvent(player, ExSendUIEvent.TYPE_GP_TIMER, (_time--), 0, NpcStringId.SACRIFICE_LEFT_S1, String.valueOf(_victims)));
-			}
-			
-			if (_time <= 0)
-			{
-				_time = _initialTime;
-				--_victims;
-				for (Player player : _world.getPlayers())
-				{
-					player.sendPacket(new Earthquake(player.getX(), player.getY(), player.getZ(), 20, 5));
-					player.sendPacket(new ExShowScreenMessage(NpcStringId.SACRIFICE_HAS_BEEN_KILLED_SACRIFICE_LEFT_S1, ExShowScreenMessage.MIDDLE_CENTER, 3000, String.valueOf(_victims)));
-				}
-			}
-			
-			if ((_world.getStatus() == 2) && !_firstFloorVictims.isEmpty())
-			{
-				_firstFloorVictims.get(0).deleteMe();
-				_firstFloorVictims.remove(0);
-			}
-			
-			if ((_victims == 1) && (_world.getStatus() == 2))
-			{
-				for (Player player : _world.getPlayers())
-				{
-					player.sendPacket(new ExShowScreenMessage(NpcStringId.FOUR_LIVES_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_CORRUPTED_CAPTAIN, ExShowScreenMessage.MIDDLE_CENTER, 10000));
-				}
-			}
-			
-			if ((_victims == 1) && (_world.getStatus() == 4))
-			{
-				for (Player player : _world.getPlayers())
-				{
-					player.sendPacket(new ExShowScreenMessage(NpcStringId.FOUR_LIVES_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_CORRUPTED_HIGH_PRIEST, ExShowScreenMessage.MIDDLE_CENTER, 10000));
-				}
-			}
-			
-			if (_victims <= 0)
-			{
-				ThreadPool.schedule(() ->
-				{
-					for (Player player : _world.getPlayers())
-					{
-						player.sendPacket(new ExShowScreenMessage(NpcStringId.ALL_OFFERINGS_WERE_SACRIFICED_AND_THE_BLESSING_OF_BLOOD_IS_BESTOWED_UPON_THE_EMBRYO_COLONY_IN_THAT_FLOOR, ExShowScreenMessage.MIDDLE_CENTER, 3000));
-					}
-					
-					if (_timer != null)
-					{
-						_timer.cancel(true);
-						_timer = null;
-					}
-					
-					_world.finishInstance(1);
-				}, 3000);
-			}
-		}
-	}
-	
+	/**
+	 * This method handles logic changes based on the current status of the instance.<br>
+	 * It manages timers and sends messages to players depending on the world state.<br>
+	 * It also triggers specific events like altar activation or completion.
+	 * @param world The {@code World} object representing the current instance.
+	 */
 	private void onStatusChanged(Instance world)
 	{
 		final Instance instance = InstanceManager.getInstance().getInstance(world.getId());
@@ -586,151 +762,67 @@ public class AltarOfShilen extends InstanceScript
 			}
 			case 2:
 			{
-				if (_timer != null)
-				{
-					_timer.cancel(true);
-				}
+				cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+				cancelScriptTimers("ALTAR_TIMER_" + world.getId());
 				
 				for (Player player : _playersInside)
 				{
 					player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_MUST_STOP_THE_ALTAR_BEFORE_EVERYTHING_IS_SACRIFICED, ExShowScreenMessage.MIDDLE_CENTER, 6000));
 				}
 				
-				_timer = ThreadPool.scheduleAtFixedRate(new VictimDefeatTask(5, ALTAR_TIME, world), 0, 1000);
+				final StatSet victimParams = new StatSet();
+				victimParams.set("world", world);
+				victimParams.set("victims", 5);
+				victimParams.set("time", ALTAR_TIME);
+				startScriptTimer("VICTIM_TIMER_" + world.getId(), victimParams, 0, 1000, null, world.getFirstPlayer());
 				break;
 			}
 			case 3:
 			{
-				if (_timer != null)
-				{
-					_timer.cancel(true);
-					_timer = null;
-				}
+				cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+				cancelScriptTimers("ALTAR_TIMER_" + world.getId());
 				break;
 			}
 			case 4:
 			{
-				if (_timer != null)
-				{
-					_timer.cancel(true);
-				}
+				cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+				cancelScriptTimers("ALTAR_TIMER_" + world.getId());
 				
 				for (Player player : _playersInside)
 				{
 					player.sendPacket(new ExShowScreenMessage(NpcStringId.YOU_MUST_STOP_THE_ALTAR_BEFORE_EVERYTHING_IS_SACRIFICED, ExShowScreenMessage.MIDDLE_CENTER, 6000));
 				}
 				
-				_timer = ThreadPool.scheduleAtFixedRate(new VictimDefeatTask(5, ALTAR_TIME, world), 0, 1000);
+				final StatSet victimParams = new StatSet();
+				victimParams.set("world", world);
+				victimParams.set("victims", 5);
+				victimParams.set("time", ALTAR_TIME);
+				startScriptTimer("VICTIM_TIMER_" + world.getId(), victimParams, 0, 1000, null, world.getFirstPlayer());
 				break;
 			}
 			case 5:
 			case 6:
 			{
-				if (_timer != null)
-				{
-					_timer.cancel(true);
-					_timer = null;
-				}
+				cancelScriptTimers("VICTIM_TIMER_" + world.getId());
+				cancelScriptTimers("ALTAR_TIMER_" + world.getId());
 				break;
 			}
 			case 7:
 			{
-				ThreadPool.schedule(() -> _timer = ThreadPool.scheduleAtFixedRate(new Runnable()
-				{
-					private int _time = ALTAR_TIME;
-					
-					@Override
-					public void run()
-					{
-						if (_time <= 0)
-						{
-							return;
-						}
-						
-						boolean defeated = false;
-						if (_killedMonsters.containsKey(MELISSA0) && (_killedMonsters.get(MELISSA0) == 1) && _killedMonsters.containsKey(ISADORA) && (_killedMonsters.get(ISADORA) == 1))
-						{
-							defeated = true;
-							for (Player player : _playersInside)
-							{
-								player.sendPacket(new ExSendUIEvent(player, ExSendUIEvent.TYPE_NORNIL, (_time--), 0, 0, 0, 0, 2518008));
-								player.sendPacket(new ExSendUIEvent(player, 0x01, 0, 0, 0, 0, 0, 2518008));
-								player.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_HAS_STOPPED, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-								addSpawn(MELISSA, MELISSA_SPAWN.getX(), MELISSA_SPAWN.getY(), MELISSA_SPAWN.getZ(), 0, false, 0, true, world.getId());
-								if (_timer != null)
-								{
-									_timer.cancel(true);
-									_timer = null;
-								}
-								
-								_altar.deleteMe();
-								world.setStatus(8);
-							}
-						}
-						else
-						{
-							for (Player player : world.getPlayers())
-							{
-								if (_time == ALTAR_TIME)
-								{
-									player.sendPacket(new ExShowScreenMessage(NpcStringId.ALTAR_OF_SHILEN_IS_STARTING_MUST_FOCUS_FIRE_THE_ALTAR, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-								}
-								
-								player.sendPacket(new ExSendUIEvent(player, ExSendUIEvent.TYPE_NORNIL, (_time--), 0, 0, 0, 0, 2518008));
-							}
-						}
-						
-						if (!defeated && (_time == 9))
-						{
-							for (Player player : _playersInside)
-							{
-								player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_ALTAR_OF_SHILEN_WILL_BECOME_ACTIVATED_IN_10_SECONDS, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-							}
-						}
-						
-						if (!defeated && (_time == 4))
-						{
-							for (Player player : _playersInside)
-							{
-								player.sendPacket(new ExShowScreenMessage(NpcStringId.THE_ALTAR_OF_SHILEN_WILL_BECOME_ACTIVATED_IN_5_SECONDS, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-							}
-						}
-						
-						if (!defeated && (_time <= 0))
-						{
-							for (Player player : _playersInside)
-							{
-								player.sendPacket(new ExShowScreenMessage(NpcStringId.FOCUS_FIRE_THE_ALTAR_TO_STOP_BLESSING_OF_SHILEN, ExShowScreenMessage.MIDDLE_CENTER, 5000));
-							}
-							
-							if (isInInstance(world))
-							{
-								World.forEachVisibleObjectInRange(_altar, Monster.class, 8000, boss ->
-								{
-									if ((boss != null) && !boss.isDead())
-									{
-										_altar.doCast(PROTECTED_ALTAR.getSkill());
-										boss.setCurrentHp(boss.getCurrentHp() + (boss.getMaxHp() / 2));
-										for (Player player : _playersInside)
-										{
-											player.sendPacket(new Earthquake(player.getX(), player.getY(), player.getZ(), 30, 5));
-										}
-									}
-								});
-							}
-						}
-						
-						if ((_time <= 0) && world.isStatus(7))
-						{
-							ThreadPool.schedule(() -> _time = ALTAR_TIME, 15000);
-						}
-					}
-				}, 0, 1000), 5000);
+				final StatSet altarParams = new StatSet();
+				altarParams.set("world", world);
+				altarParams.set("time", ALTAR_TIME);
+				startScriptTimer("ALTAR_START_" + world.getId(), altarParams, 5000, null, world.getFirstPlayer());
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code AltarOfShilen} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new AltarOfShilen();

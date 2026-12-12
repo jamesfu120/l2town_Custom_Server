@@ -26,6 +26,8 @@ import java.util.List;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 
 /**
+ * This class acts as a data container for monster book cards.<br>
+ * It stores the collection of cards associated with specific monsters in the game world.
  * @author Mobius
  */
 public class MonsterBookCardHolder
@@ -35,6 +37,13 @@ public class MonsterBookCardHolder
 	private final Faction _faction;
 	private final List<MonsterBookRewardHolder> _rewards = new ArrayList<>(4);
 	
+	/**
+	 * Creates a new instance of {@code MonsterBookCardHolder}.<br>
+	 * This constructor initializes the card with its unique ID, associated monster, and faction.
+	 * @param id The unique identifier for this card.
+	 * @param monsterId The ID of the monster associated with this card.
+	 * @param faction The {@code Faction} to which this card belongs.
+	 */
 	public MonsterBookCardHolder(int id, int monsterId, Faction faction)
 	{
 		_id = id;
@@ -42,26 +51,52 @@ public class MonsterBookCardHolder
 		_faction = faction;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this {@code MonsterBookCardHolder}.<br>
+	 * This value is used to distinguish between different cards.
+	 * @return The unique integer ID of the card.
+	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the monster.<br>
+	 * This value corresponds to the {@code monsterId} field.
+	 * @return The integer ID of the monster.
+	 */
 	public int getMonsterId()
 	{
 		return _monsterId;
 	}
 	
+	/**
+	 * Retrieves the faction associated with this monster book card.<br>
+	 * This method returns the {@code Faction} object assigned to the holder.
+	 * @return the {@code Faction} of the monster book card.
+	 */
 	public Faction getFaction()
 	{
 		return _faction;
 	}
 	
+	/**
+	 * Retrieves the reward for a specific monster book level.<br>
+	 * This method looks up the reward based on the provided index.
+	 * @param level The zero-based index of the reward to retrieve.
+	 * @return The {@code MonsterBookRewardHolder} corresponding to the given level.
+	 */
 	public MonsterBookRewardHolder getReward(int level)
 	{
 		return _rewards.get(level);
 	}
 	
+	/**
+	 * Adds a new reward to the list of rewards.<br>
+	 * This method updates the {@code MonsterBookCardHolder} with the provided data.
+	 * @param reward The {@code MonsterBookRewardHolder} object to be added.
+	 */
 	public void addReward(MonsterBookRewardHolder reward)
 	{
 		_rewards.add(reward);

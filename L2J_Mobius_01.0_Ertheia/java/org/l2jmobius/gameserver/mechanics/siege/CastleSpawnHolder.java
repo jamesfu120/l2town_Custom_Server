@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.siege;
 import org.l2jmobius.gameserver.entity.Location;
 
 /**
+ * This class represents a specific location where entities can spawn during siege events.<br>
+ * It extends {@code Location} to provide specialized handling for castle-related spawning.
  * @author St3eT
  */
 public class CastleSpawnHolder extends Location
@@ -26,6 +28,16 @@ public class CastleSpawnHolder extends Location
 	private final int _npcId;
 	private final CastleSide _side;
 	
+	/**
+	 * Creates a new {@code CastleSpawnHolder} at a specific location.<br>
+	 * This constructor initializes the spawn point with an NPC ID and a castle side.
+	 * @param npcId The unique identifier for the NPC.
+	 * @param side The side of the castle where the spawn occurs.
+	 * @param x The X coordinate of the location.
+	 * @param y The Y coordinate of the location.
+	 * @param z The Z coordinate of the location.
+	 * @param heading The rotation angle of the spawn point.
+	 */
 	public CastleSpawnHolder(int npcId, CastleSide side, int x, int y, int z, int heading)
 	{
 		super(x, y, z, heading);
@@ -33,11 +45,21 @@ public class CastleSpawnHolder extends Location
 		_side = side;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the NPC.<br>
+	 * This ID is used to identify which NPC spawns at this location.
+	 * @return The {@code int} value of the NPC ID.
+	 */
 	public int getNpcId()
 	{
 		return _npcId;
 	}
 	
+	/**
+	 * Retrieves the side associated with this spawn holder.<br>
+	 * This identifies which castle side the location belongs to.
+	 * @return the {@code CastleSide} of the current holder.
+	 */
 	public CastleSide getSide()
 	{
 		return _side;

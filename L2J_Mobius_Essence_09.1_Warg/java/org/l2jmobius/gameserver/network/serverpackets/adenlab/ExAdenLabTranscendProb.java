@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the transcendence probabilities for the Exceed Aden Lab to the client.<br>
+ * It allows the game client to display the correct success rates for various upgrades.
  * @author SaltyMike
  */
 public class ExAdenLabTranscendProb extends ServerPacket
@@ -35,6 +37,12 @@ public class ExAdenLabTranscendProb extends ServerPacket
 	private final int _bossId;
 	private final List<Integer> _probs;
 	
+	/**
+	 * Creates a new {@code ExAdenLabTranscendProb} packet.<br>
+	 * This packet carries transcendence probabilities for a specific boss.
+	 * @param bossId The unique identifier of the boss.
+	 * @param probabilities A list of integers representing the success chances.
+	 */
 	public ExAdenLabTranscendProb(int bossId, List<Integer> probabilities)
 	{
 		_bossId = bossId;

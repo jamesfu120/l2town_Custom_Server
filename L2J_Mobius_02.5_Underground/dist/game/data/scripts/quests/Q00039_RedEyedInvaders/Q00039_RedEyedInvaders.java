@@ -80,6 +80,11 @@ public class Q00039_RedEyedInvaders extends Quest
 		{
 			case "30334-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

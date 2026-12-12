@@ -33,6 +33,10 @@ import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the bypass request to display a list of skills.<br>
+ * This class manages how {@code Player} entities interact with skill information via NPC bypasses.
+ */
 public class SkillList implements IBypassHandler
 {
 	private static final String[] COMMANDS =
@@ -40,6 +44,15 @@ public class SkillList implements IBypassHandler
 		"SkillList"
 	};
 	
+	/**
+	 * Handles the command to display a skill list.<br>
+	 * This method checks if the {@code target} is a valid NPC.<br>
+	 * If valid, it shows the skills for that NPC to the {@code player}.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The {@code Creature} being targeted by the player.
+	 * @return {@code true} if the command was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature target)
 	{
@@ -114,9 +127,10 @@ public class SkillList implements IBypassHandler
 					
 					text += "</body></html>";
 					
-					final NpcHtmlMessage html = new NpcHtmlMessage(target.asNpc().getObjectId());
+					final int objectId = target.asNpc().getObjectId();
+					final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 					html.setHtml(text);
-					html.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+					html.replace("%objectId%", String.valueOf(objectId));
 					player.sendPacket(html);
 					
 					player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -135,6 +149,11 @@ public class SkillList implements IBypassHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns the {@code COMMANDS} array.
+	 * @return an array of {@code String} containing all supported commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

@@ -27,7 +27,8 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class is dedicated to the management of armors.
+ * This class is dedicated to the management of armors.<br>
+ * It handles all logic and properties specific to armor items in the game world.
  */
 public class Armor extends ItemTemplate
 {
@@ -38,14 +39,21 @@ public class Armor extends ItemTemplate
 	private ArmorType _type;
 	
 	/**
-	 * Constructor for Armor.
-	 * @param set the StatSet designating the set of couples (key,value) characterizing the armor.
+	 * Creates a new {@code Armor} instance.<br>
+	 * This constructor initializes the armor with a specific set of statistics.
+	 * @param set The {@code StatSet} containing the attributes for this armor.
 	 */
 	public Armor(StatSet set)
 	{
 		super(set);
 	}
 	
+	/**
+	 * Updates the armor with a new set of statistics.<br>
+	 * This method assigns the provided {@code StatSet} to the item.<br>
+	 * It also determines the correct {@code ArmorType} based on the data.
+	 * @param set The {@code StatSet} containing the armor properties.
+	 */
 	@Override
 	public void set(StatSet set)
 	{
@@ -107,7 +115,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return the type of the armor.
+	 * Retrieves the specific type of armor for this item.<br>
+	 * This method returns the {@code ArmorType} associated with the current instance.
+	 * @return the {@code ArmorType} of the item.
 	 */
 	@Override
 	public ArmorType getItemType()
@@ -116,7 +126,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return the ID of the item after applying the mask.
+	 * Retrieves the bitmask associated with this armor type.<br>
+	 * This value is used to identify specific categories of items.
+	 * @return the integer mask for the current {@code ArmorType}.
 	 */
 	@Override
 	public int getItemMask()
@@ -125,7 +137,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return {@code true} if the item is an etc item, {@code false} otherwise.
+	 * Checks if the item is an armor type.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the item is armor.
 	 */
 	@Override
 	public boolean isArmor()
@@ -134,7 +148,9 @@ public class Armor extends ItemTemplate
 	}
 	
 	/**
-	 * @return skill that player get when has equipped armor +4 or more
+	 * Retrieves the skill associated with a +4 enchantment.<br>
+	 * This method checks if an enchantment skill is assigned to the armor.
+	 * @return the {@code Skill} object if it exists, or {@code null} otherwise.
 	 */
 	@Override
 	public Skill getEnchant4Skill()

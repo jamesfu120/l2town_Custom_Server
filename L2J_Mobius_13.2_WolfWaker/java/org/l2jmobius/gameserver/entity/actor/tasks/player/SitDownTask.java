@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to put player to sit down.
+ * This task is responsible for putting a {@code Player} into a sitting position.<br>
+ * It handles the logic required to transition the player's state to sit down.
  * @author UnAfraid
  */
 public class SitDownTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code SitDownTask} for a specific player.<br>
+	 * This task handles the logic to make a character sit down.
+	 * @param player The {@code Player} instance that will perform the action.
+	 */
 	public SitDownTask(Player player)
 	{
 		_player = player;

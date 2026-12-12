@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Q00562_BasicMissionAltarOfEvil
  * @URL https://l2wiki.com/Basic_Mission:_Altar_of_Evil
- * @author NightBR
+ * @author NightBR, Mobius
  */
 public class Q00562_BasicMissionAltarOfEvil extends Quest
 {
@@ -88,24 +88,44 @@ public class Q00562_BasicMissionAltarOfEvil extends Quest
 			}
 			case "34413-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
 			}
 			case "34413-05.html":
 			{
+				if (!qs.isCond(5))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-09.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34413-07.html":
 			{
+				if (!qs.isCond(8))
+				{
+					break;
+				}
+				
 				final StringBuilder str = new StringBuilder("00");
 				checkQuestCompleted(player, str); // Initialize the array with all quests completed
 				if (str.indexOf("11") != -1) // verify if all quests completed
@@ -113,7 +133,7 @@ public class Q00562_BasicMissionAltarOfEvil extends Quest
 					giveItems(player, SCROLL_OF_ESCAPE_BLOODY_SWAMPLAND, 1);
 					addExpAndSp(player, EXP, SP);
 					addFactionPoints(player, Faction.ADVENTURE_GUILD, FP); // add FP points to ADVENTURE_GUILD Faction
-					qs.exitQuest(QuestType.DAILY, true);
+					qs.exitQuest(QuestFinishType.DAILY, true);
 					htmltext = event;
 				}
 				else
@@ -124,24 +144,44 @@ public class Q00562_BasicMissionAltarOfEvil extends Quest
 			}
 			case "30848-02.html": // ELISA
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
 			}
 			case "30256-03.html": // BELLA
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
 			}
 			case "34414-04.html": // LEPATHIA
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, 1);
 				htmltext = event;
 				break;
 			}
 			case "usescroll":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				// TODO: force player to use item SCROLL_OF_ESCAPE_TOWN_OF_ADEN
 				player.teleToLocation(TOWN_OF_ADEN); // Town of Aden near Npc Penny - temp solution
 				takeItems(player, SCROLL_OF_ESCAPE_TOWN_OF_ADEN, -1); // remove SOE - temp solution
@@ -150,6 +190,11 @@ public class Q00562_BasicMissionAltarOfEvil extends Quest
 			}
 			case "keepscroll":
 			{
+				if (!qs.isCond(7))
+				{
+					break;
+				}
+				
 				qs.setCond(8, true);
 				break;
 			}
@@ -250,7 +295,7 @@ public class Q00562_BasicMissionAltarOfEvil extends Quest
 				}
 				else
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				break;
 			}

@@ -24,6 +24,8 @@ import org.l2jmobius.loginserver.data.GameServerTable;
 import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
 
 /**
+ * Handles the reception of server status information from the game server.<br>
+ * This packet allows the login server to update its internal state regarding active servers.
  * @author -Wooden-
  */
 public class ServerStatus extends SimpleReadablePacket
@@ -63,6 +65,13 @@ public class ServerStatus extends SimpleReadablePacket
 	public static final int ON = 0x01;
 	public static final int OFF = 0x00;
 	
+	/**
+	 * Initializes a new {@code ServerStatus} packet.<br>
+	 * This constructor reads the server information from the provided data.<br>
+	 * It updates the registered game server details based on the received values.
+	 * @param decrypt The decrypted byte array containing the packet data.
+	 * @param server The {@code GameServerThread} instance associated with this status update.
+	 */
 	public ServerStatus(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);

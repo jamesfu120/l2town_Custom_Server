@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Into The Flame (618)
+ */
 public class Q00618_IntoTheFlame extends Quest
 {
 	// NPCs
@@ -65,23 +68,43 @@ public class Q00618_IntoTheFlame extends Quest
 		{
 			case "31540-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 60))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "31540-05.htm":
 			{
-				takeItems(player, VACUALITE, 1);
+				if (!st.isCond(4) || !hasQuestItems(player, VACUALITE))
+				{
+					break;
+				}
+				
+				takeItems(player, VACUALITE, -1);
 				giveItems(player, FLOATING_STONE, 1);
 				st.exitQuest(true, true);
 				break;
 			}
 			case "31271-02.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "31271-05.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				takeItems(player, VACUALITE_ORE, -1);
 				giveItems(player, VACUALITE, 1);

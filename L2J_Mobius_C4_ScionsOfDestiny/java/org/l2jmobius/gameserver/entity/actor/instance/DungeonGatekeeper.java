@@ -31,15 +31,20 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportType;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.teleporter.TeleportHolder;
 import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
-import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Manages the logic for dungeon entrance NPCs that control player access.<br>
+ * This class handles teleportation and requirements for entering specific instances.
+ */
 public class DungeonGatekeeper extends Npc
 {
 	/**
-	 * Creates a dungeon gatekeeper.
-	 * @param template the dungeon gatekeeper NPC template
+	 * Creates a new instance of a {@code DungeonGatekeeper}.<br>
+	 * This constructor initializes the NPC using the provided template.<br>
+	 * It sets the entity type to {@code InstanceType.DungeonGatekeeper}.
+	 * @param template The {@code NpcTemplate} used to create this gatekeeper.
 	 */
 	public DungeonGatekeeper(NpcTemplate template)
 	{
@@ -47,6 +52,14 @@ public class DungeonGatekeeper extends Npc
 		setInstanceType(InstanceType.DungeonGatekeeper);
 	}
 	
+	/**
+	 * Processes bypass commands sent by a {@code Player}.<br>
+	 * It handles teleportation logic for specific dungeon gates.<br>
+	 * The method validates cabal ownership and seal requirements.<br>
+	 * If the command is unknown, it calls the superclass implementation.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The raw string command received from the client.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -55,47 +68,9 @@ public class DungeonGatekeeper extends Npc
 		final StringTokenizer st = new StringTokenizer(command, " ");
 		final String actualCommand = st.nextToken(); // Get actual command
 		String filename = SevenSigns.SEVEN_SIGNS_HTML_PATH;
-		final int sealAvariceOwner = SevenSigns.getInstance().getSealOwner(SevenSigns.SEAL_AVARICE);
-		final int sealGnosisOwner = SevenSigns.getInstance().getSealOwner(SevenSigns.SEAL_GNOSIS);
-		final int playerCabal = SevenSigns.getInstance().getPlayerCabal(player.getObjectId());
-		final boolean isSealValidationPeriod = SevenSigns.getInstance().isSealValidationPeriod();
-		final int compWinner = SevenSigns.getInstance().getCabalHighestScore();
 		if (actualCommand.startsWith("necro"))
 		{
-			boolean canPort = true;
-			if (!FeatureConfig.ALT_SEVENSIGNS_OPEN_NECROPOLIS)
-			{
-				if (isSealValidationPeriod)
-				{
-					if ((compWinner == SevenSigns.CABAL_DAWN) && ((playerCabal != SevenSigns.CABAL_DAWN) || (sealAvariceOwner != SevenSigns.CABAL_DAWN)))
-					{
-						player.sendPacket(SystemMessageId.CAN_BE_USED_ONLY_BY_THE_LORDS_OF_DAWN);
-						canPort = false;
-					}
-					else if ((compWinner == SevenSigns.CABAL_DUSK) && ((playerCabal != SevenSigns.CABAL_DUSK) || (sealAvariceOwner != SevenSigns.CABAL_DUSK)))
-					{
-						player.sendPacket(SystemMessageId.CAN_BE_USED_ONLY_BY_THE_REVOLUTIONARIES_OF_DUSK);
-						canPort = false;
-					}
-					else if ((compWinner == SevenSigns.CABAL_NULL) && (playerCabal != SevenSigns.CABAL_NULL))
-					{
-						canPort = true;
-					}
-					else if (playerCabal == SevenSigns.CABAL_NULL)
-					{
-						canPort = false;
-					}
-				}
-				else
-				{
-					if (playerCabal == SevenSigns.CABAL_NULL)
-					{
-						canPort = false;
-					}
-				}
-			}
-			
-			if (!canPort)
+			if (!FeatureConfig.ALT_SEVENSIGNS_OPEN_NECROPOLIS && !canEnter(player, SevenSigns.SEAL_AVARICE))
 			{
 				final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
 				filename += "necro_no.htm";
@@ -110,40 +85,7 @@ public class DungeonGatekeeper extends Npc
 		}
 		else if (actualCommand.startsWith("cata"))
 		{
-			boolean canPort = true;
-			if (!FeatureConfig.ALT_SEVENSIGNS_OPEN_CATACUMBS)
-			{
-				if (isSealValidationPeriod)
-				{
-					if ((compWinner == SevenSigns.CABAL_DAWN) && ((playerCabal != SevenSigns.CABAL_DAWN) || (sealGnosisOwner != SevenSigns.CABAL_DAWN)))
-					{
-						player.sendPacket(SystemMessageId.CAN_BE_USED_ONLY_BY_THE_LORDS_OF_DAWN);
-						canPort = false;
-					}
-					else if ((compWinner == SevenSigns.CABAL_DUSK) && ((playerCabal != SevenSigns.CABAL_DUSK) || (sealGnosisOwner != SevenSigns.CABAL_DUSK)))
-					{
-						player.sendPacket(SystemMessageId.CAN_BE_USED_ONLY_BY_THE_REVOLUTIONARIES_OF_DUSK);
-						canPort = false;
-					}
-					else if ((compWinner == SevenSigns.CABAL_NULL) && (playerCabal != SevenSigns.CABAL_NULL))
-					{
-						canPort = true;
-					}
-					else if (playerCabal == SevenSigns.CABAL_NULL)
-					{
-						canPort = false;
-					}
-				}
-				else
-				{
-					if (playerCabal == SevenSigns.CABAL_NULL)
-					{
-						canPort = false;
-					}
-				}
-			}
-			
-			if (!canPort)
+			if (!FeatureConfig.ALT_SEVENSIGNS_OPEN_CATACUMBS && !canEnter(player, SevenSigns.SEAL_GNOSIS))
 			{
 				final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
 				filename += "cata_no.htm";
@@ -171,6 +113,44 @@ public class DungeonGatekeeper extends Npc
 		}
 	}
 	
+	/**
+	 * Checks the retail Seven Signs dungeon entry rules for a seal.<br>
+	 * During the recruitment period anyone may enter, during the competition period any cabal member.<br>
+	 * During the results and seal effective periods any cabal member may enter while nobody owns the seal, otherwise only the cabal owning it.
+	 * @param player The {@code Player} asking to enter.
+	 * @param seal The seal guarding the dungeon.
+	 * @return {@code true} if the player may enter, {@code false} otherwise.
+	 */
+	private boolean canEnter(Player player, int seal)
+	{
+		final SevenSigns sevenSigns = SevenSigns.getInstance();
+		final int playerCabal = sevenSigns.getPlayerCabal(player.getObjectId());
+		switch (sevenSigns.getCurrentPeriod())
+		{
+			case SevenSigns.PERIOD_COMPETITION:
+			{
+				return playerCabal != SevenSigns.CABAL_NULL;
+			}
+			case SevenSigns.PERIOD_COMP_RESULTS:
+			case SevenSigns.PERIOD_SEAL_VALIDATION:
+			{
+				final int sealOwner = sevenSigns.getSealOwner(seal);
+				return (playerCabal != SevenSigns.CABAL_NULL) && ((sealOwner == SevenSigns.CABAL_NULL) || (playerCabal == sealOwner));
+			}
+			default:
+			{
+				return true;
+			}
+		}
+	}
+	
+	/**
+	 * Teleports a player to a specific location.<br>
+	 * This method looks up the destination based on an ID.<br>
+	 * It sends a failure packet if no destination is found.
+	 * @param player The {@code Player} to be moved.
+	 * @param value The unique identifier for the teleport destination.
+	 */
 	private void doTeleport(Player player, int value)
 	{
 		final TeleportHolder holder = TeleporterData.getInstance().getHolder(getId(), TeleportType.OTHER.name());
@@ -186,6 +166,13 @@ public class DungeonGatekeeper extends Npc
 		player.sendPacket(ActionFailed.STATIC_PACKET);
 	}
 	
+	/**
+	 * Retrieves the file path for a specific NPC HTML. <br>
+	 * It constructs a path based on the provided ID and value.
+	 * @param npcId The unique identifier of the NPC.
+	 * @param value An additional value used to differentiate the HTML file.
+	 * @return A {@code String} representing the full path to the .htm file.
+	 */
 	@Override
 	public String getHtmlPath(int npcId, int value)
 	{

@@ -24,17 +24,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be cast instantly within an {@code Instance}.<br>
+ * This condition ensures that specific skills are allowed to trigger immediately in instance zones.
  * @author UnAfraid
  */
 public class OpInstantzoneSkillCondition implements ISkillCondition
 {
 	private final int _instanceId;
 	
+	/**
+	 * Creates a new instance of {@code OpInstantzoneSkillCondition}.<br>
+	 * This constructor initializes the condition using values from a {@code StatSet}.<br>
+	 * It specifically extracts the {@code instanceId} to define the required zone.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public OpInstantzoneSkillCondition(StatSet params)
 	{
 		_instanceId = params.getInt("instanceId");
 	}
 	
+	/**
+	 * Checks if the skill can be used within a specific instance.<br>
+	 * It verifies that the {@code caster} is currently inside an instance.<br>
+	 * The instance ID must match the required {@code _instanceId}.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

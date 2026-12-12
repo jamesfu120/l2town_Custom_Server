@@ -39,6 +39,9 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.newskillenchant.ExSkillEnchantInfo;
 
 /**
+ * Handles the client request to perform an enchanted skill on an item.<br>
+ * This packet processes the logic for applying specific skills to equipment based on {@code EnchantSkillGroupsData}.<br>
+ * It validates the player's requirements and sends back the result via {@code ExEnchantSkillResult}.
  * @author Mobius
  */
 public class RequestExEnchantSkill extends ClientPacket
@@ -106,7 +109,8 @@ public class RequestExEnchantSkill extends ClientPacket
 			return;
 		}
 		
-		final int skillId = player.getReplacementSkill(_skillId);
+		// The client names the skill it sees, which may be a replacement, so the known one behind it is taken.
+		final int skillId = player.getOriginalSkill(_skillId);
 		Skill skill = player.getKnownSkill(skillId);
 		if (skill == null)
 		{

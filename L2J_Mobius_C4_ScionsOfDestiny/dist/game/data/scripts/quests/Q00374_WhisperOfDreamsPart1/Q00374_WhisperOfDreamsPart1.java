@@ -20,14 +20,19 @@
  */
 package quests.Q00374_WhisperOfDreamsPart1;
 
-import org.l2jmobius.commons.util.Rnd;
+import org.l2jmobius.commons.util.StringUtil;
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Whisper Of Dreams Part1 (374)
+ */
 public class Q00374_WhisperOfDreamsPart1 extends Quest
 {
 	// NPCs
@@ -59,7 +64,7 @@ public class Q00374_WhisperOfDreamsPart1 extends Quest
 	public Q00374_WhisperOfDreamsPart1()
 	{
 		super(374, "Whisper of Dreams, Part 1");
-		registerQuestItems(DEATH_WAVE_LIGHT, CAVE_BEAST_TOOTH, SEALED_MYSTERIOUS_STONE, MYSTERIOUS_STONE);
+		registerQuestItems(DEATH_WAVE_LIGHT, CAVE_BEAST_TOOTH, SEALED_MYSTERIOUS_STONE);
 		addStartNpc(MANAKIA);
 		addTalkId(MANAKIA, TORAI);
 		addKillId(CAVE_BEAST, DEATH_WAVE);
@@ -76,32 +81,32 @@ public class Q00374_WhisperOfDreamsPart1 extends Quest
 		}
 		
 		// Manakia
-		if (event.equals("30515-03.htm"))
+		if (event.equals("30515-03.htm") && st.isCreated() && (player.getLevel() >= 56))
 		{
 			st.startQuest();
 			st.set("condStone", "1");
 		}
-		else if (event.startsWith("30515-06-"))
+		else if (StringUtil.isNumeric(event) && st.isStarted() && (Integer.parseInt(event) >= 0) && (Integer.parseInt(event) < 5))
 		{
 			if ((getQuestItemsCount(player, CAVE_BEAST_TOOTH) >= 65) && (getQuestItemsCount(player, DEATH_WAVE_LIGHT) >= 65))
 			{
 				htmltext = "30515-06.htm";
 				playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
 				
-				final int[] reward = REWARDS[Integer.parseInt(event.substring(9, 10))];
+				final int[] reward = REWARDS[Integer.parseInt(event)];
 				
 				takeItems(player, CAVE_BEAST_TOOTH, -1);
 				takeItems(player, DEATH_WAVE_LIGHT, -1);
 				
 				giveAdena(player, reward[2], true);
-				giveItems(player, reward[0], reward[1]);
+				rewardItems(player, reward[0], reward[1]);
 			}
 			else
 			{
 				htmltext = "30515-07.htm";
 			}
 		}
-		else if (event.equals("30515-08.htm"))
+		else if (event.equals("30515-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}
@@ -188,13 +193,13 @@ public class Q00374_WhisperOfDreamsPart1 extends Quest
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
 		// Drop tooth or light to anyone.
-		Player partyMember = getRandomPartyMemberState(player, State.STARTED);
+		final Player partyMember = getRandomPartyMemberState(player, State.STARTED);
 		if (partyMember == null)
 		{
 			return;
 		}
 		
-		QuestState st = partyMember.getQuestState(getName());
+		final QuestState st = partyMember.getQuestState(getName());
 		if (st == null)
 		{
 			return;
@@ -202,26 +207,36 @@ public class Q00374_WhisperOfDreamsPart1 extends Quest
 		
 		if (getRandomBoolean())
 		{
-			giveItems(st.getPlayer(), (npc.getId() == CAVE_BEAST) ? CAVE_BEAST_TOOTH : DEATH_WAVE_LIGHT, Rnd.get(1, 65));
+			final Player member = st.getPlayer();
+			final int itemId = (npc.getId() == CAVE_BEAST) ? CAVE_BEAST_TOOTH : DEATH_WAVE_LIGHT;
+			if (getQuestItemsCount(member, itemId) < 65)
+			{
+				giveItems(member, itemId, 1);
+				playSound(member, (getQuestItemsCount(member, itemId) >= 65) ? QuestSound.ITEMSOUND_QUEST_MIDDLE : QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
 		}
 		
-		// Drop sealed mysterious stone to party member who still need it.
-		partyMember = getRandomPartyMember(player, "condStone", "1");
-		if (partyMember == null)
+		// Every party member who still needs the sealed mysterious stone rolls for it.
+		if (player.isInParty())
 		{
-			return;
+			for (Player member : player.getParty().getMembers())
+			{
+				rollSealedMysteriousStone(npc, member);
+			}
 		}
-		
-		st = partyMember.getQuestState(getName());
-		if (st == null)
+		else
 		{
-			return;
+			rollSealedMysteriousStone(npc, player);
 		}
-		
-		if (Rnd.get(100) < 1)
+	}
+	
+	private void rollSealedMysteriousStone(Npc npc, Player member)
+	{
+		final QuestState memberState = getQuestState(member, false);
+		if ((memberState != null) && "1".equals(memberState.get("condStone")) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true) && (getRandom(100) < 1))
 		{
-			giveItems(st.getPlayer(), SEALED_MYSTERIOUS_STONE, 1);
-			st.unset("condStone");
+			giveItems(member, SEALED_MYSTERIOUS_STONE, 1);
+			memberState.unset("condStone");
 		}
 	}
 }

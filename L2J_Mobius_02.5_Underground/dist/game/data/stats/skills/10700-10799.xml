@@ -899,6 +899,13 @@
 		<effectPoint>-655</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
+		<itemConsumeCount>2</itemConsumeCount>
+		<itemConsumeId>1785</itemConsumeId> <!-- Soulstone -->
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
 		<mpConsume>
 			<value level="1">77</value>
 			<value level="2">79</value>
@@ -1023,6 +1030,11 @@
 		<isDebuff>true</isDebuff>
 		<itemConsumeCount>2</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
+		<magicLevel>
+			<value level="1">101</value>
+			<value level="2">103</value>
+			<value level="3">105</value>
+		</magicLevel>
 		<mpConsume>155</mpConsume>
 		<reuseDelay>30000</reuseDelay>
 		<trait>DERANGEMENT</trait>
@@ -1053,7 +1065,7 @@
 		<operateType>T</operateType>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
-		<mpConsume>64</mpConsume>
+		<mpInitialConsume>64</mpInitialConsume>
 		<effects>
 			<effect name="CriticalDamagePosition">
 				<amount>10</amount>

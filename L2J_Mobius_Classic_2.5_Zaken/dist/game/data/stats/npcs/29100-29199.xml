@@ -10,7 +10,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="41" dex="30" wit="20" con="43" men="20">
 			<vitals hp="292335" hpRegen="76.71" mp="22800" mpRegen="3" />
-			<attack physical="3584.56902102981" magical="1386.66000087809" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3584.56902102981" magical="1386.66000087809" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1071.29474264312" magical="522.626863116263" />
 			<speed>
 				<walk ground="180" />

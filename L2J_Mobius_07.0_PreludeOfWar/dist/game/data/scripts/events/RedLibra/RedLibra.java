@@ -25,8 +25,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Red Libra<br>
- * Info - http://www.lineage2.com/en/news/events/01202016-red-libra.php
+ * This class handles the logic for the {@code Red Libra} event.<br>
+ * It manages the progression and mechanics of this specific long-term game event.
  * @author Mobius
  */
 public class RedLibra extends LongTimeEvent
@@ -38,6 +38,11 @@ public class RedLibra extends LongTimeEvent
 	private static final int PINK = 34213;
 	private static final int BLUE = 34214;
 	
+	/**
+	 * Private constructor for the {@code RedLibra} class.<br>
+	 * This prevents other classes from creating new instances of this event.<br>
+	 * It initializes the required NPCs and talk IDs during class loading.
+	 */
 	private RedLibra()
 	{
 		addStartNpc(RED, GREEN, BLACK, PINK, BLUE);
@@ -45,6 +50,14 @@ public class RedLibra extends LongTimeEvent
 		addTalkId(RED, GREEN, BLACK, PINK, BLUE);
 	}
 	
+	/**
+	 * Handles the logic for specific Red Libra events.<br>
+	 * It returns the appropriate HTML content based on the provided event name.
+	 * @param event The unique identifier for the event to trigger.
+	 * @param npc The {@code Npc} entity involved in the event.
+	 * @param player The {@code Player} entity interacting with the event.
+	 * @return A {@code String} containing the HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -70,12 +83,24 @@ public class RedLibra extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * It determines which HTML file to display based on the NPC's ID.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + "-1.htm";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code RedLibra} class.<br>
+	 * It initializes a new instance of the event.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RedLibra();

@@ -20,7 +20,6 @@
  */
 package ai.areas.GainakUnderground;
 
-import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
@@ -42,9 +41,12 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.OnEventTrigger;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * @author LasTravel, Gigi
+ * Handles the logic for the siege events in the Gainak Underground area.<br>
+ * This script manages specific behaviors and interactions related to {@code SiegeZone} mechanics.
+ * @author LasTravel, Gigi, Mobius
  * @URL http://l2wiki.com/Gainak
  */
 public class GainakSiege extends Script
@@ -67,29 +69,29 @@ public class GainakSiege extends Script
 	};
 	private boolean _isInSiege = false;
 	
+	/**
+	 * Initializes the {@code GainakSiege} logic.<br>
+	 * It registers zone transitions and kill events.<br>
+	 * This constructor also starts the siege quest timer.
+	 */
 	public GainakSiege()
 	{
 		addEnterZoneId(GAINAK_SIEGE_ZONE.getId(), GAINAK_TOWN_ZONE.getId());
 		addKillId(ASSASSIN_IDS);
-		startQuestTimer("GAINAK_WAR", getTimeBetweenSieges() * 60000, null, null);
+		startScriptTimer("GAINAK_WAR", getTimeBetweenSieges() * 60000);
 	}
 	
-	private int getTimeBetweenSieges()
-	{
-		return getRandom(120, 180); // 2 to 3 hours.
-	}
-	
+	/**
+	 * Handles specific game events for the Gainak area.<br>
+	 * This method manages the transition between siege and peace states.<br>
+	 * It updates zone statuses and broadcasts messages to all players.
+	 * @param event The name of the event being triggered.
+	 * @param params A {@code StatSet} containing the timer data.
+	 * @param npc The {@code Npc} instance associated with the event.
+	 * @param player The {@code Player} instance associated with the event.
+	 */
 	@Override
-	public void onEnterZone(Creature creature, ZoneType zone)
-	{
-		if (_isInSiege && creature.isPlayer())
-		{
-			creature.broadcastPacket(new OnEventTrigger(SIEGE_EFFECT, true));
-		}
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
 		if (event.equalsIgnoreCase("GAINAK_WAR"))
 		{
@@ -101,7 +103,7 @@ public class GainakSiege extends Script
 				GAINAK_TOWN_ZONE.broadcastPacket(new ExShowScreenMessage(NpcStringId.GAINAK_IN_PEACE, ExShowScreenMessage.TOP_CENTER, 5000, true));
 				GAINAK_SIEGE_ZONE.setActive(false);
 				GAINAK_SIEGE_ZONE.updateZoneStatusForCharactersInside();
-				startQuestTimer("GAINAK_WAR", getTimeBetweenSieges() * 60000, null, null);
+				startScriptTimer("GAINAK_WAR", getTimeBetweenSieges() * 60000);
 				if (PvpConfig.ANNOUNCE_GAINAK_SIEGE)
 				{
 					final SystemMessage s = new SystemMessage(SystemMessageId.PROGRESS_EVENT_STAGE_S1);
@@ -122,7 +124,7 @@ public class GainakSiege extends Script
 				GAINAK_TOWN_ZONE.setEnabled(false); // disable after broadcast
 				GAINAK_SIEGE_ZONE.setActive(true);
 				GAINAK_SIEGE_ZONE.updateZoneStatusForCharactersInside();
-				startQuestTimer("GAINAK_WAR", SIEGE_DURATION * 60000, null, null);
+				startScriptTimer("GAINAK_WAR", SIEGE_DURATION * 60000);
 				if (PvpConfig.ANNOUNCE_GAINAK_SIEGE)
 				{
 					final SystemMessage s = new SystemMessage(SystemMessageId.PROGRESS_EVENT_STAGE_S1);
@@ -130,39 +132,67 @@ public class GainakSiege extends Script
 					World.broadcastToAllOnlinePlayers(s);
 				}
 				
-				ZoneManager.getInstance().getZoneById(GAINAK_TOWN_ZONE.getId(), PeaceZone.class).setEnabled(false);
+				GAINAK_TOWN_ZONE.setEnabled(false);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
+		else if (event.startsWith("RESPAWN_ASSASSIN_"))
+		{
+			addSpawn(getRandomEntry(ASSASSIN_IDS), params.getObject("assassin", Npc.class).getLocation(), true, 1800000);
+		}
 	}
 	
+	/**
+	 * Calculates the random time interval between siege events.<br>
+	 * The result is a value between {@code 120} and {@code 180} minutes.<br>
+	 * This corresponds to a duration of approximately 2 to 3 hours.
+	 * @return The number of minutes until the next siege occurs.
+	 */
+	private int getTimeBetweenSieges()
+	{
+		return getRandom(120, 180); // 2 to 3 hours.
+	}
+	
+	/**
+	 * Handles logic when a {@code Creature} enters a specific {@code ZoneType}.<br>
+	 * This method checks if the creature is a player and triggers siege effects.
+	 * @param creature The {@code Creature} entering the zone.
+	 * @param zone The {@code ZoneType} that was entered.
+	 */
+	@Override
+	public void onEnterZone(Creature creature, ZoneType zone)
+	{
+		if (_isInSiege && creature.isPlayer())
+		{
+			creature.broadcastPacket(new OnEventTrigger(SIEGE_EFFECT, true));
+		}
+	}
+	
+	/**
+	 * Handles logic when an {@code Npc} is killed by a {@code Player}.<br>
+	 * This method checks if the kill occurred in a specific active siege zone.<br>
+	 * If conditions are met, it schedules a new assassin respawn.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final SiegeZone zone = ZoneManager.getInstance().getZone(npc, SiegeZone.class);
 		if ((zone != null) && (zone.getId() == 60019) && zone.isActive())
 		{
-			ThreadPool.schedule(new RespawnNewAssassin(npc.getLocation()), 60000);
+			final StatSet params = new StatSet();
+			params.set("assassin", npc);
+			startScriptTimer("RESPAWN_ASSASSIN_" + npc.getObjectId(), params, 60000);
 		}
 	}
 	
-	private class RespawnNewAssassin implements Runnable
-	{
-		private final Location _loc;
-		
-		public RespawnNewAssassin(Location loc)
-		{
-			_loc = loc;
-		}
-		
-		@Override
-		public void run()
-		{
-			addSpawn(getRandomEntry(ASSASSIN_IDS), _loc, true, 1800000);
-		}
-	}
-	
+	/**
+	 * Handles logic when a player dies during a siege.<br>
+	 * This method updates the {@code pvpKills} count for the attacker.<br>
+	 * It checks if both the attacker and target are players within the siege zone.
+	 * @param event The {@code OnCreatureDeath} event containing death details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerDeath(OnCreatureDeath event)
@@ -175,6 +205,11 @@ public class GainakSiege extends Script
 		}
 	}
 	
+	/**
+	 * This method serves as the entry point for the {@code GainakSiege} class.<br>
+	 * It initializes a new instance of {@code GainakSiege}.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new GainakSiege();

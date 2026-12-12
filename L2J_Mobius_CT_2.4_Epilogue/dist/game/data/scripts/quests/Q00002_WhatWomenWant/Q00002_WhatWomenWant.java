@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00002_WhatWomenWant;
 
@@ -28,7 +32,7 @@ import ai.others.NewbieGuide.NewbieGuide;
 
 /**
  * What Women Want (2)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00002_WhatWomenWant extends Quest
 {
@@ -72,12 +76,24 @@ public class Q00002_WhatWomenWant extends Quest
 		{
 			case "30223-04.htm":
 			{
+				if (!qs.isCreated())
+				{
+					htmltext = null;
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, ARUJIENS_LETTER1, 1);
 				break;
 			}
 			case "30223-08.html":
 			{
+				if (!qs.isCond(3))
+				{
+					htmltext = null;
+					break;
+				}
+				
 				takeItems(player, ARUJIENS_LETTER3, -1);
 				giveItems(player, POETRY_BOOK, 1);
 				qs.setCond(4, true);
@@ -85,7 +101,14 @@ public class Q00002_WhatWomenWant extends Quest
 			}
 			case "30223-09.html":
 			{
+				if (!qs.isCond(4))
+				{
+					htmltext = null;
+					break;
+				}
+				
 				giveAdena(player, 450, true);
+				rewardNewbieGuide(player);
 				addExpAndSp(player, 4254, 335);
 				giveAdena(player, 1850, true);
 				qs.exitQuest(false, true);
@@ -118,7 +141,8 @@ public class Q00002_WhatWomenWant extends Quest
 				{
 					case State.CREATED:
 					{
-						htmltext = ((player.getRace() != Race.ELF) && (player.getRace() != Race.HUMAN)) ? "30223-00.htm" : (player.getLevel() >= MIN_LEVEL) ? "30223-02.htm" : "30223-01.html";
+						final Race race = player.getRace();
+						htmltext = ((race != Race.ELF) && (race != Race.HUMAN)) ? "30223-00.htm" : (player.getLevel() >= MIN_LEVEL) ? "30223-02.htm" : "30223-01.html";
 						break;
 					}
 					case State.STARTED:
@@ -142,35 +166,17 @@ public class Q00002_WhatWomenWant extends Quest
 							}
 							case 4:
 							{
-								htmltext = "30223-10.html";
+								htmltext = "30223-11.html";
 								break;
 							}
 							case 5:
 							{
-								// Newbie Guide.
-								final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
-								if (newbieGuide != null)
-								{
-									final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
-									if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
-									{
-										setNRMemo(newbieGuideQs, GUIDE_MISSION);
-										setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1);
-										showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-									}
-									else if ((getNRMemoState(newbieGuideQs, GUIDE_MISSION) % 10) != 1)
-									{
-										setNRMemo(newbieGuideQs, GUIDE_MISSION);
-										setNRMemoState(newbieGuideQs, GUIDE_MISSION, getNRMemoState(newbieGuideQs, GUIDE_MISSION) + 1);
-										showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
-									}
-								}
-								
+								rewardNewbieGuide(player);
 								giveItems(player, EARRING, 1);
 								addExpAndSp(player, 4254, 335);
 								giveAdena(player, 1850, true);
 								qs.exitQuest(false, true);
-								htmltext = "30223-11.html";
+								htmltext = "30223-10.html";
 								break;
 							}
 						}
@@ -245,5 +251,31 @@ public class Q00002_WhatWomenWant extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	private void rewardNewbieGuide(Player player)
+	{
+		final Quest newbieGuide = ScriptManager.getInstance().getScript(NewbieGuide.class.getSimpleName());
+		if (newbieGuide == null)
+		{
+			return;
+		}
+		
+		final QuestState newbieGuideQs = newbieGuide.getQuestState(player, true);
+		if (!haveNRMemo(newbieGuideQs, GUIDE_MISSION))
+		{
+			setNRMemo(newbieGuideQs, GUIDE_MISSION);
+			setNRMemoState(newbieGuideQs, GUIDE_MISSION, 1);
+			showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+			return;
+		}
+		
+		final int memoState = getNRMemoState(newbieGuideQs, GUIDE_MISSION);
+		if ((memoState % 10) != 1)
+		{
+			setNRMemo(newbieGuideQs, GUIDE_MISSION);
+			setNRMemoState(newbieGuideQs, GUIDE_MISSION, memoState + 1);
+			showOnScreenMsg(player, "Delivery duty complete. \\n Go find the Newbie Guide.", 2, 5000);
+		}
 	}
 }

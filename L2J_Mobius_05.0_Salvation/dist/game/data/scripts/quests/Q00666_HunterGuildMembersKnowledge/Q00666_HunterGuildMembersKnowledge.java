@@ -25,14 +25,14 @@ import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Knowledgeable Hunter Guild Member (666) Updated for version Fafurion and below Edoo
  * @URL https://l2wiki.com/Knowledgeable_Hunter_Guild_Member
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00666_HunterGuildMembersKnowledge extends Quest
 {
@@ -97,6 +97,11 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			case "30703-04.htm":
 			case "34267-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -104,8 +109,13 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			case "30703-07.html":
 			case "34267-07.html":
 			{
+				if (!qs.isCond(2))
+				{
+					break;
+				}
+				
 				addFactionPoints(player, Faction.HUNTERS_GUILD, 150);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = event;
 				break;
 			}
@@ -159,7 +169,7 @@ public class Q00666_HunterGuildMembersKnowledge extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 					break;
 				}
 				

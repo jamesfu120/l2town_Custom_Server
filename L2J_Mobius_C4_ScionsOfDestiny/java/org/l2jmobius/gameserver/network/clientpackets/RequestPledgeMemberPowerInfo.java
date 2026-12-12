@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeReceivePowerInfo;
 
 /**
- * Format: (ch) dS
+ * This packet is sent by the client to request power information for a specific pledge member.<br>
+ * It allows the server to identify which {@code ClanMember} data needs to be retrieved and sent back.
  * @author -Wooden-
  */
 public class RequestPledgeMemberPowerInfo extends ClientPacket

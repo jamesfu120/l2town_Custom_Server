@@ -24,9 +24,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the custom transmog related configurations.
+ * This class loads all the custom transmog related configurations.<br>
+ * It provides access to settings defined in the configuration files for the transmogrification system.
  * @author Mobius
  */
 public class TransmogConfig
@@ -41,6 +43,11 @@ public class TransmogConfig
 	public static int TRANSMOG_REMOVE_COST;
 	public static Set<Integer> TRANSMOG_BANNED_ITEM_IDS = new HashSet<>();
 	
+	/**
+	 * Loads the custom transmog configurations from the configuration file.<br>
+	 * This method populates all static fields in {@code TransmogConfig}.<br>
+	 * It reads values for costs, account sharing, and banned item IDs.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(TRANSMOG_CONFIG_FILE);
@@ -49,13 +56,6 @@ public class TransmogConfig
 		TRANSMOG_APPLY_COST = config.getInt("TransmogApplyCost", 0);
 		TRANSMOG_REMOVE_COST = config.getInt("TransmogRemoveCost", 0);
 		TRANSMOG_BANNED_ITEM_IDS.clear();
-		final String transmogBannedItemIds = config.getString("TransmogBannedItemIds", "");
-		if (!transmogBannedItemIds.isEmpty())
-		{
-			for (String s : transmogBannedItemIds.split(","))
-			{
-				TRANSMOG_BANNED_ITEM_IDS.add(Integer.parseInt(s.trim()));
-			}
-		}
+		TRANSMOG_BANNED_ITEM_IDS = ItemHolderParser.parseItemIds(config, "TransmogBannedItemIds", "");
 	}
 }

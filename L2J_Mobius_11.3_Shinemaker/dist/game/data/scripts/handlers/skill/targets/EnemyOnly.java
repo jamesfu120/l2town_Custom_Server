@@ -26,17 +26,36 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Target only enemy no matter if force attacking or not.
+ * This handler ensures that a skill target is restricted to enemies.<br>
+ * It applies this restriction regardless of whether the {@code forceAttacking} flag is set.<br>
+ * The {@code EnemyOnly} class implements {@code ITargetTypeHandler}.
  * @author Nik
  */
 public class EnemyOnly implements ITargetTypeHandler
 {
+	/**
+	 * Retrieves the target type associated with this handler.<br>
+	 * This method returns the {@code TargetType.ENEMY_ONLY} value.
+	 * @return The {@code TargetType} enum constant for this handler.
+	 */
 	@Override
 	public Enum<TargetType> getTargetType()
 	{
 		return TargetType.ENEMY_ONLY;
 	}
 	
+	/**
+	 * Validates if the selected object is a valid target for the given skill.<br>
+	 * This method checks for distance, line of sight, and peace zone restrictions.<br>
+	 * It also ensures the target is not the caster or an invalid entity type.
+	 * @param creature The character attempting to use the skill.
+	 * @param selectedTarget The object currently targeted by the user.
+	 * @param skill The skill being executed.
+	 * @param forceUse Whether the skill is being used with a forced attack.
+	 * @param dontMove Whether the caster is restricted from moving to reach the target.
+	 * @param sendMessage Whether to send an error message to the player if validation fails.
+	 * @return The validated {@code WorldObject} as a {@code Creature}, or {@code null} if invalid.
+	 */
 	@Override
 	public WorldObject getTarget(Creature creature, WorldObject selectedTarget, Skill skill, boolean forceUse, boolean dontMove, boolean sendMessage)
 	{
@@ -89,7 +108,7 @@ public class EnemyOnly implements ITargetTypeHandler
 		if (target.isAutoAttackable(creature))
 		{
 			// Check for cast range if character cannot move. TODO: char will start follow until within castrange, but if his moving is blocked by geodata, this msg will be sent.
-			if (dontMove && (creature.calculateDistance2D(target) > skill.getCastRange()))
+			if (dontMove && (creature.calculateDistance2D(target) > creature.getMagicalAttackRange(skill)))
 			{
 				if (sendMessage)
 				{

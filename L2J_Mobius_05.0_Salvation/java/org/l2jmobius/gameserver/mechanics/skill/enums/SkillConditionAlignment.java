@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.skill.enums;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
+ * Defines the alignment requirements for skill conditions.<br>
+ * This enum determines if a skill can be cast based on the {@code Player}'s faction or side.
  * @author Sdw
  */
 public enum SkillConditionAlignment

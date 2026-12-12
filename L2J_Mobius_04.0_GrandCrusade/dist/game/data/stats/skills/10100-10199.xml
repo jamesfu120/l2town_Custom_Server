@@ -924,7 +924,12 @@
 		<effectPoint>-828</effectPoint>
 		<hitTime>1500</hitTime>
 		<isDebuff>true</isDebuff>
-		<itemConsumeCount>6</itemConsumeCount>
+		<itemConsumeCount>
+			<value fromLevel="1" toLevel="5">6</value>
+			<value fromLevel="4" toLevel="4" fromSubLevel="1001" toSubLevel="1020">0</value>
+			<value fromLevel="4" toLevel="4" fromSubLevel="2001" toSubLevel="2020">0</value>
+			<value fromLevel="6" toLevel="6">0</value>
+		</itemConsumeCount>
 		<itemConsumeId>1785</itemConsumeId> <!-- Soulstones -->
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicLevel>
@@ -936,12 +941,14 @@
 			<value level="6">105</value>
 		</magicLevel>
 		<mpConsume>
-			<value level="1">185</value>
-			<value level="2">191</value>
-			<value level="3">197</value>
-			<value level="4">199</value>
-			<value level="5">201</value>
-			<value level="6">203</value>
+			<value fromLevel="1" toLevel="1">185</value>
+			<value fromLevel="2" toLevel="2">191</value>
+			<value fromLevel="3" toLevel="3">197</value>
+			<value fromLevel="4" toLevel="4">199</value>
+			<value fromLevel="4" toLevel="4" fromSubLevel="1001" toSubLevel="1020">197</value>
+			<value fromLevel="4" toLevel="4" fromSubLevel="2001" toSubLevel="2020">197</value>
+			<value fromLevel="5" toLevel="5">201</value>
+			<value fromLevel="6" toLevel="6">203</value>
 		</mpConsume>
 		<reuseDelay>60000</reuseDelay>
 		<effects>

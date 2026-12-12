@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a player successfully purchases an item from a private store.<br>
+ * It provides the necessary data for the client to update the inventory and display the transaction result.
+ */
 public class PrivateStoreMsgBuy extends ServerPacket
 {
 	private final int _objectId;
 	private String _message;
 	
+	/**
+	 * Creates a new {@code PrivateStoreMsgBuy} packet for a specific player.<br>
+	 * This constructor automatically retrieves the object ID from the {@code Player}.<br>
+	 * It also sets the message based on the title of the player's buy list if it exists.
+	 * @param player The {@code Player} instance to use for creating the packet.
+	 */
 	public PrivateStoreMsgBuy(Player player)
 	{
 		_objectId = player.getObjectId();
@@ -39,6 +49,12 @@ public class PrivateStoreMsgBuy extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code PrivateStoreMsgBuy} packet.<br>
+	 * This packet is used to notify the client about a purchase in a private store.
+	 * @param objectId The unique identifier of the item being purchased.
+	 * @param message A descriptive message to display to the player.
+	 */
 	public PrivateStoreMsgBuy(int objectId, String message)
 	{
 		_objectId = objectId;

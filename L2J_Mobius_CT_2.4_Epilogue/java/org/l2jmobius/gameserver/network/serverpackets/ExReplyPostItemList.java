@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide a list of items.<br>
+ * It is used as a response when an item list is requested or updated.
  * @author Migi, DS
  */
 public class ExReplyPostItemList extends ServerPacket
@@ -32,6 +34,11 @@ public class ExReplyPostItemList extends ServerPacket
 	private final Player _player;
 	private final Collection<Item> _itemList;
 	
+	/**
+	 * Creates a new {@code ExReplyPostItemList} packet for a specific player.<br>
+	 * This constructor populates the item list from the player's inventory.
+	 * @param player The {@code Player} object whose items will be included in the packet.
+	 */
 	public ExReplyPostItemList(Player player)
 	{
 		_player = player;

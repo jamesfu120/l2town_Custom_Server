@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to accept an exceptional quest.<br>
+ * This packet is sent when a player interacts with a quest that requires special handling.
  * @author Magik, Mobius
  */
 public class RequestExQuestAccept extends ClientPacket

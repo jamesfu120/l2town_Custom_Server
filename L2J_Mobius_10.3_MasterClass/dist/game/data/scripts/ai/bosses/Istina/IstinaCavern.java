@@ -43,7 +43,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Istina Cavern instance zone.
+ * Represents the {@code IstinaCavern} instance zone.<br>
+ * This class handles the logic and scripts for this specific instance area.
  * @author St3eT
  */
 public class IstinaCavern extends InstanceScript
@@ -81,6 +82,11 @@ public class IstinaCavern extends InstanceScript
 	private static final int TEMPLATE_ID_COMMON = 169;
 	private static final int TEMPLATE_ID_EXTREME = 170;
 	
+	/**
+	 * Initializes the {@code IstinaCavern} instance script.<br>
+	 * This constructor sets up the required NPCs and interaction IDs.<br>
+	 * It configures starting points and attack behaviors for the zone.
+	 */
 	public IstinaCavern()
 	{
 		super(TEMPLATE_ID_COMMON, TEMPLATE_ID_EXTREME);
@@ -94,6 +100,15 @@ public class IstinaCavern extends InstanceScript
 		addSpawnId(INVISIBLE_NPC, BALLISTA);
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method processes logic for teleporting, giving items, and rewards.<br>
+	 * It also handles entering different instance modes based on the event name.
+	 * @param event The name of the event to process.
+	 * @param npc The {@code Npc} triggering the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return A string containing the HTML text to display, or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -130,10 +145,11 @@ public class IstinaCavern extends InstanceScript
 				{
 					if (instance.isStatus(3))
 					{
-						if (npc.getVariables().getBoolean("PLAYER_" + player.getObjectId(), true))
+						final int objectId = player.getObjectId();
+						if (npc.getVariables().getBoolean("PLAYER_" + objectId, true))
 						{
 							giveItems(player, (isExtremeMode(instance) ? REWARD_BOX_EXTREME : REWARD_BOX_COMMON), 1);
-							npc.getVariables().set("PLAYER_" + player.getObjectId(), false);
+							npc.getVariables().set("PLAYER_" + objectId, false);
 						}
 						else
 						{
@@ -156,9 +172,23 @@ public class IstinaCavern extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Handles periodic events for the Istina boss during an instance.<br>
+	 * This method processes various timers such as death checks, reflections, and eruptions.<br>
+	 * It updates NPC states and broadcasts messages to players based on the event type.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance that triggered the timer.
+	 * @param player The {@code Player} associated with the current action.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
+		if (event.equals("NPC_DELETE"))
+		{
+			npc.deleteMe();
+			return;
+		}
+		
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
 		{
@@ -183,7 +213,7 @@ public class IstinaCavern extends InstanceScript
 						}
 					}
 					
-					getTimers().addTimer("DEATH_TIMER", 35000, npc, null);
+					startScriptTimer("DEATH_TIMER", 35000, npc);
 					break;
 				}
 				case "DEATH_CHECK_TIMER":
@@ -208,14 +238,14 @@ public class IstinaCavern extends InstanceScript
 					npc.setTarget(npc);
 					npc.doCast(reflect.getSkill());
 					instance.broadcastPacket(new PlaySound(1, "Npcdialog1.istina_voice_02", 0, 0, 0, 0, 0));
-					getTimers().addTimer("REFLECT_TIMER", 90000 + getRandom(15000), npc, null);
+					startScriptTimer("REFLECT_TIMER", 90000 + getRandom(15000), npc);
 					break;
 				}
 				case "REFLECT_CHECK_TIMER":
 				{
 					if (npc.isAffectedBySkill(npcParams.getSkillHolder("Istina_Refraction_Skill")))
 					{
-						getTimers().addTimer("REFLECT_CHECK_TIMER", 1000, npc, null);
+						startScriptTimer("REFLECT_CHECK_TIMER", 1000, npc);
 					}
 					else
 					{
@@ -236,14 +266,14 @@ public class IstinaCavern extends InstanceScript
 						}
 					}
 					
-					getTimers().addTimer("LOW_ERUPTION_TIMER", 15000, npc, null);
+					startScriptTimer("LOW_ERUPTION_TIMER", 15000, npc);
 					break;
 				}
 				case "ERUPTION_TIMER":
 				{
 					addSkillCastDesire(npc, npc, ISTINA_ERUPTION_SKILL, 23);
 					showOnScreenMsg(instance, NpcStringId.POWERFUL_ACIDIC_ENERGY_IS_ERUPTING_FROM_ISTINA_S_BODY, ExShowScreenMessage.TOP_CENTER, 6000);
-					getTimers().addTimer("ERUPTION_TIMER", 50000 + getRandom(15000), npc, null);
+					startScriptTimer("ERUPTION_TIMER", 50000 + getRandom(15000), npc);
 					break;
 				}
 				case "BALLISTA_START_TIMER":
@@ -251,7 +281,7 @@ public class IstinaCavern extends InstanceScript
 					final int helpCountDown = npcVars.getInt("HELP_COUNT_DOWN", 5);
 					if (helpCountDown == 0)
 					{
-						getTimers().addTimer("BALLISTA_CHECK_TIMER", 1000, npc, null);
+						startScriptTimer("BALLISTA_CHECK_TIMER", 1000, npc);
 						npc.setTargetable(true);
 						npc.setInvul(false);
 						npcVars.set("COUNTING_ENABLED", true);
@@ -261,7 +291,7 @@ public class IstinaCavern extends InstanceScript
 					{
 						showOnScreenMsg(instance, NpcStringId.AFTER_S1_SECONDS_THE_CHARGING_MAGIC_BALLISTAS_STARTS, ExShowScreenMessage.MIDDLE_CENTER, 4000, Integer.toString(helpCountDown));
 						npcVars.set("HELP_COUNT_DOWN", helpCountDown - 1);
-						getTimers().addTimer("BALLISTA_START_TIMER", 1000, npc, null);
+						startScriptTimer("BALLISTA_START_TIMER", 1000, npc);
 					}
 					break;
 				}
@@ -276,7 +306,7 @@ public class IstinaCavern extends InstanceScript
 							npcVars.set("COUNTING_ENABLED", false);
 							npc.setTargetable(false);
 							npc.setInvul(true);
-							getTimers().addTimer("BALLISTA_END_TIMER", 1000, npc, null);
+							startScriptTimer("BALLISTA_END_TIMER", 1000, npc);
 							instance.getPlayers().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, 2, countDown, charged, 0, 2042, 0, NpcStringId.REPLENISH_BALLISTA_MAGIC_POWER.getId())));
 						}
 						
@@ -288,7 +318,7 @@ public class IstinaCavern extends InstanceScript
 							instance.getPlayers().forEach(temp -> temp.sendPacket(new ExSendUIEvent(temp, 2, countDown, charged, 0, 2042, 0, NpcStringId.REPLENISH_BALLISTA_MAGIC_POWER.getId())));
 						}
 						
-						getTimers().addTimer("BALLISTA_CHECK_TIMER", 500, npc, null);
+						startScriptTimer("BALLISTA_CHECK_TIMER", 500, npc);
 					}
 					break;
 				}
@@ -298,13 +328,13 @@ public class IstinaCavern extends InstanceScript
 					{
 						playMovie(instance, Movie.SC_ISTINA_ENDING_A);
 						instance.setStatus(3);
-						getTimers().addTimer("INSTANCE_FINISH_TIMER", 23000, npc, null);
+						startScriptTimer("INSTANCE_FINISH_TIMER", 23000, npc);
 					}
 					else
 					{
 						playMovie(instance, Movie.SC_ISTINA_ENDING_B);
 						instance.setStatus(4);
-						getTimers().addTimer("INSTANCE_FINISH_TIMER", 22000, npc, null);
+						startScriptTimer("INSTANCE_FINISH_TIMER", 22000, npc);
 					}
 					
 					instance.getAliveNpcs(ISTINA).forEach(istina ->
@@ -316,7 +346,7 @@ public class IstinaCavern extends InstanceScript
 				}
 				case "INSTANCE_FINISH_TIMER":
 				{
-					getTimers().addTimer("NPC_DELETE", 3000, evnt -> npc.deleteMe());
+					startScriptTimer("NPC_DELETE", 3000, npc);
 					instance.finishInstance();
 					instance.getAliveNpcs(Attackable.class, ISTINA).forEach(istina ->
 					{
@@ -356,7 +386,7 @@ public class IstinaCavern extends InstanceScript
 						}
 					}
 					
-					getTimers().addTimer("AUTHORITY_TIMER", 70000 + getRandom(25000), npc, null);
+					startScriptTimer("AUTHORITY_TIMER", 70000 + getRandom(25000), npc);
 					break;
 				}
 				case "AUTHORITY_END_TIMER":
@@ -370,6 +400,14 @@ public class IstinaCavern extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method handles logic that occurs when an {@code Npc} finishes casting a {@code Skill}.<br>
+	 * It checks the skill ID and triggers specific behaviors like spawning minions or starting timers.<br>
+	 * The behavior varies depending on whether the NPC is an {@code INVISIBLE_NPC} or a standard boss.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who triggered the interaction.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
@@ -386,7 +424,7 @@ public class IstinaCavern extends InstanceScript
 				}
 				else if (skillId == ERUPTION_2.getSkillId())
 				{
-					getTimers().addTimer("NPC_DELETE", 2000, event -> npc.deleteMe());
+					startScriptTimer("NPC_DELETE", 2000, npc);
 					if (isExtremeMode(instance) && (getRandom(100) < 30))
 					{
 						addAttackPlayerDesire(addSpawn(EXTREME_MINION, npc, false, 0, false, instance.getId()), npc.getVariables().getObject("ERUPTION_TARGET", Player.class), 23);
@@ -399,12 +437,12 @@ public class IstinaCavern extends InstanceScript
 				if (skillId == npcParams.getSkillHolder("Istina_Death_Skill01").getSkillId())
 				{
 					showOnScreenMsg(player, NpcStringId.ISTINA_S_MARK_SHINES_ABOVE_THE_HEAD, ExShowScreenMessage.TOP_CENTER, 4000);
-					getTimers().addTimer("DEATH_CHECK_TIMER", 10000, npc, null);
+					startScriptTimer("DEATH_CHECK_TIMER", 10000, npc);
 				}
 				else if (skillId == npcParams.getSkillHolder("Istina_Refraction_Skill").getSkillId())
 				{
 					npc.setDisplayEffect(1);
-					getTimers().addTimer("REFLECT_CHECK_TIMER", 1000, npc, null);
+					startScriptTimer("REFLECT_CHECK_TIMER", 1000, npc);
 				}
 				else if (skillId == ISTINA_ERUPTION_SKILL.getSkillId())
 				{
@@ -416,26 +454,33 @@ public class IstinaCavern extends InstanceScript
 				}
 				else if (skillId == npcParams.getSkillHolder("Istina_Authority_Skill01").getSkillId())
 				{
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData2, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData3, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					getTimers().addTimer("AUTHORITY_END_TIMER", 15000, npc, null);
+					// Finish these area set operations after the zone rework.
+					startScriptTimer("AUTHORITY_END_TIMER", 15000, npc);
 				}
 				else if (skillId == npcParams.getSkillHolder("Istina_Authority_Skill02").getSkillId())
 				{
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData1, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData3, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					getTimers().addTimer("AUTHORITY_END_TIMER", 15000, npc, null);
+					// Finish these area set operations after the zone rework.
+					startScriptTimer("AUTHORITY_END_TIMER", 15000, npc);
 				}
 				else if (skillId == npcParams.getSkillHolder("Istina_Authority_Skill03").getSkillId())
 				{
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData1, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					// gg->Area_SetOnOffEx(Istina_Authority_AreaData2, @ON, myself->InstantZone_GetId()); // TODO: Need be finished after zone rework
-					getTimers().addTimer("AUTHORITY_END_TIMER", 15000, npc, null);
+					// Finish these area set operations after the zone rework.
+					startScriptTimer("AUTHORITY_END_TIMER", 15000, npc);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It updates the instance stage based on the NPC's health.<br>
+	 * It also calculates scores for specific targets like ballistas.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt.
+	 * @param isSummon Whether the attack comes from a summon.
+	 * @param skill The {@code Skill} used for the attack.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
 	{
@@ -482,9 +527,9 @@ public class IstinaCavern extends InstanceScript
 						instance.getDoors().forEach(Door::closeMe);
 						npc.setUndying(true);
 						npc.asAttackable().setCanReturnToSpawnPoint(false);
-						getTimers().addTimer("DEATH_TIMER", 3500, npc, null);
-						getTimers().addTimer("REFLECT_TIMER", 3500, npc, null);
-						getTimers().addTimer("LOW_ERUPTION_TIMER", 15000, npc, null);
+						startScriptTimer("DEATH_TIMER", 3500, npc);
+						startScriptTimer("REFLECT_TIMER", 3500, npc);
+						startScriptTimer("LOW_ERUPTION_TIMER", 15000, npc);
 						break;
 					}
 					case 1:
@@ -492,7 +537,7 @@ public class IstinaCavern extends InstanceScript
 						if (npc.getCurrentHpPercent() < 85)
 						{
 							npcVars.set("ISTINA_STAGE", 2);
-							getTimers().addTimer("AUTHORITY_TIMER", 3000, npc, null);
+							startScriptTimer("AUTHORITY_TIMER", 3000, npc);
 						}
 						break;
 					}
@@ -515,7 +560,7 @@ public class IstinaCavern extends InstanceScript
 						if (npc.getCurrentHpPercent() < 55)
 						{
 							npcVars.set("ISTINA_STAGE", 4);
-							getTimers().addTimer("ERUPTION_TIMER", 50000, npc, null);
+							startScriptTimer("ERUPTION_TIMER", 50000, npc);
 							// myself->AddTimerEx(Creation_Timer, (Creation_Timer_Interval * 1000));
 						}
 						break;
@@ -538,13 +583,13 @@ public class IstinaCavern extends InstanceScript
 						{
 							setPlayerRewardInfo(npc);
 							npcVars.set("ISTINA_STAGE", 6);
-							getTimers().cancelTimer("DEATH_TIMER", npc, null);
-							getTimers().cancelTimer("DEATH_CHECK_TIMER", npc, null);
-							getTimers().cancelTimer("REFLECT_TIMER", npc, null);
-							getTimers().cancelTimer("REFLECT_CHECK_TIMER", npc, null);
-							getTimers().cancelTimer("AUTHORITY_TIMER", npc, null);
-							getTimers().cancelTimer("ERUPTION_TIMER", npc, null);
-							getTimers().cancelTimer("LOW_ERUPTION_TIMER", npc, null);
+							cancelScriptTimer("DEATH_TIMER", npc);
+							cancelScriptTimer("DEATH_CHECK_TIMER", npc);
+							cancelScriptTimer("REFLECT_TIMER", npc);
+							cancelScriptTimer("REFLECT_CHECK_TIMER", npc);
+							cancelScriptTimer("AUTHORITY_TIMER", npc);
+							cancelScriptTimer("ERUPTION_TIMER", npc);
+							cancelScriptTimer("LOW_ERUPTION_TIMER", npc);
 							
 							// myself->BlockTimer(Overcrowding_Timer);
 							if (isExtremeMode(instance))
@@ -577,29 +622,42 @@ public class IstinaCavern extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It initializes specific behaviors for special NPCs within the instance.<br>
+	 * For example, it handles skills for invisible NPCs and sets properties for ballistas.
+	 * @param npc The {@code Npc} that has just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
 		{
-			if (npc.getId() == INVISIBLE_NPC)
+			final int npcId = npc.getId();
+			if (npcId == INVISIBLE_NPC)
 			{
 				npc.setTarget(npc);
 				npc.doCast(ERUPTION_1.getSkill());
 			}
-			else if (npc.getId() == BALLISTA)
+			else if (npcId == BALLISTA)
 			{
 				npc.disableCoreAI(true);
 				npc.setUndying(true);
 				npc.setInvul(true);
 				npc.setTargetable(false);
-				getTimers().cancelTimer("BALLISTA_START_TIMER", npc, null);
-				getTimers().addTimer("BALLISTA_START_TIMER", 10000, npc, null);
+				startScriptTimer("BALLISTA_START_TIMER", 10000, npc);
 			}
 		}
 	}
 	
+	/**
+	 * Handles the dialogue for a player's first interaction with an {@code Npc}.<br>
+	 * It returns the appropriate HTML file based on the current instance status.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} containing the name of the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -640,11 +698,24 @@ public class IstinaCavern extends InstanceScript
 		return htmltext;
 	}
 	
+	/**
+	 * Checks if the current instance is set to extreme mode.<br>
+	 * It compares the template ID of the {@code Instance} with a specific constant.
+	 * @param instance The {@code Instance} object to check.
+	 * @return {@code true} if it is an extreme mode instance, {@code false} otherwise.
+	 */
 	private boolean isExtremeMode(Instance instance)
 	{
 		return instance.getTemplateId() == TEMPLATE_ID_EXTREME;
 	}
 	
+	/**
+	 * Calculates the percentage of the charge based on a score.<br>
+	 * It uses different target scores depending on whether extreme mode is active.
+	 * @param score The current score achieved by the player.
+	 * @param isExtreme A boolean indicating if the challenge is in extreme mode.
+	 * @return The calculated charge percentage as an integer.
+	 */
 	private int getChargedPercent(int score, boolean isExtreme)
 	{
 		final int charged;
@@ -660,6 +731,13 @@ public class IstinaCavern extends InstanceScript
 		return charged;
 	}
 	
+	/**
+	 * Calculates the player who dealt the most damage to an {@code Npc}.<br>
+	 * It also calculates the total damage dealt by all players.<br>
+	 * The results are stored in the {@code Npc} variables.
+	 * @param npc The {@code Npc} being attacked.
+	 * @return The {@code Player} who dealt the highest damage, or {@code null}.
+	 */
 	private Player setPlayerRewardInfo(Npc npc)
 	{
 		final Map<Player, DamageDoneInfo> rewards = new ConcurrentHashMap<>();
@@ -688,10 +766,11 @@ public class IstinaCavern extends InstanceScript
 					final DamageDoneInfo reward = rewards.computeIfAbsent(attacker, DamageDoneInfo::new);
 					reward.addDamage(damage);
 					
-					if (reward.getDamage() > maxDamage)
+					final long rewardDamage = reward.getDamage();
+					if (rewardDamage > maxDamage)
 					{
 						maxDealer = attacker;
-						maxDamage = reward.getDamage();
+						maxDamage = rewardDamage;
 					}
 					
 					totalDamage += damage;
@@ -704,6 +783,11 @@ public class IstinaCavern extends InstanceScript
 		return maxDealer;
 	}
 	
+	/**
+	 * This is the entry point for the {@code IstinaCavern} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new IstinaCavern();

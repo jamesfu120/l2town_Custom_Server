@@ -27,15 +27,30 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Hide effect implementation.
+ * This class handles the logic for the {@code Hide} effect.<br>
+ * It manages how a creature becomes invisible to other entities in the world.
  * @author ZaKaX, nBd
  */
 public class Hide extends AbstractEffect
 {
+	/**
+	 * Creates a new instance of the {@code Hide} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public Hide(StatSet params)
 	{
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It makes a {@code Player} invisible and resets their AI intention.<br>
+	 * It also clears targets and stops actions for nearby enemies.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to apply this effect.
+	 * @param item The {@code Item} associated with the effect, if any.
+	 */
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -67,13 +82,21 @@ public class Hide extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It handles logic for removing effects from the target.<br>
+	 * Specifically, it makes a {@code Player} visible if they were hidden.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature that was affected by the skill.
+	 * @param skill The {@code Skill} used to apply the effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		if (effected.isPlayer())
 		{
 			final Player player = effected.asPlayer();
-			if (!player.inObserverMode())
+			if (!player.getObserverMode().isActive())
 			{
 				player.setInvisible(false);
 			}

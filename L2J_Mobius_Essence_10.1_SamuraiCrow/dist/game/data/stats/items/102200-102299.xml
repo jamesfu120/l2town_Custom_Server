@@ -1531,6 +1531,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40581" level="1" /> <!-- Eva's Gift -->
+		</skills>
 	</item>
 	<item id="102282" name="Spellbook: Jump Attack" type="EtcItem">
 		<!-- A spellbook for learning the Jump Attack skill. <Class>. Grand Khavatari. <Skill effect>. Jumps to the target dealing damage to them and to nearby enemies. Knocks down with a certain chance. When using the skill, the Rushing Retreat's range and retreat distance are increased. -->

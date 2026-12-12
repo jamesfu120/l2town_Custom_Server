@@ -31,6 +31,10 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * This effect triggers a specific skill based on the race of an enemy.<br>
+ * It allows for dynamic skill execution tailored to different creature types.
+ */
 public class CallSkillByEnemyRace extends AbstractEffect
 {
 	private final int humanSkillId;
@@ -42,6 +46,11 @@ public class CallSkillByEnemyRace extends AbstractEffect
 	private final int sylphSkillId;
 	private final int skillLevel;
 	
+	/**
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the skill IDs for various enemy races and the base skill level.
+	 * @param params The {@code StatSet} containing all required configuration values.
+	 */
 	public CallSkillByEnemyRace(StatSet params)
 	{
 		humanSkillId = params.getInt("humanSkillId", 0);
@@ -54,12 +63,25 @@ public class CallSkillByEnemyRace extends AbstractEffect
 		skillLevel = params.getInt("skillLevel", 1);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes a specific skill based on the race of the target creature.<br>
+	 * This method identifies the correct skill and triggers it immediately.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used as a reference.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -80,6 +102,13 @@ public class CallSkillByEnemyRace extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Determines the correct skill ID based on the race of a creature.<br>
+	 * It checks the {@code Creature} type and returns the corresponding pre-defined ID.<br>
+	 * If the {@code effected} parameter is {@code null}, it returns 0.
+	 * @param effected The {@code Creature} whose race will be checked.
+	 * @return The integer skill ID associated with the creature's race, or 0 if no match is found.
+	 */
 	private int getSkillIdByRace(Creature effected)
 	{
 		if (effected == null)

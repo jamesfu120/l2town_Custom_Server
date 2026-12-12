@@ -45,7 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
- * Instance admin commands.
+ * Handles administrative commands specifically for {@code Instance} zones.<br>
+ * This class allows administrators to manage and interact with instance-specific data.
  * @author St3eT, Mobius
  */
 public class AdminInstance implements IAdminCommandHandler
@@ -74,6 +75,13 @@ public class AdminInstance implements IAdminCommandHandler
 		148, // Three Bridges Arena
 	};
 	
+	/**
+	 * Processes administrative commands related to instances.<br>
+	 * This method handles actions like creating, destroying, and teleporting to instances.
+	 * @param command The raw command string entered by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -94,8 +102,16 @@ public class AdminInstance implements IAdminCommandHandler
 			}
 			case "admin_instancelist":
 			{
-				final int page = parseInt(command, "page", 0);
-				sendTemplateList(activeChar, page);
+				final int templateId = parseInt(command, "id", -1);
+				if (templateId != -1)
+				{
+					sendTemplateDetails(activeChar, templateId);
+				}
+				else
+				{
+					final int page = parseInt(command, "page", 0);
+					sendTemplateList(activeChar, page);
+				}
 				break;
 			}
 			case "admin_instancecreate":
@@ -206,6 +222,14 @@ public class AdminInstance implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Sends the details of a specific instance template to a player.<br>
+	 * It displays information like duration and active worlds.<br>
+	 * It also lists all active instances for that template with teleport and destroy buttons.<br>
+	 * If the template does not exist, an error message is sent to the player.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param templateId The unique identifier of the instance template to display.
+	 */
 	private void sendTemplateDetails(Player player, int templateId)
 	{
 		if (InstanceManager.getInstance().getInstanceTemplate(templateId) != null)
@@ -231,11 +255,12 @@ public class AdminInstance implements IAdminCommandHandler
 			
 			InstanceManager.getInstance().getInstances().stream().filter(inst -> (inst.getTemplateId() == templateId)).sorted(Comparator.comparingInt(Instance::getPlayersCount)).forEach(instance ->
 			{
+				final int instanceId = instance.getId();
 				sb.append("<table border=0 cellpadding=2 cellspacing=0 bgcolor=\"363636\">");
 				sb.append("<tr>");
-				sb.append("<td fixwidth=\"83\">" + instance.getId() + "</td>");
-				sb.append("<td fixwidth=\"83\"><button value=\"Teleport!\" action=\"bypass -h admin_instanceteleport " + instance.getId() + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
-				sb.append("<td fixwidth=\"83\"><button value=\"Destroy!\" action=\"bypass -h admin_instancedestroy " + instance.getId() + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+				sb.append("<td fixwidth=\"83\">" + instanceId + "</td>");
+				sb.append("<td fixwidth=\"83\"><button value=\"Teleport!\" action=\"bypass -h admin_instanceteleport " + instanceId + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+				sb.append("<td fixwidth=\"83\"><button value=\"Destroy!\" action=\"bypass -h admin_instancedestroy " + instanceId + "\" width=75 height=18 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
 				sb.append("</tr>");
 				sb.append("</table>");
 			});
@@ -250,6 +275,13 @@ public class AdminInstance implements IAdminCommandHandler
 		}
 	}
 	
+	/**
+	 * Sends a paginated list of instance templates to the player.<br>
+	 * The list is sorted by world count in descending order.<br>
+	 * It excludes any templates defined in {@code IGNORED_TEMPLATES}.
+	 * @param player The {@code Player} who will receive the HTML message.
+	 * @param page The specific page number to display.
+	 */
 	private void sendTemplateList(Player player, int page)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(0, 1);
@@ -266,8 +298,10 @@ public class AdminInstance implements IAdminCommandHandler
 			.style(ButtonsStyle.INSTANCE)
 			.bodyHandler((pages, template, sb) ->
 		{
+			final String name = template.getName();
+			final int id = template.getId();
 			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
-			sb.append("<tr><td align=center fixwidth=\"250\"><font color=\"LEVEL\">" + template.getName() + " (" + template.getId() + ")</font></td></tr>");
+			sb.append("<tr><td align=center fixwidth=\"250\"><font color=\"LEVEL\">" + name + " (" + id + ")</font></td></tr>");
 			sb.append("</table>");
 
 			sb.append("<table border=0 cellpadding=0 cellspacing=0 bgcolor=\"363636\">");
@@ -280,7 +314,7 @@ public class AdminInstance implements IAdminCommandHandler
 			sb.append("<tr>");
 			sb.append("<td align=center fixwidth=\"83\">Detailed info:</td>");
 			sb.append("<td align=center fixwidth=\"83\"></td>");
-			sb.append("<td align=center fixwidth=\"83\"><button value=\"Show me!\" action=\"bypass -h admin_instancelist id=" + template.getId() + "\" width=\"85\" height=\"20\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
+			sb.append("<td align=center fixwidth=\"83\"><button value=\"Show me!\" action=\"bypass -h admin_instancelist id=" + id + "\" width=\"85\" height=\"20\" back=\"L2UI_ct1.button_df\" fore=\"L2UI_ct1.button_df\"></td>");
 			sb.append("</tr>");
 			
 			
@@ -294,6 +328,15 @@ public class AdminInstance implements IAdminCommandHandler
 		player.sendPacket(html);
 	}
 	
+	/**
+	 * Parses an integer value from a command string.<br>
+	 * It looks for a specific parameter name followed by an equals sign.<br>
+	 * If the value is not found or invalid, it returns the default value.
+	 * @param command The full command string to search within.
+	 * @param paramName The name of the parameter to extract.
+	 * @param defaultValue The value to return if parsing fails.
+	 * @return The parsed integer or the {@code defaultValue}.
+	 */
 	private int parseInt(String command, String paramName, int defaultValue)
 	{
 		final Pattern pattern = Pattern.compile(paramName + "=([^\\s]+)");
@@ -313,6 +356,11 @@ public class AdminInstance implements IAdminCommandHandler
 		return defaultValue;
 	}
 	
+	/**
+	 * Retrieves the list of available admin instance commands.<br>
+	 * This method returns the internal {@code ADMIN_COMMANDS} array.
+	 * @return An array of {@code String} objects containing all valid commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

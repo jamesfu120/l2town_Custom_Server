@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to confirm that a player has successfully joined a party.<br>
+ * It provides necessary information for the client to update the user interface accordingly.
  * @author Mobius
  */
 public class JoinParty extends ServerPacket
@@ -33,6 +35,13 @@ public class JoinParty extends ServerPacket
 	private final int _response;
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code JoinParty} packet.<br>
+	 * This packet handles the response for a player joining a party.<br>
+	 * It sets the response code and determines the contribution type.
+	 * @param response The response value to send back to the client.
+	 * @param requestor The {@code Player} who initiated the join request.
+	 */
 	public JoinParty(int response, Player requestor)
 	{
 		_response = response;

@@ -23,8 +23,8 @@ package quests.Q00755_InNeedOfPetras;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 
 /**
  * @author hlwrave
@@ -83,7 +83,7 @@ public class Q00755_InNeedOfPetras extends Quest
 			return getNoQuestMsg(player);
 		}
 		
-		if (event.equals("sofa_aku_q0755_04.html"))
+		if (event.equals("sofa_aku_q0755_04.html") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 		}
@@ -109,10 +109,10 @@ public class Q00755_InNeedOfPetras extends Quest
 			else if (qs.isCond(2))
 			{
 				takeItems(player, PETRA, -1L);
-				addExpAndSp(player, 570676680, 26102484);
+				addExpAndSp(player, 570676680, 136962);
 				giveItems(player, AKUS_SUPPLY_BOX, 1);
 				giveItems(player, ENERGY_OF_DESTRUCTION, 1);
-				qs.exitQuest(QuestType.DAILY, true);
+				qs.exitQuest(QuestFinishType.DAILY, true);
 				htmltext = "sofa_aku_q0755_08.html";
 			}
 		}

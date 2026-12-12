@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSele
 import org.l2jmobius.gameserver.mechanics.script.LongTimeEvent;
 
 /**
- * Dandy's Dragon Weapons.
+ * Handles the logic for the Dandy's Dragon Weapons event.<br>
+ * This class manages specific interactions and rewards associated with this event.
  * @URL http://www.lineage2.com/en/news/events/dandys-dragon-weapons.php
  * @author ChaosPaladin
  */
@@ -51,13 +52,28 @@ public final class DandysDragonWeapons extends LongTimeEvent
 	private static final String GIVE_DANDI_SCROLL = "GIVE_DANDI_SCROLL";
 	private static final String GIVE_DANDI_SCROLL_PCCAFE = "GIVE_DANDI_SCROLL_PCCAFE";
 	
+	/**
+	 * Initializes the {@code DandysDragonWeapons} event.<br>
+	 * This constructor registers the required NPC IDs for the event.<br>
+	 * It sets up the starting and talking NPCs.
+	 */
 	private DandysDragonWeapons()
 	{
 		addStartNpc(DANDI);
 		addFirstTalkId(DANDI);
 		addTalkId(DANDI);
+		addVariableToClear(GIVE_DANDI_SCROLL, GIVE_DANDI_SCROLL_PCCAFE);
 	}
 	
+	/**
+	 * Handles specific events for the Dandy's Dragon Weapons system.<br>
+	 * It checks the provided {@code event} string against a list of allowed HTML files.<br>
+	 * If a match is found, it returns the name of that file.
+	 * @param event The identifier of the event to process.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} involved in the event.
+	 * @return The name of the HTML file if matched, or {@code null} otherwise.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -82,12 +98,25 @@ public final class DandysDragonWeapons extends LongTimeEvent
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a player and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue HTML file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "ev_10th_dandi001.htm";
 	}
 	
+	/**
+	 * Handles the logic when a player selects an option from an NPC menu.<br>
+	 * This method checks specific {@code ask} and {@code reply} values to distribute items or points.<br>
+	 * It manages rewards like scrolls and updates player variables to prevent duplicate claims.
+	 * @param event The {@code OnNpcMenuSelect} event containing the talker, NPC, and menu choices.
+	 */
 	@RegisterEvent(EventType.ON_NPC_MENU_SELECT)
 	@RegisterType(ListenerRegisterType.NPC)
 	@Id(DANDI)
@@ -136,14 +165,15 @@ public final class DandysDragonWeapons extends LongTimeEvent
 			}
 			else if (reply == 2)
 			{
-				if (player.getPcCafePoints() < 120)
+				final int pcCafePoints = player.getPcCafePoints();
+				if (pcCafePoints < 120)
 				{
 					showHtmlFile(player, "ev_10th_dandi009.htm");
 				}
 				else if (!player.getVariables().getBoolean(GIVE_DANDI_SCROLL_PCCAFE, false))
 				{
 					player.getVariables().set(GIVE_DANDI_SCROLL_PCCAFE, true);
-					player.setPcCafePoints(player.getPcCafePoints() - 120);
+					player.setPcCafePoints(pcCafePoints - 120);
 					giveItems(player, DANDYS_SCROLL_RELEASE_SEAL, 1);
 					showHtmlFile(player, "ev_10th_dandi007.htm");
 				}
@@ -155,6 +185,12 @@ public final class DandysDragonWeapons extends LongTimeEvent
 		}
 	}
 	
+	/**
+	 * Handles the logic for resetting event variables during a daily reset.<br>
+	 * This method clears specific variables for both online and offline players.<br>
+	 * It removes {@code GIVE_DANDI_SCROLL} and {@code GIVE_DANDI_SCROLL_PCCAFE} from the database and active sessions.
+	 * @param event The {@code OnDailyReset} event object containing reset details.
+	 */
 	@RegisterEvent(EventType.ON_DAILY_RESET)
 	@RegisterType(ListenerRegisterType.GLOBAL)
 	public void onDailyReset(OnDailyReset event)
@@ -189,6 +225,11 @@ public final class DandysDragonWeapons extends LongTimeEvent
 		LOGGER.info(getClass().getSimpleName() + " has been reset.");
 	}
 	
+	/**
+	 * This is the main entry point for the {@code DandysDragonWeapons} class.<br>
+	 * It initializes a new instance of the event handler.
+	 * @param args The command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new DandysDragonWeapons();

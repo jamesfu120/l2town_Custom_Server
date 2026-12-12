@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00192_SevenSignsSeriesOfDoubt;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.network.enums.Movie;
 
 /**
  * Seven Signs, Series of Doubt (192)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 {
@@ -49,7 +53,6 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 		super(192);
 		addStartNpc(CROOP, UNIDENTIFIED_BODY);
 		addTalkId(CROOP, STAN, UNIDENTIFIED_BODY, HECTOR, HOLLINT);
-		addCondMinLevel(MIN_LEVEL, "30676-04.html");
 		registerQuestItems(CROOPS_INTRODUCTION, JACOBS_NECKLACE, CROOPS_LETTER);
 	}
 	
@@ -65,13 +68,18 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30676-02.htm":
+			case "warehouse_chief_croop_q0192_04.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30676-03.html":
+			case "warehouse_chief_croop_q0192_05.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -82,20 +90,15 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				{
 					qs.setCond(2, true);
 					playMovie(player, Movie.SSQ_SUSPICIOUS_DEATHS);
-					startQuestTimer("back", 32000, npc, player);
+					startScriptTimer("back", 32000, npc, player);
 					return "";
 				}
 				break;
 			}
-			case "back":
-			{
-				player.teleToLocation(81654, 54851, -1513);
-				return "";
-			}
-			case "30676-10.html":
-			case "30676-11.html":
-			case "30676-12.html":
-			case "30676-13.html":
+			case "warehouse_chief_croop_q0192_11.html":
+			case "warehouse_chief_croop_q0192_12.html":
+			case "warehouse_chief_croop_q0192_13.html":
+			case "warehouse_chief_croop_q0192_14.html":
 			{
 				if (qs.isCond(6) && hasQuestItems(player, JACOBS_NECKLACE))
 				{
@@ -103,7 +106,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30676-14.html":
+			case "warehouse_chief_croop_q0192_15.html":
 			{
 				if (qs.isCond(6) && hasQuestItems(player, JACOBS_NECKLACE))
 				{
@@ -114,8 +117,8 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30200-02.html":
-			case "30200-03.html":
+			case "stan_q0192_02.html":
+			case "stan_q0192_03.html":
 			{
 				if (qs.isCond(4))
 				{
@@ -123,7 +126,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30200-04.html":
+			case "stan_q0192_04.html":
 			{
 				if (qs.isCond(4))
 				{
@@ -132,7 +135,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "32568-02.html":
+			case "contractor_jacob_q0192_02.html":
 			{
 				if (qs.isCond(5))
 				{
@@ -142,7 +145,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30197-02.html":
+			case "heiac_q0192_02.html":
 			{
 				if (qs.isCond(3) && hasQuestItems(player, CROOPS_INTRODUCTION))
 				{
@@ -150,7 +153,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30197-03.html":
+			case "heiac_q0192_03.html":
 			{
 				if (qs.isCond(3) && hasQuestItems(player, CROOPS_INTRODUCTION))
 				{
@@ -160,7 +163,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 				}
 				break;
 			}
-			case "30191-02.html":
+			case "hollin_q0192_02.html":
 			{
 				if (qs.isCond(7) && hasQuestItems(player, CROOPS_LETTER))
 				{
@@ -176,7 +179,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 					{
 						addExpAndSp(player, 52518015, 5817677);
 						qs.exitQuest(false, true);
-						htmltext = "30191-03.html";
+						htmltext = "hollin_q0192_03.html";
 					}
 					else
 					{
@@ -191,6 +194,20 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 	}
 	
 	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (getQuestState(player, false) == null)
+		{
+			return;
+		}
+		
+		if (event.equals("back"))
+		{
+			player.teleToLocation(81654, 54851, -1513);
+		}
+	}
+	
+	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -201,11 +218,11 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 			{
 				if (npc.getId() == CROOP)
 				{
-					htmltext = "30676-05.html";
+					htmltext = "warehouse_chief_croop_q0192_02.html";
 				}
 				else if (npc.getId() == UNIDENTIFIED_BODY)
 				{
-					htmltext = "32568-04.html";
+					htmltext = "contractor_jacob_q0192_04.html";
 				}
 				break;
 			}
@@ -213,11 +230,11 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 			{
 				if (npc.getId() == CROOP)
 				{
-					htmltext = "30676-01.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "warehouse_chief_croop_q0192_01.htm" : "warehouse_chief_croop_q0192_03.html";
 				}
 				else if (npc.getId() == UNIDENTIFIED_BODY)
 				{
-					htmltext = "32568-04.html";
+					htmltext = "contractor_jacob_q0192_04.html";
 				}
 				break;
 			}
@@ -231,28 +248,28 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 						{
 							case 1:
 							{
-								htmltext = "30676-06.html";
+								htmltext = "warehouse_chief_croop_q0192_16.html";
 								break;
 							}
 							case 2:
 							{
 								giveItems(player, CROOPS_INTRODUCTION, 1);
 								qs.setCond(3, true);
-								htmltext = "30676-07.html";
+								htmltext = "warehouse_chief_croop_q0192_07.html";
 								break;
 							}
 							case 3:
 							case 4:
 							case 5:
 							{
-								htmltext = "30676-08.html";
+								htmltext = "warehouse_chief_croop_q0192_09.html";
 								break;
 							}
 							case 6:
 							{
 								if (hasQuestItems(player, JACOBS_NECKLACE))
 								{
-									htmltext = "30676-09.html";
+									htmltext = "warehouse_chief_croop_q0192_10.html";
 								}
 								break;
 							}
@@ -265,12 +282,12 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 						{
 							if (hasQuestItems(player, CROOPS_INTRODUCTION))
 							{
-								htmltext = "30197-01.html";
+								htmltext = "heiac_q0192_01.html";
 							}
 						}
 						else if (qs.getCond() > 3)
 						{
-							htmltext = "30197-04.html";
+							htmltext = "heiac_q0192_04.html";
 						}
 						break;
 					}
@@ -278,11 +295,11 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 					{
 						if (qs.isCond(4))
 						{
-							htmltext = "30200-01.html";
+							htmltext = "stan_q0192_01.html";
 						}
 						else if (qs.getCond() > 4)
 						{
-							htmltext = "30200-05.html";
+							htmltext = "stan_q0192_05.html";
 						}
 						break;
 					}
@@ -290,11 +307,11 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 					{
 						if (qs.isCond(5))
 						{
-							htmltext = "32568-01.html";
+							htmltext = "contractor_jacob_q0192_01.html";
 						}
 						else if (qs.getCond() < 5)
 						{
-							htmltext = "32568-03.html";
+							htmltext = "contractor_jacob_q0192_03.html";
 						}
 						break;
 					}
@@ -302,7 +319,7 @@ public class Q00192_SevenSignsSeriesOfDoubt extends Quest
 					{
 						if (qs.isCond(7) && hasQuestItems(player, CROOPS_LETTER))
 						{
-							htmltext = "30191-01.html";
+							htmltext = "hollin_q0192_01.html";
 						}
 						break;
 					}

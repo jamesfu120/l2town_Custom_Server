@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom free mount related configurations.
+ * This class loads all the custom free mount related configurations.<br>
+ * It provides access to settings for managing free mounts within the game server.
  * @author Mobius
  */
 public class FreeMountsConfig
@@ -35,6 +36,11 @@ public class FreeMountsConfig
 	public static boolean ENABLE_FREE_STRIDER;
 	public static boolean ENABLE_FREE_WYVERN;
 	
+	/**
+	 * Loads the configuration settings from the file.<br>
+	 * This method populates the {@code ENABLE_FREE_STRIDER} and {@code ENABLE_FREE_WYVERN} variables.<br>
+	 * It uses a {@code ConfigReader} to read values from the disk.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(FREE_MOUNTS_CONFIG_FILE);

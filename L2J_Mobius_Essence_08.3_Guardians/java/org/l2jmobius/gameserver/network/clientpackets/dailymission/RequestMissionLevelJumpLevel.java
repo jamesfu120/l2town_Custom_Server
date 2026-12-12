@@ -23,7 +23,7 @@ package org.l2jmobius.gameserver.network.clientpackets.dailymission;
 import org.l2jmobius.gameserver.data.holders.MissionLevelHolder;
 import org.l2jmobius.gameserver.data.xml.MissionLevel;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelPlayerDataHolder;
+import org.l2jmobius.gameserver.entity.actor.holders.player.MissionLevelDataHolder;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.dailymission.ExOneDayReceiveRewardList;
 
 /**
+ * This packet is sent by the client to request a jump in the daily mission level.<br>
+ * It allows players to progress through {@code MissionLevel} milestones.
  * @author Liamxroy
  */
 public class RequestMissionLevelJumpLevel extends ClientPacket
@@ -66,7 +68,7 @@ public class RequestMissionLevelJumpLevel extends ClientPacket
 		
 		if (player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, 1000, player, false))
 		{
-			final MissionLevelPlayerDataHolder info = player.getMissionLevelProgress();
+			final MissionLevelDataHolder info = player.getMissionLevelProgress();
 			info.setCurrentLevel(holder.getMaxLevel());
 			player.getVariables().set(PlayerVariables.MISSION_LEVEL_PROGRESS + MissionLevel.getInstance().getCurrentSeason(), info.getVariablesFromInfo());
 			player.sendPacket(new ExOneDayReceiveRewardList(player, true));

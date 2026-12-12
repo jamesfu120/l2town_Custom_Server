@@ -29,7 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import quests.Q10556_ForgottenPowerStartOfFate.Q10556_ForgottenPowerStartOfFate;
 
 /**
- * Power of Sapyros instance zone.
+ * This class defines the logic for the {@code PowerOfSapyros} instance zone.<br>
+ * It handles the script execution and mechanics specific to this area.
  * @author Kazumi
  */
 public final class PowerOfSapyros extends InstanceScript
@@ -40,12 +41,25 @@ public final class PowerOfSapyros extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 273;
 	
+	/**
+	 * Initializes the {@code PowerOfSapyros} instance script.<br>
+	 * Sets the template ID to {@code 273}.<br>
+	 * Registers the first talk NPC with ID {@code 34387}.
+	 */
 	public PowerOfSapyros()
 	{
 		super(TEMPLATE_ID);
 		addFirstTalkId(MEELE_DAMAGE_DEALER);
 	}
 	
+	/**
+	 * Handles the dialogue when a player talks to an {@code Npc} for the first time.<br>
+	 * This method determines which HTML file to display based on the {@code Player} race.<br>
+	 * It returns {@code null} if no valid instance is found.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to display, or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -76,6 +90,14 @@ public final class PowerOfSapyros extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * It processes quest-related actions and instance entry logic.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the interaction.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return A string containing HTML text or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -98,12 +120,18 @@ public final class PowerOfSapyros extends InstanceScript
 				{
 					enterInstance(player, npc, TEMPLATE_ID);
 				}
+				break;
 			}
 		}
 		
 		return htmltext;
 	}
 	
+	/**
+	 * This is the entry point for the {@code PowerOfSapyros} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new PowerOfSapyros();

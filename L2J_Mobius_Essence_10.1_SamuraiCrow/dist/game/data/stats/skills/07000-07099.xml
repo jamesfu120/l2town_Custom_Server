@@ -138,7 +138,8 @@
 		<hitTime>2500</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
-		<mpConsume>272</mpConsume>
+		<mpConsume>217</mpConsume>
+		<mpInitialConsume>48</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 		<specialLevel>-1</specialLevel>
 		<conditions>
@@ -169,7 +170,8 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>74</magicLevel>
-		<mpConsume>153</mpConsume>
+		<mpConsume>122</mpConsume>
+		<mpInitialConsume>31</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
 	<skill id="7008" toLevel="1" name="Feather of Blessing">
@@ -490,7 +492,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 		<effects>
 			<effect name="Summon">
@@ -509,7 +512,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 	</skill>
 	<skill id="7032" toLevel="1" name="Summon Hunter Gargoyle">
@@ -522,7 +526,8 @@
 		<itemConsumeId>1458</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>3</mpConsume>
+		<mpConsume>2</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<reuseDelay>4500</reuseDelay>
 		<effects>
 			<effect name="Summon">
@@ -1481,8 +1486,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<targetConditions>
 			<condition name="OpCheckCastRange">
@@ -1510,8 +1514,7 @@
 		<lvlBonusRate>1</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<trait>SHOCK</trait>
 		<targetConditions>
@@ -1545,8 +1548,7 @@
 		<lvlBonusRate>2</lvlBonusRate>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>40</mpConsume>
-		<mpInitialConsume>10</mpInitialConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
 		<trait>INFECTION</trait>
@@ -1569,8 +1571,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1591,8 +1593,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<conditions>
 			<condition name="OpCheckCastRange">
@@ -1762,8 +1764,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>75</magicLevel>
-		<mpConsume>80</mpConsume>
-		<mpInitialConsume>20</mpInitialConsume>
+		<mpConsume>50</mpConsume>
+		<mpInitialConsume>50</mpInitialConsume>
 		<reuseDelay>20000</reuseDelay>
 	</skill>
 	<skill id="7083" toLevel="1" name="Test - Trap Skill">
@@ -2212,7 +2214,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<effects>
 			<effect name="Heal">
 				<power>3000</power>
@@ -2238,7 +2241,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<trait>FEAR</trait>
 		<effects>
 			<effect name="BlockControl" />

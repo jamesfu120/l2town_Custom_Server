@@ -59,6 +59,22 @@
 		<current enchant="7-10" chance="20" />
 		<current enchant="11-65535" chance="0" />
 	</enchantRateGroup>
+	<enchantRateGroup name="LEGENDARY_KINGDOM_CLOAK_GROUP">
+		<current enchant="0" chance="70" />
+		<current enchant="1" chance="65" />
+		<current enchant="2" chance="58" />
+		<current enchant="3" chance="42" />
+		<current enchant="4-5" chance="32" />
+		<current enchant="6" chance="28" />
+		<current enchant="7" chance="48" />
+		<current enchant="8-12" chance="28" />
+		<current enchant="13" chance="65" />
+		<current enchant="14" chance="20" />
+		<current enchant="15-16" chance="7" />
+		<current enchant="17-18" chance="5" />
+		<current enchant="19" chance="3" />
+		<current enchant="20-127" chance="0" />
+	</enchantRateGroup>
 	
 	<!-- Default scrolls enchanting route line. -->
 	<enchantScrollGroup id="0">
@@ -107,6 +123,15 @@
 		<enchantRate group="MAGE_WEAPON_GROUP">
 			<item slot="rhand" magicWeapon="true" /> <!-- Right hand: Weapons, Magic weapon -->
 			<item slot="lrhand" magicWeapon="true" /> <!-- Two hands: Weapons, Magic weapon -->
+		</enchantRate>
+	</enchantScrollGroup>
+	<enchantScrollGroup id="1">
+		<!-- Legendary Kingdom Cloaks -->
+		<enchantRate group="LEGENDARY_KINGDOM_CLOAK_GROUP">
+			<item itemId="28589" /> <!-- Legendary Elmoreden Cloak -->
+			<item itemId="28590" /> <!-- Legendary Aden Cloak -->
+			<item itemId="28591" /> <!-- Legendary Elmore Cloak -->
+			<item itemId="28592" /> <!-- Legendary Ferios Cloak -->
 		</enchantRate>
 	</enchantScrollGroup>
 </list>

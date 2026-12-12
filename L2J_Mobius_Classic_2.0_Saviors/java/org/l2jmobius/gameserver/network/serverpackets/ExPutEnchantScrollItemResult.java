@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide the result of using an enchantment scroll.<br>
+ * It informs the player whether the enchantment was successful or failed.
  * @author Sdw
  */
 public class ExPutEnchantScrollItemResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * This constructor initializes the {@code ExPutEnchantScrollItemResult} object.<br>
+	 * It sets the internal result value based on the provided integer.
+	 * @param result The integer code representing the outcome of the action.
+	 */
 	public ExPutEnchantScrollItemResult(int result)
 	{
 		_result = result;

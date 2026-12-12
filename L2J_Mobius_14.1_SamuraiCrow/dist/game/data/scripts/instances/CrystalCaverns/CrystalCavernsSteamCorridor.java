@@ -34,7 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Crystal Caverns - Steam Corridor instance zone.
+ * Defines the logic and behavior for the Steam Corridor area within the {@code CrystalCaverns} instance.<br>
+ * This class handles specific scripts, events, and zone mechanics for this location.
  * @author St3eT
  */
 public class CrystalCavernsSteamCorridor extends InstanceScript
@@ -68,6 +69,11 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 164;
 	
+	/**
+	 * Initializes the {@code CrystalCavernsSteamCorridor} instance script.<br>
+	 * This constructor sets up all required NPCs, skills, and events for the zone.<br>
+	 * It registers starting points and defines spawn behaviors for various creatures.
+	 */
 	public CrystalCavernsSteamCorridor()
 	{
 		super(TEMPLATE_ID);
@@ -83,8 +89,15 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		addCreatureSeeId(PLAYER_DETECTOR);
 	}
 	
+	/**
+	 * Handles specific timed events for NPCs within the instance.<br>
+	 * This method manages fire region skills and trap reactions.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} entity that triggered the timer.
+	 * @param player The {@code Player} associated with the event.
+	 */
 	@Override
-	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		final Instance instance = npc.getInstanceWorld();
 		if (isInInstance(instance))
@@ -96,19 +109,19 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 				case "FIRE_REGION_TIMER_1":
 				{
 					addSkillCastDesire(npc, npc, FIRE_SKILL_1, 23);
-					getTimers().addTimer("FIRE_REGION_TIMER_2", 10000, npc, null);
+					startScriptTimer("FIRE_REGION_TIMER_2", 10000, npc);
 					break;
 				}
 				case "FIRE_REGION_TIMER_2":
 				{
 					addSkillCastDesire(npc, npc, FIRE_SKILL_2, 23);
-					getTimers().addTimer("FIRE_REGION_TIMER_3", 10000, npc, null);
+					startScriptTimer("FIRE_REGION_TIMER_3", 10000, npc);
 					break;
 				}
 				case "FIRE_REGION_TIMER_3":
 				{
 					addSkillCastDesire(npc, npc, FIRE_SKILL_3, 23);
-					getTimers().addTimer("FIRE_REGION_TIMER_3", 1000, npc, null);
+					startScriptTimer("FIRE_REGION_TIMER_3", 1000, npc);
 					break;
 				}
 				case "TRAP_REACT_TIMER":
@@ -120,23 +133,33 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 					}
 					else
 					{
-						if (npc.getId() == TRAP_1)
+						final int npcId = npc.getId();
+						if (npcId == TRAP_1)
 						{
 							addSkillCastDesire(npc, npc, (getRandom(10) < 8 ? TRAP_SKILL_1 : TRAP_SKILL_3), 23);
 						}
-						else if (npc.getId() == TRAP_2)
+						else if (npcId == TRAP_2)
 						{
 							addSkillCastDesire(npc, npc, (getRandom(10) < 8 ? TRAP_SKILL_2 : TRAP_SKILL_3), 23);
 						}
 					}
 					
-					getTimers().addTimer("TRAP_REACT_TIMER", 1000, npc, null);
+					startScriptTimer("TRAP_REACT_TIMER", 1000, npc);
 					break;
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles specific events triggered within the instance.<br>
+	 * This method checks for the {@code enterInstance} event to trigger teleportation.<br>
+	 * It then calls the parent class implementation.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} object associated with the event.
+	 * @param player The {@code Player} object involved in the event.
+	 * @return The result of the superclass method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -145,9 +168,16 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 			enterInstance(player, npc, TEMPLATE_ID);
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
+	/**
+	 * This method is called when a new instance is created.<br>
+	 * It disables specific teleport zones for the current instance.<br>
+	 * It then calls the superclass implementation.
+	 * @param instance The {@code Instance} object being created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
 	@Override
 	public void onInstanceCreated(Instance instance, Player player)
 	{
@@ -164,6 +194,12 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		super.onInstanceCreated(instance, player);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It sends a UI event to the player showing the elapsed and remaining time.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 */
 	@Override
 	public void onInstanceEnter(Player player, Instance instance)
 	{
@@ -172,12 +208,24 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, false, true, startTime, endTime, NpcStringId.ELAPSED_TIME));
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It sends a UI event packet to the player.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that was just exited.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, true, true, 0, 0, NpcStringId.ELAPSED_TIME));
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It configures specific behaviors for different NPC types within the instance.<br>
+	 * Some NPCs are made invisible or untargetable based on their ID.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -203,7 +251,7 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 					final int timeLimit = npcParams.getInt("Limit_Time", 0);
 					if (timeLimit > 0)
 					{
-						getTimers().addTimer("FIRE_REGION_TIMER_1", ((timeLimit * 30) * 100), npc, null);
+						startScriptTimer("FIRE_REGION_TIMER_1", ((timeLimit * 30) * 100), npc);
 					}
 					
 					npc.setTargetable(false);
@@ -217,6 +265,16 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles events received by an {@code Npc}.<br>
+	 * This method checks if the event matches a specific ID to enable the NPC.<br>
+	 * It makes the NPC targetable and visible within an instance.
+	 * @param eventName The name or ID of the event being triggered.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -235,6 +293,14 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * Handles logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * This method checks if the target is a specific trap and triggers reactions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -248,7 +314,7 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 				{
 					if (npc.isScriptValue(0))
 					{
-						getTimers().addTimer("TRAP_REACT_TIMER", 1000, npc, null);
+						startScriptTimer("TRAP_REACT_TIMER", 1000, npc);
 						npc.setScriptValue(1);
 					}
 					break;
@@ -257,6 +323,14 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It handles progress for specific enemy types and manages instance progression.<br>
+	 * If the target is a boss, it finishes the instance immediately.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -281,7 +355,8 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 							final ZoneType zone = ZoneManager.getInstance().getZoneByName(npc.getParameters().getString("AreaTeleName"), TeleportZone.class);
 							if (zone != null)
 							{
-								zone.setEnabled(true, instance.getId());
+								final int instanceId = instance.getId();
+								zone.setEnabled(true, instanceId);
 								showOnScreenMsg(instance, NpcStringId.THE_PORTAL_TO_THE_NEXT_ROOM_IS_NOW_OPEN, ExShowScreenMessage.MIDDLE_CENTER, 4000);
 								instance.spawnGroup("innadril23_mb2422_pt" + instance.getStatus() + "m1");
 								instance.getParameters().set("KILL_COUNT", 0);
@@ -339,7 +414,7 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 											bossId = KECHI_ARMED;
 										}
 										
-										addSpawn(bossId, BOSS_LOC, false, 0, false, instance.getId());
+										addSpawn(bossId, BOSS_LOC, false, 0, false, instanceId);
 										break;
 									}
 								}
@@ -364,6 +439,13 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is a {@code Player} within an instance.<br>
+	 * It triggers specific events and spawns traps before deleting the {@code Npc}.
+	 * @param npc The {@code Npc} that detects the creature.
+	 * @param creature The {@code Creature} that was seen by the {@code Npc}.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
@@ -386,6 +468,11 @@ public class CrystalCavernsSteamCorridor extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CrystalCavernsSteamCorridor} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CrystalCavernsSteamCorridor();

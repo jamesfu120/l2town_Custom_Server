@@ -32,7 +32,8 @@ import quests.Q10516_NobleMaterial4.Q10516_NobleMaterial4;
 import quests.Q10517_NobleMaterial4.Q10517_NobleMaterial4;
 
 /**
- * Lionel Hunter AI.
+ * This class defines the artificial intelligence behavior for the {@code LionelHunter} NPC.<br>
+ * It handles the logic and interactions for this specific entity within its designated area.
  * @author Stayway, CostyKiller
  */
 public class LionelHunter extends Script
@@ -43,6 +44,10 @@ public class LionelHunter extends Script
 	// Multisell
 	private static final int SHIELD_SIGIL = 3390708;
 	
+	/**
+	 * Private constructor for the {@code LionelHunter} class.<br>
+	 * This constructor initializes the NPC and talk IDs.
+	 */
 	private LionelHunter()
 	{
 		addStartNpc(NPC_LIONEL);
@@ -50,6 +55,15 @@ public class LionelHunter extends Script
 		addFirstTalkId(NPC_LIONEL);
 	}
 	
+	/**
+	 * Handles specific events for the Lionel Hunter NPC.<br>
+	 * It checks quest completion states to reward players with items.<br>
+	 * The method returns the path to the HTML text to be displayed.
+	 * @param event The name of the event or HTML file requested.
+	 * @param npc The {@code Npc} instance triggering the event.
+	 * @param player The {@code Player} instance receiving the rewards.
+	 * @return The path to the resulting HTML text string.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -87,12 +101,24 @@ public class LionelHunter extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the dialogue when a {@code Player} speaks to an {@code Npc} for the first time.<br>
+	 * This method returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being spoken to.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code LionelHunter} class.<br>
+	 * It initializes a new instance of the {@code LionelHunter} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new LionelHunter();

@@ -35,6 +35,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet carries ranking information for the {@code ExDethrone} event.<br>
+ * It provides clients with a list of players and their current scores.
  * @author CostyKiller, Mobius
  */
 public class ExDethroneRankingInfo extends ServerPacket
@@ -43,6 +45,14 @@ public class ExDethroneRankingInfo extends ServerPacket
 	private final int _rankingScope;
 	private final List<RankInfo> _rankInfoList;
 	
+	/**
+	 * Creates a new {@code ExDethroneRankingInfo} packet.<br>
+	 * This constructor populates the ranking data based on the season and scope.<br>
+	 * It determines whether to show top rankings or personal rankings.
+	 * @param player The {@code Player} object used for personal ranking lookups.
+	 * @param currentSeason The ID of the season to retrieve rankings from.
+	 * @param rankingScope Use {@code 0} for global top rankings and non-zero values for personal rankings.
+	 */
 	public ExDethroneRankingInfo(Player player, int currentSeason, int rankingScope)
 	{
 		_currentSeason = currentSeason;
@@ -78,6 +88,13 @@ public class ExDethroneRankingInfo extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Converts a map of player statistics into a list of {@code RankInfo} objects.<br>
+	 * It limits the number of results to the specified maximum size.
+	 * @param playerList A map containing player IDs and their corresponding {@code StatSet}.
+	 * @param maxSize The maximum number of ranks to include in the resulting list.
+	 * @return A {@code List} of {@code RankInfo} objects.
+	 */
 	private List<RankInfo> extractRankInfo(Map<Integer, StatSet> playerList, int maxSize)
 	{
 		final List<RankInfo> rankInfoList = new ArrayList<>();
@@ -95,6 +112,14 @@ public class ExDethroneRankingInfo extends ServerPacket
 		return rankInfoList;
 	}
 	
+	/**
+	 * This method retrieves ranking information for a specific {@code Player}.<br>
+	 * It searches the {@code playerList} to find the entry matching the player's object ID.<br>
+	 * It then collects a range of nearby ranks into a list.
+	 * @param playerList A map containing all players and their corresponding {@code StatSet}.
+	 * @param player The {@code Player} whose personal ranking data needs to be extracted.
+	 * @return A {@code List} of {@code RankInfo} objects for the player and nearby ranks.
+	 */
 	private List<RankInfo> extractPersonalRankInfo(Map<Integer, StatSet> playerList, Player player)
 	{
 		final List<RankInfo> rankInfoList = new ArrayList<>();
@@ -122,8 +147,9 @@ public class ExDethroneRankingInfo extends ServerPacket
 		ServerPackets.EX_DETHRONE_RANKING_INFO.writeId(this, buffer);
 		buffer.writeByte(_currentSeason);
 		buffer.writeByte(_rankingScope);
-		buffer.writeInt(_rankInfoList.size()); // Rank percent?
-		buffer.writeInt(_rankInfoList.size());
+		final int rankInfoListSize = _rankInfoList.size();
+		buffer.writeInt(rankInfoListSize); // Rank percent?
+		buffer.writeInt(rankInfoListSize);
 		for (RankInfo rankInfo : _rankInfoList)
 		{
 			buffer.writeInt(rankInfo.rank);

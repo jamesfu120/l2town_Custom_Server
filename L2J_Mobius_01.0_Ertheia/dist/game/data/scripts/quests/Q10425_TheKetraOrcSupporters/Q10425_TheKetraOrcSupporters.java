@@ -26,7 +26,6 @@ import java.util.Set;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
@@ -38,51 +37,55 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 
 /**
  * The Ketra Orc Supporters (10425)
- * @author Stayway
+ * @author Stayway, Trevor The Third
  */
 public class Q10425_TheKetraOrcSupporters extends Quest
 {
 	// NPCs
 	private static final int LUGONNES = 33852;
-	private static final int EMBRYO_SHOOTER = 27511;
-	private static final int EMBRYO_WIZARD = 27512;
-	private static final int[] SHOOTER_MONSTERS =
+	private static final int KETRA_ORC_RAIDER = 21327;
+	private static final int KETRA_ORC_WARRIOR = 21331;
+	private static final int KETRA_ORC_LIEUTENANT = 21332;
+	private static final int KETRA_ORC_SHAMAN = 21329;
+	private static final int KETRA_ORC_MEDIUM = 21334;
+	private static final int KETRA_ORC_PRIEST = 21338;
+	private static final int KETRA_BACKUP_SHOOTER = 27511;
+	private static final int KETRA_BACKUP_WIZARD = 27512;
+	private static final int[] SHOOTER_SPAWN_TRIGGER =
 	{
-		21327, // Ketra Orc Raider
-		21331, // Ketra Orc Warrior
-		21332, // Ketra Orc Lieutenant
-		21335, // Ketra Orc Elite Soldier
-		21336, // Ketra Orc White Captain
-		21339, // Ketra Orc Officer
-		21340, // Ketra Orc Battalion Commander
-		27511, // Ketra Backup Shooter
+		KETRA_ORC_RAIDER,
+		KETRA_ORC_WARRIOR,
+		KETRA_ORC_LIEUTENANT,
 	};
-	private static final int[] WIZARD_MONSTERS =
+	private static final int[] WIZARD_SPAWN_TRIGGER =
 	{
-		21334, // Ketra Orc Medium
-		21338, // Ketra Orc Seer
-		21342, // Ketra Orc Grand Priest
-		27512, // Varka Backup Wizard
+		KETRA_ORC_SHAMAN,
+		KETRA_ORC_MEDIUM,
+		KETRA_ORC_PRIEST,
 	};
 	
 	// Items
-	private static final int EAS = 26353; // Scroll: Enchant Armor (S-grade)
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 76;
 	private static final int MAX_LEVEL = 80;
+	
+	// Rewards
+	private static final int EXP_REWARD = 22997520;
+	private static final int SP_REWARD = 5519;
+	private static final int GUILD_COINS_REWARD = 89;
 	
 	public Q10425_TheKetraOrcSupporters()
 	{
 		super(10425);
 		addStartNpc(LUGONNES);
 		addTalkId(LUGONNES);
-		addKillId(SHOOTER_MONSTERS);
-		addKillId(WIZARD_MONSTERS);
-		addCondNotRace(Race.ERTHEIA, "33852-09.html");
-		addCondInCategory(CategoryType.WIZARD_GROUP, "33852-08.html");
-		addCondMinLevel(MIN_LEVEL, "33852-08.html");
-		addCondMaxLevel(MAX_LEVEL, "33852-08.html");
+		addKillId(SHOOTER_SPAWN_TRIGGER);
+		addKillId(WIZARD_SPAWN_TRIGGER);
+		addKillId(KETRA_BACKUP_SHOOTER, KETRA_BACKUP_WIZARD);
+		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33852-08.html");
+		addCondInCategory(CategoryType.MAGE_GROUP, "33852-08.html");
 	}
 	
 	@Override
@@ -105,6 +108,11 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 			}
 			case "33852-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -114,13 +122,8 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveItems(player, EAS, 2);
-					giveStoryQuestReward(player, 89);
-					if ((player.getLevel() >= MIN_LEVEL) && (player.getLevel() <= MAX_LEVEL))
-					{
-						addExpAndSp(player, 22_997_520, 5519);
-					}
-					
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;
@@ -163,43 +166,41 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 		final QuestState qs = getQuestState(killer, false);
 		if ((qs != null) && qs.isCond(1))
 		{
-			if ((npc.getId() == EMBRYO_SHOOTER) || (npc.getId() == EMBRYO_WIZARD))
+			final int shooterCount = qs.getInt("KillCount_" + KETRA_BACKUP_SHOOTER);
+			final int wizardCount = qs.getInt("KillCount_" + KETRA_BACKUP_WIZARD);
+			
+			if (ArrayUtil.contains(SHOOTER_SPAWN_TRIGGER, npc.getId()) && (shooterCount < 50))
 			{
-				int shooterCount = qs.getInt("KillCount_" + EMBRYO_SHOOTER);
-				int wizardCount = qs.getInt("KillCount_" + EMBRYO_WIZARD);
-				if (npc.getId() == EMBRYO_SHOOTER)
-				{
-					if (shooterCount < 50)
-					{
-						qs.set("KillCount_" + EMBRYO_SHOOTER, ++shooterCount);
-						playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-					}
-				}
-				else if (wizardCount < 50)
-				{
-					qs.set("KillCount_" + EMBRYO_WIZARD, ++wizardCount);
-					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-				
-				if ((shooterCount >= 50) && (wizardCount >= 50))
-				{
-					qs.setCond(2, true);
-				}
-			}
-			else if (ArrayUtil.contains(WIZARD_MONSTERS, npc.getId()))
-			{
-				if (qs.getInt("KillCount_" + EMBRYO_WIZARD) < 50)
-				{
-					final Npc embryo = addSpawn(EMBRYO_WIZARD, npc, false, 60000);
-					addAttackPlayerDesire(embryo, killer);
-					embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
-				}
-			}
-			else if (qs.getInt("KillCount_" + EMBRYO_SHOOTER) < 50)
-			{
-				final Npc embryo = addSpawn(EMBRYO_SHOOTER, npc, false, 60000);
+				final Npc embryo = addSpawn(KETRA_BACKUP_SHOOTER, npc, false, 60000);
 				addAttackPlayerDesire(embryo, killer);
 				embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
+			}
+			else if (ArrayUtil.contains(WIZARD_SPAWN_TRIGGER, npc.getId()) && (wizardCount < 50))
+			{
+				final Npc embryo = addSpawn(KETRA_BACKUP_WIZARD, npc, false, 60000);
+				addAttackPlayerDesire(embryo, killer);
+				embryo.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.YOU_DARE_INTERFERE_WITH_EMBRYO_SURELY_YOU_WISH_FOR_DEATH);
+			}
+			else if (npc.getId() == KETRA_BACKUP_SHOOTER)
+			{
+				if (shooterCount < 50)
+				{
+					qs.set("KillCount_" + KETRA_BACKUP_SHOOTER, shooterCount + 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			else if (npc.getId() == KETRA_BACKUP_WIZARD)
+			{
+				if (wizardCount < 50)
+				{
+					qs.set("KillCount_" + KETRA_BACKUP_WIZARD, wizardCount + 1);
+					playSound(killer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			
+			if ((shooterCount >= 50) && (wizardCount >= 50))
+			{
+				qs.setCond(2, true);
 			}
 		}
 	}
@@ -211,8 +212,8 @@ public class Q10425_TheKetraOrcSupporters extends Quest
 		if ((qs != null) && qs.isCond(1))
 		{
 			final Set<NpcLogListHolder> npcLogList = new HashSet<>(2);
-			npcLogList.add(new NpcLogListHolder(EMBRYO_SHOOTER, false, qs.getInt("KillCount_" + EMBRYO_SHOOTER)));
-			npcLogList.add(new NpcLogListHolder(EMBRYO_WIZARD, false, qs.getInt("KillCount_" + EMBRYO_WIZARD)));
+			npcLogList.add(new NpcLogListHolder(KETRA_BACKUP_SHOOTER, false, qs.getInt("KillCount_" + KETRA_BACKUP_SHOOTER)));
+			npcLogList.add(new NpcLogListHolder(KETRA_BACKUP_WIZARD, false, qs.getInt("KillCount_" + KETRA_BACKUP_WIZARD)));
 			return npcLogList;
 		}
 		

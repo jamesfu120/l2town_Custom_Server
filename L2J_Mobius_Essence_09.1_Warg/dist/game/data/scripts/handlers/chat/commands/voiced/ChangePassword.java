@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the voice command for changing a player's password.<br>
+ * It validates the new password and updates it in the system.
  * @author Nik
  */
 public class ChangePassword implements IVoicedCommandHandler
@@ -38,6 +40,15 @@ public class ChangePassword implements IVoicedCommandHandler
 		"changepassword"
 	};
 	
+	/**
+	 * Processes the voiced command to change a player's password.<br>
+	 * It validates the current and new passwords provided in the target string.<br>
+	 * If no target is provided, it displays an HTML help page.
+	 * @param command The name of the command being executed.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @param target The arguments containing the old and new passwords.
+	 * @return {@code true} if the command was processed successfully, {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar, String target)
 	{
@@ -72,13 +83,14 @@ public class ChangePassword implements IVoicedCommandHandler
 						return false;
 					}
 					
-					if (newpass.length() < 3)
+					final int newpassLength = newpass.length();
+					if (newpassLength < 3)
 					{
 						activeChar.sendMessage("The new password is shorter than 3 chars! Please try with a longer one.");
 						return false;
 					}
 					
-					if (newpass.length() > 30)
+					if (newpassLength > 30)
 					{
 						activeChar.sendMessage("The new password is longer than 30 chars! Please try with a shorter one.");
 						return false;
@@ -114,6 +126,11 @@ public class ChangePassword implements IVoicedCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all valid command strings for this handler.
+	 * @return an array of {@code String} containing the available commands.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

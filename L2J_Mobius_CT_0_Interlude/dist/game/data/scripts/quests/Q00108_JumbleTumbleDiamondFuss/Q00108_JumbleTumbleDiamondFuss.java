@@ -35,6 +35,9 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
+/**
+ * Jumble, Tumble, Diamond Fuss (108)
+ */
 public class Q00108_JumbleTumbleDiamondFuss extends Quest
 {
 	// NPCs
@@ -109,21 +112,36 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 		{
 			case "30523-03.htm":
 			{
+				if (!st.isCreated() || (player.getRace() != Race.DWARF) || (player.getLevel() < 10))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, GOUPH_CONTRACT, 1);
 				break;
 			}
 			case "30555-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, REEP_CONTRACT))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, REEP_CONTRACT, 1);
+				takeItems(player, REEP_CONTRACT, -1);
 				giveItems(player, ELVEN_WINE, 1);
 				break;
 			}
 			case "30526-02.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, BRUNON_DICE))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, BRUNON_DICE, 1);
+				takeItems(player, BRUNON_DICE, -1);
 				giveItems(player, BRUNON_CONTRACT, 1);
 				break;
 			}
@@ -175,7 +193,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30523-06.htm";
 							st.setCond(8, true);
-							takeItems(player, GEM_BOX, 1);
+							takeItems(player, GEM_BOX, -1);
 							giveItems(player, COAL_PIECE, 1);
 						}
 						else if ((cond > 7) && (cond < 12))
@@ -227,7 +245,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30516-01.htm";
 							st.setCond(2, true);
-							takeItems(player, GOUPH_CONTRACT, 1);
+							takeItems(player, GOUPH_CONTRACT, -1);
 							giveItems(player, REEP_CONTRACT, 1);
 						}
 						else if (cond > 1)
@@ -262,7 +280,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30529-01.htm";
 							st.setCond(4, true);
-							takeItems(player, ELVEN_WINE, 1);
+							takeItems(player, ELVEN_WINE, -1);
 							giveItems(player, BRUNON_DICE, 1);
 						}
 						else if (cond == 4)
@@ -289,7 +307,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30526-04.htm";
 							st.setCond(7, true);
-							takeItems(player, BRUNON_CONTRACT, 1);
+							takeItems(player, BRUNON_CONTRACT, -1);
 							takeItems(player, AQUAMARINE, -1);
 							takeItems(player, CHRYSOBERYL, -1);
 							giveItems(player, GEM_BOX, 1);
@@ -302,7 +320,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30526-06.htm";
 							st.setCond(9, true);
-							takeItems(player, COAL_PIECE, 1);
+							takeItems(player, COAL_PIECE, -1);
 							giveItems(player, BRUNON_LETTER, 1);
 						}
 						else if (cond == 9)
@@ -321,7 +339,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30521-01.htm";
 							st.setCond(10, true);
-							takeItems(player, BRUNON_LETTER, 1);
+							takeItems(player, BRUNON_LETTER, -1);
 							giveItems(player, BERRY_TART, 1);
 						}
 						else if (cond == 10)
@@ -340,7 +358,7 @@ public class Q00108_JumbleTumbleDiamondFuss extends Quest
 						{
 							htmltext = "30522-01.htm";
 							st.setCond(11, true);
-							takeItems(player, BERRY_TART, 1);
+							takeItems(player, BERRY_TART, -1);
 							giveItems(player, BAT_DIAGRAM, 1);
 						}
 						else if (cond == 11)

@@ -24,33 +24,34 @@ import java.util.Set;
 
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.config.NpcConfig;
-import org.l2jmobius.gameserver.data.xml.SpawnData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 import org.l2jmobius.gameserver.entity.item.holders.Elementals;
+import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.handler.IActionShiftHandler;
-import org.l2jmobius.gameserver.managers.WalkingManager;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
+import org.l2jmobius.gameserver.taskmanagers.WalkingTaskManager;
 
 import handlers.bypass.npc.NpcViewMod;
 
+/**
+ * Handles the logic for when a player shift-clicks on an {@code Npc}.<br>
+ * This class processes interactions such as opening dialogues or triggering specific scripts.<br>
+ * It ensures that the correct actions are performed based on the {@code Npc} data.
+ */
 public class NpcShiftClick implements IActionShiftHandler
 {
 	/**
-	 * Manage and Display the GM console to modify the Npc (GM only).<br>
-	 * <br>
-	 * <b><u>Actions (If the Player is a GM only)</u>:</b><br>
-	 * <li>Set the Npc as target of the Player player (if necessary)</li>
-	 * <li>Send a Server->Client packet MyTargetSelected to the Player player (display the select window)</li>
-	 * <li>If Npc is autoAttackable, send a Server->Client packet StatusUpdate to the Player in order to update Npc HP bar</li>
-	 * <li>Send a Server->Client NpcHtmlMessage() containing the GM console about this Npc</li><br>
-	 * <font color=#FF0000><b><u>Caution</u>: Each group of Server->Client packet must be terminated by a ActionFailed packet in order to avoid that client wait an other packet</b></font><br>
-	 * <br>
-	 * <b><u>Example of use</u>:</b><br>
-	 * <li>Client packet : Action</li>
+	 * Handles the shift-click action for a {@code Player} on a {@code WorldObject}.<br>
+	 * If the player is a GM, it displays detailed NPC information in an HTML window.<br>
+	 * The method populates various stats like HP, MP, and AI details into the message.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction is active.
+	 * @return {@code true} if the action was successfully handled, otherwise {@code false}.
 	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
@@ -114,8 +115,8 @@ public class NpcShiftClick implements IActionShiftHandler
 			
 			if (target.asNpc().getSpawn() != null)
 			{
-				html.replace("%territory%", target.asNpc().getSpawn().getSpawnTerritory() == null ? "None" : target.asNpc().getSpawn().getSpawnTerritory().getName());
-				if (target.asNpc().getSpawn().isTerritoryBased())
+				html.replace("%territory%", target.asNpc().getSpawn().getNpcSpawnTemplate() == null ? "None" : String.valueOf(target.asNpc().getSpawn().getNpcSpawnTemplate().getSpawnTemplate().getName()));
+				if (target.asNpc().getSpawn().hasSpawnTerritory())
 				{
 					html.replace("%spawntype%", "Random");
 					final Location spawnLoc = target.asNpc().getSpawn();
@@ -124,7 +125,7 @@ public class NpcShiftClick implements IActionShiftHandler
 				else
 				{
 					html.replace("%spawntype%", "Fixed");
-					final Location spawnLoc = target.asNpc().getSpawn().getSpawnLocation() != null ? target.asNpc().getSpawn().getSpawnLocation() : target.asNpc().getSpawn();
+					final Location spawnLoc = (target.asNpc().getSpawn().getNpcSpawnTemplate() != null) && (target.asNpc().getSpawn().getNpcSpawnTemplate().getSpawnLocation() != null) ? target.asNpc().getSpawn().getNpcSpawnTemplate().getSpawnLocation() : target.asNpc().getSpawn();
 					html.replace("%spawn%", spawnLoc.getX() + " " + spawnLoc.getY() + " " + spawnLoc.getZ());
 				}
 				
@@ -141,8 +142,16 @@ public class NpcShiftClick implements IActionShiftHandler
 					html.replace("%resp%", (target.asNpc().getSpawn().getRespawnMinDelay() / 1000) + " sec");
 				}
 				
-				final String spawnFile = SpawnData.getInstance().getSpawnFile(target.asNpc().getSpawn().getNpcSpawnTemplateId());
-				html.replace("%spawnfile%", spawnFile.substring(spawnFile.lastIndexOf('\\') + 1));
+				final NpcSpawnTemplate template = target.asNpc().getSpawn().getNpcSpawnTemplate();
+				if (template != null)
+				{
+					final String spawnFile = template.getSpawnTemplate().getFile().getAbsolutePath().substring(2).replace('\\', '/');
+					html.replace("%spawnfile%", spawnFile.replace("data/spawns/", ""));
+				}
+				else
+				{
+					html.replace("%spawnfile%", "<font color=FF0000>--</font>");
+				}
 			}
 			else
 			{
@@ -175,7 +184,7 @@ public class NpcShiftClick implements IActionShiftHandler
 				html.replace("%ai_enemy_clan%", "");
 			}
 			
-			final String routeName = WalkingManager.getInstance().getRouteName(target.asNpc());
+			final String routeName = WalkingTaskManager.getInstance().getRouteName(target.asNpc());
 			if (!routeName.isEmpty())
 			{
 				html.replace("%route%", "<tr><td><table width=270 border=0><tr><td width=100><font color=LEVEL>Route:</font></td><td align=right width=170>" + routeName + "</td></tr></table></td></tr>");
@@ -207,6 +216,11 @@ public class NpcShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Returns the {@code InstanceType} for this action.<br>
+	 * This method identifies the type of instance associated with the handler.
+	 * @return the {@code InstanceType} value.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

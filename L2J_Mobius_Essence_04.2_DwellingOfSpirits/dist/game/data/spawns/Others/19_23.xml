@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="w19_23_001" minZ="-4096" maxZ="-3796">
+				<node x="-16320" y="171060" />
+				<node x="-15988" y="170900" />
+				<node x="-14676" y="172708" />
+				<node x="-15808" y="173740" />
+				<node x="-17144" y="172952" />
+			</territory>
+		</territories>
+		<npc id="20079" count="2" respawnTime="95sec" /> <!-- Ant -->
+	</spawn>
 	<spawn name="19_23">
 		<group>
-			<npc id="20079" x="-16216" y="171448" z="-3827" heading="61998" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20082" x="-16069" y="171418" z="-3827" heading="64062" respawnTime="60sec" /> <!-- Ant Recruit -->
-			<npc id="20079" x="-16029" y="171232" z="-3829" heading="40447" respawnTime="60sec" /> <!-- Ant -->
 			<npc id="20087" x="-16135" y="171274" z="-3827" heading="16709" respawnTime="60sec" /> <!-- Ant Soldier -->
 			<npc id="20086" x="-16158" y="171752" z="-3846" heading="11497" respawnTime="60sec" /> <!-- Ant Guard -->
 			<npc id="20087" x="-22135" y="195572" z="-4097" heading="45200" respawnTime="60sec" /> <!-- Ant Soldier -->

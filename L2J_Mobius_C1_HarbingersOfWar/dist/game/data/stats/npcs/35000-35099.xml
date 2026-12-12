@@ -14,7 +14,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 		</skillList>
@@ -44,7 +44,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 		</skillList>
@@ -74,7 +74,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
 		</skillList>
@@ -107,7 +107,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4027" level="1" /> <!-- Gludio Heal -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -141,7 +141,7 @@
 				<run ground="195" />
 			</speed>
 		</stats>
-		<status undying="false" />
+		<status undying="false" canMove="false" />
 		<skillList>
 			<skill id="4026" level="1" /> <!-- Gludio Flame -->
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
@@ -1244,6 +1244,37 @@
 				<clan>GLUDIO_SIEGE</clan>
 			</clanList>
 		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="24" />
+		</collision>
+	</npc>
+	<npc id="35095" level="70" type="Folk" name="Mass Gatekeeper" title="Gludio">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="92" />
+			<param name="pos_x1" value="-18099" />
+			<param name="pos_y1" value="109297" />
+			<param name="pos_z1" value="-2475" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<acquire sp="10" exp="490" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+			<vitals hp="2444.468189" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
+			<attack physical="688" magical="470" random="7" critical="12" accuracy="-3.75" attackSpeed="257" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="295" magical="216" />
+			<speed>
+				<walk ground="50" />
+				<run ground="120" />
+			</speed>
+		</stats>
+		<status attackable="false" canMove="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai aggroRange="1000" />
 		<collision>
 			<radius normal="8" />
 			<height normal="24" />

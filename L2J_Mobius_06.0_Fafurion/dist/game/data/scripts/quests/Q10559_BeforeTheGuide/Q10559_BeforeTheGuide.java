@@ -33,7 +33,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.serverpackets.ExTutorialShowId;
 
-import quests.not_done.Q10558_HiddenInChaos;
+import quests.Q10558_HiddenInChaos.Q10558_HiddenInChaos;
 
 /**
  * Before the Guide (10559)
@@ -66,7 +66,7 @@ public final class Q10559_BeforeTheGuide extends Quest
 			return null;
 		}
 		
-		if (event.equals("quest_accept"))
+		if (event.equals("quest_accept") && qs.isCreated())
 		{
 			qs.startQuest();
 			htmltext = "monk_chaos_q10559_04.htm";
@@ -142,6 +142,11 @@ public final class Q10559_BeforeTheGuide extends Quest
 				}
 				case 10:
 				{
+					if ((qs == null) || !qs.isCond(1))
+					{
+						break;
+					}
+					
 					qs.exitQuest(false, true);
 					player.sendPacket(new ExTutorialShowId(25));
 					giveItems(player, BALTHUS_KNIGHT_BRACLET, 1);

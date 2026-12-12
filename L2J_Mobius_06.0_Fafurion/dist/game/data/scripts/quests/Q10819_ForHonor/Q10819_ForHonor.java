@@ -88,6 +88,11 @@ public class Q10819_ForHonor extends Quest
 			}
 			case "31688-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

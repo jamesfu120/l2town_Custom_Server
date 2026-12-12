@@ -1,25 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 
 import org.w3c.dom.Document;
@@ -32,21 +36,29 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Loads item enchant data.
- * @author UnAfraid
+ * This class handles the parsing of enchantment data from XML files.<br>
+ * It maps configuration values to {@code EnchantScroll} and {@code EnchantSupportItem} objects.
+ * @author UnAfraid, BazookaRpm
  */
 public class EnchantItemData implements IXmlReader
 {
-	private final Map<Integer, EnchantScroll> _scrolls = new HashMap<>();
+	private final Map<Integer, EnchantScroll> _scrolls = new ConcurrentHashMap<>();
 	
 	/**
-	 * Instantiates a new enchant item data.
+	 * Creates a new instance of {@code EnchantItemData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the data required for enchant scrolls and support items.
 	 */
-	public EnchantItemData()
+	protected EnchantItemData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the enchantment data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of scrolls and support items loaded.
+	 */
 	@Override
 	public synchronized void load()
 	{
@@ -55,12 +67,16 @@ public class EnchantItemData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _scrolls.size() + " enchant scrolls.");
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load enchantment data.<br>
+	 * This method populates the internal maps for scrolls and support items.<br>
+	 * It reads attributes from the XML nodes to create new objects.
+	 * @param document The {@code Document} object containing the XML data.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
-		StatSet set;
-		Node att;
-		NamedNodeMap attrs;
 		for (Node n = document.getFirstChild(); n != null; n = n.getNextSibling())
 		{
 			if ("list".equalsIgnoreCase(n.getNodeName()))
@@ -69,14 +85,7 @@ public class EnchantItemData implements IXmlReader
 				{
 					if ("enchant".equalsIgnoreCase(d.getNodeName()))
 					{
-						attrs = d.getAttributes();
-						set = new StatSet();
-						for (int i = 0; i < attrs.getLength(); i++)
-						{
-							att = attrs.item(i);
-							set.set(att.getNodeName(), att.getNodeValue());
-						}
-						
+						final StatSet set = new StatSet(parseAttributes(d));
 						try
 						{
 							final EnchantScroll item = new EnchantScroll(set);
@@ -84,7 +93,8 @@ public class EnchantItemData implements IXmlReader
 							{
 								if ("item".equalsIgnoreCase(cd.getNodeName()))
 								{
-									item.addItem(parseInteger(cd.getAttributes(), "id"), parseInteger(cd.getAttributes(), "altScrollGroupId", -1));
+									final NamedNodeMap cdAttrs = cd.getAttributes();
+									item.addItem(parseInteger(cdAttrs, "id"), parseInteger(cdAttrs, "altScrollGroupId", -1));
 								}
 							}
 							
@@ -104,15 +114,22 @@ public class EnchantItemData implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Retrieves all loaded enchant scrolls.<br>
+	 * This method returns the collection of {@code EnchantScroll} objects.
+	 * @return a {@code Collection} of {@code EnchantScroll} objects.
+	 */
 	public Collection<EnchantScroll> getScrolls()
 	{
 		return _scrolls.values();
 	}
 	
 	/**
-	 * Gets the enchant scroll.
-	 * @param item the scroll item
-	 * @return enchant template for scroll
+	 * Retrieves the {@code EnchantScroll} associated with a specific item.<br>
+	 * This method looks up the scroll using the unique ID of the provided {@code Item}.<br>
+	 * It returns {@code null} if the item is {@code null} or has no matching scroll.
+	 * @param item The {@code Item} to check for an enchantment scroll.
+	 * @return The corresponding {@code EnchantScroll} object, or {@code null} if not found.
 	 */
 	public EnchantScroll getEnchantScroll(Item item)
 	{
@@ -125,8 +142,9 @@ public class EnchantItemData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of EnchantItemData.
-	 * @return single instance of EnchantItemData
+	 * Retrieves the global instance of {@code EnchantItemData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.
+	 * @return The singleton instance of {@code EnchantItemData}.
 	 */
 	public static EnchantItemData getInstance()
 	{

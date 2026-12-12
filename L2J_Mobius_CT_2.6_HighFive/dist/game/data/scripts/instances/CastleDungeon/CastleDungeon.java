@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package instances.CastleDungeon;
 
@@ -20,50 +24,48 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.managers.FortManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.mechanics.siege.Fort;
 import org.l2jmobius.gameserver.util.ArrayUtil;
+import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Castle Dungeon instance zone.
- * @author Adry_85
- * @since 2.6.0.0
+ * This class defines the {@code CastleDungeon} instance.<br>
+ * It is used for the quest {@code BladeUnderFoot (512)}.<br>
+ * It handles the logic and scripts specific to this dungeon area.
+ * @author Mobius
  */
 public class CastleDungeon extends InstanceScript
 {
-	// Locations
-	private static final Location[] ENTER_LOC =
+	// NPCs
+	private static final Map<Integer, Integer> NPCS = new HashMap<>();
+	static
 	{
-		new Location(12188, -48770, -3008),
-		new Location(12218, -48770, -3008),
-		new Location(12248, -48770, -3008),
-	};
+		NPCS.put(36403, 13); // Gludio
+		NPCS.put(36404, 14); // Dion
+		NPCS.put(36405, 15); // Giran
+		NPCS.put(36406, 16); // Oren
+		NPCS.put(36407, 17); // Aden
+		NPCS.put(36408, 18); // Innadril
+		NPCS.put(36409, 19); // Goddard
+		NPCS.put(36410, 20); // Rune
+		NPCS.put(36411, 21); // Schuttgart
+	}
 	
-	private static final Location RAIDS_LOC = new Location(11793, -49190, -3008, 0);
-	
-	// Misc
-	private static final Map<Integer, Integer> CASTLE_DUNGEON = new HashMap<>();
+	// Fortresses
 	private static final Map<Integer, List<Integer>> FORTRESS = new HashMap<>();
 	static
 	{
-		CASTLE_DUNGEON.put(36403, 13); // Gludio
-		CASTLE_DUNGEON.put(36404, 14); // Dion
-		CASTLE_DUNGEON.put(36405, 15); // Giran
-		CASTLE_DUNGEON.put(36406, 16); // Oren
-		CASTLE_DUNGEON.put(36407, 17); // Aden
-		CASTLE_DUNGEON.put(36408, 18); // Innadril
-		CASTLE_DUNGEON.put(36409, 19); // Goddard
-		CASTLE_DUNGEON.put(36410, 20); // Rune
-		CASTLE_DUNGEON.put(36411, 21); // Schuttgart
 		FORTRESS.put(1, Arrays.asList(101, 102, 112, 113)); // Gludio Castle
 		FORTRESS.put(2, Arrays.asList(103, 112, 114, 115)); // Dion Castle
 		FORTRESS.put(3, Arrays.asList(104, 114, 116, 118, 119)); // Giran Castle
@@ -75,89 +77,102 @@ public class CastleDungeon extends InstanceScript
 		FORTRESS.put(9, Arrays.asList(111, 121)); // Schuttgart Castle
 	}
 	
-	// Raid Bosses
-	protected static final int[] RAIDS1 =
+	// Monsters
+	private static final int[] RAIDS1 =
 	{
-		25546, // Rhianna the Traitor
-		25549, // Tesla the Deceiver
-		25552, // Soul Hunter Chakundel
+		25546,
+		25549,
+		25552
 	};
-	protected static final int[] RAIDS2 =
+	private static final int[] RAIDS2 =
 	{
-		25553, // Durango the Crusher
-		25554, // Brutus the Obstinate
-		25557, // Ranger Karankawa
-		25560, // Sargon the Mad
+		25553,
+		25554,
+		25557,
+		25560
 	};
-	protected static final int[] RAIDS3 =
+	private static final int[] RAIDS3 =
 	{
-		25563, // Beautiful Atrielle
-		25566, // Nagen the Tomboy
-		25569, // Jax the Destroyer
+		25563,
+		25566,
+		25569
 	};
 	
-	private CastleDungeon()
+	// Locations
+	private static final Location SPAWN_LOC = new Location(12230, -49139, -3013);
+	private static final Location[] ENTER_LOC =
 	{
-		addFirstTalkId(CASTLE_DUNGEON.keySet());
-		addStartNpc(CASTLE_DUNGEON.keySet());
-		addTalkId(CASTLE_DUNGEON.keySet());
+		new Location(12188, -48770, -3008),
+		new Location(12218, -48770, -3008),
+		new Location(12248, -48770, -3008),
+	};
+	
+	/**
+	 * Initializes the {@code CastleDungeon} instance script.<br>
+	 * This constructor registers all required NPCs and monster IDs.
+	 */
+	public CastleDungeon()
+	{
+		super(NPCS.values().stream().mapToInt(Integer::valueOf).toArray());
+		
+		// NPCs
+		final Set<Integer> npcKeys = NPCS.keySet();
+		addStartNpc(npcKeys);
+		addTalkId(npcKeys);
+		
+		// Monsters
 		addKillId(RAIDS1);
 		addKillId(RAIDS2);
 		addKillId(RAIDS3);
 	}
 	
 	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
+	public void onTimerEvent(String event, StatSet params, Npc npc, Player player)
 	{
-		if (firstEntrance)
+		if (event.startsWith("SPAWN_RAID_"))
 		{
-			final Party party = player.getParty();
-			if (party == null)
+			final Instance instance = params.getObject("instance", Instance.class);
+			
+			// Skip when the instance was destroyed while the spawn was pending.
+			if (InstanceManager.getInstance().getInstance(instance.getId()) != instance)
 			{
-				teleportPlayer(player, getRandomEntry(ENTER_LOC), world.getInstanceId());
-				world.addAllowed(player);
+				return;
 			}
-			else
+			
+			// Get template id of raid.
+			final int npcId;
+			switch (instance.getStatus())
 			{
-				for (Player partyMember : party.getMembers())
+				case 0:
 				{
-					teleportPlayer(partyMember, getRandomEntry(ENTER_LOC), world.getInstanceId());
-					world.addAllowed(partyMember);
+					npcId = getRandomEntry(RAIDS1);
+					break;
+				}
+				case 1:
+				{
+					npcId = getRandomEntry(RAIDS2);
+					break;
+				}
+				default:
+				{
+					npcId = getRandomEntry(RAIDS3);
+					break;
 				}
 			}
 			
-			spawnRaid(world);
-		}
-		else
-		{
-			teleportPlayer(player, getRandomEntry(ENTER_LOC), world.getInstanceId());
+			// Spawn raid.
+			addSpawn(npcId, SPAWN_LOC, false, 0, false, instance.getId());
 		}
 	}
 	
-	@Override
-	public String onFirstTalk(Npc npc, Player player)
-	{
-		return "36403.html";
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final InstanceWorld world = InstanceManager.getInstance().getWorld(npc);
-		if (world != null)
-		{
-			if (ArrayUtil.contains(RAIDS3, npc.getId()))
-			{
-				finishInstance(world);
-			}
-			else
-			{
-				world.incStatus();
-				spawnRaid(world);
-			}
-		}
-	}
-	
+	/**
+	 * Handles the logic when a {@code Player} talks to an {@code Npc}.<br>
+	 * It validates the party, castle ownership, fortress state and re-enter restrictions.<br>
+	 * If every requirement is met, it triggers the entry into the specific instance.
+	 * @param npc The {@code Npc} that was interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return The name of the HTML file to show when a requirement fails, otherwise {@code null}.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
@@ -173,10 +188,11 @@ public class CastleDungeon extends InstanceScript
 			return "36403-04.html";
 		}
 		
-		if ((npc.isMyLord(player) || ((player.getClan() != null) && (npc.getCastle().getResidenceId() == player.getClan().getCastleId()) && (player.getClan().getCastleId() > 0))))
+		final int residenceId = castle.getResidenceId();
+		if (npc.isMyLord(player) || ((player.getClan() != null) && (residenceId == player.getClan().getCastleId()) && (player.getClan().getCastleId() > 0)))
 		{
-			final int numFort = ((castle.getResidenceId() == 1) || (castle.getResidenceId() == 5)) ? 2 : 1;
-			final List<Integer> fort = FORTRESS.get(castle.getResidenceId());
+			final int numFort = ((residenceId == 1) || (residenceId == 5)) ? 2 : 1;
+			final List<Integer> fort = FORTRESS.get(residenceId);
 			for (int i = 0; i < numFort; i++)
 			{
 				final Fort fortress = FortManager.getInstance().getFortById(fort.get(i));
@@ -187,42 +203,94 @@ public class CastleDungeon extends InstanceScript
 			}
 		}
 		
-		for (Player partyMember : party.getMembers())
+		final Integer template = NPCS.get(npc.getId());
+		if (template != null)
 		{
-			if ((partyMember.getClan() == null) || (partyMember.getClan().getCastleId() != castle.getResidenceId()))
+			for (Player partyMember : party.getMembers())
 			{
-				return "36403-02.html";
+				if ((partyMember.getClan() == null) || (partyMember.getClan().getCastleId() != residenceId))
+				{
+					return "36403-02.html";
+				}
+				
+				if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember, template))
+				{
+					return "36403-03.html";
+				}
 			}
 			
-			if (System.currentTimeMillis() < InstanceManager.getInstance().getInstanceTime(partyMember.getObjectId(), CASTLE_DUNGEON.get(npc.getId())))
+			enterInstance(player, npc, template);
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is killed.<br>
+	 * This method checks if the defeated monster belongs to a specific raid group.<br>
+	 * If it does, it finishes the instance, otherwise it increments the status and spawns a new raid.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param player The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the monster was a summoned entity.
+	 */
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Instance world = npc.getInstanceWorld();
+		if (world != null)
+		{
+			if (ArrayUtil.contains(RAIDS3, npc.getId()))
 			{
-				return "36403-03.html";
+				world.finishInstance();
+			}
+			else
+			{
+				world.incStatus();
+				spawnRaid(world);
 			}
 		}
-		
-		enterInstance(player, CASTLE_DUNGEON.get(npc.getId()));
-		return super.onTalk(npc, player);
 	}
 	
-	protected void spawnRaid(InstanceWorld world)
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to a random starting location.<br>
+	 * On instance creation it also schedules the spawning of the first raid.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
-		int spawnId;
-		if (world.getStatus() == 0)
-		{
-			spawnId = getRandomEntry(RAIDS1);
-		}
-		else if (world.getStatus() == 1)
-		{
-			spawnId = getRandomEntry(RAIDS2);
-		}
-		else
-		{
-			spawnId = getRandomEntry(RAIDS3);
-		}
+		player.teleToLocation(getRandomEntry(ENTER_LOC), instance);
 		
-		addSpawn(spawnId, RAIDS_LOC, false, 0, false, world.getInstanceId());
+		// Schedule spawn of first raid once per created instance.
+		if (firstEnter && !instance.getParameters().getBoolean("firstRaidScheduled", false))
+		{
+			instance.setParameter("firstRaidScheduled", true);
+			spawnRaid(instance);
+		}
 	}
 	
+	/**
+	 * Schedules the spawning of a raid boss.<br>
+	 * The task runs after a delay of 120000 milliseconds.<br>
+	 * It selects an NPC ID based on the current status of the {@code Instance}.
+	 * @param instance The {@code Instance} where the raid will be spawned.
+	 */
+	private void spawnRaid(Instance instance)
+	{
+		// Two minutes until the raid appears.
+		final StatSet params = new StatSet();
+		params.set("instance", instance);
+		startScriptTimer("SPAWN_RAID_" + instance.getId(), params, 2 * 60 * 1000, null, instance.getFirstPlayer());
+	}
+	
+	/**
+	 * This is the entry point for the {@code CastleDungeon} class.<br>
+	 * It initializes a new instance of the dungeon script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleDungeon();

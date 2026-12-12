@@ -573,6 +573,7 @@
 		<!-- Causes target to bleed severely, momentarily reducing HP. -->
 		<icon>icon.skill0096</icon>
 		<operateType>A1</operateType>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="48066" toLevel="1" name="Fortress Battle - Sword Storm">
 		<icon>icon.skill0000</icon>
@@ -657,6 +658,7 @@
 	<skill id="48079" toLevel="1" name="Triple Slash">
 		<icon>icon.skill0001</icon>
 		<operateType>A1</operateType>
+		<trait>BOSS</trait>
 	</skill>
 	<skill id="48080" toLevel="1" name="Karim's Range Attack">
 		<icon>icon.skill0036</icon>
@@ -716,7 +718,6 @@
 		<magicLevel>90</magicLevel>
 		<mpConsume>57</mpConsume>
 		<reuseDelay>20000</reuseDelay>
-		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockControl" />
 			<effect name="Fear" />

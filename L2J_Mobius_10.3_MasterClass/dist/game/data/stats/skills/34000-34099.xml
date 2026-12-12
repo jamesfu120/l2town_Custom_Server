@@ -808,11 +808,13 @@
 			<value level="3">icon.skill10262</value>
 		</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34039" toLevel="1" name="Queen Krosha: Electric Beam">
 		<!-- Attacks with a powerful ray depleting the target of 90% HP, Received Healing -99%. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown) -->
 		<icon>icon.skill_crofin_stun</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34040" toLevel="1" name="Queen Krosha's Limit Barrier">
 		<!-- Creates a water barrier. If the barrier is not removed in 30 sec., the Queen Krosha will fully recover HP. -->
@@ -845,6 +847,7 @@
 		<!-- Inflicts a powerful attack on the target and decreases Speed. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34047" toLevel="1" name="Krofin's Great Wave">
 		<!-- Attacks the enemies at the front. For 5 sec., P. Atk./ M. Atk./ P. Def./ M. Def. -5%. The more targets get hit, the more powerful the attack. -->
@@ -859,6 +862,7 @@
 		<!-- Attacks with energy of water and blows the target up. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34050" toLevel="1" name="Krofin's Water Crush">
 		<!-- Being flung away from shock. Attached characters are fine, but long-range characters are affected by this skill. -->
@@ -1393,13 +1397,16 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="34077" toLevel="1" name="Unholy Sonic Flash">
 		<!-- Stuns the target for 10 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
 		<abnormalTime>10</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<castRange>1100</castRange>
 		<coolTime>500</coolTime>
@@ -1407,6 +1414,7 @@
 		<hitTime>1000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34078" toLevel="1" name="Silence of Darkness">
 		<!-- Blocks skills for 10 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1422,6 +1430,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="34079" toLevel="1" name="Holy Power Shot">
 		<!-- Ranged Throw-type Monsters' Powerful Single Target Physical Attack Skill -->
@@ -1583,13 +1592,16 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>INFECTION</trait>
 	</skill>
 	<skill id="34090" toLevel="1" name="Holy Sonic Flash">
 		<!-- Stuns the target for 10 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
 		<abnormalTime>10</abnormalTime>
+		<abnormalType>STUN</abnormalType>
+		<abnormalVisualEffect>STUN</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<castRange>1100</castRange>
 		<coolTime>500</coolTime>
@@ -1597,6 +1609,7 @@
 		<hitTime>1000</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="34091" toLevel="1" name="Silence of Lightning">
 		<!-- Blocks skills for 10 sec. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
@@ -1612,6 +1625,7 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="34092" toLevel="1" name="Heaven Seal">
 		<!-- Time and space are separated and don't affect Bathin. Bathin cannot move and cannot be attacked. -->
@@ -1723,11 +1737,13 @@
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
 		<abnormalTime>15</abnormalTime>
+		<abnormalVisualEffect>KNOCKDOWN</abnormalVisualEffect>
 		<affectScope>SINGLE</affectScope>
 		<castRange>-1</castRange>
 		<coolTime>500</coolTime>
 		<effectPoint>-100</effectPoint>
 		<hitTime>5000</hitTime>
+		<ignoreDebuffResist>true</ignoreDebuffResist>
 		<isDebuff>true</isDebuff>
 		<isMagic>6</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>

@@ -30,8 +30,9 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * This class handles following admin commands: - gmchat text = sends text to all online GM's - gmchat_menu text = same as gmchat, displays the admin panel after chat
- * @version $Revision: 1.2.4.3 $ $Date: 2005/04/11 10:06:06 $
+ * This class handles administrative chat commands for Game Masters.<br>
+ * It processes the {@code gmchat} command to send messages to all online GMs.<br>
+ * It also processes the {@code gmchat_menu} command to send a message and open the admin panel.
  */
 public class AdminGmChat implements IAdminCommandHandler
 {
@@ -42,6 +43,14 @@ public class AdminGmChat implements IAdminCommandHandler
 		"admin_gmchat_menu"
 	};
 	
+	/**
+	 * Processes admin commands sent by a {@code Player}.<br>
+	 * This method checks the {@code command} string to trigger specific actions.<br>
+	 * It handles chat, snoop, and menu commands.
+	 * @param command The text of the command entered by the player.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -63,8 +72,12 @@ public class AdminGmChat implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param command
-	 * @param activeChar
+	 * This method handles the logic for the {@code admin_snoop} command.<br>
+	 * It links an administrator to a target player for monitoring purposes.<br>
+	 * If no target is specified, it uses the current target of the {@code activeChar}.<br>
+	 * The method sends system messages if the target is missing or invalid.
+	 * @param command The command string being executed.
+	 * @param activeChar The player who is executing the command.
 	 */
 	private void snoop(String command, Player activeChar)
 	{
@@ -96,6 +109,11 @@ public class AdminGmChat implements IAdminCommandHandler
 		activeChar.addSnooped(player);
 	}
 	
+	/**
+	 * Retrieves the list of available admin chat commands.<br>
+	 * This method returns all valid strings for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
@@ -103,8 +121,11 @@ public class AdminGmChat implements IAdminCommandHandler
 	}
 	
 	/**
-	 * @param command
-	 * @param activeChar
+	 * Processes the {@code admin_gmchat} and {@code admin_gmchat_menu} commands.<br>
+	 * It extracts the message text from the {@code command} string.<br>
+	 * The message is then broadcast to all online GMs using {@code AdminData}.
+	 * @param command The full command string sent by the player.
+	 * @param activeChar The {@code Player} object who executed the command.
 	 */
 	private void handleGmChat(String command, Player activeChar)
 	{

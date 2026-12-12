@@ -106,6 +106,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94304" name="Life Stone - Circlet" additionalName="Sealed" type="EtcItem">
 		<!-- Required for augmenting Circlet of Hero. Adena required. -->
@@ -117,6 +118,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94305" name="Scroll: Enchant Stats" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. All stats +1. Duration: 20 min. Cooldown: 1 min. <font color=ff6666>(The effect changes when Berserker's Scroll is used while the buff is active.)</font> -->
@@ -164,6 +166,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94308" name="Jewel Essence Lv. 4 - Opal (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Opal Lv. 3 to get Opal Lv. 4. There is a 100% chance of success. -->
@@ -173,6 +176,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94309" name="Jewel Essence Lv. 4 - Coral (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Coral Lv. 3 to get Coral Lv. 4. There is a 100% chance of success. -->
@@ -182,6 +186,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94310" name="Jewel Essence Lv. 4 - Onyx (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Onyx Lv. 3 to get Onyx Lv. 4. There is a 100% chance of success. -->
@@ -191,6 +196,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94311" name="Jewel Essence Lv. 4 - Spinel (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Spinel Lv. 3 to get Spinel Lv. 4. There is a 100% chance of success. -->
@@ -200,6 +206,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94312" name="Jewel Essence Lv. 4 - Zircon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Zircon Lv. 3 to get Zircon Lv. 4. There is a 100% chance of success. -->
@@ -209,6 +216,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94313" name="Jewel Essence Lv. 4 - Moonstone (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Compound it with Moonstone Lv. 3 to get Moonstone Lv. 4. There is a 100% chance of success. -->
@@ -218,6 +226,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94314" name="Elixir" additionalName="Sealed" type="EtcItem">
 		<!-- A vial with mysterious fluid. <Effect>. Stats +1. <Required level>. 76+. <Usage limit>. Lv. 85 or below: 5 times. Lv. 86: 7 times. Lv. 87: 9 times. Lv. 88: 11 times. Lv. 89: 13 times. Lv. 90: 15 times. Lv. 91: 17 times. Lv. 92: 19 times. Lv. 93: 21 times. Lv. 94: 23 times. Lv. 95: 25 times -->
@@ -248,6 +257,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94299" min="1" max="1" chance="100" /> <!-- Sigil of Inevitability -->
 		</capsuled_items>
@@ -263,6 +273,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94300" min="1" max="1" chance="100" /> <!-- Sigil of Inevitability - Sealed -->
 		</capsuled_items>
@@ -278,6 +289,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94301" min="1" max="1" chance="100" /> <!-- Shield of Vengeance -->
 		</capsuled_items>
@@ -293,6 +305,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94302" min="1" max="1" chance="100" /> <!-- Shield of Vengeance - Sealed -->
 		</capsuled_items>
@@ -303,6 +316,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94320" name="Spellbook: Intoxicating Dance" type="EtcItem">
 		<!-- A spellbook for learning the Dance of Blood skill. <Classes>. Bladedancer. <Skill effect>. 1) Inflicts a debuff increasing received damage and decreasing Speed (stacks up to 5 times) after an attack. 2) Increases P. Atk and P. Skill Critical Damage after an attack. -->
@@ -310,6 +324,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94321" name="Spellbook: Wild Beat" type="EtcItem">
 		<!-- A spellbook for learning the Wild Beat skill. <Class>. Sword Muse. <Skill effect>. Forces the enemy to move towards you. -->
@@ -317,6 +332,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94322" name="Spellbook: Crazy Waltz" type="EtcItem">
 		<!-- A spellbook for learning the Crazy Waltz skill. <Class>. Spectral Dancer. <Skill effect>. A mesmerizing dance stupefies enemies making them dance on the spot. -->
@@ -324,6 +340,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94323" name="Spellbook: Frantic Pace" type="EtcItem">
 		<!-- A spellbook for learning the Frantic Pace skill. <Classes>. Sword Muse. Spectral Dancer. <Skill effect>. Sharpens character's senses and allows to make a powerful blow. Deals additional damage to enemy affected by Hold. -->
@@ -331,6 +348,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94324" name="Spellbook: Song of Earth" type="EtcItem">
 		<!-- A spellbook for learning the Song of Earth Lv. 2 skill. <Class>. Swordsinger. <Skill effect>. For the caster:. P. Def. +500. M. Def. +500. For nearby allies:. P. Def. +200. M. Def. +200. -->
@@ -338,6 +356,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94325" name="Spellbook: Song of Hunter" type="EtcItem">
 		<!-- A spellbook for learning the Song of Hunter Lv. 2 skill. <Class>. Swordsinger. <Skill effect>. For the caster:. All Critical Rate +150. For nearby allies:. All Critical Rate +60. -->
@@ -345,6 +364,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94326" name="Spellbook: Dance of Warrior" type="EtcItem">
 		<!-- A spellbook for learning the Dance of Warrior Lv. 2 skill. <Class>. Bladedancer. <Skill effect>. For the caster:. P. Atk. +600. M. Atk. +600. For nearby allies:. P. Atk. +250. M. Atk. +250. -->
@@ -352,6 +372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94327" name="Spellbook: Dance of Fire" type="EtcItem">
 		<!-- A spellbook for learning the Dance of Fire Lv. 2 skill. <Class>. Bladedancer. <Skill effect>. For the caster:. P. Critical Damage +40%. P. Skill Critical Damage +10%. M. Skill Critical Damage +10%. For nearby allies:. P. Skill Critical Damage +4%. M. Skill Critical Damage +4%. -->
@@ -359,6 +380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94328" name="Elixir Powder" additionalName="Sealed" type="EtcItem">
 		<!-- Powder imbued with the power of immortality. Required for making Elixir. -->
@@ -370,6 +392,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94329" name="Package: Giran Seal (500 pcs.)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -382,6 +405,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92314" min="500" max="500" chance="100" /> <!-- Giran Seal -->
 		</capsuled_items>
@@ -399,6 +423,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91690" min="50" max="50" chance="50" /> <!-- Special HP Recovery Potion - Sealed -->
 			<item id="94269" min="5" max="5" chance="15" /> <!-- Scroll: Boost Attack - Sealed -->
@@ -424,6 +449,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="30" max="30" chance="100" /> <!-- Sayha's Blessing - Sealed -->
 		</capsuled_items>
@@ -439,6 +465,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91690" min="100" max="100" chance="100" /> <!-- Special HP Recovery Potion - Sealed -->
 		</capsuled_items>
@@ -454,6 +481,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2133" min="20" max="20" chance="100" /> <!-- A-grade Gemstone -->
 		</capsuled_items>
@@ -469,6 +497,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94210" min="2" max="2" chance="100" /> <!-- Augmenting Stone: Weapon - Sealed -->
 		</capsuled_items>
@@ -484,6 +513,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94212" min="2" max="2" chance="100" /> <!-- Augmenting Stone: Armor - Sealed -->
 		</capsuled_items>
@@ -499,6 +529,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94304" min="2" max="2" chance="100" /> <!-- Augmenting Stone: Circlet - Sealed -->
 		</capsuled_items>
@@ -514,6 +545,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92314" min="200" max="200" chance="100" /> <!-- Giran Seal -->
 		</capsuled_items>
@@ -529,6 +561,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94271" min="15" max="15" chance="100" /> <!-- Scroll: Boost Defense - Sealed -->
 		</capsuled_items>
@@ -544,6 +577,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93080" min="5" max="5" chance="100" /> <!-- Charging Stone of Regular Craft - 1 Charge - Sealed -->
 		</capsuled_items>
@@ -558,6 +592,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94341" name="Special Buff Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Lasts for 24 h. All stats +1. The buff is leveling up every hour, and various items are granted. <Rewards>. Lv. 1-8: Sayha's Cookie (2 pcs.). Lv. 9-15: Sayha's Storm Lv. 3 (2 pcs.). Lv. 16-20: Soulshot Ticket (10 pcs.). Lv. 21-23: Spirit Ore (100 pcs.). Lv. 24: Charging Stone of Regular Craft (2 pcs.). Note!. If the character is dead, no items are given, and the buff's level does not increase. -->
@@ -582,6 +617,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" chance="0.001" /> <!-- Queen Ant's Ring -->
 			<item id="6661" min="1" max="1" chance="0.001" /> <!-- Orfen's Earring -->
@@ -636,6 +672,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94344" name="Ancient Adena Pack (10,000 pcs.) (Time-limited)" type="EtcItem">
 		<!-- Double-click to obtain the following. -->
@@ -647,6 +684,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94343" min="10000" max="10000" chance="100" /> <!-- Ancient Adena (Time-limited) -->
 		</capsuled_items>
@@ -662,6 +700,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -677,6 +716,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -692,6 +732,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -707,6 +748,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91862" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Dragon Belt - Sealed -->
 		</capsuled_items>
@@ -722,6 +764,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Talisman of Eva - Sealed -->
 		</capsuled_items>
@@ -737,6 +780,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Talisman of Eva - Sealed -->
 		</capsuled_items>
@@ -752,6 +796,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="6" maxEnchant="6" chance="100" /> <!-- Talisman of Eva - Sealed -->
 		</capsuled_items>
@@ -767,6 +812,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="92018" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Talisman of Eva - Sealed -->
 		</capsuled_items>
@@ -782,6 +828,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" chance="100" minEnchant="4" maxEnchant="4" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -797,6 +844,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" chance="100" minEnchant="5" maxEnchant="5" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -812,6 +860,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" chance="100" minEnchant="6" maxEnchant="6" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -827,6 +876,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91061" min="1" max="1" chance="100" minEnchant="7" maxEnchant="7" /> <!-- Talisman of Authority - Sealed -->
 		</capsuled_items>
@@ -842,6 +892,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94263" min="1" max="1" chance="100" /> <!-- Stun Gauntlets -->
 		</capsuled_items>
@@ -857,6 +908,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94264" min="1" max="1" chance="100" /> <!-- Stun Gauntlets - Sealed -->
 		</capsuled_items>
@@ -903,6 +955,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94362" name="Master's Book: Magic Barrier" type="EtcItem">
 		<!-- A spellbook for learning Magic Barrier Lv. 3. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases M. Def. -->
@@ -910,6 +963,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94363" name="Master's Book: Focus" type="EtcItem">
 		<!-- A spellbook for learning the Focus Lv. 4 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases P. Critical Rate. -->
@@ -917,6 +971,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94364" name="Master's Book: Death Whisper" type="EtcItem">
 		<!-- A spellbook for learning the Death Whisper Lv. 4 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases P. Critical Damage. -->
@@ -924,6 +979,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94365" name="Master's Book: Wind Walk" type="EtcItem">
 		<!-- A spellbook for learning the Wind Walk Lv. 3 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases Speed. -->
@@ -931,6 +987,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94366" name="Master's Book: Berserker Spirit" type="EtcItem">
 		<!-- A spellbook for learning the Berserker Spirit Lv. 3 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases P./ M. Atk., Atk. Spd., Casting Spd. and Speed. Decreases Max HP/ MP. -->
@@ -938,6 +995,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94367" name="Master's Book: Clarity" type="EtcItem">
 		<!-- A spellbook for learning the Clarity Lv. 4 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases Skill MP consumption. -->
@@ -945,6 +1003,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94368" name="Master's Book: Wild Magic" type="EtcItem">
 		<!-- A spellbook for learning the Wild Magic Lv. 3 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases M. Skill Critical Rate. -->
@@ -952,6 +1011,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94369" name="Master's Book: Haste" type="EtcItem">
 		<!-- A spellbook for learning the Haste Lv. 3 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases Atk. Spd. -->
@@ -959,6 +1019,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94370" name="Master's Book: Acumen" type="EtcItem">
 		<!-- A spellbook for learning the Acumen Lv. 4 skill. <Classes>. All classes after the 3rd class change. <Skill effect>. Increases Casting Spd. -->
@@ -966,6 +1027,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94371" name="Elixir Powder Box" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -976,6 +1038,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="94328" min="30" max="30" chance="100" /> <!-- Elixir Powder - Sealed -->
 		</capsuled_items>
@@ -1017,6 +1080,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="93268" min="1" max="1" chance="14.28571" /> <!-- Improved Scroll: Enchant A-grade Weapon - Sealed -->
 			<item id="93269" min="1" max="1" chance="14.28571" /> <!-- Improved Scroll: Enchant A-grade Armor - Sealed -->
@@ -1035,6 +1099,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94376" name="Daily Kit: Seals (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain the following. -->
@@ -1047,6 +1112,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="50" max="50" chance="100" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="92314" min="50" max="50" chance="100" /> <!-- Giran Seal -->
@@ -1063,6 +1129,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91927" min="10" max="10" chance="100" /> <!-- Soulshot - Sealed -->
 			<item id="3031" min="200" max="200" chance="100" /> <!-- Spirit Ore - Sealed -->
@@ -1076,6 +1143,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94379" name="Supply Pack" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -1088,6 +1156,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91641" min="20" max="20" chance="100" /> <!-- Sayha's Blessing - Sealed -->
 			<item id="3031" min="500" max="500" chance="100" /> <!-- Spirit Ore - Sealed -->
@@ -1146,7 +1215,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="handler" val="ItemSkills" />
 		<skills>
-			<skill id="39123" level="1" /> <!-- Maliss' HP Recovery Potion -->
+			<skill id="40231" level="1" /> <!-- Maliss' HP Recovery Potion (Event) -->
 		</skills>
 	</item>
 	<item id="94383" name="Scroll: Enchant Rare Accessories" type="EtcItem">
@@ -1232,6 +1301,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1247,6 +1317,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1262,6 +1333,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1277,6 +1349,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1292,6 +1365,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6660" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Queen Ant's Ring -->
 		</capsuled_items>
@@ -1307,6 +1381,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1322,6 +1397,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1337,6 +1413,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1352,6 +1429,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="4" maxEnchant="4" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1367,6 +1445,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6661" min="1" max="1" minEnchant="5" maxEnchant="5" chance="100" /> <!-- Orfen's Earring -->
 		</capsuled_items>
@@ -1382,6 +1461,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" minEnchant="1" maxEnchant="1" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>
@@ -1397,6 +1477,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" minEnchant="2" maxEnchant="2" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>
@@ -1412,6 +1493,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6662" min="1" max="1" minEnchant="3" maxEnchant="3" chance="100" /> <!-- Ring of Core -->
 		</capsuled_items>

@@ -27,17 +27,33 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
 /**
+ * Checks if a {@code Player} is currently riding a Strider mount.<br>
+ * This condition returns {@code true} if the player's current mount matches the required type.
  * @author Mobius
  */
 public class ConditionPlayerIsRidingStrider extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Checks if a player is currently riding a Strider.<br>
+	 * This condition can be toggled on or off.
+	 * @param value The boolean state to set for this condition.
+	 */
 	public ConditionPlayerIsRidingStrider(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if the {@code effector} is currently riding a Strider.<br>
+	 * This method verifies the mount type of the player.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the action.
+	 * @param skill The skill being used.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the condition is met, {@code false} otherwise.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{

@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a specific member of a pledge.<br>
+ * It contains the necessary data for the client to display or interact with that member.
  * @author Mobius
  */
 public class PledgeReceiveMemberInfo extends ServerPacket
 {
 	private final ClanMember _member;
 	
+	/**
+	 * This constructor initializes a new {@code PledgeReceiveMemberInfo} packet.<br>
+	 * It stores the information of a specific clan member.
+	 * @param member The {@code ClanMember} object to be included in the packet.
+	 */
 	public PledgeReceiveMemberInfo(ClanMember member)
 	{
 		_member = member;
@@ -41,15 +48,16 @@ public class PledgeReceiveMemberInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.PLEDGE_RECEIVE_MEMBER_INFO.writeId(this, buffer);
-		buffer.writeInt(_member.getPledgeType());
+		final int pledgeType = _member.getPledgeType();
+		buffer.writeInt(pledgeType);
 		buffer.writeString(_member.getName());
 		buffer.writeString(_member.getTitle()); // title
 		buffer.writeInt(_member.getPowerGrade()); // power
 		
 		// clan or subpledge name
-		if (_member.getPledgeType() != 0)
+		if (pledgeType != 0)
 		{
-			buffer.writeString((_member.getClan().getSubPledge(_member.getPledgeType())).getName());
+			buffer.writeString((_member.getClan().getSubPledge(pledgeType)).getName());
 		}
 		else
 		{

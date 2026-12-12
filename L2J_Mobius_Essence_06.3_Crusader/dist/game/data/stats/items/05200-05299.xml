@@ -85,6 +85,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5206" name="Mercenary Posting Ticket (Spear/Stationary)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Spear/Stationary. -->
@@ -96,6 +97,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5207" name="Mercenary Posting Ticket (Bow/Stationary)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Bow/Stationary. -->
@@ -107,6 +109,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5208" name="Mercenary Posting Ticket (Cleric/Stationary)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Cleric/Stationary. -->
@@ -118,6 +121,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5209" name="Mercenary Posting Ticket (Wizard/Stationary)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Wizard/Stationary -->
@@ -129,6 +133,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5210" name="Mercenary Posting Ticket (Sword/ Mobile)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Sword/Mobile. -->
@@ -140,6 +145,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5211" name="Mercenary Posting Ticket (Spear/ Mobile)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Spear/Mobile. -->
@@ -151,6 +157,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5212" name="Mercenary Posting Ticket (Bow/ Mobile)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Bow/Mobile. -->
@@ -162,6 +169,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5213" name="Mercenary Posting Ticket (Cleric/ Mobile)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Cleric/Mobile. -->
@@ -173,6 +181,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5214" name="Mercenary Posting Ticket (Wizard/Mobile)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Wizard/Mobile -->
@@ -184,6 +193,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5215" name="Mercenary Posting Ticket (Teleporter1)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Teleporter/Inner Castle, Guard -->
@@ -195,6 +205,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5218" name="Mercenary Posting Ticket (Teleporter2)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Teleporter/Outer Castle, Guardian -->
@@ -206,6 +217,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5219" name="Mercenary Posting Ticket (Teleporter3)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. Innadril/Teleporter/Inner Castle, Outer Castle -->
@@ -217,6 +229,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="handler" val="MercTicket" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5220" name="Metal Hardener" type="EtcItem">
 		<!-- The item is not available. Material used by Dwarves for crafting items. No longer used. -->
@@ -228,6 +241,7 @@
 		<set name="price" val="5000" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5230" name="Recipe: Mithril Arrow" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Mithril Arrows. Outdated and no longer used. -->
@@ -242,6 +256,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5231" name="Recipe: Metal Hardener" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Metal Hardener. Outdated and no longer used. -->
@@ -256,6 +271,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5232" name="White Cloth" type="EtcItem">
 		<!-- A large piece of white cloth given by Magister Hanellin. Kill Guardian Angels and Sealed Angels and soak the cloth with their blood. -->
@@ -268,6 +284,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5233" name="Keshanberk*Keshanberk" type="Weapon">
 		<!-- When enchanting dual swords, two-handed swords/ blunts and fists, the P. Atk. bonus is higher than that of one-handed weapons. <font color=ff6666><Unavailable to Sylphs/ Vanguard Riders.></font> -->
@@ -846,6 +863,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5269" name="Recipe: Greater Compressed Package: C-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: C-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -860,6 +878,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5270" name="Recipe: Greater Compressed Package: B-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: B-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -874,6 +893,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5271" name="Recipe: Greater Compressed Package: A-grade Soulshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: A-grade Soulshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -888,6 +908,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5273" name="Recipe: Greater Compressed Package: D-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: D-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -902,6 +923,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5274" name="Recipe: Greater Compressed Package: C-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: C-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -916,6 +938,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5275" name="Recipe: Greater Compressed Package: B-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: B-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -930,6 +953,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5276" name="Recipe: Greater Compressed Package: A-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: A-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -944,6 +968,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5278" name="Recipe: Greater Compressed Package: Blessed D-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: Blessed D-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -958,6 +983,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5279" name="Recipe: Greater Compressed Package: Blessed C-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: Blessed C-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -972,6 +998,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5280" name="Recipe: Greater Compressed Package: Blessed B-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: Blessed B-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -986,6 +1013,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5281" name="Recipe: Greater Compressed Package: Blessed A-grade Spiritshots (100%)" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. A recipe for Greater Compressed Package: Blessed A-grade Spiritshots. Not used. Take it to the Cat Guild's Trader to get some adena. -->
@@ -1000,6 +1028,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="RECIPE" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="5283" name="Rice Cake" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. A rice cake that restores HP and MP. -->

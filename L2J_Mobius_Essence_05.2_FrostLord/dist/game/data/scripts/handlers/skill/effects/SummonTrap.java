@@ -19,6 +19,7 @@ package handlers.skill.effects;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ObserverMode;
 import org.l2jmobius.gameserver.entity.actor.instance.Trap;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -27,7 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Trap effect implementation.
+ * This class handles the logic for the {@code SummonTrap} skill effect.<br>
+ * It manages the creation and behavior of a {@code Trap} entity in the game world.
  * @author Zoey76
  */
 public class SummonTrap extends AbstractEffect
@@ -35,18 +37,38 @@ public class SummonTrap extends AbstractEffect
 	private final int _despawnTime;
 	private final int _npcId;
 	
+	/**
+	 * Creates a new {@code SummonTrap} effect.<br>
+	 * This constructor initializes the trap using values from a {@code StatSet}.<br>
+	 * It sets the despawn time and the NPC ID for the trap.
+	 * @param params The {@code StatSet} containing configuration data.
+	 */
 	public SummonTrap(StatSet params)
 	{
 		_despawnTime = params.getInt("despawnTime", 0);
 		_npcId = params.getInt("npcId", 0);
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a summon trap.<br>
+	 * This method handles spawning the trap for a valid player.<br>
+	 * It ensures that any previous trap is removed before creating a new one.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 * @param item The {@code Item} associated with the skill.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -62,20 +84,22 @@ public class SummonTrap extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode())
+		final ObserverMode observerMode = player.getObserverMode();
+		if (observerMode.isActive())
 		{
 			return;
 		}
 		
-		if (player.inObserverMode() || player.isMounted())
+		if (observerMode.isActive() || player.isMounted())
 		{
 			return;
 		}
 		
 		// Unsummon previous trap
-		if (player.getTrap() != null)
+		final Trap currentTrap = player.getTrap();
+		if (currentTrap != null)
 		{
-			player.getTrap().unSummon();
+			currentTrap.unSummon();
 		}
 		
 		final NpcTemplate npcTemplate = NpcData.getInstance().getTemplate(_npcId);

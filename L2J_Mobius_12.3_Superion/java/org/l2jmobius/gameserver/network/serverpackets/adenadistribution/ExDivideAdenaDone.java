@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to notify that the {@code ExDivideAdena} process has finished.<br>
+ * It informs the user that their adena distribution is complete.
  * @author Sdw
  */
 public class ExDivideAdenaDone extends ServerPacket
@@ -33,6 +35,16 @@ public class ExDivideAdenaDone extends ServerPacket
 	private final int _memberCount;
 	private final String _distributorName;
 	
+	/**
+	 * This constructor initializes the {@code ExDivideAdenaDone} packet.<br>
+	 * It stores details about a completed adena distribution event.
+	 * @param isPartyLeader Indicates if the player is the party leader.
+	 * @param isCCLeader Indicates if the player is the Clan Castle leader.
+	 * @param adenaCount The total amount of adena available for distribution.
+	 * @param distributedAdenaCount The total amount of adena that was successfully distributed.
+	 * @param memberCount The number of members who received adena.
+	 * @param distributorName The name of the player who distributed the adena.
+	 */
 	public ExDivideAdenaDone(boolean isPartyLeader, boolean isCCLeader, long adenaCount, long distributedAdenaCount, int memberCount, String distributorName)
 	{
 		_isPartyLeader = isPartyLeader;

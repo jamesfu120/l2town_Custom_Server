@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This class handles the server response for a pet extraction attempt.<br>
+ * It informs the client of the success or failure of extracting an item from a pet.
  * @author Geremy
  */
 public class ResultPetExtractSystem extends ServerPacket
 {
 	private final boolean _success;
 	
+	/**
+	 * This constructor initializes the {@code ResultPetExtractSystem} packet.<br>
+	 * It sets the status of the pet extraction process.
+	 * @param success The result of the extraction attempt as a {@code boolean}.
+	 */
 	public ResultPetExtractSystem(boolean success)
 	{
 		_success = success;

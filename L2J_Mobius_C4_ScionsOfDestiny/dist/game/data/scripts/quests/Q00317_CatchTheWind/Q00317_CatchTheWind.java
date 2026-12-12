@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Catch The Wind (317)
+ */
 public class Q00317_CatchTheWind extends Quest
 {
 	// Item
@@ -52,11 +55,11 @@ public class Q00317_CatchTheWind extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30361-04.htm"))
+		if (event.equals("30361-04.htm") && st.isCreated() && (player.getLevel() >= 18))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30361-08.htm"))
+		else if (event.equals("30361-08.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

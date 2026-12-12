@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet handles the result of a commission attempt for variation making.<br>
+ * It informs the client whether the action was successful or failed.
+ */
 public class ExPutCommissionResultForVariationMake extends ServerPacket
 {
 	private final int _gemstoneObjId;
@@ -33,6 +37,13 @@ public class ExPutCommissionResultForVariationMake extends ServerPacket
 	private final int _unk2;
 	private final int _unk3;
 	
+	/**
+	 * This method creates a result packet for making a variation.<br>
+	 * It initializes the required gemstone and item data.
+	 * @param gemstoneObjId The unique identifier for the gemstone object.
+	 * @param count The quantity of gemstones used.
+	 * @param itemId The unique identifier for the resulting item.
+	 */
 	public ExPutCommissionResultForVariationMake(int gemstoneObjId, long count, int itemId)
 	{
 		_gemstoneObjId = gemstoneObjId;

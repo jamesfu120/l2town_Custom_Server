@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to open a slot for the {@code NewHenna} potion.<br>
+ * It handles the visual update of the inventory or UI when a new slot becomes available.
  * @author smo2015
  */
 public class NewHennaPotenOpenslot extends ServerPacket
@@ -35,6 +37,14 @@ public class NewHennaPotenOpenslot extends ServerPacket
 	private final int _slot;
 	private final int _stage;
 	
+	/**
+	 * This constructor initializes a new {@code NewHennaPotenOpenslot} packet.<br>
+	 * It sets the status and details for opening a henna slot.
+	 * @param success The result of the operation, either {@code true} or {@code false}.
+	 * @param dye The identifier for the dye used.
+	 * @param slot The index of the slot being opened.
+	 * @param stage The current progress stage of the action.
+	 */
 	public NewHennaPotenOpenslot(boolean success, int dye, int slot, int stage)
 	{
 		_dye = dye;

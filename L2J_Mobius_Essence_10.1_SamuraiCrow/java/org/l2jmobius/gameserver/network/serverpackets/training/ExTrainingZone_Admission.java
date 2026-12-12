@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the admission of a player into an experience training zone.<br>
+ * This packet is sent to the client to confirm entry into the designated area.
  * @author Sdw
  */
 public class ExTrainingZone_Admission extends ServerPacket
@@ -33,6 +35,13 @@ public class ExTrainingZone_Admission extends ServerPacket
 	private final double _maxExp;
 	private final double _maxSp;
 	
+	/**
+	 * This constructor initializes the admission data for an experience training zone.<br>
+	 * It calculates the maximum experience and stamina based on the player's level.
+	 * @param level The current level of the character.
+	 * @param timeElapsed The amount of time already spent in the zone.
+	 * @param timeRemaing The amount of time left in the zone.
+	 */
 	public ExTrainingZone_Admission(int level, long timeElapsed, long timeRemaing)
 	{
 		_timeElapsed = timeElapsed;

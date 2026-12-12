@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00369_CollectorOfJewels;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Collector of Jewels (369)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00369_CollectorOfJewels extends Quest
 {
@@ -48,7 +52,7 @@ public class Q00369_CollectorOfJewels extends Quest
 		MOBS_DROP_CHANCES.put(20609, new ItemChanceHolder(FLARE_SHARD, 75, 1)); // salamander_lakin
 		MOBS_DROP_CHANCES.put(20612, new ItemChanceHolder(FLARE_SHARD, 91, 1)); // salamander_rowin
 		MOBS_DROP_CHANCES.put(20749, new ItemChanceHolder(FLARE_SHARD, 100, 2)); // death_fire
-		MOBS_DROP_CHANCES.put(20616, new ItemChanceHolder(FREEZING_SHARD, 81, 1)); // undine_lakin
+		MOBS_DROP_CHANCES.put(20616, new ItemChanceHolder(FREEZING_SHARD, 80, 1)); // undine_lakin
 		MOBS_DROP_CHANCES.put(20619, new ItemChanceHolder(FREEZING_SHARD, 87, 1)); // undine_rowin
 		MOBS_DROP_CHANCES.put(20747, new ItemChanceHolder(FREEZING_SHARD, 100, 2)); // roxide
 	}
@@ -60,13 +64,6 @@ public class Q00369_CollectorOfJewels extends Quest
 		addTalkId(NELL);
 		addKillId(MOBS_DROP_CHANCES.keySet());
 		registerQuestItems(FLARE_SHARD, FREEZING_SHARD);
-	}
-	
-	@Override
-	public boolean checkPartyMember(Player member, Npc npc)
-	{
-		final QuestState qs = getQuestState(member, false);
-		return ((qs != null) && (qs.isMemoState(1) || qs.isMemoState(3)));
 	}
 	
 	@Override
@@ -112,27 +109,6 @@ public class Q00369_CollectorOfJewels extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
-		if (getRandom(100) < item.getChance())
-		{
-			final Player luckyPlayer = getRandomPartyMember(player, npc);
-			if (luckyPlayer != null)
-			{
-				final QuestState qs = getQuestState(luckyPlayer, false);
-				final int itemCount = (qs.isMemoState(1) ? 50 : 200);
-				final int cond = (qs.isMemoState(1) ? 2 : 4);
-				if (giveItemRandomly(luckyPlayer, npc, item.getId(), item.getCount(), itemCount, 1, true) //
-					&& (getQuestItemsCount(luckyPlayer, FLARE_SHARD, FREEZING_SHARD) >= (itemCount * 2)))
-				{
-					qs.setCond(cond);
-				}
-			}
-		}
 	}
 	
 	@Override
@@ -187,5 +163,33 @@ public class Q00369_CollectorOfJewels extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public boolean checkPartyMember(Player member, Npc npc)
+	{
+		final QuestState qs = getQuestState(member, false);
+		return ((qs != null) && (qs.isMemoState(1) || qs.isMemoState(3)));
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final ItemChanceHolder item = MOBS_DROP_CHANCES.get(npc.getId());
+		if (getRandom(100) < item.getChance())
+		{
+			final Player luckyPlayer = getRandomPartyMember(player, npc);
+			if (luckyPlayer != null)
+			{
+				final QuestState qs = getQuestState(luckyPlayer, false);
+				final int itemCount = (qs.isMemoState(1) ? 50 : 200);
+				final int cond = (qs.isMemoState(1) ? 2 : 4);
+				if (giveItemRandomly(luckyPlayer, npc, item.getId(), item.getCount(), itemCount, 1, true) //
+					&& (getQuestItemsCount(luckyPlayer, FLARE_SHARD, FREEZING_SHARD) >= (itemCount * 2)))
+				{
+					qs.setCond(cond);
+				}
+			}
+		}
 	}
 }

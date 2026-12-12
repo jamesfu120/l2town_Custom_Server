@@ -41,9 +41,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ExWorldChatCnt;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles following admin commands: - admin|admin1/admin2/admin3/admin4/admin5 = slots for the 5 starting admin menus - gmliston/gmlistoff = includes/excludes active character from /gmlist results - silence = toggles private messages acceptance mode - diet = toggles weight penalty mode -
- * tradeoff = toggles trade acceptance mode - reload = reloads specified component from multisell|skill|npc|htm|item - set/set_menu/set_mod = alters specified server setting - saveolymp = saves olympiad state manually - manualhero = cycles olympiad and calculate new heroes.
- * @version $Revision: 1.3.2.1.2.4 $ $Date: 2007/07/28 10:06:06 $
+ * This class handles various administrative commands for server management.<br>
+ * It manages admin menus, character list visibility, and toggles for game mechanics like silence or weight penalties.<br>
+ * Additionally, it provides functionality to reload components, modify server settings, and manage olympiad states.
  */
 public class AdminAdmin implements IAdminCommandHandler
 {
@@ -78,6 +78,13 @@ public class AdminAdmin implements IAdminCommandHandler
 		"admin_worldchat",
 	};
 	
+	/**
+	 * Processes administrative commands sent by a {@code Player}.<br>
+	 * It handles various actions such as managing GM lists, toggling game modes, and adjusting server configurations.
+	 * @param command The string content of the command to be executed.
+	 * @param activeChar The {@code Player} who is executing the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -445,12 +452,24 @@ public class AdminAdmin implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings for this handler.
+	 * @return An array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{
 		return ADMIN_COMMANDS;
 	}
 	
+	/**
+	 * Displays the main admin menu page to a player.<br>
+	 * It parses the {@code command} string to determine which specific menu file to load.<br>
+	 * The method then calls {@code AdminHtml#showAdminHtml} to send the correct HTML content.
+	 * @param activeChar The {@code Player} who will view the admin page.
+	 * @param command The command string used to identify the desired menu mode.
+	 */
 	private void showMainPage(Player activeChar, String command)
 	{
 		int mode = 0;
@@ -511,6 +530,12 @@ public class AdminAdmin implements IAdminCommandHandler
 		AdminHtml.showAdminHtml(activeChar, filename + "_menu.htm");
 	}
 	
+	/**
+	 * Displays the configuration settings page to the player.<br>
+	 * This method builds an HTML interface for adjusting server rates.<br>
+	 * It sends the generated {@code NpcHtmlMessage} to the specified character.
+	 * @param activeChar The {@code Player} who will view the configuration page.
+	 */
 	private void showConfigPage(Player activeChar)
 	{
 		final NpcHtmlMessage adminReply = new NpcHtmlMessage();

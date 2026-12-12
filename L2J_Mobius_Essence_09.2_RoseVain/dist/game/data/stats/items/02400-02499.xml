@@ -198,9 +198,9 @@
 			<skill id="50260" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Upper/ Lower Armor -->
 			<skill id="50260" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Upper/ Lower Armor -->
 			<skill id="83221" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
-			<skill id="83131" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper Armor (Robe) - 6 Item Effect -->
-			<skill id="83132" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper Armor (Robe) - 7 Item Effect -->
-			<skill id="83133" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper Armor (Robe) - 8 Item Effect -->
+			<skill id="83179" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 6 Item Effect -->
+			<skill id="83180" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 7 Item Effect -->
+			<skill id="83181" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="2408" name="Robe of Nightmare" type="Armor">
@@ -232,9 +232,9 @@
 			<skill id="50260" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Upper/ Lower Armor -->
 			<skill id="50260" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Upper/ Lower Armor -->
 			<skill id="83221" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
-			<skill id="83131" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper Armor (Robe) - 6 Item Effect -->
-			<skill id="83132" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper Armor (Robe) - 7 Item Effect -->
-			<skill id="83133" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper Armor (Robe) - 8 Item Effect -->
+			<skill id="83179" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 6 Item Effect -->
+			<skill id="83180" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 7 Item Effect -->
+			<skill id="83181" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="2409" name="Majestic Robe" type="Armor">
@@ -266,9 +266,9 @@
 			<skill id="50260" level="5" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Upper/ Lower Armor -->
 			<skill id="50260" level="6" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Upper/ Lower Armor -->
 			<skill id="83221" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Upper/ Lower Armor -->
-			<skill id="83131" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper Armor (Robe) - 6 Item Effect -->
-			<skill id="83132" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper Armor (Robe) - 7 Item Effect -->
-			<skill id="83133" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper Armor (Robe) - 8 Item Effect -->
+			<skill id="83179" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 6 Item Effect -->
+			<skill id="83180" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 7 Item Effect -->
+			<skill id="83181" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Upper/Lower Armor (Robe) - 8 Item Effect -->
 		</skills>
 	</item>
 	<item id="2411" name="Brigandine Helmet" type="Armor">
@@ -1469,6 +1469,12 @@
 			<skill id="50311" level="9" type="ON_ENCHANT" type_value="8" /> <!-- Enchant Effect: +8 A-grade Shield -->
 			<skill id="50311" level="10" type="ON_ENCHANT" type_value="9" /> <!-- Enchant Effect: +9 A-grade Shield -->
 			<skill id="50311" level="11" type="ON_ENCHANT" type_value="10" /> <!-- Enchant Effect: +10 A-grade Shield -->
+			<skill id="82175" level="1" type="ON_BLESSING" /> <!-- Blessing Effect: Shield/ Sigil -->
+			<skill id="82179" level="1" type="ON_BLESSING" type_value="6" /> <!-- Common A-grade Shield/ Sigil - 6 Item Effect -->
+			<skill id="82180" level="1" type="ON_BLESSING" type_value="7" /> <!-- Common A-grade Shield/ Sigil - 7 Item Effect -->
+			<skill id="82181" level="1" type="ON_BLESSING" type_value="8" /> <!-- Common A-grade Shield/ Sigil - 8 Item Effect -->
+			<skill id="82182" level="1" type="ON_BLESSING" type_value="9" /> <!-- Common A-grade Shield/ Sigil - 9 Item Effect -->
+			<skill id="50434" level="1" type="ON_BLESSING" type_value="10" /> <!-- Fatal Power -->
 		</skills>
 	</item>
 	<item id="2499" name="Elven Long Sword" type="Weapon">

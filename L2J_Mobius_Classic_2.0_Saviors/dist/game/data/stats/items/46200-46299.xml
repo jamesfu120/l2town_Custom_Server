@@ -10,5 +10,11 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="etcitem_type" val="SCROLL" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="32030" level="1" /> <!-- Dandy's Home Run Ball -->
+		</skills>
 	</item>
 </list>

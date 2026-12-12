@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeClassicRa
 import org.l2jmobius.gameserver.network.serverpackets.pledgeV3.ExPledgeV3Info;
 
 /**
+ * This packet is sent by the client to request detailed information about an {@code ExPledgeV3} instance.<br>
+ * It allows the server to identify which specific pledge data needs to be returned to the player.
  * @author Berezkin Nikolay
  */
 public class RequestExPledgeV3Info extends ClientPacket

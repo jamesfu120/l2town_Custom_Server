@@ -29,23 +29,44 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the modification of {@code MagicLampPoints} for a creature.<br>
+ * This effect is triggered when a skill impacts the player's magic lamp status.
  * @author Mobius
  */
 public class ModifyMagicLampPoints extends AbstractEffect
 {
 	private final int _amount;
 	
+	/**
+	 * This method initializes the effect with specific point values.<br>
+	 * It extracts the amount from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public ModifyMagicLampPoints(StatSet params)
 	{
 		_amount = params.getInt("amount");
 	}
 	
+	/**
+	 * Checks if the effect happens immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the effect immediately to a target.<br>
+	 * This method grants lamp experience points to a {@code Player}.<br>
+	 * It checks if the {@code effected} creature is a valid player before applying changes.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} used to trigger this effect.
+	 * @param item The {@code Item} associated with the effect.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

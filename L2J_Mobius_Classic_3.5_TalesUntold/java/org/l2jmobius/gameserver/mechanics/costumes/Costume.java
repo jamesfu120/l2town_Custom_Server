@@ -28,6 +28,15 @@ import java.util.Set;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
+/**
+ * Represents a costume item within the game mechanics.<br>
+ * This class stores data such as the unique {@code id}, associated {@code Skill}, and costs for evolution or extraction.
+ * @param id The costume id.
+ * @param skill The granted {@code Skill}.
+ * @param evolutionFee The evolution fee.
+ * @param extractItem The extraction result item id.
+ * @param extractCost The extraction cost as {@code ItemHolder} objects.
+ */
 public record Costume(int id, Skill skill, int evolutionFee, int extractItem, Set<ItemHolder> extractCost)
 {
 }

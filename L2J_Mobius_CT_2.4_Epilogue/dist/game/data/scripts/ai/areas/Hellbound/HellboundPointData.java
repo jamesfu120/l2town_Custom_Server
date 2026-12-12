@@ -27,18 +27,29 @@ import org.w3c.dom.Node;
 import org.l2jmobius.commons.util.IXmlReader;
 
 /**
- * Point data parser.
+ * This class parses point data for the {@code Hellbound} area.<br>
+ * It implements {@code IXmlReader} to load configuration from XML files.
  * @author Zoey76
  */
 public class HellboundPointData implements IXmlReader
 {
 	private final Map<Integer, int[]> _pointsInfo = new HashMap<>();
 	
+	/**
+	 * Creates a new instance of {@code HellboundPointData}.<br>
+	 * This constructor automatically calls the {@code load()} method.<br>
+	 * It initializes the point data from the configuration files.
+	 */
 	public HellboundPointData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the trust point reward data from the XML file.<br>
+	 * This method clears existing data before parsing the new values.<br>
+	 * It logs the total number of points loaded to the console.
+	 */
 	@Override
 	public void load()
 	{
@@ -47,6 +58,12 @@ public class HellboundPointData implements IXmlReader
 		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _pointsInfo.size() + " trust point reward data.");
 	}
 	
+	/**
+	 * Parses the XML content from a {@code Document}.<br>
+	 * It reads all point data defined in the file.
+	 * @param document The {@code Document} object containing the XML structure.
+	 * @param file The {@code File} source of the XML data.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -63,8 +80,10 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Parses the point.
-	 * @param d the node to parse
+	 * Parses a specific {@code Node} to extract NPC point data.<br>
+	 * It checks for required attributes like {@code id}, {@code points}, and levels.<br>
+	 * If all required data is present, it stores the values in the internal map.
+	 * @param d The {@code Node} containing the NPC information to parse.
 	 */
 	private void parsePoint(Node d)
 	{
@@ -116,8 +135,9 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets all the points data.
-	 * @return the points data
+	 * Retrieves the map of point information.<br>
+	 * This method returns all parsed data stored in {@code _pointsInfo}.
+	 * @return a {@code Map} where keys are IDs and values are coordinate arrays.
 	 */
 	public Map<Integer, int[]> getPointsInfo()
 	{
@@ -125,9 +145,10 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the points amount for an specific NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the points for an specific NPC ID
+	 * Retrieves the total points amount for a specific NPC.<br>
+	 * This method looks up the data based on the provided {@code npcId}.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The number of points associated with the NPC.
 	 */
 	public int getPointsAmount(int npcId)
 	{
@@ -135,9 +156,10 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Get the minimum Hellbound level for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the minimum Hellbound level for the given NPC ID
+	 * Retrieves the minimum Hellbound level for a specific NPC.<br>
+	 * This value is looked up using the provided {@code npcId}.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The minimum Hellbound level as an {@code int}.
 	 */
 	public int getMinHbLvl(int npcId)
 	{
@@ -145,9 +167,10 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Get the maximum Hellbound level for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the maximum Hellbound level for the given NPC ID
+	 * Retrieves the maximum Hellbound level for a specific NPC.<br>
+	 * This value is stored in the third index of the point information array.
+	 * @param npcId The unique identifier of the NPC to check.
+	 * @return The maximum Hellbound level as an {@code int}.
 	 */
 	public int getMaxHbLvl(int npcId)
 	{
@@ -155,15 +178,21 @@ public class HellboundPointData implements IXmlReader
 	}
 	
 	/**
-	 * Get the lowest trust limit for the given NPC ID.
-	 * @param npcId the NPC ID
-	 * @return the lowest trust limit for the given NPC ID
+	 * Retrieves the minimum trust limit for a specific NPC.<br>
+	 * This value is stored in the fourth index of the point information array.
+	 * @param npcId The unique identifier of the NPC.
+	 * @return The lowest trust limit as an {@code int}.
 	 */
 	public int getLowestTrustLimit(int npcId)
 	{
 		return _pointsInfo.get(npcId)[3];
 	}
 	
+	/**
+	 * Retrieves the singleton instance of {@code HellboundPointData}.<br>
+	 * This method provides a global access point to the data.
+	 * @return The single instance of {@code HellboundPointData}.
+	 */
 	public static HellboundPointData getInstance()
 	{
 		return SingletonHolder.INSTANCE;

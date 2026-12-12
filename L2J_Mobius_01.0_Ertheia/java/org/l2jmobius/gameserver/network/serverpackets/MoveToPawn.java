@@ -26,6 +26,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to move a character to a specific {@code WorldObject}.<br>
+ * It is used to synchronize entity positions when an actor interacts with a pawn.
+ */
 public class MoveToPawn extends ServerPacket
 {
 	private final int _objectId;
@@ -38,6 +42,14 @@ public class MoveToPawn extends ServerPacket
 	private final int _ty;
 	private final int _tz;
 	
+	/**
+	 * This packet tells a client to move a {@code Creature} toward a {@code WorldObject}.<br>
+	 * It provides the current position and the destination coordinates.<br>
+	 * The movement is restricted by a specific distance.
+	 * @param creature The {@code Creature} that will perform the movement.
+	 * @param target The {@code WorldObject} that serves as the destination.
+	 * @param distance The maximum distance the {@code Creature} can travel.
+	 */
 	public MoveToPawn(Creature creature, WorldObject target, int distance)
 	{
 		_objectId = creature.getObjectId();
@@ -66,6 +78,12 @@ public class MoveToPawn extends ServerPacket
 		buffer.writeInt(_tz);
 	}
 	
+	/**
+	 * Checks if the packet can be dropped by the client.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

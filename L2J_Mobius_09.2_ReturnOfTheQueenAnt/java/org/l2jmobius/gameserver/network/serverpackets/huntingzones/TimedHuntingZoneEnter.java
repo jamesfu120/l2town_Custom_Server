@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client when a player enters a timed hunting zone.<br>
+ * It informs the client about the specific duration and rules of the zone.
  * @author Mobius, Index, NasSeKa, Serenitty
  */
 public class TimedHuntingZoneEnter extends ServerPacket
@@ -34,6 +36,12 @@ public class TimedHuntingZoneEnter extends ServerPacket
 	private final Player _player;
 	private final int _zoneId;
 	
+	/**
+	 * Creates a packet to notify a player about entering a timed hunting zone.<br>
+	 * This packet contains the specific ID of the zone entered.
+	 * @param player The {@code Player} who is entering the zone.
+	 * @param zoneId The unique identifier for the hunting zone.
+	 */
 	public TimedHuntingZoneEnter(Player player, int zoneId)
 	{
 		_player = player;

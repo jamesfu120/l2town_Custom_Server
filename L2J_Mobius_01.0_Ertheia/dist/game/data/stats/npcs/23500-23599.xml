@@ -10,7 +10,7 @@
 				<walk ground="80" />
 				<run ground="70" />
 			</speed>
-			<attack physical="10118.65045867" magical="1486.60958281356" critical="4" attackSpeed="253" range="40" />
+			<attack physical="10118.65045867" magical="1486.60958281356" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
 				<attack type="FIRE" value="330" />
@@ -25,16 +25,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="1239" max="2893" chance="20" /> <!-- Adena -->
-				<item id="36543" min="1" max="1" chance="0.3003003003003" /> <!-- Adamantite Wire -->
-				<item id="36544" min="1" max="1" chance="0.03000300030003" /> <!-- Orichalcum Wire -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="35328" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Cutter Fragment -->
-				<item id="35469" min="1" max="1" chance="0.005" /> <!-- Recipe: Eternal Leather Armor (60%) -->
+				<group chance="70">
+					<item id="57" min="726" max="1692" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8259">
+					<item id="17527" min="1" max="1" chance="8.7828" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36543" min="1" max="1" chance="82.795" /> <!-- Adamantite Wire -->
+					<item id="36544" min="1" max="1" chance="7.6736" /> <!-- Orichalcum Wire -->
+					<item id="35328" min="1" max="1" chance="0.7053" /> <!-- Amaranthine Cutter Fragment -->
+					<item id="35469" min="1" max="1" chance="0.0433" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36543" min="1" max="1" chance="1.5" /> <!-- Adamantite Wire -->
-				<item id="36519" min="1" max="1" chance="0.3003003003003" /> <!-- Quality Leather -->
+				<item id="36519" min="1" max="1" chance="0.691" /> <!-- Quality Leather -->
+				<item id="36543" min="1" max="1" chance="1.3293" /> <!-- Adamantite Wire -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -60,7 +71,7 @@
 				<walk ground="31" />
 				<run ground="170" />
 			</speed>
-			<attack physical="10119.0006782013" magical="1486.56528586613" critical="4" attackSpeed="253" range="40" />
+			<attack physical="10119.0006782013" magical="1486.56528586613" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
 				<attack type="EARTH" value="330" />
@@ -75,16 +86,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="1239" max="2893" chance="20" /> <!-- Adena -->
-				<item id="36543" min="1" max="1" chance="0.3003003003003" /> <!-- Adamantite Wire -->
-				<item id="36544" min="1" max="1" chance="0.03000300030003" /> <!-- Orichalcum Wire -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="35332" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Stormer Fragment -->
-				<item id="35471" min="1" max="1" chance="0.005" /> <!-- Recipe: Eternal Leather Gloves (60%) -->
+				<group chance="70">
+					<item id="57" min="726" max="1692" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8269">
+					<item id="17527" min="1" max="1" chance="8.7714" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36543" min="1" max="1" chance="82.6876" /> <!-- Adamantite Wire -->
+					<item id="36544" min="1" max="1" chance="7.6636" /> <!-- Orichalcum Wire -->
+					<item id="35332" min="1" max="1" chance="0.7044" /> <!-- Amaranthine Stormer Fragment -->
+					<item id="35471" min="1" max="1" chance="0.173" /> <!-- Recipe:  Eternal Leather Gloves (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36538" min="1" max="1" chance="2.25" /> <!-- Durable Leather Braid -->
-				<item id="36544" min="1" max="1" chance="0.3003003003003" /> <!-- Orichalcum Wire -->
+				<item id="36538" min="1" max="1" chance="1.8639" /> <!-- Durable Leather Braid -->
+				<item id="36544" min="1" max="1" chance="0.1232" /> <!-- Orichalcum Wire -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -105,7 +127,7 @@
 				<walk ground="39" />
 				<run ground="70" />
 			</speed>
-			<attack physical="10118.65045867" magical="1486.60958281356" critical="4" attackSpeed="253" range="40" />
+			<attack physical="10118.65045867" magical="1486.60958281356" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
 				<attack type="EARTH" value="330" />
@@ -120,16 +142,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="1239" max="2893" chance="20" /> <!-- Adena -->
-				<item id="36543" min="1" max="1" chance="0.3003003003003" /> <!-- Adamantite Wire -->
-				<item id="36544" min="1" max="1" chance="0.03000300030003" /> <!-- Orichalcum Wire -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="35335" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Buster Fragment -->
-				<item id="35472" min="1" max="1" chance="0.005" /> <!-- Recipe: Eternal Leather Boots (60%) -->
+				<group chance="70">
+					<item id="57" min="726" max="1692" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8269">
+					<item id="17527" min="1" max="1" chance="8.7714" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36543" min="1" max="1" chance="82.6876" /> <!-- Adamantite Wire -->
+					<item id="36544" min="1" max="1" chance="7.6636" /> <!-- Orichalcum Wire -->
+					<item id="35335" min="1" max="1" chance="0.7044" /> <!-- Amaranthine Buster Fragment -->
+					<item id="35472" min="1" max="1" chance="0.173" /> <!-- Recipe:  Eternal Leather Boots (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36518" min="1" max="1" chance="8.5" /> <!-- Durable Leather -->
-				<item id="36539" min="1" max="1" chance="0.3003003003003" /> <!-- Quality Leather Braid -->
+				<item id="36518" min="1" max="1" chance="7.4554" /> <!-- Durable Leather -->
+				<item id="36539" min="1" max="1" chance="0.1727" /> <!-- Quality Leather Braid -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -150,7 +183,7 @@
 				<walk ground="70" />
 				<run ground="70" />
 			</speed>
-			<attack physical="10119.0006782013" magical="1486.481325348" critical="4" attackSpeed="253" range="40" />
+			<attack physical="10119.0006782013" magical="1486.481325348" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
 				<attack type="FIRE" value="330" />
@@ -165,16 +198,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="1239" max="2893" chance="20" /> <!-- Adena -->
-				<item id="36543" min="1" max="1" chance="0.3003003003003" /> <!-- Adamantite Wire -->
-				<item id="36544" min="1" max="1" chance="0.03000300030003" /> <!-- Orichalcum Wire -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="35336" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Caster Fragment -->
-				<item id="35477" min="1" max="1" chance="0.005" /> <!-- Recipe: Eternal Shoes (60%) -->
+				<group chance="70">
+					<item id="57" min="726" max="1692" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8269">
+					<item id="17527" min="1" max="1" chance="8.7714" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36543" min="1" max="1" chance="82.6876" /> <!-- Adamantite Wire -->
+					<item id="36544" min="1" max="1" chance="7.6636" /> <!-- Orichalcum Wire -->
+					<item id="35336" min="1" max="1" chance="0.7044" /> <!-- Amaranthine Caster Fragment -->
+					<item id="35477" min="1" max="1" chance="0.173" /> <!-- Recipe:  Eternal Shoes (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36543" min="1" max="1" chance="1.5" /> <!-- Adamantite Wire -->
-				<item id="36519" min="1" max="1" chance="0.75187969924812" /> <!-- Quality Leather -->
+				<item id="36519" min="1" max="1" chance="0.691" /> <!-- Quality Leather -->
+				<item id="36543" min="1" max="1" chance="1.3293" /> <!-- Adamantite Wire -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
@@ -195,7 +239,7 @@
 				<walk ground="35" />
 				<run ground="70" />
 			</speed>
-			<attack physical="10118.65045867" magical="1486.60958281356" critical="4" attackSpeed="253" range="40" />
+			<attack physical="10118.65045867" magical="1486.60958281356" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="1051.59574468085" magical="609.858858226248" />
 			<attribute>
 				<attack type="EARTH" value="330" />
@@ -210,16 +254,27 @@
 		</skillList>
 		<dropLists>
 			<drop>
-				<item id="57" min="1239" max="2893" chance="20" /> <!-- Adena -->
-				<item id="36543" min="1" max="1" chance="0.3003003003003" /> <!-- Adamantite Wire -->
-				<item id="36544" min="1" max="1" chance="0.03000300030003" /> <!-- Orichalcum Wire -->
-				<item id="17527" min="1" max="1" chance="0.03000300030003" /> <!-- Scroll: Enchant Armor (R-grade) -->
-				<item id="35328" min="1" max="1" chance="0.03000300030003" /> <!-- Amaranthine Cutter Fragment -->
-				<item id="35469" min="1" max="1" chance="0.005" /> <!-- Recipe: Eternal Leather Armor (60%) -->
+				<group chance="70">
+					<item id="57" min="726" max="1692" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.8259">
+					<item id="17527" min="1" max="1" chance="8.7828" /> <!-- Scroll: Enchant Armor (R-grade) -->
+					<item id="36543" min="1" max="1" chance="82.795" /> <!-- Adamantite Wire -->
+					<item id="36544" min="1" max="1" chance="7.6736" /> <!-- Orichalcum Wire -->
+					<item id="35328" min="1" max="1" chance="0.7053" /> <!-- Amaranthine Cutter Fragment -->
+					<item id="35469" min="1" max="1" chance="0.0433" /> <!-- Recipe:  Eternal Leather Armor (60%) -->
+				</group>
+				<group chance="10">
+					<item id="8600" min="1" max="1" chance="100" /> <!-- Herb of Life -->
+				</group>
+				<group chance="20">
+					<item id="8603" min="1" max="1" chance="90" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="10" /> <!-- Major Herb of Mana -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36538" min="1" max="1" chance="2.25" /> <!-- Durable Leather Braid -->
-				<item id="36544" min="1" max="1" chance="0.3003003003003" /> <!-- Orichalcum Wire -->
+				<item id="36538" min="1" max="1" chance="1.8639" /> <!-- Durable Leather Braid -->
+				<item id="36544" min="1" max="1" chance="0.1232" /> <!-- Orichalcum Wire -->
 			</spoil>
 			<lucky>
 				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->

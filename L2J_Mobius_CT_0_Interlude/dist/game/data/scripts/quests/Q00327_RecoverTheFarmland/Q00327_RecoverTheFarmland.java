@@ -118,6 +118,11 @@ public class Q00327_RecoverTheFarmland extends Quest
 		{
 			case "30597-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 25))
+				{
+					break;
+				}
+				
 				if ((st.getCond() < 1))
 				{
 					st.startQuest();
@@ -126,11 +131,21 @@ public class Q00327_RecoverTheFarmland extends Quest
 			}
 			case "30597-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true, true);
 				break;
 			}
 			case "30382-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 25))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				st.setCond(2);
 				giveItems(player, LEIKAN_LETTER, 1);
@@ -403,7 +418,7 @@ public class Q00327_RecoverTheFarmland extends Quest
 						{
 							htmltext = "30597-03a.htm";
 							st.setCond(3, true);
-							takeItems(player, LEIKAN_LETTER, 1);
+							takeItems(player, LEIKAN_LETTER, -1);
 						}
 						break;
 					}

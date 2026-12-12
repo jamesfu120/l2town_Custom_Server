@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to reset the pledge bonus mark.<br>
+ * It informs the player that their current progress toward a pledge bonus has been cleared.
  * @author UnAfraid
  */
 public class ExPledgeBonusMarkReset extends ServerPacket
 {
 	public static ExPledgeBonusMarkReset STATIC_PACKET = new ExPledgeBonusMarkReset();
 	
+	/**
+	 * Private constructor for the {@code ExPledgeBonusMarkReset} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * The {@code STATIC_PACKET} instance is used instead.
+	 */
 	private ExPledgeBonusMarkReset()
 	{
 	}

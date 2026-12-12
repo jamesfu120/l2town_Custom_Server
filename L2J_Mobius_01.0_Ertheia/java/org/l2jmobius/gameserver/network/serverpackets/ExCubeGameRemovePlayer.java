@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to remove a {@code Player} from the game world.<br>
+ * It is typically used when a player disconnects or is removed by the server.
  * @author mrTJO
  */
 public class ExCubeGameRemovePlayer extends ServerPacket
@@ -30,9 +32,10 @@ public class ExCubeGameRemovePlayer extends ServerPacket
 	private final boolean _isRedTeam;
 	
 	/**
-	 * Remove Player from Minigame Waiting List
-	 * @param player Player to Remove
-	 * @param isRedTeam Is Player from Red Team?
+	 * Removes a specific {@code Player} from the minigame waiting list.<br>
+	 * This method identifies which team the player belongs to during removal.
+	 * @param player The {@code Player} object to be removed from the list.
+	 * @param isRedTeam A boolean indicating if the {@code Player} is on the red team.
 	 */
 	public ExCubeGameRemovePlayer(Player player, boolean isRedTeam)
 	{

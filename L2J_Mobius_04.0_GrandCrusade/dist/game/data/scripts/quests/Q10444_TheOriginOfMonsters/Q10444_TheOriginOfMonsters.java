@@ -82,6 +82,11 @@ public class Q10444_TheOriginOfMonsters extends Quest
 			}
 			case "33842-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

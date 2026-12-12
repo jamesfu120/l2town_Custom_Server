@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.dethroneability.ExAbilityOfFireLevelUp;
 
 /**
+ * This packet is sent by the client to request a level up for the {@code AbilityOfFire} skill.<br>
+ * It allows the server to process the progression of this specific ability.
  * @author CostyKiller
  */
 public class RequestAbilityOfFireLevelUp extends ClientPacket

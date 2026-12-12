@@ -23,9 +23,11 @@ package org.l2jmobius.gameserver.config;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.util.ItemHolderParser;
 
 /**
- * This class loads all the prison related configurations.
+ * This class loads all the prison related configurations.<br>
+ * It provides access to settings used by the {@code Prison} system.
  * @author Mobius
  */
 public class PrisonConfig
@@ -53,6 +55,11 @@ public class PrisonConfig
 	public static ItemHolder DONATION_BAIL_ZONE_1;
 	public static ItemHolder DONATION_BAIL_ZONE_2;
 	
+	/**
+	 * Loads the prison configuration settings from the config file.<br>
+	 * This method populates all static fields in {@code PrisonConfig}.<br>
+	 * It reads values for zones, locations, and item holders.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(PRISON_CONFIG_FILE);
@@ -74,13 +81,9 @@ public class PrisonConfig
 		LCOIN_RELEASE_AMOUNT = config.getLong("LCoinReleaseAmount", 10000L);
 		REP_POINTS_RECEIVED_BY_ZONE_1 = config.getInt("RepPointsReceivedByZone1", 100);
 		REP_POINTS_RECEIVED_BY_ZONE_2 = config.getInt("RepPointsReceivedByZone2", 200);
-		final String[] bail1 = config.getString("BailZone1", "57,2000000").split(",");
-		BAIL_ZONE_1 = new ItemHolder(Integer.parseInt(bail1[0]), Long.parseLong(bail1[1]));
-		final String[] bail2 = config.getString("BailZone2", "82402,108").split(",");
-		BAIL_ZONE_2 = new ItemHolder(Integer.parseInt(bail2[0]), Long.parseLong(bail2[1]));
-		final String[] donationBailZone1 = config.getString("DonationBailZone1", "57,1000000000").split(",");
-		DONATION_BAIL_ZONE_1 = new ItemHolder(Integer.parseInt(donationBailZone1[0]), Long.parseLong(donationBailZone1[1]));
-		final String[] donationBailZone2 = config.getString("DonationBailZone2", "57,1500000000").split(",");
-		DONATION_BAIL_ZONE_2 = new ItemHolder(Integer.parseInt(donationBailZone2[0]), Long.parseLong(donationBailZone2[1]));
+		BAIL_ZONE_1 = ItemHolderParser.parseItemHolder(config, "BailZone1", "57,2000000");
+		BAIL_ZONE_2 = ItemHolderParser.parseItemHolder(config, "BailZone2", "82402,108");
+		DONATION_BAIL_ZONE_1 = ItemHolderParser.parseItemHolder(config, "DonationBailZone1", "57,1000000000");
+		DONATION_BAIL_ZONE_2 = ItemHolderParser.parseItemHolder(config, "DonationBailZone2", "57,1500000000");
 	}
 }

@@ -28,7 +28,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Whisper Of Dreams Part2 (375)
- * @author Stayway
+ * @author Stayway, Mobius
  */
 public class Q00375_WhisperOfDreamsPart2 extends Quest
 {
@@ -74,18 +74,33 @@ public class Q00375_WhisperOfDreamsPart2 extends Quest
 			{
 				case "30938-03.htm":
 				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
 					qs.startQuest();
 					htmltext = event;
 					break;
 				}
 				case "30938-07.html":
 				{
+					if (!qs.isStarted())
+					{
+						break;
+					}
+					
 					qs.setCond(1);
 					htmltext = event;
 					break;
 				}
 				case "30938-08.html":
 				{
+					if (!qs.isStarted())
+					{
+						break;
+					}
+					
 					qs.exitQuest(true, true);
 					htmltext = event;
 					break;

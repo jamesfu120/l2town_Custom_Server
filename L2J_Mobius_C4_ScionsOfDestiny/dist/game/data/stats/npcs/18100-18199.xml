@@ -31,6 +31,13 @@
 		<corpseTime>3</corpseTime>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="500" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="902" max="1804" chance="100" /> <!-- Adena -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="10" />
 			<height normal="20" />
@@ -47,7 +54,7 @@
 		<acquire exp="7899" sp="955" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3010.8929976" hpRegen="8.772" mp="1777.86" mpRegen="3.0906" />
-			<attack physical="2225.9562" magical="705.7121259456" random="10" critical="8" accuracy="-3.75" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
+			<attack physical="2225.9562" magical="705.7121259456" random="10" critical="8" accuracy="4" attackSpeed="253" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="314.4751494" magical="224.12052" evasion="14" />
 			<speed>
 				<walk ground="45" />
@@ -82,7 +89,7 @@
 		<acquire exp="7301" sp="862" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="912.6537108" magical="635.688655236" random="30" critical="4" accuracy="6.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="348.2025" magical="210.933802353999" evasion="2" />
 			<speed>
 				<walk ground="36" />
@@ -130,7 +137,7 @@
 		<acquire exp="8732" sp="1031" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2937.9838056" hpRegen="8.67" mp="1708.296" mpRegen="3.06" />
-			<attack physical="798.57199695" magical="635.688655236" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="798.57199695" magical="635.688655236" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="295.972125" magical="210.933802353999" evasion="12" />
 			<speed>
 				<walk ground="10" />
@@ -178,7 +185,7 @@
 		<acquire exp="10373" sp="1239" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -349,7 +356,7 @@
 		<acquire exp="8687" sp="1144" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="3044.88717" hpRegen="8.823" mp="1812.948" mpRegen="3.111" />
-			<attack physical="1045.99572" magical="742.0569674364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1045.99572" magical="742.0569674364" random="30" critical="4" accuracy="9.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="380.7902964" magical="230.674836" evasion="5" />
 			<speed>
 				<walk ground="33" />
@@ -876,7 +883,7 @@
 			<height normal="21" />
 		</collision>
 	</npc>
-	<npc id="18120" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18120" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -894,7 +901,7 @@
 		<acquire exp="54325" sp="6648" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -928,7 +935,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18121" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18121" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -946,7 +953,7 @@
 		<acquire exp="51522" sp="6306" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -980,7 +987,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18122" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18122" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -997,7 +1004,7 @@
 		<acquire exp="39348" sp="4818" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1030,7 +1037,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18123" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18123" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1048,7 +1055,7 @@
 		<acquire exp="54325" sp="6648" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1082,7 +1089,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18124" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18124" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1100,7 +1107,7 @@
 		<acquire exp="51522" sp="6306" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1134,7 +1141,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18125" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18125" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1151,7 +1158,7 @@
 		<acquire exp="39348" sp="4818" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1184,7 +1191,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18126" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18126" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1202,7 +1209,7 @@
 		<acquire exp="54325" sp="6648" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1236,7 +1243,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18127" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18127" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1254,7 +1261,7 @@
 		<acquire exp="51522" sp="6306" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1288,7 +1295,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18128" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18128" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1305,7 +1312,7 @@
 		<acquire exp="39348" sp="4818" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1338,7 +1345,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18129" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18129" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1356,7 +1363,7 @@
 		<acquire exp="54325" sp="6648" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1390,7 +1397,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18130" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18130" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1408,7 +1415,7 @@
 		<acquire exp="51522" sp="6306" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1442,7 +1449,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18131" level="81" type="Monster" name="Halisha's Officer">
+	<npc id="18131" level="78" type="Monster" name="Halisha's Officer">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1459,7 +1466,7 @@
 		<acquire exp="39348" sp="4818" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="-3" shield="173" shieldRate="20" />
 			<speed>
 				<walk ground="39" />
@@ -1492,7 +1499,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="18132" level="81" type="Monster" name="Imperial Healer">
+	<npc id="18132" level="78" type="Monster" name="Imperial Healer">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1506,7 +1513,7 @@
 		<acquire exp="55355" sp="6774" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="791.661474" magical="457.930728288" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="791.661474" magical="457.930728288" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="478.1237352" magical="289.637364" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1537,7 +1544,7 @@
 			<height normal="54.5" />
 		</collision>
 	</npc>
-	<npc id="18133" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18133" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1550,7 +1557,7 @@
 		<acquire exp="51131" sp="6258" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="838.171536" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="838.171536" magical="670.4563793364" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -1577,7 +1584,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="18134" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18134" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1589,7 +1596,7 @@
 		<acquire exp="38424" sp="4704" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="838.171536" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="838.171536" magical="670.4563793364" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -1616,7 +1623,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="18135" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18135" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1629,7 +1636,7 @@
 		<acquire exp="50905" sp="6234" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="838.171536" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="838.171536" magical="670.4563793364" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -1657,7 +1664,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="18136" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18136" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="85" />
 			<param name="MoveAroundSocial1" value="85" />
@@ -1670,7 +1677,7 @@
 		<acquire exp="51131" sp="6258" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="761.97417" magical="554.0961810204" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="761.97417" magical="554.0961810204" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -1698,7 +1705,7 @@
 			<height normal="66" />
 		</collision>
 	</npc>
-	<npc id="18137" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18137" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1711,7 +1718,7 @@
 		<acquire exp="37902" sp="4638" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1739,7 +1746,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18138" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18138" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1753,7 +1760,7 @@
 		<acquire exp="50459" sp="6174" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1782,7 +1789,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18139" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18139" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1796,7 +1803,7 @@
 		<acquire exp="49711" sp="6084" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1825,7 +1832,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18140" level="81" type="Monster" name="Imperial Mosaic">
+	<npc id="18140" level="78" type="Monster" name="Imperial Mosaic">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1838,7 +1845,7 @@
 		<acquire exp="50434" sp="6174" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1866,7 +1873,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18141" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18141" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1881,7 +1888,7 @@
 		<acquire exp="32437" sp="3972" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1542.7245" magical="1738.991176812" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1542.7245" magical="1738.991176812" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="245.3530746" magical="148.62981" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1911,7 +1918,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18142" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18142" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1926,7 +1933,7 @@
 		<acquire exp="32437" sp="3972" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1542.7245" magical="1738.991176812" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1542.7245" magical="1738.991176812" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="245.3530746" magical="148.62981" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -1956,7 +1963,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18143" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18143" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -1971,7 +1978,7 @@
 		<acquire exp="32437" sp="3972" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1542.7245" magical="1738.991176812" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1542.7245" magical="1738.991176812" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="245.3530746" magical="148.62981" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2001,7 +2008,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18144" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18144" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2016,7 +2023,7 @@
 		<acquire exp="32437" sp="3972" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1542.7245" magical="1738.991176812" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1542.7245" magical="1738.991176812" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="245.3530746" magical="148.62981" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2046,7 +2053,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18145" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18145" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2060,7 +2067,7 @@
 		<acquire exp="27444" sp="3360" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1274.97858" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1274.97858" magical="1187.754369768" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2089,7 +2096,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18146" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18146" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2102,7 +2109,7 @@
 		<acquire exp="28072" sp="3436" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1274.97858" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1274.97858" magical="1187.754369768" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2130,7 +2137,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18147" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18147" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2143,7 +2150,7 @@
 		<acquire exp="26134" sp="3200" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1274.97858" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1274.97858" magical="1187.754369768" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2171,7 +2178,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18148" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18148" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2184,7 +2191,7 @@
 		<acquire exp="30427" sp="3724" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1274.97858" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1274.97858" magical="1187.754369768" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2212,7 +2219,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18149" level="81" type="Monster" name="Beetle of Grave">
+	<npc id="18149" level="78" type="Monster" name="Beetle of Grave">
 		<parameters>
 			<param name="MoveAroundSocial" value="65" />
 			<param name="MoveAroundSocial1" value="65" />
@@ -2224,7 +2231,7 @@
 		<acquire exp="26882" sp="3292" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="34.884" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1274.97858" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1274.97858" magical="1187.754369768" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="45" />
@@ -2253,7 +2260,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18150" level="81" type="Monster" name="Victim">
+	<npc id="18150" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18158" /> <!-- Executioner of Halisha -->
@@ -2264,7 +2271,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2287,7 +2294,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18151" level="81" type="Monster" name="Victim">
+	<npc id="18151" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18159" /> <!-- Executioner of Halisha -->
@@ -2298,7 +2305,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2321,7 +2328,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18152" level="81" type="Monster" name="Victim">
+	<npc id="18152" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18160" /> <!-- Executioner of Halisha -->
@@ -2332,7 +2339,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2355,7 +2362,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18153" level="81" type="Monster" name="Victim">
+	<npc id="18153" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18161" /> <!-- Executioner of Halisha -->
@@ -2366,7 +2373,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2389,7 +2396,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18154" level="81" type="Monster" name="Victim">
+	<npc id="18154" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18162" /> <!-- Executioner of Halisha -->
@@ -2400,7 +2407,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2423,7 +2430,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18155" level="81" type="Monster" name="Victim">
+	<npc id="18155" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18163" /> <!-- Executioner of Halisha -->
@@ -2434,7 +2441,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2457,7 +2464,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18156" level="81" type="Monster" name="Victim">
+	<npc id="18156" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18164" /> <!-- Executioner of Halisha -->
@@ -2468,7 +2475,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2491,7 +2498,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18157" level="81" type="Monster" name="Victim">
+	<npc id="18157" level="78" type="Monster" name="Victim">
 		<parameters>
 			<param name="KeyBox" value="31455" /> <!-- Key Box -->
 			<param name="StrongNPC" value="18165" /> <!-- Executioner of Halisha -->
@@ -2502,7 +2509,7 @@
 		<sex>FEMALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="8.721" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="50" />
@@ -2525,7 +2532,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18158" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18158" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2538,7 +2545,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="629.5247322" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2570,7 +2577,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18159" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18159" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2583,7 +2590,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="381.352908" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2615,7 +2622,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18160" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18160" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2628,7 +2635,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="629.5247322" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2660,7 +2667,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18161" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18161" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2673,7 +2680,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="381.352908" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2705,7 +2712,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18162" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18162" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2718,7 +2725,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="629.5247322" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2750,7 +2757,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18163" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18163" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2763,7 +2770,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="381.352908" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2795,7 +2802,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18164" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18164" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2808,7 +2815,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="629.5247322" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2840,7 +2847,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18165" level="81" type="Monster" name="Executioner of Halisha">
+	<npc id="18165" level="78" type="Monster" name="Executioner of Halisha">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2853,7 +2860,7 @@
 		<sex>MALE</sex>
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="17851.4215128" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="50" critical="1" accuracy="12" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="381.352908" evasion="3" />
 			<speed>
 				<walk ground="31" />
@@ -2885,7 +2892,7 @@
 			<height normal="50" grown="60" />
 		</collision>
 	</npc>
-	<npc id="18166" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18166" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2900,7 +2907,7 @@
 		<acquire exp="38975" sp="4770" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="27" />
@@ -2928,7 +2935,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="18167" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18167" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2942,7 +2949,7 @@
 		<acquire exp="38424" sp="4704" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" />
 			<speed>
 				<walk ground="27" />
@@ -2971,7 +2978,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="18168" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18168" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2986,7 +2993,7 @@
 		<acquire exp="39497" sp="4836" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="957.910356" magical="670.4563793364" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="27" />
@@ -3015,7 +3022,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="18169" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18169" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="74" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -3030,7 +3037,7 @@
 		<acquire exp="38234" sp="4680" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" />
 			<speed>
 				<walk ground="27" />
@@ -3059,7 +3066,7 @@
 			<height normal="31" grown="36" />
 		</collision>
 	</npc>
-	<npc id="18170" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18170" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3072,7 +3079,7 @@
 		<acquire exp="38274" sp="4686" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1115.60664" magical="1187.754369768" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="1115.60664" magical="1187.754369768" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="296.877222" magical="179.842014" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -3102,7 +3109,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="18171" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18171" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3116,7 +3123,7 @@
 		<acquire exp="39764" sp="4866" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="692.703828" magical="457.930728288" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="692.703828" magical="457.930728288" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="478.1237352" magical="289.637364" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -3146,7 +3153,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="18172" level="81" type="Monster" name="Imperial Guard">
+	<npc id="18172" level="78" type="Monster" name="Imperial Guard">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3159,7 +3166,7 @@
 		<acquire exp="37902" sp="4638" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="838.171536" magical="670.4563793364" random="7" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<attack physical="838.171536" magical="670.4563793364" random="10" critical="8" accuracy="2" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
 			<defence physical="359.2214376" magical="217.60884" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -3188,7 +3195,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="18173" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18173" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3203,7 +3210,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3235,7 +3242,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18174" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18174" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3252,7 +3259,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3286,7 +3293,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18175" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18175" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3302,7 +3309,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3335,7 +3342,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18176" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18176" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3350,7 +3357,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3382,7 +3389,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18177" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18177" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3399,7 +3406,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3433,7 +3440,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18178" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18178" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3449,7 +3456,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3482,7 +3489,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18179" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18179" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3497,7 +3504,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3529,7 +3536,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18180" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18180" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3546,7 +3553,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3580,7 +3587,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18181" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18181" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3596,7 +3603,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3629,7 +3636,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18182" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18182" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3644,7 +3651,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3676,7 +3683,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18183" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18183" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3693,7 +3700,7 @@
 		<acquire exp="51861" sp="6348" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3727,7 +3734,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18184" level="81" type="Monster" name="Halisha's Foreman">
+	<npc id="18184" level="78" type="Monster" name="Halisha's Foreman">
 		<parameters>
 			<param name="MoveAroundSocial" value="108" />
 			<param name="MoveAroundSocial1" value="108" />
@@ -3743,7 +3750,7 @@
 		<acquire exp="39687" sp="4860" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="7" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="37" />
@@ -3776,7 +3783,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18185" level="81" type="Monster" name="Evil Astrologer">
+	<npc id="18185" level="78" type="Monster" name="Evil Astrologer">
 		<parameters>
 			<param name="MoveAroundSocial" value="50" />
 			<param name="MoveAroundSocial1" value="50" />
@@ -3791,7 +3798,7 @@
 		<acquire exp="52372" sp="6414" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" shield="185" />
 			<speed>
 				<walk ground="22" />
@@ -3822,7 +3829,7 @@
 			<height normal="12" />
 		</collision>
 	</npc>
-	<npc id="18186" level="81" type="Monster" name="Evil Astrologer">
+	<npc id="18186" level="78" type="Monster" name="Evil Astrologer">
 		<parameters>
 			<param name="MoveAroundSocial" value="50" />
 			<param name="MoveAroundSocial1" value="50" />
@@ -3838,7 +3845,7 @@
 		<acquire exp="52672" sp="6450" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="870.827652" magical="554.0961810204" random="10" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="870.827652" magical="554.0961810204" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="434.6579448" magical="263.306676" evasion="3" shield="185" />
 			<speed>
 				<walk ground="22" />
@@ -3870,7 +3877,7 @@
 			<height normal="12" />
 		</collision>
 	</npc>
-	<npc id="18187" level="81" type="Monster" name="Knight of Darkness">
+	<npc id="18187" level="78" type="Monster" name="Knight of Darkness">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3884,7 +3891,7 @@
 		<acquire exp="51131" sp="6258" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -3913,7 +3920,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18188" level="81" type="Monster" name="Knight of Darkness">
+	<npc id="18188" level="78" type="Monster" name="Knight of Darkness">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3926,7 +3933,7 @@
 		<acquire exp="38424" sp="4704" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -3954,7 +3961,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18189" level="81" type="Monster" name="Knight of Darkness">
+	<npc id="18189" level="78" type="Monster" name="Knight of Darkness">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3968,7 +3975,7 @@
 		<acquire exp="50905" sp="6234" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -3998,7 +4005,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18190" level="81" type="Monster" name="Knight of Darkness">
+	<npc id="18190" level="78" type="Monster" name="Knight of Darkness">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4012,7 +4019,7 @@
 		<acquire exp="51131" sp="6258" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -4042,7 +4049,7 @@
 			<height normal="40" grown="48" />
 		</collision>
 	</npc>
-	<npc id="18191" level="81" type="Monster" name="Witch of dust">
+	<npc id="18191" level="78" type="Monster" name="Witch of dust">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4056,7 +4063,7 @@
 		<acquire exp="37902" sp="4638" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -4085,7 +4092,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18192" level="81" type="Monster" name="Witch of dust">
+	<npc id="18192" level="78" type="Monster" name="Witch of dust">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4100,7 +4107,7 @@
 		<acquire exp="50459" sp="6174" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -4131,7 +4138,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18193" level="81" type="Monster" name="Witch of dust">
+	<npc id="18193" level="78" type="Monster" name="Witch of dust">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4146,7 +4153,7 @@
 		<acquire exp="49711" sp="6084" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -4177,7 +4184,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18194" level="81" type="Monster" name="Witch of dust">
+	<npc id="18194" level="78" type="Monster" name="Witch of dust">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4191,7 +4198,7 @@
 		<acquire exp="50434" sp="6174" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="-3.75" attackSpeed="253" type="SWORD" range="80" distance="80" width="120" />
+			<attack physical="1159.0719" magical="981.6151849884" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="326.5649442" magical="197.826246" evasion="3" />
 			<speed>
 				<walk ground="80" />
@@ -4221,7 +4228,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18195" level="81" type="Monster" name="Signet of Emperor">
+	<npc id="18195" level="78" type="Monster" name="Signet of Emperor">
 		<parameters>
 			<param name="MoveAroundSocial" value="115" />
 			<param name="MoveAroundSocial1" value="115" />
@@ -4233,7 +4240,7 @@
 		<acquire exp="38647" sp="4728" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="1542.7245" magical="1738.991176812" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="1542.7245" magical="1738.991176812" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="245.3530746" magical="148.62981" evasion="3" />
 			<speed>
 				<walk ground="40" />
@@ -4262,7 +4269,7 @@
 			<height normal="8" />
 		</collision>
 	</npc>
-	<npc id="18196" level="81" type="Monster" name="Charm of Corner">
+	<npc id="18196" level="78" type="Monster" name="Charm of Corner">
 		<parameters>
 			<param name="AreaName" value="conquerors_weakness" />
 			<param name="type" value="0" />
@@ -4273,7 +4280,7 @@
 		<acquire exp="126242" sp="15456" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="654.265638" magical="312.7728489192" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="654.265638" magical="312.7728489192" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.52972" magical="350.461188" evasion="3" />
 			<speed>
 				<walk ground="1" />
@@ -4303,7 +4310,7 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="18197" level="81" type="Monster" name="Charm of Corner">
+	<npc id="18197" level="78" type="Monster" name="Charm of Corner">
 		<parameters>
 			<param name="AreaName" value="conquerors_pddown" />
 			<param name="type" value="1" />
@@ -4314,7 +4321,7 @@
 		<acquire exp="126242" sp="15456" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="654.265638" magical="312.7728489192" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="654.265638" magical="312.7728489192" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.52972" magical="350.461188" evasion="3" />
 			<speed>
 				<walk ground="1" />
@@ -4344,7 +4351,7 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="18198" level="81" type="Monster" name="Charm of Corner">
+	<npc id="18198" level="78" type="Monster" name="Charm of Corner">
 		<parameters>
 			<param name="AreaName" value="conquerors_poison" />
 			<param name="type" value="2" />
@@ -4355,7 +4362,7 @@
 		<acquire exp="126242" sp="15456" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="654.265638" magical="312.7728489192" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="654.265638" magical="312.7728489192" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.52972" magical="350.461188" evasion="3" />
 			<speed>
 				<walk ground="1" />
@@ -4385,7 +4392,7 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="18199" level="81" type="Monster" name="Charm of Corner">
+	<npc id="18199" level="78" type="Monster" name="Charm of Corner">
 		<parameters>
 			<param name="AreaName" value="conquerors_nonheal" />
 			<param name="type" value="3" />
@@ -4396,7 +4403,7 @@
 		<acquire exp="126242" sp="15456" />
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="2975.2369188" hpRegen="52.326" mp="1742.976" mpRegen="3.0702" />
-			<attack physical="654.265638" magical="312.7728489192" random="7" critical="8" accuracy="-3.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="654.265638" magical="312.7728489192" random="30" critical="4" accuracy="7.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="578.52972" magical="350.461188" evasion="3" />
 			<speed>
 				<walk ground="1" />

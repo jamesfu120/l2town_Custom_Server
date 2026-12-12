@@ -8,6 +8,7 @@
 		<set name="weight" val="2" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94304" name="Life Stone - Heroic Circlet" additionalName="Event" type="EtcItem">
 		<!-- Can augment Heroic Circlet when used. Augmentation Fee: Adena -->
@@ -19,6 +20,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94314" name="Elixir" type="EtcItem">
 		<!-- A potion containing a mysterious power. <Effect>. Points Ability +1. For characters level 76 or higher. Can use up to 5 -->
@@ -46,6 +48,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94341" name="Special Buff Scroll" type="EtcItem">
 		<!-- Remains for 24 hours when used. Special reward given every hour. - All Stats +1. Protected at death -->
@@ -91,6 +94,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="94378" name="Daily Consumables Cube - 10 Times" additionalName="For Aden" type="EtcItem">
 		<!-- Use to obtain the following items. <Guaranteed>. Sayha's Blessing: 20. Spirit Ore: 500. Soulshot Ticket: 10. <Can be used once a day>. <Can be used a total of 10 times> -->
@@ -100,5 +104,6 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

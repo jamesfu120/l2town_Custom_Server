@@ -27,17 +27,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a creature possesses the required amount of vitality points.<br>
+ * This condition is used to validate skill requirements based on {@code StatSet} values.
  * @author Mode
  */
 public class HasVitalityPointsSkillCondition implements ISkillCondition
 {
 	private final int _amount;
 	
+	/**
+	 * Creates a new condition to check for vitality points.<br>
+	 * This constructor initializes the required amount from a {@code StatSet}.<br>
+	 * It defaults to {@code 1} if no value is provided.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public HasVitalityPointsSkillCondition(StatSet params)
 	{
 		_amount = params.getInt("amount", 1);
 	}
 	
+	/**
+	 * Checks if the {@code caster} meets the requirements to use a specific {@code skill}.<br>
+	 * This method verifies that the {@code caster} is a player.<br>
+	 * It also checks if the player has enough vitality points.
+	 * @param caster The {@code Creature} attempting to perform the action.
+	 * @param skill The {@code Skill} being used.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

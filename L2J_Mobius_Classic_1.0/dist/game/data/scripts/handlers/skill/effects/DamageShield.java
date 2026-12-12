@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for applying a damage shield effect to an entity.<br>
+ * This class modifies stats to provide protection against incoming damage.
  * @author Sdw
  */
 public class DamageShield extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code DamageShield} effect.<br>
+	 * This constructor initializes the shield using the provided statistics.<br>
+	 * It applies the effect to the {@code Stat.REFLECT_DAMAGE_PERCENT} stat.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public DamageShield(StatSet params)
 	{
 		super(params, Stat.REFLECT_DAMAGE_PERCENT);

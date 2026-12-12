@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractItemPacket;
 
 /**
+ * This packet is used to notify the client about a change in an item list's attributes.<br>
+ * It allows for updating specific properties of items during an exchange process.
  * @author Mobius
  */
 public class ExChangeAttributeItemList extends AbstractItemPacket
@@ -36,6 +38,12 @@ public class ExChangeAttributeItemList extends AbstractItemPacket
 	private final List<ItemInfo> _itemsList;
 	private final int _itemId;
 	
+	/**
+	 * Creates a new {@code ExChangeAttributeItemList} packet.<br>
+	 * This constructor initializes the item ID and the list of items.
+	 * @param itemId The unique identifier for the item.
+	 * @param itemList The list of {@code ItemInfo} objects to be included in the packet.
+	 */
 	public ExChangeAttributeItemList(int itemId, List<ItemInfo> itemList)
 	{
 		_itemId = itemId;

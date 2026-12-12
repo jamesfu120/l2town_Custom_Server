@@ -6,7 +6,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="60000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="40000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -16,7 +17,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="70000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="50000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -26,7 +28,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -36,7 +39,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -46,7 +50,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="50000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -56,7 +61,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="60000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="40000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -66,7 +72,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="70000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="50000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -76,7 +83,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -86,7 +94,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -96,6 +105,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -106,6 +116,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -116,6 +127,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -126,7 +138,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="50000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -136,7 +149,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="60000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="40000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -146,7 +160,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="70000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="50000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -156,7 +171,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -166,7 +182,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -176,7 +193,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="50000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -186,7 +204,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="60000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="40000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -196,7 +215,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="70000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="50000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -206,7 +226,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -216,7 +237,8 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
-		<set name="price" val="170000" />
+		<set name="is_tradable" val="false" />
+		<set name="price" val="150000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
 	</item>
@@ -226,6 +248,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -236,6 +259,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -246,6 +270,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -256,6 +281,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />
@@ -266,6 +292,7 @@
 		<set name="etcitem_type" val="CASTLE_GUARD" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_tradable" val="false" />
 		<set name="price" val="100000" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="MercTicket" />

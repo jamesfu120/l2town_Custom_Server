@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Represents the result of an enchantment attempt performed by a player.<br>
+ * This packet is sent to the client to communicate whether the enchantment succeeded or failed.
  * @author Index
  */
 public class EnchantResult extends ServerPacket
@@ -61,8 +63,7 @@ public class EnchantResult extends ServerPacket
 	 */
 	public static final int DECREASE = 7; // -> set enchant to 0 in UI
 	/**
-	 * if(isAutoEnchanting || isAutoEnchantingStop) will reuse scroll if (Type == ITEME_ENCHT_AG || Type == ITEME_BLESS_ENCHT_AG || Type == ITEME_MULTI_ENCHT_AG || Type == ITEME_ANCIENT_CRYSTAL_ENCHANT_AG) IN_CASE_OF_FAILURE_THE_AGATHION_S_GROWTH_LEVEL_WILL_REMAIN_THE_SAME else Enchant failed. The
-	 * enchant skill for the corresponding item will be exactly retained. *will show item*
+	 * if(isAutoEnchanting || isAutoEnchantingStop) will reuse scroll if (Type == ITEME_ENCHT_AG || Type == ITEME_BLESS_ENCHT_AG || Type == ITEME_MULTI_ENCHT_AG || Type == ITEME_ANCIENT_CRYSTAL_ENCHANT_AG) IN_CASE_OF_FAILURE_THE_AGATHION_S_GROWTH_LEVEL_WILL_REMAIN_THE_SAME else Enchant failed. The enchant skill for the corresponding item will be exactly retained. *will show item*
 	 */
 	public static final int REMAIN = 8; // -> remaining the same with sys string
 	/**
@@ -70,8 +71,7 @@ public class EnchantResult extends ServerPacket
 	 */
 	public static final int FAILED_WITH_OPTIONS_NO_AND_NO_POINTS = 9;
 	/**
-	 * if (Type == ITEME_ENCHT_AG || Type == ITEME_BLESS_ENCHT_AG || Type == ITEME_MULTI_ENCHT_AG || Type == ITEME_ANCIENT_CRYSTAL_ENCHANT_AG) The growth failed. The agathion's growth level is reset. else Enchantment failed. You have obtained the listed items. if (isAutoEnchanting ||
-	 * isAutoEnchantingStop && SelectItemInfo.Enchanted == EnchantValue) will reuse scroll in blue auto enchant *will show item*
+	 * if (Type == ITEME_ENCHT_AG || Type == ITEME_BLESS_ENCHT_AG || Type == ITEME_MULTI_ENCHT_AG || Type == ITEME_ANCIENT_CRYSTAL_ENCHANT_AG) The growth failed. The agathion's growth level is reset. else Enchantment failed. You have obtained the listed items. if (isAutoEnchanting || isAutoEnchantingStop && SelectItemInfo.Enchanted == EnchantValue) will reuse scroll in blue auto enchant *will show item*
 	 */
 	public static final int SAFE_FAIL_02 = 10;
 	
@@ -80,6 +80,15 @@ public class EnchantResult extends ServerPacket
 	private final ItemHolder _additional;
 	private final int _enchantLevel;
 	
+	/**
+	 * Creates a new {@code EnchantResult} packet.<br>
+	 * This constructor initializes the result of an enchantment process.<br>
+	 * It handles null values for item holders by assigning default objects.
+	 * @param result The numerical outcome of the enchantment.
+	 * @param crystal The {@code ItemHolder} representing the primary crystal used.
+	 * @param additionalItem The {@code ItemHolder} representing any extra items involved.
+	 * @param enchantLevel The level reached during the enchantment process.
+	 */
 	public EnchantResult(int result, ItemHolder crystal, ItemHolder additionalItem, int enchantLevel)
 	{
 		_result = result;

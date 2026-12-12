@@ -22,7 +22,6 @@ package quests.Q10391_ASuspiciousHelper;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
@@ -39,21 +38,26 @@ public class Q10391_ASuspiciousHelper extends Quest
 	private static final int IASON = 33859;
 	
 	// Items
-	private static final int CARD = 36707; // Forged Identification Card
-	private static final int EXP_MATERTIAL = 36708; // Experimental Material
+	private static final int FORGED_IDENTIFICATION_CARD = 36707;
+	private static final int EXPERIMENTAL_MATERIAL = 36708;
+	private static final int STEEL_DOOR_GUILD_COINS = 37045;
 	
 	// Misc
 	private static final int MIN_LEVEL = 40;
 	private static final int MAX_LEVEL = 46;
+	
+	// Rewards
+	private static final int EXP_REWARD = 465948;
+	private static final int SP_REWARD = 93;
+	private static final int GUILD_COINS_REWARD = 1;
 	
 	public Q10391_ASuspiciousHelper()
 	{
 		super(10391);
 		addStartNpc(ELI);
 		addTalkId(ELI, CHEL, IASON);
-		registerQuestItems(CARD, EXP_MATERTIAL);
+		registerQuestItems(FORGED_IDENTIFICATION_CARD, EXPERIMENTAL_MATERIAL);
 		addCondLevel(MIN_LEVEL, MAX_LEVEL, "33858-06.htm");
-		addCondNotRace(Race.ERTHEIA, "33858-07.htm");
 	}
 	
 	@Override
@@ -79,8 +83,15 @@ public class Q10391_ASuspiciousHelper extends Quest
 			}
 			case "33858-04.htm":
 			{
-				giveItems(player, CARD, 1);
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
+				giveItems(player, FORGED_IDENTIFICATION_CARD, 1);
 				qs.startQuest();
+				qs.setCond(2); // arrow hack
+				qs.setCond(1);
 				htmltext = event;
 				break;
 			}
@@ -89,8 +100,8 @@ public class Q10391_ASuspiciousHelper extends Quest
 				if (qs.isCond(1))
 				{
 					qs.setCond(2, true);
-					takeItems(player, CARD, -1);
-					giveItems(player, EXP_MATERTIAL, 1);
+					takeItems(player, FORGED_IDENTIFICATION_CARD, -1);
+					giveItems(player, EXPERIMENTAL_MATERIAL, 1);
 					htmltext = event;
 				}
 				break;
@@ -100,8 +111,8 @@ public class Q10391_ASuspiciousHelper extends Quest
 				if (qs.isCond(2))
 				{
 					qs.exitQuest(false, true);
-					giveStoryQuestReward(npc, player);
-					addExpAndSp(player, 388290, 93);
+					giveItems(player, STEEL_DOOR_GUILD_COINS, GUILD_COINS_REWARD);
+					addExpAndSp(player, EXP_REWARD, SP_REWARD);
 					htmltext = event;
 				}
 				break;

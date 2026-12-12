@@ -115,7 +115,6 @@ public class TerritoryWarSuperClass extends Quest
 				
 				final ExShowScreenMessage message = new ExShowScreenMessage(kill + " and " + max, 2, 10000);
 				player.sendPacket(message);
-				
 			}
 		}
 		else if (qs.getInt("doneDate") != Calendar.getInstance().get(Calendar.DAY_OF_YEAR))

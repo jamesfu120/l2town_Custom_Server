@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 
 /**
- * Tax zone type.
+ * Represents a specific type of zone designated for taxation.<br>
+ * This class defines the behavior and properties associated with {@code TaxZone} areas.
  * @author malyelfik
  */
 public class TaxZone extends ZoneType
@@ -31,11 +32,23 @@ public class TaxZone extends ZoneType
 	private int _domainId;
 	private Castle _castle;
 	
+	/**
+	 * Creates a new instance of {@code TaxZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.
+	 * @param id The unique identification number for the tax zone.
+	 */
 	public TaxZone(int id)
 	{
 		super(id);
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this zone.<br>
+	 * It handles the {@code domainId} property specifically.<br>
+	 * Other parameters are passed to the parent class.
+	 * @param name The name of the parameter to update.
+	 * @param value The string value to assign to the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -49,6 +62,12 @@ public class TaxZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the zone.<br>
+	 * It updates the creature's status to indicate it is inside the tax zone.<br>
+	 * If the creature is an NPC, it sets its specific tax zone reference.
+	 * @param creature The {@code Creature} that entered the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -59,6 +78,12 @@ public class TaxZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the tax zone.<br>
+	 * It updates the creature's status to indicate it is no longer inside the zone.<br>
+	 * If the creature is an NPC, its tax zone reference is cleared.
+	 * @param creature The {@code Creature} that is leaving the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -70,8 +95,10 @@ public class TaxZone extends ZoneType
 	}
 	
 	/**
-	 * Gets castle associated with tax zone.
-	 * @return instance of {@link Castle} if found otherwise {@code null}
+	 * Retrieves the {@code Castle} associated with this zone.<br>
+	 * This method uses lazy loading to fetch the castle if it is not already set.<br>
+	 * It uses the internal {@code _domainId} to find the correct instance.
+	 * @return the {@code Castle} object, or {@code null} if no castle exists for this ID.
 	 */
 	public Castle getCastle()
 	{

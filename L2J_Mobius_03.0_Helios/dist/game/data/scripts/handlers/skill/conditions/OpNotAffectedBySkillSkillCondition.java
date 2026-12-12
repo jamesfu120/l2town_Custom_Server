@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a target is currently not affected by a specific skill.<br>
+ * This condition returns {@code true} only when the specified skill's effect is absent from the target.
  * @author Mobius
  */
 public class OpNotAffectedBySkillSkillCondition implements ISkillCondition
@@ -35,12 +37,26 @@ public class OpNotAffectedBySkillSkillCondition implements ISkillCondition
 	private final int _skillId;
 	private final int _skillLevel;
 	
+	/**
+	 * Creates a new condition to check if an actor is not affected by a specific skill.<br>
+	 * This constructor initializes the required skill ID and level from a {@code StatSet}.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public OpNotAffectedBySkillSkillCondition(StatSet params)
 	{
 		_skillId = params.getInt("skillId", -1);
 		_skillLevel = params.getInt("skillLevel", -1);
 	}
 	
+	/**
+	 * Checks if the {@code caster} is allowed to use a skill based on specific conditions.<br>
+	 * This method verifies that the {@code caster} is not currently affected by a certain skill.<br>
+	 * It returns {@code true} if the condition is met and {@code false} otherwise.
+	 * @param caster The creature attempting to cast the skill.
+	 * @param skill The skill being used.
+	 * @param target The object being targeted by the skill.
+	 * @return {@code true} if the caster can use the skill, {@code false} otherwise.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

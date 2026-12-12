@@ -29,8 +29,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Handles the logic for items of type {@code Book}.<br>
+ * This class manages interactions when a player opens or uses a book.<br>
+ * It processes requests to display content via {@code NpcHtmlMessage}.
+ */
 public class Book implements IItemHandler
 {
+	/**
+	 * Handles the logic when a {@code Playable} entity uses an {@code Item}.<br>
+	 * This method checks if the user is a {@code Player} and sends them HTML content.<br>
+	 * It retrieves information based on the item ID from the cache.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use action is forced.
+	 * @return {@code true} if the action was successful, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -46,13 +60,13 @@ public class Book implements IItemHandler
 		final String content = HtmCache.getInstance().getHtm(player, filename);
 		if (content == null)
 		{
-			final NpcHtmlMessage html = new NpcHtmlMessage(0, item.getId());
+			final NpcHtmlMessage html = new NpcHtmlMessage(0, itemId);
 			html.setHtml("<html><body>My Text is missing:<br>" + filename + "</body></html>");
 			player.sendPacket(html);
 		}
 		else
 		{
-			final NpcHtmlMessage itemReply = new NpcHtmlMessage(0, item.getId());
+			final NpcHtmlMessage itemReply = new NpcHtmlMessage(0, itemId);
 			itemReply.setHtml(content);
 			player.sendPacket(itemReply);
 		}

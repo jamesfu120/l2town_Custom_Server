@@ -30,16 +30,29 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
+ * Handles the spawning logic for {@code RaidbossDeathKnights}.<br>
+ * This script manages how these specific boss entities appear in the game world.
  * @author Mobius
  */
 public class RaidbossDeathKnights extends Script
 {
 	private static final int CHANCE = 10;
 	
+	/**
+	 * Private constructor for the {@code RaidbossDeathKnights} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private RaidbossDeathKnights()
 	{
 	}
 	
+	/**
+	 * Handles the logic that occurs when a creature dies.<br>
+	 * This method checks if the dead creature is a raid boss in an instance.<br>
+	 * It also verifies that the attacker is a playable character.<br>
+	 * A new spawn is created based on a random chance.
+	 * @param event The {@code OnCreatureDeath} event containing the target and attacker details.
+	 */
 	@RegisterEvent(EventType.ON_CREATURE_DEATH)
 	@RegisterType(ListenerRegisterType.NPC)
 	@NpcLevelRange(from = 20, to = 79)
@@ -65,6 +78,11 @@ public class RaidbossDeathKnights extends Script
 		addSpawn(25785 + (creature.getLevel() / 10), creature.getLocation(), true, 900000);
 	}
 	
+	/**
+	 * This is the entry point for the {@code RaidbossDeathKnights} script.<br>
+	 * It initializes a new instance of the class to start the logic.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new RaidbossDeathKnights();

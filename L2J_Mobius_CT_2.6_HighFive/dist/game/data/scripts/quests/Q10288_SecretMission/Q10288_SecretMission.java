@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q10288_SecretMission;
 
@@ -25,7 +29,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Secret Mission (10288)
- * @author Gnacik
+ * @author Mobius
  */
 public class Q10288_SecretMission extends Quest
 {
@@ -36,6 +40,9 @@ public class Q10288_SecretMission extends Quest
 	
 	// Item
 	private static final int LETTER = 15529;
+	
+	// Misc
+	private static final int MIN_LEVEL = 82;
 	
 	// Location
 	private static final Location TELEPORT = new Location(118833, -80589, -2688);
@@ -55,57 +62,83 @@ public class Q10288_SecretMission extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return getNoQuestMsg(player);
+			return null;
 		}
-		
-		String htmltext = event;
 		
 		switch (event)
 		{
+			case "31350-02.html":
+			case "31350-04.htm":
+			{
+				return (qs.isCreated() && (player.getLevel() >= MIN_LEVEL)) ? event : null;
+			}
 			case "31350-03.html":
 			{
-				if (player.getLevel() < 82)
+				if (!qs.isCreated())
 				{
-					htmltext = "31350-02b.html";
+					return null;
 				}
-				break;
+				
+				// Dominic sizes the recruit up before he says anything useful.
+				return (player.getLevel() >= MIN_LEVEL) ? event : "31350-02b.html";
 			}
 			case "31350-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				giveItems(player, LETTER, 1);
-				break;
+				return event;
+			}
+			case "32780-02.html":
+			{
+				return (qs.isCond(1) && hasQuestItems(player, LETTER)) ? event : null;
 			}
 			case "32780-03.html":
 			{
-				if (qs.isCond(1) && hasQuestItems(player, LETTER))
+				if (!qs.isCond(1) || !hasQuestItems(player, LETTER))
 				{
-					qs.setCond(2, true);
+					return null;
 				}
-				break;
+				
+				qs.setCond(2, true);
+				return event;
+			}
+			case "32780-06.html":
+			{
+				return qs.isCond(2) ? event : null;
+			}
+			case "32757-02.html":
+			{
+				return (qs.isCond(2) && hasQuestItems(player, LETTER)) ? event : null;
 			}
 			case "32757-03.html":
 			{
-				if (qs.isCond(2) && hasQuestItems(player, LETTER))
+				if (!qs.isCond(2) || !hasQuestItems(player, LETTER))
 				{
-					giveAdena(player, 106583, true);
-					addExpAndSp(player, 417788, 46320);
-					qs.exitQuest(false, true);
+					return null;
 				}
-				break;
+				
+				giveAdena(player, 106583, true);
+				addExpAndSp(player, 417788, 46320);
+				qs.exitQuest(false, true);
+				return event;
 			}
 			case "teleport":
 			{
 				if ((npc.getId() == AQUILANI) && qs.isCompleted())
 				{
 					player.teleToLocation(TELEPORT);
-					return null;
 				}
-				break;
+				
+				return null;
 			}
 		}
 		
-		return htmltext;
+		return null;
 	}
 	
 	@Override
@@ -156,16 +189,13 @@ public class Q10288_SecretMission extends Quest
 			}
 			case AQUILANI:
 			{
-				if (qs.isStarted())
+				if (qs.isCond(1) && hasQuestItems(player, LETTER))
 				{
-					if (qs.isCond(1) && hasQuestItems(player, LETTER))
-					{
-						htmltext = "32780-01.html";
-					}
-					else if (qs.isCond(2))
-					{
-						htmltext = "32780-04.html";
-					}
+					htmltext = "32780-01.html";
+				}
+				else if (qs.isCond(2))
+				{
+					htmltext = "32780-04.html";
 				}
 				break;
 			}

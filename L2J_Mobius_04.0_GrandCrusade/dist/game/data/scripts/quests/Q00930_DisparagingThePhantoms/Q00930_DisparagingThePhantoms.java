@@ -29,9 +29,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.NpcLogListHolder;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 
@@ -40,7 +40,7 @@ import quests.Q10457_KefensisIllusion.Q10457_KefensisIllusion;
 /**
  * Disparaging the Phantoms (930)
  * @URL https://l2wiki.com/Disparaging_the_Phantoms
- * @author Dmitri
+ * @author Dmitri, Mobius
  */
 public class Q00930_DisparagingThePhantoms extends Quest
 {
@@ -110,6 +110,11 @@ public class Q00930_DisparagingThePhantoms extends Quest
 			}
 			case "select_mission":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.BLACKBIRD_CLAN) < 5)
 				{
@@ -133,12 +138,22 @@ public class Q00930_DisparagingThePhantoms extends Quest
 			}
 			case "34230-07.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34230-07a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3, true);
 				htmltext = event;
 				break;
@@ -167,7 +182,7 @@ public class Q00930_DisparagingThePhantoms extends Quest
 							
 							addExpAndSp(player, 12113489880L, 12113460);
 							addFactionPoints(player, Faction.BLACKBIRD_CLAN, 100);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -195,7 +210,7 @@ public class Q00930_DisparagingThePhantoms extends Quest
 							
 							addExpAndSp(player, 24226979760L, 24226920);
 							addFactionPoints(player, Faction.BLACKBIRD_CLAN, 200);
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							htmltext = event;
 						}
 						else
@@ -263,7 +278,7 @@ public class Q00930_DisparagingThePhantoms extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = getAlreadyCompletedMsg(player, QuestType.DAILY);
+					htmltext = getAlreadyCompletedMsg(player, QuestFinishType.DAILY);
 				}
 				else
 				{

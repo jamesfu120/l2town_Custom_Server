@@ -28,14 +28,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Format: (ch) d[ddddd] <br>
- * Updated to the latest version of the Cursed Sword - Prelude of War 2019
+ * This packet sends the location of a cursed weapon to the client.<br>
+ * It contains a {@code double} value representing the coordinates in the format {@code (ch) d[ddddd]}.
  * @author -Wooden-, Notorion
  */
 public class ExCursedWeaponLocation extends ServerPacket
 {
 	private final List<CursedWeaponInfo> _cursedWeaponInfo;
 	
+	/**
+	 * Creates a new {@code ExCursedWeaponLocation} packet.<br>
+	 * This constructor initializes the list of weapon information.
+	 * @param cursedWeaponInfo The list of {@code CursedWeaponInfo} objects to include.
+	 */
 	public ExCursedWeaponLocation(List<CursedWeaponInfo> cursedWeaponInfo)
 	{
 		_cursedWeaponInfo = cursedWeaponInfo;

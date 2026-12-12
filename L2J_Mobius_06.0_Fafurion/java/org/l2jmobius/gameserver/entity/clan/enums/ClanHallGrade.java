@@ -17,6 +17,9 @@
 package org.l2jmobius.gameserver.entity.clan.enums;
 
 /**
+ * Defines the different grade levels for a {@code ClanHall}.<br>
+ * These grades determine the properties and limitations of the hall.<br>
+ * Use this enum to categorize halls based on their progression level.
  * @author St3eT
  */
 public enum ClanHallGrade
@@ -30,13 +33,20 @@ public enum ClanHallGrade
 	
 	private final int _gradeValue;
 	
+	/**
+	 * This is a private constructor for the {@code ClanHallGrade} enum.<br>
+	 * It initializes the internal grade value.
+	 * @param gradeValue The integer value assigned to this specific grade.
+	 */
 	private ClanHallGrade(int gradeValue)
 	{
 		_gradeValue = gradeValue;
 	}
 	
 	/**
-	 * @return the grade value.
+	 * Retrieves the numerical value associated with this {@code ClanHallGrade}.<br>
+	 * This value represents the specific grade level.
+	 * @return The integer value of the grade.
 	 */
 	public int getGradeValue()
 	{

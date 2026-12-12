@@ -28,6 +28,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the results of a multi-enchant operation to the client.<br>
+ * It contains the list of items that were processed during the enchantment.<br>
+ * Use this class to inform the player about the outcome of their request.
  * @author Index
  */
 public class ExResultSetMultiEnchantItemList extends ServerPacket
@@ -35,6 +38,12 @@ public class ExResultSetMultiEnchantItemList extends ServerPacket
 	private final Player _player;
 	private final int _resultType;
 	
+	/**
+	 * Creates a new {@code ExResultSetMultiEnchantItemList} packet.<br>
+	 * This packet sends the results of a multi-enchant action to a specific player.
+	 * @param player The {@code Player} who performed the enchantment.
+	 * @param resultType The integer code representing the type of result obtained.
+	 */
 	public ExResultSetMultiEnchantItemList(Player player, int resultType)
 	{
 		_player = player;

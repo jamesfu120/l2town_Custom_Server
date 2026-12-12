@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExSendUIEvent;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * This class handles the logic and events for the {@code SpiritForest} instance.<br>
+ * It manages script execution for players entering this specific zone.
  * @author Manax, Mobius
  */
 public class SpiritForest extends InstanceScript
@@ -44,18 +46,31 @@ public class SpiritForest extends InstanceScript
 		314, // lv. 105
 	};
 	
+	/**
+	 * Initializes the {@code SpiritForest} instance script.<br>
+	 * Sets up the required template IDs for this zone.<br>
+	 * Registers the leave ID for the instance.
+	 */
 	public SpiritForest()
 	{
 		super(TEMPLATE_IDS);
 		addInstanceLeaveId(TEMPLATE_IDS);
 	}
 	
+	/**
+	 * Handles specific events triggered within the Spirit Forest instance.<br>
+	 * This method checks requirements for entering the instance based on party status and location.<br>
+	 * It validates if the player is a leader, meets distance requirements, and is not already in another zone.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} associated with the event.
+	 * @param player The {@code Player} who triggered the event.
+	 * @return A {@code String} result or {@code null} if no action is taken.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		if (event.contains("enterInstance"))
 		{
-			
 			final int templateId = event.contains("110") ? TEMPLATE_IDS[0] : TEMPLATE_IDS[1];
 			if (player.isInParty())
 			{
@@ -112,6 +127,14 @@ public class SpiritForest extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters an {@code Instance}.<br>
+	 * It handles the initial logic for entering the area.<br>
+	 * It sends a UI event to show the remaining time to the player.
+	 * @param player The {@code Player} who is entering the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the first time the player enters.
+	 */
 	@Override
 	protected void onEnter(Player player, Instance instance, boolean firstEnter)
 	{
@@ -119,12 +142,24 @@ public class SpiritForest extends InstanceScript
 		player.sendPacket(new ExSendUIEvent(player, false, false, Math.min(3600000, (int) (instance.getRemainingTime() / 1000)), 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This method is called when a {@code Player} leaves an {@code Instance}.<br>
+	 * It handles the cleanup logic for the player's session.<br>
+	 * It sends a UI event to the player to reset their timer.
+	 * @param player The {@code Player} who is leaving the instance.
+	 * @param instance The {@code Instance} that the player is exiting.
+	 */
 	@Override
 	public void onInstanceLeave(Player player, Instance instance)
 	{
 		player.sendPacket(new ExSendUIEvent(player, true, false, 3600, 0, NpcStringId.TIME_LEFT));
 	}
 	
+	/**
+	 * This is the main entry point for the {@code SpiritForest} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new SpiritForest();

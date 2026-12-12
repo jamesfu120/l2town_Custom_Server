@@ -24,6 +24,10 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is sent to the client when a new target has been selected.<br>
+ * It informs the game client which entity is currently being targeted by the player.
+ */
 public class TargetSelected extends ServerPacket
 {
 	private final int _objectId;
@@ -33,11 +37,13 @@ public class TargetSelected extends ServerPacket
 	private final int _z;
 	
 	/**
-	 * @param objectId
-	 * @param targetId
-	 * @param x
-	 * @param y
-	 * @param z
+	 * Creates a new {@code TargetSelected} packet.<br>
+	 * This packet informs the client about a selected target and its position.
+	 * @param objectId The ID of the source object.
+	 * @param targetId The ID of the target object.
+	 * @param x The X coordinate of the target.
+	 * @param y The Y coordinate of the target.
+	 * @param z The Z coordinate of the target.
 	 */
 	public TargetSelected(int objectId, int targetId, int x, int y, int z)
 	{

@@ -24,12 +24,18 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet informs the client to stop an active auto-attack sequence.<br>
+ * It is used by {@code AutoAttackStop} to synchronize the combat state between the server and the client.
+ */
 public class AutoAttackStop extends ServerPacket
 {
 	private final int _targetObjId;
 	
 	/**
-	 * @param targetObjId
+	 * Stops the auto-attack on a specific target.<br>
+	 * This packet informs the client to cease attacking an object.
+	 * @param targetObjId The unique identifier of the target object.
 	 */
 	public AutoAttackStop(int targetObjId)
 	{
@@ -43,6 +49,12 @@ public class AutoAttackStop extends ServerPacket
 		buffer.writeInt(_targetObjId);
 	}
 	
+	/**
+	 * Checks if this packet can be dropped by the server.<br>
+	 * This method currently always returns {@code true}.
+	 * @param client The {@code GameClient} instance to check.
+	 * @return {@code true} if the packet can be dropped, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canBeDropped(GameClient client)
 	{

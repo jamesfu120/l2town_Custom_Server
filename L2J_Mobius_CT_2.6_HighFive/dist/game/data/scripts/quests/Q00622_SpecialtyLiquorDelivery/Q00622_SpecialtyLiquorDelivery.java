@@ -31,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
  * Specialty Liquor Delivery (622)
- * @author Janiko
+ * @author Mobius
  */
 public class Q00622_SpecialtyLiquorDelivery extends Quest
 {
@@ -83,7 +83,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 		{
 			case "31521-03.htm":
 			{
-				if (qs.isCreated())
+				if (qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 				{
 					qs.startQuest();
 					giveItems(player, SPECIAL_DRINK, 5);
@@ -131,7 +131,9 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			case "31545-02.html":
 			case "31546-02.html":
 			{
-				if (TALKERS.contains(npc.getId()) && qs.isCond(TALKERS.indexOf(npc.getId()) + 2))
+				// Boxed once, since both list lookups take an Integer.
+				final Integer npcId = npc.getId();
+				if (TALKERS.contains(npcId) && qs.isCond(TALKERS.indexOf(npcId) + 2))
 				{
 					if (hasQuestItems(player, SPECIAL_DRINK))
 					{
@@ -142,7 +144,7 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					}
 					else
 					{
-						htmltext = npc.getId() + "-03.html";
+						htmltext = npcId + "-03.html";
 					}
 				}
 				break;
@@ -154,23 +156,23 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 					final int rnd = getRandom(1000);
 					if (rnd < 800)
 					{
-						rewardItems(player, QUICK_STEP_POTION, 1);
+						giveItems(player, QUICK_STEP_POTION, 1);
 						giveAdena(player, 18800, true);
 					}
 					else if (rnd < 880)
 					{
-						rewardItems(player, SEALED_RING_OF_AURAKYRA, 1);
+						giveItems(player, SEALED_RING_OF_AURAKYRA, 1);
 					}
 					else if (rnd < 960)
 					{
-						rewardItems(player, SEALED_SANDDRAGONS_EARING, 1);
+						giveItems(player, SEALED_SANDDRAGONS_EARING, 1);
 					}
 					else
 					{
-						rewardItems(player, SEALED_DRAGON_NECKLACE, 1);
+						giveItems(player, SEALED_DRAGON_NECKLACE, 1);
 					}
 					
-					qs.exitQuest(true, true);
+					qs.exitQuest(false, true);
 					htmltext = event;
 				}
 				break;
@@ -184,8 +186,9 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = getQuestState(talker, true);
+		final int npcId = npc.getId();
 		String htmltext = getNoQuestMsg(talker);
-		switch (npc.getId())
+		switch (npcId)
 		{
 			case JEREMY:
 			{
@@ -236,21 +239,16 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			{
 				if (qs.isStarted())
 				{
-					switch (qs.getCond())
+					if (qs.isCond(1))
 					{
-						case 1:
+						if (getQuestItemsCount(talker, SPECIAL_DRINK) >= 5)
 						{
-							if (getQuestItemsCount(talker, SPECIAL_DRINK) >= 5)
-							{
-								htmltext = "31547-01.html";
-							}
-							break;
+							htmltext = "31547-01.html";
 						}
-						case 2:
-						{
-							htmltext = "31547-04.html";
-							break;
-						}
+					}
+					else if (qs.isCond(2))
+					{
+						htmltext = "31547-04.html";
 					}
 				}
 				break;
@@ -262,14 +260,14 @@ public class Q00622_SpecialtyLiquorDelivery extends Quest
 			{
 				if (qs.isStarted())
 				{
-					final int cond = TALKERS.indexOf(npc.getId()) + 2;
+					final int cond = TALKERS.indexOf(npcId) + 2;
 					if (qs.isCond(cond) && hasQuestItems(talker, SPECIAL_DRINK_PRICE)) // 2,3,4,5
 					{
-						htmltext = npc.getId() + "-01.html";
+						htmltext = npcId + "-01.html";
 					}
 					else if (qs.isCond(cond + 1)) // 3,4,5,6
 					{
-						htmltext = npc.getId() + "-04.html";
+						htmltext = npcId + "-04.html";
 					}
 				}
 				break;

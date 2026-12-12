@@ -95,6 +95,11 @@ public class Q10786_ResidentProblemSolver extends Quest
 			}
 			case "33867-05.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}

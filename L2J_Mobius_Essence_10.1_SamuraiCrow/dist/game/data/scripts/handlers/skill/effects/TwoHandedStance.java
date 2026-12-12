@@ -27,17 +27,30 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the effects associated with the {@code TwoHandedStance} skill.<br>
+ * This class manages how the stance modifies creature stats and behaviors.
  * @author NasSeKa
  */
 public class TwoHandedStance extends AbstractEffect
 {
 	private final double _amount;
 	
+	/**
+	 * Creates a new {@code TwoHandedStance} effect.<br>
+	 * This constructor initializes the stance using provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public TwoHandedStance(StatSet params)
 	{
 		_amount = params.getDouble("amount", 0);
 	}
 	
+	/**
+	 * Applies a physical attack boost to the target.<br>
+	 * The amount is based on the {@code _amount} field and the target's shield defense.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

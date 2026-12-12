@@ -102,6 +102,11 @@ public class Q10825_ForVictory extends Quest
 			}
 			case "30870-06.html":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				qs.set("TimeCheck", 0);
 				htmltext = event;
@@ -109,6 +114,11 @@ public class Q10825_ForVictory extends Quest
 			}
 			case "30870-06a.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(3);
 				htmltext = event;
 				break;
@@ -219,7 +229,6 @@ public class Q10825_ForVictory extends Quest
 						}
 						break;
 					}
-					
 				}
 			}
 				break;

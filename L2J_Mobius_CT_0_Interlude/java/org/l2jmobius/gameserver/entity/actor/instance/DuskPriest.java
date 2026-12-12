@@ -27,11 +27,18 @@ import org.l2jmobius.gameserver.mechanics.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
+/**
+ * Represents the {@code DuskPriest} instance actor.<br>
+ * This class handles the specific behavior and logic for this unique NPC type.<br>
+ * It extends the base functionality provided by {@code SignsPriest}.
+ */
 public class DuskPriest extends SignsPriest
 {
 	/**
-	 * Creates a dusk priest.
-	 * @param template the dusk priest NPC template
+	 * Creates a new instance of a {@code DuskPriest}.<br>
+	 * This constructor initializes the entity using the provided template.<br>
+	 * It also sets the specific {@code InstanceType} for this actor.
+	 * @param template The {@code NpcTemplate} used to create the priest.
 	 */
 	public DuskPriest(NpcTemplate template)
 	{
@@ -39,6 +46,14 @@ public class DuskPriest extends SignsPriest
 		setInstanceType(InstanceType.DuskPriest);
 	}
 	
+	/**
+	 * Handles feedback when a player uses a bypass command.<br>
+	 * This method checks if the {@code command} starts with "Chat".<br>
+	 * If it does, it opens the chat window for the {@code player}.<br>
+	 * Otherwise, it passes the command to the superclass.
+	 * @param player The {@code Player} who sent the command.
+	 * @param command The string content of the bypass command.
+	 */
 	@Override
 	public void onBypassFeedback(Player player, String command)
 	{
@@ -52,6 +67,12 @@ public class DuskPriest extends SignsPriest
 		}
 	}
 	
+	/**
+	 * Displays the appropriate chat window to a player.<br>
+	 * The content of the window depends on the current game period and cabal status.<br>
+	 * It sends an {@code ActionFailed} packet before showing the HTML message.
+	 * @param player The {@code Player} who will view the chat window.
+	 */
 	@Override
 	public void showChatWindow(Player player)
 	{
@@ -79,24 +100,30 @@ public class DuskPriest extends SignsPriest
 				}
 				else if (isSealValidationPeriod)
 				{
-					if (compWinner == SevenSigns.CABAL_DUSK)
+					switch (compWinner)
 					{
-						if (compWinner != sealGnosisOwner)
+						case SevenSigns.CABAL_DUSK:
 						{
-							filename += "dusk_priest_2c.htm";
+							if (compWinner != sealGnosisOwner)
+							{
+								filename += "dusk_priest_2c.htm";
+							}
+							else
+							{
+								filename += "dusk_priest_2a.htm";
+							}
+							break;
 						}
-						else
+						case SevenSigns.CABAL_NULL:
 						{
-							filename += "dusk_priest_2a.htm";
+							filename += "dusk_priest_2d.htm";
+							break;
 						}
-					}
-					else if (compWinner == SevenSigns.CABAL_NULL)
-					{
-						filename += "dusk_priest_2d.htm";
-					}
-					else
-					{
-						filename += "dusk_priest_2b.htm";
+						default:
+						{
+							filename += "dusk_priest_2b.htm";
+							break;
+						}
 					}
 				}
 				else
@@ -129,17 +156,23 @@ public class DuskPriest extends SignsPriest
 				}
 				else if (isSealValidationPeriod)
 				{
-					if (compWinner == SevenSigns.CABAL_DUSK)
+					switch (compWinner)
 					{
-						filename += "dusk_priest_4.htm";
-					}
-					else if (compWinner == SevenSigns.CABAL_NULL)
-					{
-						filename += "dusk_priest_2d.htm";
-					}
-					else
-					{
-						filename += "dusk_priest_2b.htm";
+						case SevenSigns.CABAL_DUSK:
+						{
+							filename += "dusk_priest_4.htm";
+							break;
+						}
+						case SevenSigns.CABAL_NULL:
+						{
+							filename += "dusk_priest_2d.htm";
+							break;
+						}
+						default:
+						{
+							filename += "dusk_priest_2b.htm";
+							break;
+						}
 					}
 				}
 				else
@@ -150,9 +183,10 @@ public class DuskPriest extends SignsPriest
 			}
 		}
 		
-		final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+		final int objectId = getObjectId();
+		final NpcHtmlMessage html = new NpcHtmlMessage(objectId);
 		html.setFile(player, filename);
-		html.replace("%objectId%", String.valueOf(getObjectId()));
+		html.replace("%objectId%", String.valueOf(objectId));
 		player.sendPacket(html);
 	}
 }

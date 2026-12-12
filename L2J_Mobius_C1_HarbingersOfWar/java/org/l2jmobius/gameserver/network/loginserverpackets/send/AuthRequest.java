@@ -26,12 +26,8 @@ import java.util.List;
 import org.l2jmobius.commons.network.packet.SimpleWritablePacket;
 
 /**
- * Game server authentication request to the login server.<br>
- * Signature compatible with existing callsites.
- * <ul>
- * <li>Opcode: 0x01.</li>
- * <li>Payload: id (byte), acceptAlt (byte), reserveHost (byte), host1 (String), host2 (String), port (short), maxPlayers (int), hexIdLen (int), hexId (bytes).</li>
- * </ul>
+ * Represents an authentication request sent from the game server to the login server.<br>
+ * This packet uses opcode {@code 0x01} and contains various configuration data such as host information and player limits.
  * @author BazookaRpm
  */
 public class AuthRequest extends SimpleWritablePacket
@@ -49,15 +45,16 @@ public class AuthRequest extends SimpleWritablePacket
 	private final List<String> _hosts;
 	
 	/**
-	 * Auth constructor matching (id, acceptAlternate, hexid, port, reserveHost, maxplayer, subnets, hosts).
-	 * @param id server id
-	 * @param acceptAlternate allow alternate ID
-	 * @param hexid server hexadecimal id
-	 * @param port bind port
-	 * @param reserveHost reserve host flag
-	 * @param maxplayer max players
-	 * @param subnets subnet list
-	 * @param hosts host list
+	 * Creates a new {@code AuthRequest} with the specified server configuration.<br>
+	 * This constructor initializes all required fields for the authentication packet.
+	 * @param id The unique identifier for the server.
+	 * @param acceptAlternate A boolean indicating if alternate IDs are allowed.
+	 * @param hexid The hexadecimal ID of the server.
+	 * @param port The network port to bind to.
+	 * @param reserveHost A boolean flag to reserve the host.
+	 * @param maxplayer The maximum number of players allowed.
+	 * @param subnets A list of allowed subnets.
+	 * @param hosts A list of allowed hosts.
 	 */
 	public AuthRequest(int id, boolean acceptAlternate, byte[] hexid, int port, boolean reserveHost, int maxplayer, List<String> subnets, List<String> hosts)
 	{
@@ -72,7 +69,8 @@ public class AuthRequest extends SimpleWritablePacket
 	}
 	
 	/**
-	 * Serializes the authentication payload.
+	 * Writes the packet data to the output stream.<br>
+	 * This method serializes all fields into the network buffer.
 	 */
 	@Override
 	public void write()
@@ -81,8 +79,9 @@ public class AuthRequest extends SimpleWritablePacket
 		writeByte(_id);
 		writeByte(_acceptAlternate ? 0x01 : 0x00);
 		writeByte(_reserveHost ? 0x01 : 0x00);
-		writeString(_hosts.isEmpty() ? "127.0.0.1" : _hosts.get(2));
-		writeString(_hosts.isEmpty() ? "127.0.0.1" : _hosts.get(0));
+		final boolean hostsEmpty = _hosts.isEmpty();
+		writeString(hostsEmpty ? "127.0.0.1" : _hosts.get(2));
+		writeString(hostsEmpty ? "127.0.0.1" : _hosts.get(0));
 		writeShort(_port);
 		writeInt(_maxPlayers);
 		writeInt(_hexId.length);

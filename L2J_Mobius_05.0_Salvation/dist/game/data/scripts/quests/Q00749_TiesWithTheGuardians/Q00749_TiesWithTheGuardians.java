@@ -30,9 +30,9 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcMenuSelect;
 import org.l2jmobius.gameserver.mechanics.script.Faction;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
@@ -82,6 +82,11 @@ public final class Q00749_TiesWithTheGuardians extends Quest
 			}
 			case "quest_accept":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				if (player.getFactionLevel(Faction.MOTHER_TREE_GUARDIANS) >= 1)
 				{
@@ -188,7 +193,7 @@ public final class Q00749_TiesWithTheGuardians extends Quest
 					{
 						if (qs.isCond(4))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							addExpAndSp(player, 1288579410L, 1288530);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, REWARD_BASIC);
 							showHtmlFile(player, "guardian_rapini_q0749_13.htm", npc);
@@ -208,7 +213,7 @@ public final class Q00749_TiesWithTheGuardians extends Quest
 						{
 							if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 							{
-								qs.exitQuest(QuestType.DAILY, true);
+								qs.exitQuest(QuestFinishType.DAILY, true);
 								takeItems(player, FACTION_AMITY_TOKEN, 1);
 								addExpAndSp(player, 1288579410L * 2, 1288530 * 2);
 								addFactionPoints(player, Faction.GIANT_TRACKERS, REWARD_BASIC * 2);
@@ -230,7 +235,7 @@ public final class Q00749_TiesWithTheGuardians extends Quest
 					{
 						if (qs.isCond(5))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							addExpAndSp(player, 2577158820L, 2577060);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, REWARD_INTERMEDIATE);
 							showHtmlFile(player, "guardian_rapini_q0749_13a.htm", npc);
@@ -248,7 +253,7 @@ public final class Q00749_TiesWithTheGuardians extends Quest
 					{
 						if (hasQuestItems(player, FACTION_AMITY_TOKEN))
 						{
-							qs.exitQuest(QuestType.DAILY, true);
+							qs.exitQuest(QuestFinishType.DAILY, true);
 							takeItems(player, FACTION_AMITY_TOKEN, 1);
 							addExpAndSp(player, 2577158820L * 2, 2577060 * 2);
 							addFactionPoints(player, Faction.GIANT_TRACKERS, REWARD_INTERMEDIATE * 2);

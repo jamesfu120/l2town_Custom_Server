@@ -21,7 +21,8 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 
 /**
- * A Town zone
+ * Represents a town area within the game world.<br>
+ * This {@code TownZone} type defines specific behaviors and properties for player settlements.
  * @author durgus
  */
 public class TownZone extends ZoneType
@@ -29,6 +30,12 @@ public class TownZone extends ZoneType
 	private int _townId;
 	private int _taxById;
 	
+	/**
+	 * Creates a new instance of {@code TownZone}.<br>
+	 * This constructor initializes the zone with a specific identifier.<br>
+	 * It sets the default tax ID to {@code 0}.
+	 * @param id The unique identifier for the town zone.
+	 */
 	public TownZone(int id)
 	{
 		super(id);
@@ -36,6 +43,13 @@ public class TownZone extends ZoneType
 		_taxById = 0;
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for this {@code TownZone}.<br>
+	 * It updates the internal ID values based on the provided name.<br>
+	 * If the name is not recognized, it passes the value to the parent class.
+	 * @param name The name of the parameter to set.
+	 * @param value The string value associated with the parameter.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -53,12 +67,22 @@ public class TownZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} enters the town zone.<br>
+	 * It updates the creature's status to indicate it is inside a {@code ZoneId}.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
 		creature.setInsideZone(ZoneId.TOWN, true);
 	}
 	
+	/**
+	 * This method is called when a {@code Creature} leaves the town zone.<br>
+	 * It updates the creature's status to indicate it is no longer inside a town.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -66,8 +90,9 @@ public class TownZone extends ZoneType
 	}
 	
 	/**
-	 * Returns this zones town id (if any)
-	 * @return
+	 * Retrieves the unique identifier for this town.<br>
+	 * This value is used to identify the specific town in the game world.
+	 * @return The {@code int} ID of the town.
 	 */
 	public int getTownId()
 	{
@@ -75,8 +100,9 @@ public class TownZone extends ZoneType
 	}
 	
 	/**
-	 * Returns this town zones castle id
-	 * @return
+	 * Retrieves the tax identifier for this town zone.<br>
+	 * This value is used to determine specific tax rules.
+	 * @return The {@code int} value of the tax ID.
 	 */
 	public int getTaxById()
 	{

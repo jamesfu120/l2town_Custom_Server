@@ -24,108 +24,57 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.network.NpcStringId;
 
 /**
- * Defines a single walking node for NPC routes.<br>
- * Extends {@link Location} and adds route execution metadata.
- * <ul>
- * <li>Delay tracking for per-node wait time.</li>
- * <li>Movement mode (walk/run) selection.</li>
- * <li>Optional chat text handling.</li>
- * </ul>
- * @author BazookaRpm
+ * Immutable single point of a walking route.<br>
+ * Extends {@code Location} with the wait delay at the point, the movement mode and optional chat said on arrival.
+ * @author Mobius
  */
 public class WalkNode extends Location
 {
-	// Constants.
-	private static final int NO_DELAY = 0;
-	private static final byte MOVE_WALK = 0;
-	private static final byte MOVE_RUN = 1;
-	private static final byte CHAT_EMPTY = 0;
-	private static final byte CHAT_PRESENT = 1;
-	private static final String EMPTY_TEXT = "";
-	
-	// Node Data.
-	private final int _delayMs;
-	private final byte _moveMode;
-	private final byte _chatState;
+	private final int _delay;
+	private final boolean _run;
 	private final NpcStringId _npcString;
 	private final String _chatText;
+	private final int _talkerNpcId;
 	
 	/**
-	 * Creates a new walking node.<br>
-	 * Coordinates are stored in {@link Location} and metadata locally.
-	 * @param moveX X coordinate.
-	 * @param moveY Y coordinate.
-	 * @param moveZ Z coordinate.
-	 * @param delay Delay in milliseconds.
-	 * @param runToLocation {@code true} to run to the node.
-	 * @param npcString Optional NpcStringId, or {@code null}.
-	 * @param chatText Optional chat text, or {@code null}.
+	 * Creates a new {@code WalkNode}.
+	 * @param x The X coordinate of the node.
+	 * @param y The Y coordinate of the node.
+	 * @param z The Z coordinate of the node.
+	 * @param delay The wait time in seconds at this node.
+	 * @param run Set to {@code true} to run to this node, {@code false} to walk.
+	 * @param npcString The {@code NpcStringId} said on arrival, or {@code null}.
+	 * @param chatText The custom text said on arrival, or {@code null}.
+	 * @param talkerNpcId The NPC id of the follower saying the line, or 0 for the route walker itself.
 	 */
-	public WalkNode(int moveX, int moveY, int moveZ, int delay, boolean runToLocation, NpcStringId npcString, String chatText)
+	public WalkNode(int x, int y, int z, int delay, boolean run, NpcStringId npcString, String chatText, int talkerNpcId)
 	{
-		super(moveX, moveY, moveZ);
-		
-		_delayMs = delay;
-		
-		byte mode;
-		if (runToLocation)
-		{
-			mode = MOVE_RUN;
-		}
-		else
-		{
-			mode = MOVE_WALK;
-		}
-		_moveMode = mode;
-		
-		String text = chatText;
-		if (text == null)
-		{
-			text = EMPTY_TEXT;
-		}
-		
-		byte state;
-		if (text.isEmpty())
-		{
-			state = CHAT_EMPTY;
-		}
-		else
-		{
-			state = CHAT_PRESENT;
-		}
-		_chatState = state;
-		
+		super(x, y, z);
+		_delay = delay;
+		_run = run;
 		_npcString = npcString;
-		_chatText = text;
+		_chatText = chatText == null ? "" : chatText;
+		_talkerNpcId = talkerNpcId;
 	}
 	
 	/**
-	 * Gets the configured delay.
-	 * @return The delay
+	 * @return The wait time in seconds at this node.
 	 */
 	public int getDelay()
 	{
-		final int value = _delayMs;
-		if (value == NO_DELAY)
-		{
-			return NO_DELAY;
-		}
-		
-		return value;
+		return _delay;
 	}
 	
 	/**
-	 * Checks whether the node should be reached running.
-	 * @return {@code true} if running
+	 * @return {@code true} if the NPC should run to this node, {@code false} to walk.
 	 */
 	public boolean runToLocation()
 	{
-		return _moveMode == MOVE_RUN;
+		return _run;
 	}
 	
 	/**
-	 * Gets the NpcStringId for this node.
-	 * @return The NpcStringId
+	 * @return The {@code NpcStringId} said on arrival, or {@code null} if none.
 	 */
 	public NpcStringId getNpcString()
 	{
@@ -133,21 +82,18 @@ public class WalkNode extends Location
 	}
 	
 	/**
-	 * Gets the chat text for this node.
-	 * @return The chat text
+	 * @return The custom chat text said on arrival, or an empty string if none.
 	 */
 	public String getChatText()
 	{
-		if (_npcString != null)
-		{
-			throw new IllegalStateException("NpcStringId is defined for this walker node!");
-		}
-		
-		if (_chatState == CHAT_PRESENT)
-		{
-			return _chatText;
-		}
-		
-		return EMPTY_TEXT;
+		return _chatText;
+	}
+	
+	/**
+	 * @return The NPC id of the follower saying the line, or 0 for the route walker itself.
+	 */
+	public int getTalkerNpcId()
+	{
+		return _talkerNpcId;
 	}
 }

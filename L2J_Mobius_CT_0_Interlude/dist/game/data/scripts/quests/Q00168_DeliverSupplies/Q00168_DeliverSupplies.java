@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Deliver Supplies (168)
+ */
 public class Q00168_DeliverSupplies extends Quest
 {
 	// NPCs
@@ -60,7 +63,7 @@ public class Q00168_DeliverSupplies extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30349-03.htm"))
+		if (event.equals("30349-03.htm") && st.isCreated() && (player.getRace() == Race.DARK_ELF) && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 			giveItems(player, JENNA_LETTER, 1);
@@ -108,7 +111,7 @@ public class Q00168_DeliverSupplies extends Quest
 						{
 							htmltext = "30349-05.htm";
 							st.setCond(3, true);
-							takeItems(player, SENTRY_BLADE_1, 1);
+							takeItems(player, SENTRY_BLADE_1, -1);
 						}
 						else if (cond == 3)
 						{
@@ -129,7 +132,7 @@ public class Q00168_DeliverSupplies extends Quest
 						{
 							htmltext = "30360-01.htm";
 							st.setCond(2, true);
-							takeItems(player, JENNA_LETTER, 1);
+							takeItems(player, JENNA_LETTER, -1);
 							giveItems(player, SENTRY_BLADE_1, 1);
 							giveItems(player, SENTRY_BLADE_2, 1);
 							giveItems(player, SENTRY_BLADE_3, 1);
@@ -147,9 +150,9 @@ public class Q00168_DeliverSupplies extends Quest
 							if (hasQuestItems(player, SENTRY_BLADE_2))
 							{
 								htmltext = "30355-01.htm";
-								takeItems(player, SENTRY_BLADE_2, 1);
+								takeItems(player, SENTRY_BLADE_2, -1);
 								giveItems(player, OLD_BRONZE_SWORD, 1);
-								if (getQuestItemsCount(player, OLD_BRONZE_SWORD) == 2)
+								if (getQuestItemsCount(player, OLD_BRONZE_SWORD) >= 2)
 								{
 									st.setCond(4, true);
 								}
@@ -172,9 +175,9 @@ public class Q00168_DeliverSupplies extends Quest
 							if (hasQuestItems(player, SENTRY_BLADE_3))
 							{
 								htmltext = "30357-01.htm";
-								takeItems(player, SENTRY_BLADE_3, 1);
+								takeItems(player, SENTRY_BLADE_3, -1);
 								giveItems(player, OLD_BRONZE_SWORD, 1);
-								if (getQuestItemsCount(player, OLD_BRONZE_SWORD) == 2)
+								if (getQuestItemsCount(player, OLD_BRONZE_SWORD) >= 2)
 								{
 									st.setCond(4, true);
 								}

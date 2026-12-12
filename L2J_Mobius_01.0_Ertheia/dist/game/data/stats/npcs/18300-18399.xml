@@ -746,24 +746,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.4784">
+					<item id="6529" min="1" max="1" chance="100" /> <!-- Corroded Baby Duck Rod -->
+				</group>
+				<group chance="23.7456">
+					<item id="6535" min="3" max="9" chance="72.9927" /> <!-- Corroded Fishing Shot (No-grade) -->
+					<item id="6520" min="1" max="1" chance="10.9489" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="7.2993" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="1" max="1" chance="8.7591" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="20" />
 			<height normal="10" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18320" level="20" type="Monster" name="Caught Undine">
 		<parameters>
@@ -799,24 +798,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.2174">
+					<item id="6530" min="1" max="1" chance="100" /> <!-- Corroded Albatross Rod -->
+				</group>
+				<group chance="25.4669">
+					<item id="6536" min="3" max="9" chance="61.8557" /> <!-- Corroded Fishing Shot (D-grade) -->
+					<item id="6520" min="1" max="1" chance="15.4639" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="10.3093" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="1" max="1" chance="12.3711" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="27" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18321" level="30" type="Monster" name="Caught Rakul">
 		<parameters>
@@ -853,24 +851,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.089">
+					<item id="6531" min="1" max="1" chance="100" /> <!-- Corroded Pelican Rod -->
+				</group>
+				<group chance="34.3323">
+					<item id="6537" min="3" max="9" chance="53.6673" /> <!-- Corroded Fishing Shot (C-grade) -->
+					<item id="6520" min="1" max="1" chance="18.7835" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="12.5224" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="1" max="1" chance="15.0268" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="30" />
 			<height normal="39" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18322" level="40" type="Monster" name="Caught Sea Giant">
 		<parameters>
@@ -907,24 +904,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.051">
+					<item id="6532" min="1" max="1" chance="100" /> <!-- Corroded KingFisher Rod -->
+				</group>
+				<group chance="36.1938">
+					<item id="6538" min="3" max="9" chance="24.4898" /> <!-- Corroded Fishing Shot (B-grade) -->
+					<item id="6520" min="1" max="1" chance="30.6122" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="20.4082" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="1" max="1" chance="24.4898" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="13" />
 			<height normal="44" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18323" level="50" type="Monster" name="Caught Sea Horse Soldier">
 		<parameters>
@@ -961,24 +957,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.0239">
+					<item id="6533" min="1" max="1" chance="100" /> <!-- Corroded Cygnus Pole -->
+				</group>
+				<group chance="38.4308">
+					<item id="6539" min="3" max="9" chance="22.5564" /> <!-- Corroded Fishing Shot (A-grade) -->
+					<item id="6520" min="2" max="6" chance="11.2782" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="30.0752" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="1" max="1" chance="36.0902" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="9" />
 			<height normal="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18324" level="60" type="Monster" name="Caught Homunculus">
 		<parameters>
@@ -1014,24 +1009,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.035">
+					<item id="6533" min="1" max="1" chance="100" /> <!-- Corroded Cygnus Pole -->
+				</group>
+				<group chance="40.037">
+					<item id="6539" min="3" max="9" chance="31.7125" /> <!-- Corroded Fishing Shot (A-grade) -->
+					<item id="6520" min="2" max="6" chance="15.8562" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="1" max="1" chance="42.2833" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="2" max="6" chance="10.148" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="12" />
 			<height normal="32.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18325" level="70" type="Monster" name="Caught Flava">
 		<parameters>
@@ -1067,24 +1061,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.0196">
+					<item id="6534" min="1" max="1" chance="100" /> <!-- Corroded Triton Pole -->
+				</group>
+				<group chance="32.7146">
+					<item id="6540" min="3" max="9" chance="43.4258" /> <!-- Corroded Fishing Shot (S-grade) -->
+					<item id="6520" min="2" max="6" chance="27.1411" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="3" max="9" chance="12.0627" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="2" max="6" chance="17.3704" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="18" />
 			<height normal="34" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18326" level="78" type="Monster" name="Caught Gigantic Eye">
 		<parameters>
@@ -1120,24 +1113,23 @@
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai clanHelpRange="300" aggroRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="0.0232">
+					<item id="6534" min="1" max="1" chance="100" /> <!-- Corroded Triton Pole -->
+				</group>
+				<group chance="45.5259">
+					<item id="6540" min="21" max="63" chance="9.882" /> <!-- Corroded Fishing Shot (S-grade) -->
+					<item id="6520" min="2" max="6" chance="43.2336" /> <!-- Corroded Green Bait -->
+					<item id="6523" min="3" max="9" chance="19.2149" /> <!-- Corroded Purple Bait -->
+					<item id="6526" min="2" max="6" chance="27.6695" /> <!-- Corroded Yellow Bait -->
+				</group>
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="21" />
 			<height normal="55" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18327" level="58" type="Monster" name="Freya's Servant">
 		<parameters>
@@ -1182,20 +1174,6 @@
 			<radius normal="16" />
 			<height normal="50" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18328" level="83" type="Monster" name="Hall Alarm">
 		<parameters>
@@ -1290,11 +1268,6 @@
 			<radius normal="21" grown="25" />
 			<height normal="40" grown="48" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8556" min="1" max="1" chance="25" /> <!-- Dewdrop of Destruction -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18330" level="83" type="Monster" name="Hall Keeper Wizard">
 		<parameters>
@@ -1543,11 +1516,6 @@
 			<radius normal="21" grown="24" />
 			<height normal="50" grown="60" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="8192" min="1" max="1" chance="50" /> <!-- Soul Breaking Arrow -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18335" level="83" type="Monster" name="Dark Choir Prima Donna">
 		<parameters>
@@ -1926,21 +1894,6 @@
 			<radius normal="10" />
 			<height normal="15" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="10" chance="100" /> <!-- Adena -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18343" level="99" type="Monster" name="Gatekeeper Zombie">
 		<parameters>
@@ -1957,7 +1910,7 @@
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
 			<vitals hp="443936.041009464" hpRegen="8.5" mp="23550.6893755069" mpRegen="30" />
 			<attack physical="104553.191489362" magical="19525.8112868903" random="20" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="588.829787234043" magical="502.452883622777" evasion="5" />
+			<defence physical="588.829787234043" magical="502.452883622777" evasion="0" />
 			<speed>
 				<walk ground="33" />
 				<run ground="120" />
@@ -1987,27 +1940,13 @@
 			<radius normal="17" />
 			<height normal="30.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18344" level="78" type="Monster" name="Dinosaur Egg">
 		<parameters>
 			<param name="BroadCastRange" value="300" />
 			<param name="ProbBroadCast" value="80" />
 			<minions name="Privates">
-				<npc id="22197" count="3" respawnTime="0" weightPoint="1" />
+				<npc id="22197" count="3" respawnTime="0" weightPoint="1" /> <!-- Velociraptor -->
 			</minions>
 		</parameters>
 		<race>ETC</race>
@@ -2036,20 +1975,6 @@
 			<radius normal="53" />
 			<height normal="11.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18345" level="78" type="Monster" name="Sprigant">
 		<parameters>
@@ -2086,24 +2011,18 @@
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
 		<dropLists>
 			<drop>
-				<item id="57" min="711" max="1659" chance="70" /> <!-- Adena -->
-				<item id="8787" min="1" max="1" chance="10" /> <!-- Sprigant's Fruit -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
+				<group chance="70">
+					<item id="57" min="711" max="1659" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="18.1369">
+					<item id="8787" min="1" max="1" chance="100" /> <!-- Sprigant's Fruit -->
+				</group>
 			</drop>
 			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75187969924812" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.5" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.1" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.01" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36532" min="1" max="1" chance="0.5705" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.1097" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0022" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0114" /> <!-- Recipe: Thin Braid - Upgrade -->
 			</spoil>
 		</dropLists>
 		<collision>
@@ -2144,22 +2063,26 @@
 		<exCrtEffect>true</exCrtEffect>
 		<sNpcPropHpRate>0.25</sNpcPropHpRate>
 		<ai type="BALANCED" aggroRange="300" clanHelpRange="300" isAggressive="true" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="711" max="1659" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="18.1369">
+					<item id="8787" min="1" max="1" chance="100" /> <!-- Sprigant's Fruit -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="36532" min="1" max="1" chance="0.5705" /> <!-- Thin Braid -->
+				<item id="36533" min="1" max="1" chance="0.1097" /> <!-- Synthetic Braid -->
+				<item id="36881" min="1" max="1" chance="0.0022" /> <!-- Recipe: Thin Braid - Downgrade -->
+				<item id="36882" min="1" max="1" chance="0.0114" /> <!-- Recipe: Thin Braid - Upgrade -->
+			</spoil>
+		</dropLists>
 		<collision>
 			<radius normal="45" />
 			<height normal="67" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="711" max="1659" chance="70" /> <!-- Adena -->
-				<item id="8787" min="1" max="1" chance="10" /> <!-- Sprigant's Fruit -->
-			</drop>
-			<spoil>
-				<item id="36532" min="1" max="1" chance="0.75187969924812" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.5" /> <!-- Synthetic Braid -->
-				<item id="36882" min="1" max="1" chance="0.1" /> <!-- Recipe: Thin Braid - Upgrade -->
-				<item id="36881" min="1" max="1" chance="0.01" /> <!-- Recipe: Thin Braid - Downgrade -->
-			</spoil>
-		</dropLists>
 	</npc>
 	<npc id="18347" level="20" type="Monster" name="Garden Guard">
 		<parameters>
@@ -2202,20 +2125,6 @@
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18348" level="21" type="Monster" name="Garden Guard">
 		<parameters>
@@ -2257,20 +2166,6 @@
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18349" level="21" type="Monster" name="Garden Guard">
 		<parameters>
@@ -2313,20 +2208,6 @@
 			<radius normal="15" />
 			<height normal="24.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18350" level="21" type="Monster" name="Garden Guard">
 		<parameters>
@@ -2370,20 +2251,6 @@
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18351" level="21" type="Monster" name="Garden Guard">
 		<parameters>
@@ -2431,20 +2298,6 @@
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18352" level="22" type="Monster" name="Kamael Guard">
 		<parameters>
@@ -2452,7 +2305,7 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18348" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="2" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2491,25 +2344,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9703" min="1" max="1" chance="100" /> <!-- Gate Key: Kamael -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9703" min="1" max="1" chance="100" /> <!-- Gate Key: Kamael -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18353" level="22" type="Monster" name="Guardian of Records">
 		<parameters>
@@ -2517,8 +2360,8 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18349" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18350" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18349" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="18350" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2559,25 +2402,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9704" min="1" max="1" chance="100" /> <!-- Gate Key: Archives -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9704" min="1" max="1" chance="100" /> <!-- Gate Key: Archives -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18354" level="22" type="Monster" name="Guardian of Observation">
 		<parameters>
@@ -2585,7 +2418,7 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18348" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="2" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2624,25 +2457,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9705" min="1" max="1" chance="100" /> <!-- Gate Key: Observation -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9705" min="1" max="1" chance="100" /> <!-- Gate Key: Observation -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18355" level="22" type="Monster" name="Spicula's Guard">
 		<parameters>
@@ -2650,8 +2473,8 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18348" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18350" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="18350" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2693,25 +2516,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9706" min="1" max="1" chance="100" /> <!-- Gate Key: Spicula -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9706" min="1" max="1" chance="100" /> <!-- Gate Key: Spicula -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18356" level="22" type="Monster" name="Harkilgamed's Gatekeeper">
 		<parameters>
@@ -2719,8 +2532,8 @@
 			<param name="MoveAroundSocial1" value="165" />
 			<param name="MoveAroundSocial2" value="165" />
 			<minions name="Privates">
-				<npc id="18348" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18351" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="18351" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2761,25 +2574,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9707" min="1" max="1" chance="100" /> <!-- Gate Key: Harkilgamed -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15" />
 			<height normal="24.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9707" min="1" max="1" chance="100" /> <!-- Gate Key: Harkilgamed -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18357" level="22" type="Monster" name="Rodenpicula's Gatekeeper">
 		<parameters>
@@ -2787,7 +2590,7 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18348" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="2" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2827,25 +2630,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9708" min="1" max="1" chance="100" /> <!-- Gate Key: Rodenpicula -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9708" min="1" max="1" chance="100" /> <!-- Gate Key: Rodenpicula -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18358" level="22" type="Monster" name="Guardian of Secrets">
 		<parameters>
@@ -2889,25 +2682,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9713" min="1" max="1" chance="100" /> <!-- Nornil's Power -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9713" min="1" max="1" chance="100" /> <!-- Nornil's Power -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18359" level="22" type="Monster" name="Arviterre's Guardian">
 		<parameters>
@@ -2915,7 +2698,7 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18349" count="2" respawnTime="0" weightPoint="1" />
+				<npc id="18349" count="2" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -2954,25 +2737,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9709" min="1" max="1" chance="100" /> <!-- Gate Key: Arviterre -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9709" min="1" max="1" chance="100" /> <!-- Gate Key: Arviterre -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18360" level="22" type="Monster" name="Katenar's Gatekeeper">
 		<parameters>
@@ -2980,8 +2753,8 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18350" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18351" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18350" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="18351" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -3020,25 +2793,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9710" min="1" max="1" chance="100" /> <!-- Gate Key: Katenar -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9710" min="1" max="1" chance="100" /> <!-- Gate Key: Katenar -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18361" level="22" type="Monster" name="Guardian of Prediction">
 		<parameters>
@@ -3046,8 +2809,8 @@
 			<param name="MoveAroundSocial1" value="150" />
 			<param name="MoveAroundSocial2" value="150" />
 			<minions name="Privates">
-				<npc id="18348" count="1" respawnTime="0" weightPoint="1" />
-				<npc id="18349" count="1" respawnTime="0" weightPoint="1" />
+				<npc id="18348" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
+				<npc id="18349" count="1" respawnTime="0" weightPoint="1" /> <!-- Garden Guard -->
 			</minions>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="7" />
@@ -3087,25 +2850,15 @@
 				<clan>NDG</clan>
 			</clanList>
 		</ai>
+		<dropLists>
+			<drop>
+				<item id="9711" min="1" max="1" chance="100" /> <!-- Gate Key: Prediction -->
+			</drop>
+		</dropLists>
 		<collision>
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="9711" min="1" max="1" chance="100" /> <!-- Gate Key: Prediction -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18362" level="19" type="Monster" name="Garden Guard">
 		<parameters>
@@ -3147,20 +2900,6 @@
 			<radius normal="15.5" />
 			<height normal="22.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18363" level="19" type="Monster" name="Garden Guard">
 		<parameters>
@@ -3203,20 +2942,6 @@
 			<radius normal="15" />
 			<height normal="24.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18364" level="79" type="Monster" name="Witch Warder">
 		<parameters>
@@ -3257,20 +2982,6 @@
 			<radius normal="14" />
 			<height normal="14.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18365" level="80" type="Monster" name="Witch Warder">
 		<parameters>
@@ -3313,20 +3024,6 @@
 			<radius normal="14" />
 			<height normal="14.5" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="18366" level="82" type="Monster" name="Witch Warder">
 		<parameters>
@@ -3501,6 +3198,12 @@
 			<param name="AttackRange" value="2" />
 			<param name="Skill01_MainAttack" value="1" />
 			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4597" level="10" />
 			<skill name="Skill02_ID" id="4477" level="10" />
 		</parameters>

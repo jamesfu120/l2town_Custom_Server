@@ -1,31 +1,36 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00338_AlligatorHunter;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.State;
+import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Alligator Hunter (338)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00338_AlligatorHunter extends Quest
 {
@@ -37,6 +42,8 @@ public class Q00338_AlligatorHunter extends Quest
 	
 	// Items
 	private static final int ALLIGATOR_LEATHER = 4337;
+	private static final int BLUE_BACK_ALLIGATOR_LEATHER = 4338;
+	private static final int JEWEL_STUDDED_ALLIGATOR_LEATHER = 4339;
 	
 	// Misc
 	private static final int MIN_LEVEL = 40;
@@ -49,7 +56,7 @@ public class Q00338_AlligatorHunter extends Quest
 		addTalkId(ENVERUN);
 		addKillId(ALLIGATOR);
 		
-		registerQuestItems(ALLIGATOR_LEATHER);
+		registerQuestItems(ALLIGATOR_LEATHER, BLUE_BACK_ALLIGATOR_LEATHER, JEWEL_STUDDED_ALLIGATOR_LEATHER);
 	}
 	
 	@Override
@@ -64,32 +71,45 @@ public class Q00338_AlligatorHunter extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "30892-03.htm":
+			case "trader_enverun_q0338_03.htm":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				qs.startQuest();
 				break;
 			}
-			case "30892-06.html":
+			case "trader_enverun_q0338_06.html":
 			{
-				if (!hasQuestItems(player, ALLIGATOR_LEATHER))
+				final long common = getQuestItemsCount(player, ALLIGATOR_LEATHER);
+				final long blueBack = getQuestItemsCount(player, BLUE_BACK_ALLIGATOR_LEATHER);
+				final long jewelStudded = getQuestItemsCount(player, JEWEL_STUDDED_ALLIGATOR_LEATHER);
+				if ((common + blueBack + jewelStudded) == 0)
 				{
-					return "30892-05.html";
+					return "trader_enverun_q0338_05.html";
 				}
 				
-				int amount = (getQuestItemsCount(player, ALLIGATOR_LEATHER) >= 10) ? 3430 : 0;
-				amount += 60 * getQuestItemsCount(player, ALLIGATOR_LEATHER);
+				// Retail weighs the rarer hides before testing the ten-hide bonus.
+				long amount = (common * 60) + (blueBack * 900) + (jewelStudded * 5500);
+				if ((common + (blueBack * 20) + (jewelStudded * 200)) >= 10)
+				{
+					amount += 3430;
+				}
+				
 				giveAdena(player, amount, true);
-				takeItems(player, ALLIGATOR_LEATHER, -1);
+				takeItems(player, -1, ALLIGATOR_LEATHER, BLUE_BACK_ALLIGATOR_LEATHER, JEWEL_STUDDED_ALLIGATOR_LEATHER);
 				break;
 			}
-			case "30892-10.html":
+			case "trader_enverun_q0338_16.html":
 			{
 				qs.exitQuest(true, true);
 				break;
 			}
-			case "30892-07.html":
-			case "30892-08.html":
-			case "30892-09.html":
+			case "trader_enverun_q0338_11.html":
+			case "trader_enverun_q0338_12.html":
+			case "trader_enverun_q0338_15.html":
 			{
 				break;
 			}
@@ -104,40 +124,37 @@ public class Q00338_AlligatorHunter extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState qs = getQuestState(player, false);
-		if (qs != null)
-		{
-			giveItems(player, ALLIGATOR_LEATHER, 1);
-			if (getRandom(100) < SECOND_CHANCE)
-			{
-				giveItems(player, ALLIGATOR_LEATHER, 1);
-			}
-			
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		}
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (qs.getState())
+		if (qs.isCreated())
 		{
-			case State.CREATED:
-			{
-				htmltext = (player.getLevel() >= MIN_LEVEL) ? "30892-02.htm" : "30892-01.htm";
-				break;
-			}
-			case State.STARTED:
-			{
-				htmltext = "30892-04.html";
-				break;
-			}
+			htmltext = (player.getLevel() >= MIN_LEVEL) ? "trader_enverun_q0338_02.htm" : "trader_enverun_q0338_01.htm";
+		}
+		else if (qs.isStarted())
+		{
+			htmltext = "trader_enverun_q0338_04.html";
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getQuestState(player, false);
+		if ((qs == null) || !qs.isStarted() || !LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, player, false))
+		{
+			return;
+		}
+		
+		giveItems(player, ALLIGATOR_LEATHER, 1);
+		if (getRandom(100) < SECOND_CHANCE)
+		{
+			giveItems(player, ALLIGATOR_LEATHER, 1);
+		}
+		
+		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

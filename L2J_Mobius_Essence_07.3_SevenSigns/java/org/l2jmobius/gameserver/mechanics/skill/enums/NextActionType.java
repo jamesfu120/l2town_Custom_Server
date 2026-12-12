@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.mechanics.skill.enums;
 
 /**
+ * Defines the types of actions that can occur after a skill is executed.<br>
+ * This enum helps the game engine determine the next state or behavior for an entity.
  * @author Sdw
  */
 public enum NextActionType

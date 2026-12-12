@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to inform the client about a member in an {@code MPCC} matching room.<br>
+ * It provides details regarding the specific {@code MatchingMemberType} and associated data.
  * @author Sdw
  */
 public class ExMPCCRoomMember extends ServerPacket
@@ -32,6 +34,13 @@ public class ExMPCCRoomMember extends ServerPacket
 	private final CommandChannelMatchingRoom _room;
 	private final MatchingMemberType _type;
 	
+	/**
+	 * Creates a new {@code ExMPCCRoomMember} packet.<br>
+	 * This constructor initializes the member data for a specific player in a matching room.<br>
+	 * It automatically determines the {@code MatchingMemberType} based on the provided room.
+	 * @param player The {@code Player} who is joining or currently in the room.
+	 * @param room The {@code CommandChannelMatchingRoom} where the member is located.
+	 */
 	public ExMPCCRoomMember(Player player, CommandChannelMatchingRoom room)
 	{
 		_room = room;

@@ -1,106 +1,191 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.loginserver.network.gameserverpackets.receive;
 
+import java.util.Arrays;
 import java.util.logging.Logger;
 
-import org.l2jmobius.loginserver.network.AbstractGameServerPacket;
+import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
+import org.l2jmobius.loginserver.GameServerThread;
+import org.l2jmobius.loginserver.config.LoginConfig;
+import org.l2jmobius.loginserver.data.GameServerTable;
+import org.l2jmobius.loginserver.data.GameServerTable.GameServerInfo;
+import org.l2jmobius.loginserver.network.GameServerPacketHandler.GameServerState;
+import org.l2jmobius.loginserver.network.gameserverpackets.send.AuthResponse;
+import org.l2jmobius.loginserver.network.gameserverpackets.send.LoginServerFail;
 
 /**
- * Format: cccddb c desired ID c accept alternative ID c reserve Host s ExternalHostName s InetranlHostName d max players d hexid size b hexid
- * @author -Wooden-
+ * Authenticates a game server connection and binds it to a registered server entry.<br>
+ * This class handles the registration of server IDs, hex IDs, and host pairs for network routing.<br>
+ * It validates packet sizes, attaches metadata, and transitions the connection state to {@code AUTHED} upon success.
+ * @author BazookaRpm
  */
-public class GameServerAuth extends AbstractGameServerPacket
+public class GameServerAuth extends SimpleReadablePacket
 {
+	// Logging.
 	protected static final Logger LOGGER = Logger.getLogger(GameServerAuth.class.getName());
-	private final byte[] _hexId;
-	private final int _desiredId;
-	private final boolean _hostReserved;
+	
+	// Packet Limits.
+	private static final int MAX_HEX_ID_BYTES = 64;
+	
+	// Connection Context.
+	private final GameServerThread _server;
+	
+	// Packet Data.
+	private final int _desiredServerId;
 	private final boolean _acceptAlternativeId;
-	private final int _maxPlayers;
 	private final int _port;
+	private final int _maxPlayers;
+	private final byte[] _hexId;
 	private final String _externalHost;
 	private final String _internalHost;
 	
-	public GameServerAuth(byte[] decrypt)
+	/**
+	 * Initializes a new {@code GameServerAuth} packet.<br>
+	 * This constructor reads the server identification and connection details from the decrypted data.<br>
+	 * It validates the provided sizes to prevent memory issues during registration.
+	 * @param decrypt The raw byte array containing the encrypted packet data.
+	 * @param server The {@code GameServerThread} instance associated with this connection.
+	 */
+	public GameServerAuth(byte[] decrypt, GameServerThread server)
 	{
 		super(decrypt);
+		readByte(); // Packet id, it is already processed.
 		
-		_desiredId = readByte();
-		_acceptAlternativeId = readByte() != 0;
-		_hostReserved = readByte() != 0;
-		_externalHost = readString();
-		_internalHost = readString();
-		_port = readShort();
-		_maxPlayers = readInt();
+		_server = server;
 		
-		final int size = readInt();
-		_hexId = readBytes(size);
-	}
-	
-	public byte[] getHexID()
-	{
-		return _hexId;
-	}
-	
-	public boolean getHostReserved()
-	{
-		return _hostReserved;
-	}
-	
-	public int getDesiredID()
-	{
-		return _desiredId;
-	}
-	
-	public boolean acceptAlternateID()
-	{
-		return _acceptAlternativeId;
+		final int desiredServerId = readByte();
+		final boolean acceptAlternativeId = readByte() != 0;
+		readByte(); // Reserved host flag, it is not used.
+		
+		final String externalHost = readString();
+		final String internalHost = readString();
+		final int port = readShort();
+		final int maxPlayers = readInt();
+		
+		byte[] hexId = new byte[0];
+		
+		final int hexIdSize = readInt();
+		if ((hexIdSize < 0) || (hexIdSize > MAX_HEX_ID_BYTES))
+		{
+			_desiredServerId = desiredServerId;
+			_acceptAlternativeId = acceptAlternativeId;
+			_port = port;
+			_maxPlayers = maxPlayers;
+			_hexId = hexId;
+			_externalHost = externalHost;
+			_internalHost = internalHost;
+			
+			LOGGER.warning("Rejected GS auth due to invalid hexIdSize=" + hexIdSize + " for desiredServerId=" + desiredServerId + " (maxHexIdBytes=" + MAX_HEX_ID_BYTES + ").");
+			_server.forceClose(LoginServerFail.REASON_WRONG_HEXID);
+			return;
+		}
+		
+		if (hexIdSize != 0)
+		{
+			hexId = readBytes(hexIdSize);
+		}
+		
+		_desiredServerId = desiredServerId;
+		_acceptAlternativeId = acceptAlternativeId;
+		_port = port;
+		_maxPlayers = maxPlayers;
+		_hexId = hexId;
+		_externalHost = externalHost;
+		_internalHost = internalHost;
+		
+		if (handleRegProcess())
+		{
+			_server.sendPacket(new AuthResponse(_server.getGameServerInfo().getId()));
+			_server.setLoginConnectionState(GameServerState.AUTHED);
+		}
 	}
 	
 	/**
-	 * @return Returns the max players.
+	 * Handles the registration process for a game server connection.<br>
+	 * It validates the server ID and hex ID against the registered table.<br>
+	 * The method manages new registrations, existing sessions, and alternative IDs.
+	 * @return {@code true} if the registration was successful, or {@code false} otherwise.
 	 */
-	public int getMaxPlayers()
+	private boolean handleRegProcess()
 	{
-		return _maxPlayers;
-	}
-	
-	/**
-	 * @return Returns the externalHost.
-	 */
-	public String getExternalHost()
-	{
-		return _externalHost;
-	}
-	
-	/**
-	 * @return Returns the internalHost.
-	 */
-	public String getInternalHost()
-	{
-		return _internalHost;
-	}
-	
-	/**
-	 * @return Returns the port.
-	 */
-	public int getPort()
-	{
-		return _port;
+		final GameServerTable gameServerTable = GameServerTable.getInstance();
+		final int desiredId = _desiredServerId;
+		
+		final GameServerInfo registeredInfo = gameServerTable.getRegisteredGameServerById(desiredId);
+		if (registeredInfo == null)
+		{
+			if (!LoginConfig.ACCEPT_NEW_GAMESERVER)
+			{
+				LOGGER.info("Rejected GS auth for desiredServerId=" + desiredId + " because new game servers are not accepted.");
+				_server.forceClose(LoginServerFail.REASON_WRONG_HEXID);
+				return false;
+			}
+			
+			final GameServerInfo newInfo = new GameServerInfo(desiredId, _hexId, _server);
+			if (!gameServerTable.register(desiredId, newInfo))
+			{
+				LOGGER.info("Rejected GS auth for desiredServerId=" + desiredId + " because the id became reserved during registration.");
+				_server.forceClose(LoginServerFail.REASON_ID_RESERVED);
+				return false;
+			}
+			
+			_server.attachGameServerInfo(newInfo, _port, _externalHost, _internalHost, _maxPlayers);
+			gameServerTable.registerServerOnDB(newInfo);
+			return true;
+		}
+		
+		if (Arrays.equals(registeredInfo.getHexId(), _hexId))
+		{
+			synchronized (registeredInfo)
+			{
+				if (registeredInfo.isAuthed())
+				{
+					LOGGER.info("Rejected GS auth for desiredServerId=" + desiredId + " due to already authenticated session.");
+					_server.forceClose(LoginServerFail.REASON_ALREADY_LOGGED8IN);
+					return false;
+				}
+				
+				_server.attachGameServerInfo(registeredInfo, _port, _externalHost, _internalHost, _maxPlayers);
+				return true;
+			}
+		}
+		
+		if (!LoginConfig.ACCEPT_NEW_GAMESERVER || !_acceptAlternativeId)
+		{
+			LOGGER.info("Rejected GS auth for desiredServerId=" + desiredId + " due to wrong hexId and no alternative id allowed.");
+			_server.forceClose(LoginServerFail.REASON_WRONG_HEXID);
+			return false;
+		}
+		
+		final GameServerInfo alternativeInfo = new GameServerInfo(desiredId, _hexId, _server);
+		if (!gameServerTable.registerWithFirstAvailableId(alternativeInfo))
+		{
+			LOGGER.info("Rejected GS auth for desiredServerId=" + desiredId + " due to no free alternative id available.");
+			_server.forceClose(LoginServerFail.REASON_NO_FREE_ID);
+			return false;
+		}
+		
+		_server.attachGameServerInfo(alternativeInfo, _port, _externalHost, _internalHost, _maxPlayers);
+		gameServerTable.registerServerOnDB(alternativeInfo);
+		return true;
 	}
 }

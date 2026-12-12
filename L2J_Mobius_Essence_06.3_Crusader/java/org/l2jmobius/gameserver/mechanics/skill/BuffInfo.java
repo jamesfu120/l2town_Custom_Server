@@ -30,7 +30,6 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectTaskInfo;
@@ -44,8 +43,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
- * Buff Info.<br>
- * Complex DTO that holds all the information for a given buff (or debuff or dance/song) set of effects issued by an skill.
+ * This class serves as a complex DTO that holds all information for a specific buff, debuff, or dance/song.<br>
+ * It contains the set of effects issued by a skill.
  * @author Zoey76, Mobius
  */
 public class BuffInfo
@@ -79,13 +78,14 @@ public class BuffInfo
 	private final Options _option;
 	
 	/**
-	 * Buff Info constructor.
-	 * @param effector the effector
-	 * @param effected the effected
-	 * @param skill the skill
-	 * @param hideStartMessage hides start message
-	 * @param item
-	 * @param option
+	 * Creates a new {@code BuffInfo} object to store skill effect data.<br>
+	 * This constructor initializes all necessary fields for a buff or debuff.
+	 * @param effector The {@code Creature} that casts the skill.
+	 * @param effected The {@code Creature} that receives the effect.
+	 * @param skill The {@code Skill} being executed.
+	 * @param hideStartMessage Set to {@code true} to suppress the initial message.
+	 * @param item The {@code Item} used for the skill, if any.
+	 * @param option The {@code Options} associated with this effect.
 	 */
 	public BuffInfo(Creature effector, Creature effected, Skill skill, boolean hideStartMessage, Item item, Options option)
 	{
@@ -101,8 +101,8 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the effects on this buff info.
-	 * @return the effects
+	 * Retrieves the list of effects associated with this buff.
+	 * @return a {@code List} containing all {@code AbstractEffect} objects.
 	 */
 	public List<AbstractEffect> getEffects()
 	{
@@ -110,8 +110,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Adds an effect to this buff info.
-	 * @param effect the effect to add
+	 * Adds a new effect to the list of effects.<br>
+	 * This method stores the provided {@code AbstractEffect} in the internal collection.
+	 * @param effect The {@code AbstractEffect} to be added.
 	 */
 	public void addEffect(AbstractEffect effect)
 	{
@@ -119,10 +120,11 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Adds an effect task to this buff info.<br>
-	 * Uses double-checked locking to initialize the map if it's necessary.
-	 * @param effect the effect that owns the task
-	 * @param effectTaskInfo the task info
+	 * Adds a task to the internal collection.<br>
+	 * This method maps an {@code AbstractEffect} to its corresponding {@code EffectTaskInfo}.<br>
+	 * It ensures that the {@code _tasks} map is initialized before adding the entry.
+	 * @param effect The {@code AbstractEffect} to be added.
+	 * @param effectTaskInfo The {@code EffectTaskInfo} associated with the effect.
 	 */
 	private void addTask(AbstractEffect effect, EffectTaskInfo effectTaskInfo)
 	{
@@ -141,9 +143,11 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the task for the given effect.
-	 * @param effect the effect
-	 * @return the task
+	 * Retrieves the {@code EffectTaskInfo} associated with a specific effect.<br>
+	 * It looks up the task in the internal map of tasks.<br>
+	 * Returns {@code null} if no task exists or if the map is null.
+	 * @param effect The {@code AbstractEffect} to look up.
+	 * @return The corresponding {@code EffectTaskInfo} or {@code null}.
 	 */
 	private EffectTaskInfo getEffectTask(AbstractEffect effect)
 	{
@@ -151,8 +155,8 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the skill that created this buff info.
-	 * @return the skill
+	 * Retrieves the {@code Skill} associated with this buff.
+	 * @return the {@code Skill} object.
 	 */
 	public Skill getSkill()
 	{
@@ -160,8 +164,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the calculated abnormal time.
-	 * @return the abnormal time
+	 * Retrieves the current abnormal time value.<br>
+	 * This value represents the duration of an abnormal state.
+	 * @return The current {@code int} value for abnormal time.
 	 */
 	public int getAbnormalTime()
 	{
@@ -169,8 +174,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Sets the abnormal time.
-	 * @param abnormalTime the abnormal time to set
+	 * Sets the duration of the abnormal state.<br>
+	 * This updates the {@code _abnormalTime} field for this buff.
+	 * @param abnormalTime The new time value to set.
 	 */
 	public void setAbnormalTime(int abnormalTime)
 	{
@@ -178,8 +184,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the period start ticks.
-	 * @return the period start
+	 * Retrieves the starting tick of the current period.<br>
+	 * This value represents when the periodic effect began.
+	 * @return the number of ticks since the start of the period.
 	 */
 	public int getPeriodStartTicks()
 	{
@@ -187,7 +194,8 @@ public class BuffInfo
 	}
 	
 	/**
-	 * @return the item that triggered this skill
+	 * Retrieves the {@code Item} associated with this buff.
+	 * @return the {@code Item} object.
 	 */
 	public Item getItem()
 	{
@@ -195,7 +203,8 @@ public class BuffInfo
 	}
 	
 	/**
-	 * @return the options that issued this effect
+	 * Retrieves the {@code Options} associated with this buff.
+	 * @return the {@code Options} object.
 	 */
 	public Options getOption()
 	{
@@ -203,8 +212,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Get the remaining time in seconds for this buff info.
-	 * @return the elapsed time
+	 * Calculates the remaining time for the effect.<br>
+	 * This method subtracts the elapsed seconds from the total abnormal time.
+	 * @return The remaining time in seconds as an {@code int}.
 	 */
 	public int getTime()
 	{
@@ -212,8 +222,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Verify if this buff info has been cancelled.
-	 * @return {@code true} if this buff info has been cancelled, {@code false} otherwise
+	 * Checks if the buff has been marked for removal.<br>
+	 * This method returns {@code true} if the finish type is set to {@code SkillFinishType.REMOVED}.
+	 * @return {@code true} if the buff is removed, {@code false} otherwise.
 	 */
 	public boolean isRemoved()
 	{
@@ -221,8 +232,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Set the buff info to removed.
-	 * @param type the SkillFinishType to set
+	 * Sets the completion type for this buff.<br>
+	 * This determines how the effects are handled when the skill finishes.
+	 * @param type The {@code SkillFinishType} to apply.
 	 */
 	public void setFinishType(SkillFinishType type)
 	{
@@ -230,8 +242,10 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Verify if this buff info is in use.
-	 * @return {@code true} if this buff info is in use, {@code false} otherwise
+	 * Checks if the buff is currently active.<br>
+	 * Returns {@code true} if the buff is in use.<br>
+	 * Returns {@code false} otherwise.
+	 * @return a boolean indicating the current status of the buff.
 	 */
 	public boolean isInUse()
 	{
@@ -239,8 +253,10 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Set the buff info to in use.
-	 * @param value the value to set
+	 * Updates the usage status of this buff.<br>
+	 * This method sets whether the effect is currently active or not.<br>
+	 * It also handles sending system messages to the player if applicable.
+	 * @param value The new status to set as {@code true} for in use or {@code false} for not in use.
 	 */
 	public void setInUse(boolean value)
 	{
@@ -268,8 +284,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the character's object id that launched the buff.
-	 * @return the object id of the effector.
+	 * Retrieves the unique identifier of the creature that cast the effect.<br>
+	 * This ID corresponds to the {@code effector}.
+	 * @return The {@code int} object ID of the effector.
 	 */
 	public int getEffectorObjectId()
 	{
@@ -277,8 +294,9 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the character that launched the buff.
-	 * @return the effector
+	 * Retrieves the creature that cast the effect.<br>
+	 * This returns the {@code Creature} responsible for the buff or debuff.
+	 * @return the {@code Creature} acting as the effector.
 	 */
 	public Creature getEffector()
 	{
@@ -286,8 +304,8 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Gets the target of the skill.
-	 * @return the effected
+	 * Retrieves the creature that is affected by this buff.
+	 * @return the {@code Creature} instance receiving the effect.
 	 */
 	public Creature getEffected()
 	{
@@ -295,11 +313,10 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Stops all the effects for this buff info.<br>
-	 * Removes effects stats.<br>
-	 * <b>It will not remove the buff info from the effect list</b>.<br>
-	 * Instead call {@link EffectList#stopSkillEffects(SkillFinishType, Skill)}
-	 * @param type determines the system message that will be sent.
+	 * Stops all effects associated with this {@code BuffInfo}.<br>
+	 * It updates the finish type and removes the buff from the target.<br>
+	 * This method also triggers the completion of all active effects.
+	 * @param type The {@code SkillFinishType} used to determine how the effects end.
 	 */
 	public void stopAllEffects(SkillFinishType type)
 	{
@@ -310,6 +327,12 @@ public class BuffInfo
 		finishEffects();
 	}
 	
+	/**
+	 * Initializes all effects associated with this buff.<br>
+	 * Sends a system message to the player if the effect is visible.<br>
+	 * Schedules periodic tasks for continuous effects.<br>
+	 * Handles initial logic such as starting effects and managing abnormal time.
+	 */
 	public void initializeEffects()
 	{
 		if ((_effected == null) || (_skill == null))
@@ -318,7 +341,9 @@ public class BuffInfo
 		}
 		
 		// When effects are initialized, they have successfully landed.
-		if (!_hideStartMessage && _effected.isPlayer() && (_effected.asPlayer().hasEnteredWorld() || PlayerConfig.SHOW_EFFECT_MESSAGES_ON_LOGIN) && !_skill.isHidingMessages() && !_skill.isAura() && isDisplayedForEffected())
+		final boolean isPlayer = _effected.isPlayer();
+		final boolean isAura = _skill.isAura();
+		if (!_hideStartMessage && isPlayer && (_effected.asPlayer().hasEnteredWorld() || PlayerConfig.SHOW_EFFECT_MESSAGES_ON_LOGIN) && !_skill.isHidingMessages() && !isAura && isDisplayedForEffected())
 		{
 			final SystemMessage sm = new SystemMessage(_skill.isToggle() ? SystemMessageId.YOU_VE_USED_S1 : SystemMessageId.YOU_FEEL_THE_S1_EFFECT);
 			sm.addSkillName(_skill);
@@ -333,7 +358,9 @@ public class BuffInfo
 		
 		for (AbstractEffect effect : _effects)
 		{
-			if (effect.isInstant() || (_effected.isDead() && !_skill.isPassive() && !_skill.isStayAfterDeath()))
+			final boolean dead = _effected.isDead();
+			final boolean isPassive = _skill.isPassive();
+			if (effect.isInstant() || (dead && !isPassive && !_skill.isStayAfterDeath()))
 			{
 				continue;
 			}
@@ -342,17 +369,18 @@ public class BuffInfo
 			effect.onStart(_effector, _effected, _skill, _item);
 			
 			// Do not add continuous effect if target just died from the initial effect, otherwise they'll be ticked forever.
-			if (_effected.isDead() && !_skill.isPassive())
+			if (dead && !isPassive)
 			{
 				continue;
 			}
 			
 			// If it's a continuous effect, if has ticks schedule a task with period, otherwise schedule a simple task to end it.
-			if (effect.getTicks() > 0)
+			final int ticks = effect.getTicks();
+			if (ticks > 0)
 			{
 				// The task for the effect ticks.
 				final EffectTickTask effectTask = new EffectTickTask(this, effect);
-				final ScheduledFuture<?> scheduledFuture = ThreadPool.scheduleAtFixedRate(effectTask, effect.getTicks() * PlayerConfig.EFFECT_TICK_RATIO, effect.getTicks() * PlayerConfig.EFFECT_TICK_RATIO);
+				final ScheduledFuture<?> scheduledFuture = ThreadPool.scheduleAtFixedRate(effectTask, ticks * PlayerConfig.EFFECT_TICK_RATIO, ticks * PlayerConfig.EFFECT_TICK_RATIO);
 				
 				// Adds the task for ticking.
 				addTask(effect, new EffectTaskInfo(effectTask, scheduledFuture));
@@ -361,9 +389,10 @@ public class BuffInfo
 	}
 	
 	/**
-	 * Called on each tick.<br>
-	 * Verify if the effect should end and the effect task should be cancelled.
-	 * @param effect the effect that is ticking
+	 * Handles the logic for a single effect tick.<br>
+	 * This method checks if the effect is currently in use and triggers its action time.<br>
+	 * If the action finishes and the skill is a toggle, it cancels any remaining scheduled tasks.
+	 * @param effect The {@code AbstractEffect} instance to process.
 	 */
 	public void onTick(AbstractEffect effect)
 	{
@@ -397,7 +426,7 @@ public class BuffInfo
 				final ScheduledFuture<?> schedule = task.getScheduledFuture();
 				if ((schedule != null) && !schedule.isCancelled() && !schedule.isDone())
 				{
-					schedule.cancel(true); // Don't allow to finish current run.
+					schedule.cancel(false); // Stop further ticks without interrupting the thread, which may be this tick itself.
 				}
 				
 				_effected.getEffectList().stopSkillEffects(SkillFinishType.REMOVED, _skill); // Remove the buff from the effect list.
@@ -411,6 +440,12 @@ public class BuffInfo
 		return (type == EffectType.DMG_OVER_TIME) || (type == EffectType.DMG_OVER_TIME_PERCENT) || (type == EffectType.MAGICAL_DMG_OVER_TIME);
 	}
 	
+	/**
+	 * Finalizes all active effects associated with this buff.<br>
+	 * This method cancels any pending scheduled tasks.<br>
+	 * It also triggers the {@code onExit} logic for every effect.<br>
+	 * Finally, it sends a system message to the player if required.
+	 */
 	public void finishEffects()
 	{
 		// Cancels the ticking task.
@@ -421,7 +456,7 @@ public class BuffInfo
 				final ScheduledFuture<?> schedule = effectTask.getScheduledFuture();
 				if ((schedule != null) && !schedule.isCancelled() && !schedule.isDone())
 				{
-					schedule.cancel(true); // Don't allow to finish current run.
+					schedule.cancel(false); // Stop further ticks without interrupting the thread, which may be this tick itself.
 				}
 			}
 		}
@@ -470,6 +505,12 @@ public class BuffInfo
 		}
 	}
 	
+	/**
+	 * Resets the abnormal time for this buff.<br>
+	 * This method updates the {@code _abnormalTime} value if it is greater than {@code 0}.<br>
+	 * It also refreshes the start ticks and updates the buff information on the affected creature.
+	 * @param abnormalTime The new value to set for the abnormal time.
+	 */
 	public void resetAbnormalTime(int abnormalTime)
 	{
 		if (_abnormalTime > 0)
@@ -481,15 +522,21 @@ public class BuffInfo
 		}
 	}
 	
+	/**
+	 * Checks if the skill associated with this buff info matches a specific abnormal type.<br>
+	 * It compares the {@code AbnormalType} of the skill to the provided parameter.
+	 * @param type The {@code AbnormalType} to check against.
+	 * @return {@code true} if the types match, otherwise {@code false}.
+	 */
 	public boolean isAbnormalType(AbnormalType type)
 	{
 		return _skill.getAbnormalType() == type;
 	}
 	
 	/**
-	 * Determines if this BuffInfo is displayed for the effected. These checks are needed to display A3 skills properly.<br>
-	 * A3 skills are a type of skills that has different behavior depending on the effector and the effected.
-	 * @return true if this BuffInfo is displayed for the effected, false otherwise.
+	 * Checks if the effect should be displayed to the affected target.<br>
+	 * This logic determines visibility based on skill properties and targets.
+	 * @return {@code true} if the effect is visible, {@code false} otherwise.
 	 */
 	public boolean isDisplayedForEffected()
 	{

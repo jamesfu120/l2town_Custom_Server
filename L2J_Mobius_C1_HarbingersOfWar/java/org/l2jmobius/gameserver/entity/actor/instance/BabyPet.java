@@ -28,8 +28,9 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
-import org.l2jmobius.gameserver.data.holders.PetData.PetSkillLearn;
-import org.l2jmobius.gameserver.data.xml.PetDataTable;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder.PetSkillLearn;
+import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -41,6 +42,11 @@ import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
+/**
+ * Represents a baby pet instance in the game world.<br>
+ * This class handles the specific behavior and properties of young pets.<br>
+ * It extends the base {@code Pet} class to provide specialized functionality.
+ */
 public class BabyPet extends Pet
 {
 	private static final int BUFF_CONTROL = 5771;
@@ -51,15 +57,17 @@ public class BabyPet extends Pet
 	protected SkillHolder _minorHeal = null;
 	protected SkillHolder _recharge = null;
 	
-	private Future<?> _castTask;
+	private volatile Future<?> _castTask;
 	
-	protected boolean _bufferMode = true;
+	protected volatile boolean _bufferMode = true;
 	
 	/**
-	 * Creates a baby pet.
-	 * @param template the baby pet NPC template
-	 * @param owner the owner
-	 * @param control the summoning item
+	 * Creates a new {@code BabyPet} instance.<br>
+	 * This constructor initializes the pet using the provided template and owner.<br>
+	 * It also sets the specific instance type to {@code InstanceType.BabyPet}.
+	 * @param template The {@code NpcTemplate} used to define the pet's base stats.
+	 * @param owner The {@code Player} who owns this pet.
+	 * @param control The {@code Item} used to control or summon the pet.
 	 */
 	public BabyPet(NpcTemplate template, Player owner, Item control)
 	{
@@ -68,11 +76,12 @@ public class BabyPet extends Pet
 	}
 	
 	/**
-	 * Creates a baby pet.
-	 * @param template the baby pet NPC template
-	 * @param owner the owner
-	 * @param control the summoning item
-	 * @param level the level
+	 * Creates a new {@code BabyPet} instance.<br>
+	 * This constructor initializes the pet with specific data and sets its type to {@code InstanceType.BabyPet}.
+	 * @param template The {@code NpcTemplate} used to define the pet's base properties.
+	 * @param owner The {@code Player} who owns this pet.
+	 * @param control The {@code Item} used to summon or control the pet.
+	 * @param level The initial level of the pet.
 	 */
 	public BabyPet(NpcTemplate template, Player owner, Item control, byte level)
 	{
@@ -80,28 +89,51 @@ public class BabyPet extends Pet
 		setInstanceType(InstanceType.BabyPet);
 	}
 	
+	/**
+	 * Initializes the baby pet when it is first created in the world.<br>
+	 * This method resets internal skills and identifies available healing or buff skills.<br>
+	 * It also starts the background casting task for the pet.
+	 */
 	@Override
 	public void onSpawn()
 	{
 		super.onSpawn();
+		stopCastTask();
+		_buffs = null;
+		_majorHeal = null;
+		_minorHeal = null;
+		_recharge = null;
+		
+		final PetDataHolder petData = PetData.getInstance().getPetData(getId());
+		if (petData == null)
+		{
+			return;
+		}
 		
 		double healPower = 0;
-		for (PetSkillLearn psl : PetDataTable.getInstance().getPetData(getId()).getAvailableSkills())
+		for (PetSkillLearn psl : petData.getAvailableSkills())
 		{
-			final int id = psl.getSkillId();
-			final int level = PetDataTable.getInstance().getPetData(getId()).getAvailableLevel(id, getLevel());
-			if (level == 0)
+			final int level = getLevel();
+			if (psl.getMinLevel() > level)
 			{
 				continue;
 			}
 			
-			final Skill skill = SkillData.getInstance().getSkill(id, level);
+			final int id = psl.getSkillId();
+			final int availableLevel = petData.getAvailableLevel(id, level);
+			if (availableLevel == 0)
+			{
+				continue;
+			}
+			
+			final Skill skill = SkillData.getInstance().getSkill(id, availableLevel);
 			if (skill == null)
 			{
 				continue;
 			}
 			
-			if ((skill.getId() == BUFF_CONTROL) || (skill.getId() == AWAKENING))
+			final int skillId = skill.getId();
+			if ((skillId == BUFF_CONTROL) || (skillId == AWAKENING))
 			{
 				continue;
 			}
@@ -123,7 +155,7 @@ public class BabyPet extends Pet
 				}
 				else
 				{
-					// another heal skill found - search for most powerful
+					// Search for the strongest heal skill.
 					if (skill.getPower() > healPower)
 					{
 						_majorHeal = new SkillHolder(skill);
@@ -150,6 +182,12 @@ public class BabyPet extends Pet
 		startCastTask();
 	}
 	
+	/**
+	 * Handles the logic for when this pet dies.<br>
+	 * It stops any active casting tasks and aborts current skills.
+	 * @param killer The {@code Creature} that caused the death.
+	 * @return {@code true} if the death was successful, {@code false} otherwise.
+	 */
 	@Override
 	public boolean doDie(Creature killer)
 	{
@@ -163,6 +201,11 @@ public class BabyPet extends Pet
 		return true;
 	}
 	
+	/**
+	 * Removes the {@code BabyPet} from the game world.<br>
+	 * This method stops any active casting tasks before calling the superclass method.
+	 * @param owner The {@code Player} who summoned the pet.
+	 */
 	@Override
 	public synchronized void unSummon(Player owner)
 	{
@@ -171,6 +214,11 @@ public class BabyPet extends Pet
 		super.unSummon(owner);
 	}
 	
+	/**
+	 * Revives the {@code BabyPet} instance.<br>
+	 * This method calls the parent {@code doRevive()} logic.<br>
+	 * It also starts the casting task for the pet.
+	 */
 	@Override
 	public void doRevive()
 	{
@@ -178,25 +226,37 @@ public class BabyPet extends Pet
 		startCastTask();
 	}
 	
+	/**
+	 * Handles the logic when this {@code BabyPet} instance decays.<br>
+	 * It stops any active casting tasks and aborts current casts.<br>
+	 * Finally, it calls the decay logic of the parent class.
+	 */
 	@Override
 	public void onDecay()
 	{
+		stopCastTask();
+		abortCast();
 		super.onDecay();
-		
-		if (_buffs != null)
-		{
-			_buffs.clear();
-		}
 	}
 	
-	private void startCastTask()
+	/**
+	 * Starts the periodic skill casting task for this pet.<br>
+	 * This method checks if a task is already running and if the pet is alive.<br>
+	 * It schedules a new {@code CastTask} using the {@code ThreadPool}.
+	 */
+	private synchronized void startCastTask()
 	{
-		if ((_majorHeal != null) || (_buffs != null) || ((_recharge != null) && (_castTask == null) && !isDead()))
+		if ((_castTask == null) && !isDead() && ((_majorHeal != null) || ((_buffs != null) && !_buffs.isEmpty()) || (_recharge != null)))
 		{
 			_castTask = ThreadPool.scheduleAtFixedRate(new CastTask(this), 3000, 2000);
 		}
 	}
 	
+	/**
+	 * Toggles the current mode of the {@code BabyPet}.<br>
+	 * This method switches the value of the internal {@code _bufferMode} flag.<br>
+	 * Use this to alternate between different behaviors for the pet.
+	 */
 	@Override
 	public void switchMode()
 	{
@@ -204,15 +264,19 @@ public class BabyPet extends Pet
 	}
 	
 	/**
-	 * Verify if this pet is in support mode.
-	 * @return {@code true} if this baby pet is in support mode, {@code false} otherwise
+	 * Checks if the pet is currently in support mode.
+	 * @return {@code true} if the pet is in support mode, {@code false} otherwise.
 	 */
 	public boolean isInSupportMode()
 	{
 		return _bufferMode;
 	}
 	
-	private void stopCastTask()
+	/**
+	 * Stops the current casting task if one is active.<br>
+	 * This method cancels the {@code _castTask} and sets it to {@code null}.
+	 */
+	private synchronized void stopCastTask()
 	{
 		if (_castTask != null)
 		{
@@ -221,6 +285,12 @@ public class BabyPet extends Pet
 		}
 	}
 	
+	/**
+	 * Executes a specific skill for the pet.<br>
+	 * This method handles stopping current actions and restoring them after casting.<br>
+	 * It ensures the owner is within range before starting the magic effect.
+	 * @param skill The {@code Skill} to be cast by the pet.
+	 */
 	protected void castSkill(Skill skill)
 	{
 		// casting automatically stops any other action (such as autofollow or a move-to).
@@ -234,17 +304,15 @@ public class BabyPet extends Pet
 		}
 		
 		setTarget(getOwner());
-		useMagic(skill, false, false);
+		useMagic(skill, null, false, false);
 		
 		sendMessage("The pet uses " + skill.getName() + ".");
 		
-		// calling useMagic changes the follow status, if the babypet actually casts
-		// (as opposed to failing due some factors, such as too low MP, etc).
+		// Calling useMagic changes the follow status only if the babypet successfully casts the spell rather than failing due to factors like low MP.
 		// if the status has actually been changed, revert it. Else, allow the pet to
 		// continue whatever it was trying to do.
 		// NOTE: This is important since the pet may have been told to attack a target.
-		// reverting the follow status will abort this attack! While aborting the attack
-		// in order to heal is natural, it is not acceptable to abort the attack on its own,
+		// Reverting the follow status will abort this attack; while aborting to heal is natural, aborting the attack on its own is not acceptable.
 		// merely because the timer stroke and without taking any other action...
 		if (previousFollowStatus != getFollowStatus())
 		{
@@ -274,7 +342,7 @@ public class BabyPet extends Pet
 			}
 			
 			// If the pet doesn't meet the conditions avoid casting.
-			if (_baby.isDead() || _baby.isCastingNow() || _baby.isBetrayed() || _baby.isMuted() || _baby.isOutOfControl() || !_bufferMode || (_baby.getAI().getIntention() == Intention.CAST))
+			if (_baby.isDead() || _baby.isCastingNow() || _baby.isBetrayed() || _baby.isMuted() || _baby.isOutOfControl() || !_baby._bufferMode || (_baby.getAI().getIntention() == Intention.CAST))
 			{
 				return;
 			}
@@ -311,10 +379,11 @@ public class BabyPet extends Pet
 			// Buff Control is not active.
 			if (!_baby.isAffectedBySkill(BUFF_CONTROL))
 			{
-				// searching for usable buffs
-				if ((_buffs != null) && !_buffs.isEmpty())
+				_currentBuffs.clear();
+				final List<SkillHolder> buffs = _buffs;
+				if ((buffs != null) && !buffs.isEmpty())
 				{
-					for (SkillHolder buff : _buffs)
+					for (SkillHolder buff : buffs)
 					{
 						skill = buff.getSkill();
 						if (_baby.isSkillDisabled(skill))
@@ -328,7 +397,7 @@ public class BabyPet extends Pet
 						}
 						
 						// If owner already have the buff, continue.
-						final BuffInfo buffInfo = owner.getEffectList().getBuffInfoByAbnormalType(skill.getAbnormalType());
+						final BuffInfo buffInfo = owner.getEffectList().getFirstBuffInfoByAbnormalType(skill.getAbnormalType());
 						if ((buffInfo != null) && (skill.getAbnormalLevel() <= buffInfo.getSkill().getAbnormalLevel()))
 						{
 							continue;
@@ -353,7 +422,7 @@ public class BabyPet extends Pet
 				}
 			}
 			
-			// buffs/heal not casted, trying recharge, if exist recharge casted only if owner in combat stance.
+			// Buffs and heals were not casted, try recharge when owner is in combat stance.
 			if ((_recharge != null) && owner.isInCombat() && ((owner.getCurrentMp() / owner.getMaxMp()) < 0.6) && (Rnd.get(100) <= 60))
 			{
 				skill = _recharge.getSkill();

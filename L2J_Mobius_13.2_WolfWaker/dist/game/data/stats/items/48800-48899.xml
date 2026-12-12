@@ -355,6 +355,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="ENCHT_WP" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39349" level="1" /> <!-- Scroll: Enchant Freya's Staff -->
 		</skills>
@@ -369,6 +370,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="GIANT_ENCHT_WP" />
 		<set name="handler" val="EnchantScrolls" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39349" level="2" /> <!-- Special Scroll: Enchant Mammon's Weapon -->
 		</skills>
@@ -445,6 +447,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48832" name="Rare Accessory Pack" type="EtcItem">
 		<!-- Double-click to obtain the following items: Lindvior's Earring, Antharas' Blessed Earring, Valakas' Blessed Necklace. -->
@@ -473,6 +476,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48834" name="Merkios' Mark" type="EtcItem">
 		<!-- Given for defeating Merkios. Can be exchanged for special items through Golden Compass Explorer Meirin. -->
@@ -482,6 +486,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48835" name="Extra Pass: Merkios' Altar" type="EtcItem">
 		<!-- An extra pass to an instance zone. Double-click to reset the instance zone timer for Merkios' Altar. Can only be used when on a cooldown to the instance zone. Can only be used once a day outside of the dungeon. -->
@@ -493,6 +498,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39351" level="1" /> <!-- Extra Pass: Merkios' Altar -->
 		</skills>
@@ -508,6 +514,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48837" name="Dispersing Energy of the Sea of Spores" type="EtcItem">
 		<!-- An energy clump obtained from Orfen's Handmaidens Arima and Arimus. The energy used to be unstable, but it transformed under the influence of Arima and Arimus. Take it to Paterson's Disciple Bacon at the entrance to the Sea of Spores. -->
@@ -520,6 +527,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48838" name="Seized Energy of the Sea of Spores" type="EtcItem">
 		<!-- An energy clump obtained from defeating monsters in the Sea of Spores. Usually it easily vanishes in the air, however, according to Chorina, makes a stable energy source when used in the Sea of Spores. Take it to Chorina at the entrance to the Sea of Spores. -->
@@ -532,6 +540,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48839" name="Ultimate Jewelry Box Lv. 5" type="EtcItem">
 		<!-- Double-click to obtain a Lv. 5 jewel. -->
@@ -734,6 +743,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48847" name="Chronicle Cube - 90 times" type="EtcItem">
 		<!-- Double-click to obtain Chronicle Support Pack. Use the item 30 times to get Greater Vital Stone (30-day), 60 times to get Codex of Consistency - Manuscript (10 pcs.), 90 times to get Codex of Consistency - Chapter 1 (10 pcs.). -->
@@ -744,6 +754,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48848" name="Freya's Ice Rose" additionalName="Event" type="EtcItem">
 		<!-- For 30 min., Max HP/ MP/ CP +30%, P. Atk./ M. Atk./ P. Def./ M. Def. +30%, Atk. Spd./ Casting Spd. +10%, Speed +20, Attribute Attack/ Resistance +100, damage +10%, P./ M. Skill Power +10%, acquired XP/ SP +30%, received damage -10%, Skill MP Consumption -15%. The effect remains after death. Cooldown: 5 min. Does not stack with Art of Seduction, Pa'agrio's Blessing and Freya's Royal Ice Rose. Cannot be used in the Olympiad. To remove the effect, press Alt + Left Mouse Button. -->
@@ -1050,6 +1061,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48866" name="Fantastic Fishing Basic Bundle" type="EtcItem">
 		<!-- Double-click to obtain Shining Magic Bait Coupon (360 pcs.) and Master Fisherman's Blessing (1-hour) (3 pcs.). -->
@@ -1156,12 +1168,14 @@
 		<set name="material" val="CRYSTAL" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48874" name="Lucky Herb Pouch" type="EtcItem">
 		<!-- Double-click to obtain a herb drink that brings luck. For 5 min., P. Atk./ M. Atk./ Atk. Spd./ Casting Spd. +50%, acquired XP/ SP +10%. The effect disappears upon logout. -->
 		<set name="icon" val="icon.christmas_card_box2" />
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48875" name="Forgotten Spellbook" type="EtcItem">
 		<!-- Double-click to obtain Forgotten Spellbook Chapter 1, Forgotten Spellbook Chapter 2, or Forgotten Spellbook Chapter 3. Enables the following Forgotten Power skills: Physical Attack/ Magical Attack/ Armor Defense/ Vitalizing/ Elemental Guard. -->
@@ -1226,6 +1240,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48880" name="Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat a raid boss in the Shadow of the Mother Tree. Required level: 102+. Double-click to accept. -->
@@ -1237,6 +1252,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48881" name="Request - Sea of Spores" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Sea of Spores. -->
@@ -1249,6 +1265,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48882" name="Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request from the Hunters' Guild calling on you to defeat powerful monsters in the Shadow of the Mother Tree. -->
@@ -1261,6 +1278,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48883" name="Letter 2018" additionalName="Event" type="EtcItem">
 		<!-- Combine letters to make 2018 HAPPY NEW YEAR/ HAPPY NEW YEAR/ HAPPY and take them to Happy Dog to get a reward. -->
@@ -1334,6 +1352,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39365" level="1" /> <!-- Summon Puppy -->
 		</skills>
@@ -1347,6 +1366,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39362" level="1" /> <!-- Bobsleigh Potion -->
 		</skills>
@@ -1360,6 +1380,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39363" level="1" /> <!-- Figure Skating Potion -->
 		</skills>
@@ -1373,6 +1394,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39364" level="1" /> <!-- Curling Potion -->
 		</skills>

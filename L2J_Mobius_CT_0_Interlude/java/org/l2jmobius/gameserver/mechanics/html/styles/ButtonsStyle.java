@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.html.styles;
 import org.l2jmobius.gameserver.mechanics.html.IHtmlStyle;
 
 /**
+ * This class defines the CSS styles for buttons used in HTML elements.<br>
+ * It implements {@code IHtmlStyle} to provide consistent styling across the game interface.
  * @author UnAfraid
  */
 public class ButtonsStyle implements IHtmlStyle
@@ -34,6 +36,14 @@ public class ButtonsStyle implements IHtmlStyle
 	private final String _back;
 	private final String _fore;
 	
+	/**
+	 * Creates a new {@code ButtonsStyle} object.<br>
+	 * This constructor sets the dimensions and textures for buttons.
+	 * @param width The width of the button in pixels.
+	 * @param height The height of the button in pixels.
+	 * @param back The texture name for the background.
+	 * @param fore The texture name for the foreground.
+	 */
 	public ButtonsStyle(int width, int height, String back, String fore)
 	{
 		_width = width;
@@ -42,6 +52,16 @@ public class ButtonsStyle implements IHtmlStyle
 		_fore = fore;
 	}
 	
+	/**
+	 * This method determines how a button or text is displayed.<br>
+	 * It checks the {@code isEnabled} status to decide between two formats.<br>
+	 * If {@code true}, it returns a simple text format.<br>
+	 * If {@code false}, it returns a button link format.
+	 * @param bypass The action value for the button link.
+	 * @param name The display name of the element.
+	 * @param isEnabled The status determining which style to use.
+	 * @return A formatted HTML string based on the provided parameters.
+	 */
 	@Override
 	public String applyBypass(String bypass, String name, boolean isEnabled)
 	{
@@ -53,6 +73,11 @@ public class ButtonsStyle implements IHtmlStyle
 		return String.format(DEFAULT_PAGE_LINK_FORMAT, bypass, name, _width, _height, _back, _fore);
 	}
 	
+	/**
+	 * Returns the default separator for pagination buttons.<br>
+	 * This method provides a visual divider between page links.
+	 * @return The {@code String} representing the separator.
+	 */
 	@Override
 	public String applySeparator()
 	{

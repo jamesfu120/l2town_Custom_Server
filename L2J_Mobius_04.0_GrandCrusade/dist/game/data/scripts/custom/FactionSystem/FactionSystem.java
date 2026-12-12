@@ -30,6 +30,8 @@ import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Manages the core logic for the faction system within the game.<br>
+ * This class handles interactions between players and factions based on {@code FactionSystemConfig}. It provides functionality for tracking affiliations and related world events.
  * @author Mobius
  */
 public class FactionSystem extends Script
@@ -45,6 +47,11 @@ public class FactionSystem extends Script
 		"The choice is yours!"
 	};
 	
+	/**
+	 * Private constructor for the {@code FactionSystem} class.<br>
+	 * This constructor initializes the required NPC IDs and spawn locations.<br>
+	 * It ensures that the faction manager is registered correctly in the game world.
+	 */
 	private FactionSystem()
 	{
 		addSpawnId(MANAGER);
@@ -58,6 +65,15 @@ public class FactionSystem extends Script
 		}
 	}
 	
+	/**
+	 * Handles specific events for the faction system.<br>
+	 * This method processes actions like joining a faction or NPC speech.<br>
+	 * It updates player status and sends messages based on the event type.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the event processing or the superclass return value.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -123,6 +139,23 @@ public class FactionSystem extends Script
 				World.addFactionPlayerToWorld(player);
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the timers of the faction system.<br>
+	 * It makes the {@code Npc} say a random text.
+	 * @param event The name of the timer.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "SPEAK":
 			{
 				if (npc != null)
@@ -132,10 +165,16 @@ public class FactionSystem extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Handles the initial interaction between a {@code Player} and an {@code Npc}.<br>
+	 * This method sends a custom HTML message to the player.<br>
+	 * The message allows the player to choose their faction.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return Always returns {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -149,15 +188,28 @@ public class FactionSystem extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the world.<br>
+	 * It checks if the {@code Npc} ID matches the {@code MANAGER} constant.<br>
+	 * If it matches, it starts a quest timer for the NPC.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if (npc.getId() == MANAGER)
 		{
-			startQuestTimer("SPEAK", 10000, npc, null, true);
+			startScriptTimer("SPEAK", 10000, npc, true);
 		}
 	}
 	
+	/**
+	 * Sends a message to all players in a specific faction.<br>
+	 * It checks the {@code factionName} to determine which group to notify.<br>
+	 * The message is sent to every player found in that group.
+	 * @param factionName The name of the faction to receive the message.
+	 * @param message The text content to be broadcasted.
+	 */
 	private void broadcastMessageToFaction(String factionName, String message)
 	{
 		if (factionName.equals(FactionSystemConfig.FACTION_GOOD_TEAM_NAME))
@@ -176,6 +228,11 @@ public class FactionSystem extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FactionSystem} class.<br>
+	 * It initializes a new instance of the system to start the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new FactionSystem();

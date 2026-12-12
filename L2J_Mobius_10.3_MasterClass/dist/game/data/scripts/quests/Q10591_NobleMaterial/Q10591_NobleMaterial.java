@@ -45,7 +45,7 @@ import quests.Q10590_ReawakenedFate.Q10590_ReawakenedFate;
 
 /**
  * Noble Material (10591)
- * @author NightBR, Mobius, NasSeKa
+ * @author NightBR, Mobius, NasSeKa, Mobius
  */
 public class Q10591_NobleMaterial extends Quest
 {
@@ -152,6 +152,11 @@ public class Q10591_NobleMaterial extends Quest
 			}
 			case "34513-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -182,18 +187,33 @@ public class Q10591_NobleMaterial extends Quest
 			}
 			case "34523-02.html":
 			{
+				if (!qs.isCond(1))
+				{
+					break;
+				}
+				
 				qs.setCond(2, true);
 				htmltext = event;
 				break;
 			}
 			case "34513-06.html":
 			{
+				if (!qs.isCond(3))
+				{
+					break;
+				}
+				
 				qs.setCond(4, true);
 				htmltext = event;
 				break;
 			}
 			case "34362-02.html":
 			{
+				if (!qs.isCond(4))
+				{
+					break;
+				}
+				
 				qs.setCond(5, true);
 				htmltext = event;
 				break;

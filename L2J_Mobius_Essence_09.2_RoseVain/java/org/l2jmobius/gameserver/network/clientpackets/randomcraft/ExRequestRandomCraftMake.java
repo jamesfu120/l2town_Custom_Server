@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PlayerRandomCraft;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to create a new random craft.<br>
+ * This packet triggers the logic for generating items based on {@code RandomCraftConfig}.
  * @author Mode
  */
 public class ExRequestRandomCraftMake extends ClientPacket

@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated to dismount player from rented pet.
+ * This task handles the logic for dismounting a {@code Player} from a rented pet.<br>
+ * It ensures that the player is properly detached when their rental period ends or is cancelled.
  * @author UnAfraid
  */
 public class RentPetTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new task to handle dismounting a player from a rented pet.<br>
+	 * This constructor initializes the task with the specific {@code Player} involved.
+	 * @param player The {@code Player} who will be dismounted from the pet.
+	 */
 	public RentPetTask(Player player)
 	{
 		_player = player;

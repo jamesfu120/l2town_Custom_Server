@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/skills.xsd">
-	<skill id="10000" levels="1" name="Mana Drug">
+	<skill id="10000" toLevel="1" name="Mana Drug">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<abnormalTime>15</abnormalTime>
@@ -11,12 +11,13 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
-			<effect name="ManaHealOverTime" ticks="3">
+			<effect name="ManaHealOverTime">
 				<power>1.5</power>
+				<ticks>3</ticks>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="10001" levels="1" name="Mana Potion">
+	<skill id="10001" toLevel="1" name="Mana Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<displayId>2288</displayId>
@@ -31,10 +32,12 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="10002" levels="1" name="Custom Trap skill">
+	<skill id="10002" toLevel="1" name="Custom Trap skill">
 		<!-- Use this skill if you want to handle trap activation in scripts(example Seed of Destruction Spawn Traps) -->
 		<operateType>P</operateType>
-		<targetType>AURA</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>POINT_BLANK</affectScope>
+		<affectObject>NOT_FRIEND</affectObject>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 	</skill>
 </list>

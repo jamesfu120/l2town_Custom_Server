@@ -19,13 +19,19 @@ package org.l2jmobius.gameserver.entity.actor.tasks.player;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * Task dedicated watch for player teleportation.
+ * This task monitors and manages player teleportation events.<br>
+ * It acts as a watchdog to ensure teleportation logic is handled correctly for {@code Player} entities.
  * @author UnAfraid
  */
 public class TeleportWatchdogTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code TeleportWatchdogTask} for a specific player.<br>
+	 * This task monitors the teleportation status of the provided {@code Player}.
+	 * @param player The {@code Player} instance to monitor.
+	 */
 	public TeleportWatchdogTask(Player player)
 	{
 		_player = player;

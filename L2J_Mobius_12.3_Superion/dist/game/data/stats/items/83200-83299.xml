@@ -1345,6 +1345,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="39898" level="1" /> <!-- Fantastic Summer Slushie -->
+		</skills>
 	</item>
 	<item id="83299" name="Ice Cookie" additionalName="Event" type="EtcItem">
 		<!-- A sweet treat made by the Shaved Ice Master with the Mysterious Ice Knife. Double-click to obtain various items. -->

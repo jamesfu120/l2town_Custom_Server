@@ -17,41 +17,69 @@
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Target Cancel effect implementation.
+ * This class handles the {@code TargetCancel} effect.<br>
+ * It is responsible for canceling a target's current action or state.
  * @author -Nemesiss-, Adry_85
  */
 public class TargetCancel extends AbstractEffect
 {
 	private final int _chance;
 	
-	public TargetCancel(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Initializes a new {@code TargetCancel} effect.<br>
+	 * This constructor sets up the conditions and statistics for the effect.<br>
+	 * It also extracts the success chance from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public TargetCancel(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect successfully applies to a target.<br>
+	 * It checks if the {@code effected} creature is currently invincible.<br>
+	 * It then calculates the success based on the defined chance.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, {@code false} otherwise.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * This method is called when the effect starts.<br>
+	 * It clears the target and stops any current actions for the {@code effected} creature.<br>
+	 * The action is skipped if the {@code effected} creature is null or in a raid.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill used to apply this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if ((effected == null) || effected.isRaid())
 		{

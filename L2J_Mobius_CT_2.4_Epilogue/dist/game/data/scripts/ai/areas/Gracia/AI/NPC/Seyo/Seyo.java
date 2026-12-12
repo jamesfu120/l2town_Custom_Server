@@ -22,7 +22,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Seyo AI.
+ * This class defines the artificial intelligence behavior for the {@code Seyo} NPC.<br>
+ * It handles the specific logic and interactions for this character within the game world.
  * @author St3eT
  */
 public class Seyo extends Script
@@ -43,6 +44,10 @@ public class Seyo extends Script
 		"There was someone who won 10,000 from me. A warrior shouldn't just be good at fighting, right? You've gotta be good in everything."
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code Seyo} class.<br>
+	 * This constructor registers the required NPC and talk IDs.
+	 */
 	public Seyo()
 	{
 		addStartNpc(SEYO);
@@ -50,6 +55,14 @@ public class Seyo extends Script
 		addFirstTalkId(SEYO);
 	}
 	
+	/**
+	 * Handles specific events for the Seyo NPC script.<br>
+	 * It processes logic for timers and item exchanges based on the event name.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} interacting with the NPC.
+	 * @return The HTML text to display or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -61,15 +74,6 @@ public class Seyo extends Script
 		
 		switch (event)
 		{
-			case "TRICKERY_TIMER":
-			{
-				if (npc.isScriptValue(1))
-				{
-					npc.setScriptValue(0);
-					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(TEXT));
-				}
-				break;
-			}
 			case "give1":
 			{
 				if (npc.isScriptValue(1))
@@ -94,7 +98,7 @@ public class Seyo extends Script
 						npc.broadcastSay(ChatType.NPC_GENERAL, "Hmm? Hey, did you give " + player.getName() + " something? But it was just 1. Haha.");
 					}
 					
-					startQuestTimer("TRICKERY_TIMER", 5000, npc, null);
+					startScriptTimer("TRICKERY_TIMER", 5000, npc);
 				}
 				break;
 			}
@@ -129,7 +133,7 @@ public class Seyo extends Script
 						npc.broadcastSay(ChatType.NPC_GENERAL, player.getName() + " pulled one with " + itemCount + " digits. Lucky~ Not bad~");
 					}
 					
-					startQuestTimer("TRICKERY_TIMER", 5000, npc, null);
+					startScriptTimer("TRICKERY_TIMER", 5000, npc);
 				}
 				break;
 			}
@@ -164,7 +168,7 @@ public class Seyo extends Script
 						npc.broadcastSay(ChatType.NPC_GENERAL, "A big piece is made up of little pieces. So here's a little piece~");
 					}
 					
-					startQuestTimer("TRICKERY_TIMER", 5000, npc, null);
+					startScriptTimer("TRICKERY_TIMER", 5000, npc);
 				}
 				break;
 			}
@@ -173,6 +177,38 @@ public class Seyo extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the timers of the Seyo NPC script.<br>
+	 * It makes the NPC talk again once the trickery pause is over.
+	 * @param event The name of the timer to trigger.
+	 * @param npc The {@code Npc} instance triggering the timer.
+	 * @param player The {@code Player} interacting with the NPC.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (npc == null)
+		{
+			return;
+		}
+		
+		if (event.equals("TRICKERY_TIMER"))
+		{
+			if (npc.isScriptValue(1))
+			{
+				npc.setScriptValue(0);
+				npc.broadcastSay(ChatType.NPC_GENERAL, getRandomEntry(TEXT));
+			}
+		}
+	}
+	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It determines which dialogue file to display based on the NPC's unique ID.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{

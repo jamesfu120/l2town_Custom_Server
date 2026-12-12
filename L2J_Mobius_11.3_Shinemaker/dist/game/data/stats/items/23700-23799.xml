@@ -443,6 +443,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21355" level="1" /> <!-- Erupting Vitality XP Potion -->
 		</skills>
@@ -460,6 +461,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21356" level="1" /> <!-- Erupting Vitality Replenishing Potion -->
 		</skills>
@@ -477,6 +479,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="21357" level="1" /> <!-- Erupting Vitality Conservation Potion -->
 		</skills>
@@ -945,6 +948,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22927" level="1" /> <!-- Prestige Cube -->
 		</skills>
@@ -960,6 +964,7 @@
 		<set name="extractableCountMax" val="1" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35675" min="5" max="5" chance="100" /> <!-- High-grade Elixir of Life - Event -->
 			<item id="35676" min="5" max="5" chance="100" /> <!-- High-grade Elixir of Mind - Event -->
@@ -996,6 +1001,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="reuse_delay" val="3600000" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="22928" level="1" /> <!-- Musician's Melody - Heavenly Cocktail -->
 		</skills>

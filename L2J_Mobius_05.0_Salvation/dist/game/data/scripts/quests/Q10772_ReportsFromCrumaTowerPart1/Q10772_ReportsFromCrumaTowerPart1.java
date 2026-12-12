@@ -82,6 +82,11 @@ public class Q10772_ReportsFromCrumaTowerPart1 extends Quest
 			}
 			case "30484-06.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -99,7 +104,7 @@ public class Q10772_ReportsFromCrumaTowerPart1 extends Quest
 			{
 				if (qs.isCond(1) && (npc != null))
 				{
-					getTimers().addTimer("DESPAWN_OWL", 4000, npc, null);
+					startScriptTimer("DESPAWN_OWL", 4000, npc);
 					npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.TO_QUEEN_NAVARI_OF_FAERON);
 					npc.doCast(OWL_TELEPORT.getSkill());
 					qs.setCond(2, true);

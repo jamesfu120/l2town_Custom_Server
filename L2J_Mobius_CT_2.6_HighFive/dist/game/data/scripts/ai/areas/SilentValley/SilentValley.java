@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
- * Silent Valley AI
+ * This class defines the artificial intelligence behavior for the {@code SilentValley} area.<br>
+ * It handles specific NPC actions and logic within this region.
  * @author malyelfik
  */
 public class SilentValley extends Script
@@ -58,6 +59,11 @@ public class SilentValley extends Script
 		20973, // Forgotten Ancient People
 	};
 	
+	/**
+	 * Private constructor for the {@code SilentValley} class.<br>
+	 * This constructor initializes the script by registering various IDs.<br>
+	 * It sets up attack, event, kill, spawn, and sight IDs.
+	 */
 	private SilentValley()
 	{
 		addAttackId(MOBS);
@@ -69,8 +75,15 @@ public class SilentValley extends Script
 		addCreatureSeeId(MOBS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Npc}.<br>
+	 * This method processes actions like clearing the NPC or spawning a chest.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} who triggered the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if ((npc != null) && !npc.isDead())
 		{
@@ -94,10 +107,17 @@ public class SilentValley extends Script
 				}
 			}
 		}
-		
-		return null;
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} attacks a {@code Player}.<br>
+	 * This method triggers specific behaviors based on the NPC type.<br>
+	 * It manages skill casting, item drops, and target selection.
+	 * @param npc The {@code Npc} performing the attack.
+	 * @param player The {@code Player} being attacked.
+	 * @param damage The amount of damage dealt in this attack.
+	 * @param isSummon Whether the NPC was spawned as a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player player, int damage, boolean isSummon)
 	{
@@ -117,7 +137,7 @@ public class SilentValley extends Script
 					npc.dropItem(player, SACK, 1);
 					npc.broadcastEvent("CLEAR_ALL", 2000, null);
 					npc.doDie(null);
-					cancelQuestTimer("CLEAR_EVENT", npc, null);
+					cancelScriptTimer("CLEAR_EVENT", npc);
 				}
 				break;
 			}
@@ -135,30 +155,48 @@ public class SilentValley extends Script
 				{
 					addAttackDesire(npc, player);
 				}
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles logic for spawning new entities based on the kill event.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Whether the killing action was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (getRandom(1000) < SPAWN_CHANCE)
 		{
 			final int newZ = npc.getZ() + 100;
-			addSpawn(GUARD2, npc.getX() + 100, npc.getY(), newZ, 0, false, 0);
-			addSpawn(GUARD1, npc.getX() - 100, npc.getY(), newZ, 0, false, 0);
-			addSpawn(GUARD1, npc.getX(), npc.getY() + 100, newZ, 0, false, 0);
-			addSpawn(GUARD1, npc.getX(), npc.getY() - 100, newZ, 0, false, 0);
+			final int npcX = npc.getX();
+			final int npcY = npc.getY();
+			addSpawn(GUARD2, npcX + 100, npcY, newZ, 0, false, 0);
+			addSpawn(GUARD1, npcX - 100, npcY, newZ, 0, false, 0);
+			addSpawn(GUARD1, npcX, npcY + 100, newZ, 0, false, 0);
+			addSpawn(GUARD1, npcX, npcY - 100, newZ, 0, false, 0);
 		}
 	}
 	
+	/**
+	 * Handles the logic when an {@code Npc} sees a {@code Creature}.<br>
+	 * This method checks if the creature is playable and determines the reaction.<br>
+	 * It can trigger skill casts or set new targets based on specific conditions.
+	 * @param npc The {@code Npc} that performs the action.
+	 * @param creature The {@code Creature} that was spotted.
+	 */
 	@Override
 	public void onCreatureSee(Npc npc, Creature creature)
 	{
 		if (creature.isPlayable())
 		{
 			final Player player = (creature.isSummon()) ? creature.asSummon().getOwner() : creature.asPlayer();
-			if ((npc.getId() == GUARD1) || (npc.getId() == GUARD2))
+			final int npcId = npc.getId();
+			if ((npcId == GUARD1) || (npcId == GUARD2))
 			{
 				npc.setTarget(player);
 				npc.doCast(BLAZE.getSkill());
@@ -171,20 +209,37 @@ public class SilentValley extends Script
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It handles the initial setup for different types of NPCs.<br>
+	 * If the NPC is a chest, it becomes invincible and starts a specific timer.<br>
+	 * Otherwise, it starts a spawn timer.
+	 * @param npc The {@code Npc} instance that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		if (npc.getId() == CHEST)
 		{
 			npc.setInvul(true);
-			startQuestTimer("CLEAR_EVENT", 300000, npc, null);
+			startScriptTimer("CLEAR_EVENT", 300000, npc);
 		}
 		else
 		{
-			startQuestTimer("SPAWN_CHEST", 10000, npc, null);
+			startScriptTimer("SPAWN_CHEST", 10000, npc);
 		}
 	}
 	
+	/**
+	 * Handles specific events received by an {@code Npc}.<br>
+	 * This method processes commands like "CLEAR_ALL" and "CLEAR_ALL_INSTANT".<br>
+	 * It ensures the {@code receiver} is alive before taking action.
+	 * @param eventName The name of the event being triggered.
+	 * @param sender The {@code Npc} that sent the event.
+	 * @param receiver The {@code Npc} receiving the event.
+	 * @param reference The {@code WorldObject} associated with the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
 	{
@@ -194,7 +249,7 @@ public class SilentValley extends Script
 			{
 				case "CLEAR_ALL":
 				{
-					startQuestTimer("CLEAR", 60000, receiver, null);
+					startScriptTimer("CLEAR", 60000, receiver);
 					break;
 				}
 				case "CLEAR_ALL_INSTANT":
@@ -208,6 +263,11 @@ public class SilentValley extends Script
 		return super.onEventReceived(eventName, sender, receiver, reference);
 	}
 	
+	/**
+	 * This is the entry point for the {@code SilentValley} class.<br>
+	 * It initializes a new instance of the script to start the logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SilentValley();

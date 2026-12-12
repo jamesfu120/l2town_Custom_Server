@@ -26,6 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the exchange of relics between players.<br>
+ * This packet is sent to the client to notify them of a successful relic trade.
  * @author Galagard
  */
 public class ExRelicsExchange extends ServerPacket
@@ -36,6 +38,15 @@ public class ExRelicsExchange extends ServerPacket
 	private final int _maxCount;
 	private final int _relicsId;
 	
+	/**
+	 * Creates a new {@code ExRelicsExchange} packet.<br>
+	 * This packet handles the exchange of relics between players.
+	 * @param index The current index of the exchange.
+	 * @param success Whether the exchange was successful.
+	 * @param remainCount The number of items remaining.
+	 * @param maxCount The maximum number of items allowed.
+	 * @param relicsId The unique identifier for the relic.
+	 */
 	public ExRelicsExchange(int index, boolean success, int remainCount, int maxCount, int relicsId)
 	{
 		_index = index;

@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet is used to update the wait type of a {@code Creature}.<br>
+ * It informs the client to change how an entity displays its waiting state.
+ */
 public class ChangeWaitType extends ServerPacket
 {
 	public static final int WT_SITTING = 0;
@@ -38,6 +42,12 @@ public class ChangeWaitType extends ServerPacket
 	private final int _y;
 	private final int _z;
 	
+	/**
+	 * Creates a new {@code ChangeWaitType} packet.<br>
+	 * This updates the movement state of a specific character.
+	 * @param creature The {@code Creature} object to update.
+	 * @param newMoveType The new move type integer value.
+	 */
 	public ChangeWaitType(Creature creature, int newMoveType)
 	{
 		_objectId = creature.getObjectId();

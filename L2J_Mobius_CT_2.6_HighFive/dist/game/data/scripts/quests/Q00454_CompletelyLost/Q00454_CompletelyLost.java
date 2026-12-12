@@ -34,8 +34,8 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureAttacked;
 import org.l2jmobius.gameserver.mechanics.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -69,6 +69,120 @@ public class Q00454_CompletelyLost extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		// For NPC-only timers, player is null and no further checks or actions are required.
+		if (player == null)
+		{
+			return null;
+		}
+		
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
+		{
+			return null;
+		}
+		
+		String htmltext = null;
+		switch (event)
+		{
+			case "wunded_gracia_soldier_q0454_04.htm":
+			{
+				if (player.getLevel() >= MIN_LEVEL)
+				{
+					if (npc.getVariables().getInt("quest_escort", 0) == 0)
+					{
+						npc.getVariables().set("leader", player);
+						npc.getVariables().set("quest_escort", 1);
+						if (player.isInParty())
+						{
+							npc.getVariables().set("partyId", player.getParty().getLeaderObjectId());
+						}
+						
+						qs.setMemoState(1);
+						qs.startQuest();
+						htmltext = event;
+					}
+					else
+					{
+						final Player leader = npc.getVariables().getObject("leader", Player.class);
+						if (leader.isInParty() && leader.getParty().containsPlayer(player))
+						{
+							qs.startQuest();
+							qs.setMemoState(1);
+							htmltext = getHtm(player, "wunded_gracia_soldier_q0454_04a.htm");
+							htmltext = htmltext.replace("%leader%", leader.getName());
+						}
+						else
+						{
+							htmltext = getHtm(player, "wunded_gracia_soldier_q0454_01b.htm");
+							htmltext = htmltext.replace("%leader%", leader.getName());
+						}
+					}
+				}
+				break;
+			}
+			case "agree1":
+			{
+				if (qs.isMemoState(1))
+				{
+					final Player leader = npc.getVariables().getObject("leader", Player.class);
+					if (leader != null)
+					{
+						if (leader.isInParty())
+						{
+							qs.setMemoState(2);
+							npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_START", npc, null);
+							htmltext = "wunded_gracia_soldier_q0454_06.html";
+						}
+						else
+						{
+							htmltext = "wunded_gracia_soldier_q0454_05a.html";
+						}
+					}
+				}
+				break;
+			}
+			case "agree2":
+			{
+				if (qs.isMemoState(1))
+				{
+					qs.setMemoState(2);
+					htmltext = "wunded_gracia_soldier_q0454_06.html";
+					npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_START", npc, null);
+					final Player leader = npc.getVariables().getObject("leader", Player.class);
+					if ((leader != null) && leader.isInParty())
+					{
+						for (Player member : leader.getParty().getMembers())
+						{
+							if (member != null)
+							{
+								final QuestState qsMember = getQuestState(member, false);
+								if ((qsMember != null) && qsMember.isMemoState(1) //
+									&& (npc.getVariables().getInt("partyId", 0) == leader.getParty().getLeaderObjectId()))
+								{
+									qsMember.setMemoState(2);
+								}
+							}
+						}
+					}
+				}
+				break;
+			}
+			case "wunded_gracia_soldier_q0454_07.html":
+			{
+				if (qs.isMemoState(1))
+				{
+					htmltext = event;
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
 		switch (event)
 		{
 			case "SAY_TIMER1":
@@ -79,7 +193,7 @@ public class Q00454_CompletelyLost extends Quest
 			case "SAY_TIMER2":
 			{
 				broadcastNpcSay(npc, NpcStringId.SOB_TO_SEE_ERMIAN_AGAIN_CAN_I_GO_TO_MY_FAMILY_NOW);
-				startQuestTimer("EXPIRED_TIMER", 2000, npc, null);
+				startScriptTimer("EXPIRED_TIMER", 2000, npc);
 				break;
 			}
 			case "CHECK_TIMER":
@@ -112,7 +226,7 @@ public class Q00454_CompletelyLost extends Quest
 					}
 				}
 				
-				startQuestTimer("CHECK_TIMER", 2000, npc, null);
+				startScriptTimer("CHECK_TIMER", 2000, npc);
 				break;
 			}
 			case "TIME_LIMIT1":
@@ -120,7 +234,7 @@ public class Q00454_CompletelyLost extends Quest
 				final Player leader = npc.getVariables().getObject("leader", Player.class);
 				if (leader != null)
 				{
-					startQuestTimer("TIME_LIMIT2", 150000, npc, null);
+					startScriptTimer("TIME_LIMIT2", 150000, npc);
 					whisper(npc, leader, NpcStringId.IS_IT_STILL_LONG_OFF);
 				}
 				break;
@@ -130,7 +244,7 @@ public class Q00454_CompletelyLost extends Quest
 				final Player leader = npc.getVariables().getObject("leader", Player.class);
 				if (leader != null)
 				{
-					startQuestTimer("TIME_LIMIT3", 150000, npc, null);
+					startScriptTimer("TIME_LIMIT3", 150000, npc);
 					whisper(npc, leader, NpcStringId.IS_ERMIAN_WELL_EVEN_I_CAN_T_BELIEVE_THAT_I_SURVIVED_IN_A_PLACE_LIKE_THIS);
 				}
 				break;
@@ -140,7 +254,7 @@ public class Q00454_CompletelyLost extends Quest
 				final Player leader = npc.getVariables().getObject("leader", Player.class);
 				if (leader != null)
 				{
-					startQuestTimer("TIME_LIMIT4", 150000, npc, null);
+					startScriptTimer("TIME_LIMIT4", 150000, npc);
 					whisper(npc, leader, NpcStringId.I_DON_T_KNOW_HOW_LONG_IT_S_BEEN_SINCE_I_PARTED_COMPANY_WITH_YOU_TIME_DOESN_T_SEEM_TO_MOVE_IT_JUST_FEELS_TOO_LONG);
 				}
 				break;
@@ -150,7 +264,7 @@ public class Q00454_CompletelyLost extends Quest
 				final Player leader = npc.getVariables().getObject("leader", Player.class);
 				if (leader != null)
 				{
-					startQuestTimer("TIME_LIMIT5", 150000, npc, null);
+					startScriptTimer("TIME_LIMIT5", 150000, npc);
 					whisper(npc, leader, NpcStringId.SORRY_TO_SAY_THIS_BUT_THE_PLACE_YOU_STRUCK_ME_BEFORE_NOW_HURTS_GREATLY);
 				}
 				break;
@@ -164,7 +278,7 @@ public class Q00454_CompletelyLost extends Quest
 				}
 				
 				npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_FAILURE", npc, null);
-				startQuestTimer("EXPIRED_TIMER", 2000, npc, null);
+				startScriptTimer("EXPIRED_TIMER", 2000, npc);
 				break;
 			}
 			case "EXPIRED_TIMER":
@@ -172,245 +286,6 @@ public class Q00454_CompletelyLost extends Quest
 				npc.deleteMe();
 				break;
 			}
-		}
-		
-		// For NPC-only timers, player is null and no further checks or actions are required.
-		if (player == null)
-		{
-			return null;
-		}
-		
-		final QuestState qs = getQuestState(player, false);
-		if (qs == null)
-		{
-			return null;
-		}
-		
-		String htmltext = null;
-		switch (event)
-		{
-			case "32738-04.htm":
-			{
-				if (player.getLevel() >= MIN_LEVEL)
-				{
-					if (npc.getVariables().getInt("quest_escort", 0) == 0)
-					{
-						npc.getVariables().set("leader", player);
-						npc.getVariables().set("quest_escort", 1);
-						if (player.isInParty())
-						{
-							npc.getVariables().set("partyId", player.getParty().getLeaderObjectId());
-						}
-						
-						qs.setMemoState(1);
-						qs.startQuest();
-						htmltext = event;
-					}
-					else
-					{
-						final Player leader = npc.getVariables().getObject("leader", Player.class);
-						if (leader.isInParty() && leader.getParty().containsPlayer(player))
-						{
-							qs.startQuest();
-							qs.setMemoState(1);
-							htmltext = getHtm(player, "32738-04a.htm");
-							htmltext = htmltext.replace("%leader%", leader.getName());
-						}
-						else
-						{
-							htmltext = getHtm(player, "32738-01b.htm");
-							htmltext = htmltext.replace("%leader%", leader.getName());
-						}
-					}
-				}
-				break;
-			}
-			case "agree1":
-			{
-				if (qs.isMemoState(1))
-				{
-					final Player leader = npc.getVariables().getObject("leader", Player.class);
-					if (leader != null)
-					{
-						if (leader.isInParty())
-						{
-							qs.setMemoState(2);
-							npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_START", npc, null);
-							htmltext = "32738-06.html";
-						}
-						else
-						{
-							htmltext = "32738-05a.html";
-						}
-					}
-				}
-				break;
-			}
-			case "agree2":
-			{
-				if (qs.isMemoState(1))
-				{
-					qs.setMemoState(2);
-					htmltext = "32738-06.html";
-					npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_START", npc, null);
-					final Player leader = npc.getVariables().getObject("leader", Player.class);
-					if ((leader != null) && leader.isInParty())
-					{
-						for (Player member : leader.getParty().getMembers())
-						{
-							if (member != null)
-							{
-								final QuestState qsMember = getQuestState(member, false);
-								if ((qsMember != null) && qsMember.isMemoState(1) //
-									&& (npc.getVariables().getInt("partyId", 0) == leader.getParty().getLeaderObjectId()))
-								{
-									qsMember.setMemoState(2);
-								}
-							}
-						}
-					}
-				}
-				break;
-			}
-			case "32738-07.html":
-			{
-				if (qs.isMemoState(1))
-				{
-					htmltext = event;
-				}
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
-	{
-		switch (eventName)
-		{
-			case "SCE_A_SEED_ESCORT_QUEST_START":
-			{
-				final Player leader = receiver.getVariables().getObject("leader", Player.class);
-				if (leader != null)
-				{
-					receiver.setTarget(leader);
-					receiver.getAI().setIntentionFollow(leader);
-				}
-				
-				startQuestTimer("CHECK_TIMER", 1000, receiver, null);
-				startQuestTimer("TIME_LIMIT1", 60000, receiver, null);
-				receiver.setScriptValue(2);
-				receiver.getVariables().set("quest_escort", 99);
-				break;
-			}
-			case "SCE_A_SEED_ESCORT_QUEST_SUCCESS":
-			{
-				final Player leader = receiver.getVariables().getObject("leader", Player.class);
-				if (leader != null)
-				{
-					if (leader.isInParty())
-					{
-						for (Player member : leader.getParty().getMembers())
-						{
-							if (member != null)
-							{
-								final QuestState qs = getQuestState(member, false);
-								if ((qs != null) && qs.isMemoState(2))
-								{
-									qs.setMemoState(4);
-								}
-							}
-						}
-					}
-					else
-					{
-						final QuestState qs = getQuestState(leader, false);
-						if ((qs != null) && qs.isMemoState(2))
-						{
-							qs.setMemoState(4);
-						}
-					}
-				}
-				
-				// Timers cleanup
-				cancelQuestTimer("CHECK_TIMER", receiver, null);
-				cancelQuestTimer("TIME_LIMIT1", receiver, null);
-				cancelQuestTimer("TIME_LIMIT2", receiver, null);
-				cancelQuestTimer("TIME_LIMIT3", receiver, null);
-				cancelQuestTimer("TIME_LIMIT4", receiver, null);
-				cancelQuestTimer("TIME_LIMIT5", receiver, null);
-				break;
-			}
-			case "SCE_A_SEED_ESCORT_QUEST_FAILURE":
-			{
-				final Player leader = receiver.getVariables().getObject("leader", Player.class);
-				if (leader != null)
-				{
-					if (leader.isInParty())
-					{
-						for (Player member : leader.getParty().getMembers())
-						{
-							if (member != null)
-							{
-								final QuestState qs = getQuestState(member, false);
-								if ((qs != null) && qs.isMemoState(2))
-								{
-									qs.setMemoState(3);
-								}
-							}
-						}
-					}
-					else
-					{
-						final QuestState qs = getQuestState(leader, false);
-						if ((qs != null) && qs.isMemoState(2))
-						{
-							qs.setMemoState(3);
-						}
-					}
-				}
-				
-				receiver.deleteMe();
-				
-				// Timers cleanup
-				cancelQuestTimer("CHECK_TIMER", receiver, null);
-				cancelQuestTimer("TIME_LIMIT1", receiver, null);
-				cancelQuestTimer("TIME_LIMIT2", receiver, null);
-				cancelQuestTimer("TIME_LIMIT3", receiver, null);
-				cancelQuestTimer("TIME_LIMIT4", receiver, null);
-				cancelQuestTimer("TIME_LIMIT5", receiver, null);
-				break;
-			}
-		}
-		
-		return super.onEventReceived(eventName, sender, receiver, reference);
-	}
-	
-	@Override
-	public void onMoveFinished(Npc npc)
-	{
-		if (npc.isScriptValue(2))
-		{
-			World.forFirstVisibleObjectInRange(npc, Npc.class, 300, nearby -> nearby.getId() == ERMIAN, nearby ->
-			{
-				npc.setScriptValue(3);
-				npc.getAI().setIntentionIdle();
-				addMoveToDesire(npc, MOVE_TO, 10000000);
-				npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_SUCCESS", npc, null);
-				npc.setHeading(LocationUtil.calculateHeadingFrom(npc, nearby));
-				startQuestTimer("SAY_TIMER2", 2000, npc, null);
-			});
-		}
-	}
-	
-	@Override
-	public void onCreatureSee(Npc npc, Creature creature)
-	{
-		if (creature.isPlayer() && npc.isScriptValue(0))
-		{
-			addAttackDesire(npc, creature.asPlayer(), 10);
 		}
 	}
 	
@@ -425,7 +300,7 @@ public class Q00454_CompletelyLost extends Quest
 			{
 				if (!qs.isNowAvailable())
 				{
-					htmltext = "32738-02.htm";
+					htmltext = "wunded_gracia_soldier_q0454_02.htm";
 					break;
 				}
 				
@@ -439,31 +314,31 @@ public class Q00454_CompletelyLost extends Quest
 					final int quest_escort = npc.getVariables().getInt("quest_escort", 0);
 					if (quest_escort == 0)
 					{
-						htmltext = "32738-01.htm";
+						htmltext = "wunded_gracia_soldier_q0454_01.htm";
 					}
 					else if (quest_escort == 99)
 					{
-						htmltext = "32738-01c.htm";
+						htmltext = "wunded_gracia_soldier_q0454_01c.htm";
 					}
 					else
 					{
 						final Player leader = npc.getVariables().getObject("leader", Player.class);
 						if (leader.isInParty() && leader.getParty().containsPlayer(player))
 						{
-							htmltext = getHtm(player, "32738-01a.htm");
+							htmltext = getHtm(player, "wunded_gracia_soldier_q0454_01a.htm");
 							htmltext = htmltext.replace("%leader%", leader.getName());
 							htmltext = htmltext.replace("%name%", player.getName());
 						}
 						else
 						{
-							htmltext = getHtm(player, "32738-01b.htm");
+							htmltext = getHtm(player, "wunded_gracia_soldier_q0454_01b.htm");
 							htmltext = htmltext.replace("%leader%", leader.getName());
 						}
 					}
 				}
 				else
 				{
-					htmltext = "32738-03.htm";
+					htmltext = "wunded_gracia_soldier_q0454_03.htm";
 				}
 				break;
 			}
@@ -475,11 +350,11 @@ public class Q00454_CompletelyLost extends Quest
 					{
 						if (qs.isMemoState(1))
 						{
-							htmltext = "32738-05.html";
+							htmltext = "wunded_gracia_soldier_q0454_05.html";
 						}
 						else if (qs.isMemoState(2))
 						{
-							htmltext = "32738-08.html";
+							htmltext = "wunded_gracia_soldier_q0454_08.html";
 						}
 						break;
 					}
@@ -490,13 +365,13 @@ public class Q00454_CompletelyLost extends Quest
 							case 1:
 							case 2:
 							{
-								htmltext = "32736-01.html";
+								htmltext = "ermian_q0454_01.html";
 								break;
 							}
 							case 3:
 							{
-								qs.exitQuest(QuestType.DAILY, true);
-								htmltext = "32736-02.html";
+								qs.exitQuest(QuestFinishType.DAILY, true);
+								htmltext = "ermian_q0454_02.html";
 								break;
 							}
 							case 4:
@@ -736,8 +611,8 @@ public class Q00454_CompletelyLost extends Quest
 									}
 								}
 								
-								qs.exitQuest(QuestType.DAILY, true);
-								htmltext = "32736-03.html";
+								qs.exitQuest(QuestFinishType.DAILY, true);
+								htmltext = "ermian_q0454_03.html";
 								break;
 							}
 						}
@@ -760,7 +635,7 @@ public class Q00454_CompletelyLost extends Quest
 		npc.setScriptValue(1);
 		npc.getAI().setIntentionIdle();
 		npc.getAI().setIntentionActive();
-		startQuestTimer("SAY_TIMER1", 2000, npc, null);
+		startScriptTimer("SAY_TIMER1", 2000, npc);
 		return new TerminateReturn(true, false, false);
 	}
 	
@@ -783,5 +658,134 @@ public class Q00454_CompletelyLost extends Quest
 	private void whisper(Npc npc, Player player, NpcStringId stringId)
 	{
 		player.sendPacket(new NpcSay(npc.getObjectId(), ChatType.WHISPER, npc.getId(), stringId));
+	}
+	
+	@Override
+	public String onEventReceived(String eventName, Npc sender, Npc receiver, WorldObject reference)
+	{
+		switch (eventName)
+		{
+			case "SCE_A_SEED_ESCORT_QUEST_START":
+			{
+				final Player leader = receiver.getVariables().getObject("leader", Player.class);
+				if (leader != null)
+				{
+					receiver.setTarget(leader);
+					receiver.getAI().setIntentionFollow(leader);
+				}
+				
+				startScriptTimer("CHECK_TIMER", 1000, receiver);
+				startScriptTimer("TIME_LIMIT1", 60000, receiver);
+				receiver.setScriptValue(2);
+				receiver.getVariables().set("quest_escort", 99);
+				break;
+			}
+			case "SCE_A_SEED_ESCORT_QUEST_SUCCESS":
+			{
+				final Player leader = receiver.getVariables().getObject("leader", Player.class);
+				if (leader != null)
+				{
+					if (leader.isInParty())
+					{
+						for (Player member : leader.getParty().getMembers())
+						{
+							if (member != null)
+							{
+								final QuestState qs = getQuestState(member, false);
+								if ((qs != null) && qs.isMemoState(2))
+								{
+									qs.setMemoState(4);
+								}
+							}
+						}
+					}
+					else
+					{
+						final QuestState qs = getQuestState(leader, false);
+						if ((qs != null) && qs.isMemoState(2))
+						{
+							qs.setMemoState(4);
+						}
+					}
+				}
+				
+				// Timers cleanup
+				cancelScriptTimer("CHECK_TIMER", receiver);
+				cancelScriptTimer("TIME_LIMIT1", receiver);
+				cancelScriptTimer("TIME_LIMIT2", receiver);
+				cancelScriptTimer("TIME_LIMIT3", receiver);
+				cancelScriptTimer("TIME_LIMIT4", receiver);
+				cancelScriptTimer("TIME_LIMIT5", receiver);
+				break;
+			}
+			case "SCE_A_SEED_ESCORT_QUEST_FAILURE":
+			{
+				final Player leader = receiver.getVariables().getObject("leader", Player.class);
+				if (leader != null)
+				{
+					if (leader.isInParty())
+					{
+						for (Player member : leader.getParty().getMembers())
+						{
+							if (member != null)
+							{
+								final QuestState qs = getQuestState(member, false);
+								if ((qs != null) && qs.isMemoState(2))
+								{
+									qs.setMemoState(3);
+								}
+							}
+						}
+					}
+					else
+					{
+						final QuestState qs = getQuestState(leader, false);
+						if ((qs != null) && qs.isMemoState(2))
+						{
+							qs.setMemoState(3);
+						}
+					}
+				}
+				
+				receiver.deleteMe();
+				
+				// Timers cleanup
+				cancelScriptTimer("CHECK_TIMER", receiver);
+				cancelScriptTimer("TIME_LIMIT1", receiver);
+				cancelScriptTimer("TIME_LIMIT2", receiver);
+				cancelScriptTimer("TIME_LIMIT3", receiver);
+				cancelScriptTimer("TIME_LIMIT4", receiver);
+				cancelScriptTimer("TIME_LIMIT5", receiver);
+				break;
+			}
+		}
+		
+		return super.onEventReceived(eventName, sender, receiver, reference);
+	}
+	
+	@Override
+	public void onMoveFinished(Npc npc)
+	{
+		if (npc.isScriptValue(2))
+		{
+			World.forFirstVisibleObjectInRange(npc, Npc.class, 300, nearby -> nearby.getId() == ERMIAN, nearby ->
+			{
+				npc.setScriptValue(3);
+				npc.getAI().setIntentionIdle();
+				addMoveToDesire(npc, MOVE_TO, 10000000);
+				npc.sendScriptEvent("SCE_A_SEED_ESCORT_QUEST_SUCCESS", npc, null);
+				npc.setHeading(LocationUtil.calculateHeadingFrom(npc, nearby));
+				startScriptTimer("SAY_TIMER2", 2000, npc);
+			});
+		}
+	}
+	
+	@Override
+	public void onCreatureSee(Npc npc, Creature creature)
+	{
+		if (creature.isPlayer() && npc.isScriptValue(0))
+		{
+			addAttackDesire(npc, creature.asPlayer(), 10);
+		}
 	}
 }

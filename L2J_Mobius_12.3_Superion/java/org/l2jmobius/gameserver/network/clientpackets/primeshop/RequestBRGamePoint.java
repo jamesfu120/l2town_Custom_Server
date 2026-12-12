@@ -21,6 +21,9 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRGamePoint;
 
 /**
+ * Handles the client request to purchase or interact with {@code ExBRGamePoint}.<br>
+ * This packet is sent by the client to the server to initiate a transaction.<br>
+ * It allows players to manage their game points within the Prime Shop system.
  * @author Gnacik, UnAfraid
  */
 public class RequestBRGamePoint extends ClientPacket

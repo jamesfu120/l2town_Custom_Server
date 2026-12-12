@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Bring Wolf Pelts (258)
+ */
 public class Q00258_BringWolfPelts extends Quest
 {
 	// Item
@@ -58,7 +61,7 @@ public class Q00258_BringWolfPelts extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30001-03.htm"))
+		if (event.equals("30001-03.htm") && st.isCreated() && (player.getLevel() >= 3))
 		{
 			st.startQuest();
 		}

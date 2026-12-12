@@ -28,7 +28,8 @@ import org.l2jmobius.gameserver.network.holders.CharacterInfoHolder;
 import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 
 /**
- * @version $Revision: 1.4.2.1.2.2 $ $Date: 2005/03/27 15:29:29 $
+ * Handles the client request to restore a character.<br>
+ * This packet is triggered when a player selects a character from the selection screen.
  */
 public class CharacterRestore extends ClientPacket
 {

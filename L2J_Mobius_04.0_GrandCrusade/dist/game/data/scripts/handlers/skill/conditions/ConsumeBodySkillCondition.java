@@ -24,14 +24,30 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a {@code Skill} requires the consumption of a body to be executed.<br>
+ * This condition validates whether the target entity is a valid source for the required resource.
  * @author UnAfraid
  */
 public class ConsumeBodySkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new {@code ConsumeBodySkillCondition} instance.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required values.
+	 */
 	public ConsumeBodySkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the skill can be used on a specific target.<br>
+	 * The target must be a dead monster or summon that is still spawned in the world.<br>
+	 * Returns {@code true} if all conditions are met.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if the skill can be used, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

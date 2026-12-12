@@ -28,10 +28,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends a list of items to the client for an {@code ExVipAttendance} reward.<br>
+ * It is used to inform the player about the specific rewards they can receive.
  * @author Lonely
  */
 public class ExVipAttendanceItemList extends ServerPacket
 {
+	/**
+	 * Creates a new instance of {@code ExVipAttendanceItemList}.<br>
+	 * This constructor initializes the packet for sending attendance items.
+	 */
 	public ExVipAttendanceItemList()
 	{
 	}

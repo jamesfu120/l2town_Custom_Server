@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00617_GatherTheFlames;
 
@@ -27,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 /**
  * Gather the Flames (617)
- * @author malyelfik
+ * @author Mobius
  */
 public class Q00617_GatherTheFlames extends Quest
 {
@@ -54,7 +58,10 @@ public class Q00617_GatherTheFlames extends Quest
 		7580
 	};
 	
-	// Monsters
+	// Misc
+	private static final int MIN_LEVEL = 74;
+	
+	// Monsters: the chance out of 1000 of the flame dropping in a pair rather than singly.
 	private static final Map<Integer, Integer> MOBS = new HashMap<>();
 	static
 	{
@@ -100,6 +107,11 @@ public class Q00617_GatherTheFlames extends Quest
 			case "31539-03.htm":
 			case "31271-03.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					return getNoQuestMsg(player);
+				}
+				
 				qs.startQuest();
 				break;
 			}
@@ -122,6 +134,11 @@ public class Q00617_GatherTheFlames extends Quest
 			}
 			case "31539-08.html":
 			{
+				if (!qs.isStarted())
+				{
+					return getNoQuestMsg(player);
+				}
+				
 				qs.exitQuest(true, true);
 				break;
 			}
@@ -168,27 +185,6 @@ public class Q00617_GatherTheFlames extends Quest
 	}
 	
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		if (getRandom(1000) < MOBS.get(npc.getId()))
-		{
-			giveItems(partyMember, TORCH, 2);
-		}
-		else
-		{
-			giveItems(partyMember, TORCH, 1);
-		}
-		
-		playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-	}
-	
-	@Override
 	public String onTalk(Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, true);
@@ -207,7 +203,7 @@ public class Q00617_GatherTheFlames extends Quest
 			{
 				if (qs.isCreated())
 				{
-					htmltext = (player.getLevel() >= 74) ? "31539-01.htm" : "31539-02.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "31539-01.htm" : "31539-02.htm";
 				}
 				else
 				{
@@ -219,7 +215,7 @@ public class Q00617_GatherTheFlames extends Quest
 			{
 				if (qs.isCreated())
 				{
-					htmltext = (player.getLevel() >= 74) ? "31271-01.htm" : "31271-02.htm";
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "31271-01.htm" : "31271-02.htm";
 				}
 				else
 				{
@@ -230,5 +226,28 @@ public class Q00617_GatherTheFlames extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		// The killer is listed twice in the draw pool, so they weigh double against each party member.
+		final QuestState qs = getRandomPartyMemberState(player, 1, 2, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		final Player partyMember = qs.getPlayer();
+		if (getRandom(1000) < MOBS.get(npc.getId()))
+		{
+			giveItems(partyMember, TORCH, 2);
+		}
+		else
+		{
+			giveItems(partyMember, TORCH, 1);
+		}
+		
+		playSound(partyMember, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 	}
 }

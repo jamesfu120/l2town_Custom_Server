@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is sent to the client to provide the result of attempting to open an expanded monster book.<br>
+ * It contains the necessary data to update the user interface based on the success or failure of the action.
  * @author Mobius
  */
 public class ExMonsterBookOpenResult extends ServerPacket
 {
 	private final boolean _isOpen;
 	
+	/**
+	 * Creates a new instance of {@code ExMonsterBookOpenResult}.<br>
+	 * This constructor sets the status of whether the monster book is open.
+	 * @param isOpen The state of the monster book, either {@code true} or {@code false}.
+	 */
 	public ExMonsterBookOpenResult(boolean isOpen)
 	{
 		_isOpen = isOpen;

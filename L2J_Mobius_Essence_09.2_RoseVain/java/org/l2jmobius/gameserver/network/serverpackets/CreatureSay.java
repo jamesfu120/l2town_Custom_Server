@@ -39,6 +39,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 
 /**
+ * This packet is sent to clients to notify them that a {@code Creature} has spoken.<br>
+ * It contains the message content and the specific {@code ChatType} used for the communication.
  * @author Mobius
  */
 public class CreatureSay extends ServerPacket
@@ -55,11 +57,14 @@ public class CreatureSay extends ServerPacket
 	private int _shareId; // Created once per message: writeImpl runs per recipient, and each write made a new 5-use entry.
 	
 	/**
-	 * @param sender
-	 * @param receiver
-	 * @param name
-	 * @param chatType
-	 * @param text
+	 * Creates a new {@code CreatureSay} packet for communication between two players.<br>
+	 * This constructor calculates the visibility mask based on social relationships.<br>
+	 * It checks for friends, clans, mentors, and allies.
+	 * @param sender The {@code Player} who is sending the message.
+	 * @param receiver The {@code Player} who will receive the message.
+	 * @param name The display name of the sender.
+	 * @param chatType The type of chat being sent.
+	 * @param text The actual content of the message.
 	 */
 	public CreatureSay(Player sender, Player receiver, String name, ChatType chatType, String text)
 	{
@@ -67,12 +72,14 @@ public class CreatureSay extends ServerPacket
 	}
 	
 	/**
-	 * @param sender
-	 * @param receiver
-	 * @param name
-	 * @param chatType
-	 * @param text
-	 * @param shareLocation
+	 * Creates a new {@code CreatureSay} packet for communication between players.<br>
+	 * This constructor calculates the visibility mask based on social relationships.
+	 * @param sender The {@code Player} who is sending the message.
+	 * @param receiver The {@code Player} who will receive the message.
+	 * @param name The display name of the sender.
+	 * @param chatType The type of chat being used.
+	 * @param text The content of the message.
+	 * @param shareLocation Whether to share the location of the sender with the receiver.
 	 */
 	public CreatureSay(Player sender, Player receiver, String name, ChatType chatType, String text, boolean shareLocation)
 	{
@@ -84,22 +91,25 @@ public class CreatureSay extends ServerPacket
 		_shareId = shareLocation ? SharedTeleportManager.getInstance().nextId(sender) : 0;
 		if (receiver != null)
 		{
-			if (receiver.getFriendList().contains(sender.getObjectId()))
+			final int objectId = receiver.getObjectId();
+			if (receiver.getFriends().contains(sender.getObjectId()))
 			{
 				_mask |= 0x01;
 			}
 			
-			if ((receiver.getClanId() > 0) && (receiver.getClanId() == sender.getClanId()))
+			final int clanId = receiver.getClanId();
+			if ((clanId > 0) && (clanId == sender.getClanId()))
 			{
 				_mask |= 0x02;
 			}
 			
-			if ((MentorManager.getInstance().getMentee(receiver.getObjectId(), sender.getObjectId()) != null) || (MentorManager.getInstance().getMentee(sender.getObjectId(), receiver.getObjectId()) != null))
+			if ((MentorManager.getInstance().getMentee(objectId, sender.getObjectId()) != null) || (MentorManager.getInstance().getMentee(sender.getObjectId(), objectId) != null))
 			{
 				_mask |= 0x04;
 			}
 			
-			if ((receiver.getAllyId() > 0) && (receiver.getAllyId() == sender.getAllyId()))
+			final int allyId = receiver.getAllyId();
+			if ((allyId > 0) && (allyId == sender.getAllyId()))
 			{
 				_mask |= 0x08;
 			}
@@ -112,11 +122,29 @@ public class CreatureSay extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a new {@code CreatureSay} packet.<br>
+	 * This packet is used to send a chat message from a creature.<br>
+	 * It stores the sender, the type of chat, and the message content.
+	 * @param sender The {@code Creature} that is sending the message.
+	 * @param chatType The {@code ChatType} of the message.
+	 * @param senderName The name to display for the sender.
+	 * @param text The actual text content of the message.
+	 */
 	public CreatureSay(Creature sender, ChatType chatType, String senderName, String text)
 	{
 		this(sender, chatType, senderName, text, false);
 	}
 	
+	/**
+	 * Creates a new {@code CreatureSay} packet.<br>
+	 * This packet is used to send a chat message from a creature to other players.
+	 * @param sender The {@code Creature} that is sending the message.
+	 * @param chatType The type of chat being sent.
+	 * @param senderName The name of the sender as it should appear in the chat.
+	 * @param text The actual content of the message.
+	 * @param shareLocation Whether to share the location of the sender with others.
+	 */
 	public CreatureSay(Creature sender, ChatType chatType, String senderName, String text, boolean shareLocation)
 	{
 		_sender = sender;
@@ -127,6 +155,14 @@ public class CreatureSay extends ServerPacket
 		_shareId = (shareLocation && (sender != null)) ? SharedTeleportManager.getInstance().nextId(sender) : 0;
 	}
 	
+	/**
+	 * Creates a new {@code CreatureSay} packet for an NPC.<br>
+	 * This constructor uses a specific {@code NpcStringId} to determine the message content.<br>
+	 * It automatically sets the sender name if the {@code sender} is not {@code null}.
+	 * @param sender The {@code Creature} sending the message.
+	 * @param chatType The type of chat being sent.
+	 * @param npcStringId The unique identifier for the NPC's text string.
+	 */
 	public CreatureSay(Creature sender, ChatType chatType, NpcStringId npcStringId)
 	{
 		_sender = sender;
@@ -138,6 +174,14 @@ public class CreatureSay extends ServerPacket
 		}
 	}
 	
+	/**
+	 * Creates a {@code CreatureSay} packet for a system message.<br>
+	 * This constructor is used when the sender is not a specific creature.<br>
+	 * It uses a character ID and a system message ID to determine the content.
+	 * @param chatType The type of chat to be displayed.
+	 * @param charId The unique identifier for the character.
+	 * @param systemMessageId The ID of the system message to send.
+	 */
 	public CreatureSay(ChatType chatType, int charId, SystemMessageId systemMessageId)
 	{
 		_sender = null;
@@ -147,8 +191,10 @@ public class CreatureSay extends ServerPacket
 	}
 	
 	/**
-	 * String parameter for argument S1,S2,.. in npcstring-e.dat
-	 * @param text
+	 * Adds a new string to the list of parameters.<br>
+	 * This method initializes the {@code _parameters} list if it is currently {@code null}.<br>
+	 * The provided {@code text} is appended to the end of the collection.
+	 * @param text The string value to add to the parameter list.
 	 */
 	public void addStringParameter(String text)
 	{

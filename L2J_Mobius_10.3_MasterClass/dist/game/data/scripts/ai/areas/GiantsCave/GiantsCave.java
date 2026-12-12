@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 
 /**
- * Giants Cave Npcs AI
+ * This class handles the artificial intelligence for NPCs located in the {@code GiantsCave} area.<br>
+ * It defines the behaviors and scripts used by these entities to interact with players.
  * @author Gigi
  * @date 2017-03-04 - [17:33:25]
  */
@@ -38,12 +39,24 @@ public class GiantsCave extends Script
 	private static final int STHOR = 34219;
 	private static final int GIANT_TELEPORT = 34223;
 	
+	/**
+	 * Private constructor for the {@code GiantsCave} class.<br>
+	 * This prevents other classes from creating new instances of this script.
+	 */
 	private GiantsCave()
 	{
 		addTalkId(SUMADRIBA, KRENAHT, GIANT_TELEPORT, STHOR);
 		addFirstTalkId(SUMADRIBA, KRENAHT, GIANT_TELEPORT, STHOR);
 	}
 	
+	/**
+	 * Handles specific events for the {@code GiantsCave} script.<br>
+	 * It processes logic for attacks and clearing actions.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 * @return The result of the super class method call.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -96,10 +109,19 @@ public class GiantsCave extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Handles the logic when a player talks to an {@code Npc} for the first time.<br>
+	 * This method plays specific sounds based on the NPC's ID.<br>
+	 * It returns the path to the dialogue file.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the HTML dialogue file name.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case SUMADRIBA:
 			{
@@ -132,9 +154,14 @@ public class GiantsCave extends Script
 			}
 		}
 		
-		return npc.getId() + ".html";
+		return npcId + ".html";
 	}
 	
+	/**
+	 * This is the main entry point for the {@code GiantsCave} script.<br>
+	 * It initializes a new instance of the class to start the AI logic.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new GiantsCave();

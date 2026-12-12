@@ -21,7 +21,8 @@
 package org.l2jmobius.gameserver.entity.itemcontainer;
 
 /**
- * @version $Revision: 1.3.2.1.2.12 $ $Date: 2005/04/06 16:13:42 $
+ * Represents a storage container for items that can be accessed by players.<br>
+ * This class serves as the base for various types of warehouse systems in the game.
  */
 public abstract class Warehouse extends ItemContainer
 {

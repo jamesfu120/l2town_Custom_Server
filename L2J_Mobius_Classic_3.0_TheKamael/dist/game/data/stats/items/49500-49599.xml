@@ -75,6 +75,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49505" name="Sealed Bottle" type="EtcItem">
 		<!-- A bottle filled with water polluting substance. Take it to Fisher Pierre. -->
@@ -85,6 +86,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49506" name="Fishing Rod" additionalName="10-day" type="Weapon">
 		<!-- Available for 10 days. Requires 1 Fishing Shot. -->
@@ -121,6 +123,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_premium" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49506" min="1" max="1" chance="100" /> <!-- Fishing Rod - 10 days -->
 		</capsuled_items>
@@ -136,6 +139,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49509" name="Ring of Core" additionalName="15-day" type="Armor">
 		<!-- Available for 15 days. MP +9, Mental Resistance and Atk. Rate +10%, P./ M. Evasion +1, Received Damage -2%. The effect doesn't stack if two identical rings are equipped. Cannot be enchanted. -->
@@ -170,6 +174,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49511" name="Sheep Gift" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Spellbook Chest, Rare Accessory Box (15-day), Fishing Kit, Improved Scroll of Escape (Event), Mid-grade HP Recovery Potion, Hero's Top-grade HP Replenishing Potion. -->
@@ -181,6 +186,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49512" name="Amulet: Prosperity" additionalName="14-day" type="EtcItem">
 		<!-- Available for 14 days. When in inventory, STR +1, INT +1, CON +1, MEN +1, DEX +1, WIT +1. -->
@@ -194,6 +200,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="etcitem_type" val="ENCHT_ATTR_RUNE" />
 		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39082" level="1" /> <!-- Amulet: Prosperity -->
 		</skills>
@@ -207,6 +214,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49470" min="1" max="1" chance="100" /> <!-- Shining Pendant Polish -->
 		</capsuled_items>
@@ -248,6 +256,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49518" name="Special Pirate Fruit" type="EtcItem">
 		<!-- For 20 min., P./ M. Atk. +7%, P./ M. Def. +10%, Max HP/ CP/ MP +15%, HP/ MP Recovery Bonus +20%, Acquired XP/ SP +5%. Has a chance to absorb 3% of the inflicted damage as HP. Cooldown is 1 min. Effect remains after death. -->
@@ -259,6 +268,7 @@
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
 		<set name="reuse_delay" val="60000" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39144" level="1" /> <!-- Special Pirate Fruit -->
 		</skills>
@@ -270,6 +280,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49520" name="Agation box: Aries" additionalName="60-day" type="EtcItem">
 		<!-- Double-click to obtain Agathion - Aries. <Note>. Relocating of these items is restricted, open carefully. -->
@@ -281,6 +292,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="86400" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49514" min="1" max="1" chance="100" /> <!-- Agathion - Aries - Not Available -->
 		</capsuled_items>
@@ -319,6 +331,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49525" name="Rare Accessory Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Queen Ant's Ring Lv. 1 (15-day), Orfen's Earring Lv. 1 (15-day), Ring of Core Lv. 1 (15-day). -->
@@ -330,6 +343,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55089" level="1" /> <!-- Rare Accessory Pack -->
 		</skills>
@@ -341,6 +355,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49527" name="My Teleport Pack" type="EtcItem">
 		<!-- Double-click to obtain 1 My Teleport Book or 10 My Teleport Scrolls. -->
@@ -351,6 +366,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="13015" min="1" max="1" chance="100" /> <!-- My Teleport Book -->
 			<item id="13016" min="10" max="10" chance="100" /> <!-- My Teleport Scroll -->
@@ -364,6 +380,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="weight" val="1" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="39089" level="1" /> <!-- Pirate's HP Recovery Potion -->
+		</skills>
 	</item>
 	<item id="49529" name="Blue Dynasty - Heavy Armor" type="Armor">
 		<!-- An item intended for L2 Assist Application. Full Heavy Armor of Blue Dynasty It has no restrictions as to class, but for some races and classes heavy, light and magic armor look the same. Previous armor is taken off and becomes unavailable when it's equipped. Headpieces, weapon and magic armor are not removed. -->
@@ -434,6 +455,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49535" name="Fishing kit of the Hero Who Came Back" type="EtcItem">
 		<!-- Double-click to obtain 1 Fishing Rod (10-day), 2160 Normal Baits (Event), 1 Hero's Dual Swords (15-day), 3 Soulshot Tickets. <Note>. The obtained items cannot be transferred. -->
@@ -447,6 +469,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49506" min="1" max="1" chance="100" /> <!-- Fishing Rod - 10 days -->
 			<item id="49508" min="2160" max="2160" chance="100" /> <!-- Normal Bait - Event -->
@@ -465,6 +488,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49537" min="1" max="1" chance="100" /> <!-- Teleport: Dragon Valley Bridge -->
 			<item id="49538" min="1" max="1" chance="100" /> <!-- Scroll of Escape: Antharas' Lair -->
@@ -481,6 +505,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49538" name="Teleport: Antharas' Lair" type="EtcItem">
 		<!-- Magic scroll that teleports one to Antharas' Lair. -->
@@ -490,6 +515,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49539" name="Teleport: Entrance to Cruma Tower" type="EtcItem">
 		<!-- Magic scroll that teleports one to Cruma Tower. -->
@@ -499,6 +525,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49540" name="Teleport: Entrance to Orc Barracks" type="EtcItem">
 		<!-- Magic scroll that teleports one to Orc Barracks. -->
@@ -508,6 +535,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49541" name="Spellbook Chest" type="EtcItem">
 		<!-- Double-click to obtain a spellbook for one of the 2nd classes. -->
@@ -519,6 +547,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39059" level="1" /> <!-- Spellbook Chest -->
 		</skills>
@@ -547,6 +576,7 @@
 		<set name="icon" val="icon.etc_crystal_cave_crystal_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49544" name="Warrior's Armor1" type="Armor">
 		<!-- You look as if you were in warrior's armor. Required level: 45. -->
@@ -640,6 +670,7 @@
 		<set name="weight" val="30" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49551" name="Blue Dynasty - Light Armor" type="Armor">
 		<!-- An item intended for L2 Assist Application. Full Light Armor of Blue Dynasty. It has no restrictions as to class, but for some races and classes heavy, light and magic armor look the same. Previous armor is taken off and becomes unavailable when it's equipped. Headpieces, weapon and magic armor are not removed. -->
@@ -691,6 +722,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49556" name="Amora's Receipt" type="EtcItem">
 		<!-- A receipt from Amora. Take it to Trader Damion in Gludin. -->
@@ -702,6 +734,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49557" name="Armor Trade Contract" type="EtcItem">
 		<!-- A contract, found on Turek Orc Commander. There's a Dwarven seal on it. Take it to the Moon Knight Jones. -->
@@ -713,6 +746,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49558" name="Turek Orc Order" type="EtcItem">
 		<!-- An order to attack, found on Turek Orc Commander. Take it to the Moon Knight Jones. -->
@@ -724,6 +758,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49559" name="Rolento's Bag" type="EtcItem">
 		<!-- This is the Equipment, which Trader Rolento has to deliver to Hierarch Ol Mahum. Take it to Hierarch Ol Mahum Gudzu. -->
@@ -735,6 +770,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49560" name="Iron Scale Guild Certificate" type="EtcItem">
 		<!-- A certificate insuring your membership in the Iron Scale Guild -->
@@ -745,6 +781,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49561" name="Turek Orc Invader Head" type="EtcItem">
 		<!-- Cut Turek Orc Invader Head. Collect 10 items and bring them to Hierarch Ol Mahum Gudzu. -->
@@ -755,6 +792,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49562" name="Spellbook: Spirit Sharing" type="EtcItem">
 		<!-- Spellbook needed to learn Spirit Sharing. Used by Warlocks, Elemental Summoners, Phantom Summoners. Required level: 44. -->
@@ -763,6 +801,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49563" name="1,000,000,000 Adena" additionalName="Event" type="EtcItem">
 		<!-- Adens look like adenas, but are rarer and more valuable. Take them to Misfety to obtain some buffs. -->
@@ -772,6 +811,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49564" name="10,000,000,000 Adena" additionalName="Event" type="EtcItem">
 		<!-- Adens look like adenas, but are rarer and more valuable. Take them to Misfety to obtain a gift and some buffs. -->
@@ -781,6 +821,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49565" name="Misfety's Gift" additionalName="Event" type="EtcItem">
 		<!-- Misfety's gift. Double-click to obtain Ring of Heir, Sheep Hat (14-day) and Hero XP Rune (30-day). <Note>. The obtained items cannot be transferred. -->
@@ -794,6 +835,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49466" min="1" max="1" chance="100" /> <!-- Hero's XP Amulet - 30 days -->
 			<item id="21468" min="1" max="1" chance="100" /> <!-- Sheep Hat - 14 days -->
@@ -809,6 +851,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49567" name="Something Roa lost" additionalName="Event" type="EtcItem">
 		<!-- An item lost by Character Helper Roa. Bring it back to her to obtain valuable gifts. The exchange is available only once a day. Will be removed after the event. -->
@@ -819,6 +862,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49568" name="Spellbook: Sonic Move" type="EtcItem">
 		<!-- Spellbook needed to learn Sonic Move. Used by Gladiators. Required level: 56. -->
@@ -827,6 +871,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49569" name="Spellbook: Sand Bomb" type="EtcItem">
 		<!-- Spellbook needed to learn Sand Bomb. Used by Treasure Hunters, Plains Walkers, Abyss Walkers. Required level: 55. -->
@@ -835,6 +880,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49570" name="Spellbook: Mass Curse Gloom" type="EtcItem">
 		<!-- Spellbook needed to learn Mass Curse Gloom. Used by Necromancers. Required level: 58. -->
@@ -843,6 +889,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49571" name="Spellbook: Clear Mind" type="EtcItem">
 		<!-- Spellbook needed to learn Clear Mind. Used by Sorcerers, Spellsingers, Spellhowlers. Required level: 40. -->
@@ -851,6 +898,7 @@
 		<set name="weight" val="120" />
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49573" name="Samurai Black Long Sword*Samurai Black Long Sword" additionalName="30-day" type="Weapon">
 		<!-- Available for 30 days. Cannot be enchanted or endued with special characteristics. -->
@@ -1057,6 +1105,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49589" min="180" max="180" chance="100" /> <!-- Golden Bait -->
 			<item id="38154" min="180" max="180" chance="100" /> <!-- Fishing Shot -->
@@ -1072,6 +1121,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45488" min="1" max="1" chance="100" /> <!-- Golden Treasure Chest -->
 		</capsuled_items>
@@ -1086,6 +1136,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39113" level="1" /> <!-- Golden Mermaid's Tears -->
 		</skills>
@@ -1144,6 +1195,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49586" min="1" max="1" chance="100" /> <!-- Golden Mermaid's Fishing Rod - 30 days -->
 		</capsuled_items>
@@ -1157,6 +1209,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49590" name="Refined Rare Accessory Pack" additionalName="30-day" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Queen Ant's Ring Lv. 3 (30-day), Orfen's Earring Lv. 3 (30-day), Ring of Core Lv. 3 (30-day). -->
@@ -1171,6 +1224,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49591" min="1" max="1" chance="33.33333" /> <!-- Queen Ant's Ring Lv. 3 - 30 days -->
 			<item id="49592" min="1" max="1" chance="33.33333" /> <!-- Orfen's Earring Lv. 3 - 30 days -->
@@ -1251,6 +1305,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49595" name="Scroll: 2000 SP" type="EtcItem">
 		<!-- Double-click to recover 2000 SP. -->
@@ -1261,6 +1316,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39118" level="1" /> <!-- Scroll: 2000 SP -->
 		</skills>
@@ -1274,6 +1330,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39119" level="1" /> <!-- Scroll: 10,000 SP -->
 		</skills>
@@ -1285,6 +1342,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49598" name="Blue Talisman - P. Crit." additionalName="1 hour" type="Armor">
 		<!-- Available for 1 hour. P. Critical Rate +10. The effect doesn't stack if two identical talismans are equipped. -->

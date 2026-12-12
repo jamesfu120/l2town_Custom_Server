@@ -42,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ability.ExAcquireAPSkillList;
 
 /**
+ * This packet is sent by the client to request a list of available abilities.<br>
+ * It allows the server to determine which skills the player can currently learn or acquire.
  * @author Mobius
  */
 public class RequestAcquireAbilityList extends ClientPacket
@@ -104,7 +106,9 @@ public class RequestAcquireAbilityList extends ClientPacket
 			return;
 		}
 		
-		if ((player.getAbilityPoints() <= 0) || (player.getAbilityPoints() == player.getAbilityPointsUsed()))
+		final int abilityPoints = player.getAbilityPoints();
+		final int abilityPointsUsed = player.getAbilityPointsUsed();
+		if ((abilityPoints <= 0) || (abilityPoints == abilityPointsUsed))
 		{
 			PacketLogger.warning(player + " is trying to learn ability without ability points!");
 			player.removeRequest(AbilityLearnRequest.class);
@@ -162,7 +166,7 @@ public class RequestAcquireAbilityList extends ClientPacket
 			skillsToLearn.add(learn);
 		}
 		
-		if ((player.getAbilityPoints() - player.getAbilityPointsUsed()) < spentPoints)
+		if ((abilityPoints - abilityPointsUsed) < spentPoints)
 		{
 			PacketLogger.warning(player + " is trying to learn ability without ability points!");
 			player.sendPacket(ActionFailed.STATIC_PACKET);
@@ -185,27 +189,27 @@ public class RequestAcquireAbilityList extends ClientPacket
 			learnedSkillsInfo.append(skill.getId()).append('-').append(learn.getSkillLevel()).append(',');
 		}
 		
-		// Set the player's variable with the learned skills' information.
+		final String infoString = learnedSkillsInfo.toString();
 		if (player.getAbilityPreset() == 0)
 		{
 			if (player.isDualClassActive())
 			{
-				player.getVariables().set(PlayerVariables.ABILITY_POINTS_DUAL_CLASS_SKILLS_A, learnedSkillsInfo.toString());
+				player.getVariables().set(PlayerVariables.ABILITY_POINTS_DUAL_CLASS_SKILLS_A, infoString);
 			}
 			else
 			{
-				player.getVariables().set(PlayerVariables.ABILITY_POINTS_MAIN_CLASS_SKILLS_A, learnedSkillsInfo.toString());
+				player.getVariables().set(PlayerVariables.ABILITY_POINTS_MAIN_CLASS_SKILLS_A, infoString);
 			}
 		}
 		else
 		{
 			if (player.isDualClassActive())
 			{
-				player.getVariables().set(PlayerVariables.ABILITY_POINTS_DUAL_CLASS_SKILLS_B, learnedSkillsInfo.toString());
+				player.getVariables().set(PlayerVariables.ABILITY_POINTS_DUAL_CLASS_SKILLS_B, infoString);
 			}
 			else
 			{
-				player.getVariables().set(PlayerVariables.ABILITY_POINTS_MAIN_CLASS_SKILLS_B, learnedSkillsInfo.toString());
+				player.getVariables().set(PlayerVariables.ABILITY_POINTS_MAIN_CLASS_SKILLS_B, infoString);
 			}
 		}
 		

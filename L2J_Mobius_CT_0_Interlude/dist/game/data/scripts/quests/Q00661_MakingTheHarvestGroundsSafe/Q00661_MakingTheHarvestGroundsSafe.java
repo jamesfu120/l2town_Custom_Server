@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Making the Harvest Grounds Safe (661)
+ */
 public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 {
 	// NPC
@@ -68,6 +71,11 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 		{
 			case "30210-02.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 21))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
@@ -80,7 +88,7 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 				sum = (item1 * 57) + (item2 * 56) + (item3 * 60);
 				if ((item1 + item2 + item3) >= 10)
 				{
-					sum += 2871;
+					sum += 5773;
 				}
 				
 				takeItems(player, STING_OF_GIANT_POISON_BEE, item1);
@@ -91,6 +99,11 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 			}
 			case "30210-06.htm":
 			{
+				if (!st.isStarted())
+				{
+					break;
+				}
+				
 				st.exitQuest(true);
 				break;
 			}
@@ -125,16 +138,11 @@ public class Q00661_MakingTheHarvestGroundsSafe extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isStarted())
+		final QuestState qs = getRandomPartyMemberState(player, -1, 3, npc);
+		if ((qs != null) && (getRandom(1000) < (npc.getId() == GIANT_POISON_BEE ? 508 : npc.getId() == CLOUDY_BEAST ? 500 : 516)))
 		{
-			return;
-		}
-		
-		if (getRandomBoolean())
-		{
-			giveItems(player, npc.getId() - 12812, 1);
-			playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			giveItems(qs.getPlayer(), npc.getId() - 12812, 1);
+			playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
 		}
 	}
 }

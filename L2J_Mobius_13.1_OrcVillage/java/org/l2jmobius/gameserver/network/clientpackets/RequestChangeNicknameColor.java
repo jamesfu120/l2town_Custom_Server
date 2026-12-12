@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
+ * Handles the client request to change the color of a player's nickname.<br>
+ * This packet processes the transition from one color state to another for the {@code Player}.
  * @author KenM, Gnacik
  */
 public class RequestChangeNicknameColor extends ClientPacket

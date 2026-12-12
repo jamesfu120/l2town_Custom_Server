@@ -115,6 +115,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="2" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104407" name="Summer Upgrade Rune Lv. 3 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +100. M. Atk. +100. Acquired XP/ SP +3%. MP Recovery Rate +9. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -125,6 +128,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="3" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104408" name="Summer Upgrade Rune Lv. 4 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +160. M. Atk. +160. Acquired XP/ SP +9%. MP Recovery Rate +15. P. Def. +100. M. Def. +100. Skill Power +0.9%. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -135,6 +141,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="4" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104409" name="Summer Upgrade Rune Lv. 5 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +160. M. Atk. +160. Acquired XP/ SP +9%. MP Recovery Rate +15. P. Def. +100. M. Def. +100. Skill Power +0.9%. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -145,6 +154,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="5" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104410" name="Summer Upgrade Rune Lv. 6 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +160. M. Atk. +160. Acquired XP/ SP +9%. MP Recovery Rate +15. P. Def. +100. M. Def. +100. Skill Power +0.9%. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -155,6 +167,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="6" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104411" name="Summer Upgrade Rune Lv. 7 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +210. M. Atk. +210. Acquired XP/ SP +30%. MP Recovery Rate +20. P. Def. +400. M. Def. +400. Skill Power +3.5%. Ring M. Def. <font color=eeaa22>+10</font>. Earring M. Def. <font color=eeaa22>+10</font>. Necklace M. Def. <font color=eeaa22>+10</font>. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -165,6 +180,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="7" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104412" name="Summer Upgrade Rune Lv. 8 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +210. M. Atk. +210. Acquired XP/ SP +30%. MP Recovery Rate +20. P. Def. +400. M. Def. +400. Skill Power +3.5%. Ring M. Def. <font color=eeaa22>+10</font>. Earring M. Def. <font color=eeaa22>+10</font>. Necklace M. Def. <font color=eeaa22>+10</font>. Boosts stats when in inventory. <font color=ff6666><Compounding fee></font>. Summer Upgrade Rune Lv. 1-9: 30,000 adena required -->
@@ -175,6 +193,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="8" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104413" name="Summer Upgrade Rune Lv. 9 (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Can be leveled up through compounding with <font color=EEAA22>Growth Rune Fragments</font>. <font color=bbaa88><Properties></font>. P. Atk. +210. M. Atk. +210. Acquired XP/ SP +30%. MP Recovery Rate +20. P. Def. +400. M. Def. +400. Skill Power +3.5%. Ring M. Def. <font color=eeaa22>+10</font>. Earring M. Def. <font color=eeaa22>+10</font>. Necklace M. Def. <font color=eeaa22>+10</font>. Boosts stats when in inventory. -->
@@ -185,6 +206,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_freightable" val="true" />
+		<skills>
+			<skill id="50949" level="9" /> <!-- Summer Upgrade Rune -->
+		</skills>
 	</item>
 	<item id="104414" name="Summer Festival's Spec Support Ticket - Jewel (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain 1 useful item of your choice. -->
@@ -222,6 +246,8 @@
 		<skills>
 			<skill id="51101" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Ignis -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50321" level="12" /> <!-- Fire Spirit King Ignis -->
 			<skill id="50321" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 Fire Spirit King Ignis -->
 			<skill id="50321" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 Fire Spirit King Ignis -->
@@ -246,6 +272,8 @@
 		<skills>
 			<skill id="51102" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Nebula -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50322" level="12" /> <!-- Water Spirit Queen Nebula -->
 			<skill id="50322" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 Water Spirit Queen Nebula -->
 			<skill id="50322" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 Water Spirit Queen Nebula -->
@@ -270,6 +298,8 @@
 		<skills>
 			<skill id="51103" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Procella -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50323" level="12" /> <!-- Wind Spirit King Procella -->
 			<skill id="50323" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 Wind Spirit King Procella -->
 			<skill id="50323" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 Wind Spirit King Procella -->
@@ -294,6 +324,8 @@
 		<skills>
 			<skill id="51104" level="1" type="ON_EQUIP" /> <!-- Summon Agathion Petram -->
 			<skill id="54018" level="1" type="ON_UNEQUIP" /> <!-- Unsummon Agathion -->
+			<skill id="50951" level="1" /> <!-- Unsummon Agathion - Cancel -->
+			<skill id="50952" level="1" /> <!-- Unsummon Agathion -->
 			<skill id="50324" level="12" /> <!-- Earth Spirit King Petram -->
 			<skill id="50324" level="13" type="ON_ENCHANT" type_value="1" /> <!-- +1 Earth Spirit King Petram -->
 			<skill id="50324" level="14" type="ON_ENCHANT" type_value="2" /> <!-- +2 Earth Spirit King Petram -->
@@ -305,6 +337,7 @@
 	<item id="104420" name="Agathion Joy - Will be Added Later" additionalName="Sealed" type="Armor">
 		<!-- An agathion imbued with the power of joy. Can be enchanted with Scroll: Enchant Ornaments. Max enchant value: +10. Greater Upgrade Stone can be used from +5 to +7. Transcendent Upgrade Stone can be used from +8 and higher. Equipping it in the main slot summons Agathion Joy. <font color=ff6666>Note!</font>. If equipped with Agathion Gemini, only the Agathion Joy's effect is applied. Effects of two or more agathions with the same name do not stack -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="agathion" />
 		<set name="immediate_effect" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
@@ -1258,6 +1291,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="55314" level="1" /> <!-- Scroll of Escape: Baium's Lair -->
+		</skills>
 	</item>
 	<item id="104471" name="Kit: Hidden Power Booster" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -1574,6 +1610,7 @@
 	<item id="104489" name="Guardian's Locket" type="Armor">
 		<!-- A locket for a guardian. Can be enchanted with Scroll: Enchant Ornaments. Max enchant value: +5 -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_dropable" val="false" />
@@ -1587,6 +1624,7 @@
 	<item id="104490" name="Guardian's Locket" additionalName="Sealed" type="Armor">
 		<!-- A locket for a guardian. Can be enchanted with Scroll: Enchant Ornaments. Max enchant value: +5 -->
 		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="neck" />
 		<set name="immediate_effect" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<set name="is_tradable" val="false" />

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Method to Raise the Dead (345)
+ */
 public class Q00345_MethodToRaiseTheDead extends Quest
 {
 	// NPCs
@@ -71,16 +74,31 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 		{
 			case "30970-03.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 35))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30970-06.htm":
 			{
+				if (!st.isCond(1))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
 				break;
 			}
 			case "30912-04.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				if (player.getAdena() >= 1000)
 				{
 					htmltext = "30912-03.htm";
@@ -246,24 +264,29 @@ public class Q00345_MethodToRaiseTheDead extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
-		final QuestState st = getQuestState(player, false);
-		if ((st == null) || !st.isCond(1))
+		// Quest items go to a random party member at the matching step.
+		final Player member = getRandomPartyMember(player, 1);
+		if (member == null)
 		{
 			return;
 		}
 		
-		if (getRandom(4) == 0)
+		final int chance = getRandom(100);
+		if (chance < 25)
 		{
-			final int randomPart = getRandom(VICTIM_ARM_BONE, VICTIM_SPINE);
-			if (!hasQuestItems(player, randomPart))
+			// Each fifth of the first quarter holds one victim bone, which comes with useless bone pieces.
+			final int bone = VICTIM_ARM_BONE + (chance / 5);
+			if (!hasQuestItems(member, bone))
 			{
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				giveItems(player, randomPart, 1);
-				return;
+				giveItems(member, bone, 1);
+				giveItems(member, USELESS_BONE_PIECES, 1);
+				playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 			}
 		}
-		
-		playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-		giveItems(player, USELESS_BONE_PIECES, 1);
+		else if (chance < 50)
+		{
+			giveItems(member, USELESS_BONE_PIECES, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+		}
 	}
 }

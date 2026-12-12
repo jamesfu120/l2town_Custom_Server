@@ -86,6 +86,11 @@ public class Q10767_AWholeNewLevelOfAlchemy extends Quest
 			}
 			case "33977-04.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

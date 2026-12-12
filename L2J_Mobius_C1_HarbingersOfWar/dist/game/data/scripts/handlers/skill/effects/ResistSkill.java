@@ -20,7 +20,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
@@ -28,17 +28,22 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Resist Skill effect implementation.
+ * This class handles the logic for the {@code Resist} skill effect.<br>
+ * It manages how characters resist specific types of damage or status effects.
  * @author UnAfraid
  */
 public class ResistSkill extends AbstractEffect
 {
 	private final List<SkillHolder> _skills = new ArrayList<>();
 	
-	public ResistSkill(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new instance of {@code ResistSkill}.<br>
+	 * This constructor initializes the effect with required conditions and statistics.<br>
+	 * It also parses skill IDs and levels from the provided parameters.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public ResistSkill(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
-		
 		for (int i = 1;; i++)
 		{
 			final int skillId = params.getInt("skillId" + i, 0);
@@ -57,24 +62,46 @@ public class ResistSkill extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * This method is called when the effect begins.<br>
+	 * It grants invulnerability to the {@code effected} creature against specific skills.<br>
+	 * The logic iterates through all registered {@code SkillHolder} objects in this effect.
+	 * @param effector The creature that triggered the effect.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that caused the effect to be applied.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		for (SkillHolder holder : _skills)
 		{
-			effected.addInvulAgainst(holder);
+			effected.addIgnoreSkillEffects(holder);
 		}
 	}
 	
+	/**
+	 * This method is called when the effect ends.<br>
+	 * It removes all skill ignores from the {@code effected} creature.<br>
+	 * The removal is based on the list of skills held by this effect.
+	 * @param effector The creature that cast the skill.
+	 * @param effected The creature who was affected by the skill.
+	 * @param skill The skill that triggered this effect.
+	 */
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
 		for (SkillHolder holder : _skills)
 		{
-			effected.removeInvulAgainst(holder);
+			effected.removeIgnoreSkillEffects(holder);
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value representing a buff.
+	 * @return the {@code EffectType} of this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{

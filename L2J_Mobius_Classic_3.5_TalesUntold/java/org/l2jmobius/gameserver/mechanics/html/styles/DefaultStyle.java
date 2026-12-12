@@ -19,6 +19,8 @@ package org.l2jmobius.gameserver.mechanics.html.styles;
 import org.l2jmobius.gameserver.mechanics.html.IHtmlStyle;
 
 /**
+ * Provides the default styling for HTML elements within the game server.<br>
+ * This class serves as the base implementation of {@code IHtmlStyle}.
  * @author UnAfraid
  */
 public class DefaultStyle implements IHtmlStyle
@@ -29,6 +31,14 @@ public class DefaultStyle implements IHtmlStyle
 	
 	public static final DefaultStyle INSTANCE = new DefaultStyle();
 	
+	/**
+	 * This method generates a formatted HTML string for a specific item.<br>
+	 * It decides whether to show a link or plain text based on the {@code isEnabled} flag.
+	 * @param bypass The URL path used if the feature is disabled.
+	 * @param name The display name of the item.
+	 * @param isEnabled A boolean indicating if the feature should be shown as plain text.
+	 * @return A formatted HTML string representing the item.
+	 */
 	@Override
 	public String applyBypass(String bypass, String name, boolean isEnabled)
 	{
@@ -40,6 +50,11 @@ public class DefaultStyle implements IHtmlStyle
 		return String.format(DEFAULT_PAGE_LINK_FORMAT, bypass, name);
 	}
 	
+	/**
+	 * Returns the default separator for pagination.<br>
+	 * This method provides a formatted string used to separate page links.
+	 * @return The {@code String} representing the default separator.
+	 */
 	@Override
 	public String applySeparator()
 	{

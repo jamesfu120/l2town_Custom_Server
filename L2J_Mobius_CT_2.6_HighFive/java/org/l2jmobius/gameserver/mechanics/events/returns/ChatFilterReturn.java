@@ -17,18 +17,32 @@
 package org.l2jmobius.gameserver.mechanics.events.returns;
 
 /**
+ * This class handles the return data for chat filtering events.<br>
+ * It provides information about messages that were processed by the filter system.
  * @author UnAfraid
  */
 public class ChatFilterReturn extends AbstractEventReturn
 {
 	private final String _filteredText;
 	
+	/**
+	 * Creates a new {@code ChatFilterReturn} object.<br>
+	 * This constructor initializes the filter results and status flags.
+	 * @param filteredText The text content after it has been processed by the filter.
+	 * @param override Whether this result should override previous filters.
+	 * @param abort Whether the filtering process should stop immediately.
+	 */
 	public ChatFilterReturn(String filteredText, boolean override, boolean abort)
 	{
 		super(override, abort);
 		_filteredText = filteredText;
 	}
 	
+	/**
+	 * Retrieves the text that was processed by the filter.<br>
+	 * This method returns the final string content.
+	 * @return The filtered {@code String} value.
+	 */
 	public String getFilteredText()
 	{
 		return _filteredText;

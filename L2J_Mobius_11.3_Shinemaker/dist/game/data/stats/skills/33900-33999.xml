@@ -56,7 +56,7 @@
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>127</magicLevel>
 		<reuseDelay>21000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>60900000</power>
@@ -113,7 +113,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>128</magicLevel>
 		<reuseDelay>5000</reuseDelay>
-		<trait>PULL</trait>
+		<trait>DANGER_ZONE</trait>
 		<effects>
 			<effect name="PullBack">
 				<speed>600</speed>
@@ -131,6 +131,7 @@
 		<!-- A Queen Ant's attack inflicts Stun. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill33916</icon>
 		<operateType>A1</operateType>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="33920" toLevel="1" name="Multiple Arrows">
 		<!-- A Dragon Peltast skill. Focuses on a target at the front and inflicts a long range attack. -->

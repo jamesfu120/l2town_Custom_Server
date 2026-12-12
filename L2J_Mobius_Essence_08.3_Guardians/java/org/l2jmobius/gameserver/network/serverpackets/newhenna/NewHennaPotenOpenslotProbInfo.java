@@ -28,12 +28,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet provides information regarding the probability of opening a slot for {@code NewHennaPoten}.<br>
+ * It is sent to the client to synchronize the specific slot opening mechanics.
  * @author smo2015
  */
 public class NewHennaPotenOpenslotProbInfo extends ServerPacket
 {
 	private final int _slot;
 	
+	/**
+	 * This constructor initializes the packet with specific player and slot data.<br>
+	 * It is used to send information about a new henna potential open slot.
+	 * @param player The {@code Player} object who triggered the action.
+	 * @param slot The index of the inventory {@code slot}.
+	 */
 	public NewHennaPotenOpenslotProbInfo(Player player, int slot)
 	{
 		_slot = slot;

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Gather Ingredients for Pie (299)
+ */
 public class Q00299_GatherIngredientsForPie extends Quest
 {
 	// NPCs
@@ -65,29 +68,54 @@ public class Q00299_GatherIngredientsForPie extends Quest
 		{
 			case "30620-1.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 34))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				break;
 			}
 			case "30620-3.htm":
 			{
+				if (!st.isCond(2))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
 				takeItems(player, HONEY_POUCH, -1);
 				break;
 			}
 			case "30063-1.htm":
 			{
+				if (!st.isCond(3))
+				{
+					break;
+				}
+				
 				st.setCond(4, true);
 				giveItems(player, AVELLAN_SPICE, 1);
 				break;
 			}
 			case "30620-5.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, AVELLAN_SPICE))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, AVELLAN_SPICE, 1);
+				takeItems(player, AVELLAN_SPICE, -1);
 				break;
 			}
 			case "30466-1.htm":
 			{
+				if (!st.isCond(5))
+				{
+					break;
+				}
+				
 				st.setCond(6, true);
 				giveItems(player, FRUIT_BASKET, 1);
 				break;
@@ -97,7 +125,7 @@ public class Q00299_GatherIngredientsForPie extends Quest
 				if (hasQuestItems(player, FRUIT_BASKET))
 				{
 					htmltext = "30620-7.htm";
-					takeItems(player, FRUIT_BASKET, 1);
+					takeItems(player, FRUIT_BASKET, -1);
 					if (getRandom(100) < 70)
 					{
 						giveAdena(player, 25000, true);

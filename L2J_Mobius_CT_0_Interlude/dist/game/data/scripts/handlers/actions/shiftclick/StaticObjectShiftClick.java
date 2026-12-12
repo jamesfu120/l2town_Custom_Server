@@ -28,8 +28,20 @@ import org.l2jmobius.gameserver.handler.IActionShiftHandler;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.StaticObjectInfo;
 
+/**
+ * Handles the shift-click action for {@code StaticObject} entities.<br>
+ * It processes interactions when a player clicks on a static object while holding the shift key.
+ */
 public class StaticObjectShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the action when a player shift-clicks a {@code WorldObject}.<br>
+	 * If the {@code Player} is a GM, it displays detailed information about the object.
+	 * @param player The {@code Player} who performed the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact A boolean indicating if the interaction was successful.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -45,6 +57,11 @@ public class StaticObjectShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Returns the type of instance for this action.<br>
+	 * This method identifies the object as a {@code StaticObject}.
+	 * @return the {@code InstanceType} associated with this handler.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

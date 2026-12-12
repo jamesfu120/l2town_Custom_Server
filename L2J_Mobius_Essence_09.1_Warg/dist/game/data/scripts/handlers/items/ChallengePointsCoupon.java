@@ -23,6 +23,7 @@ package handlers.items;
 import org.l2jmobius.gameserver.data.xml.EnchantChallengePointData;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.ChallengePoint;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.handler.IItemHandler;
@@ -30,10 +31,22 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.enchant.challengepoint.ExEnchantChallengePointInfo;
 
 /**
+ * Handles the logic for {@code ChallengePointsCoupon} items.<br>
+ * This class processes the redemption of coupons to grant players challenge points.
  * @author Serenitty
  */
 public class ChallengePointsCoupon implements IItemHandler
 {
+	/**
+	 * Handles the logic for using a challenge point coupon.<br>
+	 * This method checks if the user is a {@code Player}.<br>
+	 * It grants points to the correct category based on the item ID.<br>
+	 * The item is destroyed upon successful use.
+	 * @param playable The entity attempting to use the item.
+	 * @param item The specific item instance being used.
+	 * @param forceUse A flag indicating if the use should be forced.
+	 * @return {@code true} if the action was processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onItemUse(Playable playable, Item item, boolean forceUse)
 	{
@@ -90,10 +103,11 @@ public class ChallengePointsCoupon implements IItemHandler
 		}
 		
 		final Player player = playable.asPlayer();
-		if (player.getChallengeInfo().canAddPoints(categoryId, pointsToGive))
+		final ChallengePoint challengeInfo = player.getChallengeInfo();
+		if (challengeInfo.canAddPoints(categoryId, pointsToGive))
 		{
 			player.destroyItem(ItemProcessType.FEE, item.getObjectId(), 1, null, false);
-			player.getChallengeInfo().getChallengePoints().compute(categoryId, (k, v) -> v == null ? Math.min(EnchantChallengePointData.getInstance().getMaxPoints(), pointsToGive) : Math.min(EnchantChallengePointData.getInstance().getMaxPoints(), v + pointsToGive));
+			challengeInfo.getChallengePoints().compute(categoryId, (k, v) -> v == null ? Math.min(EnchantChallengePointData.getInstance().getMaxPoints(), pointsToGive) : Math.min(EnchantChallengePointData.getInstance().getMaxPoints(), v + pointsToGive));
 			player.sendPacket(new ExEnchantChallengePointInfo(player));
 		}
 		else

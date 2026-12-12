@@ -29,10 +29,16 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet sends the position of NPCs within an {@code ExRankingBuffZone} to the client.<br>
+ * It is used to synchronize the visual location of these entities for players.
  * @author Serenitty
  */
 public class ExRankingBuffZoneNpcPosition extends ServerPacket
 {
+	/**
+	 * Creates a new instance of {@code ExRankingBuffZoneNpcPosition}.<br>
+	 * This packet is used to send NPC position data.
+	 */
 	public ExRankingBuffZoneNpcPosition()
 	{
 	}

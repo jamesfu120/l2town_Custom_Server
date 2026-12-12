@@ -41,13 +41,14 @@ public class Q00357_WarehouseKeepersAmbition extends Quest
 	private static final int JADE_CRYSTAL = 5867;
 	
 	// Monsters
+	private static final int VALLEY_TREANT_ELDER = 20597;
 	private static final Map<Integer, Double> DROP_DATA = new HashMap<>();
 	static
 	{
 		DROP_DATA.put(20594, 0.577); // Forest Runner
 		DROP_DATA.put(20595, 0.6); // Fline Elder
 		DROP_DATA.put(20596, 0.638); // Liele Elder
-		DROP_DATA.put(20597, 0.062); // Valley Treant Elder
+		DROP_DATA.put(VALLEY_TREANT_ELDER, 0.062);
 	}
 	
 	// Misc
@@ -71,7 +72,7 @@ public class Q00357_WarehouseKeepersAmbition extends Quest
 		{
 			switch (event)
 			{
-				case "30686-01.htm":
+				case "30686-01.html":
 				case "30686-03.htm":
 				case "30686-04.htm":
 				case "30686-10.html":
@@ -152,7 +153,9 @@ public class Q00357_WarehouseKeepersAmbition extends Quest
 		final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
 		if (qs != null)
 		{
-			giveItemRandomly(qs.getPlayer(), npc, JADE_CRYSTAL, 1, 0, DROP_DATA.get(npc.getId()), true);
+			// The Valley Treant Elder drops far less often than the rest, but it hands over two crystals at once.
+			final int npcId = npc.getId();
+			giveItemRandomly(qs.getPlayer(), npc, JADE_CRYSTAL, (npcId == VALLEY_TREANT_ELDER) ? 2 : 1, 0, DROP_DATA.get(npcId), true);
 		}
 	}
 }

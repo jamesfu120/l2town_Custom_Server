@@ -19,7 +19,8 @@
 		<isDebuff>true</isDebuff>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions">
@@ -48,7 +49,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>5</mpConsume>
+		<mpConsume>4</mpConsume>
+		<mpInitialConsume>1</mpInitialConsume>
 		<trait>AIRBIND</trait>
 		<effects>
 			<effect name="AirBind" />
@@ -690,7 +692,8 @@
 		<isMagic>1</isMagic>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>78</mpConsume>
+		<mpConsume>70</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<effects>
 			<effect name="DamageBlock">
 				<type>BLOCK_HP</type>

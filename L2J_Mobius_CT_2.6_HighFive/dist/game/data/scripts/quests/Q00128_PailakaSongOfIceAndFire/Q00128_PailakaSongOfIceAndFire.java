@@ -1,25 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00128_PailakaSongOfIceAndFire;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
@@ -28,7 +31,7 @@ import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 
 /**
  * Pailaka - Song of Ice and Fire (128)
- * @author Gnacik, St3eT
+ * @author Gnacik, St3eT, Mobius
  */
 public class Q00128_PailakaSongOfIceAndFire extends Quest
 {
@@ -157,13 +160,17 @@ public class Q00128_PailakaSongOfIceAndFire extends Quest
 			}
 			case "32510-02.htm":
 			{
+				if (!qs.isCond(9))
+				{
+					break;
+				}
+				
 				qs.exitQuest(false, true);
 				
-				final Instance inst = InstanceManager.getInstance().getInstance(npc.getInstanceId());
-				inst.setDuration(EXIT_TIME * 60000);
-				inst.setEmptyDestroyTime(0);
+				final Instance inst = npc.getInstanceWorld();
+				inst.setDuration(EXIT_TIME);
 				
-				if (inst.containsPlayer(player.getObjectId()))
+				if (inst.containsPlayer(player))
 				{
 					npc.setTarget(player);
 					npc.doCast(VITALITY_REPLENISHING.getSkill());
@@ -195,11 +202,12 @@ public class Q00128_PailakaSongOfIceAndFire extends Quest
 				{
 					case State.CREATED:
 					{
-						if (player.getLevel() < MIN_LEVEL)
+						final int level = player.getLevel();
+						if (level < MIN_LEVEL)
 						{
 							htmltext = "32497-05.htm";
 						}
-						else if (player.getLevel() > MAX_LEVEL)
+						else if (level > MAX_LEVEL)
 						{
 							htmltext = "32497-06.htm";
 						}

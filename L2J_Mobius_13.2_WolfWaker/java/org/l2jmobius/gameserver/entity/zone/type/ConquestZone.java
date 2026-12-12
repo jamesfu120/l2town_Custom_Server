@@ -20,8 +20,10 @@
  */
 package org.l2jmobius.gameserver.entity.zone.type;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.Future;
 
@@ -44,20 +46,29 @@ import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.serverpackets.EtcStatusUpdate;
 
 /**
- * @author Liamxroy
+ * Represents a zone that can be captured and contested by different factions.<br>
+ * This class handles the logic for territory control and conquest mechanics.
+ * @author Liamxroy, Mobius
  */
 public class ConquestZone extends ZoneType
 {
-	int _chance;
+	private int _chance;
 	private int _initialDelay;
 	private int _reuse;
-	protected boolean _bypassConditions;
+	private boolean _bypassConditions;
 	private boolean _isShowDangerIcon;
 	private boolean _removeEffectsOnExit;
-	protected Map<Integer, Integer> _skills;
-	protected Future<?> _task;
-	protected Future<?> _teleportToTownTask;
+	private Map<Integer, Integer> _skills;
+	/** Skills resolved from the {@code _skills} map, rebuilt at tick time after a mutation set it to {@code null}. */
+	private volatile Skill[] _skillCache;
+	private volatile Future<?> _task;
 	
+	/**
+	 * Creates a new {@code ConquestZone} instance.<br>
+	 * This constructor initializes the zone with default values.<br>
+	 * It sets the target type to {@code InstanceType.Playable}.
+	 * @param id The unique identifier for this zone.
+	 */
 	public ConquestZone(int id)
 	{
 		super(id);
@@ -70,6 +81,13 @@ public class ConquestZone extends ZoneType
 		_removeEffectsOnExit = true;
 	}
 	
+	/**
+	 * Sets a specific configuration parameter for the {@code ConquestZone}.<br>
+	 * This method updates internal variables based on the provided name.<br>
+	 * If the name is not recognized, it calls the superclass method.
+	 * @param name The name of the property to set.
+	 * @param value The string value associated with the property.
+	 */
 	@Override
 	public void setParameter(String name, String value)
 	{
@@ -108,29 +126,34 @@ public class ConquestZone extends ZoneType
 			case "skillIdLvl":
 			{
 				final String[] propertySplit = value.split(";");
-				_skills = new ConcurrentHashMap<>(propertySplit.length);
+				if (_skills == null)
+				{
+					_skills = new ConcurrentHashMap<>(propertySplit.length);
+				}
+				
 				for (String skill : propertySplit)
 				{
 					final String[] skillSplit = skill.split("-");
 					if (skillSplit.length != 2)
 					{
-						LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillsIdLvl \"" + skill + "\"");
+						LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillIdLvl \"" + skill + "\"");
+						continue;
 					}
-					else
+					
+					try
 					{
-						try
+						_skills.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
+					}
+					catch (NumberFormatException nfe)
+					{
+						if (!skill.isEmpty())
 						{
-							_skills.put(Integer.parseInt(skillSplit[0]), Integer.parseInt(skillSplit[1]));
-						}
-						catch (NumberFormatException nfe)
-						{
-							if (!skill.isEmpty())
-							{
-								LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillsIdLvl \"" + skillSplit[0] + "\"" + skillSplit[1]);
-							}
+							LOGGER.warning(getClass().getSimpleName() + ": invalid config property -> skillIdLvl \"" + skill + "\"");
 						}
 					}
 				}
+				
+				_skillCache = null;
 				break;
 			}
 			case "removeEffectsOnExit":
@@ -141,10 +164,17 @@ public class ConquestZone extends ZoneType
 			default:
 			{
 				super.setParameter(name, value);
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Handles logic when a {@code Creature} enters the conquest zone.<br>
+	 * It updates player appearance and checks for required conquest names.<br>
+	 * If conditions are not met, it teleports the player to a town.
+	 * @param creature The {@code Creature} entering the zone.
+	 */
 	@Override
 	protected void onEnter(Creature creature)
 	{
@@ -225,6 +255,13 @@ public class ConquestZone extends ZoneType
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Creature} leaves this zone.<br>
+	 * It restores player appearance and status flags if the creature is a {@code Player}.<br>
+	 * It also removes specific skill effects based on the zone configuration.<br>
+	 * Finally, it cancels any active tasks if no characters remain in the zone.
+	 * @param creature The {@code Creature} that is exiting the zone.
+	 */
 	@Override
 	protected void onExit(Creature creature)
 	{
@@ -255,24 +292,36 @@ public class ConquestZone extends ZoneType
 			
 			if (_removeEffectsOnExit && (_skills != null))
 			{
-				for (Entry<Integer, Integer> e : _skills.entrySet())
+				Skill[] skills = _skillCache;
+				if (skills == null)
 				{
-					final Skill skill = SkillData.getInstance().getSkill(e.getKey(), e.getValue());
-					if ((skill != null) && player.isAffectedBySkill(skill.getId()))
+					skills = rebuildSkillCache();
+				}
+				
+				for (int i = 0; i < skills.length; i++)
+				{
+					final int skillId = skills[i].getId();
+					if (player.isAffectedBySkill(skillId))
 					{
-						player.stopSkillEffects(SkillFinishType.REMOVED, skill.getId());
+						player.stopSkillEffects(SkillFinishType.REMOVED, skillId);
 					}
 				}
 			}
 		}
 		
-		if (getCharactersInside().isEmpty() && (_task != null))
+		if (getCharactersInside().isEmpty())
 		{
-			_task.cancel(true);
-			_task = null;
+			stopTask();
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Player} logs out from inside this zone.<br>
+	 * It resets the player's zone status and appearance data.<br>
+	 * It also removes specific skill effects if configured.<br>
+	 * Finally, it cancels any active tasks if no players remain in the zone.
+	 * @param player The {@code Player} who is logging out.
+	 */
 	@Override
 	public void onPlayerLogoutInside(Player player)
 	{
@@ -302,8 +351,15 @@ public class ConquestZone extends ZoneType
 			
 			if (_removeEffectsOnExit && (_skills != null))
 			{
-				for (int skillId : _skills.keySet())
+				Skill[] skills = _skillCache;
+				if (skills == null)
 				{
+					skills = rebuildSkillCache();
+				}
+				
+				for (int i = 0; i < skills.length; i++)
+				{
+					final int skillId = skills[i].getId();
 					if (player.isAffectedBySkill(skillId))
 					{
 						player.stopSkillEffects(SkillFinishType.REMOVED, skillId);
@@ -312,18 +368,29 @@ public class ConquestZone extends ZoneType
 			}
 		}
 		
-		if (getCharactersInside().isEmpty() && (_task != null))
+		if (getCharactersInside().isEmpty())
 		{
-			_task.cancel(true);
-			_task = null;
+			stopTask();
 		}
 	}
 	
+	/**
+	 * Retrieves the chance value for this zone.<br>
+	 * This value determines how often an effect occurs.
+	 * @return The current {@code int} chance value.
+	 */
 	public int getChance()
 	{
 		return _chance;
 	}
 	
+	/**
+	 * Adds a specific skill to the {@code ConquestZone}.<br>
+	 * If the provided level is less than {@code 1}, the skill is removed.<br>
+	 * This method ensures the internal skills map is initialized before adding data.
+	 * @param skillId The unique identifier for the skill.
+	 * @param skillLevel The level of the skill to add.
+	 */
 	public void addSkill(int skillId, int skillLevel)
 	{
 		if (skillLevel < 1) // remove skill
@@ -344,32 +411,94 @@ public class ConquestZone extends ZoneType
 		}
 		
 		_skills.put(skillId, skillLevel);
+		_skillCache = null;
 	}
 	
+	/**
+	 * Removes a specific skill from the {@code ConquestZone}.<br>
+	 * This method checks if the internal skills map is not {@code null} before removing.
+	 * @param skillId The unique identifier of the skill to remove.
+	 */
 	public void removeSkill(int skillId)
 	{
 		if (_skills != null)
 		{
 			_skills.remove(skillId);
+			_skillCache = null;
 		}
 	}
 	
+	/**
+	 * Removes all skills from the {@code ConquestZone}.<br>
+	 * This method clears the internal {@code _skills} map.<br>
+	 * It checks if the map is not {@code null} before clearing.
+	 */
 	public void clearSkills()
 	{
 		if (_skills != null)
 		{
 			_skills.clear();
+			_skillCache = null;
 		}
 	}
 	
+	/**
+	 * Retrieves the skill level for a specific skill ID.<br>
+	 * It checks if the skill exists in the current zone.<br>
+	 * If the skill is not found, it returns {@code 0}.
+	 * @param skillId The unique identifier of the skill.
+	 * @return The integer level of the skill or {@code 0} if it does not exist.
+	 */
 	public int getSkillLevel(int skillId)
 	{
-		if ((_skills == null) || !_skills.containsKey(skillId))
+		if (_skills == null)
 		{
 			return 0;
 		}
 		
-		return _skills.get(skillId);
+		final Integer level = _skills.get(skillId);
+		return level != null ? level.intValue() : 0;
+	}
+	
+	/**
+	 * Rebuilds the resolved skill array from the skill level map.<br>
+	 * Runs at tick time when a mutation has invalidated the cache.
+	 * @return The resolved skills, or an empty array when none resolve.
+	 */
+	private Skill[] rebuildSkillCache()
+	{
+		final List<Skill> resolved = new ArrayList<>(_skills.size());
+		for (Integer id : _skills.keySet())
+		{
+			final Integer level = _skills.get(id);
+			if (level == null)
+			{
+				continue;
+			}
+			
+			final Skill skill = SkillData.getInstance().getSkill(id.intValue(), level.intValue());
+			if (skill != null)
+			{
+				resolved.add(skill);
+			}
+		}
+		
+		final Skill[] cache = resolved.toArray(new Skill[resolved.size()]);
+		_skillCache = cache;
+		return cache;
+	}
+	
+	/**
+	 * Stops the skill application task when it is running.
+	 */
+	private void stopTask()
+	{
+		final Future<?> task = _task;
+		if (task != null)
+		{
+			task.cancel(false);
+			_task = null;
+		}
 	}
 	
 	private class ApplySkill implements Runnable
@@ -385,13 +514,10 @@ public class ConquestZone extends ZoneType
 		@Override
 		public void run()
 		{
-			if (getCharactersInside().isEmpty())
+			final Collection<Creature> charactersInside = getCharactersInside();
+			if (charactersInside.isEmpty())
 			{
-				if (_task != null)
-				{
-					_task.cancel(false);
-					_task = null;
-				}
+				stopTask();
 				return;
 			}
 			
@@ -400,14 +526,25 @@ public class ConquestZone extends ZoneType
 				return;
 			}
 			
-			for (Creature character : getCharactersInside())
+			Skill[] skills = _skillCache;
+			if (skills == null)
+			{
+				skills = rebuildSkillCache();
+			}
+			
+			if (skills.length == 0)
+			{
+				return;
+			}
+			
+			for (Creature character : charactersInside)
 			{
 				if ((character != null) && character.isPlayer() && !character.isDead() && (Rnd.get(100) < _chance))
 				{
-					for (Entry<Integer, Integer> e : _skills.entrySet())
+					for (int i = 0; i < skills.length; i++)
 					{
-						final Skill skill = SkillData.getInstance().getSkill(e.getKey().intValue(), e.getValue().intValue());
-						if ((skill != null) && (_bypassConditions || skill.checkCondition(character, character, false)))
+						final Skill skill = skills[i];
+						if (_bypassConditions || skill.checkCondition(character, character, false))
 						{
 							if (character.getAffectedSkillLevel(skill.getId()) < skill.getLevel())
 							{

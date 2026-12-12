@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExResponseBeautyList;
 import org.l2jmobius.gameserver.network.serverpackets.ExResponseBeautyRegistReset;
 
 /**
+ * Handles the client request to register a beauty item.<br>
+ * This packet processes the registration of {@code BeautyItem} data for a {@code Player}.
  * @author Sdw
  */
 public class RequestRegistBeauty extends ClientPacket

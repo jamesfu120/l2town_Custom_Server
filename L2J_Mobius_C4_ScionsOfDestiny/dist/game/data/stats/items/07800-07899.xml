@@ -335,7 +335,7 @@
 		</conditions>
 		<stats>
 			<stat type="pAtk">23</stat>
-			<stat type="mAtk">24</stat>
+			<stat type="mAtk">22</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -567,11 +567,11 @@
 			<player pkCount="0" />
 		</conditions>
 		<stats>
-			<stat type="pAtk">105</stat>
-			<stat type="mAtk">32</stat>
+			<stat type="pAtk">114</stat>
+			<stat type="mAtk">35</stat>
 			<stat type="critRate">12</stat>
 			<stat type="accCombat">-3.75</stat>
-			<stat type="pAtkSpd">293</stat>
+			<stat type="pAtkSpd">227</stat>
 			<stat type="randomDamage">5</stat>
 			<stat type="pAtkRange">500</stat>
 		</stats>
@@ -598,7 +598,7 @@
 		</conditions>
 		<stats>
 			<stat type="pAtk">50</stat>
-			<stat type="mAtk">47</stat>
+			<stat type="mAtk">43</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -837,7 +837,7 @@
 		<!-- A Santa Claus hat that was created to celebrate the holiday. This hat can be worn only during the end of year holiday season. -->
 		<set name="icon" val="icon.accessory_santas_cap_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />

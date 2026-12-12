@@ -35,6 +35,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
+ * Handles the logic for players attempting to enter the game while offline.<br>
+ * It processes requests based on the {@code OfflinePlayConfig} settings.<br>
+ * This handler manages player actions and notifications during the login process.
  * @author Mobius
  */
 public class OfflinePlay implements IVoicedCommandHandler
@@ -52,11 +55,24 @@ public class OfflinePlay implements IVoicedCommandHandler
 		}
 	};
 	
+	/**
+	 * Initializes a new instance of the {@code OfflinePlay} class.<br>
+	 * This constructor sets up the necessary listeners for offline play functionality.
+	 */
 	public OfflinePlay()
 	{
 		Containers.Players().addListener(new ConsumerEventListener(Containers.Players(), EventType.ON_PLAYER_LOGIN, ON_PLAYER_LOGIN, this));
 	}
 	
+	/**
+	 * Handles the execution of a voiced command.<br>
+	 * This method checks if the player meets all requirements to start offline play.<br>
+	 * It validates premium status, auto-play settings, and current location.
+	 * @param command The name of the command being executed.
+	 * @param player The {@code Player} who sent the command.
+	 * @param target The target of the command.
+	 * @return {@code true} if the command was processed successfully, or {@code false} otherwise.
+	 */
 	@Override
 	public boolean onCommand(String command, Player player, String target)
 	{
@@ -86,6 +102,14 @@ public class OfflinePlay implements IVoicedCommandHandler
 				return false;
 			}
 			
+			if (player.isInInstance())
+			{
+				// player.sendPacket(new ExShowScreenMessage("You cannot enter offline play inside an instance.", 5000));
+				player.sendMessage("You cannot enter offline play inside an instance.");
+				player.sendPacket(ActionFailed.STATIC_PACKET);
+				return false;
+			}
+			
 			if (player.isRegisteredOnEvent())
 			{
 				// player.sendPacket(new ExShowScreenMessage("Cannot use this command while registered on an event.", 5000));
@@ -97,12 +121,17 @@ public class OfflinePlay implements IVoicedCommandHandler
 			// Bellow code came from non-existent in C1 DlgAnswer client packet.
 			// Proceed with no confirmation.
 			
-			player.startOfflinePlay();
+			player.getOfflineMode().startPlay();
 		}
 		
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of supported voice commands.<br>
+	 * This method returns all command strings registered for this handler.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

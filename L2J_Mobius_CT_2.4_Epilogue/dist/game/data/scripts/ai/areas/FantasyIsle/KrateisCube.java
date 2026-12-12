@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.mechanics.krateisCube.KrateiArena;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Kratei's Cube AI
+ * This class defines the artificial intelligence behavior for {@code KrateisCube}.<br>
+ * It handles the logic and actions performed by this entity within its designated area.
  * @author Mobius
  */
 public class KrateisCube extends Script
@@ -58,11 +59,23 @@ public class KrateisCube extends Script
 		18600,
 	};
 	
+	/**
+	 * Initializes the {@code KrateisCube} script.<br>
+	 * This constructor registers the required monster IDs for the arena.
+	 */
 	public KrateisCube()
 	{
 		addKillId(MONSTERS);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It awards points to the {@code Player} if they are in a {@code KrateiArena}.<br>
+	 * The reward logic depends on whether the player exists and has an active arena.
+	 * @param npc The {@code Npc} that was defeated.
+	 * @param player The {@code Player} who killed the entity.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player player, boolean isSummon)
 	{
@@ -76,6 +89,11 @@ public class KrateisCube extends Script
 		}
 	}
 	
+	/**
+	 * This is the main entry point for the {@code KrateisCube} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new KrateisCube();

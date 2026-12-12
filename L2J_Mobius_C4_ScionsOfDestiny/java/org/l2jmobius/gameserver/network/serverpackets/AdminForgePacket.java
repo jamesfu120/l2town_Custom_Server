@@ -24,7 +24,8 @@ import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.network.GameClient;
 
 /**
- * This class is made to create packets with any format
+ * This class is used to construct custom server packets with arbitrary formats.<br>
+ * It allows administrators to forge and send various types of data to the client.
  * @author Maktakien
  */
 public class AdminForgePacket extends ServerPacket
@@ -53,52 +54,76 @@ public class AdminForgePacket extends ServerPacket
 	}
 	
 	/**
-	 * @param type
-	 * @param value
-	 * @param buffer
-	 * @return
+	 * This method writes a value to the provided {@code WriteBuffer}.<br>
+	 * It determines the data type based on the {@code type} byte.<br>
+	 * The value is parsed from a {@code String} and written in the correct format.
+	 * @param type The character code representing the data type.
+	 * @param value The string representation of the value to write.
+	 * @param buffer The {@code WriteBuffer} where the data will be stored.
+	 * @return {@code true} if the value was successfully written, otherwise {@code false}.
 	 */
 	public boolean generate(byte type, String value, WriteBuffer buffer)
 	{
-		if ((type == 'C') || (type == 'c'))
+		switch (type)
 		{
-			buffer.writeByte(Integer.decode(value));
-			return true;
+			case 'C':
+			case 'c':
+			{
+				buffer.writeByte(Integer.decode(value));
+				return true;
+			}
+			case 'D':
+			case 'd':
+			{
+				buffer.writeInt(Integer.decode(value));
+				return true;
+			}
+			case 'H':
+			case 'h':
+			{
+				buffer.writeShort(Integer.decode(value));
+				return true;
+			}
+			case 'F':
+			case 'f':
+			{
+				buffer.writeDouble(Double.parseDouble(value));
+				return true;
+			}
+			case 'S':
+			case 's':
+			{
+				buffer.writeString(value);
+				return true;
+			}
+			case 'B':
+			case 'b':
+			case 'X':
+			case 'x':
+			{
+				buffer.writeBytes(new BigInteger(value).toByteArray());
+				return true;
+			}
+			case 'Q':
+			case 'q':
+			{
+				buffer.writeLong(Long.decode(value));
+				return true;
+			}
+			default:
+			{
+				return false;
+			}
 		}
-		else if ((type == 'D') || (type == 'd'))
-		{
-			buffer.writeInt(Integer.decode(value));
-			return true;
-		}
-		else if ((type == 'H') || (type == 'h'))
-		{
-			buffer.writeShort(Integer.decode(value));
-			return true;
-		}
-		else if ((type == 'F') || (type == 'f'))
-		{
-			buffer.writeDouble(Double.parseDouble(value));
-			return true;
-		}
-		else if ((type == 'S') || (type == 's'))
-		{
-			buffer.writeString(value);
-			return true;
-		}
-		else if ((type == 'B') || (type == 'b') || (type == 'X') || (type == 'x'))
-		{
-			buffer.writeBytes(new BigInteger(value).toByteArray());
-			return true;
-		}
-		else if ((type == 'Q') || (type == 'q'))
-		{
-			buffer.writeLong(Long.decode(value));
-			return true;
-		}
-		
-		return false;
 	}
 	
+	/**
+	 * Adds a new part to the packet.<br>
+	 * This method stores a {@code byte} and a {@code String} together.<br>
+	 * The data is saved into an internal list for later use.
+	 * @param b The byte value to store.
+	 * @param string The string value to store.
+	 */
 	public void addPart(byte b, String string)
 	{
 		_parts.add(new Part(b, string));

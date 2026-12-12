@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.commission.ExCloseCommission;
 
 /**
+ * This packet is sent by the client to request a list of available commissions.<br>
+ * It allows the server to identify which commissions should be displayed to the {@code Player}.
  * @author NosBit
  */
 public class RequestCommissionList extends ClientPacket

@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Deliver Goods (153)
+ */
 public class Q00153_DeliverGoods extends Quest
 {
 	// NPCs
@@ -66,7 +69,7 @@ public class Q00153_DeliverGoods extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30041-02.htm"))
+		if (event.equals("30041-02.htm") && st.isCreated() && (player.getLevel() >= 2))
 		{
 			st.startQuest();
 			giveItems(player, DELIVERY_LIST, 1);
@@ -104,10 +107,10 @@ public class Q00153_DeliverGoods extends Quest
 						else if (st.isCond(2))
 						{
 							htmltext = "30041-04.htm";
-							takeItems(player, DELIVERY_LIST, 1);
-							takeItems(player, JACKSON_RECEIPT, 1);
-							takeItems(player, SILVIA_RECEIPT, 1);
-							takeItems(player, RANT_RECEIPT, 1);
+							takeItems(player, DELIVERY_LIST, -1);
+							takeItems(player, JACKSON_RECEIPT, -1);
+							takeItems(player, SILVIA_RECEIPT, -1);
+							takeItems(player, RANT_RECEIPT, -1);
 							giveItems(player, RING_OF_KNOWLEDGE, 1);
 							giveItems(player, RING_OF_KNOWLEDGE, 1);
 							addExpAndSp(player, 600, 0);
@@ -120,7 +123,7 @@ public class Q00153_DeliverGoods extends Quest
 						if (hasQuestItems(player, HEAVY_WOOD_BOX))
 						{
 							htmltext = "30002-01.htm";
-							takeItems(player, HEAVY_WOOD_BOX, 1);
+							takeItems(player, HEAVY_WOOD_BOX, -1);
 							giveItems(player, JACKSON_RECEIPT, 1);
 							if (hasQuestItems(player, SILVIA_RECEIPT, RANT_RECEIPT))
 							{
@@ -142,7 +145,7 @@ public class Q00153_DeliverGoods extends Quest
 						if (hasQuestItems(player, CLOTH_BUNDLE))
 						{
 							htmltext = "30003-01.htm";
-							takeItems(player, CLOTH_BUNDLE, 1);
+							takeItems(player, CLOTH_BUNDLE, -1);
 							giveItems(player, SILVIA_RECEIPT, 1);
 							giveItems(player, SOULSHOT_NO_GRADE, 3);
 							if (hasQuestItems(player, JACKSON_RECEIPT, RANT_RECEIPT))
@@ -165,7 +168,7 @@ public class Q00153_DeliverGoods extends Quest
 						if (hasQuestItems(player, CLAY_POT))
 						{
 							htmltext = "30054-01.htm";
-							takeItems(player, CLAY_POT, 1);
+							takeItems(player, CLAY_POT, -1);
 							giveItems(player, RANT_RECEIPT, 1);
 							if (hasQuestItems(player, JACKSON_RECEIPT, SILVIA_RECEIPT))
 							{

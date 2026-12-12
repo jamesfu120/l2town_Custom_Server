@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet is used to display the Ensoul window to a client.<br>
+ * It handles the visual representation of the ensoul interface for the player.
  * @author UnAfraid
  */
 public class ExShowEnsoulWindow extends ServerPacket
 {
 	public static final ExShowEnsoulWindow STATIC_PACKET = new ExShowEnsoulWindow();
 	
+	/**
+	 * Private constructor for the {@code ExShowEnsoulWindow} class.<br>
+	 * This prevents other classes from creating new instances of this packet.<br>
+	 * It is used to initialize the {@code STATIC_PACKET} constant.
+	 */
 	private ExShowEnsoulWindow()
 	{
 	}

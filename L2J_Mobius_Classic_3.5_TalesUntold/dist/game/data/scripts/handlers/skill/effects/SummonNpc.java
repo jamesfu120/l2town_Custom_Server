@@ -36,7 +36,8 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Summon Npc effect implementation.
+ * This class handles the logic for summoning an {@code Npc} as a skill effect.<br>
+ * It manages the spawning of entities based on defined data and locations.
  * @author Zoey76
  */
 public class SummonNpc extends AbstractEffect
@@ -49,6 +50,12 @@ public class SummonNpc extends AbstractEffect
 	private final boolean _singleInstance; // Only one instance of this NPC is allowed.
 	private final boolean _isAggressive;
 	
+	/**
+	 * Creates a new instance of the {@code SummonNpc} effect.<br>
+	 * This constructor initializes all properties using values from a {@code StatSet}.<br>
+	 * It sets parameters like NPC ID, count, and behavior flags.
+	 * @param params The {@code StatSet} containing all configuration data for the summon.
+	 */
 	public SummonNpc(StatSet params)
 	{
 		_despawnDelay = params.getInt("despawnDelay", 0);
@@ -60,18 +67,37 @@ public class SummonNpc extends AbstractEffect
 		_isAggressive = params.getBoolean("aggressive", true); // Used by Decoy.
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.SUMMON_NPC;
 	}
 	
+	/**
+	 * Checks if the effect occurs immediately.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant summon effect for a specific skill.<br>
+	 * This method handles spawning NPCs, decoys, or effect points based on the skill data.<br>
+	 * It validates the target and determines the correct spawn coordinates.
+	 * @param effector The creature who performs the action.
+	 * @param effected The creature who receives the effect.
+	 * @param skill The {@code Skill} being used to trigger the summon.
+	 * @param item The {@code Item} associated with the skill, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -87,7 +113,7 @@ public class SummonNpc extends AbstractEffect
 		}
 		
 		final Player player = effected.asPlayer();
-		if (player.inObserverMode())
+		if (player.getObserverMode().isActive())
 		{
 			return;
 		}
@@ -196,14 +222,16 @@ public class SummonNpc extends AbstractEffect
 				
 				final Npc npc = spawn.doSpawn(_isSummonSpawn);
 				player.addSummonedNpc(npc); // npc.setSummoner(player);
-				npc.setName(npcTemplate.getName());
-				npc.setTitle(npcTemplate.getName());
+				final String templateName = npcTemplate.getName();
+				npc.setName(templateName);
+				npc.setTitle(templateName);
 				if (_despawnDelay > 0)
 				{
 					npc.scheduleDespawn(_despawnDelay);
 				}
 				
 				npc.broadcastInfo();
+				break;
 			}
 		}
 	}

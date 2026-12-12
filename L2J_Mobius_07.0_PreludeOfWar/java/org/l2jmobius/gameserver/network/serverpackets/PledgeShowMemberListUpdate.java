@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet updates the list of members displayed in a {@code Clan} pledge.<br>
+ * It synchronizes the current membership status for clients viewing the pledge.
  * @author Mobius
  */
 public class PledgeShowMemberListUpdate extends ServerPacket
@@ -37,11 +39,23 @@ public class PledgeShowMemberListUpdate extends ServerPacket
 	private final int _classId;
 	private final int _objectId;
 	
+	/**
+	 * Updates the pledge show member list for a specific player.<br>
+	 * This method creates a packet based on the {@code Player} object's clan membership.<br>
+	 * It retrieves the correct {@code ClanMember} data to send to the client.
+	 * @param player The {@code Player} whose pledge show member list needs updating.
+	 */
 	public PledgeShowMemberListUpdate(Player player)
 	{
 		this(player.getClan().getClanMember(player.getObjectId()));
 	}
 	
+	/**
+	 * Updates the pledge show member list with data from a specific member.<br>
+	 * This constructor extracts all necessary attributes from the {@code ClanMember}.<br>
+	 * It determines if the member has a sponsor based on their pledge type.
+	 * @param member The {@code ClanMember} object containing the data to be updated.
+	 */
 	public PledgeShowMemberListUpdate(ClanMember member)
 	{
 		_name = member.getName();

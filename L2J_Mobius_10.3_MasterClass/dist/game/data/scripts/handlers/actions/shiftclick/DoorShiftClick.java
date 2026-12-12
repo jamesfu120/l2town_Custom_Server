@@ -30,11 +30,20 @@ import org.l2jmobius.gameserver.network.serverpackets.StaticObjectInfo;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
 /**
- * This class manage shift + click on {@link Door}.
+ * Handles the logic for a shift-click action performed on a {@code Door} object.<br>
+ * This class determines how players interact with doors when holding the shift key.
  * @author St3eT
  */
 public class DoorShiftClick implements IActionShiftHandler
 {
+	/**
+	 * Handles the shift-click action on a {@code WorldObject}.<br>
+	 * If the {@code Player} is an administrator, it displays detailed door information.
+	 * @param player The {@code Player} performing the action.
+	 * @param target The {@code WorldObject} being interacted with.
+	 * @param interact The interaction state of the action.
+	 * @return Always returns {@code true}.
+	 */
 	@Override
 	public boolean onAction(Player player, WorldObject target, boolean interact)
 	{
@@ -59,11 +68,13 @@ public class DoorShiftClick implements IActionShiftHandler
 			html.replace("%doorId%", String.valueOf(door.getId()));
 			
 			// Position info
+			final int zMin = door.getZMin();
+			final int zMax = door.getZMax();
 			html.replace("%position%", door.getX() + ", " + door.getY() + ", " + door.getZ());
-			html.replace("%node1%", door.getX(0) + ", " + door.getY(0) + ", " + door.getZMin());
-			html.replace("%node2%", door.getX(1) + ", " + door.getY(1) + ", " + door.getZMin());
-			html.replace("%node3%", door.getX(2) + ", " + door.getY(2) + ", " + door.getZMax());
-			html.replace("%node4%", door.getX(3) + ", " + door.getY(3) + ", " + door.getZMax());
+			html.replace("%node1%", door.getX(0) + ", " + door.getY(0) + ", " + zMin);
+			html.replace("%node2%", door.getX(1) + ", " + door.getY(1) + ", " + zMin);
+			html.replace("%node3%", door.getX(2) + ", " + door.getY(2) + ", " + zMax);
+			html.replace("%node4%", door.getX(3) + ", " + door.getY(3) + ", " + zMax);
 			
 			// Residence info
 			html.replace("%fortress%", fort != null ? fort.getName() : "None");
@@ -75,6 +86,11 @@ public class DoorShiftClick implements IActionShiftHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the instance type associated with this action.<br>
+	 * This method returns the {@code InstanceType.Door} value.
+	 * @return The {@code InstanceType} for the door interaction.
+	 */
 	@Override
 	public InstanceType getInstanceType()
 	{

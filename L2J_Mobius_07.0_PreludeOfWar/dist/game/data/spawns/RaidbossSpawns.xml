@@ -438,10 +438,10 @@
 		<npc id="25875" x="-17793" y="12536" z="-3296" heading="7324" dbSave="true" dbName="Queen of Darkness" respawnTime="24hour" respawnRandom="12hour" /> <!-- Queen of Darkness - Raid Boss -->
 	</spawn>
 	<spawn>
-		<npc id="25696" x="-183022" y="151052" z="3608" heading="16723" dbSave="true" dbName="Taklacan" respawnTime="24hour" respawnRandom="12hour" /> <!-- Taklacan - Bistakon -->
+		<npc id="25696" x="-180146" y="175202" z="-10287" heading="13632" dbSave="true" dbName="Taklacan" respawnTime="24hour" respawnRandom="12hour" /> <!-- Taklacan - Bistakon -->
 	</spawn>
 	<spawn>
-		<npc id="25697" x="-173032" y="149653" z="3520" heading="51311" dbSave="true" dbName="Torumba" respawnTime="24hour" respawnRandom="12hour" /> <!-- Torumba - Reptilikon -->
+		<npc id="25697" x="-174800" y="186738" z="-15100" heading="49504" dbSave="true" dbName="Torumba" respawnTime="24hour" respawnRandom="12hour" /> <!-- Torumba - Reptilikon -->
 	</spawn>
 	<spawn>
 		<npc id="25698" x="-213004" y="175631" z="-11978" heading="16141" dbSave="true" dbName="Dopagen" respawnTime="24hour" respawnRandom="12hour" /> <!-- Dopagen - Kokracon -->
@@ -456,16 +456,16 @@
 		<npc id="25930" x="16086" y="-119455" z="-880" heading="7324" dbSave="true" dbName="Thesakar" respawnTime="24hour" respawnRandom="12hour" /> <!-- Thesakar - Raid Monster -->
 	</spawn>
 	<spawn>
-		<npc id="25931" x="16318" y="-119300" z="-872" heading="38391" dbSave="true" dbName="Theor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Theor - Raid Monster -->
+		<npc id="25931" x="16318" y="-119300" z="-872" heading="40015" dbSave="true" dbName="Theor" respawnTime="24hour" respawnRandom="6hour" chaseRange="1500" /> <!-- Theor - Raid Monster -->
 	</spawn>
 	<spawn>
 		<npc id="25933" x="206367" y="108468" z="-2120" heading="0" dbSave="true" dbName="Garden Patrol Captain" respawnTime="24hour" respawnRandom="12hour" chaseRange="4000" /> <!-- Garden Patrol Captain - Raid Boss -->
 	</spawn>
 	<spawn>
-		<npc id="25937" x="191762" y="56414" z="-7624" heading="0" dbSave="true" dbName="Spicula Negative" respawnTime="24hour" respawnRandom="12hour" chaseRange="4000" /> <!-- Spicula Negative - Raid Boss -->
+		<npc id="25937" x="-84084" y="59598" z="-2608" heading="-16384" dbSave="true" dbName="Spicula Negative" respawnTime="24hour" respawnRandom="12hour" chaseRange="4000" /> <!-- Spicula Negative - Raid Boss -->
 	</spawn>
 	<spawn>
-		<npc id="26137" x="191869" y="56112" z="-7626" heading="34264" dbSave="true" dbName="Mimir" respawnTime="24hour" respawnRandom="12hour" chaseRange="2000" /> <!-- Mimir - Great Sage -->
+		<npc id="26137" x="191762" y="56414" z="-7624" heading="31900" dbSave="true" dbName="Mimir" respawnTime="12hour" chaseRange="2000" /> <!-- Mimir - Great Sage -->
 	</spawn>
 	<spawn>
 		<npc id="26162" x="140047" y="183193" z="-3680" heading="0" dbSave="true" dbName="Demon Worshipper Dorgon" respawnTime="24hour" respawnRandom="12hour" /> <!-- Demon Worshipper Dorgon - Raid Boss -->
@@ -570,7 +570,7 @@
 		<npc id="26372" x="40071" y="22668" z="-3856" heading="0" dbSave="true" dbName="Corrupted Atrofa" respawnTime="24hour" respawnRandom="12hour" /> <!-- Corrupted Atrofa - Raid Boss -->
 	</spawn>
 	<spawn>
-		<npc id="26373" x="51144" y="8148" z="-4312" heading="0" dbSave="true" dbName="Corrupted Arbor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Corrupted Arbor - Raid Boss -->
+		<npc id="26373" x="51144" y="8184" z="-4312" heading="4000" dbSave="true" dbName="Corrupted Arbor" respawnTime="24hour" respawnRandom="12hour" /> <!-- Corrupted Arbor - Raid Boss -->
 	</spawn>
 	<spawn>
 		<npc id="26374" x="63931" y="16466" z="-3632" heading="0" dbSave="true" dbName="Corrupted Falena" respawnTime="24hour" respawnRandom="12hour" /> <!-- Corrupted Falena - Raid Boss -->

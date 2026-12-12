@@ -30,14 +30,8 @@ import org.l2jmobius.loginserver.network.serverpackets.GGAuth;
 
 /**
  * Handles the client GameGuard authentication packet.<br>
- * Validates the received session identifier and advances the connection state when successful.
- * <ul>
- * <li>Reads and discards the GameGuard payload integers.</li>
- * <li>Verifies that the received session id matches the client session id.</li>
- * <li>Sets {@link ConnectionState#AUTHED_GG} and replies with {@link GGAuth} on success.</li>
- * <li>Closes the connection with {@link LoginFailReason#REASON_ACCESS_FAILED} on mismatch.</li>
- * </ul>
- * Format: ddddd.
+ * Validates the received session identifier and advances the connection state when successful.<br>
+ * This class verifies that the received session id matches the client session id and manages the transition to {@code ConnectionState#AUTHED_GG}.
  * @author BazookaRpm
  */
 public class AuthGameGuard extends LoginClientPacket
@@ -49,11 +43,6 @@ public class AuthGameGuard extends LoginClientPacket
 	
 	private int _receivedSessionId;
 	
-	/**
-	 * Reads and validates the GameGuard authentication payload.<br>
-	 * Expects one session id followed by four reserved integers.
-	 * @return {@code true} if the payload was fully read, {@code false} otherwise.
-	 */
 	@Override
 	protected boolean readImpl()
 	{
@@ -77,9 +66,6 @@ public class AuthGameGuard extends LoginClientPacket
 		return true;
 	}
 	
-	/**
-	 * Validates the GameGuard session and updates the client connection state.
-	 */
 	@Override
 	public void run()
 	{

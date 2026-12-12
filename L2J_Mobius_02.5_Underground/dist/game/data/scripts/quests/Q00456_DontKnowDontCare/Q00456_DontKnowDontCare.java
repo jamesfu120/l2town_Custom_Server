@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00456_DontKnowDontCare;
 
@@ -23,25 +27,25 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.xml.ItemData;
-import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.AggroInfo;
 import org.l2jmobius.gameserver.entity.groups.CommandChannel;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
+import org.l2jmobius.gameserver.mechanics.script.QuestFinishType;
 import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.QuestType;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Don't Know, Don't Care (456)
- * @author lion, ivantotov, jurchiks
+ * @author lion, ivantotov, jurchiks, Mobius
  */
 public class Q00456_DontKnowDontCare extends Quest
 {
@@ -126,9 +130,11 @@ public class Q00456_DontKnowDontCare extends Quest
 		9553, // Water Crystal
 		9554, // Earth Crystal
 		9555, // Wind Crystal
-		9556, // Dark Crystal
 		9557, // Holy Crystal
 	};
+	
+	// Retail carries the dark crystal on its own band, at well under half the weight of the other five.
+	private static final int DARK_CRYSTAL = 9556;
 	private static final int BLESSED_SCROLL_ENCHANT_WEAPON_S = 6577;
 	private static final int BLESSED_SCROLL_ENCHANT_ARMOR_S = 6578;
 	private static final int SCROLL_ENCHANT_WEAPON_S = 959;
@@ -144,6 +150,104 @@ public class Q00456_DontKnowDontCare extends Quest
 		addTalkId(DRAKE_LORD_CORPSE, BEHEMOTH_LEADER_CORPSE, DRAGON_BEAST_CORPSE);
 		addKillId(MONSTER_NPCS.keySet());
 		registerQuestItems(DRAKE_LORD_ESSENCE, BEHEMOTH_LEADER_ESSENCE, DRAGON_BEAST_ESSENCE);
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, false);
+		String htmltext = null;
+		switch (event)
+		{
+			case "32864-04.htm":
+			case "32864-05.htm":
+			case "32864-06.htm":
+			{
+				if ((qs != null) && qs.isCreated())
+				{
+					htmltext = event;
+				}
+				break;
+			}
+			case "32864-07.htm":
+			{
+				if ((qs != null) && qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
+				break;
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "unspawnRaidCorpse":
+			{
+				allowedPlayerMap.remove(npc.getObjectId());
+				npc.deleteMe();
+				break;
+			}
+		}
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		String htmltext = getNoQuestMsg(player);
+		if (ArrayUtil.contains(SEPARATED_SOUL, npc.getId()))
+		{
+			switch (qs.getState())
+			{
+				case State.COMPLETED:
+				{
+					if (!qs.isNowAvailable())
+					{
+						htmltext = "32864-02.html";
+						break;
+					}
+					
+					qs.setState(State.CREATED);
+					// intentional fall-through
+				}
+				case State.CREATED:
+				{
+					htmltext = (player.getLevel() >= MIN_LEVEL) ? "32864-01.htm" : "32864-03.html";
+					break;
+				}
+				case State.STARTED:
+				{
+					switch (qs.getCond())
+					{
+						case 1:
+						{
+							htmltext = hasAtLeastOneQuestItem(player, getRegisteredItemIds()) ? "32864-09.html" : "32864-08.html";
+							break;
+						}
+						case 2:
+						{
+							if (hasQuestItems(player, getRegisteredItemIds()))
+							{
+								rewardPlayer(player, npc);
+								qs.exitQuest(QuestFinishType.DAILY, true);
+								htmltext = "32864-10.html";
+							}
+							break;
+						}
+					}
+					break;
+				}
+			}
+		}
+		
+		return htmltext;
 	}
 	
 	@Override
@@ -180,96 +284,6 @@ public class Q00456_DontKnowDontCare extends Quest
 	}
 	
 	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		if (ArrayUtil.contains(SEPARATED_SOUL, npc.getId()))
-		{
-			switch (qs.getState())
-			{
-				case State.COMPLETED:
-				{
-					if (!qs.isNowAvailable())
-					{
-						htmltext = "32864-02.html";
-						break;
-					}
-					
-					qs.setState(State.CREATED);
-					// intentional fall-through
-				}
-				case State.CREATED:
-				{
-					htmltext = ((player.getLevel() >= MIN_LEVEL) ? "32864-01.htm" : "32864-03.html");
-					break;
-				}
-				case State.STARTED:
-				{
-					switch (qs.getCond())
-					{
-						case 1:
-						{
-							htmltext = (hasAtLeastOneQuestItem(player, getRegisteredItemIds()) ? "32864-09.html" : "32864-08.html");
-							break;
-						}
-						case 2:
-						{
-							if (hasQuestItems(player, getRegisteredItemIds()))
-							{
-								rewardPlayer(player, npc);
-								qs.exitQuest(QuestType.DAILY, true);
-								htmltext = "32864-10.html";
-							}
-							break;
-						}
-					}
-					break;
-				}
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, false);
-		String htmltext = null;
-		switch (event)
-		{
-			case "32864-04.htm":
-			case "32864-05.htm":
-			case "32864-06.htm":
-			{
-				if ((qs != null) && qs.isCreated())
-				{
-					htmltext = event;
-				}
-				break;
-			}
-			case "32864-07.htm":
-			{
-				if ((qs != null) && qs.isCreated())
-				{
-					qs.startQuest();
-					htmltext = event;
-				}
-				break;
-			}
-			case "unspawnRaidCorpse":
-			{
-				allowedPlayerMap.remove(npc.getObjectId());
-				npc.deleteMe();
-				break;
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		if (!killer.isInParty() || !killer.getParty().isInCommandChannel())
@@ -284,9 +298,8 @@ public class Q00456_DontKnowDontCare extends Quest
 			return;
 		}
 		
-		final Map<Creature, AggroInfo> playerList = npc.asAttackable().getAggroList();
 		final Set<Integer> allowedPlayers = new HashSet<>();
-		for (AggroInfo aggro : playerList.values())
+		for (AggroInfo aggro : npc.asAttackable().getAggroList().values())
 		{
 			if ((aggro.getAttacker() == null) || !aggro.getAttacker().isPlayer())
 			{
@@ -308,40 +321,44 @@ public class Q00456_DontKnowDontCare extends Quest
 			// This depends on the boss respawn delay being at least 5 minutes.
 			final Npc spawned = addSpawn(MONSTER_NPCS.get(npc.getId()), npc, true, 0);
 			allowedPlayerMap.put(spawned.getObjectId(), allowedPlayers);
-			startQuestTimer("unspawnRaidCorpse", 300000, npc, null);
+			startScriptTimer("unspawnRaidCorpse", 300000, npc);
 		}
 	}
 	
 	private void rewardPlayer(Player player, Npc npc)
 	{
-		final int chance = getRandom(10000);
+		final int chance = getRandom(100000);
 		final int reward;
 		int count = 1;
-		if (chance < 170)
+		if (chance < 1700)
 		{
 			reward = getRandomEntry(ARMOR);
 		}
-		else if (chance < 200)
+		else if (chance < 2000)
 		{
 			reward = getRandomEntry(ACCESSORIES);
 		}
-		else if (chance < 270)
+		else if (chance < 2700)
 		{
 			reward = getRandomEntry(WEAPONS);
 		}
-		else if (chance < 325)
+		else if (chance < 3250)
 		{
 			reward = BLESSED_SCROLL_ENCHANT_WEAPON_S;
 		}
-		else if (chance < 425)
+		else if (chance < 4250)
 		{
 			reward = BLESSED_SCROLL_ENCHANT_ARMOR_S;
 		}
-		else if (chance < 925)
+		else if (chance < 29250)
 		{
 			reward = getRandomEntry(ATTRIBUTE_CRYSTALS);
 		}
-		else if (chance < 1100)
+		else if (chance < 31250)
+		{
+			reward = DARK_CRYSTAL;
+		}
+		else if (chance < 33000)
 		{
 			reward = SCROLL_ENCHANT_WEAPON_S;
 		}
@@ -353,6 +370,9 @@ public class Q00456_DontKnowDontCare extends Quest
 		
 		giveItems(player, reward, count);
 		final ItemTemplate item = ItemData.getInstance().getTemplate(reward);
-		npc.broadcastSay(ChatType.NPC_GENERAL, NpcStringId.S1_RECEIVED_A_S2_ITEM_AS_A_REWARD_FROM_THE_SEPARATED_SOUL, player.getName(), item.getName());
+		final NpcSay packet = new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.S1_RECEIVED_A_S2_ITEM_AS_A_REWARD_FROM_THE_SEPARATED_SOUL);
+		packet.addStringParameter(player.getName());
+		packet.addStringParameter(item.getName());
+		npc.broadcastPacket(packet);
 	}
 }

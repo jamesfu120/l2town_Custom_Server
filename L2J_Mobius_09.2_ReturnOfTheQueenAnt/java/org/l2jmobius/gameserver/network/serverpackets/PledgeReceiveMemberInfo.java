@@ -26,12 +26,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to provide information about a specific member of a pledge.<br>
+ * It contains the necessary data for the client to display or interact with that member.
  * @author Mobius
  */
 public class PledgeReceiveMemberInfo extends ServerPacket
 {
 	private final ClanMember _member;
 	
+	/**
+	 * This constructor initializes a new {@code PledgeReceiveMemberInfo} packet.<br>
+	 * It stores the information of a specific clan member.
+	 * @param member The {@code ClanMember} object to be included in the packet.
+	 */
 	public PledgeReceiveMemberInfo(ClanMember member)
 	{
 		_member = member;

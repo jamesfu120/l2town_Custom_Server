@@ -24,11 +24,21 @@ import org.l2jmobius.gameserver.handler.IActionUserHandler;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Pet hold position player action handler.
+ * Handles the player action for holding a pet's position.<br>
+ * This class manages the logic when a {@code Player} commands a {@code Pet} to stay in its current location.
  * @author Nik
  */
 public class PetHold implements IActionUserHandler
 {
+	/**
+	 * Handles the action for a player to command their pet.<br>
+	 * It checks if the {@code Player} has a valid {@code Pet}.<br>
+	 * It also verifies if the pet is controllable before updating its status.
+	 * @param player The {@code Player} who initiated the action.
+	 * @param data The {@code ActionDataHolder} containing action details.
+	 * @param ctrlPressed True if the {@code Ctrl} key is held down, false otherwise.
+	 * @param shiftPressed True if the {@code Shift} key is held down, false otherwise.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

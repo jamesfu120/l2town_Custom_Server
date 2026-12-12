@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="2500" levels="1" name="Beast Soulshot Compressed Pack">
+	<skill id="2500" toLevel="1" name="Beast Soulshot Compressed Pack">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -18,16 +18,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2501" levels="1" name="Beast Spiritshot Compressed Pack">
+	<skill id="2501" toLevel="1" name="Beast Spiritshot Compressed Pack">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -36,16 +36,16 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2502" levels="1" name="Blessed Beast Spiritshot Compressed Pack">
+	<skill id="2502" toLevel="1" name="Blessed Beast Spiritshot Compressed Pack">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Restoration">
@@ -54,18 +54,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2504" levels="1" name="Old Agathion">
+	<skill id="2504" toLevel="1" name="Old Agathion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10408</itemConsumeId> <!-- Old Agathion -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -83,7 +83,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2505" levels="1" name="Chant of Combat">
+	<skill id="2505" toLevel="1" name="Chant of Combat">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -91,14 +91,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10608</itemConsumeId> <!-- Amulet - Chant of Combat -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1517" />
-				</not>
-				<player class_id_restriction="52, 116" />
-				<player level="70" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1517</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>WARCRYER</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>70</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -107,7 +114,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2506" levels="1" name="Chant of Critical">
+	<skill id="2506" toLevel="1" name="Chant of Critical">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -115,14 +122,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10609</itemConsumeId> <!-- Amulet - Chant of Critical Attack -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1518" />
-				</not>
-				<player class_id_restriction="52, 116" />
-				<player level="72" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1518</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>WARCRYER</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>72</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -131,7 +145,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2507" levels="1" name="Chant of Blood Awakening">
+	<skill id="2507" toLevel="1" name="Chant of Blood Awakening">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -139,14 +153,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10610</itemConsumeId> <!-- Amulet - Chant of Blood Awakening -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="1519" />
-				</not>
-				<player class_id_restriction="52, 116" />
-				<player level="74" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>1519</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>WARCRYER</item>
+					<item>DOOMCRYER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>74</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -155,7 +176,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2508" levels="1" name="Squash Seed">
+	<skill id="2508" toLevel="1" name="Squash Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -172,7 +193,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2509" levels="1" name="Large Squash Seed">
+	<skill id="2509" toLevel="1" name="Large Squash Seed">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -189,17 +210,17 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2510" levels="1" name="Mysterious Cube">
+	<skill id="2510" toLevel="1" name="Mysterious Cube">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
 		<reuseDelay>-1</reuseDelay> <!-- TODO: Daily Reuse Reset ? -->
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" /> <!-- Epilogue Modification -->
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -238,7 +259,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2511" levels="1" name="Scroll of Transformation - Gatekeeper">
+	<skill id="2511" toLevel="1" name="Scroll of Transformation - Gatekeeper">
 		<!-- Transformed into a gatekeeper. -->
 		<icon>icon.skilltransform3</icon>
 		<operateType>A2</operateType>
@@ -250,7 +271,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<conditions>
-			<player canTransform="true" />
+			<condition name="CanTransform" />
 		</conditions>
 		<effects>
 			<effect name="Transformation">
@@ -258,7 +279,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2512" levels="1" name="Herb of Vampiric Rage">
+	<skill id="2512" toLevel="1" name="Herb of Vampiric Rage">
 		<!-- Allows you to temporarily drain an enemy's HP and add it to your own. Cannot be used with skill-based or long-range attacks. Effect 4. -->
 		<icon>icon.skill2512</icon>
 		<operateType>A2</operateType>
@@ -271,16 +292,20 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>40</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player flyMounted="false" />
+		<conditions>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<add stat="absorbDam">9</add> <!-- absorb 9% HP from damage inflicted on enemies -->
+			<effect name="StatModify">
+				<stat>absorbDam</stat>
+				<amount>9</amount> <!-- absorb 9% HP from damage inflicted on enemies -->
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2513" levels="1" name="Herb of Doubt">
+	<skill id="2513" toLevel="1" name="Herb of Doubt">
 		<!-- Head is enlarged. -->
 		<icon>icon.skill2513</icon>
 		<operateType>A2</operateType>
@@ -295,22 +320,25 @@
 		<magicLevel>1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
 		<trait>ETC</trait>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player flyMounted="false" />
-				<not>
-					<player transformationId="103" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="regHp">2</mul>
-				<mul stat="regMp">2</mul>
+			<effect name="StatModify">
+				<stat>regHp</stat>
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="StatModify">
+				<stat>regMp</stat>
+				<amount>100</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2514" levels="1" name="Herb of Critical Attack - Power">
+	<skill id="2514" toLevel="1" name="Herb of Critical Attack - Power">
 		<!-- Critical attack power is temporarily increased. Effect 3. -->
 		<icon>icon.skill2514</icon>
 		<operateType>A2</operateType>
@@ -323,76 +351,80 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>48</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player flyMounted="false" />
+		<conditions>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<mul stat="critDmg">1.35</mul>
+			<effect name="StatModify">
+				<stat>critDmg</stat>
+				<amount>35</amount>
+				<mode>PER</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2515" levels="1" name="Lucky Clover - D-Grade">
+	<skill id="2515" toLevel="1" name="Lucky Clover - D-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2516" levels="1" name="Lucky Clover - C-Grade">
+	<skill id="2516" toLevel="1" name="Lucky Clover - C-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2517" levels="1" name="Lucky Clover - B-Grade">
+	<skill id="2517" toLevel="1" name="Lucky Clover - B-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2518" levels="1" name="Lucky Clover - A-Grade">
+	<skill id="2518" toLevel="1" name="Lucky Clover - A-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2519" levels="1" name="Lucky Clover - S-Grade">
+	<skill id="2519" toLevel="1" name="Lucky Clover - S-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2520" levels="1" name="Lucky Clover - D-Grade">
+	<skill id="2520" toLevel="1" name="Lucky Clover - D-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2521" levels="1" name="Lucky Clover - C-Grade">
+	<skill id="2521" toLevel="1" name="Lucky Clover - C-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2522" levels="1" name="Lucky Clover - B-Grade">
+	<skill id="2522" toLevel="1" name="Lucky Clover - B-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2523" levels="1" name="Lucky Clover - A-Grade">
+	<skill id="2523" toLevel="1" name="Lucky Clover - A-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2524" levels="1" name="Lucky Clover - S-Grade">
+	<skill id="2524" toLevel="1" name="Lucky Clover - S-Grade">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2525" levels="1" name="Scroll to move to Kamael Village">
+	<skill id="2525" toLevel="1" name="Scroll to move to Kamael Village">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>10000</hitTime>
@@ -400,13 +432,16 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12753</itemConsumeId> <!-- Kamael Village Teleportation Scroll -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Teleport">
@@ -416,7 +451,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2526" levels="1" name="Evasion Counter">
+	<skill id="2526" toLevel="1" name="Evasion Counter">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -424,14 +459,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12768</itemConsumeId> <!-- Forgotten Scroll - Evasion Counter -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="818" />
-				</not>
-				<player class_id_restriction="36, 108" />
-				<player level="74" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>818</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>ABYSS_WALKER</item>
+					<item>GHOST_HUNTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>74</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -440,7 +482,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2527" levels="1" name="Evasion Chance">
+	<skill id="2527" toLevel="1" name="Evasion Chance">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -448,14 +490,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12769</itemConsumeId> <!-- Forgotten Scroll - Evasion Chance -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="819" />
-				</not>
-				<player class_id_restriction="23, 101" />
-				<player level="74" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>819</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>PLAINS_WALKER</item>
+					<item>WIND_RIDER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>74</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -464,7 +513,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2528" levels="1" name="Evasion Haste">
+	<skill id="2528" toLevel="1" name="Evasion Haste">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -472,14 +521,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12770</itemConsumeId> <!-- Forgotten Scroll - Evasion Haste -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="820" />
-				</not>
-				<player class_id_restriction="8, 93" />
-				<player level="74" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>820</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>TREASURE_HUNTER</item>
+					<item>ADVENTURER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>74</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -488,7 +544,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2529" levels="1" name="Shadow Step">
+	<skill id="2529" toLevel="1" name="Shadow Step">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>1500</hitTime>
@@ -496,14 +552,25 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12771</itemConsumeId> <!-- Forgotten Scroll - Shadow Step -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<not>
-					<player active_skill_id="821" />
-				</not>
-				<player class_id_restriction="8, 93, 23, 101, 36, 108" />
-				<player level="72" />
-			</and>
+		<conditions>
+			<condition name="OpNotAffectedBySkill">
+				<skillId>821</skillId>
+			</condition>
+			<condition name="OpCheckClassList">
+				<classIds>
+					<item>TREASURE_HUNTER</item>
+					<item>ADVENTURER</item>
+					<item>PLAINS_WALKER</item>
+					<item>WIND_RIDER</item>
+					<item>ABYSS_WALKER</item>
+					<item>GHOST_HUNTER</item>
+				</classIds>
+				<affectType>CASTER</affectType>
+				<isWithin>true</isWithin>
+			</condition>
+			<condition name="CheckLevel">
+				<minLevel>72</minLevel>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="SetSkill">
@@ -512,7 +579,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2530" levels="1" name="Recovery Item for Battlefield Use">
+	<skill id="2530" toLevel="1" name="Recovery Item for Battlefield Use">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -525,7 +592,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2531" levels="1" name="Adventurer's Scroll of Escape">
+	<skill id="2531" toLevel="1" name="Adventurer's Scroll of Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -533,13 +600,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10650</itemConsumeId> <!-- Adventurer's Scroll of Escape -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -547,18 +622,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2532" levels="1" name="Pathfinder Supplies">
+	<skill id="2532" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12824</itemConsumeId> <!-- Pathfinder Supplies (level 1) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -572,18 +647,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2533" levels="1" name="Pathfinder Supplies">
+	<skill id="2533" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10836</itemConsumeId> <!-- Pathfinder Supplies (level 2) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -599,18 +674,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2534" levels="1" name="Pathfinder Supplies">
+	<skill id="2534" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12825</itemConsumeId> <!-- Pathfinder Supplies (level 3) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -624,18 +699,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2535" levels="1" name="Pathfinder Supplies">
+	<skill id="2535" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10837</itemConsumeId> <!-- Pathfinder Supplies (level 4) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -652,18 +727,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2536" levels="1" name="Pathfinder Supplies">
+	<skill id="2536" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10838</itemConsumeId> <!-- Pathfinder Supplies (level 5) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -680,18 +755,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2537" levels="1" name="Pathfinder Supplies">
+	<skill id="2537" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10839</itemConsumeId> <!-- Pathfinder Supplies (level 6) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -709,18 +784,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2538" levels="1" name="Pathfinder Supplies">
+	<skill id="2538" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10840</itemConsumeId> <!-- Pathfinder Supplies (level 7) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -734,18 +809,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2539" levels="1" name="Pathfinder Supplies">
+	<skill id="2539" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10841</itemConsumeId> <!-- Pathfinder Supplies (level 8) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -762,18 +837,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2540" levels="1" name="Pathfinder Supplies">
+	<skill id="2540" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12826</itemConsumeId> <!-- Pathfinder Supplies (level 9) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -787,18 +862,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2541" levels="1" name="Pathfinder Supplies">
+	<skill id="2541" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12827</itemConsumeId> <!-- Pathfinder Supplies (level 10) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -816,18 +891,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2542" levels="1" name="Pathfinder Supplies">
+	<skill id="2542" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10842</itemConsumeId> <!-- Pathfinder Supplies (level 11) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -844,18 +919,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2543" levels="1" name="Pathfinder Supplies">
+	<skill id="2543" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10843</itemConsumeId> <!-- Pathfinder Supplies (level 12) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -872,18 +947,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2544" levels="1" name="Pathfinder Supplies">
+	<skill id="2544" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10844</itemConsumeId> <!-- Pathfinder Supplies (level 13) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -901,18 +976,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2545" levels="1" name="Pathfinder Supplies">
+	<skill id="2545" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10845</itemConsumeId> <!-- Pathfinder Supplies (level 14) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -926,18 +1001,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2546" levels="1" name="Pathfinder Supplies">
+	<skill id="2546" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10846</itemConsumeId> <!-- Pathfinder Supplies (level 15) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -954,18 +1029,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2547" levels="1" name="Pathfinder Supplies">
+	<skill id="2547" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12828</itemConsumeId> <!-- Pathfinder Supplies (level 16) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -979,18 +1054,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2548" levels="1" name="Pathfinder Supplies">
+	<skill id="2548" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12829</itemConsumeId> <!-- Pathfinder Supplies (level 17) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1008,18 +1083,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2549" levels="1" name="Pathfinder Supplies">
+	<skill id="2549" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10847</itemConsumeId> <!-- Pathfinder Supplies (level 18) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1035,18 +1110,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2550" levels="1" name="Pathfinder Supplies">
+	<skill id="2550" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10848</itemConsumeId> <!-- Pathfinder Supplies (level 19) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1063,18 +1138,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2551" levels="1" name="Pathfinder Supplies">
+	<skill id="2551" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10849</itemConsumeId> <!-- Pathfinder Supplies (level 20) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1092,18 +1167,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2552" levels="1" name="Pathfinder Supplies">
+	<skill id="2552" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10850</itemConsumeId> <!-- Pathfinder Supplies (level 21) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1117,18 +1192,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2553" levels="1" name="Pathfinder Supplies">
+	<skill id="2553" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10851</itemConsumeId> <!-- Pathfinder Supplies (level 22) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1144,18 +1219,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2554" levels="1" name="Pathfinder Supplies">
+	<skill id="2554" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12830</itemConsumeId> <!-- Pathfinder Supplies (level 23) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1171,18 +1246,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2555" levels="1" name="Pathfinder Supplies">
+	<skill id="2555" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12831</itemConsumeId> <!-- Pathfinder Supplies (level 24) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1200,18 +1275,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2556" levels="1" name="Pathfinder Supplies">
+	<skill id="2556" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10852</itemConsumeId> <!-- Pathfinder Supplies (level 25) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1228,18 +1303,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2557" levels="1" name="Pathfinder Supplies">
+	<skill id="2557" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10853</itemConsumeId> <!-- Pathfinder Supplies (level 26) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1256,18 +1331,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2558" levels="1" name="Pathfinder Supplies">
+	<skill id="2558" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10854</itemConsumeId> <!-- Pathfinder Supplies (level 27) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1284,18 +1359,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2559" levels="1" name="Pathfinder Supplies">
+	<skill id="2559" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10855</itemConsumeId> <!-- Pathfinder Supplies (level 28) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1309,18 +1384,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2560" levels="1" name="Pathfinder Supplies">
+	<skill id="2560" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10856</itemConsumeId> <!-- Pathfinder Supplies (level 29) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1336,18 +1411,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2561" levels="1" name="Pathfinder Supplies">
+	<skill id="2561" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12832</itemConsumeId> <!-- Pathfinder Supplies (level 30) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1361,18 +1436,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2562" levels="1" name="Pathfinder Supplies">
+	<skill id="2562" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12833</itemConsumeId> <!-- Pathfinder Supplies (level 31) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1389,18 +1464,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2563" levels="1" name="Pathfinder Supplies">
+	<skill id="2563" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10857</itemConsumeId> <!-- Pathfinder Supplies (level 32) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1416,18 +1491,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2564" levels="1" name="Pathfinder Supplies">
+	<skill id="2564" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10858</itemConsumeId> <!-- Pathfinder Supplies (level 33) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1444,18 +1519,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2565" levels="1" name="Pathfinder Supplies">
+	<skill id="2565" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10859</itemConsumeId> <!-- Pathfinder Supplies (level 34) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1472,18 +1547,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2566" levels="1" name="Pathfinder Supplies">
+	<skill id="2566" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10860</itemConsumeId> <!-- Pathfinder Supplies (level 35) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1497,18 +1572,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2567" levels="1" name="Pathfinder Supplies">
+	<skill id="2567" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10861</itemConsumeId> <!-- Pathfinder Supplies (level 36) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1524,18 +1599,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2568" levels="1" name="Pathfinder Supplies">
+	<skill id="2568" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>12834</itemConsumeId> <!-- Pathfinder Supplies (level 37) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1552,18 +1627,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2569" levels="1" name="Pathfinder Supplies">
+	<skill id="2569" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10862</itemConsumeId> <!-- Pathfinder Supplies (level 38) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1579,18 +1654,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2570" levels="1" name="Pathfinder Supplies">
+	<skill id="2570" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10863</itemConsumeId> <!-- Pathfinder Supplies (level 39) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1607,18 +1682,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2571" levels="1" name="Pathfinder Supplies">
+	<skill id="2571" toLevel="1" name="Pathfinder Supplies">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>10864</itemConsumeId> <!-- Pathfinder Supplies (level 40) -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1635,18 +1710,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2572" levels="1" name="Pathfinder's Reward">
+	<skill id="2572" toLevel="1" name="Pathfinder's Reward">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13003</itemConsumeId> <!-- Pathfinder's Reward - D-Grade -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1658,18 +1733,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2573" levels="1" name="Pathfinder's Reward">
+	<skill id="2573" toLevel="1" name="Pathfinder's Reward">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13004</itemConsumeId> <!-- Pathfinder's Reward - C-Grade -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1681,18 +1756,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2574" levels="1" name="Pathfinder's Reward">
+	<skill id="2574" toLevel="1" name="Pathfinder's Reward">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13005</itemConsumeId> <!-- Pathfinder's Reward - B-Grade -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1704,18 +1779,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2575" levels="1" name="Pathfinder's Reward">
+	<skill id="2575" toLevel="1" name="Pathfinder's Reward">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13006</itemConsumeId> <!-- Pathfinder's Reward - A-Grade -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1778,18 +1853,18 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2576" levels="1" name="Pathfinder's Reward">
+	<skill id="2576" toLevel="1" name="Pathfinder's Reward">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13007</itemConsumeId> <!-- Pathfinder's Reward - S-Grade -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="129">
-			<and>
-				<player invSize="10" />
-				<player weight="80" />
-			</and>
+		<conditions>
+			<condition name="OpEncumbered">
+				<weightPercent>20</weightPercent>
+				<slotsPercent>10</slotsPercent>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="RestorationRandom">
@@ -1837,7 +1912,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2577" levels="1" name="Instant Defense">
+	<skill id="2577" toLevel="1" name="Instant Defense">
 		<!-- Becomes invincible momentarily. -->
 		<icon>icon.skill1418</icon>
 		<operateType>A2</operateType>
@@ -1851,7 +1926,7 @@
 			<effect name="Invincible" />
 		</effects>
 	</skill>
-	<skill id="2578" levels="1" name="Cure Poison Paralyze">
+	<skill id="2578" toLevel="1" name="Cure Poison Paralyze">
 		<!-- Cures Poison Paralyze. -->
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
@@ -1863,7 +1938,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2579" levels="1" name="Cure Death Clock">
+	<skill id="2579" toLevel="1" name="Cure Death Clock">
 		<!-- Cures the Incense of Death. -->
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<operateType>A1</operateType>
@@ -1875,7 +1950,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2580" levels="1" name="Vitality Replenishing Herb">
+	<skill id="2580" toLevel="1" name="Vitality Replenishing Herb">
 		<!-- Restores Vitality points as you gain Exp. by hunting. -->
 		<icon>icon.skilltransform4</icon>
 		<operateType>A2</operateType>
@@ -1889,50 +1964,53 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>2000</reuseDelay>
-		<conditions msgId="113" addName="1">
-			<player flyMounted="false" />
+		<conditions>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 		<effects>
-			<effect name="Buff">
-				<sub stat="vitalityConsumeRate">10</sub>
+			<effect name="StatModify">
+				<stat>vitalityConsumeRate</stat>
+				<amount>-10</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2581" levels="1" name="not_used">
+	<skill id="2581" toLevel="1" name="not_used">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>1</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="2582" levels="1" name="not_used">
+	<skill id="2582" toLevel="1" name="not_used">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>1</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="2583" levels="1" name="not_used">
+	<skill id="2583" toLevel="1" name="not_used">
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
 		<effectPoint>1</effectPoint>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>-1</magicLevel>
 	</skill>
-	<skill id="2584" levels="1" name="Item - Special Sound Crystal">
+	<skill id="2584" toLevel="1" name="Item - Special Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2585" levels="1" name="Item - Special Sound Crystal">
+	<skill id="2585" toLevel="1" name="Item - Special Sound Crystal">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2586" levels="2" name="Energy Replenishing Potion">
-		<table name="#value">10000 20000</table>
+	<skill id="2586" toLevel="2" name="Energy Replenishing Potion">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<isMagic>2</isMagic> <!-- Static Skill -->
@@ -1940,11 +2018,14 @@
 		<reuseDelay>3600000</reuseDelay>
 		<effects>
 			<effect name="VitalityPointUp">
-				<value>#value</value>
+				<value fromLevel="1" toLevel="2">
+					<value level="1">10000</value>
+					<value level="2">20000</value>
+				</value>
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2587" levels="1" name="Increase number of teleport slots.">
+	<skill id="2587" toLevel="1" name="Increase number of teleport slots.">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1952,14 +2033,19 @@
 		<itemConsumeId>13015</itemConsumeId> <!-- My Teleport Spellbook -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2588" levels="1" name="My Teleport">
+	<skill id="2588" toLevel="1" name="My Teleport">
 		<operateType>A1</operateType>
-		<targetType>NONE</targetType>
+		<targetType>SELF</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0.5</hitCancelTime>
 		<hitTime>20000</hitTime>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<magicLevel>1</magicLevel>
+		<effects>
+			<effect name="BookmarkTeleport" />
+		</effects>
 	</skill>
-	<skill id="2589" levels="1" name="Extra Entrance Pass - Kamaloka (Hall of the Abyss)">
+	<skill id="2589" toLevel="1" name="Extra Entrance Pass - Kamaloka (Hall of the Abyss)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1967,7 +2053,7 @@
 		<itemConsumeId>13010</itemConsumeId> <!-- Extra Entrance Pass - Kamaloka (Hall of the Abyss) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2590" levels="1" name="Extra Entrance Pass - Near Kamaloka">
+	<skill id="2590" toLevel="1" name="Extra Entrance Pass - Near Kamaloka">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1975,7 +2061,7 @@
 		<itemConsumeId>13011</itemConsumeId> <!-- Extra Entrance Pass - Near Kamaloka -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2591" levels="1" name="Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss)">
+	<skill id="2591" toLevel="1" name="Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss)">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>NONE</targetType>
@@ -1983,7 +2069,7 @@
 		<itemConsumeId>13012</itemConsumeId> <!-- Extra Entrance Pass - Kamaloka (Labyrinth of the Abyss) -->
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2592" levels="1" name="Quick Healing Potion">
+	<skill id="2592" toLevel="1" name="Quick Healing Potion">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1994,7 +2080,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2593" levels="1" name="Bow/Crossbow Attack Resistance Potion">
+	<skill id="2593" toLevel="1" name="Bow/Crossbow Attack Resistance Potion">
 		<!-- Temporarily increases your tolerance to bow/crossbow attacks. Effect 4. -->
 		<icon>icon.etc_potion_red_i00</icon>
 		<operateType>A2</operateType>
@@ -2004,8 +2090,10 @@
 		<abnormalType>PD_UP_BOW</abnormalType>
 		<effectPoint>40</effectPoint>
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<player flyMounted="false" />
+		<conditions>
+			<condition name="OpFlyMounted">
+				<flyMounted>false</flyMounted>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="DefenceTrait">
@@ -2014,7 +2102,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2594" levels="1" name="Pailaka Scroll of Escape">
+	<skill id="2594" toLevel="1" name="Pailaka Scroll of Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>20000</hitTime>
@@ -2022,13 +2110,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13129</itemConsumeId> <!-- Pailaka Scroll of Escape -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -2036,7 +2132,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2595" levels="1" name="Gran Kain's Blessed Scroll of Escape">
+	<skill id="2595" toLevel="1" name="Gran Kain's Blessed Scroll of Escape">
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<hitTime>200</hitTime>
@@ -2044,13 +2140,21 @@
 		<itemConsumeCount>1</itemConsumeCount>
 		<itemConsumeId>13258</itemConsumeId> <!-- Gran Kain's Blessed Scroll of Escape -->
 		<magicLevel>1</magicLevel>
-		<conditions msgId="113" addName="1">
-			<and>
-				<player canEscape="true" />
-				<not>
-					<player insideZoneId="10501, 10502, 10503, 10504, 10505, 10506, 10507, 10508" />
-				</not>
-			</and>
+		<conditions>
+			<condition name="OpCanEscape" />
+			<condition name="OpInZoneList">
+				<zoneIds>
+					<item>10501</item>
+					<item>10502</item>
+					<item>10503</item>
+					<item>10504</item>
+					<item>10505</item>
+					<item>10506</item>
+					<item>10507</item>
+					<item>10508</item>
+				</zoneIds>
+				<isWithin>false</isWithin>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="Escape">
@@ -2058,7 +2162,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2596" levels="1" name="Gran Kain's Blessed Scroll of Resurrection">
+	<skill id="2596" toLevel="1" name="Gran Kain's Blessed Scroll of Resurrection">
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
 		<castRange>400</castRange>
@@ -2070,7 +2174,7 @@
 		<itemConsumeId>13259</itemConsumeId> <!-- Gran Kain's Blessed Scroll of Resurrection -->
 		<magicLevel>1</magicLevel>
 		<conditions>
-			<player canResurrect="true" />
+			<condition name="OpResurrection" />
 		</conditions>
 		<effects>
 			<effect name="Resurrection">
@@ -2078,19 +2182,19 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="2597" levels="1" name="Gran Kain's Echo Crystal - Theme of Journey">
+	<skill id="2597" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Journey">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2598" levels="1" name="Gran Kain's Echo Crystal - Theme of Battle">
+	<skill id="2598" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Battle">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="2599" levels="1" name="Gran Kain's Echo Crystal - Theme of Love">
+	<skill id="2599" toLevel="1" name="Gran Kain's Echo Crystal - Theme of Love">
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>

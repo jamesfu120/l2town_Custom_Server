@@ -27,15 +27,29 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the application of a critical rate effect to an actor.<br>
+ * It modifies the {@code Stat} values associated with critical hit chances.
  * @author Sdw, Mobius
  */
 public class CriticalRate extends AbstractConditionalHpEffect
 {
+	/**
+	 * Creates a new {@code CriticalRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public CriticalRate(StatSet params)
 	{
 		super(params, Stat.CRITICAL_RATE);
 	}
 	
+	/**
+	 * Applies the critical rate effect to a specific creature.<br>
+	 * This method checks all required conditions before modifying stats.<br>
+	 * It updates either an additive or multiplicative stat based on the current mode.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used to trigger the effect.
+	 */
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{

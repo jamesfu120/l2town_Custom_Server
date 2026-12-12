@@ -1,0 +1,54 @@
+<html><title>Calendar Progress</title><body>
+<center>
+<table width=270 border=0 background="L2UI_CT1.Windows.Windows_DF_TooltipBG">
+	<tr>
+		<td><button value="Main" action="bypass admin_admin" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+		<td><button value="Char" action="bypass admin_admin6" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+		<td><button value="Game" action="bypass admin_admin2" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+		<td><button value="GM" action="bypass admin_admin7" width=65 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	</tr>
+</table>
+<table border=0 cellpadding=0 cellspacing=0 width=270 background="L2UI_CH3.refinewnd_back_Pattern">
+<tr><td align=center>
+<br>
+<table width=255 border=0 bgcolor=282828 cellpadding=3 cellspacing=2>
+	<tr>
+		<td align=center><font color="LEVEL">Calendar Progress (%TOTAL%)</font></td>
+	</tr>
+</table>
+<table width=255 border=0 bgcolor=282828 cellpadding=3 cellspacing=2>
+	<tr>
+		<td width=150><edit var="search" width=140></td>
+		<td width=85 align=center><button value="Search" action="bypass -h admin_calendar_list 1 %SORT% $search" width=80 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	</tr>
+</table>
+<br>
+<table width=255 border=0 bgcolor=282828 cellpadding=2 cellspacing=2>
+	<tr>
+		<td width=66>%NAME_HEADER%</td>
+		<td width=72>%SEEN_HEADER%</td>
+		<td width=50>%STATUS_HEADER%</td>
+		<td width=40>%DAYS_HEADER%</td>
+	</tr>
+	%ROWS%
+</table>
+<br>
+<table width=255 border=0 bgcolor=282828 cellpadding=3 cellspacing=2>
+	<tr>
+		<td width=28 align=center><button value="<<" action="bypass -h admin_calendar_list %PREV_PAGE% %SORT% %FILTER%" width=26 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+		<td align=center><font color="LEVEL">Page %PAGE% / %PAGE_COUNT%</font></td>
+		<td width=28 align=center><button value=">>" action="bypass -h admin_calendar_list %NEXT_PAGE% %SORT% %FILTER%" width=26 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	</tr>
+</table>
+<br>
+<table width=255 border=0 cellpadding=2 cellspacing=2>
+	<tr>
+		<td align=center><button value="Clear Filter" action="bypass -h admin_calendar_list 1 %SORT%" width=118 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+		<td align=center><button value="Back" action="bypass -h admin_calendar" width=118 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+	</tr>
+</table>
+<br>
+</td></tr>
+</table>
+</center>
+</body></html>

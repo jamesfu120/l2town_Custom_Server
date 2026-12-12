@@ -21,22 +21,39 @@ import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 import org.l2jmobius.gameserver.mechanics.siege.FortSiege;
 
 /**
+ * This class handles the event triggered when a {@code FortSiege} begins.<br>
+ * It allows for the execution of specific logic at the start of a fort siege.
  * @author UnAfraid
  */
 public class OnFortSiegeStart implements IBaseEvent
 {
 	private final FortSiege _siege;
 	
+	/**
+	 * This constructor initializes a new {@code OnFortSiegeStart} event.<br>
+	 * It stores the specific {@code FortSiege} instance associated with the start of the siege.
+	 * @param siege The {@code FortSiege} object to be used by this event.
+	 */
 	public OnFortSiegeStart(FortSiege siege)
 	{
 		_siege = siege;
 	}
 	
+	/**
+	 * Retrieves the {@code FortSiege} associated with this event.<br>
+	 * This method returns the siege object that triggered the start event.
+	 * @return the {@code FortSiege} instance.
+	 */
 	public FortSiege getSiege()
 	{
 		return _siege;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

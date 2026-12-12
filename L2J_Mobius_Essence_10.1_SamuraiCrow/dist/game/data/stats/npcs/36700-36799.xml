@@ -967,7 +967,7 @@
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
 			<vitals hp="50000" hpRegen="8.5" mp="1507.8" mpRegen="3" />
 			<attack physical="794.70901" magical="542.68324" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="2692.68292682927" magical="1794.92939666239" />
+			<defence physical="2692.68292682927" magical="1794.92939666239" evasion="14" />
 			<speed>
 				<walk ground="50" />
 				<run ground="1" />

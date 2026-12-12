@@ -23,7 +23,8 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Handermonkey AI.
+ * Defines the artificial intelligence behavior for the {@code Handermonkey} NPC.<br>
+ * This class handles how the entity interacts with players and its environment on Talking Island.
  * @author Gladicek
  */
 public class Handermonkey extends Script
@@ -31,13 +32,25 @@ public class Handermonkey extends Script
 	// NPC
 	private static final int HANDERMONKEY = 33203;
 	
+	/**
+	 * Private constructor for the {@code Handermonkey} class.<br>
+	 * This constructor registers the spawn ID for the NPC.<br>
+	 * It prevents other classes from creating new instances of this script.
+	 */
 	private Handermonkey()
 	{
 		addSpawnId(HANDERMONKEY);
 	}
 	
+	/**
+	 * Handles specific events for the {@code Handermonkey} script.<br>
+	 * It processes movement logic and social actions based on triggered events.
+	 * @param event The name of the event being triggered.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		if (event.equals("NPC_MOVE") && (npc != null))
 		{
@@ -45,7 +58,8 @@ public class Handermonkey extends Script
 			{
 				final int x = npc.getSpawn().getX() + (getRandom(-100, 100));
 				final int y = npc.getSpawn().getY() + (getRandom(-100, 100));
-				final Location loc = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), npc.getZ(), x, y, npc.getZ(), npc.getInstanceWorld());
+				final int z = npc.getZ();
+				final Location loc = GeoEngine.getInstance().getValidLocation(npc.getX(), npc.getY(), z, x, y, z, npc.getInstanceWorld());
 				addMoveToDesire(npc, loc, 0);
 			}
 			else
@@ -53,18 +67,25 @@ public class Handermonkey extends Script
 				npc.broadcastSocialAction(9);
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is spawned.<br>
+	 * It initializes the NPC state and starts a quest timer.
+	 * @param npc The {@code Npc} instance that was just created.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setRunning();
-		cancelQuestTimer("NPC_MOVE", npc, null);
-		startQuestTimer("NPC_MOVE", 5000, npc, null, true);
+		startScriptTimer("NPC_MOVE", 5000, npc, true);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Handermonkey} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new Handermonkey();

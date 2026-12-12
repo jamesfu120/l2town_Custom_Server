@@ -25,12 +25,15 @@ import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.actor.holders.player.Recommendations;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
-import org.l2jmobius.gameserver.mechanics.options.VariationInstance;
+import org.l2jmobius.gameserver.mechanics.options.AugmentationInstance;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to Game Masters to display detailed information about a character.<br>
+ * It contains data such as attributes, appearance, and experience for the target {@code Player}.
  * @author Mobius
  */
 public class GMViewCharacterInfo extends ServerPacket
@@ -108,6 +111,12 @@ public class GMViewCharacterInfo extends ServerPacket
 	private final int _flyWalkSpd;
 	private final double _moveMultiplier;
 	
+	/**
+	 * Creates a new {@code GMViewCharacterInfo} packet for a specific player.<br>
+	 * This constructor calculates the movement speeds based on the player's current stats.<br>
+	 * It adjusts the values using the player's movement speed multiplier.
+	 * @param player The {@code Player} object used to gather character data.
+	 */
 	public GMViewCharacterInfo(Player player)
 	{
 		_player = player;
@@ -116,8 +125,9 @@ public class GMViewCharacterInfo extends ServerPacket
 		_walkSpd = (int) Math.round(player.getWalkSpeed() / _moveMultiplier);
 		_swimRunSpd = (int) Math.round(player.getSwimRunSpeed() / _moveMultiplier);
 		_swimWalkSpd = (int) Math.round(player.getSwimWalkSpeed() / _moveMultiplier);
-		_flyRunSpd = player.isFlying() ? _runSpd : 0;
-		_flyWalkSpd = player.isFlying() ? _walkSpd : 0;
+		final boolean isFlying = player.isFlying();
+		_flyRunSpd = isFlying ? _runSpd : 0;
+		_flyWalkSpd = isFlying ? _walkSpd : 0;
 	}
 	
 	@Override
@@ -133,10 +143,12 @@ public class GMViewCharacterInfo extends ServerPacket
 		buffer.writeInt(_player.getRace().ordinal());
 		final PlayerAppearance appearance = _player.getAppearance();
 		buffer.writeInt(appearance.isFemale());
-		buffer.writeInt(_player.getPlayerClass().getId());
+		final int playerClassId = _player.getPlayerClass().getId();
+		buffer.writeInt(playerClassId);
 		buffer.writeInt(_player.getLevel());
 		buffer.writeLong(_player.getExp());
-		buffer.writeDouble((float) (_player.getExp() - ExperienceData.getInstance().getExpForLevel(_player.getLevel())) / (ExperienceData.getInstance().getExpForLevel(_player.getLevel() + 1) - ExperienceData.getInstance().getExpForLevel(_player.getLevel()))); // High Five exp %
+		final int level = _player.getLevel();
+		buffer.writeDouble((float) (_player.getExp() - ExperienceData.getInstance().getExpForLevel(level)) / (ExperienceData.getInstance().getExpForLevel(level + 1) - ExperienceData.getInstance().getExpForLevel(level))); // High Five exp %
 		buffer.writeInt(_player.getSTR());
 		buffer.writeInt(_player.getDEX());
 		buffer.writeInt(_player.getCON());
@@ -152,7 +164,8 @@ public class GMViewCharacterInfo extends ServerPacket
 		buffer.writeLong(_player.getSp());
 		buffer.writeInt(_player.getCurrentLoad());
 		buffer.writeInt(_player.getMaxLoad());
-		buffer.writeInt(_player.getPkKills());
+		final int pkKills = _player.getPkKills();
+		buffer.writeInt(pkKills);
 		
 		for (int slot : PAPERDOLL_ITEM_SLOTS)
 		{
@@ -166,7 +179,7 @@ public class GMViewCharacterInfo extends ServerPacket
 		
 		for (int slot = 0; slot < 11; slot++)
 		{
-			final VariationInstance augment = _player.getInventory().getPaperdollAugmentation(slot);
+			final AugmentationInstance augment = _player.getInventory().getPaperdollAugmentation(slot);
 			if (augment != null)
 			{
 				buffer.writeInt(augment.getOption1Id());
@@ -230,11 +243,12 @@ public class GMViewCharacterInfo extends ServerPacket
 		buffer.writeByte(_player.getMountType().ordinal()); // mount type
 		buffer.writeByte(_player.getPrivateStoreType().getId());
 		buffer.writeByte(_player.hasDwarvenCraft());
-		buffer.writeInt(_player.getPkKills());
+		buffer.writeInt(pkKills);
 		buffer.writeInt(_player.getPvpKills());
-		buffer.writeShort(_player.getRecomLeft());
-		buffer.writeShort(_player.getRecomHave()); // Blue value for name (0 = white, 255 = pure blue)
-		buffer.writeInt(_player.getPlayerClass().getId());
+		final Recommendations recommendations = _player.getRecommendations();
+		buffer.writeShort(recommendations.getLeft());
+		buffer.writeShort(recommendations.getHave()); // Blue value for name (0 = white, 255 = pure blue)
+		buffer.writeInt(playerClassId);
 		buffer.writeInt(0); // special effects? circles around player...
 		buffer.writeInt(_player.getMaxCp());
 		buffer.writeInt((int) _player.getCurrentCp());

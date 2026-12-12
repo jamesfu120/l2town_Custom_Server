@@ -1,13 +1,234 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
-	<spawn name="20_15">
-		<npc id="20778" x="9356" y="-90304" z="-2792" heading="0" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20778" x="10292" y="-90760" z="-2864" heading="0" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20778" x="10500" y="-90988" z="-2856" heading="0" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20778" x="10604" y="-90532" z="-2872" heading="0" respawnDelay="180" /> <!-- Ragna Orc Overlord -->
-		<npc id="20779" x="9356" y="-89848" z="-2736" heading="0" respawnDelay="180" /> <!-- Ragna Orc Seer -->
-		<npc id="20779" x="9564" y="-90532" z="-2856" heading="0" respawnDelay="180" /> <!-- Ragna Orc Seer -->
-		<npc id="20779" x="10084" y="-91672" z="-2856" heading="0" respawnDelay="180" /> <!-- Ragna Orc Seer -->
-		<npc id="20779" x="10812" y="-91216" z="-2824" heading="0" respawnDelay="180" /> <!-- Ragna Orc Seer -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="rion_t20_15_001">
+		<territories>
+			<territory name="rion_t20_15_001" minZ="-3208" maxZ="-2808">
+				<node x="1716" y="-95584" />
+				<node x="3340" y="-95232" />
+				<node x="3896" y="-93496" />
+				<node x="3680" y="-92144" />
+				<node x="2248" y="-91716" />
+				<node x="164" y="-92840" />
+				<node x="188" y="-94416" />
+			</territory>
+		</territories>
+		<npc id="20428" count="7" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="4" respawnTime="15sec" /> <!-- Kasha Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_002">
+		<territories>
+			<territory name="rion_t20_15_002" minZ="-2136" maxZ="-1736">
+				<node x="176" y="-98184" />
+				<node x="3456" y="-98240" />
+				<node x="3292" y="-97196" />
+				<node x="176" y="-96260" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="1" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_003">
+		<territories>
+			<territory name="rion_t20_15_003" minZ="-2064" maxZ="-1664">
+				<node x="3480" y="-98192" />
+				<node x="6012" y="-98212" />
+				<node x="5852" y="-95556" />
+				<node x="4512" y="-95688" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="1" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="1" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_004">
+		<territories>
+			<territory name="rion_t20_15_004" minZ="-2256" maxZ="-1656">
+				<node x="132" y="-91464" />
+				<node x="1584" y="-90888" />
+				<node x="3856" y="-89028" />
+				<node x="2224" y="-87424" />
+				<node x="112" y="-87468" />
+			</territory>
+		</territories>
+		<npc id="20364" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_005">
+		<territories>
+			<territory name="rion_t20_15_005" minZ="-2432" maxZ="-1732">
+				<node x="104" y="-87432" />
+				<node x="2132" y="-87404" />
+				<node x="1536" y="-84616" />
+				<node x="1212" y="-84224" />
+				<node x="128" y="-84380" />
+			</territory>
+		</territories>
+		<npc id="20364" count="3" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="3" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_006">
+		<territories>
+			<territory name="rion_t20_15_006" minZ="-2808" maxZ="-2408">
+				<node x="144" y="-83108" />
+				<node x="1752" y="-84096" />
+				<node x="1536" y="-82792" />
+				<node x="152" y="-81664" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_007">
+		<territories>
+			<territory name="rion_t20_15_007" minZ="-2792" maxZ="-2492">
+				<node x="140" y="-81596" />
+				<node x="1840" y="-82356" />
+				<node x="1448" y="-81084" />
+				<node x="588" y="-79828" />
+				<node x="124" y="-79688" />
+			</territory>
+		</territories>
+		<npc id="20364" count="2" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="2" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_008">
+		<territories>
+			<territory name="rion_t20_15_008" minZ="-2572" maxZ="-1672">
+				<node x="1876" y="-80128" />
+				<node x="2832" y="-80016" />
+				<node x="3868" y="-79408" />
+				<node x="3920" y="-77012" />
+				<node x="2508" y="-75780" />
+				<node x="140" y="-76092" />
+				<node x="212" y="-79092" />
+			</territory>
+		</territories>
+		<npc id="20364" count="9" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="9" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_009">
+		<territories>
+			<territory name="rion_t20_15_009" minZ="-2104" maxZ="-1704">
+				<node x="180" y="-75956" />
+				<node x="2492" y="-75668" />
+				<node x="2964" y="-74392" />
+				<node x="2280" y="-73340" />
+				<node x="1368" y="-73352" />
+				<node x="156" y="-74496" />
+			</territory>
+		</territories>
+		<npc id="20364" count="5" respawnTime="15sec" /> <!-- Maraku Werewolf Chieftain -->
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_010">
+		<territories>
+			<territory name="rion_t20_15_010" minZ="-2736" maxZ="-1936">
+				<node x="2896" y="-84964" />
+				<node x="4296" y="-84972" />
+				<node x="4608" y="-84028" />
+				<node x="3560" y="-81260" />
+				<node x="2572" y="-81188" />
+			</territory>
+		</territories>
+		<npc id="20428" count="3" respawnTime="15sec" /> <!-- Evil Eye Patroller -->
+		<npc id="20474" count="3" respawnTime="15sec" /> <!-- Kasha Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_011">
+		<territories>
+			<territory name="rion_t20_15_011" minZ="-1796" maxZ="-996">
+				<node x="5352" y="-89560" />
+				<node x="7108" y="-90876" />
+				<node x="9076" y="-88068" />
+				<node x="6560" y="-86600" />
+				<node x="4844" y="-88584" />
+			</territory>
+		</territories>
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="4" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="4" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_012">
+		<territories>
+			<territory name="rion_t20_15_012" minZ="-2952" maxZ="-2552">
+				<node x="15752" y="-98104" />
+				<node x="16304" y="-96572" />
+				<node x="14656" y="-94140" />
+				<node x="11096" y="-94424" />
+				<node x="12476" y="-98124" />
+			</territory>
+		</territories>
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="5" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="4" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="rion_t20_15_013">
+		<territories>
+			<territory name="rion_t20_15_013" minZ="-2884" maxZ="-2284">
+				<node x="11264" y="-94340" />
+				<node x="14592" y="-94004" />
+				<node x="14872" y="-92360" />
+				<node x="12216" y="-91088" />
+				<node x="11064" y="-91476" />
+				<node x="10752" y="-93136" />
+			</territory>
+		</territories>
+		<npc id="20479" count="4" respawnTime="15sec" /> <!-- Kasha Bear -->
+		<npc id="20476" count="4" respawnTime="15sec" /> <!-- Kasha Fang Spider -->
+		<npc id="20478" count="4" respawnTime="15sec" /> <!-- Kasha Blade Spider -->
+	</spawn>
+	<spawn name="oren_t20_15_014">
+		<territories>
+			<territory name="oren_t20_15_014" minZ="-3296" maxZ="-2696">
+				<node x="864" y="-94328" />
+				<node x="2052" y="-94724" />
+				<node x="3064" y="-94240" />
+				<node x="3268" y="-93432" />
+				<node x="2796" y="-92184" />
+				<node x="1736" y="-92060" />
+				<node x="988" y="-92468" />
+				<node x="544" y="-93292" />
+				<node x="508" y="-93896" />
+			</territory>
+		</territories>
+		<npc id="20479" count="4" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_015">
+		<territories>
+			<territory name="rion_t20_15_015" minZ="-1508" maxZ="-1108">
+				<node x="5996" y="-88740" />
+				<node x="6948" y="-90052" />
+				<node x="7772" y="-88540" />
+				<node x="6620" y="-87696" />
+			</territory>
+		</territories>
+		<npc id="20479" count="3" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="rion_t20_15_016">
+		<territories>
+			<territory name="rion_t20_15_016" minZ="-2892" maxZ="-2492">
+				<node x="13684" y="-96912" />
+				<node x="15344" y="-96732" />
+				<node x="15388" y="-95596" />
+				<node x="14252" y="-94828" />
+				<node x="13032" y="-95872" />
+			</territory>
+		</territories>
+		<npc id="20479" count="5" respawnTime="15sec" /> <!-- Kasha Bear -->
+	</spawn>
+	<spawn name="quest_030919_20_15_001">
+		<territories>
+			<territory name="quest_030919_20_15_001" minZ="-3100" maxZ="-2400">
+				<node x="9688" y="-92960" />
+				<node x="10460" y="-93268" />
+				<node x="11136" y="-90396" />
+				<node x="9608" y="-88708" />
+				<node x="9044" y="-89312" />
+			</territory>
+		</territories>
+		<npc id="20778" count="4" respawnTime="180sec" /> <!-- Ragna Orc Overlord -->
+		<npc id="20779" count="4" respawnTime="180sec" /> <!-- Ragna Orc Seer -->
 	</spawn>
 </list>

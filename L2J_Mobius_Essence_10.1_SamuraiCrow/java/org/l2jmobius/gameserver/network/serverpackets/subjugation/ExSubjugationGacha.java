@@ -29,12 +29,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * Handles the server-side packet for the Extended Subjugation Gacha system.<br>
+ * This class processes the results of a gacha pull and sends them to the client.
  * @author Berezkin Nikolay
  */
 public class ExSubjugationGacha extends ServerPacket
 {
 	private final Map<Integer, Integer> _rewards;
 	
+	/**
+	 * Creates a new {@code ExSubjugationGacha} packet.<br>
+	 * This constructor initializes the reward data for the gacha system.
+	 * @param rewards A {@code Map<Integer, Integer>} containing the reward IDs and their quantities.
+	 */
 	public ExSubjugationGacha(Map<Integer, Integer> rewards)
 	{
 		_rewards = rewards;

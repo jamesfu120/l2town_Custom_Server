@@ -22,13 +22,27 @@ package org.l2jmobius.gameserver.entity.actor.stat;
 
 import org.l2jmobius.gameserver.entity.actor.Summon;
 
+/**
+ * Represents the statistics for a {@code Summon} entity.<br>
+ * This class handles specific attributes and calculations unique to summoned creatures.
+ */
 public class SummonStat extends PlayableStat
 {
+	/**
+	 * Creates a new {@code SummonStat} instance.<br>
+	 * This constructor initializes the stats for a specific summon.
+	 * @param activeChar The {@code Summon} object associated with these stats.
+	 */
 	public SummonStat(Summon activeChar)
 	{
 		super(activeChar);
 	}
 	
+	/**
+	 * Retrieves the {@code Summon} associated with these statistics.<br>
+	 * This method returns the active character as a {@code Summon} object.
+	 * @return The current {@code Summon} instance.
+	 */
 	@Override
 	public Summon getActiveChar()
 	{

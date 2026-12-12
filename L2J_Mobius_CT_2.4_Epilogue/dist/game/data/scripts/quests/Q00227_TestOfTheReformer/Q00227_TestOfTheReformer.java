@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00227_TestOfTheReformer;
 
@@ -35,7 +39,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Test Of The Reformer (227)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00227_TestOfTheReformer extends Quest
 {
@@ -121,21 +125,6 @@ public class Q00227_TestOfTheReformer extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ("DESPAWN".equals(event))
-		{
-			final int SPAWNED = npc.getVariables().getInt("SPAWNED", 0);
-			if (SPAWNED < 60)
-			{
-				npc.getVariables().set("SPAWNED", SPAWNED + 1);
-			}
-			else
-			{
-				npc.deleteMe();
-			}
-			
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -170,9 +159,9 @@ public class Q00227_TestOfTheReformer extends Quest
 			{
 				if (hasQuestItems(player, BOOK_OF_REFORM))
 				{
-					takeItems(player, BOOK_OF_REFORM, 1);
+					takeItems(player, BOOK_OF_REFORM, -1);
 					giveItems(player, LETTER_OF_INTRODUCTION, 1);
-					takeItems(player, HUGE_NAIL, 1);
+					takeItems(player, HUGE_NAIL, -1);
 					qs.setMemoState(4);
 					qs.setCond(4, true);
 					htmltext = event;
@@ -190,7 +179,7 @@ public class Q00227_TestOfTheReformer extends Quest
 			}
 			case "30666-04.html":
 			{
-				takeItems(player, LETTER_OF_INTRODUCTION, 1);
+				takeItems(player, LETTER_OF_INTRODUCTION, -1);
 				giveItems(player, SLAS_LETTER, 1);
 				qs.setMemoState(5);
 				qs.setCond(5, true);
@@ -228,6 +217,23 @@ public class Q00227_TestOfTheReformer extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ("DESPAWN".equals(event))
+		{
+			final int SPAWNED = npc.getVariables().getInt("SPAWNED", 0);
+			if (SPAWNED < 60)
+			{
+				npc.getVariables().set("SPAWNED", SPAWNED + 1);
+			}
+			else
+			{
+				npc.deleteMe();
+			}
+		}
 	}
 	
 	@Override
@@ -353,7 +359,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				{
 					if (qs.isMemoState(1) && npc.isScriptValue(1) && !hasQuestItems(killer, HUGE_NAIL) && hasQuestItems(killer, BOOK_OF_REFORM) && (getQuestItemsCount(killer, RIPPED_DIARY) < 7))
 					{
-						if (getQuestItemsCount(killer, RIPPED_DIARY) == 6)
+						if (getQuestItemsCount(killer, RIPPED_DIARY) >= 6)
 						{
 							addSpawn(ARURAUNE, npc, true, 0, false);
 							takeItems(killer, RIPPED_DIARY, -1);
@@ -495,7 +501,7 @@ public class Q00227_TestOfTheReformer extends Quest
 					{
 						if (hasQuestItems(player, OL_MAHUM_MONEY))
 						{
-							takeItems(player, OL_MAHUM_MONEY, 1);
+							takeItems(player, OL_MAHUM_MONEY, -1);
 							giveItems(player, GREETINGS, 1);
 							giveItems(player, LETTER_GREETINGS1, 1);
 							giveItems(player, LETTER_GREETINGS2, 1);
@@ -519,7 +525,7 @@ public class Q00227_TestOfTheReformer extends Quest
 						{
 							giveAdena(player, 226528, true);
 							giveItems(player, MARK_OF_REFORMER, 1);
-							addExpAndSp(player, 1252844, 85972);
+							addExpAndSp(player, 626422, 42986);
 							qs.exitQuest(false, true);
 							player.sendPacket(new SocialAction(player.getObjectId(), 3));
 							htmltext = "30666-07.html";
@@ -534,7 +540,7 @@ public class Q00227_TestOfTheReformer extends Quest
 						if (hasQuestItems(player, LETTER_GREETINGS2) && !hasQuestItems(player, UNDEAD_LIST))
 						{
 							giveItems(player, UNDEAD_LIST, 1);
-							takeItems(player, LETTER_GREETINGS2, 1);
+							takeItems(player, LETTER_GREETINGS2, -1);
 							qs.setMemoState(16);
 							qs.setCond(18, true);
 							htmltext = "30667-01.html";
@@ -548,13 +554,13 @@ public class Q00227_TestOfTheReformer extends Quest
 					{
 						if (hasQuestItems(player, UNDEAD_LIST))
 						{
-							takeItems(player, UNDEAD_LIST, 1);
+							takeItems(player, UNDEAD_LIST, -1);
 							giveItems(player, RAMUSS_LETTER, 1);
-							takeItems(player, BONE_FRAGMENT4, 1);
-							takeItems(player, BONE_FRAGMENT5, 1);
-							takeItems(player, BONE_FRAGMENT6, 1);
-							takeItems(player, BONE_FRAGMENT7, 1);
-							takeItems(player, BONE_FRAGMENT8, 1);
+							takeItems(player, BONE_FRAGMENT4, -1);
+							takeItems(player, BONE_FRAGMENT5, -1);
+							takeItems(player, BONE_FRAGMENT6, -1);
+							takeItems(player, BONE_FRAGMENT7, -1);
+							takeItems(player, BONE_FRAGMENT8, -1);
 							qs.setMemoState(18);
 							qs.setCond(20, true);
 							htmltext = "30667-03.html";
@@ -566,7 +572,7 @@ public class Q00227_TestOfTheReformer extends Quest
 				{
 					if ((memoState == 5) || (memoState == 6))
 					{
-						takeItems(player, SLAS_LETTER, 1);
+						takeItems(player, SLAS_LETTER, -1);
 						qs.setMemoState(6);
 						qs.setCond(6, true);
 						if (npc.getSummonedNpcCount() < 1)
@@ -599,7 +605,7 @@ public class Q00227_TestOfTheReformer extends Quest
 						if (hasQuestItems(player, LETTER_OF_BETRAYER))
 						{
 							giveItems(player, KATARIS_LETTER, 1);
-							takeItems(player, LETTER_OF_BETRAYER, 1);
+							takeItems(player, LETTER_OF_BETRAYER, -1);
 							qs.setMemoState(10);
 							qs.setCond(10, true);
 							htmltext = "30668-03.html";
@@ -624,7 +630,7 @@ public class Q00227_TestOfTheReformer extends Quest
 					{
 						if (hasQuestItems(player, GREETINGS) && !hasQuestItems(player, KAKANS_LETTER))
 						{
-							takeItems(player, GREETINGS, 1);
+							takeItems(player, GREETINGS, -1);
 							giveItems(player, KAKANS_LETTER, 1);
 							qs.setMemoState(13);
 							qs.setCond(14, true);
@@ -647,7 +653,7 @@ public class Q00227_TestOfTheReformer extends Quest
 						if (hasQuestItems(player, LETTER_GREETINGS1) && !hasQuestItems(player, NYAKURIS_LETTER))
 						{
 							giveItems(player, NYAKURIS_LETTER, 1);
-							takeItems(player, LETTER_GREETINGS1, 1);
+							takeItems(player, LETTER_GREETINGS1, -1);
 							qs.setMemoState(15);
 							qs.setCond(17, true);
 							htmltext = "30670-04.html";
@@ -688,13 +694,13 @@ public class Q00227_TestOfTheReformer extends Quest
 			case KRUDEL_LIZARDMAN:
 			case OL_MAHUM_PILGRIM:
 			{
-				startQuestTimer("DESPAWN", 5000, npc, null, true);
+				startScriptTimer("DESPAWN", 5000, npc, true);
 				npc.getVariables().set("SPAWNED", 0);
 				break;
 			}
 			case OL_MAHUM_BETRAYER:
 			{
-				startQuestTimer("DESPAWN", 5000, npc, null, true);
+				startScriptTimer("DESPAWN", 5000, npc, true);
 				npc.setRunning();
 				npc.getAI().setIntentionMoveTo(MOVE_TO);
 				npc.getVariables().set("SPAWNED", 0);

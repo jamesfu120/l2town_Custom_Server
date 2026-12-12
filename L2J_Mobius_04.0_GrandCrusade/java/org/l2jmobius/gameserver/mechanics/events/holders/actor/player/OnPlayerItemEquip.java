@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.IBaseEvent;
 
 /**
+ * This class represents an event triggered when a {@code Player} equips an {@code Item}.<br>
+ * It holds the necessary data for handling equipment logic within the game mechanics.
  * @author UnAfraid
  */
 public class OnPlayerItemEquip implements IBaseEvent
@@ -29,22 +31,43 @@ public class OnPlayerItemEquip implements IBaseEvent
 	private final Player _player;
 	private final Item _item;
 	
+	/**
+	 * Creates a new event for when a player equips an item.<br>
+	 * This constructor stores the {@code Player} and the {@code Item} involved in the action.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param item The {@code Item} being equipped by the player.
+	 */
 	public OnPlayerItemEquip(Player player, Item item)
 	{
 		_player = player;
 		_item = item;
 	}
 	
+	/**
+	 * Retrieves the {@code Player} associated with this event.<br>
+	 * This method returns the player who performed the action.
+	 * @return the {@code Player} object.
+	 */
 	public Player getPlayer()
 	{
 		return _player;
 	}
 	
+	/**
+	 * Retrieves the {@code Item} associated with this event.<br>
+	 * This method returns the specific item that was equipped by the player.
+	 * @return the {@code Item} object.
+	 */
 	public Item getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the type of this event.<br>
+	 * This method returns a constant value from {@code EventType}.
+	 * @return The {@code EventType} associated with this event.
+	 */
 	@Override
 	public EventType getType()
 	{

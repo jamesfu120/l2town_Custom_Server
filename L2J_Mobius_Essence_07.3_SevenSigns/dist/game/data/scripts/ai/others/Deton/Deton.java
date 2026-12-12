@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Deton teleport AI.
+ * This class handles the artificial intelligence for the {@code Deton} entity.<br>
+ * It specifically manages the teleportation behavior of this NPC.
  * @author Tanatos
  */
 public class Deton extends Script
@@ -45,6 +46,10 @@ public class Deton extends Script
 	private static final Location WARTORN_NORTH = new Location(164262, 1849, -3480);
 	private static final Location WARTORN_WEST = new Location(153025, 10061, -3928);
 	
+	/**
+	 * Initializes the {@code Deton} script.<br>
+	 * Registers the required NPC IDs for events and dialogue.
+	 */
 	private Deton()
 	{
 		addStartNpc(DETON);
@@ -52,6 +57,15 @@ public class Deton extends Script
 		addTalkId(DETON);
 	}
 	
+	/**
+	 * Handles specific events for the teleport NPC.<br>
+	 * It teleports the {@code Player} to a new location based on the {@code event} string.<br>
+	 * The action only occurs if the {@code Npc} ID matches the expected value.
+	 * @param event The name of the event to trigger a teleport.
+	 * @param npc The {@code Npc} entity interacting with the script.
+	 * @param player The {@code Player} entity to be teleported.
+	 * @return A {@code null} value as no HTML text is returned.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -153,6 +167,13 @@ public class Deton extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Determines the correct dialogue file to show when a player first talks to an {@code Npc}.<br>
+	 * This method checks the current location of the {@code Npc} to return specific HTML files.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A {@code String} representing the path to the dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -174,6 +195,11 @@ public class Deton extends Script
 		return super.onFirstTalk(npc, player);
 	}
 	
+	/**
+	 * This is the main entry point for the {@code Deton} class.<br>
+	 * It initializes a new instance of the {@code Deton} script.
+	 * @param args The command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Deton();

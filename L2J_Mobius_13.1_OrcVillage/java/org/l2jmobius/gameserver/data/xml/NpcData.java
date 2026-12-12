@@ -46,8 +46,7 @@ import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.enums.npc.AISkillScope;
 import org.l2jmobius.gameserver.entity.actor.enums.npc.DropType;
-import org.l2jmobius.gameserver.entity.actor.enums.npc.MpRewardAffectType;
-import org.l2jmobius.gameserver.entity.actor.enums.npc.MpRewardType;
+import org.l2jmobius.gameserver.entity.actor.enums.player.GroupType;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropGroupHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.DropHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.npc.LimitedDropHolder;
@@ -55,12 +54,14 @@ import org.l2jmobius.gameserver.entity.actor.holders.npc.MinionHolder;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * NPC data parser.
+ * This class handles the parsing of NPC data from XML files.<br>
+ * It converts raw configuration data into {@code NpcTemplate} objects for use in the game server.
  * @author NosBit, Mobius
  */
 public class NpcData implements IXmlReader
@@ -72,26 +73,43 @@ public class NpcData implements IXmlReader
 	private static final Collection<Integer> _masterMonsterIDs = ConcurrentHashMap.newKeySet();
 	private static Integer _genericClanId = null;
 	
+	/**
+	 * Initializes the {@code NpcData} instance.<br>
+	 * This constructor calls the {@code load()} method to populate data.
+	 */
 	protected NpcData()
 	{
 		load();
 	}
 	
+	/**
+	 * Loads the NPC data from the configuration files.<br>
+	 * This method clears existing master monster IDs and parses all NPC directories.<br>
+	 * It also loads custom NPCs if {@code GeneralConfig.CUSTOM_NPC_DATA} is enabled.
+	 */
 	@Override
 	public synchronized void load()
 	{
 		_masterMonsterIDs.clear();
 		
 		parseDatapackDirectory("data/stats/npcs", false);
-		LOGGER.info(getClass().getSimpleName() + ": Loaded " + _npcs.size() + " NPCs.");
+		final String className = getClass().getSimpleName();
+		final int npcSize = _npcs.size();
+		LOGGER.info(className + ": Loaded " + npcSize + " NPCs.");
 		if (GeneralConfig.CUSTOM_NPC_DATA)
 		{
-			final int npcCount = _npcs.size();
 			parseDatapackDirectory("data/stats/npcs/custom", true);
-			LOGGER.info(getClass().getSimpleName() + ": Loaded " + (_npcs.size() - npcCount) + " custom NPCs.");
+			LOGGER.info(className + ": Loaded " + (_npcs.size() - npcSize) + " custom NPCs.");
 		}
 	}
 	
+	/**
+	 * Parses the provided {@code Document} to load NPC data into the system.<br>
+	 * It iterates through all {@code npc} nodes within the XML structure.<br>
+	 * The method extracts attributes such as stats, equipment, and rewards.
+	 * @param document The {@code Document} object containing the XML content.
+	 * @param file The {@code File} associated with the parsed document.
+	 */
 	@Override
 	public void parseDocument(Document document, File file)
 	{
@@ -200,10 +218,11 @@ public class NpcData implements IXmlReader
 								}
 								case "mpreward":
 								{
-									set.set("mpRewardValue", parseInteger(attrs, "value"));
-									set.set("mpRewardType", parseEnum(attrs, MpRewardType.class, "type"));
-									set.set("mpRewardTicks", parseInteger(attrs, "ticks"));
-									set.set("mpRewardAffectType", parseEnum(attrs, MpRewardAffectType.class, "affects"));
+									set.set("manaRewardValue", parseInteger(attrs, "value"));
+									set.set("manaRewardType", parseEnum(attrs, StatModifierType.class, "type"));
+									set.set("manaRewardTicks", parseInteger(attrs, "ticks"));
+									final String group = parseString(attrs, "affects", "NONE");
+									set.set("manaRewardGroup", "SOLO".equals(group) ? GroupType.NONE : parseEnum(attrs, GroupType.class, "affects", GroupType.NONE));
 									break;
 								}
 								case "stats":
@@ -233,7 +252,7 @@ public class NpcData implements IXmlReader
 												set.set("baseMAtk", parseDouble(attrs, "magical"));
 												set.set("baseRndDam", parseInteger(attrs, "random"));
 												set.set("baseCritRate", parseDouble(attrs, "critical"));
-												set.set("accuracy", parseFloat(attrs, "accuracy")); // TODO: Implement me
+												set.set("accuracy", parseFloat(attrs, "accuracy"));
 												set.set("basePAtkSpd", parseFloat(attrs, "attackSpeed"));
 												set.set("reuseDelay", parseInteger(attrs, "reuseDelay")); // TODO: Implement me
 												set.set("baseAtkType", parseString(attrs, "type"));
@@ -246,7 +265,7 @@ public class NpcData implements IXmlReader
 											{
 												set.set("basePDef", parseDouble(attrs, "physical"));
 												set.set("baseMDef", parseDouble(attrs, "magical"));
-												set.set("evasion", parseInteger(attrs, "evasion")); // TODO: Implement me
+												set.set("evasion", parseFloat(attrs, "evasion"));
 												set.set("baseShldDef", parseInteger(attrs, "shield"));
 												set.set("baseShldRate", parseInteger(attrs, "shieldRate"));
 												break;
@@ -394,6 +413,8 @@ public class NpcData implements IXmlReader
 									set.set("agathionId", parseInteger(attrs, "agathionId", 0));
 									set.set("weaponEnchantLevel", parseInteger(attrs, "weaponEnchantLevel", 0));
 									set.set("armorEnchantLevel", parseInteger(attrs, "armorEnchantLevel", 0));
+									set.set("mountType", parseInteger(attrs, "mountType", 0));
+									set.set("mountNpcId", parseInteger(attrs, "mountNpcId", 0));
 									set.set("fishing", parseBoolean(attrs, "fishing", false));
 									set.set("baitLocationX", parseInteger(attrs, "baitLocationX", 0));
 									set.set("baitLocationY", parseInteger(attrs, "baitLocationY", 0));
@@ -836,9 +857,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets or creates a clan id if it does not exist.
-	 * @param clanName the clan name to get or create its id
-	 * @return the clan id for the given clan name
+	 * Retrieves the unique ID for a given clan name.<br>
+	 * If the clan does not exist in the map, it creates a new entry.
+	 * @param clanName The name of the clan to look up.
+	 * @return The unique integer ID associated with the clan.
 	 */
 	private int getOrCreateClanId(String clanName)
 	{
@@ -853,9 +875,11 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the clan id
-	 * @param clanName the clan name to get its id
-	 * @return the clan id for the given clan name if it exists, -1 otherwise
+	 * Retrieves the unique identifier for a specific clan.<br>
+	 * This method looks up the ID based on the provided name.<br>
+	 * It returns -1 if the clan is not found.
+	 * @param clanName The name of the clan to search for.
+	 * @return The integer ID of the clan, or -1 if it does not exist.
 	 */
 	public int getClanId(String clanName)
 	{
@@ -863,6 +887,12 @@ public class NpcData implements IXmlReader
 		return id != null ? id : -1;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the generic clan.<br>
+	 * This method returns the ID associated with the {@code ALL} key.<br>
+	 * If no such clan exists, it returns -1.
+	 * @return The integer ID of the generic clan or -1 if not found.
+	 */
 	public int getGenericClanId()
 	{
 		if (_genericClanId != null)
@@ -883,6 +913,13 @@ public class NpcData implements IXmlReader
 		return _genericClanId;
 	}
 	
+	/**
+	 * Retrieves the names of clans based on a set of IDs.<br>
+	 * This method searches through all registered clans to find matches.<br>
+	 * If {@code clanIds} is {@code null}, an empty set is returned.
+	 * @param clanIds A set of unique identifiers for the clans to look up.
+	 * @return A set containing the names of the clans that match the provided IDs.
+	 */
 	public Set<String> getClansByIds(Set<Integer> clanIds)
 	{
 		final Set<String> result = new HashSet<>();
@@ -906,9 +943,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the template.
-	 * @param id the template Id to get.
-	 * @return the template for the given id.
+	 * Retrieves an {@code NpcTemplate} using its unique identifier.<br>
+	 * This method looks up the template in the internal collection.
+	 * @param id The unique ID of the NPC to find.
+	 * @return The corresponding {@code NpcTemplate} or {@code null} if not found.
 	 */
 	public NpcTemplate getTemplate(int id)
 	{
@@ -916,9 +954,20 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the template by name.
-	 * @param name of the template to get.
-	 * @return the template for the given name.
+	 * Registers an {@code NpcTemplate} at runtime, keyed by its id.<br>
+	 * Used to add templates that are built in code rather than loaded from XML, such as generated fake players.
+	 * @param template The {@code NpcTemplate} to register.
+	 */
+	public void addTemplate(NpcTemplate template)
+	{
+		_npcs.put(template.getId(), template);
+	}
+	
+	/**
+	 * Finds an {@code NpcTemplate} based on its name.<br>
+	 * This method searches all loaded NPCs for a case-insensitive match.
+	 * @param name The name of the NPC to search for.
+	 * @return The matching {@code NpcTemplate} or {@code null} if no match is found.
 	 */
 	public NpcTemplate getTemplateByName(String name)
 	{
@@ -934,9 +983,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets all templates matching the filter.
-	 * @param filter
-	 * @return the template list for the given filter
+	 * Retrieves a list of {@code NpcTemplate} objects based on a specific condition.<br>
+	 * This method iterates through all loaded templates and applies the provided filter.
+	 * @param filter A {@code Predicate} used to determine which {@code NpcTemplate} objects to include.
+	 * @return A {@code List} containing the templates that match the criteria.
 	 */
 	public List<NpcTemplate> getTemplates(Predicate<NpcTemplate> filter)
 	{
@@ -953,9 +1003,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the all of level.
-	 * @param levels of all the templates to get.
-	 * @return the template list for the given level.
+	 * Retrieves all {@code NpcTemplate} objects that match the specified levels.<br>
+	 * This method filters templates based on a variable number of level arguments.
+	 * @param levels The list of levels to include in the results.
+	 * @return A {@code List} containing the matching {@code NpcTemplate} objects.
 	 */
 	public List<NpcTemplate> getAllOfLevel(int... levels)
 	{
@@ -963,9 +1014,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the all monsters of level.
-	 * @param levels of all the monster templates to get.
-	 * @return the template list for the given level.
+	 * Retrieves all monster templates that match the specified levels.<br>
+	 * This method filters {@code NpcTemplate} objects by both type and level.
+	 * @param levels The list of levels to filter by.
+	 * @return A {@code List} of matching {@code NpcTemplate} objects.
 	 */
 	public List<NpcTemplate> getAllMonstersOfLevel(int... levels)
 	{
@@ -973,9 +1025,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the all npc starting with.
-	 * @param text of all the NPC templates which its name start with.
-	 * @return the template list for the given letter.
+	 * Retrieves all {@code NpcTemplate} objects that start with a specific string.<br>
+	 * This method filters for NPCs of the type "Folk".
+	 * @param text The prefix to search for in the NPC name.
+	 * @return A list of matching {@code NpcTemplate} objects.
 	 */
 	public List<NpcTemplate> getAllNpcStartingWith(String text)
 	{
@@ -983,9 +1036,10 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the all npc of class type.
-	 * @param classTypes of all the templates to get.
-	 * @return the template list for the given class type.
+	 * Retrieves all {@code NpcTemplate} objects that match the specified class types.<br>
+	 * This method filters templates based on their type property.
+	 * @param classTypes A variable number of strings representing the allowed class types.
+	 * @return A list of {@code NpcTemplate} objects matching any of the provided types.
 	 */
 	public List<NpcTemplate> getAllNpcOfClassType(String... classTypes)
 	{
@@ -993,7 +1047,9 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * @return the IDs of monsters that have minions.
+	 * Retrieves the list of IDs for master monsters.<br>
+	 * This method returns a collection of unique identifiers.
+	 * @return a {@code Collection<Integer>} containing all master monster IDs.
 	 */
 	public static Collection<Integer> getMasterMonsterIDs()
 	{
@@ -1001,8 +1057,9 @@ public class NpcData implements IXmlReader
 	}
 	
 	/**
-	 * Gets the single instance of NpcData.
-	 * @return single instance of NpcData
+	 * Provides access to the singleton instance of {@code NpcData}.<br>
+	 * This method ensures that only one instance of the data is used throughout the application.
+	 * @return The global {@code NpcData} instance.
 	 */
 	public static NpcData getInstance()
 	{

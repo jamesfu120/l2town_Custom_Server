@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for the {@code MpShield} skill effect.<br>
+ * This class manages how the shield affects a character's statistics.<br>
+ * It extends {@code AbstractStatAddEffect} to apply specific stat modifications.
  * @author Sdw
  */
 public class MpShield extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code MpShield} effect.<br>
+	 * This constructor initializes the shield based on provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public MpShield(StatSet params)
 	{
 		super(params, Stat.MANA_SHIELD_PERCENT);

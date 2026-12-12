@@ -1,23 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00336_CoinsOfMagic;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
@@ -29,7 +35,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Coin Of Magic (336)
- * @author Zealar
+ * @author Zealar, Mobius
  */
 public class Q00336_CoinsOfMagic extends Quest
 {
@@ -45,6 +51,23 @@ public class Q00336_CoinsOfMagic extends Quest
 	private static final int MAGISTER_PAGE = 30696;
 	private static final int UNION_PRESIDENT_BERNARD = 30702;
 	private static final int HEAD_BLACKSMITH_FERRIS = 30847;
+	
+	// Each guild member shows its own page set, keyed by npc id.
+	private static final Map<Integer, String> PAGES = new HashMap<>();
+	static
+	{
+		PAGES.put(PANO, "pano_q0336_");
+		PAGES.put(COLLOB, "collob_q0336_");
+		PAGES.put(RAPIN, "rapin_q0336_");
+		PAGES.put(HAGGER, "hagger_q0336_");
+		PAGES.put(STAN, "stan_q0336_");
+		PAGES.put(WAREHOUSE_KEEPER_SORINT, "warehouse_keeper_sorint_q0336_");
+		PAGES.put(RESEARCHER_LORAIN, "researcher_lorain_q0336_");
+		PAGES.put(BLACKSMITH_DUNING, "blacksmith_duning_q0336_");
+		PAGES.put(MAGISTER_PAGE, "magister_page_q0336_");
+		PAGES.put(UNION_PRESIDENT_BERNARD, "union_president_bernard_q0336_");
+		PAGES.put(HEAD_BLACKSMITH_FERRIS, "head_blacksmith_ferris_q0336_");
+	}
 	
 	// Items
 	private static final int Q_BLOOD_MEDUSA = 3472;
@@ -164,121 +187,6 @@ public class Q00336_CoinsOfMagic extends Quest
 	}
 	
 	@Override
-	public String onTalk(Npc npc, Player player)
-	{
-		final QuestState qs = getQuestState(player, true);
-		final String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
-		{
-			case PANO:
-			case COLLOB:
-			case HEAD_BLACKSMITH_FERRIS:
-			{
-				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1))
-				{
-					resetParams(qs);
-					return npc.getId() + "-01.html";
-				}
-				
-				if (hasQuestItems(player, Q_CC_MEMBERSHIP_2) || hasQuestItems(player, Q_CC_MEMBERSHIP_3))
-				{
-					return npc.getId() + "-54.html";
-				}
-				break;
-			}
-			case RAPIN:
-			case STAN:
-			case BLACKSMITH_DUNING:
-			{
-				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) || hasQuestItems(player, Q_CC_MEMBERSHIP_2))
-				{
-					resetParams(qs);
-					return npc.getId() + "-01.html";
-				}
-				
-				if (hasQuestItems(player, Q_CC_MEMBERSHIP_3))
-				{
-					return npc.getId() + "-54.html";
-				}
-				break;
-			}
-			case HAGGER:
-			case MAGISTER_PAGE:
-			case RESEARCHER_LORAIN:
-			{
-				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) || hasQuestItems(player, Q_CC_MEMBERSHIP_2) || hasQuestItems(player, Q_CC_MEMBERSHIP_3))
-				{
-					resetParams(qs);
-					return npc.getId() + "-01.html";
-				}
-				break;
-			}
-			case UNION_PRESIDENT_BERNARD:
-			{
-				if ((qs.getMemoState() == 1) && hasQuestItems(player, Q_COIN_DIAGRAM))
-				{
-					return "30702-01.html";
-				}
-				
-				if (qs.getMemoState() >= 3)
-				{
-					return "30702-05.html";
-				}
-				
-				if (qs.getMemoState() == 2)
-				{
-					return "30702-02a.html";
-				}
-				break;
-			}
-			case WAREHOUSE_KEEPER_SORINT:
-			{
-				if (qs.isCreated())
-				{
-					return player.getLevel() < 40 ? "30232-01.htm" : "30232-02.htm";
-				}
-				
-				if (qs.isStarted())
-				{
-					if (!hasQuestItems(player, Q_KALDIS_GOLD_DRAGON) && ((qs.getMemoState() == 1) || (qs.getMemoState() == 2)))
-					{
-						return "30232-06.html";
-					}
-					
-					if (hasQuestItems(player, Q_KALDIS_GOLD_DRAGON) && ((qs.getMemoState() == 1) || (qs.getMemoState() == 2)))
-					{
-						giveItems(player, Q_CC_MEMBERSHIP_3, 1);
-						takeItems(player, Q_COIN_DIAGRAM, -1);
-						takeItems(player, Q_KALDIS_GOLD_DRAGON, 1);
-						qs.setMemoState(3);
-						qs.setCond(4);
-						qs.showQuestionMark(336);
-						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30232-07.html";
-					}
-					
-					if (hasQuestItems(player, Q_CC_MEMBERSHIP_3) && (qs.getMemoState() == 3))
-					{
-						return "30232-10.html";
-					}
-					
-					if (hasQuestItems(player, Q_CC_MEMBERSHIP_2) && (qs.getMemoState() == 3))
-					{
-						return "30232-11.html";
-					}
-					
-					if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) && (qs.getMemoState() == 3))
-					{
-						return "30232-12.html";
-					}
-				}
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
@@ -287,9 +195,13 @@ public class Q00336_CoinsOfMagic extends Quest
 			return null;
 		}
 		
-		final String htmltext = null;
 		if (event.equals("QUEST_ACCEPTED"))
 		{
+			if (!qs.isCreated())
+			{
+				return null;
+			}
+			
 			playSound(player, QuestSound.ITEMSOUND_QUEST_ACCEPT);
 			if (!hasQuestItems(player, Q_COIN_DIAGRAM))
 			{
@@ -300,7 +212,7 @@ public class Q00336_CoinsOfMagic extends Quest
 			qs.startQuest();
 			qs.showQuestionMark(336);
 			playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-			return "30232-05.htm";
+			return "warehouse_keeper_sorint_q0336_05.htm";
 		}
 		
 		if (event.contains(".htm"))
@@ -328,37 +240,37 @@ public class Q00336_CoinsOfMagic extends Quest
 					case 1:
 					{
 						qs.set(PARAM_2, 11);
-						return npcId + "-02.html";
+						return PAGES.get(npcId) + "02.html";
 					}
 					case 2:
 					{
 						qs.set(PARAM_2, 21);
-						return npcId + "-03.html";
+						return PAGES.get(npcId) + "03.html";
 					}
 					case 3:
 					{
 						qs.set(PARAM_2, 31);
-						return npcId + "-04.html";
+						return PAGES.get(npcId) + "04.html";
 					}
 					case 4:
 					{
 						qs.set(PARAM_2, 42);
-						return npcId + "-05.html";
+						return PAGES.get(npcId) + "05.html";
 					}
 					case 5:
 					{
-						return npcId + "-06.html";
+						return PAGES.get(npcId) + "06.html";
 					}
 					case 9:
 					{
-						return npcId + "-53.html";
+						return PAGES.get(npcId) + "53.html";
 					}
 					case 13:
 					{
 						if (qs.getInt(FLAG) == 1)
 						{
 							qs.set(FLAG, 16);
-							return npcId + "-14.html";
+							return PAGES.get(npcId) + "14.html";
 						}
 						break;
 					}
@@ -367,7 +279,7 @@ public class Q00336_CoinsOfMagic extends Quest
 						if (qs.getInt(FLAG) == 1)
 						{
 							qs.set(FLAG, 32);
-							return npcId + "-15.html";
+							return PAGES.get(npcId) + "15.html";
 						}
 						break;
 					}
@@ -376,28 +288,28 @@ public class Q00336_CoinsOfMagic extends Quest
 						if (qs.getInt(FLAG) == 1)
 						{
 							qs.set(FLAG, 48);
-							return npcId + "-16.html";
+							return PAGES.get(npcId) + "16.html";
 						}
 						break;
 					}
 					case 16:
 					{
 						qs.set(FLAG, qs.getInt(FLAG) + 4);
-						return npcId + "-17.html";
+						return PAGES.get(npcId) + "17.html";
 					}
 					case 17:
 					{
 						qs.set(FLAG, qs.getInt(FLAG) + 8);
-						return npcId + "-18.html";
+						return PAGES.get(npcId) + "18.html";
 					}
 					case 18:
 					{
 						qs.set(FLAG, qs.getInt(FLAG) + 12);
-						return npcId + "-19.html";
+						return PAGES.get(npcId) + "19.html";
 					}
 					case 22:
 					{
-						return npcId + "-01.html";
+						return PAGES.get(npcId) + "01.html";
 					}
 				}
 			}
@@ -751,7 +663,7 @@ public class Q00336_CoinsOfMagic extends Quest
 			}
 			case HEAD_BLACKSMITH_FERRIS:
 			{
-				switch (Integer.parseInt(event))
+				switch (eventID)
 				{
 					case 6:
 					{
@@ -798,7 +710,7 @@ public class Q00336_CoinsOfMagic extends Quest
 				{
 					case 1:
 					{
-						return "30702-02.html";
+						return "union_president_bernard_q0336_02.html";
 					}
 					case 2:
 					{
@@ -806,7 +718,7 @@ public class Q00336_CoinsOfMagic extends Quest
 						qs.setCond(2);
 						qs.showQuestionMark(336);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30702-03.html";
+						return "union_president_bernard_q0336_03.html";
 					}
 					case 3:
 					{
@@ -814,14 +726,14 @@ public class Q00336_CoinsOfMagic extends Quest
 						qs.setCond(2);
 						qs.showQuestionMark(336);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30702-04.html";
+						return "union_president_bernard_q0336_04.html";
 					}
 					case 4:
 					{
 						qs.setCond(7);
 						qs.showQuestionMark(336);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30702-06.html";
+						return "union_president_bernard_q0336_06.html";
 					}
 				}
 				break;
@@ -832,19 +744,19 @@ public class Q00336_CoinsOfMagic extends Quest
 				{
 					case 1:
 					{
-						return "30232-03.html";
+						return "warehouse_keeper_sorint_q0336_03.html";
 					}
 					case 2:
 					{
-						return "30232-04.html";
+						return "warehouse_keeper_sorint_q0336_04.html";
 					}
 					case 3:
 					{
-						return "30232-08.html";
+						return "warehouse_keeper_sorint_q0336_08.html";
 					}
 					case 4:
 					{
-						return "30232-09.html";
+						return "warehouse_keeper_sorint_q0336_09.html";
 					}
 					case 5:
 					{
@@ -863,13 +775,13 @@ public class Q00336_CoinsOfMagic extends Quest
 								takeItems(player, Q_SILVER_FAIRY, 1);
 								takeItems(player, Q_SILVER_GOLEM, 1);
 								giveItems(player, Q_CC_MEMBERSHIP_2, 1);
-								return "30232-16.html";
+								return "warehouse_keeper_sorint_q0336_16.html";
 							}
 							
 							qs.setCond(8);
 							qs.showQuestionMark(336);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-13.html";
+							return "warehouse_keeper_sorint_q0336_13.html";
 						}
 						
 						if (hasQuestItems(player, Q_CC_MEMBERSHIP_2))
@@ -887,50 +799,50 @@ public class Q00336_CoinsOfMagic extends Quest
 								takeItems(player, Q_SILVER_UNDINE, 1);
 								takeItems(player, Q_SILVER_DRYAD, 1);
 								giveItems(player, Q_CC_MEMBERSHIP_1, 1);
-								return "30232-17.html";
+								return "warehouse_keeper_sorint_q0336_17.html";
 							}
 							
 							qs.setCond(10);
 							qs.showQuestionMark(336);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-14.html";
+							return "warehouse_keeper_sorint_q0336_14.html";
 						}
 						
 						if (hasQuestItems(player, Q_CC_MEMBERSHIP_1))
 						{
-							return "30232-15.html";
+							return "warehouse_keeper_sorint_q0336_15.html";
 						}
 						break;
 					}
 					case 6:
 					{
-						return "30232-18.html";
+						return "warehouse_keeper_sorint_q0336_18.html";
 					}
 					case 7:
 					{
-						return "30232-19.html";
+						return "warehouse_keeper_sorint_q0336_19.html";
 					}
 					case 8:
 					{
-						return "30232-20.html";
+						return "warehouse_keeper_sorint_q0336_20.html";
 					}
 					case 9:
 					{
-						return "30232-21.html";
+						return "warehouse_keeper_sorint_q0336_21.html";
 					}
 					case 10:
 					{
 						qs.setCond(6);
 						qs.showQuestionMark(336);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30232-22.html";
+						return "warehouse_keeper_sorint_q0336_22.html";
 					}
 					case 11:
 					{
 						qs.setCond(5);
 						qs.showQuestionMark(336);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-						return "30232-23.html";
+						return "warehouse_keeper_sorint_q0336_23.html";
 					}
 					case 20:
 					{
@@ -941,10 +853,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_GOLD_WYRM, 13);
 							giveItems(player, DEMON_STAFF, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24a.html";
+							return "warehouse_keeper_sorint_q0336_24a.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 21:
 					{
@@ -956,10 +868,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_GOLD_GIANT, 1);
 							giveItems(player, DARK_SCREAMER, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24b.html";
+							return "warehouse_keeper_sorint_q0336_24b.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 22:
 					{
@@ -971,10 +883,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_BLOOD_BASILISK, 2);
 							giveItems(player, WIDOW_MAKER, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24c.html";
+							return "warehouse_keeper_sorint_q0336_24c.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 23:
 					{
@@ -986,10 +898,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_SILVER_UNDINE, 1);
 							giveItems(player, SWORD_OF_LIMIT, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24d.html";
+							return "warehouse_keeper_sorint_q0336_24d.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 24:
 					{
@@ -998,10 +910,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_MANAKS_GOLD_GIANT, 1);
 							giveItems(player, DEMONS_BOOTS, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24e.html";
+							return "warehouse_keeper_sorint_q0336_24e.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 25:
 					{
@@ -1011,10 +923,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_SILVER_DRYAD, 1);
 							giveItems(player, DEMONS_HOSE, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24f.html";
+							return "warehouse_keeper_sorint_q0336_24f.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 26:
 					{
@@ -1023,10 +935,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_MANAKS_GOLD_GIANT, 1);
 							giveItems(player, DEMONS_GLOVES, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24g.html";
+							return "warehouse_keeper_sorint_q0336_24g.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 27:
 					{
@@ -1037,10 +949,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_GOLD_WYRM, 1);
 							giveItems(player, FULL_PLATE_HELMET, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24h.html";
+							return "warehouse_keeper_sorint_q0336_24h.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 28:
 					{
@@ -1052,10 +964,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_GOLD_KNIGHT, 3);
 							giveItems(player, MOONSTONE_EARING, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24i.html";
+							return "warehouse_keeper_sorint_q0336_24i.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 29:
 					{
@@ -1067,10 +979,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_SILVER_GOLEM, 5);
 							giveItems(player, NASSENS_EARING, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24j.html";
+							return "warehouse_keeper_sorint_q0336_24j.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 30:
 					{
@@ -1082,10 +994,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_BLOOD_DREVANUL, 4);
 							giveItems(player, RING_OF_BINDING, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24k.html";
+							return "warehouse_keeper_sorint_q0336_24k.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 31:
 					{
@@ -1097,10 +1009,10 @@ public class Q00336_CoinsOfMagic extends Quest
 							takeItems(player, Q_BLOOD_DREVANUL, 3);
 							giveItems(player, NECKLACE_OF_PROTECTION, 1);
 							playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-							return "30232-24l.html";
+							return "warehouse_keeper_sorint_q0336_24l.html";
 						}
 						
-						return "30232-24.html";
+						return "warehouse_keeper_sorint_q0336_24.html";
 					}
 					case 100:
 					{
@@ -1109,10 +1021,125 @@ public class Q00336_CoinsOfMagic extends Quest
 						takeItems(player, Q_CC_MEMBERSHIP_3, -1);
 						playSound(player, QuestSound.ITEMSOUND_QUEST_FINISH);
 						qs.exitQuest(true);
-						return "30232-18a.html";
+						return "warehouse_keeper_sorint_q0336_18a.html";
 					}
 				}
 				break;
+			}
+		}
+		
+		return null;
+	}
+	
+	@Override
+	public String onTalk(Npc npc, Player player)
+	{
+		final QuestState qs = getQuestState(player, true);
+		final String htmltext = getNoQuestMsg(player);
+		switch (npc.getId())
+		{
+			case PANO:
+			case COLLOB:
+			case HEAD_BLACKSMITH_FERRIS:
+			{
+				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1))
+				{
+					resetParams(qs);
+					return PAGES.get(npc.getId()) + "01.html";
+				}
+				
+				if (hasQuestItems(player, Q_CC_MEMBERSHIP_2) || hasQuestItems(player, Q_CC_MEMBERSHIP_3))
+				{
+					return PAGES.get(npc.getId()) + "54.html";
+				}
+				break;
+			}
+			case RAPIN:
+			case STAN:
+			case BLACKSMITH_DUNING:
+			{
+				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) || hasQuestItems(player, Q_CC_MEMBERSHIP_2))
+				{
+					resetParams(qs);
+					return PAGES.get(npc.getId()) + "01.html";
+				}
+				
+				if (hasQuestItems(player, Q_CC_MEMBERSHIP_3))
+				{
+					return PAGES.get(npc.getId()) + "54.html";
+				}
+				break;
+			}
+			case HAGGER:
+			case MAGISTER_PAGE:
+			case RESEARCHER_LORAIN:
+			{
+				if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) || hasQuestItems(player, Q_CC_MEMBERSHIP_2) || hasQuestItems(player, Q_CC_MEMBERSHIP_3))
+				{
+					resetParams(qs);
+					return PAGES.get(npc.getId()) + "01.html";
+				}
+				break;
+			}
+			case UNION_PRESIDENT_BERNARD:
+			{
+				if ((qs.getMemoState() == 1) && hasQuestItems(player, Q_COIN_DIAGRAM))
+				{
+					return "union_president_bernard_q0336_01.html";
+				}
+				
+				if (qs.getMemoState() >= 3)
+				{
+					return "union_president_bernard_q0336_05.html";
+				}
+				
+				if (qs.getMemoState() == 2)
+				{
+					return "union_president_bernard_q0336_02a.html";
+				}
+				break;
+			}
+			case WAREHOUSE_KEEPER_SORINT:
+			{
+				if (qs.isCreated())
+				{
+					return player.getLevel() < 40 ? "warehouse_keeper_sorint_q0336_01.htm" : "warehouse_keeper_sorint_q0336_02.htm";
+				}
+				
+				if (qs.isStarted())
+				{
+					if (!hasQuestItems(player, Q_KALDIS_GOLD_DRAGON) && ((qs.getMemoState() == 1) || (qs.getMemoState() == 2)))
+					{
+						return "warehouse_keeper_sorint_q0336_06.html";
+					}
+					
+					if (hasQuestItems(player, Q_KALDIS_GOLD_DRAGON) && ((qs.getMemoState() == 1) || (qs.getMemoState() == 2)))
+					{
+						giveItems(player, Q_CC_MEMBERSHIP_3, 1);
+						takeItems(player, Q_COIN_DIAGRAM, -1);
+						takeItems(player, Q_KALDIS_GOLD_DRAGON, 1);
+						qs.setMemoState(3);
+						qs.setCond(4);
+						qs.showQuestionMark(336);
+						playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
+						return "warehouse_keeper_sorint_q0336_07.html";
+					}
+					
+					if (hasQuestItems(player, Q_CC_MEMBERSHIP_3) && (qs.getMemoState() == 3))
+					{
+						return "warehouse_keeper_sorint_q0336_10.html";
+					}
+					
+					if (hasQuestItems(player, Q_CC_MEMBERSHIP_2) && (qs.getMemoState() == 3))
+					{
+						return "warehouse_keeper_sorint_q0336_11.html";
+					}
+					
+					if (hasQuestItems(player, Q_CC_MEMBERSHIP_1) && (qs.getMemoState() == 3))
+					{
+						return "warehouse_keeper_sorint_q0336_12.html";
+					}
+				}
 			}
 		}
 		
@@ -1417,7 +1444,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					param1 += (getRandom(3) + 1) * 4;
 					param1 += (getRandom(3) + 1) * 16;
 					qs.set(PARAM_1, param1);
-					return npcId + "-11.html";
+					return PAGES.get(npcId) + "11.html";
 				}
 				break;
 			}
@@ -1432,7 +1459,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					param1 += (getRandom(3) + 1) * 4;
 					param1 += (getRandom(3) + 1) * 16;
 					qs.set(PARAM_1, param1);
-					return npcId + "-11.html";
+					return PAGES.get(npcId) + "11.html";
 				}
 				break;
 			}
@@ -1447,7 +1474,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					param1 += (getRandom(3) + 1) * 4;
 					param1 += (getRandom(3) + 1) * 16;
 					qs.set(PARAM_1, param1);
-					return npcId + "-11.html";
+					return PAGES.get(npcId) + "11.html";
 				}
 				break;
 			}
@@ -1462,13 +1489,13 @@ public class Q00336_CoinsOfMagic extends Quest
 					param1 += (getRandom(3) + 1) * 4;
 					param1 += (getRandom(3) + 1) * 16;
 					qs.set(PARAM_1, param1);
-					return npcId + "-11.html";
+					return PAGES.get(npcId) + "11.html";
 				}
 				break;
 			}
 		}
 		
-		return npcId + "-10.html";
+		return PAGES.get(npcId) + "10.html";
 	}
 	
 	/**
@@ -1498,7 +1525,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item1, 10 * mul * item1Mul);
 					giveItems(player, reward1, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1509,7 +1536,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item2, 5 * mul);
 					giveItems(player, reward2, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1520,7 +1547,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item3, 5 * mul);
 					giveItems(player, reward3, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1531,13 +1558,13 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item4, 5 * mul);
 					giveItems(player, reward4, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
 		}
 		
-		return npcId + "-10.html";
+		return PAGES.get(npcId) + "10.html";
 	}
 	
 	/**
@@ -1571,7 +1598,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item1b, 10 * mul);
 					giveItems(player, reward1, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1583,7 +1610,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item2b, 5 * mul);
 					giveItems(player, reward2, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1595,7 +1622,7 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item3b, 5 * mul);
 					giveItems(player, reward3, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
@@ -1607,13 +1634,13 @@ public class Q00336_CoinsOfMagic extends Quest
 					takeItems(player, item4b, 5 * mul);
 					giveItems(player, reward4, 1 * mul);
 					playSound(player, QuestSound.ITEMSOUND_QUEST_MIDDLE);
-					return npcId + "-07.html";
+					return PAGES.get(npcId) + "07.html";
 				}
 				break;
 			}
 		}
 		
-		return npcId + "-10.html";
+		return PAGES.get(npcId) + "10.html";
 	}
 	
 	/**
@@ -1659,7 +1686,7 @@ public class Q00336_CoinsOfMagic extends Quest
 			}
 			
 			qs.set(PARAM_1, 0);
-			return npcId + "-20.html";
+			return PAGES.get(npcId) + "20.html";
 		}
 		
 		if (qs.getInt(WEIGHT_POINT) == 0)
@@ -1668,111 +1695,111 @@ public class Q00336_CoinsOfMagic extends Quest
 			{
 				case 21:
 				{
-					return npcId + "-23.html";
+					return PAGES.get(npcId) + "23.html";
 				}
 				case 25:
 				{
-					return npcId + "-24.html";
+					return PAGES.get(npcId) + "24.html";
 				}
 				case 37:
 				{
-					return npcId + "-25.html";
+					return PAGES.get(npcId) + "25.html";
 				}
 				case 41:
 				{
-					return npcId + "-26.html";
+					return PAGES.get(npcId) + "26.html";
 				}
 				case 61:
 				{
-					return npcId + "-27.html";
+					return PAGES.get(npcId) + "27.html";
 				}
 				case 29:
 				{
-					return npcId + "-28.html";
+					return PAGES.get(npcId) + "28.html";
 				}
 				case 45:
 				{
-					return npcId + "-29.html";
+					return PAGES.get(npcId) + "29.html";
 				}
 				case 53:
 				{
-					return npcId + "-30.html";
+					return PAGES.get(npcId) + "30.html";
 				}
 				case 57:
 				{
-					return npcId + "-31.html";
+					return PAGES.get(npcId) + "31.html";
 				}
 				case 22:
 				{
-					return npcId + "-32.html";
+					return PAGES.get(npcId) + "32.html";
 				}
 				case 26:
 				{
-					return npcId + "-33.html";
+					return PAGES.get(npcId) + "33.html";
 				}
 				case 38:
 				{
-					return npcId + "-34.html";
+					return PAGES.get(npcId) + "34.html";
 				}
 				case 42:
 				{
-					return npcId + "-35.html";
+					return PAGES.get(npcId) + "35.html";
 				}
 				case 62:
 				{
-					return npcId + "-36.html";
+					return PAGES.get(npcId) + "36.html";
 				}
 				case 30:
 				{
-					return npcId + "-37.html";
+					return PAGES.get(npcId) + "37.html";
 				}
 				case 46:
 				{
-					return npcId + "-38.html";
+					return PAGES.get(npcId) + "38.html";
 				}
 				case 54:
 				{
-					return npcId + "-39.html";
+					return PAGES.get(npcId) + "39.html";
 				}
 				case 58:
 				{
-					return npcId + "-40.html";
+					return PAGES.get(npcId) + "40.html";
 				}
 				case 23:
 				{
-					return npcId + "-41.html";
+					return PAGES.get(npcId) + "41.html";
 				}
 				case 27:
 				{
-					return npcId + "-42.html";
+					return PAGES.get(npcId) + "42.html";
 				}
 				case 39:
 				{
-					return npcId + "-43.html";
+					return PAGES.get(npcId) + "43.html";
 				}
 				case 43:
 				{
-					return npcId + "-44.html";
+					return PAGES.get(npcId) + "44.html";
 				}
 				case 63:
 				{
-					return npcId + "-45.html";
+					return PAGES.get(npcId) + "45.html";
 				}
 				case 31:
 				{
-					return npcId + "-46.html";
+					return PAGES.get(npcId) + "46.html";
 				}
 				case 47:
 				{
-					return npcId + "-47.html";
+					return PAGES.get(npcId) + "47.html";
 				}
 				case 55:
 				{
-					return npcId + "-48.html";
+					return PAGES.get(npcId) + "48.html";
 				}
 				case 59:
 				{
-					return npcId + "-49.html";
+					return PAGES.get(npcId) + "49.html";
 				}
 			}
 			
@@ -1810,15 +1837,15 @@ public class Q00336_CoinsOfMagic extends Quest
 			{
 				case 0:
 				{
-					return npcId + "-52.html";
+					return PAGES.get(npcId) + "52.html";
 				}
 				case 1:
 				{
-					return npcId + "-50.html";
+					return PAGES.get(npcId) + "50.html";
 				}
 				case 2:
 				{
-					return npcId + "-51.html";
+					return PAGES.get(npcId) + "51.html";
 				}
 			}
 		}
@@ -1838,14 +1865,14 @@ public class Q00336_CoinsOfMagic extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qss = getQuestState(pm, false);
-				if ((qss != null) && qss.isStarted() && (qss.getMemoState() == memoState) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberState = getQuestState(member, false);
+				if ((memberState != null) && memberState.isStarted() && (memberState.getMemoState() == memoState) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qss);
+					candidates.add(memberState);
 				}
-			});
+			}
 		}
 		
 		return candidates.isEmpty() ? null : candidates.get(getRandom(candidates.size()));
@@ -1863,14 +1890,14 @@ public class Q00336_CoinsOfMagic extends Quest
 		
 		if (player.isInParty())
 		{
-			player.getParty().getMembers().forEach(pm ->
+			for (Player member : player.getParty().getMembers())
 			{
-				final QuestState qss = getQuestState(pm, false);
-				if ((qss != null) && qss.isStarted() && (qss.getMemoState() == memoState) && !hasQuestItems(player, Q_KALDIS_GOLD_DRAGON) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, pm, true))
+				final QuestState memberState = getQuestState(member, false);
+				if ((memberState != null) && memberState.isStarted() && (memberState.getMemoState() == memoState) && !hasQuestItems(member, Q_KALDIS_GOLD_DRAGON) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, member, true))
 				{
-					candidates.add(qss);
+					candidates.add(memberState);
 				}
-			});
+			}
 		}
 		
 		return candidates.isEmpty() ? null : candidates.get(getRandom(candidates.size()));

@@ -24,6 +24,10 @@ import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.holders.Elementals;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
+/**
+ * Represents an item instance that is currently being held within a trade window.<br>
+ * This class acts as a wrapper for {@code Item} objects to manage their state during the trading process.
+ */
 public class TradeItem
 {
 	private int _objectId;
@@ -48,6 +52,13 @@ public class TradeItem
 	};
 	private final int[] _enchantOptions;
 	
+	/**
+	 * Creates a new {@code TradeItem} based on an existing {@code Item}.<br>
+	 * This constructor copies all relevant properties from the provided {@code Item} object.
+	 * @param item The source {@code Item} to copy data from.
+	 * @param count The quantity of the item for the trade.
+	 * @param price The cost of the item in the trade.
+	 */
 	public TradeItem(Item item, long count, long price)
 	{
 		_objectId = item.getObjectId();
@@ -68,6 +79,13 @@ public class TradeItem
 		_enchantOptions = item.getEnchantOptions();
 	}
 	
+	/**
+	 * Creates a new {@code TradeItem} instance using an item template.<br>
+	 * This constructor initializes the default values for trade properties.
+	 * @param item The {@code ItemTemplate} to use for this trade item.
+	 * @param count The initial quantity of the item.
+	 * @param price The cost of the item in the trade.
+	 */
 	public TradeItem(ItemTemplate item, long count, long price)
 	{
 		_objectId = 0;
@@ -84,6 +102,14 @@ public class TradeItem
 		_enchantOptions = Item.DEFAULT_ENCHANT_OPTIONS;
 	}
 	
+	/**
+	 * Creates a new {@code TradeItem} based on an existing {@code TradeItem}.<br>
+	 * This constructor copies the properties of the provided {@code item}.<br>
+	 * It also updates the count and price to the specified values.
+	 * @param item The source {@code TradeItem} to copy data from.
+	 * @param count The new quantity for this trade item.
+	 * @param price The new price for this trade item.
+	 */
 	public TradeItem(TradeItem item, long count, long price)
 	{
 		_objectId = item.getObjectId();
@@ -105,86 +131,172 @@ public class TradeItem
 		_enchantOptions = item.getEnchantOptions();
 	}
 	
+	/**
+	 * Sets the unique identifier for this trade item.<br>
+	 * This value is used to identify the specific instance in the game world.
+	 * @param objectId The new {@code int} ID to assign to the object.
+	 */
 	public void setObjectId(int objectId)
 	{
 		_objectId = objectId;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for this trade item.<br>
+	 * This value is used to distinguish between different items in a trade.
+	 * @return The {@code int} object ID.
+	 */
 	public int getObjectId()
 	{
 		return _objectId;
 	}
 	
+	/**
+	 * Retrieves the {@code ItemTemplate} associated with this trade item.<br>
+	 * This method returns the base template used for the item.
+	 * @return The {@code ItemTemplate} of the item.
+	 */
 	public ItemTemplate getItem()
 	{
 		return _item;
 	}
 	
+	/**
+	 * Retrieves the location slot of the trade item.<br>
+	 * This value represents where the item is positioned in a trade window.
+	 * @return The integer value of the location slot.
+	 */
 	public int getLocationSlot()
 	{
 		return _location;
 	}
 	
+	/**
+	 * Sets the enchantment level for this trade item.<br>
+	 * This updates the internal {@code _enchant} value.
+	 * @param enchant The new enchantment level to set.
+	 */
 	public void setEnchant(int enchant)
 	{
 		_enchant = enchant;
 	}
 	
+	/**
+	 * Retrieves the current enchantment level of the item.<br>
+	 * This value represents the numeric strength of the enchant.
+	 * @return The {@code int} value of the enchantment.
+	 */
 	public int getEnchant()
 	{
 		return _enchant;
 	}
 	
+	/**
+	 * Retrieves the first custom type value.<br>
+	 * This value is stored in the {@code _type1} field.
+	 * @return The integer value of {@code _type1}.
+	 */
 	public int getCustomType1()
 	{
 		return _type1;
 	}
 	
+	/**
+	 * Retrieves the second custom type value.<br>
+	 * This value is stored in the {@code _type2} field.
+	 * @return The integer value of the second custom type.
+	 */
 	public int getCustomType2()
 	{
 		return _type2;
 	}
 	
+	/**
+	 * Updates the quantity of the item.<br>
+	 * This method sets the {@code _count} field to a new value.
+	 * @param count The new amount for the item.
+	 */
 	public void setCount(long count)
 	{
 		_count = count;
 	}
 	
+	/**
+	 * Returns the current quantity of the item.<br>
+	 * This value represents how many units are in this {@code TradeItem}.
+	 * @return The total count of the items.
+	 */
 	public long getCount()
 	{
 		return _count;
 	}
 	
+	/**
+	 * Retrieves the quantity of items currently in the store.<br>
+	 * This value is stored as a {@code long}.
+	 * @return The total count of items for the store.
+	 */
 	public long getStoreCount()
 	{
 		return _storeCount;
 	}
 	
+	/**
+	 * Updates the price of the trade item.<br>
+	 * This method sets the internal {@code _price} field to a new value.
+	 * @param price The new price to assign to the item.
+	 */
 	public void setPrice(long price)
 	{
 		_price = price;
 	}
 	
+	/**
+	 * Retrieves the price of the trade item.<br>
+	 * This value is returned as a {@code long}.
+	 * @return The current price of the item.
+	 */
 	public long getPrice()
 	{
 		return _price;
 	}
 	
+	/**
+	 * Retrieves the element type of the attack.<br>
+	 * This value is stored as a {@code byte}.
+	 * @return The attack element type.
+	 */
 	public byte getAttackElementType()
 	{
 		return _elemAtkType;
 	}
 	
+	/**
+	 * Retrieves the power level of the attack element.<br>
+	 * This value is used to calculate elemental damage.
+	 * @return the current {@code int} value of the attack element power.
+	 */
 	public int getAttackElementPower()
 	{
 		return _elemAtkPower;
 	}
 	
+	/**
+	 * Retrieves the defense attribute value for a specific element.<br>
+	 * This method accesses the internal array using the provided index.
+	 * @param i The index of the element to retrieve.
+	 * @return The integer value of the defense attribute.
+	 */
 	public int getElementDefAttr(byte i)
 	{
 		return _elemDefAttr[i];
 	}
 	
+	/**
+	 * Retrieves the enchantment options for this trade item.<br>
+	 * This method returns the internal array of enchant values.
+	 * @return an {@code int[]} containing the enchantment options.
+	 */
 	public int[] getEnchantOptions()
 	{
 		return _enchantOptions;

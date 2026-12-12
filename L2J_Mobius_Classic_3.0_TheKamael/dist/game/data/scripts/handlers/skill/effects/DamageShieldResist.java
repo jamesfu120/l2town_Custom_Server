@@ -20,10 +20,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the application of a damage shield resistance effect.<br>
+ * This class modifies the {@code Stat} values associated with damage reduction.<br>
+ * It allows characters to mitigate incoming damage based on specific shield properties.
  * @author Sdw
  */
 public class DamageShieldResist extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code DamageShieldResist} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.<br>
+	 * It applies the values to the {@code Stat.REFLECT_DAMAGE_PERCENT_DEFENSE} stat.
+	 * @param params The set of statistics used to configure this effect.
+	 */
 	public DamageShieldResist(StatSet params)
 	{
 		super(params, Stat.REFLECT_DAMAGE_PERCENT_DEFENSE);

@@ -118,6 +118,7 @@
 		<set name="icon" val="icon.ev_artifact_a1" />
 		<set name="default_action" val="EQUIP" />
 		<set name="bodypart" val="artifact" />
+		<set name="artifactSlot" val="4" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="SILVER" />
 		<set name="is_tradable" val="false" />
@@ -152,7 +153,6 @@
 			<stat type="sDef">680</stat>
 		</stats>
 		<skills>
-			<skill id="8785" level="1" /> <!-- Equip Shield -->
 			<skill id="36546" level="1" /> <!-- Unique Effect: PvP Defense - Shield -->
 			<skill id="35294" level="1" /> <!-- Enhancement Effect: Leviathan Shield -->
 		</skills>
@@ -209,7 +209,6 @@
 			<stat type="sDef">680</stat>
 		</stats>
 		<skills>
-			<skill id="8785" level="1" /> <!-- Equip Shield -->
 			<skill id="36548" level="1" /> <!-- Unique Effect: PvE Defense - Shield -->
 			<skill id="35294" level="1" /> <!-- Enhancement Effect: Leviathan Shield -->
 		</skills>
@@ -266,7 +265,6 @@
 			<stat type="sDef">721</stat>
 		</stats>
 		<skills>
-			<skill id="8785" level="1" /> <!-- Equip Shield -->
 			<skill id="36546" level="1" /> <!-- Unique Effect: PvP Defense - Shield -->
 			<skill id="36548" level="1" /> <!-- Unique Effect: PvE Defense - Shield -->
 			<skill id="35294" level="1" /> <!-- Enhancement Effect: Leviathan Shield -->
@@ -1178,10 +1176,10 @@
 			<stat type="sDef">971</stat>
 		</stats>
 		<skills>
-			<skill id="36546" level="1" /> <!-- Unique Effect: PvP Defense - Shield -->
-			<skill id="36548" level="1" /> <!-- Unique Effect: PvE Defense - Shield -->
 			<skill id="36604" level="1" /> <!-- L-grade Shield Special Buff -->
 			<skill id="36604" level="2" type="ON_ENCHANT" type_value="4" /> <!-- L-grade Shield Special Buff -->
+			<skill id="36546" level="2" /> <!-- Unique Effect: PvP Defense - Shield -->
+			<skill id="36548" level="2" /> <!-- Unique Effect: PvE Defense - Shield -->
 		</skills>
 	</item>
 	<item id="82841" name="Supremacy Leather Helmet" additionalName="Light armor" type="Armor">
@@ -1487,10 +1485,10 @@
 			<stat type="pDef">315</stat>
 		</stats>
 		<skills>
-			<skill id="36547" level="1" /> <!-- Unique Effect: PvP Defense - Sigil -->
-			<skill id="36549" level="1" /> <!-- Unique Effect: PvE Defense - Sigil -->
 			<skill id="36605" level="1" /> <!-- L-grade Sigil Special Buff -->
 			<skill id="36605" level="2" type="ON_ENCHANT" type_value="4" /> <!-- L-grade Sigil Special Buff -->
+			<skill id="36547" level="2" /> <!-- Unique Effect: PvP Defense - Sigil -->
+			<skill id="36549" level="2" /> <!-- Unique Effect: PvE Defense - Sigil -->
 		</skills>
 	</item>
 	<item id="82852" name="Ultimate Death Knight - C - L - Not Available" additionalName="Red" type="Armor">

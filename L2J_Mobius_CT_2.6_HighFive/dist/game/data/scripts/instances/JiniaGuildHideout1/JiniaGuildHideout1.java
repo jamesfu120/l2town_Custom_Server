@@ -19,14 +19,15 @@ package instances.JiniaGuildHideout1;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.instancezone.InstanceWorld;
+import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 
 import quests.Q10284_AcquisitionOfDivineSword.Q10284_AcquisitionOfDivineSword;
 
 /**
- * Jinia Guild Hideout instance zone.
+ * This class defines the logic for the {@code JiniaGuildHideout1} instance zone.<br>
+ * It handles the scripts and mechanics specific to this area.
  * @author Adry_85
  */
 public class JiniaGuildHideout1 extends InstanceScript
@@ -40,36 +41,63 @@ public class JiniaGuildHideout1 extends InstanceScript
 	// Misc
 	private static final int TEMPLATE_ID = 140;
 	
-	private JiniaGuildHideout1()
+	/**
+	 * Initializes the {@code JiniaGuildHideout1} instance.<br>
+	 * Sets up the required template and NPCs for this zone.
+	 */
+	public JiniaGuildHideout1()
 	{
+		super(TEMPLATE_ID);
 		addStartNpc(RAFFORTY);
 		addTalkId(RAFFORTY);
 	}
 	
+	/**
+	 * This method is called when a {@code Player} enters the instance.<br>
+	 * It teleports the player to the starting location.<br>
+	 * If it is the first entry, it updates the quest state for the divine sword quest.
+	 * @param player The {@code Player} who entered the instance.
+	 * @param instance The {@code Instance} being entered.
+	 * @param firstEnter A boolean that is {@code true} if this is the player's first time entering.
+	 */
+	@Override
+	protected void onEnter(Player player, Instance instance, boolean firstEnter)
+	{
+		player.teleToLocation(START_LOC, instance);
+		if (firstEnter)
+		{
+			final QuestState qs = player.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
+			if (qs != null)
+			{
+				qs.setCond(2, true);
+			}
+		}
+	}
+	
+	/**
+	 * Handles the interaction when a {@code Player} talks to an {@code Npc}.<br>
+	 * This method triggers the instance entry logic.
+	 * @param npc The {@code Npc} that is being spoken to.
+	 * @param talker The {@code Player} who initiated the conversation.
+	 * @return The result of the {@code super.onTalk(npc, talker)} call.
+	 */
 	@Override
 	public String onTalk(Npc npc, Player talker)
 	{
 		final QuestState qs = talker.getQuestState(Q10284_AcquisitionOfDivineSword.class.getSimpleName());
 		if ((qs != null) && qs.isCond(1))
 		{
-			enterInstance(talker, TEMPLATE_ID);
-			qs.setCond(2, true);
+			enterInstance(talker, npc, TEMPLATE_ID);
 		}
 		
 		return super.onTalk(npc, talker);
 	}
 	
-	@Override
-	public void onEnterInstance(Player player, InstanceWorld world, boolean firstEntrance)
-	{
-		if (firstEntrance)
-		{
-			world.addAllowed(player);
-		}
-		
-		teleportPlayer(player, START_LOC, world.getInstanceId(), false);
-	}
-	
+	/**
+	 * This is the entry point for the {@code JiniaGuildHideout1} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new JiniaGuildHideout1();

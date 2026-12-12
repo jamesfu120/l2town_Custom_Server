@@ -1621,7 +1621,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>24000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpBlink">
 				<direction>FRONT</direction>
@@ -1746,7 +1746,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>240000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="PhysicalMute" />
 			<effect name="Mute" />
@@ -1842,7 +1842,7 @@
 		<mpConsume>191</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>27557</power>
@@ -1853,12 +1853,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<AIRBIND>100</AIRBIND>
-				<KNOCKBACK>100</KNOCKBACK>
-				<SLEEP>100</SLEEP>
-				<KNOCKDOWN>100</KNOCKDOWN>
-				<SHOCK>100</SHOCK>
-				<HOLD>100</HOLD>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -1890,7 +1887,7 @@
 		<mpConsume>279</mpConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>KNOCKDOWN</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>42645</power>
@@ -1901,11 +1898,9 @@
 				<knockDown>true</knockDown>
 			</effect>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>100</DERANGEMENT>
-				<SLEEP>100</SLEEP>
-				<HOLD>100</HOLD>
-				<SHOCK>100</SHOCK>
-				<CHANGEBODY>100</CHANGEBODY>
+				<CONFUSION>100</CONFUSION>
+				<STUPOR>100</STUPOR>
+				<OBSTRUCTION>100</OBSTRUCTION>
 			</effect>
 			<effect name="BlockActions" />
 		</effects>
@@ -4146,7 +4141,7 @@
 		<magicLevel>99</magicLevel>
 		<mpConsume>1</mpConsume>
 		<reuseDelay>180000</reuseDelay>
-		<trait>PARALYZE</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="9479" toLevel="1" name="Extra Pass">
 		<icon>icon.skill0000</icon>

@@ -94,6 +94,11 @@ public class Q10995_MutualBenefit extends Quest
 		{
 			case "30601-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;

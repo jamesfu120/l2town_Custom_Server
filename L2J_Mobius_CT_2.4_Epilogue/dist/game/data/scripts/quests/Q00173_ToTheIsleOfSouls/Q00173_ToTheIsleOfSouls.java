@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00173_ToTheIsleOfSouls;
 
@@ -27,7 +31,7 @@ import quests.Q00172_NewHorizons.Q00172_NewHorizons;
 
 /**
  * To the Isle of Souls (173)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00173_ToTheIsleOfSouls extends Quest
 {
@@ -61,21 +65,33 @@ public class Q00173_ToTheIsleOfSouls extends Quest
 		String htmltext = event;
 		switch (event)
 		{
-			case "30097-03.htm":
+			case "galladuchi_q0173_03.htm":
 			{
 				st.startQuest();
 				giveItems(player, GALLADUCCIS_ORDER, 1);
 				break;
 			}
-			case "30097-06.html":
+			case "galladuchi_q0173_06.html":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, MAGIC_SWORD_HILT))
+				{
+					htmltext = null;
+					break;
+				}
+				
 				giveItems(player, SCROLL_OF_ESCAPE_KAMAEL_VILLAGE, 1);
 				takeItems(player, MARK_OF_TRAVELER, 1);
 				st.exitQuest(false, true);
 				break;
 			}
-			case "30094-02.html":
+			case "gentler_q0173_02.html":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, GALLADUCCIS_ORDER))
+				{
+					htmltext = null;
+					break;
+				}
+				
 				st.setCond(2, true);
 				takeItems(player, GALLADUCCIS_ORDER, -1);
 				giveItems(player, MAGIC_SWORD_HILT, 1);
@@ -96,37 +112,27 @@ public class Q00173_ToTheIsleOfSouls extends Quest
 	{
 		final QuestState st = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		switch (npc.getId())
+		if (npc.getId() == GENTLER)
 		{
-			case GALLADUCCI:
+			return st.isStarted() ? (st.isCond(1) ? "gentler_q0173_01.html" : "gentler_q0173_03.html") : htmltext;
+		}
+		
+		switch (st.getState())
+		{
+			case State.CREATED:
 			{
-				switch (st.getState())
-				{
-					case State.CREATED:
-					{
-						final QuestState qs = player.getQuestState(Q00172_NewHorizons.class.getSimpleName());
-						htmltext = ((qs != null) && qs.isCompleted() && (player.getRace() == Race.KAMAEL) && hasQuestItems(player, MARK_OF_TRAVELER)) ? "30097-01.htm" : "30097-02.htm";
-						break;
-					}
-					case State.STARTED:
-					{
-						htmltext = (st.isCond(1)) ? "30097-04.html" : "30097-05.html";
-						break;
-					}
-					case State.COMPLETED:
-					{
-						htmltext = getAlreadyCompletedMsg(player);
-						break;
-					}
-				}
+				final QuestState qs = player.getQuestState(Q00172_NewHorizons.class.getSimpleName());
+				htmltext = ((qs != null) && qs.isCompleted() && (player.getRace() == Race.KAMAEL) && hasQuestItems(player, MARK_OF_TRAVELER)) ? "galladuchi_q0173_01.htm" : "galladuchi_q0173_02.htm";
 				break;
 			}
-			case GENTLER:
+			case State.STARTED:
 			{
-				if (st.isStarted())
-				{
-					htmltext = (st.isCond(1)) ? "30094-01.html" : "30094-03.html";
-				}
+				htmltext = (st.isCond(1)) ? "galladuchi_q0173_04.html" : "galladuchi_q0173_05.html";
+				break;
+			}
+			case State.COMPLETED:
+			{
+				htmltext = getAlreadyCompletedMsg(player);
 				break;
 			}
 		}

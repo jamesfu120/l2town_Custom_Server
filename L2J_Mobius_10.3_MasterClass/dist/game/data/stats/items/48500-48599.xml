@@ -11,6 +11,7 @@
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="2" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48502" min="5" max="5" chance="100" /> <!-- Scroll: Enchant Mysterious Weapon -->
 			<item id="29379" min="1" max="1" chance="3.03" /> <!-- Peeves' Purple Potion -->
@@ -55,6 +56,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48502" name="Scroll: Enchant Mysterious Weapon" type="EtcItem">
 		<!-- Can only be used for enchanting Mysterious Dragon Slayer that can be bought for runes from Dragon Slayer Luna in any town. Cannot be used with items that boost enchant success rate. -->
@@ -67,6 +69,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="1" /> <!-- Scroll: Enchant Mysterious Weapon -->
 		</skills>
@@ -82,6 +85,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39204" level="2" /> <!-- Mysterious and Special Weapon Enchant Scroll -->
 		</skills>
@@ -99,6 +103,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="48505" min="1" max="1" chance="30.33" /> <!-- Capsule: +10 Bloody Heavy Armor -->
 			<item id="48506" min="1" max="1" chance="30.33" /> <!-- Capsule: +10 Bloody Light Armor -->
@@ -118,6 +123,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="17435" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Eternal Shield -->
 			<item id="35079" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Helmet - Heavy armor -->
@@ -140,6 +146,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="5" />
 		<set name="extractableCountMax" val="5" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35085" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Helmet - Light armor -->
 			<item id="35086" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Leather Armor - Light armor -->
@@ -161,6 +168,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="6" />
 		<set name="extractableCountMax" val="6" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="35090" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Circlet - Robe -->
 			<item id="35091" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Bloody Eternal Tunic - Robe -->
@@ -182,6 +190,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="2" /> <!-- +5 Zodiac Agathion Cube -->
 		</skills>
@@ -198,6 +207,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="3" /> <!-- +6 Zodiac Agathion Cube -->
 		</skills>
@@ -214,6 +224,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="35147" level="4" /> <!-- +7 Zodiac Agathion Cube -->
 		</skills>
@@ -225,6 +236,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48512" name="NPC Only_Lionel Hunter" type="Weapon">
 		<!-- NPC only weapon -->
@@ -257,6 +269,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48514" name="Red Libra Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Shadow of the Mother Tree. Receive the request by double-clicking the item. Can be played once a day. -->
@@ -268,6 +281,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48515" name="Red Libra Request - Shadow of the Mother Tree" type="EtcItem">
 		<!-- A request issued by the Red Libra Merchants to eliminate monsters in the Shadow of the Mother Tree. -->
@@ -278,6 +292,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48516" name="Medal of Honor" type="EtcItem">
 		<!-- A medal awarded to those who contributed to a faction. Can be exchanged for 100 Faction Points of a desired faction through Ivory Tower Wizard Valleria in the Blackbird Campsite. -->
@@ -288,6 +303,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48517" name="Grand Medal of Honor" type="EtcItem">
 		<!-- An honorable medal awarded to those who contributed greatly to a faction. Can be exchanged for 1000 Faction Points of a desired faction through Ivory Tower Wizard Valleria in the Blackbird Campsite. -->
@@ -298,6 +314,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48518" name="Adventure Guild Cube" type="EtcItem">
 		<!-- A special cube given to the graduates of the Adventure Guild. Use it to obtain the Adventure Guild Supply Box containing growth support items. You can obtain 2 Home Run Balls on the 5th and 10th uses. -->
@@ -307,6 +324,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48519" name="Adventure Guild Supply Box" type="EtcItem">
 		<!-- Use it to obtain 2 Vitality Replenishing Star Candies, and 1 Emperor's Rune (2-hour). -->
@@ -319,6 +337,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="45819" min="1" max="1" chance="100" /> <!-- PA Points Coupon (720 Points) -->
 			<item id="36094" min="2" max="2" chance="100" /> <!-- Vitality Replenishing Star Candy -->
@@ -334,6 +353,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48521" name="Red Libra's Adena Gift Box" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain adena. -->
@@ -342,6 +362,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48522" name="Red Libra's Scroll of Blessing Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to randomly obtain one Scroll of Blessing - R95/R99. -->
@@ -350,6 +371,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48523" name="Red Libra's Rare Earring Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box for restoring the Exhausted Elysium Buffalo. Double-click to obtain one of the following items: Blessed Antharas' Earring, Ramona's Fancy Earring, Helios' Majestic Earring, Orfen's Soul Earring, Lindvior's Earring. -->
@@ -358,6 +380,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48524" name="Red Libra's Rare Ring Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box for restoring the Exhausted Elysium Buffalo. Double-click to obtain one of the following items: Baium's Soul Ring, Tauti's Ring, Queen Ant's Soul Ring, Mimir's Soul Ring, Forgotten Ring of Core, Earth Wyrm's Heart Ring. -->
@@ -366,6 +389,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48525" name="Red Libra's Rare Necklace Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A reward for restoring the Exhausted Elysium Buffalo. Double-click to obtain one of the following items: Blessed Valakas' Necklace, Angel's Necklace, Harnak's Deformed Necklace. -->
@@ -374,6 +398,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48526" name="Red Libra's Talisman Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift for restoring the Exhausted Elysium Buffalo. Double-click to obtain one of the following items: Energy of Longing, Seven Signs' Energy, Sealed Talisman of Longing/ Insanity/ Seven Signs. -->
@@ -382,6 +407,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48527" name="Red Libra's Suit Appearance Stone Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to randomly obtain one White Human Knight Suit or White Assassin Suit Appearance Stone. -->
@@ -390,6 +416,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48528" name="Red Libra's Outfit Appearance Stone Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to randomly obtain one Healer/Chevalier/Kat the Cat/Barbarian Wolf/Valkyrie Outfit Appearance Stone. -->
@@ -398,6 +425,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48529" name="Red Libra's Soul Crystal Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to obtain Kain's, Mermoden's, Leona's, Pantheon's, or Lionel's Soul Crystal Lv. 8. -->
@@ -406,6 +434,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48530" name="Red Libra's Spirit Stone Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to obtain a box containing 3 Top-grade Spirit Stones and 3 Life Stones Instilled with Giants' Power. -->
@@ -414,6 +443,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48531" name="Red Libra's Lv. 5 Legendary Dye Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring Exhausted Elysium Buffalos. Double-click to obtain 10 Lv. 5 Legendary Dyes: STR, DEX, CON, INT, WIT, MEN. -->
@@ -422,6 +452,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48532" name="Red Libra's Seed Bracelet Gift Box" additionalName="Event" type="EtcItem">
 		<!-- A gift box earned for restoring the Exhausted Elysium Buffalo the most. Double-click to obtain one Top-grade/Superior Seed Bracelet. -->
@@ -430,6 +461,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48533" name="Trace of Evil" type="EtcItem">
 		<!-- The item that Corzet asked you to gather after defeating demons in the Silent Valley. -->
@@ -442,6 +474,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48534" name="Dust of Destroyed Demon" type="EtcItem">
 		<!-- The item that Corzet asked you to gather as evidence of defeating demons in the Silent Valley. -->
@@ -454,6 +487,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48535" name="Scroll of Escape: Silent Valley" type="EtcItem">
 		<!-- Use the scroll to teleport to the Silent Valley. -->
@@ -465,6 +499,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48536" name="Soul Quartz" type="EtcItem">
 		<!-- A crystal containing the power of a special soul, which is made by imbuing Clan Shards with the power of magic. Used to summon a Raid Monster through a Soul Summon Stone. -->
@@ -475,6 +510,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48537" name="Bait" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. Normal Fishing Bait. Fishing with this bait has a low chance of yielding a Bluish Box. -->
@@ -486,6 +522,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="price" val="4000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48538" name="Bait" additionalName="R102" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. Fishing bait available from level 102. Fishing with this bait has a low chance of yielding a Reddish Box. -->
@@ -497,6 +534,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="25000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48539" name="Bait" additionalName="R105" type="EtcItem">
 		<!-- Fishing time: 105 sec. Standby time: 15 sec. Fishing bait available from level 105. Fishing with this bait has a low chance of yielding a Reddish Box. -->
@@ -508,6 +546,7 @@
 		<set name="bodypart" val="lhand" />
 		<set name="price" val="30000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48540" name="Rotten Fried Fish" type="EtcItem">
 		<!-- Has no effects. Can be exchanged for fish through the Fishing Guild members in any town. -->
@@ -575,6 +614,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48545" name="Leona Blackbird's Message" type="EtcItem">
 		<!-- A message from Leona Blackbird, seeking the help of warriors in defeating Etis van Etina and restoring peace. -->
@@ -586,6 +626,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48546" name="Token of Etina" type="EtcItem">
 		<!-- A token Etis van Etina gives to those assigned with important missions. Only those carrying out an important mission for Etis van Etina possess it. Take the token to Devianne for further investigation. -->
@@ -597,6 +638,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48547" name="Raw Atelia" type="EtcItem">
 		<!-- Dark Atelia that demons were extracting. It is not fully extracted yet. Gather and take this Dark Atelia to Devianne at the entrance of the Atelia Refinery. -->
@@ -608,6 +650,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48548" name="Origin of Giants" type="EtcItem">
 		<!-- An item you found near the destroyed throne after defeating Helios. It is a part of the life and power source of the Giants. If you gather many, you can use some of the Giants' power. Gather and take them to Leona Blackbird. -->
@@ -619,6 +662,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48549" name="Fragment of Condensed Energy" type="EtcItem">
 		<!-- A fragment of Condensed Energy you can obtain by defeating demons in charge of the key process of refining the Dimensional Energy. Gather these fragments and take them to Devianne at the Atelia Refinery. -->
@@ -631,6 +675,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48550" name="Crystal of Condensed Energy" type="EtcItem">
 		<!-- A crystal of Condensed Energy you can obtain by defeating Dark Atelia Guardians including Atelia Guardian Harke, Atelia Guardian Ergalion and Atelia Guardian Spira. Take it to Devianne to receive an additional reward. -->
@@ -642,6 +687,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48551" name="Olympiad Class Winner's Rune" type="EtcItem">
 		<!-- A reward for the mighty warrior who has taken the first place at the World Olympiad. When in inventory, Vitality bonus +30%, P. Def. +1986, M. Def. +1150, Speed +7, Skill Power +5%. Will be deleted once the Olympiad cycle ends. Cannot be used in the Olympiad. -->
@@ -670,6 +716,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<!-- TODO:
 		-->
 		<skills>
@@ -685,6 +732,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<!-- TODO:
 		-->
 		<skills>
@@ -1231,6 +1279,7 @@
 		<set name="weight" val="1" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48569" name="Angel's Breath" type="EtcItem">
 		<!-- A material item required to infuse the Guard Agathion's Breath. -->
@@ -1239,6 +1288,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="price" val="4500000" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48570" name="Guard Agathion's Book of Growth" type="EtcItem">
 		<!-- Required for upgrading Guard agathions. Increases the agathion's M. Def. When the agathion is enchanted to +4 and higher, enables its primary skills. The enchanting is safe up to +3, the maximum enchant value is +10. Starting from +1, the agathion's secondary skills are enhanced with each enchant value. -->
@@ -1381,6 +1431,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48579" name="Blackbird Clan Basic Box" additionalName="Atelia Refinery" type="EtcItem">
 		<!-- A basic supply box rewarded for helping the Blackbird Clan at the Atelia Refinery. Double-click to see the items inside. -->
@@ -1392,6 +1443,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="1" /> <!-- Blackbird Clan's Small Pack -->
 		</skills>
@@ -1406,6 +1458,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="2" /> <!-- Blackbird Clan's Normal Pack -->
 		</skills>
@@ -1420,6 +1473,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39237" level="3" /> <!-- Blackbird Clan's Large Pack -->
 		</skills>
@@ -1438,6 +1492,7 @@
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9945" level="1" /> <!-- Scroll: Enchant Head Accessory -->
 		</skills>
@@ -1456,6 +1511,7 @@
 		<set name="handler" val="EnchantScrolls" />
 		<set name="immediate_effect" val="true" />
 		<set name="commissionItemType" val="SCROLL_ENCHANT_ARMOR" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="9945" level="1" /> <!-- Scroll: Enchant Head Accessory -->
 		</skills>
@@ -1496,6 +1552,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48586" name="Scroll Fragment: Enchant Savior's Mask" type="EtcItem">
 		<!-- Take several of these to Elikia in Gludio to get Scroll: Enchant Savior's Mask. -->
@@ -1504,6 +1561,7 @@
 		<set name="material" val="LEATHER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48587" name="Goblin Liquor" type="EtcItem">
 		<!-- For 2 min., P./ M. Atk. and Atk. Spd./ Casting Spd. +100%, Acquired XP/ SP +10%. The effect disappears on logout. -->
@@ -1511,6 +1569,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48588" name="Goblin Cudgel" type="EtcItem">
 		<!-- Use it to obtain one of the precious items prepared by Goblin. -->
@@ -1519,6 +1578,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48589" name="Energy of Topaz" type="EtcItem">
 		<!-- Has a chance to produce a Greater Topaz if combined with a level 5 Topaz. -->
@@ -1526,6 +1586,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48590" name="Energy of Ruby" type="EtcItem">
 		<!-- Has a chance to produce a Greater Ruby if combined with a level 5 Ruby. -->
@@ -1533,6 +1594,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48591" name="Energy of Obsidian" type="EtcItem">
 		<!-- Has a chance to produce a Greater Obsidian if combined with a level 5 Obsidian. -->
@@ -1540,6 +1602,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48592" name="Energy of Opal" type="EtcItem">
 		<!-- Has a chance to produce a Greater Opal if combined with a level 5 Opal. -->
@@ -1547,6 +1610,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48593" name="Energy of Emerald" type="EtcItem">
 		<!-- Has a chance to produce a Greater Emerald if combined with a level 5 Emerald. -->
@@ -1554,6 +1618,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48594" name="Energy of Aquamarine" type="EtcItem">
 		<!-- Has a chance to produce a Greater Aquamarine if combined with a level 5 Aquamarine. -->
@@ -1561,6 +1626,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48595" name="Energy of Diamond" type="EtcItem">
 		<!-- Has a chance to produce a Greater Diamond if combined with a level 5 Diamond. -->
@@ -1568,6 +1634,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48596" name="Energy of Pearl" type="EtcItem">
 		<!-- Has a chance to produce a Greater Pearl if combined with a level 5 Pearl. -->
@@ -1575,6 +1642,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48597" name="Energy of Sapphire" type="EtcItem">
 		<!-- Has a chance to produce a Greater Sapphire if combined with a level 5 Sapphire. -->
@@ -1582,6 +1650,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48598" name="Energy of Vital Stone" type="EtcItem">
 		<!-- Has a chance to produce a Greater Vital Stone if combined with a level 5 Vital Stone. -->
@@ -1589,6 +1658,7 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="48599" name="Energy of Garnet" type="EtcItem">
 		<!-- Has a chance to produce a Greater Garnet if combined with a level 5 Garnet. -->
@@ -1596,5 +1666,6 @@
 		<set name="material" val="LIQUID" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

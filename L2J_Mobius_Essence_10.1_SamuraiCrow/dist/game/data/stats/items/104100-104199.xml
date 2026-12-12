@@ -915,6 +915,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40644" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104167" name="Defense Scroll" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Buffs and debuffs applied to the target remain even after their death. Duration: 20 min. Cooldown: 1 min. The effect does not remain after death. -->
@@ -926,6 +929,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40645" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104168" name="Defense Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Buffs and debuffs applied to the target remain even after their death. Duration: 20 min. Cooldown: 1 min. The effect does not remain after death. -->
@@ -937,6 +943,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40646" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104169" name="Defense Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Added (Time-limited), will add a tip that appears when using the skill. -->
@@ -948,6 +957,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40647" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104170" name="Defense Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Added (Time-limited), will add a tip that appears when using the skill. -->
@@ -959,6 +971,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40648" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104171" name="Defense Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Added (Time-limited), will add a tip that appears when using the skill. -->
@@ -970,6 +985,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40649" level="1" /> <!-- Defense Scroll -->
+		</skills>
 	</item>
 	<item id="104172" name="Defense Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. Buffs and debuffs applied to the target remain even after their death. Duration: 20 min. Cooldown: 1 min. The effect does not remain after death. -->
@@ -981,6 +999,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40650" level="1" /> <!-- Defense Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104173" name="Berserker's Scroll" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -992,6 +1013,9 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40651" level="1" /> <!-- Berserker's Scroll -->
+		</skills>
 	</item>
 	<item id="104174" name="Berserker's Scroll" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -1024,6 +1048,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40653" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104176" name="Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -1035,6 +1062,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40654" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104177" name="Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -1046,6 +1076,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40655" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104178" name="Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -1057,6 +1090,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40656" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104179" name="Berserker's Scroll (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Buff effect>. STR/ INT +1. Atk. Spd./ Casting Spd. +100. Speed +5. Skill Power +5%. Max HP/ MP +5%. Acquired XP/ SP +30%. Paralysis/ Silence/ Fear Resistance +15%. Duration: 20 min. Cooldown: 1 min. The effect remains after death. -->
@@ -1068,6 +1104,9 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<skills>
+			<skill id="40657" level="1" /> <!-- Berserker's Scroll (Time-limited) -->
+		</skills>
 	</item>
 	<item id="104180" name="Hunter's Armor Change Coupon (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- To change the Hunter's armor type, use this coupon and pay a fee. -->

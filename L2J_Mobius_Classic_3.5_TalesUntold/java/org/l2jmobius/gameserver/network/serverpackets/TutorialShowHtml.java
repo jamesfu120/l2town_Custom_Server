@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 
 /**
- * TutorialShowHtml server packet implementation.
+ * This class handles the {@code TutorialShowHtml} server packet.<br>
+ * It is used to display HTML content as part of a tutorial for the client.
  * @author Mobius
  */
 public class TutorialShowHtml extends AbstractHtmlPacket
@@ -37,12 +38,24 @@ public class TutorialShowHtml extends AbstractHtmlPacket
 	
 	private final int _type;
 	
+	/**
+	 * Creates a new {@code TutorialShowHtml} packet with default settings.<br>
+	 * This constructor sets the window type to {@code NORMAL_WINDOW}.
+	 * @param html The HTML content to be displayed.
+	 */
 	public TutorialShowHtml(String html)
 	{
 		super(html);
 		_type = NORMAL_WINDOW;
 	}
 	
+	/**
+	 * Creates a new {@code TutorialShowHtml} packet.<br>
+	 * This method sets the NPC ID, HTML content, and window type.
+	 * @param npcObjId The unique identifier of the NPC object.
+	 * @param html The HTML string to be displayed in the tutorial window.
+	 * @param type The window size type for the display.
+	 */
 	public TutorialShowHtml(int npcObjId, String html, int type)
 	{
 		super(npcObjId, html);
@@ -57,6 +70,11 @@ public class TutorialShowHtml extends AbstractHtmlPacket
 		buffer.writeString(getHtml());
 	}
 	
+	/**
+	 * Retrieves the scope associated with this HTML action.<br>
+	 * This method returns the specific {@code HtmlActionScope} for tutorial content.
+	 * @return the {@code HtmlActionScope} value.
+	 */
 	@Override
 	public HtmlActionScope getScope()
 	{

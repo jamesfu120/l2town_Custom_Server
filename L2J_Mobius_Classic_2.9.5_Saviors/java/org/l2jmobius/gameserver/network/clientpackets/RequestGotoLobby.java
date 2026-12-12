@@ -20,7 +20,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.serverpackets.CharSelectionInfo;
 
 /**
- * (ch)
+ * This packet is sent by the client to request a transition to the lobby.<br>
+ * It handles the initial request for moving from the character selection screen.
  * @author KenM
  */
 public class RequestGotoLobby extends ClientPacket

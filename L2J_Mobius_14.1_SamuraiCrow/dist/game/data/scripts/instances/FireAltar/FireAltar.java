@@ -26,7 +26,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.mechanics.script.InstanceScript;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
-import org.l2jmobius.gameserver.mechanics.script.newquestdata.QuestCondType;
+import org.l2jmobius.gameserver.mechanics.script.newquest.QuestCondType;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.network.serverpackets.quest.ExQuestNotification;
 import quests.Q10566_AncientWarSpirits.Q10566_AncientWarSpirits;
 
 /**
+ * Handles the logic for the {@code FireAltar} instance.<br>
+ * This script manages quest progression and interactions within this specific zone.
  * @author CostyKiller
  */
 public class FireAltar extends InstanceScript
@@ -117,6 +119,11 @@ public class FireAltar extends InstanceScript
 	private static final int SPAWN_HERMODT_DELAY = 72000;
 	private static final int SPIRIT_MESSAGE_DELAY = 10000;
 	
+	/**
+	 * Initializes the {@code FireAltar} instance script.<br>
+	 * Sets up required IDs for events, spawns, and interactions.<br>
+	 * Calls the super constructor with the template ID.
+	 */
 	public FireAltar()
 	{
 		super(TEMPLATE_ID);
@@ -130,12 +137,13 @@ public class FireAltar extends InstanceScript
 		addKillId(FIRE_ALTAR);
 	}
 	
-	@Override
-	public void onInstanceCreated(Instance activeInstance, Player player)
-	{
-		activeInstance.setStatus(INITIAL_STAGE);
-	}
-	
+	/**
+	 * Handles the entry, the mission requests and the altar pages of the Fire Altar instance.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 * @return A {@code String} representing the result of the event.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -159,10 +167,11 @@ public class FireAltar extends InstanceScript
 			case "startMission":
 			{
 				final Instance world = player.getInstanceWorld();
-				if (isInInstance(world))
+				if (isInInstance(world) && (npc != null) && npc.isScriptValue(0))
 				{
+					npc.setScriptValue(1);
 					showOnScreenMsg(player, NpcStringId.THE_SUMMONING_RITUAL_HAS_STARTED_PLEASE_DON_T_DISTURB_ME, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("ANNOUNCE_RITUAL", DELAY_RITUAL_ANNOUNCE, null, player);
+					startScriptTimer("ANNOUNCE_RITUAL", DELAY_RITUAL_ANNOUNCE, player);
 				}
 				break;
 			}
@@ -177,13 +186,38 @@ public class FireAltar extends InstanceScript
 				finishInstance(player);
 				break;
 			}
+			case "32684.html":
+			case "32693.html":
+			case "32694.html":
+			case "32695.html":
+			case "32696.html":
+			{
+				return event;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the ritual timers of the Fire Altar instance.<br>
+	 * It manages ritual progression, monster spawning, and player notifications.
+	 * @param event The name of the timer event.
+	 * @param npc The {@code Npc} involved in the event.
+	 * @param player The {@code Player} interacting with the instance.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "ANNOUNCE_RITUAL":
 			{
 				final Instance world = player.getInstanceWorld();
 				if (isInInstance(world))
 				{
 					showOnScreenMsg(player, NpcStringId.THE_SUMMONING_RITUAL_HAS_STARTED_PROTECT_THE_FIRE_ALTAR_UNTIL_ALL_ANCIENT_WAR_SPIRITS_ARE_SUMMONED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("BEGIN_RITUAL", DELAY_RITUAL_BEGIN, null, player);
+					startScriptTimer("BEGIN_RITUAL", DELAY_RITUAL_BEGIN, player);
 				}
 				break;
 			}
@@ -205,26 +239,26 @@ public class FireAltar extends InstanceScript
 				showOnScreenMsg(player, NpcStringId.THE_SUMMONING_RITUAL_HAS_BEGUN_KILL_THE_ENEMIES_THAT_ARE_TRYING_TO_INTERRUPT_IT, ExShowScreenMessage.TOP_CENTER, 5000, true);
 				
 				// Schedule all event timers.
-				startQuestTimer("CHECK_PROGRESS", DELAY_PROGRESS_CHECK, null, player, true);
-				startQuestTimer("SPAWN_WAVE1_MONSTERS", SPAWN_WAVE1_DELAY, null, player);
+				startScriptTimer("CHECK_PROGRESS", DELAY_PROGRESS_CHECK, player, true);
+				startScriptTimer("SPAWN_WAVE1_MONSTERS", SPAWN_WAVE1_DELAY, player);
 				
-				startQuestTimer("PRAY_FOR_BRAKKI", PRAY_BRAKKI_DELAY, null, player);
-				startQuestTimer("SPAWN_BRAKKI", SPAWN_BRAKKI_DELAY, null, player);
+				startScriptTimer("PRAY_FOR_BRAKKI", PRAY_BRAKKI_DELAY, player);
+				startScriptTimer("SPAWN_BRAKKI", SPAWN_BRAKKI_DELAY, player);
 				
-				startQuestTimer("SPAWN_WAVE2_MONSTERS", SPAWN_WAVE2_DELAY, null, player);
+				startScriptTimer("SPAWN_WAVE2_MONSTERS", SPAWN_WAVE2_DELAY, player);
 				
-				startQuestTimer("PRAY_FOR_KIRUNA", PRAY_KIRUNA_DELAY, null, player);
-				startQuestTimer("SPAWN_KIRUNA", SPAWN_KIRUNA_DELAY, null, player);
+				startScriptTimer("PRAY_FOR_KIRUNA", PRAY_KIRUNA_DELAY, player);
+				startScriptTimer("SPAWN_KIRUNA", SPAWN_KIRUNA_DELAY, player);
 				
-				startQuestTimer("SPAWN_WAVE3_MONSTERS", SPAWN_WAVE3_DELAY, null, player);
+				startScriptTimer("SPAWN_WAVE3_MONSTERS", SPAWN_WAVE3_DELAY, player);
 				
-				startQuestTimer("PRAY_FOR_TONAR", PRAY_TONAR_DELAY, null, player);
-				startQuestTimer("SPAWN_TONAR", SPAWN_TONAR_DELAY, null, player);
+				startScriptTimer("PRAY_FOR_TONAR", PRAY_TONAR_DELAY, player);
+				startScriptTimer("SPAWN_TONAR", SPAWN_TONAR_DELAY, player);
 				
-				startQuestTimer("SPAWN_WAVE4_MONSTERS", SPAWN_WAVE4_DELAY, null, player);
+				startScriptTimer("SPAWN_WAVE4_MONSTERS", SPAWN_WAVE4_DELAY, player);
 				
-				startQuestTimer("PRAY_FOR_HERMODT", PRAY_HERMODT_DELAY, null, player);
-				startQuestTimer("SPAWN_HERMODT", SPAWN_HERMODT_DELAY, null, player);
+				startScriptTimer("PRAY_FOR_HERMODT", PRAY_HERMODT_DELAY, player);
+				startScriptTimer("SPAWN_HERMODT", SPAWN_HERMODT_DELAY, player);
 				break;
 			}
 			case "PRAY_FOR_BRAKKI":
@@ -247,7 +281,7 @@ public class FireAltar extends InstanceScript
 				world.spawnGroup("BRAKKI");
 				world.setStatus(STAGE1);
 				showOnScreenMsg(player, NpcStringId.THE_WISE_BRAKKI_IS_SUMMONED_THE_RITUAL_CONTINUES, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				startQuestTimer("BRAKKI_MESSAGE", SPIRIT_MESSAGE_DELAY, null, player);
+				startScriptTimer("BRAKKI_MESSAGE", SPIRIT_MESSAGE_DELAY, player);
 				break;
 			}
 			case "BRAKKI_MESSAGE":
@@ -293,7 +327,7 @@ public class FireAltar extends InstanceScript
 				world.spawnGroup("KIRUNA");
 				world.setStatus(STAGE2);
 				showOnScreenMsg(player, NpcStringId.THE_VALIANT_KIRUNA_IS_SUMMONED_THE_RITUAL_CONTINUES, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				startQuestTimer("KIRUNA_MESSAGE", SPIRIT_MESSAGE_DELAY, null, player);
+				startScriptTimer("KIRUNA_MESSAGE", SPIRIT_MESSAGE_DELAY, player);
 				break;
 			}
 			case "KIRUNA_MESSAGE":
@@ -324,7 +358,7 @@ public class FireAltar extends InstanceScript
 				world.spawnGroup("TONAR");
 				world.setStatus(STAGE3);
 				showOnScreenMsg(player, NpcStringId.THE_DREADFUL_TONAR_IS_SUMMONED_THE_RITUAL_CONTINUES, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				startQuestTimer("TONAR_MESSAGE", SPIRIT_MESSAGE_DELAY, null, player);
+				startScriptTimer("TONAR_MESSAGE", SPIRIT_MESSAGE_DELAY, player);
 				break;
 			}
 			case "TONAR_MESSAGE":
@@ -355,7 +389,7 @@ public class FireAltar extends InstanceScript
 				world.spawnGroup("HERMODT");
 				world.setStatus(STAGE4);
 				showOnScreenMsg(player, NpcStringId.THE_INDOMITABLE_HERMODT_IS_SUMMONED_ALL_OF_THE_ANCIENT_WAR_SPIRITS_ARE_SUMMONED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-				startQuestTimer("HERMODT_MESSAGE", SPIRIT_MESSAGE_DELAY, null, player);
+				startScriptTimer("HERMODT_MESSAGE", SPIRIT_MESSAGE_DELAY, player);
 				break;
 			}
 			case "HERMODT_MESSAGE":
@@ -385,7 +419,7 @@ public class FireAltar extends InstanceScript
 				}
 				else
 				{
-					cancelQuestTimer("KEEP_ATTACKING", npc, null);
+					cancelScriptTimer("KEEP_ATTACKING", npc);
 				}
 				break;
 			}
@@ -403,7 +437,7 @@ public class FireAltar extends InstanceScript
 					if ((world.getStatus() == STAGE4) && (world.getAliveNpcCount(MONSTERS) == 0))
 					{
 						showOnScreenMsg(player, NpcStringId.THE_SUMMONING_RITUAL_IS_OVER_THANK_YOU_FOR_DEFENDING_THE_FIRE_ALTAR, ExShowScreenMessage.TOP_CENTER, 5000, true);
-						startQuestTimer("END_MISSION", DELAY_MISSION_END, npc, player);
+						startScriptTimer("END_MISSION", DELAY_MISSION_END, npc, player);
 					}
 				}
 				break;
@@ -418,34 +452,37 @@ public class FireAltar extends InstanceScript
 					{
 						showOnScreenMsg(player, NpcStringId.THE_SUMMONING_RITUAL_IS_OVER_TO_COMPLETE_THE_MISSION_TALK_TO_TARKAI_ZU_DUDA_MARA, ExShowScreenMessage.TOP_CENTER, 5000, true);
 					}
-				}
-				else
-				{
-					showOnScreenMsg(player, NpcStringId.THE_FIRE_ALTAR_IS_DESTROYED_YOU_HAVE_FAILED_THE_MISSION, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					finishInstance(player);
+					else
+					{
+						showOnScreenMsg(player, NpcStringId.THE_FIRE_ALTAR_IS_DESTROYED_YOU_HAVE_FAILED_THE_MISSION, ExShowScreenMessage.TOP_CENTER, 5000, true);
+						finishInstance(player);
+					}
 				}
 				
 				// Remove progress timer.
-				cancelQuestTimer("CHECK_PROGRESS", npc, player);
+				cancelScriptTimer("CHECK_PROGRESS", player);
 				break;
 			}
-			case "32684.html":
-			case "32693.html":
-			case "32694.html":
-			case "32695.html":
-			case "32696.html":
-			{
-				return event;
-			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
 	/**
-	 * Helper method to validate altar state and reduce code duplication
-	 * @param player The player to get the instance from
-	 * @return true if the instance and altar are valid, false otherwise
+	 * This method is called when a new instance is created.<br>
+	 * It initializes the status of the {@code activeInstance}.
+	 * @param activeInstance The {@code Instance} that was just created.
+	 * @param player The {@code Player} who entered the instance.
+	 */
+	@Override
+	public void onInstanceCreated(Instance activeInstance, Player player)
+	{
+		activeInstance.setStatus(INITIAL_STAGE);
+	}
+	
+	/**
+	 * Checks if the player is currently inside a valid instance.<br>
+	 * It also verifies that the fire altar NPC exists and is alive.
+	 * @param player The {@code Player} to check.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	private boolean validateAltarState(Player player)
 	{
@@ -459,6 +496,14 @@ public class FireAltar extends InstanceScript
 		return (fireAltar != null) && !fireAltar.isDead();
 	}
 	
+	/**
+	 * Handles the first interaction between a player and an NPC.<br>
+	 * This method determines which dialogue file to show based on the NPC ID.<br>
+	 * It also checks the instance status for specific progression logic.
+	 * @param npc The {@code Npc} that is being interacted with.
+	 * @param player The {@code Player} who initiated the conversation.
+	 * @return A string representing the path to the HTML dialogue file or {@code null}.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -498,7 +543,6 @@ public class FireAltar extends InstanceScript
 							return "32684-started.html";
 						}
 						
-						npc.setScriptValue(1);
 						return "32684.html";
 					}
 					case STAGE1:
@@ -525,6 +569,12 @@ public class FireAltar extends InstanceScript
 		return null;
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns in the instance.<br>
+	 * It initializes specific behaviors for different monster types.<br>
+	 * It also configures the visual effects and AI for the fire altar.
+	 * @param npc The {@code Npc} that was just spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
@@ -563,9 +613,11 @@ public class FireAltar extends InstanceScript
 	}
 	
 	/**
-	 * Helper method to setup monster attack behavior
-	 * @param npc The monster to setup
-	 * @param world The instance world
+	 * Configures a monster to attack the fire altar.<br>
+	 * This method sets the target and AI intentions for the {@code Npc}.<br>
+	 * It also starts a repeating timer to maintain the attack behavior.
+	 * @param npc The {@code Npc} that will perform the attack.
+	 * @param world The {@code Instance} where the action takes place.
 	 */
 	private void setupMonsterAttack(Npc npc, Instance world)
 	{
@@ -582,9 +634,18 @@ public class FireAltar extends InstanceScript
 		npc.getAI().setIntentionAttack(fireAltar);
 		
 		// Repeating timer needed to keep monsters attacking.
-		startQuestTimer("KEEP_ATTACKING", DELAY_KEEP_ATTACKING, npc, null, true);
+		startScriptTimer("KEEP_ATTACKING", DELAY_KEEP_ATTACKING, npc, true);
 	}
 	
+	/**
+	 * Handles logic when a player attacks an {@code Npc}.<br>
+	 * This method checks the current health of the target.<br>
+	 * It triggers specific messages and effects based on damage thresholds.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the target.
+	 * @param isSummon Indicates if the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
@@ -610,6 +671,14 @@ public class FireAltar extends InstanceScript
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed.<br>
+	 * It handles specific logic for different monster types and the fire altar.<br>
+	 * It can trigger new spawns or end the instance mission.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who killed the entity.
+	 * @param isSummon A boolean indicating if the kill was from a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
@@ -629,7 +698,7 @@ public class FireAltar extends InstanceScript
 				if (getRandom(100) < KEEPER_TREE_SPAWN_CHANCE)
 				{
 					addSpawn(ENRAGED_WILD_KEEPER_TREE, killer, true, 60000, false, killer.getInstanceId());
-					startQuestTimer("ENRAGED_WILD_KEEPER_TREE_SPAWN_MESSAGE", 1000, npc, killer);
+					startScriptTimer("ENRAGED_WILD_KEEPER_TREE_SPAWN_MESSAGE", 1000, npc, killer);
 				}
 				break;
 			}
@@ -649,13 +718,18 @@ public class FireAltar extends InstanceScript
 				if (player != null)
 				{
 					showOnScreenMsg(player, NpcStringId.DESPITE_OUR_BEST_EFFORTS_THE_FIRE_ALTAR_HAS_BEEN_DESTROYED, ExShowScreenMessage.TOP_CENTER, 5000, true);
-					startQuestTimer("END_MISSION", DELAY_MISSION_END, npc, player);
+					startScriptTimer("END_MISSION", DELAY_MISSION_END, npc, player);
 				}
 				break;
 			}
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code FireAltar} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new FireAltar();

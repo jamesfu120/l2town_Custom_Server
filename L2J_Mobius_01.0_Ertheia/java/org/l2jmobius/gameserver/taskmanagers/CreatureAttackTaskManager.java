@@ -22,7 +22,6 @@ package org.l2jmobius.gameserver.taskmanagers;
 
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -32,7 +31,8 @@ import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.network.serverpackets.Attack;
 
 /**
- * Creature Attack task manager class.
+ * Manages the execution of attack tasks for {@code Creature} entities.<br>
+ * It handles the logic required to process attacks within the game world.
  * @author Mobius
  */
 public class CreatureAttackTaskManager
@@ -42,6 +42,10 @@ public class CreatureAttackTaskManager
 	private static final int POOL_SIZE = 300;
 	private static final int TASK_DELAY = 10;
 	
+	/**
+	 * Initializes a new instance of the {@code CreatureAttackTaskManager}.<br>
+	 * This constructor is protected to restrict instantiation.
+	 */
 	protected CreatureAttackTaskManager()
 	{
 	}
@@ -64,19 +68,18 @@ public class CreatureAttackTaskManager
 			}
 			
 			final long currentTime = System.currentTimeMillis();
-			final Iterator<Entry<Creature, ScheduledAttack>> iterator = _creatureAttackData.entrySet().iterator();
-			Entry<Creature, ScheduledAttack> entry;
+			final Iterator<Creature> iterator = _creatureAttackData.keySet().iterator();
+			Creature creature;
 			ScheduledAttack scheduledAttack;
 			
 			while (iterator.hasNext())
 			{
-				entry = iterator.next();
-				scheduledAttack = entry.getValue();
+				creature = iterator.next();
+				scheduledAttack = _creatureAttackData.get(creature);
 				
-				if (currentTime >= scheduledAttack.endTime)
+				if ((scheduledAttack != null) && (currentTime >= scheduledAttack.endTime))
 				{
 					iterator.remove();
-					final Creature creature = entry.getKey();
 					TYPE_SELECT: switch (scheduledAttack.type)
 					{
 						case NORMAL:
@@ -118,40 +121,81 @@ public class CreatureAttackTaskManager
 			}
 			
 			final long currentTime = System.currentTimeMillis();
-			final Iterator<Entry<Creature, ScheduledFinish>> iterator = _creatureFinishData.entrySet().iterator();
-			Entry<Creature, ScheduledFinish> entry;
+			final Iterator<Creature> iterator = _creatureFinishData.keySet().iterator();
+			Creature creature;
 			ScheduledFinish scheduledFinish;
 			
 			while (iterator.hasNext())
 			{
-				entry = iterator.next();
-				scheduledFinish = entry.getValue();
+				creature = iterator.next();
+				scheduledFinish = _creatureFinishData.get(creature);
 				
-				if (currentTime >= scheduledFinish.endTime)
+				if ((scheduledFinish != null) && (currentTime >= scheduledFinish.endTime))
 				{
 					iterator.remove();
-					final Creature creature = entry.getKey();
 					creature.onAttackFinish(scheduledFinish.attack);
 				}
 			}
 		}
 	}
 	
+	/**
+	 * Handles the logic for a standard single-hit attack.<br>
+	 * This method schedules a {@code ScheduledAttackType.NORMAL} task.<br>
+	 * It is used when an attack does not involve dual-strike mechanics.
+	 * @param creature The {@code Creature} being attacked.
+	 * @param weapon The {@code Weapon} used for the attack.
+	 * @param attack The {@code Attack} data packet.
+	 * @param hitTime The time at which the hit occurs.
+	 * @param attackTime The total duration of the attack.
+	 */
 	public void onHitTimeNotDual(Creature creature, Weapon weapon, Attack attack, int hitTime, int attackTime)
 	{
 		scheduleAttack(ScheduledAttackType.NORMAL, creature, weapon, attack, hitTime, attackTime, 0, hitTime);
 	}
 	
+	/**
+	 * Handles the timing for the first hit of a dual attack.<br>
+	 * This method schedules the initial part of a two-hit sequence.
+	 * @param creature The {@code Creature} being attacked.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param attack The {@code Attack} data for this action.
+	 * @param hitTime The time at which the first hit occurs.
+	 * @param attackTime The total duration of the attack animation.
+	 * @param delayForSecondAttack The time delay before the second hit happens.
+	 */
 	public void onFirstHitTimeForDual(Creature creature, Weapon weapon, Attack attack, int hitTime, int attackTime, int delayForSecondAttack)
 	{
 		scheduleAttack(ScheduledAttackType.DUAL_FIRST, creature, weapon, attack, hitTime, attackTime, delayForSecondAttack, hitTime);
 	}
 	
+	/**
+	 * Handles the timing for the second hit of a dual attack.<br>
+	 * This method schedules the second part of a dual attack sequence.
+	 * @param creature The {@code Creature} being attacked.
+	 * @param weapon The {@code Weapon} used to perform the attack.
+	 * @param attack The {@code Attack} data for the current action.
+	 * @param hitTime The time at which the hit occurs.
+	 * @param attackTime The total duration of the attack.
+	 * @param delayForSecondAttack The delay before the second hit happens.
+	 */
 	public void onSecondHitTimeForDual(Creature creature, Weapon weapon, Attack attack, int hitTime, int attackTime, int delayForSecondAttack)
 	{
 		scheduleAttack(ScheduledAttackType.DUAL_SECOND, creature, weapon, attack, hitTime, attackTime, delayForSecondAttack, delayForSecondAttack);
 	}
 	
+	/**
+	 * Schedules a new attack task for a specific creature.<br>
+	 * This method adds the attack to an existing pool or creates a new one if needed.
+	 * @param type The {@code ScheduledAttackType} of the attack.
+	 * @param creature The {@code Creature} performing the attack.
+	 * @param weapon The {@code Weapon} used for the attack.
+	 * @param attack The {@code Attack} data packet.
+	 * @param hitTime The time at which the hit occurs.
+	 * @param attackTime The time at which the attack starts.
+	 * @param delayForSecondAttack The delay before the second attack in a dual sequence.
+	 * @param taskDelay The base delay for the task execution.
+	 */
 	private void scheduleAttack(ScheduledAttackType type, Creature creature, Weapon weapon, Attack attack, int hitTime, int attackTime, int delayForSecondAttack, int taskDelay)
 	{
 		final ScheduledAttack scheduledAttack = new ScheduledAttack(type, weapon, attack, hitTime, attackTime, delayForSecondAttack, taskDelay + System.currentTimeMillis());
@@ -171,6 +215,13 @@ public class CreatureAttackTaskManager
 		ATTACK_POOLS.add(pool);
 	}
 	
+	/**
+	 * Handles the completion of an attack for a specific creature.<br>
+	 * This method schedules the finish event based on the provided delay.
+	 * @param creature The {@code Creature} that performed the attack.
+	 * @param attack The {@code Attack} object associated with the action.
+	 * @param taskDelay The amount of time to wait before finishing the task.
+	 */
 	public void onAttackFinish(Creature creature, Attack attack, int taskDelay)
 	{
 		final ScheduledFinish scheduledFinish = new ScheduledFinish(attack, taskDelay + System.currentTimeMillis());
@@ -190,6 +241,12 @@ public class CreatureAttackTaskManager
 		FINISH_POOLS.add(pool);
 	}
 	
+	/**
+	 * Stops all scheduled attacks for a specific creature.<br>
+	 * This method removes the {@code creature} from both attack and finish pools.<br>
+	 * It ensures that no further attack tasks are processed for this entity.
+	 * @param creature The {@code Creature} whose attacks should be cancelled.
+	 */
 	public void abortAttack(Creature creature)
 	{
 		for (Map<Creature, ScheduledAttack> pool : ATTACK_POOLS)
@@ -250,6 +307,11 @@ public class CreatureAttackTaskManager
 		DUAL_SECOND,
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code CreatureAttackTaskManager}.<br>
+	 * Use this method to access the global manager for creature attack tasks.
+	 * @return The single shared instance of {@code CreatureAttackTaskManager}.
+	 */
 	public static CreatureAttackTaskManager getInstance()
 	{
 		return SingletonHolder.INSTANCE;

@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ExEnchantRetryToPutItemFai
 import org.l2jmobius.gameserver.network.serverpackets.ExEnchantRetryToPutItemOk;
 
 /**
+ * Handles a request from the client to retry placing items into an enchantment slot.<br>
+ * This packet is used when a player attempts to re-insert items after a failed enchantment process.
  * @author Sdw
  */
 public class RequestNewEnchantRetryToPutItems extends ClientPacket

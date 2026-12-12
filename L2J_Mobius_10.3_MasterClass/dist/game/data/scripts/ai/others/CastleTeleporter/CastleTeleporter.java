@@ -32,7 +32,8 @@ import org.l2jmobius.gameserver.util.ArrayUtil;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Castle Teleporter AI.
+ * This class handles the artificial intelligence for the {@code CastleTeleporter} NPC.<br>
+ * It manages the logic required to teleport players between different castle locations.
  * @author malyelfik, St3eT
  */
 public class CastleTeleporter extends Script
@@ -65,6 +66,10 @@ public class CastleTeleporter extends Script
 	};
 	// @formatter:on
 	
+	/**
+	 * Private constructor for the {@code CastleTeleporter} class.<br>
+	 * This constructor initializes the NPC IDs and talk IDs required for the script.
+	 */
 	private CastleTeleporter()
 	{
 		addStartNpc(MASS_TELEPORTERS);
@@ -75,6 +80,14 @@ public class CastleTeleporter extends Script
 		addFirstTalkId(SIEGE_TELEPORTERS);
 	}
 	
+	/**
+	 * Handles specific events for the {@code CastleTeleporter} script.<br>
+	 * It processes teleport requests and mass teleportation logic based on the event string.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The resulting event string or the result of the super class method.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -89,7 +102,7 @@ public class CastleTeleporter extends Script
 				{
 					final Siege siege = npc.getCastle().getSiege();
 					final int time = (siege.isInProgress() && (siege.getControlTowerCount() == 0)) ? 480000 : 30000;
-					startQuestTimer("MASS_TELEPORT", time, npc, null);
+					startScriptTimer("MASS_TELEPORT", time, npc);
 					npc.setScriptValue(1);
 				}
 				
@@ -150,6 +163,22 @@ public class CastleTeleporter extends Script
 				}
 				break;
 			}
+		}
+		
+		return null;
+	}
+	
+	/**
+	 * Handles the mass teleport timer, moving everyone in the room inside the castle.
+	 * @param event The name of the timer.
+	 * @param npc The mass teleporter.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
 			case "MASS_TELEPORT":
 			{
 				final int region = MapRegionData.getInstance().getMapRegionLocId(npc.getX(), npc.getY());
@@ -167,10 +196,16 @@ public class CastleTeleporter extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * Determines the correct HTML file to display when a player talks to an {@code Npc} for the first time.<br>
+	 * This method checks if the {@code Npc} is a mass teleporter or if the {@code Player} is a defender.<br>
+	 * It returns the filename based on the current siege state and ownership permissions.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} entity initiating the conversation.
+	 * @return A {@code String} representing the name of the HTML file to be displayed.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
@@ -192,6 +227,15 @@ public class CastleTeleporter extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * Calculates a random teleport destination based on provided parameters.<br>
+	 * It selects one of three possible locations using a weighted random chance.
+	 * @param npcParams The {@code StatSet} containing the coordinate data.
+	 * @param paramName1 The identifier for the first set of coordinates.
+	 * @param paramName2 The identifier for the second set of coordinates.
+	 * @param paramName3 The identifier for the third set of coordinates.
+	 * @return A {@code Location} object representing the chosen destination.
+	 */
 	private Location getTeleportLocation(StatSet npcParams, String paramName1, String paramName2, String paramName3)
 	{
 		final Location loc;
@@ -211,9 +255,17 @@ public class CastleTeleporter extends Script
 		return loc;
 	}
 	
+	/**
+	 * Retrieves the specific HTML name for a given {@code Npc}.<br>
+	 * It maps certain NPC IDs to predefined teleporter names.<br>
+	 * If no match is found, it returns the ID as a string.
+	 * @param npc The {@code Npc} object to check.
+	 * @return The HTML name or the NPC ID as a string.
+	 */
 	private String getHtmlName(Npc npc)
 	{
-		switch (npc.getId())
+		final int npcId = npc.getId();
+		switch (npcId)
 		{
 			case 35092:
 			case 35134:
@@ -247,14 +299,27 @@ public class CastleTeleporter extends Script
 			}
 		}
 		
-		return String.valueOf(npc.getId());
+		return String.valueOf(npcId);
 	}
 	
+	/**
+	 * Checks if the {@code Player} has permission to use the {@code Npc}.<br>
+	 * This returns {@code true} if the player is a GM.<br>
+	 * It also returns {@code true} if the player is the leader of the clan that owns the castle.
+	 * @param player The {@code Player} checking for permission.
+	 * @param npc The {@code Npc} being interacted with.
+	 * @return {@code true} if the player is an owner or GM, {@code false} otherwise.
+	 */
 	private boolean isOwner(Player player, Npc npc)
 	{
 		return player.isGM() || ((player.getClan() != null) && (player.getClanId() == npc.getCastle().getOwnerId()) && player.isClanLeader());
 	}
 	
+	/**
+	 * This is the main entry point for the {@code CastleTeleporter} class.<br>
+	 * It initializes a new instance of the script to start the program.
+	 * @param args Command line arguments passed during startup.
+	 */
 	public static void main(String[] args)
 	{
 		new CastleTeleporter();

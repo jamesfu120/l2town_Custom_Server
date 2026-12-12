@@ -29,13 +29,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Skill Turning effect implementation.
+ * This class handles the logic for the skill turning effect.<br>
+ * It manages how a creature's state changes over time when affected by this specific skill.
  */
 public class SkillTurningOverTime extends AbstractEffect
 {
 	private final int _chance;
 	private final boolean _staticChance;
 	
+	/**
+	 * Creates a new {@code SkillTurningOverTime} effect instance.<br>
+	 * This constructor initializes the chance and duration from the provided parameters.
+	 * @param params The {@code StatSet} containing configuration values like "chance", "staticChance", and "ticks".
+	 */
 	public SkillTurningOverTime(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
@@ -43,6 +49,16 @@ public class SkillTurningOverTime extends AbstractEffect
 		setTicks(params.getInt("ticks"));
 	}
 	
+	/**
+	 * This method handles the logic for a skill turning effect over time.<br>
+	 * It checks if the {@code effected} creature is valid and not the same as the {@code effector}.<br>
+	 * If the success chance is met, it breaks the cast of the {@code skill}.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill being performed.
+	 * @param item The item involved in the action.
+	 * @return {@code true} if the effect continues, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

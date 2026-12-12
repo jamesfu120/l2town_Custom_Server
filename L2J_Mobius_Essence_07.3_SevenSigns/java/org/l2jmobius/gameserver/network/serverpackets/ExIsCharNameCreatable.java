@@ -21,12 +21,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is used to check if a specific character name is available for creation.<br>
+ * It allows the client to verify naming availability before a player attempts to register.<br>
+ * The server responds with {@code true} or {@code false} based on whether the name is taken.
  * @author UnAfraid
  */
 public class ExIsCharNameCreatable extends ServerPacket
 {
 	private final int _allowed;
 	
+	/**
+	 * Creates a new {@code ExIsCharNameCreatable} packet.<br>
+	 * This packet checks if a character name is valid for creation.<br>
+	 * It stores the permission level required for this action.
+	 * @param allowed The integer value representing the allowed status.
+	 */
 	public ExIsCharNameCreatable(int allowed)
 	{
 		_allowed = allowed;

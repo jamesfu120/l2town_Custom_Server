@@ -27,6 +27,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
+/**
+ * Birthday Party Song (432)
+ */
 public class Q00432_BirthdayPartySong extends Quest
 {
 	// NPC
@@ -54,11 +57,11 @@ public class Q00432_BirthdayPartySong extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("31043-02.htm"))
+		if (event.equals("31043-02.htm") && st.isCreated() && (player.getLevel() >= 31))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("31043-06.htm") && (getQuestItemsCount(player, RED_CRYSTAL) == 50))
+		else if (event.equals("31043-06.htm") && (getQuestItemsCount(player, RED_CRYSTAL) >= 50) && st.isCond(1))
 		{
 			htmltext = "31043-05.htm";
 			takeItems(player, RED_CRYSTAL, -1);

@@ -20,11 +20,14 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.equipmentupgrade;
 
+import java.util.Collection;
+
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.holders.EquipmentUpgradeHolder;
 import org.l2jmobius.gameserver.data.xml.EquipmentUpgradeData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.enchant.attribute.AttributeHolder;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -36,6 +39,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.equipmentupgrade.ExUpgradeSystemResult;
 
 /**
+ * This class handles the client-side response for an equipment upgrade attempt.<br>
+ * It informs the player of the outcome of their upgrade request.
  * @author Mobius
  */
 public class RequestUpgradeSystemResult extends ClientPacket
@@ -99,7 +104,12 @@ public class RequestUpgradeSystemResult extends ClientPacket
 		final ItemInfo itemEnchantment = new ItemInfo(existingItem);
 		
 		// Get materials.
-		player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true);
+		if (!player.destroyItem(ItemProcessType.FEE, _objectId, 1, player, true))
+		{
+			player.sendPacket(new ExUpgradeSystemResult(0, 0));
+			return;
+		}
+		
 		for (ItemHolder material : upgradeHolder.getMaterials())
 		{
 			player.destroyItemByItemId(ItemProcessType.FEE, material.getId(), material.getCount(), player, true);
@@ -117,14 +127,15 @@ public class RequestUpgradeSystemResult extends ClientPacket
 		if (addedItem.isEquipable())
 		{
 			addedItem.setAugmentation(itemEnchantment.getAugmentation(), false);
-			if (addedItem.isWeapon() && (addedItem.getTemplate().getAttributes() == null))
+			final ItemTemplate addedItemTemplate = addedItem.getTemplate();
+			if (addedItem.isWeapon() && (addedItemTemplate.getAttributes() == null))
 			{
 				if (itemEnchantment.getAttackElementPower() > 0)
 				{
 					addedItem.setAttribute(new AttributeHolder(AttributeType.findByClientId(itemEnchantment.getAttackElementType()), itemEnchantment.getAttackElementPower()), false);
 				}
 			}
-			else if (addedItem.getTemplate().getAttributes() == null)
+			else if (addedItemTemplate.getAttributes() == null)
 			{
 				if (itemEnchantment.getAttributeDefence(AttributeType.FIRE) > 0)
 				{
@@ -157,19 +168,21 @@ public class RequestUpgradeSystemResult extends ClientPacket
 				}
 			}
 			
-			if (itemEnchantment.getSoulCrystalOptions() != null)
+			final Collection<EnsoulOption> soulCrystalOptions = itemEnchantment.getSoulCrystalOptions();
+			if (soulCrystalOptions != null)
 			{
 				int pos = -1;
-				for (EnsoulOption ensoul : itemEnchantment.getSoulCrystalOptions())
+				for (EnsoulOption ensoul : soulCrystalOptions)
 				{
 					pos++;
 					addedItem.addSpecialAbility(ensoul, pos, 1, false);
 				}
 			}
 			
-			if (itemEnchantment.getSoulCrystalSpecialOptions() != null)
+			final Collection<EnsoulOption> soulCrystalSpecialOptions = itemEnchantment.getSoulCrystalSpecialOptions();
+			if (soulCrystalSpecialOptions != null)
 			{
-				for (EnsoulOption ensoul : itemEnchantment.getSoulCrystalSpecialOptions())
+				for (EnsoulOption ensoul : soulCrystalSpecialOptions)
 				{
 					addedItem.addSpecialAbility(ensoul, 0, 2, false);
 				}

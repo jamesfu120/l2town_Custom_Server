@@ -29,6 +29,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExPurchaseLimitShopItemListNew;
 
 /**
+ * Handles the client request to purchase an item from the limit shop.<br>
+ * This packet is sent by the player to initiate a transaction for a specific {@code LimitShopProductHolder}.
  * @author Mobius
  */
 public class RequestPurchaseLimitShopItemList extends ClientPacket

@@ -29,9 +29,8 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import quests.Q00053_LinnaeusSpecialBait.Q00053_LinnaeusSpecialBait;
 
 /**
- * Chest Caught With A Bait Of Fire (30)<br>
- * Original Jython script by Ethernaly.
- * @author nonom
+ * Chest Caught With A Bait Of Fire (30)
+ * @author Mobius
  */
 public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 {
@@ -55,38 +54,56 @@ public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		String htmltext = event;
-		final QuestState st = getQuestState(player, false);
-		if (st == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return htmltext;
+			return null;
 		}
 		
+		String htmltext = null;
 		switch (event)
 		{
 			case "31577-02.htm":
 			{
-				st.startQuest();
+				if (qs.isCreated())
+				{
+					qs.startQuest();
+					htmltext = event;
+				}
 				break;
 			}
 			case "31577-04a.htm":
 			{
-				if (st.isCond(1) && hasQuestItems(player, RED_TREASURE_BOX))
+				if (qs.isCond(1))
 				{
-					giveItems(player, RUKAL_MUSICAL, 1);
-					takeItems(player, RED_TREASURE_BOX, -1);
-					st.setCond(2, true);
-					htmltext = "31577-04.htm";
+					if (hasQuestItems(player, RED_TREASURE_BOX))
+					{
+						giveItems(player, RUKAL_MUSICAL, 1);
+						takeItems(player, RED_TREASURE_BOX, 1);
+						qs.setCond(2, true);
+						htmltext = "31577-04.htm";
+					}
+					else
+					{
+						htmltext = "31577-04a.htm";
+					}
 				}
 				break;
 			}
 			case "30629-02.htm":
 			{
-				if (st.isCond(2) && hasQuestItems(player, RUKAL_MUSICAL))
+				if (qs.isCond(2))
 				{
-					giveItems(player, PROTECTION_NECKLACE, 1);
-					st.exitQuest(false, true);
-					htmltext = "30629-03.htm";
+					if (hasQuestItems(player, RUKAL_MUSICAL))
+					{
+						giveItems(player, PROTECTION_NECKLACE, 1);
+						qs.exitQuest(false, true);
+						htmltext = "30629-03.htm";
+					}
+					else
+					{
+						htmltext = "30629-02.htm";
+					}
 				}
 				break;
 			}
@@ -98,12 +115,11 @@ public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final QuestState st = getQuestState(player, true);
+		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
-		
 		final int npcId = npc.getId();
 		
-		switch (st.getState())
+		switch (qs.getState())
 		{
 			case State.COMPLETED:
 			{
@@ -112,50 +128,41 @@ public class Q00030_ChestCaughtWithABaitOfFire extends Quest
 			}
 			case State.CREATED:
 			{
-				final QuestState qs = player.getQuestState(Q00053_LinnaeusSpecialBait.class.getSimpleName());
 				if (npcId == LINNAEUS)
 				{
 					htmltext = "31577-00.htm";
-					if (qs != null)
+					
+					final QuestState qs53 = player.getQuestState(Q00053_LinnaeusSpecialBait.class.getSimpleName());
+					if (qs53 != null)
 					{
-						htmltext = ((player.getLevel() >= 61) && qs.isCompleted()) ? "31577-01.htm" : htmltext;
+						htmltext = ((player.getLevel() >= 60) && qs53.isCompleted()) ? "31577-01.htm" : htmltext;
 					}
 				}
 				break;
 			}
 			case State.STARTED:
 			{
-				switch (npcId)
+				if (npcId == LINNAEUS)
 				{
-					case LINNAEUS:
+					if (qs.isCond(1))
 					{
-						switch (st.getCond())
+						if (hasQuestItems(player, RED_TREASURE_BOX))
 						{
-							case 1:
-							{
-								htmltext = "31577-03a.htm";
-								if (hasQuestItems(player, RED_TREASURE_BOX))
-								{
-									htmltext = "31577-03.htm";
-								}
-								break;
-							}
-							case 2:
-							{
-								htmltext = "31577-05.htm";
-								break;
-							}
+							htmltext = "31577-03.htm";
 						}
-						break;
+						else
+						{
+							htmltext = "31577-03a.htm";
+						}
 					}
-					case RUKAL:
+					else if (qs.isCond(2))
 					{
-						if (st.isCond(2))
-						{
-							htmltext = "30629-01.htm";
-						}
-						break;
+						htmltext = "31577-05.htm";
 					}
+				}
+				else if (qs.isCond(2) && hasQuestItems(player, RUKAL_MUSICAL))
+				{
+					htmltext = "30629-01.htm";
 				}
 				break;
 			}

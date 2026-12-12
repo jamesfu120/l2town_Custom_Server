@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00196_SevenSignsSealOfTheEmperor;
 
@@ -30,7 +34,7 @@ import quests.Q00195_SevenSignsSecretRitualOfThePriests.Q00195_SevenSignsSecretR
 
 /**
  * Seven Signs, Seal of the Emperor (196)
- * @author Adry_85
+ * @author Adry_85, Mobius
  */
 public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 {
@@ -63,14 +67,6 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		if ((npc.getId() == MERCHANT_OF_MAMMON) && "DESPAWN".equals(event))
-		{
-			isBusy = false;
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THE_ANCIENT_PROMISE_TO_THE_EMPEROR_HAS_BEEN_FULFILLED));
-			npc.deleteMe();
-			return super.onEvent(event, npc, player);
-		}
-		
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
@@ -80,14 +76,14 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30969-02.htm":
-			case "30969-03.htm":
-			case "30969-04.htm":
+			case "iason_haine_q0196_04.htm":
+			case "iason_haine_q0196_05.htm":
+			case "iason_haine_q0196_06.htm":
 			{
 				htmltext = event;
 				break;
 			}
-			case "30969-05.html":
+			case "iason_haine_q0196_08.html":
 			{
 				qs.startQuest();
 				htmltext = event;
@@ -103,17 +99,17 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 						npc.setScriptValue(1);
 						final Npc merchant = addSpawn(MERCHANT_OF_MAMMON, 109743, 219975, -3512, 0, false, 0, false);
 						merchant.broadcastPacket(new NpcSay(merchant.getObjectId(), ChatType.NPC_GENERAL, merchant.getId(), NpcStringId.WHO_DARES_SUMMON_THE_MERCHANT_OF_MAMMON));
-						htmltext = "30969-06.html";
-						startQuestTimer("DESPAWN", 120000, merchant, null);
+						htmltext = "iason_haine_q0196_09.html";
+						startScriptTimer("DESPAWN", 120000, merchant);
 					}
 					else
 					{
-						htmltext = "30969-07.html";
+						htmltext = "iason_haine_q0196_11.html";
 					}
 				}
 				break;
 			}
-			case "30969-13.html":
+			case "iason_haine_q0196_15.html":
 			{
 				if (qs.isCond(5))
 				{
@@ -121,7 +117,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "30969-14.html":
+			case "iason_haine_q0196_16.html":
 			{
 				if (qs.isCond(5))
 				{
@@ -130,9 +126,9 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32584-02.html":
-			case "32584-03.html":
-			case "32584-04.html":
+			case "ssq_mammon_q0196_02.html":
+			case "ssq_mammon_q0196_03.html":
+			case "ssq_mammon_q0196_04.html":
 			{
 				if (qs.isCond(1))
 				{
@@ -140,22 +136,22 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32584-05.html":
+			case "ssq_mammon_q0196_05.html":
 			{
 				if (qs.isCond(1))
 				{
 					qs.setCond(2, true);
 					htmltext = event;
-					cancelQuestTimers("DESPAWN");
+					cancelScriptTimers("DESPAWN");
 					npc.deleteMe();
 					isBusy = false;
 				}
 				break;
 			}
-			case "32586-02.html":
-			case "32586-03.html":
-			case "32586-04.html":
-			case "32586-06.html":
+			case "emperor_shumeimman_q0196_02.html":
+			case "emperor_shumeimman_q0196_03.html":
+			case "emperor_shumeimman_q0196_04.html":
+			case "emperor_shumeimman_q0196_05a.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -163,7 +159,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32586-07.html":
+			case "emperor_shumeimman_q0196_06.html":
 			{
 				if (qs.isCond(3))
 				{
@@ -176,9 +172,9 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32586-11.html":
-			case "32586-12.html":
-			case "32586-13.html":
+			case "emperor_shumeimman_q0196_10.html":
+			case "emperor_shumeimman_q0196_11.html":
+			case "emperor_shumeimman_q0196_12.html":
 			{
 				if (qs.isCond(4) && (getQuestItemsCount(player, SEAL_OF_BINDING) >= 4))
 				{
@@ -186,7 +182,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32586-14.html":
+			case "emperor_shumeimman_q0196_13.html":
 			{
 				if (qs.isCond(4) && (getQuestItemsCount(player, SEAL_OF_BINDING) >= 4))
 				{
@@ -204,7 +200,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 					{
 						addExpAndSp(player, 52518015, 5817677);
 						qs.exitQuest(false, true);
-						htmltext = "32593-02.html";
+						htmltext = "priest_wood_q0196_02.html";
 					}
 					else
 					{
@@ -213,7 +209,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				}
 				break;
 			}
-			case "32598-02.html":
+			case "ssq_wizard_q0196_02.html":
 			{
 				if (qs.isCond(3) || qs.isCond(4))
 				{
@@ -225,6 +221,17 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if ((npc.getId() == MERCHANT_OF_MAMMON) && "DESPAWN".equals(event))
+		{
+			isBusy = false;
+			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.THE_ANCIENT_PROMISE_TO_THE_EMPEROR_HAS_BEEN_FULFILLED));
+			npc.deleteMe();
+		}
 	}
 	
 	@Override
@@ -250,7 +257,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 				if (npc.getId() == IASON_HEINE)
 				{
 					qs = player.getQuestState(Q00195_SevenSignsSecretRitualOfThePriests.class.getSimpleName());
-					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "30969-01.htm" : "30969-08.html";
+					htmltext = ((player.getLevel() >= MIN_LEVEL) && (qs != null) && qs.isCompleted()) ? "iason_haine_q0196_01.htm" : "iason_haine_q0196_03.html";
 				}
 				break;
 			}
@@ -264,30 +271,30 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 						{
 							case 1:
 							{
-								htmltext = "30969-09.html";
+								htmltext = "iason_haine_q0196_07.html";
 								break;
 							}
 							case 2:
 							{
 								qs.setCond(3, true);
 								npc.setScriptValue(0);
-								htmltext = "30969-10.html";
+								htmltext = "iason_haine_q0196_12.html";
 								break;
 							}
 							case 3:
 							case 4:
 							{
-								htmltext = "30969-11.html";
+								htmltext = "iason_haine_q0196_13.html";
 								break;
 							}
 							case 5:
 							{
-								htmltext = "30969-12.html";
+								htmltext = "iason_haine_q0196_14.html";
 								break;
 							}
 							case 6:
 							{
-								htmltext = "30969-15.html";
+								htmltext = "iason_haine_q0196_16a.html";
 								break;
 							}
 						}
@@ -302,7 +309,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 								npc.setScriptValue(player.getObjectId());
 							}
 							
-							htmltext = npc.isScriptValue(player.getObjectId()) ? "32584-01.html" : "32584-06.html";
+							htmltext = npc.isScriptValue(player.getObjectId()) ? "ssq_mammon_q0196_01.html" : "ssq_mammon_q0196_01a.html";
 						}
 						break;
 					}
@@ -312,7 +319,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 						{
 							case 3:
 							{
-								htmltext = "32586-01.html";
+								htmltext = "emperor_shumeimman_q0196_01.html";
 								break;
 							}
 							case 4:
@@ -321,16 +328,16 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 								{
 									if (hasQuestItems(player, ELMOREDEN_HOLY_WATER, SACRED_SWORD_OF_EINHASAD))
 									{
-										htmltext = "32586-08.html";
+										htmltext = "emperor_shumeimman_q0196_07.html";
 									}
 									else if (!hasQuestItems(player, ELMOREDEN_HOLY_WATER) && hasQuestItems(player, SACRED_SWORD_OF_EINHASAD))
 									{
-										htmltext = "32586-09.html";
+										htmltext = "emperor_shumeimman_q0196_08.html";
 										giveItems(player, ELMOREDEN_HOLY_WATER, 1);
 									}
 									else if (hasQuestItems(player, ELMOREDEN_HOLY_WATER) && !hasQuestItems(player, SACRED_SWORD_OF_EINHASAD))
 									{
-										htmltext = "32586-09.html";
+										htmltext = "emperor_shumeimman_q0196_08.html";
 										giveItems(player, SACRED_SWORD_OF_EINHASAD, 1);
 									}
 									
@@ -339,13 +346,13 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 								}
 								else
 								{
-									htmltext = "32586-10.html";
+									htmltext = "emperor_shumeimman_q0196_09.html";
 								}
 								break;
 							}
 							case 5:
 							{
-								htmltext = "32586-15.html";
+								htmltext = "emperor_shumeimman_q0196_13a.html";
 								break;
 							}
 						}
@@ -355,7 +362,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 					{
 						if (qs.isCond(6))
 						{
-							htmltext = "32593-01.html";
+							htmltext = "priest_wood_q0196_01.html";
 						}
 						break;
 					}
@@ -363,7 +370,7 @@ public class Q00196_SevenSignsSealOfTheEmperor extends Quest
 					{
 						if (qs.isCond(3) || qs.isCond(4))
 						{
-							htmltext = !hasQuestItems(player, COURT_MAGICIANS_MAGIC_STAFF) ? "32598-01.html" : "32598-03.html";
+							htmltext = !hasQuestItems(player, COURT_MAGICIANS_MAGIC_STAFF) ? "ssq_wizard_q0196_01.html" : "ssq_wizard_q0196_03.html";
 							player.sendPacket(SystemMessageId.BY_USING_THE_COURT_MAGICIAN_S_MAGIC_STAFF_OPEN_THE_DOOR_ON_WHICH_THE_MAGICIAN_S_BARRIER_IS_PLACED);
 						}
 						break;

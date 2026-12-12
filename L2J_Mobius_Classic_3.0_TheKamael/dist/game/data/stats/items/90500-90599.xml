@@ -8,6 +8,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90501" name="Dragon's Shining Treasure Chest" type="EtcItem">
 		<!-- Double-click to randomly obtain a rare belt, a Lv. 5 jewel, an Armor Enchant Stone, or another rare item. -->
@@ -17,6 +18,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90502" name="Lucky Enchant Stone: Armor (D-grade)" additionalName="Event" type="EtcItem">
 		<!-- The enchant success rate +10% for armor (D-grade) with a common enchant scroll. Only for armor +3 ~ +8 (for one-piece armor, +4 ~ +8). -->
@@ -26,6 +28,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90503" name="Lucky Enchant Stone: Armor (C-grade)" additionalName="Event" type="EtcItem">
 		<!-- The enchant success rate +10% for armor (C-grade) with a common enchant scroll. Only for armor +3 ~ +8 (for one-piece armor, +4 ~ +8). -->
@@ -35,6 +38,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90504" name="Lucky Enchant Stone: Armor (B-grade)" additionalName="Event" type="EtcItem">
 		<!-- The enchant success rate +10% for armor (B-grade) with a common enchant scroll. Only for armor +3 ~ +8 (for one-piece armor, +4 ~ +8). -->
@@ -44,6 +48,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90505" name="Lucky Enchant Stone: Armor (A-grade)" additionalName="Event" type="EtcItem">
 		<!-- The enchant success rate +10% for armor (A-grade) with a common enchant scroll. Only for armor +3 ~ +8 (for one-piece armor, +4 ~ +8). -->
@@ -53,6 +58,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90506" name="Valuable Mark of Balthus Knights" type="EtcItem">
 		<!-- Double-click to get a buff: Acquired XP/ SP +20% for 2 h. Required level: 20+. When activated, allows participation in the Balthus Knights' prize draw for the duration of the effect. -->
@@ -63,6 +69,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39272" level="1" /> <!-- Balthus Knights' Top-grade Mark -->
 		</skills>
@@ -77,6 +84,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90500" min="30" max="30" chance="100" /> <!-- Dragon's Treasure Chest -->
 		</capsuled_items>
@@ -91,6 +99,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55682" level="1" /> <!-- Special Dragons Fruit -->
 		</skills>
@@ -104,6 +113,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90510" name="Talisman of Border Pack +5" type="EtcItem">
 		<!-- Double-click to obtain Talisman of Border Lv. 5. <Note>. Cannot be returned once opened. -->
@@ -115,6 +125,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49731" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 5 -->
 		</capsuled_items>
@@ -129,6 +140,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49732" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 6 -->
 		</capsuled_items>
@@ -143,6 +155,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49733" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 7 -->
 		</capsuled_items>
@@ -157,6 +170,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49734" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 8 -->
 		</capsuled_items>
@@ -171,6 +185,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49735" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 9 -->
 		</capsuled_items>
@@ -185,6 +200,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49736" min="1" max="1" chance="100" /> <!-- Talisman of Border Lv. 10 -->
 		</capsuled_items>
@@ -199,6 +215,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90517" name="Greater GM's Blessing Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Spellbook Box - 3rd class change, Magic Gem, Spellbook Chest, Low-grade Life Stone, Scroll of Mood Melody. -->
@@ -210,6 +227,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90518" name="Greatest GM's Blessing Chest" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Refined Rare Accessory Pack (30-day), Rare Accessory Pack (15-day), Unidentified Rock, Dandy's Shining Pendant (7-day), Dandy's Shining Pendant (1-day), Dandy's Pendant (7-day), Dandy's Pendant (1-day). -->
@@ -221,6 +239,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90519" name="Shining Scroll of Mood Melody" type="EtcItem">
 		<!-- For 20 min., grants the following effects: Might, Shield, Haste, Empower, Acumen, Wind Walk, Vampiric Rage, Berserker Spirit, Focus, Death Whisper, Guidance, Clarity, Wild Magic, Concentration. The effect remains after death. <Note>. 1. Cannot be used together with Scroll of Mood Melody. 2. The effect of the last applied item will be active. -->
@@ -230,6 +249,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90520" name="Fire Dragon's Blessing Scroll" type="EtcItem">
 		<!-- For 20 minutes. Blessing Of Fire Dragon: Buff/ debuff effects remain after death, but Blessing of Fire Dragon is consumed. -->
@@ -239,6 +259,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90521" name="Golden Fishing Rod Pouch" type="EtcItem">
 		<!-- Double-click to obtain 180 Golden Baits and 180 Fishing Shots. -->
@@ -250,6 +271,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49589" min="180" max="180" chance="100" /> <!-- Golden Bait -->
 			<item id="38154" min="180" max="180" chance="100" /> <!-- Fishing Shot -->
@@ -263,6 +285,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90523" name="Shining Fishing kit" type="EtcItem">
 		<!-- Double-click to obtain 2 Golden Mermaid's Fishing Rod Chests (30-day), 25,920 Silver Baits, 20 Einhasad's Protections, Talisman of Baium Box (30-day), Shining Jewel Box (30-day). -->
@@ -274,6 +297,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49588" min="2" max="2" chance="100" /> <!-- Golden Mermaid's Fishing Rod Chest - 30 days -->
 			<item id="90139" min="25920" max="25920" chance="100" /> <!-- Silver Bait -->
@@ -290,6 +314,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="51010" level="1" /> <!-- Lucky Enchant Stone Chest - A-grade -->
+		</skills>
 	</item>
 	<item id="90525" name="Lucky Enchant Stone Chest - B-grade" type="EtcItem">
 		<!-- Double-click to randomly obtain one of the following items: Lucky Enchant Stone: Armor (B-grade), Lucky Enchant Stone: Save Armor (B-grade), Lucky Enchant Stone: Protect Armor (B-grade). -->
@@ -299,6 +328,11 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
+		<set name="handler" val="ItemSkills" />
+		<skills>
+			<skill id="51011" level="1" /> <!-- Lucky Enchant Stone Chest - B-grade -->
+		</skills>
 	</item>
 	<item id="90526" name="Talisman of Baium Box" additionalName="30 days" type="EtcItem">
 		<!-- Double-click to obtain Talisman of Baium Box (30-day). -->
@@ -310,6 +344,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90527" min="1" max="1" chance="100" /> <!-- Talisman of Baium - 30 days -->
 		</capsuled_items>
@@ -345,6 +380,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="90529" min="1" max="1" chance="100" /> <!-- Jade Lv. 5 - 30 days -->
 			<item id="90530" min="1" max="1" chance="100" /> <!-- Vital Stone Lv. 5 - 30 days -->
@@ -395,6 +431,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90533" name="Rare Accessory Box" type="EtcItem">
 		<!-- Double-click to obtain one of the following items: Queen Ant's Ring Lv. 1, Orfen's Earring Lv. 1, Ring of Core Lv. 1, Baium's Ring Lv. 1. -->
@@ -404,6 +441,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90534" name="Sigel's Rune - Stage 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -411,6 +449,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90535" name="Sigel's Rune - Stage 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -418,6 +457,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90536" name="Sigel's Rune - Stage 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -425,6 +465,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90537" name="Sigel's Rune - Stage 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -432,6 +473,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90538" name="Sigel's Rune - Stage 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -439,6 +481,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90539" name="Sigel's Rune - Stage 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -446,6 +489,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90540" name="Sigel's Rune - Stage 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -453,6 +497,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90541" name="Sigel's Rune - Stage 8" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -460,6 +505,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90542" name="Sigel's Rune - Stage 9" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -467,6 +513,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90543" name="Sigel's Rune - Stage 10" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -474,6 +521,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90544" name="Sigel's Rune - Stage 11" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -481,6 +529,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90545" name="Sigel's Rune - Stage 12" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -488,6 +537,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90546" name="Sigel's Rune - Stage 13" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -495,6 +545,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90547" name="Sigel's Rune - Stage 14" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -502,6 +553,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90548" name="Sigel's Rune - Stage 15" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -509,6 +561,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90549" name="Sigel's Rune - Stage 16" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -516,6 +569,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90550" name="Sigel's Rune - Stage 17" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -523,6 +577,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90551" name="Sigel's Rune - Stage 18" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -530,6 +585,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90552" name="Sigel's Rune - Stage 19" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -537,6 +593,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90553" name="Sigel's Rune - Stage 20" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -544,6 +601,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90554" name="Tyrr's Rune - Stage 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -551,6 +609,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90555" name="Tyrr's Rune - Stage 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -558,6 +617,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90556" name="Tyrr's Rune - Stage 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -565,6 +625,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90557" name="Tyrr's Rune - Stage 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -572,6 +633,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90558" name="Tyrr's Rune - Stage 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -579,6 +641,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90559" name="Tyrr's Rune - Stage 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -586,6 +649,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90560" name="Tyrr's Rune - Stage 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -593,6 +657,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90561" name="Tyrr's Rune - Stage 8" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -600,6 +665,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90562" name="Tyrr's Rune - Stage 9" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -607,6 +673,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90563" name="Tyrr's Rune - Stage 10" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -614,6 +681,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90564" name="Tyrr's Rune - Stage 11" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -621,6 +689,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90565" name="Tyrr's Rune - Stage 12" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -628,6 +697,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90566" name="Tyrr's Rune - Stage 13" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -635,6 +705,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90567" name="Tyrr's Rune - Stage 14" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -642,6 +713,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90568" name="Tyrr's Rune - Stage 15" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -649,6 +721,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90569" name="Tyrr's Rune - Stage 16" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -656,6 +729,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90570" name="Tyrr's Rune - Stage 17" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -663,6 +737,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90571" name="Tyrr's Rune - Stage 18" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -670,6 +745,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90572" name="Tyrr's Rune - Stage 19" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -677,6 +753,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90573" name="Tyrr's Rune - Stage 20" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -684,6 +761,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90574" name="Othell's Rune - Stage 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -691,6 +769,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90575" name="Othell's Rune - Stage 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -698,6 +777,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90576" name="Othell's Rune - Stage 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -705,6 +785,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90577" name="Othell's Rune - Stage 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -712,6 +793,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90578" name="Othell's Rune - Stage 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -719,6 +801,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90579" name="Othell's Rune - Stage 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -726,6 +809,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90580" name="Othell's Rune - Stage 7" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -733,6 +817,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90581" name="Othell's Rune - Stage 8" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -740,6 +825,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90582" name="Othell's Rune - Stage 9" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -747,6 +833,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90583" name="Othell's Rune - Stage 10" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -754,6 +841,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90584" name="Othell's Rune - Stage 11" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -761,6 +849,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90585" name="Othell's Rune - Stage 12" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -768,6 +857,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90586" name="Othell's Rune - Stage 13" additionalName="Super" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -775,6 +865,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90587" name="Othell's Rune - Stage 14" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -782,6 +873,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90588" name="Othell's Rune - Stage 15" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -789,6 +881,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90589" name="Othell's Rune - Stage 16" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -796,6 +889,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90590" name="Othell's Rune - Stage 17" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -803,6 +897,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90591" name="Othell's Rune - Stage 18" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -810,6 +905,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90592" name="Othell's Rune - Stage 19" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -817,6 +913,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90593" name="Othell's Rune - Stage 20" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -824,6 +921,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90594" name="Yul's Rune - Stage 1" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -831,6 +929,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90595" name="Yul's Rune - Stage 2" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -838,6 +937,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90596" name="Yul's Rune - Stage 3" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -845,6 +945,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90597" name="Yul's Rune - Stage 4" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -852,6 +953,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90598" name="Yul's Rune - Stage 5" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -859,6 +961,7 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="90599" name="Yul's Rune - Stage 6" type="EtcItem">
 		<!-- A stone with a symbol of ancient Giants engraved. Can be upgraded through Compound to the rune of a higher level. If a skilled blacksmith puts it in the slot, the weapon will be endowed with the Rune's power. -->
@@ -866,5 +969,6 @@
 		<set name="weight" val="20" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

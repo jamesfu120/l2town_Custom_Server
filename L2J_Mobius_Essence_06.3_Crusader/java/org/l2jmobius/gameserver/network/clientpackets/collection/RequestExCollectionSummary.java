@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.collection.ExCollectionSummary;
 
 /**
+ * This packet is sent by the client to request a summary of an Ex Collection.<br>
+ * It allows the server to provide details about specific collection data.
  * @author Mobius
  */
 public class RequestExCollectionSummary extends ClientPacket

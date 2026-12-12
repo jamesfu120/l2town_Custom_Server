@@ -122,6 +122,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">5</stat>
@@ -171,7 +172,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">11</stat>
-			<stat type="mAtk">13</stat>
+			<stat type="mAtk">12</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -194,7 +195,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">16</stat>
-			<stat type="mAtk">18</stat>
+			<stat type="mAtk">16</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -217,6 +218,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">5</stat>
 			<stat type="mAtk">5</stat>
@@ -388,7 +390,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="LEATHER" />
 		<set name="weight" val="1430" />
-		<set name="price" val="30" />
+		<set name="price" val="39" />
 		<conditions msgId="1518">
 			<player races="HUMAN,ELF,DARK_ELF,ORC,DWARF" />
 		</conditions>
@@ -841,7 +843,7 @@
 	</item>
 	<item id="52" type="Armor" name="Hemp Cloak">
 		<set name="icon" val="icon.armor_back01" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="260" />
 		<set name="price" val="37" />
 		<stats>
@@ -850,7 +852,7 @@
 	</item>
 	<item id="53" type="Armor" name="Cotton Cloak">
 		<set name="icon" val="icon.armor_back02" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="250" />
 		<set name="price" val="607" />
 		<stats>
@@ -859,7 +861,7 @@
 	</item>
 	<item id="54" type="Armor" name="Silk Cloak">
 		<set name="icon" val="icon.armor_back03" />
-		<set name="bodypart" val="underwear" />
+		<set name="bodypart" val="back" />
 		<set name="weight" val="250" />
 		<set name="price" val="2650" />
 		<stats>
@@ -1022,7 +1024,6 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_oly_restricted" val="true" />
 		<set name="handler" val="ItemSkills" />
-		<set name="for_npc" val="true" />
 		<skills>
 			<skill id="2031" level="1" /> <!-- Lesser Healing Potion -->
 		</skills>
@@ -1431,6 +1432,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_depositable" val="false" />
 		<stats>
 			<stat type="pAtk">257</stat>
 			<stat type="mAtk">124</stat>
@@ -1632,7 +1634,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">77</stat>
-			<stat type="mAtk">69</stat>
+			<stat type="mAtk">63</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>
@@ -1685,7 +1687,7 @@
 		<set name="is_magic_weapon" val="true" />
 		<stats>
 			<stat type="pAtk">170</stat>
-			<stat type="mAtk">134</stat>
+			<stat type="mAtk">122</stat>
 			<stat type="critRate">4</stat>
 			<stat type="accCombat">4.75</stat>
 			<stat type="pAtkSpd">325</stat>

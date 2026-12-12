@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
+/**
+ * This packet sends extended information about the Olympiad to the client.<br>
+ * It provides additional details that are not included in the standard {@code OlympiadInfo} packet.
+ */
 public class ExOlympiadInfo extends ServerPacket
 {
 	private final int _open;
 	private final int _remainTime;
 	
+	/**
+	 * Creates a new {@code ExOlympiadInfo} packet.<br>
+	 * This constructor initializes the olympiad status data.
+	 * @param open The current state of the olympiad.
+	 * @param remainTime The amount of time remaining for the event.
+	 */
 	public ExOlympiadInfo(int open, int remainTime)
 	{
 		_open = open;

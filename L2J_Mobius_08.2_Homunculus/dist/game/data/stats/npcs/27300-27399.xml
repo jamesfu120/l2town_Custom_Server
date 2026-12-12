@@ -1488,6 +1488,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />
@@ -1802,6 +1808,12 @@
 			<param name="Skill04_Type" value="2" />
 			<param name="Ditect_PC" value="1000208" />
 			<param name="Dying_Message" value="1000247" />
+			<param name="Skill01_Probablity" value="10000" />
+			<param name="Skill01_Check_Dist" value="1" />
+			<param name="Skill01_Dist_Min" value="300" />
+			<param name="Skill02_Probablity" value="10000" />
+			<param name="Skill02_Check_Dist" value="1" />
+			<param name="Skill02_Dist_Max" value="300" />
 			<skill name="Skill01_ID" id="4002" level="4" />
 			<skill name="Skill02_ID" id="4002" level="4" />
 			<skill name="Skill03_ID" id="4094" level="4" />

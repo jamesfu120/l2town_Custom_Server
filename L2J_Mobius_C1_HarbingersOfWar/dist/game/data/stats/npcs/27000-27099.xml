@@ -11,7 +11,7 @@
 		<equipment rhand="14" /> <!-- rhand: Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="168.556962" hpRegen="2" mp="108.4" mpRegen="0.9" />
-			<attack physical="44" magical="13" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="44" magical="13" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="63" magical="45" />
 			<speed>
 				<walk ground="45" />
@@ -119,7 +119,7 @@
 			<attack physical="21" magical="14" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="66" magical="46" />
 			<speed>
-				<walk ground="50" />
+				<walk ground="31" />
 				<run ground="120" />
 			</speed>
 			<hitTime>430</hitTime>
@@ -1303,7 +1303,7 @@
 		<equipment rhand="275" /> <!-- rhand: Long Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="191.369784" hpRegen="2.5" mp="116.4" mpRegen="1.2" />
-			<attack physical="21" magical="14" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="21" magical="14" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="40" distance="10" width="0" />
 			<defence physical="66" magical="46" />
 			<speed>
 				<walk ground="45" />
@@ -1463,7 +1463,7 @@
 		<equipment rhand="275" /> <!-- rhand: Long Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="128.960981" hpRegen="2" mp="92.64" mpRegen="0.9" />
-			<attack physical="37" magical="11" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="37" magical="11" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="59" magical="42" />
 			<speed>
 				<walk ground="45" />
@@ -1558,7 +1558,7 @@
 		<equipment rhand="275" /> <!-- rhand: Long Bow -->
 		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
 			<vitals hp="128.960981" hpRegen="2" mp="92.64" mpRegen="0.9" />
-			<attack physical="37" magical="11" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<attack physical="37" magical="11" random="10" critical="8" accuracy="0" attackSpeed="227" reuseDelay="1500" type="BOW" range="500" distance="10" width="0" />
 			<defence physical="59" magical="42" />
 			<speed>
 				<walk ground="45" />
@@ -1678,7 +1678,7 @@
 			<attack physical="171" magical="113" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="157" magical="111" />
 			<speed>
-				<walk ground="60" />
+				<walk ground="120" />
 				<run ground="140" />
 			</speed>
 			<hitTime>650</hitTime>

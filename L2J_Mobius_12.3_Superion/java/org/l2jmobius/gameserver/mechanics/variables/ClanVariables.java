@@ -35,6 +35,8 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 
 /**
+ * This class manages persistent variables associated with a clan.<br>
+ * It handles the storage and retrieval of custom data for clans in the database.
  * @author UnAfraid, Mobius
  */
 public class ClanVariables extends AbstractVariables
@@ -60,12 +62,24 @@ public class ClanVariables extends AbstractVariables
 	private final AtomicBoolean _scheduledSave = new AtomicBoolean(false);
 	private final int _objectId;
 	
+	/**
+	 * Creates a new instance of {@code ClanVariables}.<br>
+	 * This constructor initializes the internal ID and loads data from the database.
+	 * @param objectId The unique identifier for the clan.
+	 */
 	public ClanVariables(int objectId)
 	{
 		_objectId = objectId;
 		restoreMe();
 	}
 	
+	/**
+	 * Restores the variables for this object from the database.<br>
+	 * It clears any current change tracking before loading data.<br>
+	 * The method returns {@code true} if the restoration is successful.<br>
+	 * If a {@code SQLException} occurs, it logs an error and returns {@code false}.
+	 * @return {@code true} if variables were successfully restored; {@code false} otherwise.
+	 */
 	public boolean restoreMe()
 	{
 		clearChangeTracking();
@@ -96,6 +110,12 @@ public class ClanVariables extends AbstractVariables
 		return true;
 	}
 	
+	/**
+	 * Saves the current variables to the database.<br>
+	 * This method checks if any changes have occurred before saving.<br>
+	 * It schedules an asynchronous save or performs a synchronous save depending on the configuration.
+	 * @return {@code true} if the save was successfully scheduled or performed, and {@code false} otherwise.
+	 */
 	public boolean storeMe()
 	{
 		// No changes, nothing to store.
@@ -139,8 +159,10 @@ public class ClanVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Force an immediate save of the variables.
-	 * @return true if successful, false otherwise.
+	 * Saves the current variable data to the database.<br>
+	 * This method checks if any changes have occurred before saving.<br>
+	 * It performs a synchronous save operation.
+	 * @return {@code true} if the save was successful, {@code false} otherwise.
 	 */
 	public boolean saveNow()
 	{
@@ -161,8 +183,10 @@ public class ClanVariables extends AbstractVariables
 	}
 	
 	/**
-	 * Synchronous implementation of variable saving with optimized database operations.
-	 * @return true if successful, false otherwise.
+	 * Saves all pending changes to the database immediately.<br>
+	 * This method handles both deletions and updates for the current object.<br>
+	 * It clears the change tracking once the operation is successful.
+	 * @return {@code true} if the save was successful, or {@code false} if a {@code SQLException} occurred.
 	 */
 	private boolean saveNowSync()
 	{
@@ -235,6 +259,11 @@ public class ClanVariables extends AbstractVariables
 		}
 	}
 	
+	/**
+	 * Deletes all variables associated with this object from the database.<br>
+	 * This method clears the internal variable set and change tracking.
+	 * @return {@code true} if the deletion was successful, or {@code false} if an error occurred.
+	 */
 	public boolean deleteMe()
 	{
 		_saveLock.lock();

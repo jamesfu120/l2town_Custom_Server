@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 
 /**
- * Mother class of all Item Handlers.
+ * This is the base interface for all item handlers in the game server.<br>
+ * It defines the standard behavior for processing various item-related actions.
  */
 public interface IItemHandler
 {

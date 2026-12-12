@@ -1676,10 +1676,10 @@
 		<reuseDelay>1000</reuseDelay>
 		<effects>
 			<effect name="GiveXp">
-				<xp>100000000000</xp>
+				<xp>10000000</xp>
 			</effect>
 			<effect name="GiveSp">
-				<xp>240000000</xp>
+				<sp>24000</sp>
 			</effect>
 		</effects>
 	</skill>
@@ -2252,7 +2252,7 @@
 				<stat>MEN</stat>
 			</effect>
 			<effect name="DefenceTrait">
-				<PARALYZE>10</PARALYZE>
+				<CONFUSION>10</CONFUSION>
 			</effect>
 		</effects>
 	</skill>
@@ -2435,6 +2435,12 @@
 	<skill id="18652" toLevel="1" name="Destruction Scroll: Enchant Shirt">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>ITEM</targetType>
+		<affectScope>SINGLE</affectScope>
+		<hitCancelTime>0</hitCancelTime>
+		<isMagic>2</isMagic>
+		<magicCriticalRate>5</magicCriticalRate>
+		<magicLevel>1</magicLevel>
 	</skill>
 	<skill id="18653" toLevel="1" name="Lias' Supplies">
 		<icon>icon.skill0000</icon>
@@ -3100,6 +3106,8 @@
 		<hitCancelTime>0</hitCancelTime>
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>47581</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<specialLevel>-1</specialLevel>
@@ -3142,6 +3150,8 @@
 		<hitCancelTime>0</hitCancelTime>
 		<irreplaceableBuff>true</irreplaceableBuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
+		<itemConsumeCount>1</itemConsumeCount>
+		<itemConsumeId>47584</itemConsumeId>
 		<magicCriticalRate>-5</magicCriticalRate>
 		<magicLevel>-1</magicLevel>
 		<specialLevel>-1</specialLevel>
@@ -3441,7 +3451,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<ZONE>5</ZONE>
+				<DANGER_ZONE>5</DANGER_ZONE>
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -3475,7 +3485,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -3509,7 +3519,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>
@@ -3543,7 +3553,7 @@
 		<magicLevel>1</magicLevel>
 		<effects>
 			<effect name="DefenceTrait">
-				<DERANGEMENT>5</DERANGEMENT> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
+				<CONFUSION>5</CONFUSION> <!-- Incorrect, there should be TraitType Bluff, but skill Bluff use TraitType DERANGEMENT -->
 			</effect>
 			<effect name="PvpPhysicalAttackDefenceBonus">
 				<amount>3</amount>

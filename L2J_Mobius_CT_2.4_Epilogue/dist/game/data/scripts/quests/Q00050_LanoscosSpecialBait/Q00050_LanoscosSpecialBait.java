@@ -23,14 +23,12 @@ package quests.Q00050_LanoscosSpecialBait;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * Lanosco's Special Bait (50)<br>
- * Original Jython script by Kilkenny.
- * @author nonom
+ * Lanosco's Special Bait (50)
+ * @author nonom, Mobius
  */
 public class Q00050_LanoscosSpecialBait extends Quest
 {
@@ -79,34 +77,14 @@ public class Q00050_LanoscosSpecialBait extends Quest
 				}
 				break;
 			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(partyMember, false);
-		if (getQuestItemsCount(player, ESSENCE_OF_WIND) < 100)
-		{
-			if (getRandom(100) < 33)
+			default:
 			{
-				rewardItems(player, ESSENCE_OF_WIND, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				htmltext = null;
+				break;
 			}
 		}
 		
-		if (getQuestItemsCount(player, ESSENCE_OF_WIND) >= 100)
-		{
-			qs.setCond(2, true);
-		}
+		return htmltext;
 	}
 	
 	@Override
@@ -128,11 +106,26 @@ public class Q00050_LanoscosSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (qs.isCond(1)) ? "31570-05.html" : "31570-04.html";
+				htmltext = (qs.isCond(2) && (getQuestItemsCount(player, ESSENCE_OF_WIND) >= 100)) ? "31570-04.html" : "31570-05.html";
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (giveItemRandomly(qs.getPlayer(), npc, ESSENCE_OF_WIND, 1, 100, 0.5, true))
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

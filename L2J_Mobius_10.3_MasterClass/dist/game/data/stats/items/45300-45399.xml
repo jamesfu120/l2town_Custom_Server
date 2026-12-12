@@ -53,6 +53,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="100" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -70,6 +71,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45376" name="Reward Capsule" additionalName="Event" type="EtcItem">
 		<!-- Something nice might be inside! Cannot be used in the Olympiad. -->
@@ -77,6 +79,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45377" name="L2B2's Gift Box" additionalName="Event" type="EtcItem">
 		<!-- Something nice might be inside! Cannot be used in the Olympiad. -->
@@ -84,6 +87,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45378" name="Vitality Replenishing Herb - Party" additionalName="Event" type="EtcItem">
 		<!-- Restores a certain amount of Vitality for all party members. -->
@@ -92,6 +96,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45379" name="Monster Research" additionalName="Event" type="EtcItem">
 		<!-- A report on the monsters of Aden. Take these to L2B2 for rewards. -->
@@ -99,6 +104,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="45380" name="Depleted Plasma Gun" additionalName="1-hour" type="Weapon">
 		<!-- Looks like the energy pack is nearly drained, but it can use Confusion. 1-hour. -->
@@ -112,6 +118,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="time" val="60" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>
@@ -133,6 +140,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="time" val="60" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">1</stat>
 			<stat type="mAtk">1</stat>

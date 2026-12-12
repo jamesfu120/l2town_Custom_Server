@@ -23,21 +23,29 @@ package org.l2jmobius.gameserver.scripting.engine;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * A script class loader that accumulates all compiled classes.
+ * This class is a custom {@code ClassLoader} designed to manage and accumulate all compiled script classes.<br>
+ * It ensures that the scripting engine can correctly load and access scripts during runtime.
  * @author Mobius
  */
 public class ScriptClassLoader extends ClassLoader
 {
 	private final ConcurrentHashMap<String, ScriptClassData> _compiledClasses = new ConcurrentHashMap<>();
 	
+	/**
+	 * Creates a new instance of {@code ScriptClassLoader}.<br>
+	 * This constructor initializes the loader with a parent class loader.
+	 * @param parent The parent {@code ClassLoader} to use.
+	 */
 	public ScriptClassLoader(ClassLoader parent)
 	{
 		super(parent);
 	}
 	
 	/**
-	 * Adds compiled classes to this class loader.
-	 * @param compiledClasses the compiled classes to add
+	 * Adds a collection of compiled classes to the internal registry.<br>
+	 * This method iterates through each {@code ScriptClassData} object.<br>
+	 * It stores them using their Java name as the key.
+	 * @param compiledClasses The collection of {@code ScriptClassData} objects to register.
 	 */
 	public void addCompiledClasses(Iterable<ScriptClassData> compiledClasses)
 	{
@@ -47,6 +55,14 @@ public class ScriptClassLoader extends ClassLoader
 		}
 	}
 	
+	/**
+	 * Searches for a class by its name.<br>
+	 * It first checks the internal cache of compiled classes.<br>
+	 * If not found, it delegates to the parent class loader.
+	 * @param name The fully qualified name of the class to find.
+	 * @return The {@code Class} object corresponding to the given name.
+	 * @throws ClassNotFoundException If the class cannot be located.
+	 */
 	@Override
 	protected Class<?> findClass(String name) throws ClassNotFoundException
 	{

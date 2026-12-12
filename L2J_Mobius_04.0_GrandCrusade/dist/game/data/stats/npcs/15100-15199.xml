@@ -9,7 +9,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1272.6863844213" magical="317.81056986594" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1272.6863844213" magical="317.81056986594" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="994.94382022472" magical="1259.6877665295" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -36,7 +36,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1350.7948274442" magical="336.89425376575" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1350.7948274442" magical="336.89425376575" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1035" magical="1322.6989365603" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -63,7 +63,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1432.8888309615" magical="357.88344830754" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1432.8888309615" magical="357.88344830754" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1076.9230769231" magical="1390.4906974214" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -90,7 +90,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2026.8636993586" magical="674.93973844084" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2026.8636993586" magical="674.93973844084" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1306.5217391304" magical="1703.9747453006" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -117,7 +117,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2150.9361773357" magical="715.87444622067" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2150.9361773357" magical="715.87444622067" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1359.6774193548" magical="1790.6951985521" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -144,7 +144,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2281.8320899642" magical="758.971123285" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2281.8320899642" magical="758.971123285" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1414.8936170213" magical="1880.8370198722" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -172,7 +172,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1129.8279696327" magical="280.82224756717" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1129.8279696327" magical="280.82224756717" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="656.89655172414" magical="814.46075642047" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -200,7 +200,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1198.6993732731" magical="299.97616921847" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1198.6993732731" magical="299.97616921847" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="682.95454545455" magical="856.21062106211" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -228,7 +228,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1271.8534744838" magical="317.81056986594" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1271.8534744838" magical="317.81056986594" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="710.67415730337" magical="899.98887529202" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -256,7 +256,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1349.5593443703" magical="336.89425376575" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1349.5593443703" magical="336.89425376575" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="738.88888888889" magical="944.99449944995" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -284,7 +284,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1431.6669246247" magical="357.88344830754" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1431.6669246247" magical="357.88344830754" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="768.68131868132" magical="992.63772531099" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -312,10 +312,10 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2026.4608244432" magical="674.93973844084" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2026.4608244432" magical="674.93973844084" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="933.69565217391" magical="1217.8935284833" />
 			<attribute>
-				<defence fire="260" water="260" wind="260" earth="260" holy="260" dark="260" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -340,7 +340,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2148.9434627004" magical="715.87444622067" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2148.9434627004" magical="715.87444622067" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="971.50537634409" magical="1279.3214805352" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -368,7 +368,7 @@
 				<walk ground="48" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2279.8605744208" magical="758.971123285" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2279.8605744208" magical="758.971123285" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1010.6382978723" magical="1343.65564216" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -395,7 +395,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="791.98725322291" magical="280.82224756717" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="791.98725322291" magical="280.82224756717" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1313.7931034483" magical="1630.4389059596" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -422,10 +422,10 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="839.84769863198" magical="299.97616921847" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="839.84769863198" magical="299.97616921847" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1366.4772727273" magical="1712.796279628" />
 			<attribute>
-				<defence fire="180" water="180" wind="180" earth="180" holy="180" dark="180" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -449,7 +449,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="890.79717810113" magical="317.81056986594" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="890.79717810113" magical="317.81056986594" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1421.9101123596" magical="1799.977750584" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -476,7 +476,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="944.73272382835" magical="336.89425376575" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="944.73272382835" magical="336.89425376575" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1478.8888888889" magical="1891.4558122479" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -503,7 +503,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1002.7778004057" magical="357.88344830754" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="1002.7778004057" magical="357.88344830754" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1538.4615384615" magical="1987.451492402" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -530,10 +530,10 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1417.7168272795" magical="674.93973844084" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="1417.7168272795" magical="674.93973844084" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1867.9347826087" magical="2435.7870569666" />
 			<attribute>
-				<defence fire="260" water="260" wind="260" earth="260" holy="260" dark="260" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -557,7 +557,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1504.8980925736" magical="715.87444622067" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="1504.8980925736" magical="715.87444622067" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1943.5483870968" magical="2558.9978352674" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -584,7 +584,7 @@
 				<walk ground="160" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1596.9275901771" magical="758.971123285" critical="9" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="1596.9275901771" magical="758.971123285" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="2021.8085106383" magical="2687.6623832596" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -611,7 +611,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1131.9581128635" magical="280.82224756717" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1131.9581128635" magical="280.82224756717" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="918.96551724138" magical="1139.9415803649" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -638,10 +638,10 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1199.9629355078" magical="299.97616921847" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1199.9629355078" magical="299.97616921847" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="955.68181818182" magical="1198.2448244824" />
 			<attribute>
-				<defence fire="180" water="180" wind="180" earth="180" holy="180" dark="180" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -665,7 +665,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1272.6863844213" magical="317.81056986594" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1272.6863844213" magical="317.81056986594" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="994.94382022472" magical="1259.6877665295" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -692,7 +692,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1350.7948274442" magical="336.89425376575" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1350.7948274442" magical="336.89425376575" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1035" magical="1322.6989365603" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -719,7 +719,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1432.8888309615" magical="357.88344830754" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="1432.8888309615" magical="357.88344830754" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1076.9230769231" magical="1390.4906974214" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -746,10 +746,10 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2026.8636993586" magical="674.93973844084" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2026.8636993586" magical="674.93973844084" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1306.5217391304" magical="1703.9747453006" />
 			<attribute>
-				<defence fire="260" water="260" wind="260" earth="260" holy="260" dark="260" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -773,7 +773,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2150.9361773357" magical="715.87444622067" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2150.9361773357" magical="715.87444622067" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1359.6774193548" magical="1790.6951985521" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -800,7 +800,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2281.8320899642" magical="758.971123285" critical="14" attackSpeed="491" range="40" distance="80" width="120" />
+			<attack physical="2281.8320899642" magical="758.971123285" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1414.8936170213" magical="1880.8370198722" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -828,7 +828,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1129.8279696327" magical="280.82224756717" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1129.8279696327" magical="280.82224756717" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="656.89655172414" magical="814.46075642047" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -856,10 +856,10 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1198.6993732731" magical="299.97616921847" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1198.6993732731" magical="299.97616921847" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="682.95454545455" magical="856.21062106211" />
 			<attribute>
-				<defence fire="180" water="180" wind="180" earth="180" holy="180" dark="180" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -884,7 +884,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1271.8534744838" magical="317.81056986594" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1271.8534744838" magical="317.81056986594" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="710.67415730337" magical="899.98887529202" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -912,7 +912,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1349.5593443703" magical="336.89425376575" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1349.5593443703" magical="336.89425376575" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="738.88888888889" magical="944.99449944995" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -940,7 +940,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1431.6669246247" magical="357.88344830754" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="1431.6669246247" magical="357.88344830754" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="768.68131868132" magical="992.63772531099" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -968,10 +968,10 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2026.4608244432" magical="674.93973844084" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2026.4608244432" magical="674.93973844084" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="933.69565217391" magical="1217.8935284833" />
 			<attribute>
-				<defence fire="260" water="260" wind="260" earth="260" holy="260" dark="260" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -996,7 +996,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2148.9434627004" magical="715.87444622067" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2148.9434627004" magical="715.87444622067" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="971.50537634409" magical="1279.3214805352" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1024,7 +1024,7 @@
 				<walk ground="27" />
 				<run ground="198" />
 			</speed>
-			<attack physical="2279.8605744208" magical="758.971123285" critical="14" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2279.8605744208" magical="758.971123285" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1010.6382978723" magical="1343.65564216" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1055,7 +1055,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="831.18188867019" magical="280.82224756717" critical="9" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="831.18188867019" magical="280.82224756717" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="787.93103448276" magical="651.72034444824" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1086,7 +1086,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="991.83752914429" magical="336.98079597286" critical="9" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="991.83752914429" magical="336.98079597286" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="886.59217877095" magical="755.9415159393" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1117,7 +1117,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1488.6228123892" magical="674.93973844084" critical="9" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="1488.6228123892" magical="674.93973844084" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1119.5652173913" magical="973.9560912613" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1148,7 +1148,7 @@
 				<walk ground="50" />
 				<run ground="198" />
 			</speed>
-			<attack physical="1676.5768181316" magical="758.971123285" critical="9" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="1676.5768181316" magical="758.971123285" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1212.7659574468" magical="1074.7138543642" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1179,7 +1179,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1234.9234747" magical="611.21496200028" critical="4" attackSpeed="199" range="40" distance="80" width="120" />
+			<attack physical="1234.9234747" magical="611.21496200028" random="10" critical="8" accuracy="4.75" attackSpeed="253" range="40" distance="80" width="120" />
 			<defence physical="341.56626506024" magical="250.10934828423" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1209,7 +1209,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1310.6223434462" magical="648.50417608589" critical="4" attackSpeed="199" range="40" distance="80" width="120" />
+			<attack physical="1310.6223434462" magical="648.50417608589" random="10" critical="8" accuracy="4.75" attackSpeed="253" range="40" distance="80" width="120" />
 			<defence physical="354.43786982249" magical="258.94897182026" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1239,7 +1239,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1659.589786306" magical="684.4913890957" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="1659.589786306" magical="684.4913890957" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="729.31034482759" magical="467.7364288153" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1269,7 +1269,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="1923.6731458249" magical="793.5354227748" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="1923.6731458249" magical="793.5354227748" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="805.02793296089" magical="529.15906115751" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1299,7 +1299,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="2230.0489677799" magical="920.00495648114" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2230.0489677799" magical="920.00495648114" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="889.13043478261" magical="598.72291576984" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1329,7 +1329,7 @@
 				<walk ground="80" />
 				<run ground="160" />
 			</speed>
-			<attack physical="2509.9023444611" magical="1035.4245512193" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2509.9023444611" magical="1035.4245512193" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="962.23404255319" magical="660.76820448002" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1355,7 +1355,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="1235.0601494593" magical="611.04859573439" critical="4" attackSpeed="199" range="40" distance="80" width="120" />
+			<attack physical="1235.0601494593" magical="611.04859573439" random="10" critical="8" accuracy="4.75" attackSpeed="253" range="40" distance="80" width="120" />
 			<defence physical="341.4201183432" magical="249.96582498487" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1381,7 +1381,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="1310.4004119195" magical="648.57434758956" critical="4" attackSpeed="199" range="40" distance="80" width="120" />
+			<attack physical="1310.4004119195" magical="648.57434758956" random="10" critical="8" accuracy="4.75" attackSpeed="253" range="40" distance="80" width="120" />
 			<defence physical="354.06976744186" magical="259.03753166014" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1407,7 +1407,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="1659.3991813067" magical="684.4913890957" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="1659.3991813067" magical="684.4913890957" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="729.31034482759" magical="467.7364288153" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1433,7 +1433,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="1923.8146797978" magical="793.5354227748" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="1923.8146797978" magical="793.5354227748" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="805.02793296089" magical="529.15906115751" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1459,7 +1459,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="2230.1290771274" magical="920.00495648114" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2230.1290771274" magical="920.00495648114" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="889.13043478261" magical="598.72291576984" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1485,7 +1485,7 @@
 				<walk ground="60" />
 				<run ground="140" />
 			</speed>
-			<attack physical="2509.8533414028" magical="1035.4245512193" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2509.8533414028" magical="1035.4245512193" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="962.23404255319" magical="660.76820448002" />
 			<attribute>
 				<defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
@@ -1543,7 +1543,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13890" hpRegen="7.5" mp="1255" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -1574,7 +1574,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -1605,7 +1605,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14164" hpRegen="7.5" mp="1295" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -1636,7 +1636,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -1667,7 +1667,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14443" hpRegen="7.5" mp="1336" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -1698,7 +1698,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -1730,7 +1730,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="9921" hpRegen="7.5" mp="897" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -1762,7 +1762,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10019" hpRegen="7.5" mp="911" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -1794,7 +1794,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10117" hpRegen="7.5" mp="925" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -1826,7 +1826,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10215" hpRegen="7.5" mp="940" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -1858,7 +1858,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10317" hpRegen="7.5" mp="954" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -1890,7 +1890,7 @@
 		<equipment rhand="37014" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10417" hpRegen="7.5" mp="969" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -1921,7 +1921,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13890" hpRegen="7.5" mp="1255" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -1952,7 +1952,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -1983,7 +1983,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14164" hpRegen="7.5" mp="1295" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -2014,7 +2014,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -2045,7 +2045,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14443" hpRegen="7.5" mp="1336" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -2076,7 +2076,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -2108,7 +2108,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="9921" hpRegen="7.5" mp="897" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -2140,7 +2140,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10019" hpRegen="7.5" mp="911" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -2172,7 +2172,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10117" hpRegen="7.5" mp="925" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -2204,7 +2204,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10215" hpRegen="7.5" mp="940" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -2236,7 +2236,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10317" hpRegen="7.5" mp="954" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -2268,7 +2268,7 @@
 		<equipment rhand="37015" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10417" hpRegen="7.5" mp="969" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -2299,7 +2299,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="13890" hpRegen="7.5" mp="1255" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -2330,7 +2330,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -2361,7 +2361,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14164" hpRegen="7.5" mp="1295" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -2392,7 +2392,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -2423,7 +2423,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14443" hpRegen="7.5" mp="1336" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -2454,7 +2454,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="343" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -2486,7 +2486,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="9921" hpRegen="7.5" mp="897" mpRegen="2.7" />
-			<attack physical="2822.6" magical="1164.3" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="2822.6" magical="1164.3" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1043.7" magical="729.3" />
 			<speed>
 				<walk ground="50" />
@@ -2518,7 +2518,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10019" hpRegen="7.5" mp="911" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -2550,7 +2550,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10117" hpRegen="7.5" mp="925" mpRegen="2.7" />
-			<attack physical="3571.59375" magical="1473.5671875" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="3571.59375" magical="1473.5671875" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1227.845675" magical="890.4935325" />
 			<speed>
 				<walk ground="50" />
@@ -2582,7 +2582,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10215" hpRegen="7.5" mp="940" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -2614,7 +2614,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10317" hpRegen="7.5" mp="954" mpRegen="2.7" />
-			<attack physical="4520.29833984375" magical="1864.983471679688" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="4520.29833984375" magical="1864.983471679688" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1445.450624751875" magical="1087.314865520813" />
 			<speed>
 				<walk ground="50" />
@@ -2646,7 +2646,7 @@
 		<equipment rhand="37016" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="10417" hpRegen="7.5" mp="969" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="343" range="900" type="BOW" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="326" range="900" type="BOW" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -2677,7 +2677,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="50" />
@@ -2707,7 +2707,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="50" />
@@ -2737,7 +2737,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="360" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="12" accuracy="5" attackSpeed="415" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="50" />
@@ -2767,7 +2767,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="80" />
@@ -2797,7 +2797,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="80" />
@@ -2827,7 +2827,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="8" accuracy="5" attackSpeed="290" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="80" />
@@ -2853,7 +2853,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14027" hpRegen="7.5" mp="1275" mpRegen="2.7" />
-			<attack physical="3174.75" magical="1309.8375" critical="4" attackSpeed="283" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="3174.75" magical="1309.8375" random="10" critical="8" accuracy="5" attackSpeed="290" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1131.655" magical="805.8765" />
 			<speed>
 				<walk ground="60" />
@@ -2879,7 +2879,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14301" hpRegen="7.5" mp="1316" mpRegen="2.7" />
-			<attack physical="4018.04296875" magical="1657.7630859375" critical="4" attackSpeed="283" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="4018.04296875" magical="1657.7630859375" random="10" critical="8" accuracy="5" attackSpeed="290" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1332.212557375" magical="983.9953534125" />
 			<speed>
 				<walk ground="60" />
@@ -2905,7 +2905,7 @@
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="14583" hpRegen="7.5" mp="1356" mpRegen="2.7" />
-			<attack physical="5085.335632324219" magical="2098.106405639648" critical="4" attackSpeed="283" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="5085.335632324219" magical="2098.106405639648" random="10" critical="8" accuracy="5" attackSpeed="290" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="1568.313927855784" magical="1201.482926400498" />
 			<speed>
 				<walk ground="60" />

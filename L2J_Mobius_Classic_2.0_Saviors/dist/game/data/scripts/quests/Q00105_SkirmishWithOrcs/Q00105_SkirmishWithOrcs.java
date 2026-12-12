@@ -197,7 +197,7 @@ public class Q00105_SkirmishWithOrcs extends Quest
 						takeItems(talker, KENDNELLS_ORDERS[i], -1);
 					}
 					
-					takeItems(talker, KABOO_CHIEFS_1ST_TORQUE, 1);
+					takeItems(talker, KABOO_CHIEFS_1ST_TORQUE, -1);
 					giveItems(talker, KENDNELLS_ORDERS[getRandom(4, 7)], 1);
 					qs.setCond(3, true);
 					htmltext = "30218-07.html";

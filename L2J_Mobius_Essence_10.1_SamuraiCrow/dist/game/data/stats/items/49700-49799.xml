@@ -10,6 +10,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49543" min="1" max="1" chance="1.9899" /> <!-- Elemental Stone (Time-limited) - Sealed -->
 			<item id="49684" min="1" max="1" chance="3" /> <!-- Talisman Crystal -->
@@ -27,6 +28,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49702" name="Bracelet of Border Fragment" type="EtcItem">
 		<!-- Required to create Bracelet of Border. Take the item to Baggins along with Steel Bracelet. -->
@@ -35,6 +37,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49703" name="Talisman Bracelet Lv. 4" type="Armor">
 		<!-- <font color=bbaa88><Base effect></font>. Talisman slots +5. P. Atk. +100. M. Atk. +100. <font color=bbaa88><Compounding></font>. Materials: Talisman Bracelets and packages of the same level. In case of failure, the current level remains the same, but materials disappear. -->
@@ -58,6 +61,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49705" name="Forbidden Limit Chest" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -68,6 +72,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49704" min="1" max="1" chance="95" /> <!-- Talisman of Border Fragment -->
 			<item id="49706" min="1" max="1" chance="5" /> <!-- Talisman of Darkness Pack -->
@@ -82,6 +87,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39147" level="1" /> <!-- Talisman of Darkness Pack -->
 		</skills>
@@ -257,6 +263,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49707" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - P. Atk. - 1-hour -->
 		</capsuled_items>
@@ -272,6 +279,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49708" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - M. Atk. - 1-hour -->
 		</capsuled_items>
@@ -287,6 +295,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49709" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - P. Def. - 1-hour -->
 		</capsuled_items>
@@ -302,6 +311,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49710" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - M. Def. - 1-hour -->
 		</capsuled_items>
@@ -317,6 +327,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49711" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - P. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -332,6 +343,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49712" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - M. Skill Evasion - 1-hour -->
 		</capsuled_items>
@@ -347,6 +359,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49713" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - Max HP - 1-hour -->
 		</capsuled_items>
@@ -362,6 +375,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49714" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - MP - 1-hour -->
 		</capsuled_items>
@@ -377,6 +391,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49715" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - Received Healing - 1-hour -->
 		</capsuled_items>
@@ -392,6 +407,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="time" val="60" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49716" min="1" max="1" chance="100" /> <!-- Talisman of Darkness - Healing Power - 1-hour -->
 		</capsuled_items>
@@ -570,6 +586,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39148" level="1" /> <!-- Sealed Blessed Talisman of Border -->
 		</skills>
@@ -785,6 +802,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="4000" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49752" name="Recipe: Blessed C-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Blessed C-grade Soulshots. Not used. Take it to Cat Guild's trader to get some adena. -->
@@ -797,6 +815,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="4001" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49753" name="Recipe: Blessed B-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Blessed B-grade Soulshots. Not used. Take it to Cat Guild's trader to get some adena. -->
@@ -809,6 +828,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="4002" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49754" name="Recipe: Blessed A-grade Soulshot" additionalName="Not Available" type="EtcItem">
 		<!-- The item is not available. For Dwarves only. Recipe for Blessed A-grade Soulshots. Not used. Take it to Cat Guild's trader to get some adena. -->
@@ -821,6 +841,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="recipe_id" val="4003" />
 		<set name="handler" val="Recipes" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49755" name="Talisman of Baium Box" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -834,6 +855,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49543" min="1" max="1" chance="1.9899" /> <!-- Elemental Stone (Time-limited) - Sealed -->
 			<item id="49684" min="1" max="1" chance="3" /> <!-- Talisman Crystal -->
@@ -849,6 +871,7 @@
 		<set name="icon" val="icon.etc_piece_shirt_green_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49757" name="Sayha's Holy Water" additionalName="Sealed" type="EtcItem">
 		<!-- Sayha's Grace points +20,000. -->
@@ -874,6 +897,7 @@
 		<set name="icon" val="icon.etc_fire_crystal_1_i00" />
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49759" name="Celestial Shard" additionalName="Sealed" type="EtcItem">
 		<!-- Required to enter the Heavenly Rift. -->
@@ -884,6 +908,7 @@
 		<set name="is_depositable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49760" name="A-grade Armor Pack" type="EtcItem">
 		<!-- Double-click to obtain various items. -->
@@ -893,6 +918,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39173" level="1" /> <!-- A-grade Armor Pack -->
 		</skills>
@@ -905,6 +931,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39152" level="1" /> <!-- A-grade Accessory Pack -->
 		</skills>
@@ -917,6 +944,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39153" level="1" /> <!-- A-grade Armor Material Pack -->
 		</skills>
@@ -931,6 +959,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6329" min="1" max="1" chance="8.333333" /> <!-- Recipe: Sealed Phoenix Necklace (70%) -->
 			<item id="6331" min="1" max="1" chance="8.333333" /> <!-- Recipe: Sealed Phoenix Earring (70%) -->
@@ -982,6 +1011,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39157" level="1" /> <!-- Unidentified Rock -->
 		</skills>
@@ -992,6 +1022,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49768" name="Scroll of Heavenly Protection" type="EtcItem">
 		<!-- Increases Fear/ Paralysis/ Silence Resistance for 20 min. -->
@@ -1016,6 +1047,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39158" level="1" /> <!-- Secret Scroll Box: Emperor Baium's Enchant -->
 		</skills>
@@ -1043,6 +1075,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39160" level="1" /> <!-- Emperor Baium's Secret Treasures -->
 		</skills>
@@ -1103,6 +1136,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49776" name="Green Spinel" type="EtcItem">
 		<!-- Reward. Obtained from helping Grocer Pink. Can be exchanged for rare items. -->
@@ -1110,6 +1144,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49777" name="XP Scroll: 1K" additionalName="Sealed" type="EtcItem">
 		<!-- Double-click to obtain 10 XP. -->
@@ -1191,6 +1226,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions msgId="113" addName="1">
 			<player level="76" />
 		</conditions>
@@ -1206,6 +1242,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_tradable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="49784" name="Balthus Knights' Mark (Time-limited)" additionalName="Sealed" type="EtcItem">
 		<!-- Applies a buff when used. <Prerequisite>. Required level: 65+. <Buff effect>. Acquired XP +30%. Acquired SP +30%. P. Atk. +100. M. Atk. +100. P. Def. +100. M. Def. +100. There is a chance to obtain Special Supplies. Duration: 20 min. -->
@@ -1232,6 +1269,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39172" level="1" /> <!-- A-grade Weapon Pack -->
 		</skills>
@@ -1243,6 +1281,7 @@
 		<set name="material" val="PAPER" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39173" level="1" /> <!-- A-grade Armor Pack -->
 		</skills>
@@ -1255,6 +1294,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="22223" min="10" max="10" chance="100" /> <!-- Stable Scroll: Enchant A-grade Weapon -->
 			<item id="22224" min="10" max="10" chance="100" /> <!-- Stable Scroll: Enchant A-grade Armor -->
@@ -1268,6 +1308,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="33809" min="10" max="10" chance="100" /> <!-- Improved Scroll: Enchant A-grade Weapon -->
 			<item id="33815" min="10" max="10" chance="100" /> <!-- Improved Scroll: Enchant A-grade Armor -->
@@ -1280,6 +1321,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39174" level="1" /> <!-- +8 B-grade Weapon Pack -->
 		</skills>
@@ -1291,6 +1333,7 @@
 		<set name="material" val="FISH" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39175" level="1" /> <!-- +16 C-grade Weapon Pack -->
 		</skills>

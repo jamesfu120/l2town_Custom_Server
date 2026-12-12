@@ -34,7 +34,9 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillLearn;
 
 /**
- * Skill Transfer feature.
+ * Handles the logic for the skill transfer feature.<br>
+ * This class manages how skills are moved or shared between characters.<br>
+ * It interacts with {@code Player} data and skill mechanics to process transfers.
  * @author Zoey76
  */
 public class SkillTransfer extends Script
@@ -50,6 +52,11 @@ public class SkillTransfer extends Script
 		new ItemHolder(15309, 7)
 	};
 	
+	/**
+	 * Private constructor for the {@code SkillTransfer} class.<br>
+	 * This constructor initializes the script by registering event listeners.<br>
+	 * It sets up the required hooks for profession changes and world entry.
+	 */
 	private SkillTransfer()
 	{
 		setPlayerProfessionChangeId(this::onProfessionChange);
@@ -57,6 +64,12 @@ public class SkillTransfer extends Script
 		setOnEnterWorld(GeneralConfig.SKILL_CHECK_ENABLE);
 	}
 	
+	/**
+	 * Handles the logic when a player changes their profession.<br>
+	 * This method checks if the player is eligible for skill transfer rewards.<br>
+	 * It grants specific items to the player if they have not received them before.
+	 * @param event The {@code OnPlayerProfessionChange} event containing the player data.
+	 */
 	public void onProfessionChange(OnPlayerProfessionChange event)
 	{
 		final Player player = event.getPlayer();
@@ -74,6 +87,12 @@ public class SkillTransfer extends Script
 		}
 	}
 	
+	/**
+	 * Handles the logic when a player cancels their profession.<br>
+	 * This method removes unused Holy Pomanders from the inventory.<br>
+	 * It also clears specific variables associated with the class ID.
+	 * @param event The {@code OnPlayerProfessionCancel} event containing player data.
+	 */
 	public void onProfessionCancel(OnPlayerProfessionCancel event)
 	{
 		final Player player = event.getPlayer();
@@ -99,6 +118,13 @@ public class SkillTransfer extends Script
 		player.getVariables().remove(name);
 	}
 	
+	/**
+	 * Validates the skills and items of a {@code Player} when they enter the world.<br>
+	 * This method checks if the player has exceeded the allowed number of transferred skills.<br>
+	 * It also ensures the player has the required pomander item for their class.<br>
+	 * If violations are found, it triggers a punishment or removes the extra skill.
+	 * @param player The {@code Player} instance to check.
+	 */
 	@Override
 	public void onEnterWorld(Player player)
 	{
@@ -113,12 +139,13 @@ public class SkillTransfer extends Script
 			long count = PORMANDERS[index].getCount() - player.getInventory().getInventoryItemCount(PORMANDERS[index].getId(), -1, false);
 			for (Skill sk : player.getAllSkills())
 			{
+				final int skId = sk.getId();
 				for (SkillLearn s : SkillTreeData.getInstance().getTransferSkillTree(player.getPlayerClass()).values())
 				{
-					if (s.getSkillId() == sk.getId())
+					if (s.getSkillId() == skId)
 					{
 						// Holy Weapon allowed for Shilien Saint/Inquisitor stance
-						if ((sk.getId() == 1043) && (index == 2))
+						if ((skId == 1043) && (index == 2))
 						{
 							final Transform transform = player.getTransformation();
 							if ((transform != null) && transform.isStance())
@@ -131,7 +158,7 @@ public class SkillTransfer extends Script
 						if (count < 0)
 						{
 							final String className = ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName();
-							PunishmentManager.handleIllegalPlayerAction(player, player + " has too many transfered skills or items, skill:" + s.getName() + " (" + sk.getId() + "/" + sk.getLevel() + "), class:" + className, IllegalActionPunishmentType.BROADCAST);
+							PunishmentManager.handleIllegalPlayerAction(player, player + " has too many transfered skills or items, skill:" + s.getName() + " (" + skId + "/" + sk.getLevel() + "), class:" + className, IllegalActionPunishmentType.BROADCAST);
 							if (GeneralConfig.SKILL_CHECK_REMOVE)
 							{
 								player.removeSkill(sk);
@@ -149,6 +176,13 @@ public class SkillTransfer extends Script
 		}
 	}
 	
+	/**
+	 * Determines the index of the player's class for skill transfer.<br>
+	 * It maps specific classes to their corresponding positions in a list.<br>
+	 * Returns -1 if the class is not supported.
+	 * @param player The {@code Player} object to check.
+	 * @return The integer index of the class or -1.
+	 */
 	private static int getTransferClassIndex(Player player)
 	{
 		switch (player.getPlayerClass())
@@ -172,6 +206,11 @@ public class SkillTransfer extends Script
 		}
 	}
 	
+	/**
+	 * This is the entry point for the {@code SkillTransfer} script.<br>
+	 * It initializes a new instance of the {@code SkillTransfer} class.
+	 * @param args Command line arguments passed to the program.
+	 */
 	public static void main(String[] args)
 	{
 		new SkillTransfer();

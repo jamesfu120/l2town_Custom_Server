@@ -1,24 +1,29 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00372_LegacyOfInsolence;
 
 import java.util.HashMap;
 import java.util.Map;
 
+import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.holders.ItemChanceHolder;
@@ -29,7 +34,7 @@ import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
  * Legacy Of Insolence (372)
- * @author ivantotov
+ * @author ivantotov, Mobius
  */
 public class Q00372_LegacyOfInsolence extends Quest
 {
@@ -132,7 +137,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 		final QuestState qs = getQuestState(player, false);
 		if (qs == null)
 		{
-			return super.onEvent(event, npc, player);
+			return null;
 		}
 		
 		final int chance = getRandom(100);
@@ -140,7 +145,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 		String htmltext = null;
 		switch (event)
 		{
-			case "30844-04.htm":
+			case "whouse_keeper_walderal_q0372_04.htm":
 			{
 				if (qs.isCreated())
 				{
@@ -149,7 +154,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				break;
 			}
-			case "30844-07.html":
+			case "whouse_keeper_walderal_q0372_07.html":
 			{
 				if (hasQuestItems(player, BLUEPRINT_TOWER_OF_INSOLENCE_1ST_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_2ND_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_3RD_FLOOR, //
 					BLUEPRINT_TOWER_OF_INSOLENCE_4TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_5TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_6TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_7TH_FLOOR, //
@@ -160,17 +165,22 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-06.html";
+					htmltext = "whouse_keeper_walderal_q0372_06.html";
 				}
 				break;
 			}
-			case "30844-09.html":
+			case "whouse_keeper_walderal_q0372_09.html":
 			{
+				if (!qs.isStarted())
+				{
+					break;
+				}
+				
 				qs.exitQuest(true, true);
 				htmltext = event;
 				break;
 			}
-			case "30844-07a.html":
+			case "whouse_keeper_walderal_q0372_07a.html":
 			{
 				if (hasQuestItems(player, BLUEPRINT_TOWER_OF_INSOLENCE_1ST_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_2ND_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_3RD_FLOOR, //
 					BLUEPRINT_TOWER_OF_INSOLENCE_4TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_5TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_6TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_7TH_FLOOR, //
@@ -231,11 +241,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = "whouse_keeper_walderal_q0372_07e.html";
 				}
 				break;
 			}
-			case "30844-07b.html":
+			case "whouse_keeper_walderal_q0372_07b.html":
 			{
 				if (hasQuestItems(player, BLUEPRINT_TOWER_OF_INSOLENCE_1ST_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_2ND_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_3RD_FLOOR, //
 					BLUEPRINT_TOWER_OF_INSOLENCE_4TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_5TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_6TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_7TH_FLOOR, //
@@ -296,11 +306,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = "whouse_keeper_walderal_q0372_07e.html";
 				}
 				break;
 			}
-			case "30844-07c.html":
+			case "whouse_keeper_walderal_q0372_07c.html":
 			{
 				if (hasQuestItems(player, BLUEPRINT_TOWER_OF_INSOLENCE_1ST_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_2ND_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_3RD_FLOOR, //
 					BLUEPRINT_TOWER_OF_INSOLENCE_4TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_5TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_6TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_7TH_FLOOR, //
@@ -361,11 +371,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = "whouse_keeper_walderal_q0372_07e.html";
 				}
 				break;
 			}
-			case "30844-07d.html":
+			case "whouse_keeper_walderal_q0372_07d.html":
 			{
 				if (hasQuestItems(player, BLUEPRINT_TOWER_OF_INSOLENCE_1ST_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_2ND_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_3RD_FLOOR, //
 					BLUEPRINT_TOWER_OF_INSOLENCE_4TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_5TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_6TH_FLOOR, BLUEPRINT_TOWER_OF_INSOLENCE_7TH_FLOOR, //
@@ -426,22 +436,21 @@ public class Q00372_LegacyOfInsolence extends Quest
 				}
 				else
 				{
-					htmltext = "30844-07e.html";
+					htmltext = "whouse_keeper_walderal_q0372_07e.html";
 				}
 				break;
 			}
-			case "30844-05b.html":
+			case "whouse_keeper_walderal_q0372_05b.html":
 			{
 				qs.setCond(2);
 				htmltext = event;
 				break;
 			}
-			case "30844-03.htm":
-			case "30844-05.html":
-			case "30844-05a.html":
-			case "30844-08.html":
-			case "30844-10.html":
-			case "30844-11.html":
+			case "whouse_keeper_walderal_q0372_03.htm":
+			case "whouse_keeper_walderal_q0372_05.html":
+			case "whouse_keeper_walderal_q0372_05a.html":
+			case "whouse_keeper_walderal_q0372_08.html":
+			case "whouse_keeper_walderal_q0372_11.html":
 			{
 				htmltext = event;
 				break;
@@ -449,61 +458,6 @@ public class Q00372_LegacyOfInsolence extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final ItemChanceHolder item = MONSTER_REWARDS.get(npc.getId());
-		if (npc.getId() == HALLATES_INSPECTOR)
-		{
-			if (getRandom(1000) < item.getChance())
-			{
-				final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
-				if (qs != null)
-				{
-					giveItems(qs.getPlayer(), item.getId(), item.getCount());
-					playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
-				}
-			}
-			return;
-		}
-		
-		if (LocationUtil.checkIfInRange(1500, npc, killer, true) && (getRandom(1000) < item.getChance()))
-		{
-			Player rewardedPlayer = null;
-			if (!killer.isInParty())
-			{
-				final QuestState qs = getQuestState(killer, false);
-				if ((qs != null) && qs.isStarted())
-				{
-					rewardedPlayer = killer;
-				}
-			}
-			else
-			{
-				int chance = 0;
-				for (Player partyMember : killer.getParty().getMembers())
-				{
-					final QuestState partyMemberQuestState = getQuestState(partyMember, false);
-					if ((partyMemberQuestState != null) && partyMemberQuestState.isStarted())
-					{
-						final int chance2 = getRandom(1000);
-						if (chance < chance2)
-						{
-							chance = chance2;
-							rewardedPlayer = partyMember;
-						}
-					}
-				}
-			}
-			
-			if ((rewardedPlayer != null) && LocationUtil.checkIfInRange(1500, npc, rewardedPlayer, true))
-			{
-				giveItems(rewardedPlayer, item.getId(), item.getCount());
-				playSound(rewardedPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
-			}
-		}
 	}
 	
 	@Override
@@ -518,11 +472,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 			{
 				if (player.getLevel() < MIN_LEVEL)
 				{
-					htmltext = "30844-01.htm";
+					htmltext = "whouse_keeper_walderal_q0372_01.htm";
 				}
 				else
 				{
-					htmltext = "30844-02.htm";
+					htmltext = "whouse_keeper_walderal_q0372_02.htm";
 				}
 			}
 		}
@@ -532,7 +486,7 @@ public class Q00372_LegacyOfInsolence extends Quest
 			{
 				case WAREHOUSE_KEEPER_WALDERAL:
 				{
-					htmltext = "30844-05.html";
+					htmltext = "whouse_keeper_walderal_q0372_05.html";
 					break;
 				}
 				case TRADER_HOLLY:
@@ -567,11 +521,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 							giveAdena(player, 4000, true);
 						}
 						
-						htmltext = "30839-02.html";
+						htmltext = "trader_holly_q0372_02.html";
 					}
 					else
 					{
-						htmltext = "30839-01.html";
+						htmltext = "trader_holly_q0372_01.html";
 					}
 					break;
 				}
@@ -611,11 +565,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 							giveAdena(player, 4000, true);
 						}
 						
-						htmltext = "30855-02.html";
+						htmltext = "magister_desmond_q0372_02.html";
 					}
 					else
 					{
-						htmltext = "30855-01.html";
+						htmltext = "magister_desmond_q0372_01.html";
 					}
 					break;
 				}
@@ -651,11 +605,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 							giveAdena(player, 4000, true);
 						}
 						
-						htmltext = "30929-02.html";
+						htmltext = "patrin_q0372_02.html";
 					}
 					else
 					{
-						htmltext = "30929-02.html";
+						htmltext = "patrin_q0372_02.html";
 					}
 					break;
 				}
@@ -695,11 +649,11 @@ public class Q00372_LegacyOfInsolence extends Quest
 							giveAdena(player, 4000, true);
 						}
 						
-						htmltext = "31001-02.html";
+						htmltext = "claudia_a_q0372_02.html";
 					}
 					else
 					{
-						htmltext = "31001-01.html";
+						htmltext = "claudia_a_q0372_01.html";
 					}
 					break;
 				}
@@ -707,5 +661,60 @@ public class Q00372_LegacyOfInsolence extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		final ItemChanceHolder item = MONSTER_REWARDS.get(npc.getId());
+		if (npc.getId() == HALLATES_INSPECTOR)
+		{
+			if (getRandom(1000) < item.getChance())
+			{
+				final QuestState qs = getRandomPartyMemberState(killer, -1, 3, npc);
+				if (qs != null)
+				{
+					giveItems(qs.getPlayer(), item.getId(), item.getCount());
+					playSound(qs.getPlayer(), QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				}
+			}
+			return;
+		}
+		
+		if (LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, killer, true) && (getRandom(1000) < item.getChance()))
+		{
+			Player rewardedPlayer = null;
+			if (!killer.isInParty())
+			{
+				final QuestState qs = getQuestState(killer, false);
+				if ((qs != null) && qs.isStarted())
+				{
+					rewardedPlayer = killer;
+				}
+			}
+			else
+			{
+				int chance = 0;
+				for (Player partyMember : killer.getParty().getMembers())
+				{
+					final QuestState partyMemberQuestState = getQuestState(partyMember, false);
+					if ((partyMemberQuestState != null) && partyMemberQuestState.isStarted())
+					{
+						final int chance2 = getRandom(1000);
+						if (chance < chance2)
+						{
+							chance = chance2;
+							rewardedPlayer = partyMember;
+						}
+					}
+				}
+			}
+			
+			if ((rewardedPlayer != null) && LocationUtil.checkIfInRange(PlayerConfig.ALT_PARTY_RANGE, npc, rewardedPlayer, true))
+			{
+				giveItems(rewardedPlayer, item.getId(), item.getCount());
+				playSound(rewardedPlayer, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			}
+		}
 	}
 }

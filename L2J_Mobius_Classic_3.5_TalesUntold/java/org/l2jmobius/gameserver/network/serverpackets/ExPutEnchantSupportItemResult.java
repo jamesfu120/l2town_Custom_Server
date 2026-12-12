@@ -21,12 +21,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet informs the client of the result when a player attempts to put an item into their enchantment support slot.<br>
+ * It handles the feedback for successful or failed placement actions.
  * @author nBd
  */
 public class ExPutEnchantSupportItemResult extends ServerPacket
 {
 	private final int _result;
 	
+	/**
+	 * Creates a new instance of {@code ExPutEnchantSupportItemResult}.<br>
+	 * This constructor sets the final result value.
+	 * @param result The integer result to be stored.
+	 */
 	public ExPutEnchantSupportItemResult(int result)
 	{
 		_result = result;

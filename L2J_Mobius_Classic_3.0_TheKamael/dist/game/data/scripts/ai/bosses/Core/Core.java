@@ -20,24 +20,16 @@
  */
 package ai.bosses.Core;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
-import java.util.logging.Level;
+import java.awt.Polygon;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.entity.Location;
-import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.GrandBoss;
+import org.l2jmobius.gameserver.entity.actor.instance.Monster;
 import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.GrandBossManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
@@ -48,13 +40,9 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Core grand boss AI handler.<br>
- * Manages Core lifecycle, minion spawning and Cruma teleport shortcuts.
- * <ul>
- * <li>Restores Core state from database and schedules respawn.</li>
- * <li>Spawns and respawns minions with per-position tracking.</li>
- * <li>Controls Core voice lines and teleport cubes on death.</li>
- * </ul>
+ * This class serves as the primary AI handler for the {@code Core} grand boss.<br>
+ * It manages the boss lifecycle, including state restoration from the database; the minions are the Privates of the NPC template.<br>
+ * It also handles specific mechanics such as voice lines and teleport cubes upon death.
  * @author BazookaRpm
  */
 public class Core extends Script
@@ -64,9 +52,6 @@ public class Core extends Script
 	
 	// NPC identifiers.
 	private static final int CORE_NPC_ID = 29006;
-	private static final int MINION_DEATH_KNIGHT_ID = 29007;
-	private static final int MINION_DOOM_WRAITH_ID = 29008;
-	private static final int MINION_SUSCEPTOR_ID = 29011;
 	private static final int TELEPORT_CUBE_NPC_ID = 899099;
 	
 	// Boss status flags.
@@ -75,16 +60,13 @@ public class Core extends Script
 	
 	// Event identifiers.
 	private static final String EVENT_CORE_UNLOCK = "core_unlock";
-	private static final String EVENT_SPAWN_MINION_LEGACY = "spawn_minion";
-	private static final String EVENT_DESPAWN_MINIONS = "despawn_minions";
 	private static final String EVENT_TELEPORT_PREFIX = "TELEPORT";
-	private static final String EVENT_SPAWN_MINION_PREFIX = "spawn_minion_";
+	private static final String EVENT_MINION_CHECK = "MINION_CHECK";
 	
 	// Timing constants.
 	private static final long MILLIS_PER_HOUR = 3600000L;
-	private static final int MINION_RESPAWN_DELAY_MS = 60000;
-	private static final int MINION_DESPAWN_DELAY_MS = 20000;
 	private static final int TELEPORT_CUBE_DESPAWN_MS = 900000;
+	private static final int MINION_CHECK_INTERVAL_MS = 10000;
 	
 	// Teleport destinations.
 	private static final Location LOCATION_CRUMA_ENTRANCE = new Location(17253, 114232, -3440); // Cruma Tower entrance.
@@ -93,72 +75,38 @@ public class Core extends Script
 	// Core spawn position.
 	private static final Location CORE_DEFAULT_SPAWN = new Location(17726, 108915, -6480);
 	
-	// Minion spawn templates.
-	private static final Map<Integer, List<Location>> MINION_SPAWN_POINTS = new HashMap<>();
-	static
+	// Retail core_cube territory that holds Core and its minions.
+	private static final Polygon CORE_ROOM = new Polygon(new int[]
 	{
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17191, 109298, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17564, 109548, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17855, 109552, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(18280, 109202, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(18784, 109253, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(18059, 108314, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17300, 108444, -6488));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17148, 110071, -6648));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(18318, 110077, -6648));
-		addMinionSpawn(MINION_DEATH_KNIGHT_ID, new Location(17726, 110391, -6648));
-		
-		addMinionSpawn(MINION_DOOM_WRAITH_ID, new Location(17113, 110970, -6648));
-		addMinionSpawn(MINION_DOOM_WRAITH_ID, new Location(17496, 110880, -6648));
-		addMinionSpawn(MINION_DOOM_WRAITH_ID, new Location(18061, 110990, -6648));
-		addMinionSpawn(MINION_DOOM_WRAITH_ID, new Location(18384, 110698, -6648));
-		addMinionSpawn(MINION_DOOM_WRAITH_ID, new Location(17993, 111458, -6584));
-		
-		addMinionSpawn(MINION_SUSCEPTOR_ID, new Location(17297, 111470, -6584));
-		addMinionSpawn(MINION_SUSCEPTOR_ID, new Location(17893, 110198, -6648));
-		addMinionSpawn(MINION_SUSCEPTOR_ID, new Location(17706, 109423, -6488));
-		addMinionSpawn(MINION_SUSCEPTOR_ID, new Location(17849, 109388, -6480));
-	}
-	
-	// Runtime minion tracking.
-	private static final Collection<Attackable> _minions = ConcurrentHashMap.newKeySet();
-	private static final Map<Integer, MinionRespawnData> _pendingRespawns = new ConcurrentHashMap<>();
-	private static final AtomicInteger _respawnIdGenerator = new AtomicInteger(0);
+		17066,
+		18357,
+		19223,
+		19232,
+		16203,
+		16203
+	}, new int[]
+	{
+		108039,
+		108039,
+		108832,
+		110389,
+		110401,
+		108861
+	}, 6);
+	private static final int CORE_ROOM_MIN_Z = -6688;
+	private static final int CORE_ROOM_MAX_Z = -6188;
 	
 	// Attack state.
 	private static boolean _firstAttacked;
 	
 	/**
-	 * Holds respawn data for a minion instance.
-	 */
-	private static final class MinionRespawnData
-	{
-		final int _npcId;
-		final Location _location;
-		
-		MinionRespawnData(int npcId, Location location)
-		{
-			_npcId = npcId;
-			_location = location;
-		}
-	}
-	
-	/**
-	 * Registers a minion spawn position for the given NPC identifier.
-	 * @param npcId The minion NPC identifier.
-	 * @param location The spawn location.
-	 */
-	private static void addMinionSpawn(int npcId, Location location)
-	{
-		MINION_SPAWN_POINTS.computeIfAbsent(npcId, key -> new ArrayList<>()).add(location);
-	}
-	
-	/**
-	 * Initializes Core AI, restores boss state and schedules respawn if needed.
+	 * Private constructor for the {@code Core} class.<br>
+	 * Initializes boss IDs and handles initial spawning logic.<br>
+	 * It checks if the boss is dead to manage respawn timers or restores its state from data.
 	 */
 	private Core()
 	{
-		addKillId(CORE_NPC_ID, MINION_DEATH_KNIGHT_ID, MINION_DOOM_WRAITH_ID, MINION_SUSCEPTOR_ID);
+		addKillId(CORE_NPC_ID);
 		addAttackId(CORE_NPC_ID);
 		addSpawnId(CORE_NPC_ID);
 		addStartNpc(TELEPORT_CUBE_NPC_ID);
@@ -175,7 +123,7 @@ public class Core extends Script
 			final long remaining = info.getLong("respawn_time") - System.currentTimeMillis();
 			if (remaining > 0)
 			{
-				startQuestTimer(EVENT_CORE_UNLOCK, remaining, null, null);
+				startScriptTimer(EVENT_CORE_UNLOCK, remaining);
 			}
 			else
 			{
@@ -206,45 +154,12 @@ public class Core extends Script
 	}
 	
 	/**
-	 * Persists Core attack state to global variables.
-	 */
-	@Override
-	public void onSave()
-	{
-		GlobalVariablesManager.getInstance().set("Core_Attacked", _firstAttacked);
-	}
-	
-	/**
-	 * Registers Core in the boss manager and spawns all configured minions.
-	 * @param npc The Core boss instance.
-	 */
-	public void spawnBoss(GrandBoss npc)
-	{
-		if (npc == null)
-		{
-			return;
-		}
-		
-		GrandBossManager.getInstance().addBoss(npc);
-		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
-		
-		for (Entry<Integer, List<Location>> spawnEntry : MINION_SPAWN_POINTS.entrySet())
-		{
-			final int minionId = spawnEntry.getKey();
-			for (Location location : spawnEntry.getValue())
-			{
-				final Attackable minion = addSpawn(minionId, location, false, 0).asAttackable();
-				minion.setIsRaidMinion(true);
-				_minions.add(minion);
-			}
-		}
-		
-		_pendingRespawns.clear();
-		_respawnIdGenerator.set(0);
-	}
-	
-	/**
-	 * Handles timed events such as Core unlock, minion respawn and teleport.
+	 * Handles specific game events for the boss logic.<br>
+	 * This method processes boss unlocking and teleportation requests.
+	 * @param event The name or identifier of the event to process.
+	 * @param npc The {@code Npc} entity associated with the event.
+	 * @param player The {@code Player} entity involved in the event.
+	 * @return The result of the superclass {@code onEvent} method.
 	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
@@ -254,58 +169,7 @@ public class Core extends Script
 			return super.onEvent(null, npc, player);
 		}
 		
-		// Robust minion respawn events of the form "spawn_minion_X".
-		if (event.startsWith(EVENT_SPAWN_MINION_PREFIX))
-		{
-			final String idToken = event.substring(EVENT_SPAWN_MINION_PREFIX.length());
-			try
-			{
-				final int respawnId = Integer.parseInt(idToken);
-				final MinionRespawnData data = _pendingRespawns.remove(respawnId);
-				if ((data != null) && (GrandBossManager.getInstance().getStatus(CORE_NPC_ID) == STATUS_ALIVE))
-				{
-					final Location location = data._location;
-					final Attackable minion = addSpawn(data._npcId, location, false, 0).asAttackable();
-					minion.setIsRaidMinion(true);
-					_minions.add(minion);
-				}
-			}
-			catch (NumberFormatException e)
-			{
-				LOGGER.log(Level.WARNING, Core.class.getSimpleName() + ": Failed to parse minion respawn id from event '" + event + "'.", e);
-			}
-		}
-		else if (EVENT_CORE_UNLOCK.equals(event))
-		{
-			final GrandBoss core = (GrandBoss) addSpawn(CORE_NPC_ID, CORE_DEFAULT_SPAWN, false, 0);
-			GrandBossManager.getInstance().setStatus(CORE_NPC_ID, STATUS_ALIVE);
-			spawnBoss(core);
-		}
-		else if (EVENT_SPAWN_MINION_LEGACY.equals(event))
-		{
-			// Legacy simple minion respawn using NPC position from timer context.
-			if (npc != null)
-			{
-				final Attackable minion = addSpawn(npc.getId(), npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), false, 0).asAttackable();
-				minion.setIsRaidMinion(true);
-				_minions.add(minion);
-			}
-		}
-		else if (EVENT_DESPAWN_MINIONS.equals(event))
-		{
-			for (Attackable minion : _minions)
-			{
-				if (minion != null)
-				{
-					minion.decayMe();
-				}
-			}
-			
-			_minions.clear();
-			_pendingRespawns.clear();
-			_respawnIdGenerator.set(0);
-		}
-		else if (event.startsWith(EVENT_TELEPORT_PREFIX))
+		if (event.startsWith(EVENT_TELEPORT_PREFIX))
 		{
 			if (player != null)
 			{
@@ -339,11 +203,90 @@ public class Core extends Script
 			}
 		}
 		
-		return super.onEvent(event, npc, player);
+		return null;
 	}
 	
 	/**
-	 * Handles Core attack events and broadcasts combat voice lines.
+	 * Handles the timed events of the Core boss.<br>
+	 * This method processes boss unlocking and minion return checks.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} entity associated with the timer.
+	 * @param player The {@code Player} entity involved in the timer.
+	 */
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (EVENT_CORE_UNLOCK.equals(event))
+		{
+			final GrandBoss core = (GrandBoss) addSpawn(CORE_NPC_ID, CORE_DEFAULT_SPAWN, false, 0);
+			GrandBossManager.getInstance().setStatus(CORE_NPC_ID, STATUS_ALIVE);
+			spawnBoss(core);
+		}
+		else if (EVENT_MINION_CHECK.equals(event) && (npc != null))
+		{
+			returnMinions(npc);
+		}
+	}
+	
+	/**
+	 * Saves the current state of the boss to the global variables.<br>
+	 * This method updates the {@code Core_Attacked} key in {@code GlobalVariablesManager}.
+	 */
+	@Override
+	public void onSave()
+	{
+		GlobalVariablesManager.getInstance().set("Core_Attacked", _firstAttacked);
+	}
+	
+	/**
+	 * Registers a newly spawned boss with the manager and plays its spawn sound.<br>
+	 * Its minions come with it from the Privates of the NPC template.
+	 * @param npc The {@code GrandBoss} instance to spawn.
+	 */
+	public void spawnBoss(GrandBoss npc)
+	{
+		if (npc == null)
+		{
+			return;
+		}
+		
+		GrandBossManager.getInstance().addBoss(npc);
+		npc.broadcastPacket(new PlaySound(1, "BS01_A", 1, npc.getObjectId(), npc.getX(), npc.getY(), npc.getZ()));
+		startScriptTimer(EVENT_MINION_CHECK, MINION_CHECK_INTERVAL_MS, npc, true);
+	}
+	
+	/**
+	 * Brings back Core's minions that left its room and makes them forget their targets.
+	 * @param core The Core instance.
+	 */
+	private void returnMinions(Npc core)
+	{
+		if (core.isDead())
+		{
+			cancelScriptTimer(EVENT_MINION_CHECK, core);
+			return;
+		}
+		
+		for (Monster minion : core.asMonster().getMinionList().getSpawnedMinions())
+		{
+			final int z = minion.getZ();
+			if (minion.isDead() || (CORE_ROOM.contains(minion.getX(), minion.getY()) && (z >= CORE_ROOM_MIN_Z) && (z <= CORE_ROOM_MAX_Z)))
+			{
+				continue;
+			}
+			
+			minion.clearAggroList();
+			minion.teleToLocation(core.getX() + getRandom(-100, 100), core.getY() + getRandom(-100, 100), core.getZ());
+		}
+	}
+	
+	/**
+	 * Handles the logic when an {@code Npc} is attacked by a {@code Player}.<br>
+	 * It triggers specific dialogue based on whether it is the first time the boss is hit.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
 	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
@@ -363,13 +306,19 @@ public class Core extends Script
 		else
 		{
 			_firstAttacked = true;
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.A_NON_PERMITTED_TARGET_HAS_BEEN_DISCOVERED));
-			npc.broadcastPacket(new NpcSay(npc.getObjectId(), ChatType.NPC_GENERAL, npc.getId(), NpcStringId.INTRUDER_REMOVAL_SYSTEM_INITIATED));
+			final int objectId = npc.getObjectId();
+			final int npcId = npc.getId();
+			npc.broadcastPacket(new NpcSay(objectId, ChatType.NPC_GENERAL, npcId, NpcStringId.A_NON_PERMITTED_TARGET_HAS_BEEN_DISCOVERED));
+			npc.broadcastPacket(new NpcSay(objectId, ChatType.NPC_GENERAL, npcId, NpcStringId.INTRUDER_REMOVAL_SYSTEM_INITIATED));
 		}
 	}
 	
 	/**
-	 * Handles Core and minion kill events, including respawn scheduling.
+	 * Handles the logic when an {@code Npc} is killed.<br>
+	 * It triggers specific actions for the core boss; its template minions are removed with it by the minion list.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who dealt the killing blow.
+	 * @param isSummon Indicates if the kill was performed by a summon.
 	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
@@ -403,47 +352,43 @@ public class Core extends Script
 			final long nextRespawnTime = System.currentTimeMillis() + respawnTime;
 			LOGGER.info("Core will respawn at: " + TimeUtil.getDateTimeString(nextRespawnTime));
 			
-			startQuestTimer(EVENT_CORE_UNLOCK, respawnTime, null, null);
+			startScriptTimer(EVENT_CORE_UNLOCK, respawnTime);
 			
 			final StatSet info = bossManager.getStatSet(CORE_NPC_ID);
 			info.set("respawn_time", nextRespawnTime);
 			bossManager.setStatSet(CORE_NPC_ID, info);
-			
-			startQuestTimer(EVENT_DESPAWN_MINIONS, MINION_DESPAWN_DELAY_MS, null, null);
-			
-			for (int i = 0; i < _respawnIdGenerator.get(); i++)
-			{
-				cancelQuestTimer(EVENT_SPAWN_MINION_PREFIX + i, null, null);
-			}
-			
-			_pendingRespawns.clear();
-			_respawnIdGenerator.set(0);
-			
-			// Cancel legacy spawn_minion timers as well.
-			cancelQuestTimers(EVENT_SPAWN_MINION_LEGACY);
-		}
-		else if ((GrandBossManager.getInstance().getStatus(CORE_NPC_ID) == STATUS_ALIVE) && _minions.remove(npc))
-		{
-			final int respawnId = _respawnIdGenerator.getAndIncrement();
-			final Location respawnLocation = new Location(npc.getX(), npc.getY(), npc.getZ());
-			
-			_pendingRespawns.put(respawnId, new MinionRespawnData(npcId, respawnLocation));
-			startQuestTimer(EVENT_SPAWN_MINION_PREFIX + respawnId, MINION_RESPAWN_DELAY_MS, null, null);
 		}
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} spawns.<br>
+	 * It sets the {@code immobilized} state of the {@code npc} to {@code true}.
+	 * @param npc The {@code Npc} instance that was spawned.
+	 */
 	@Override
 	public void onSpawn(Npc npc)
 	{
 		npc.setImmobilized(true);
 	}
 	
+	/**
+	 * Determines the dialogue file to display when a {@code Player} talks to an {@code Npc} for the first time.<br>
+	 * This method constructs a filename based on the unique identifier of the {@code Npc}.
+	 * @param npc The {@code Npc} entity being interacted with.
+	 * @param player The {@code Player} initiating the conversation.
+	 * @return A {@code String} representing the path to the HTML dialogue file.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return npc.getId() + ".html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Core} class.<br>
+	 * It initializes a new instance of {@code Core}.
+	 * @param args The command line arguments.
+	 */
 	public static void main(String[] args)
 	{
 		new Core();

@@ -45,7 +45,8 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
 /**
- * @version $Revision: 1.16.2.12.2.7 $ $Date: 2005/04/11 10:06:11 $
+ * Handles the {@code Say2} client packet sent by a player.<br>
+ * This packet is used to broadcast a chat message to other players in the game world. It processes the message content and triggers relevant chat events.
  */
 public class Say2 extends ClientPacket
 {
@@ -220,6 +221,12 @@ public class Say2 extends ClientPacket
 		}
 	}
 	
+	/**
+	 * Checks if the provided text matches any known bot commands.<br>
+	 * It compares the input against a predefined list of strings.
+	 * @param text The message string to evaluate.
+	 * @return {@code true} if the text starts with a bot command, otherwise {@code false}.
+	 */
 	private boolean checkBot(String text)
 	{
 		for (String botCommand : WALKER_COMMAND_LIST)
@@ -233,6 +240,11 @@ public class Say2 extends ClientPacket
 		return false;
 	}
 	
+	/**
+	 * Validates and cleans the chat text.<br>
+	 * This method replaces forbidden patterns with characters from {@code GeneralConfig}.<br>
+	 * It updates the internal {@code _text} field.
+	 */
 	private void checkText()
 	{
 		String filteredText = _text;
@@ -244,6 +256,13 @@ public class Say2 extends ClientPacket
 		_text = filteredText;
 	}
 	
+	/**
+	 * Parses the text to find and publish specific items.<br>
+	 * It checks if the {@code Player} owns the item before publishing it.<br>
+	 * Returns {@code false} if any errors occur during parsing or ownership validation.
+	 * @param owner The {@code Player} who is attempting to publish the item.
+	 * @return {@code true} if all items were successfully parsed and published, otherwise {@code false}.
+	 */
 	private boolean parseAndPublishItem(Player owner)
 	{
 		int pos1 = -1;

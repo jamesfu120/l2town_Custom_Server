@@ -28,12 +28,20 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 
 /**
+ * This packet informs the client about the player's current connected time.<br>
+ * It also specifies which rewards are currently available for collection.
  * @author Ren
  */
 public class ExConnectedTimeAndGettableReward extends ServerPacket
 {
 	private final int _oneDayRewardAvailableCount;
 	
+	/**
+	 * Creates a new {@code ExConnectedTimeAndGettableReward} packet for a specific player.<br>
+	 * This constructor calculates the number of daily missions that are currently available to be claimed.<br>
+	 * It filters the mission data based on the status of the provided {@code Player}.
+	 * @param player The {@code Player} object used to check mission statuses.
+	 */
 	public ExConnectedTimeAndGettableReward(Player player)
 	{
 		_oneDayRewardAvailableCount = (int) DailyMissionData.getInstance().getDailyMissionData(player).stream().filter(d -> d.getStatus(player) == 1).count();

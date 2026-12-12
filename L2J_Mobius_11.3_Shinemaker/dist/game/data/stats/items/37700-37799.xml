@@ -15,6 +15,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">752</stat>
 			<stat type="mAtk">414</stat>
@@ -43,6 +44,7 @@
 		<set name="bodypart" val="lrhand" />
 		<set name="weight" val="500" />
 		<set name="material" val="FINE_STEEL" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">916</stat>
 			<stat type="mAtk">414</stat>
@@ -98,6 +100,7 @@
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17154" level="1" /> <!-- Love Potion -->
 		</skills>
@@ -114,6 +117,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17156" level="1" /> <!-- Decadence -->
 			<skill id="17161" level="1" /> <!-- Chocolate Truffle -->
@@ -131,6 +135,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17157" level="1" /> <!-- Sugar Rush -->
 			<skill id="17162" level="1" /> <!-- Candy Heart -->
@@ -148,6 +153,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17158" level="1" /> <!-- Forever Alone -->
 			<skill id="17163" level="1" /> <!-- Comfort Cookie -->
@@ -165,6 +171,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17159" level="1" /> <!-- Transformation Skill -->
 		</skills>
@@ -181,6 +188,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17159" level="1" /> <!-- Transformation Skill -->
 		</skills>
@@ -197,6 +205,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17159" level="1" /> <!-- Transformation Skill -->
 		</skills>
@@ -213,6 +222,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17160" level="1" /> <!-- Summon Friend -->
 		</skills>
@@ -229,6 +239,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17160" level="1" /> <!-- Summon Friend -->
 		</skills>
@@ -245,6 +256,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="is_depositable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17160" level="1" /> <!-- Summon Friend -->
 		</skills>
@@ -282,6 +294,7 @@
 		<set name="icon" val="icon.sevensign_energy_i00" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37717" name="Talisman of Seven Signs" type="Armor">
 		<!-- When equipped, M. Def. +736, P. Def. +1126, MP Recovery Rate +4, HP Recovery Rate +8, Attribute Resistance +10, Damage Reflection Resistance +14%. When equipped with Talisman of Longing, Talisman of Insanity or Heavenly Talisman, Attribute Attack +50, Resistance to All Weapons +3%. Effects of two talismans do not stack, the higher-level talisman takes precedence. <Upgrade>. Can be compounded with Talisman of Seven Signs to obtain Epic Talisman. -->
@@ -416,6 +429,7 @@
 		<set name="price" val="10000000" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="STEEL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37725" name="NC Dinos Uniform" type="Armor">
 		<!-- NC Dinos Uniform. When equipped, armor is removed and cannot be used. Head accessories, weapons and accessories are not removed. -->
@@ -432,6 +446,7 @@
 		<set name="default_action" val="EQUIP" />
 		<set name="material" val="STEEL" />
 		<set name="bodypart" val="hairall" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37727" name="Anniversary Gift Box" type="EtcItem">
 		<!-- Double-click to obtain the following 7-day items: Blessed Antharas' Earring, Blessed Valakas' Necklace, Tauti's Ring, Earth Wyrm's Heart Ring, Immortal Zaken's Earring, Ruler's Authority Belt. The item will be deleted from the game on May 8. -->
@@ -444,6 +459,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37732" min="1" max="1" chance="100" /> <!-- Blessed Antharas' Earring - 7-day -->
 			<item id="37733" min="1" max="1" chance="100" /> <!-- Blessed Valakas' Necklace - 7-day -->
@@ -464,6 +480,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ExtractableItems" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="37731" min="1" max="1" chance="100" /> <!-- Dandy's Scroll: Challenge -->
 			<item id="37725" min="1" max="1" chance="100" /> <!-- NC Dinos Uniform -->
@@ -480,6 +497,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -498,6 +516,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -516,6 +535,7 @@
 		<set name="default_action" val="SKILL_REDUCE" />
 		<set name="material" val="PAPER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -572,6 +592,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="material" val="GOLD" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 			<stat type="fireRes">25</stat>
@@ -593,6 +614,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">108</stat>
 		</stats>
@@ -613,6 +635,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="material" val="SILVER" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">94</stat>
 			<stat type="maxMp">37</stat>
@@ -633,6 +656,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="10080" />
 		<set name="material" val="CLOTH" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="fireRes">15</stat>
@@ -909,6 +933,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37758" name="Indomitable Hero's Olympiad Treasure Chest" type="EtcItem">
 		<!-- Treasure box given to a warrior participating in the Olympiad Match 50 with an indomitable will. -->
@@ -919,6 +944,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="material" val="FISH" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17193" level="1" /> <!-- Indomitable Hero's Olympiad Reward Box -->
 		</skills>
@@ -932,6 +958,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37760" name="Faint Dimensional Energy Lv. 2" type="EtcItem">
 		<!-- Required for obtaining a reward from Mermoden or to increase the item level. Upgrading it to Lv. 3 will bring more rewards. In order to do it, you have to succeed in defense in the next cycle. Available for 15 days. -->
@@ -942,6 +969,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37761" name="Faint Dimensional Energy Lv. 3" type="EtcItem">
 		<!-- Required for obtaining a reward from Mermoden or to increase the item level. Upgrading it to Lv. 4 will bring more rewards. In order to do it, you have to succeed in defense in the next cycle. Available for 15 days. -->
@@ -952,6 +980,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="21600" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37762" name="Faint Dimensional Energy Lv. 4" type="EtcItem">
 		<!-- Upgraded to maximum. Take it to Mermoden to obtain a reward. -->
@@ -961,6 +990,7 @@
 		<set name="is_destroyable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37763" name="Exalted Cloak" type="Armor">
 		<!-- A cloak that symbolizes the Exalted status. STR +1, DEX +1, CON +1, INT +1, WIT +1, MEN +1, LUC +1, CHA +1. -->
@@ -973,9 +1003,6 @@
 		<set name="is_sellable" val="false" />
 		<set name="weight" val="220" />
 		<set name="material" val="CLOTH" />
-		<conditions msgId="2453">
-			<player cloakStatus="true" />
-		</conditions>
 		<stats>
 			<stat type="pDef">50</stat>
 			<stat type="mDef">40</stat>
@@ -994,6 +1021,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37765" name="Elikia's Letter" type="EtcItem">
 		<!-- Message sent from Elikia to Leona Blackbird. -->
@@ -1004,6 +1032,7 @@
 		<set name="is_questitem" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37766" name="Chaos Fragment" type="EtcItem">
 		<!-- An item obtained by defeating monsters in the Beleth's Magic Circle area in Hellbound. -->
@@ -1015,6 +1044,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_depositable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37767" name="Vitality Replenishing Potion" type="EtcItem">
 		<!-- Potion that replenishes a certain amount of vitality points. -->
@@ -1026,6 +1056,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="material" val="LIQUID" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17194" level="1" /> <!-- Vitality Replenishing Potion -->
 		</skills>
@@ -1038,6 +1069,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37769" name="Dimensional Energy Lv. 5" type="EtcItem">
 		<!-- Upgraded to maximum. Take it to Mermoden to obtain a reward. -->
@@ -1055,6 +1087,7 @@
 		<set name="price" val="5267574" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37771" name="Scroll of Blessing: R95-grade Weapon" type="EtcItem">
 		<!-- There is a small chance that Head Blacksmith whom you can find in any town will exchange standard Specter equipment for Blessed equipment. -->
@@ -1064,6 +1097,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37772" name="Scroll of Blessing: R99-grade Weapon" type="EtcItem">
 		<!-- There is a small chance that Head Blacksmith whom you can find in any town will exchange standard Helios equipment for Blessed equipment. -->
@@ -1073,6 +1107,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37773" name="Recipe: Scroll of Blessing: R-grade Weapon" type="EtcItem">
 		<!-- For Tyrr Maestro only. A recipe for Scroll of Blessing: R-grade Weapon. Requires Create Item Lv. 12. The success rate is 100%. -->
@@ -1116,6 +1151,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37777" name="Scroll of Blessing Scraps: R95-grade Weapon" type="EtcItem">
 		<!-- Key material for making Scroll of Blessing: R95-grade Weapon. -->
@@ -1126,6 +1162,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37778" name="Scroll of Blessing Scraps: R99-grade Weapon" type="EtcItem">
 		<!-- Key material for making Scroll of Blessing: R99-grade Weapon. -->
@@ -1136,6 +1173,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37779" name="Scroll of Blessing: R-grade Armor" type="EtcItem">
 		<!-- There is a small chance that Head Blacksmith whom you can find in any town will exchange standard Immortal or Twilight equipment for Blessed equipment. -->
@@ -1145,6 +1183,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37780" name="Scroll of Blessing: R95-grade Armor" type="EtcItem">
 		<!-- There is a small chance that Head Blacksmith whom you can find in any town will exchange standard Seraph equipment for Blessed equipment. -->
@@ -1154,6 +1193,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37781" name="Scroll of Blessing: R99-grade Armor" type="EtcItem">
 		<!-- There is a small chance that Head Blacksmith whom you can find in any town will exchange standard Eternal equipment for Blessed equipment. -->
@@ -1163,6 +1203,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37782" name="Recipe: Scroll of Blessing: R-grade Armor" type="EtcItem">
 		<!-- For Tyrr Maestro only. A recipe for Scroll of Blessing: R-grade Armor. Requires Create Item Lv. 12. The success rate is 100%. -->
@@ -1207,6 +1248,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37786" name="Scroll of Blessing Scraps: R95-grade Armor" type="EtcItem">
 		<!-- Key material for making Scroll of Blessing: R95-grade Armor. -->
@@ -1217,6 +1259,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37787" name="Scroll of Blessing Scraps: R99-grade Armor" type="EtcItem">
 		<!-- Key material for making Scroll of Blessing: R99-grade Armor. -->
@@ -1227,6 +1270,7 @@
 		<set name="etcitem_type" val="MATERIAL" />
 		<set name="commissionItemType" val="MAJOR_CRAFTING_INGREDIENTS" />
 		<set name="material" val="WOOD" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37788" name="Low-grade SP Rune" additionalName="1-day" type="EtcItem">
 		<!-- When in inventory, acquired SP +10%. Available for 1 d. -->
@@ -1238,6 +1282,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17266" level="1" /> <!-- SP Rune 10% -->
 		</skills>
@@ -1252,6 +1297,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17266" level="2" /> <!-- SP Rune 20% -->
 		</skills>
@@ -1266,6 +1312,7 @@
 		<set name="etcitem_type" val="ENCHT_ATTRT_RUNE_SELECT" />
 		<set name="time" val="1440" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="17266" level="3" /> <!-- SP Rune 30% -->
 		</skills>
@@ -1278,6 +1325,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="commissionItemType" val="OTHER_ITEM" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="37792" name="Potion of Protection: Confusion" additionalName="New Player" type="EtcItem">
 		<!-- Confusion Resistance +5%. Cannot be used in the Olympiad. Does not stack when used with other Potions of Protection. -->

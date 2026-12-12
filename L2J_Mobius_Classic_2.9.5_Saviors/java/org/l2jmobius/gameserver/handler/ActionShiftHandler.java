@@ -22,29 +22,53 @@ import java.util.Map;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.InstanceType;
 
 /**
+ * Handles the logic for shifting actions between different instances.<br>
+ * It processes {@code IActionShiftHandler} requests based on the provided {@code InstanceType}.
  * @author UnAfraid
  */
 public class ActionShiftHandler implements IHandler<IActionShiftHandler, InstanceType>
 {
 	private final Map<InstanceType, IActionShiftHandler> _actionsShift;
 	
+	/**
+	 * Initializes the {@code _actionsShift} map.<br>
+	 * This constructor sets up the internal storage for action handlers.
+	 */
 	protected ActionShiftHandler()
 	{
 		_actionsShift = new EnumMap<>(InstanceType.class);
 	}
 	
+	/**
+	 * Registers a new {@code IActionShiftHandler} into the system.<br>
+	 * This method maps the handler to its specific {@code InstanceType}.<br>
+	 * Use this to ensure actions are handled correctly for different instances.
+	 * @param handler The {@code IActionShiftHandler} instance to register.
+	 */
 	@Override
 	public void registerHandler(IActionShiftHandler handler)
 	{
 		_actionsShift.put(handler.getInstanceType(), handler);
 	}
 	
+	/**
+	 * Removes a specific handler from the internal registry.<br>
+	 * This method updates the map associated with {@code InstanceType}.
+	 * @param handler The {@code IActionShiftHandler} to be removed.
+	 */
 	@Override
 	public synchronized void removeHandler(IActionShiftHandler handler)
 	{
 		_actionsShift.remove(handler.getInstanceType());
 	}
 	
+	/**
+	 * Retrieves the handler associated with a specific {@code InstanceType}.<br>
+	 * This method searches through the instance type hierarchy.<br>
+	 * It returns the first matching handler it finds or {@code null} if none exist.
+	 * @param iType The {@code InstanceType} to look up.
+	 * @return The corresponding {@code IActionShiftHandler} or {@code null}.
+	 */
 	@Override
 	public IActionShiftHandler getHandler(InstanceType iType)
 	{
@@ -61,12 +85,23 @@ public class ActionShiftHandler implements IHandler<IActionShiftHandler, Instanc
 		return result;
 	}
 	
+	/**
+	 * Returns the total number of registered handlers.<br>
+	 * This count includes all entries in the internal map.
+	 * @return The number of active handlers.
+	 */
 	@Override
 	public int size()
 	{
 		return _actionsShift.size();
 	}
 	
+	/**
+	 * Returns the global instance of {@code ActionShiftHandler}.<br>
+	 * This method provides access to the singleton object.<br>
+	 * Use this instead of creating a new instance.
+	 * @return The singleton instance of {@code ActionShiftHandler}
+	 */
 	public static ActionShiftHandler getInstance()
 	{
 		return SingletonHolder.INSTANCE;

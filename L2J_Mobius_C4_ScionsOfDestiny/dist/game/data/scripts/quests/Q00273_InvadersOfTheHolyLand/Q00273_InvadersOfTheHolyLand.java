@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 
+/**
+ * Invaders of the Holy Land (273)
+ */
 public class Q00273_InvadersOfTheHolyLand extends Quest
 {
 	// Items
@@ -58,11 +61,11 @@ public class Q00273_InvadersOfTheHolyLand extends Quest
 			return htmltext;
 		}
 		
-		if (event.equals("30566-03.htm"))
+		if (event.equals("30566-03.htm") && st.isCreated() && (player.getRace() == Race.ORC) && (player.getLevel() >= 6))
 		{
 			st.startQuest();
 		}
-		else if (event.equals("30566-07.htm"))
+		else if (event.equals("30566-07.htm") && st.isStarted())
 		{
 			st.exitQuest(true, true);
 		}

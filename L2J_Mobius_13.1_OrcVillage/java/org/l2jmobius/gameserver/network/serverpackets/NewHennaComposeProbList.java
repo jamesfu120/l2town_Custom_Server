@@ -25,10 +25,16 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet sends a list of probabilities for composing {@code Henna} items to the client.<br>
+ * It is used to update the UI with the success rates of various {@code CombinationHenna} recipes.
  * @author Mobius
  */
 public class NewHennaComposeProbList extends ServerPacket
 {
+	/**
+	 * Creates a new instance of the {@code NewHennaComposeProbList} packet.<br>
+	 * This constructor initializes the object with default values.
+	 */
 	public NewHennaComposeProbList()
 	{
 	}
@@ -41,12 +47,8 @@ public class NewHennaComposeProbList extends ServerPacket
 		// array<_HennaComposeProbInfo> vHennaComposeProbInfoList
 		buffer.writeInt(0);
 		
-		// struct _HennaComposeProbInfo
-		// int nHennaId
-		// array<_ProbInfo> vProbInfoList
+		// The HennaComposeProbInfo structure contains an integer HennaId and an array of ProbInfo objects named vProbInfoList.
 		
-		// struct _ProbInfo
-		// int nItemClassId
-		// int nProb
+		// The ProbInfo structure contains an item class ID and a probability.
 	}
 }

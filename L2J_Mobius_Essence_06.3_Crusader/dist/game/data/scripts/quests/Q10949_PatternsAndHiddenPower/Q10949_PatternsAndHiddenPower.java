@@ -75,6 +75,11 @@ public class Q10949_PatternsAndHiddenPower extends Quest
 			}
 			case "StartPatterns":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = "30857-03.htm";
 				break;

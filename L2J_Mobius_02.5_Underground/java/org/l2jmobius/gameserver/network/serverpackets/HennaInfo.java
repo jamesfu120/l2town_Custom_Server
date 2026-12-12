@@ -25,13 +25,15 @@ import java.util.List;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.HennaList;
 import org.l2jmobius.gameserver.entity.item.Henna;
 import org.l2jmobius.gameserver.mechanics.stats.BaseStat;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * This server packet sends the player's henna information.
+ * This packet sends the {@code Henna} information to the client.<br>
+ * It provides details about the current henna applied to a {@code Player}.
  * @author Mobius
  */
 public class HennaInfo extends ServerPacket
@@ -39,14 +41,22 @@ public class HennaInfo extends ServerPacket
 	private final Player _player;
 	private final List<Henna> _hennas = new ArrayList<>();
 	
+	/**
+	 * Creates a new {@code HennaInfo} packet for a specific player.<br>
+	 * This constructor collects all active {@code Henna} items from the player.<br>
+	 * It ignores the first henna slot and checks slots 1 through 3.
+	 * @param player The {@code Player} object to retrieve henna data from.
+	 */
 	public HennaInfo(Player player)
 	{
 		_player = player;
+		final HennaList hennas = player.getHennaList();
 		for (int i = 1; i < 4; i++)
 		{
-			if (player.getHenna(i) != null)
+			final Henna henna = hennas.get(i);
+			if (henna != null)
 			{
-				_hennas.add(player.getHenna(i));
+				_hennas.add(henna);
 			}
 		}
 	}
@@ -55,15 +65,16 @@ public class HennaInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.HENNA_INFO.writeId(this, buffer);
-		buffer.writeInt(_player.getHennaValue(BaseStat.INT)); // equip INT
-		buffer.writeInt(_player.getHennaValue(BaseStat.STR)); // equip STR
-		buffer.writeInt(_player.getHennaValue(BaseStat.CON)); // equip CON
-		buffer.writeInt(_player.getHennaValue(BaseStat.MEN)); // equip MEN
-		buffer.writeInt(_player.getHennaValue(BaseStat.DEX)); // equip DEX
-		buffer.writeInt(_player.getHennaValue(BaseStat.WIT)); // equip WIT
-		buffer.writeInt(_player.getHennaValue(BaseStat.LUC)); // equip LUC
-		buffer.writeInt(_player.getHennaValue(BaseStat.CHA)); // equip CHA
-		buffer.writeInt(3 - _player.getHennaEmptySlots()); // Slots
+		final HennaList hennas = _player.getHennaList();
+		buffer.writeInt(hennas.getValue(BaseStat.INT)); // equip INT
+		buffer.writeInt(hennas.getValue(BaseStat.STR)); // equip STR
+		buffer.writeInt(hennas.getValue(BaseStat.CON)); // equip CON
+		buffer.writeInt(hennas.getValue(BaseStat.MEN)); // equip MEN
+		buffer.writeInt(hennas.getValue(BaseStat.DEX)); // equip DEX
+		buffer.writeInt(hennas.getValue(BaseStat.WIT)); // equip WIT
+		buffer.writeInt(hennas.getValue(BaseStat.LUC)); // equip LUC
+		buffer.writeInt(hennas.getValue(BaseStat.CHA)); // equip CHA
+		buffer.writeInt(3 - hennas.getEmptySlots()); // Slots
 		buffer.writeInt(_hennas.size()); // Size
 		for (Henna henna : _hennas)
 		{
@@ -71,7 +82,7 @@ public class HennaInfo extends ServerPacket
 			buffer.writeInt(henna.isAllowedClass(_player.getPlayerClass()));
 		}
 		
-		final Henna premium = _player.getHenna(4);
+		final Henna premium = hennas.get(4);
 		if (premium != null)
 		{
 			int duration = premium.getDuration();

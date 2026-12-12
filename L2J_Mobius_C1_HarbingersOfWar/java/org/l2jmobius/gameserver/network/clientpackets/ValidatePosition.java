@@ -28,6 +28,11 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 
+/**
+ * This packet is sent by the client to request a validation of its current position.<br>
+ * The server uses this to verify that the {@code Player} is located in a valid area.<br>
+ * It helps prevent cheating by ensuring coordinates are consistent with the world map.
+ */
 public class ValidatePosition extends ClientPacket
 {
 	private int _x;
@@ -63,11 +68,6 @@ public class ValidatePosition extends ClientPacket
 		if (player.isInVehicle())
 		{
 			return;
-		}
-		
-		if (player.isFalling(_z))
-		{
-			return; // Disable validations during fall to avoid "jumping".
 		}
 		
 		// Abnormal z read from client.
@@ -130,7 +130,7 @@ public class ValidatePosition extends ClientPacket
 		player.setClientHeading(_heading); // No real need to validate heading.
 		
 		// Mobius: Check for possible door logout and move over exploit. Also checked at MoveToLocation.
-		if (!DoorData.getInstance().checkIfDoorsBetween(realX, realY, realZ, _x, _y, _z, player.getInstanceId(), false))
+		if (!DoorData.getInstance().checkIfDoorsBetween(realX, realY, realZ, _x, _y, _z, player.getInstanceWorld(), false))
 		{
 			player.setLastServerPosition(realX, realY, realZ);
 		}

@@ -282,8 +282,6 @@
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>150</affectRange>
 		<affectScope>RANGE</affectScope>
-		<attributeType>DARK</attributeType>
-		<attributeValue>20</attributeValue>
 		<basicProperty>PHYSICAL</basicProperty>
 		<castRange>400</castRange>
 		<effectPoint>
@@ -319,7 +317,7 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<conditions>
 			<condition name="ConsumeBody" />
 		</conditions>
@@ -406,6 +404,7 @@
 			<value level="6">75</value>
 		</mpConsume>
 		<reuseDelay>2000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
@@ -689,7 +688,7 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>5000</reuseDelay>
 		<subordinationAbnormalType>POISON</subordinationAbnormalType>
-		<trait>POISON</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="DamOverTime">
 				<power>230</power>
@@ -785,7 +784,7 @@
 		</mpConsume>
 		<reuseDelay>2000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<pveEffects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -1624,6 +1623,7 @@
 		<mpConsume>19</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -1710,10 +1710,6 @@
 				<criticalChance>30</criticalChance>
 				<chanceBoost>600</chanceBoost>
 				<overHit>true</overHit>
-			</effect>
-			<effect name="Lethal">
-				<fullLethal>0.1</fullLethal>
-				<halfLethal>8</halfLethal>
 			</effect>
 		</effects>
 	</skill>
@@ -3050,7 +3046,7 @@
 		<mpConsume>35</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -3277,7 +3273,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
 		<subordinationAbnormalType>BLEEDING</subordinationAbnormalType>
-		<trait>BLEED</trait>
+		<trait>INFECTION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>1649</power>
@@ -3832,7 +3828,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3855,7 +3852,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3878,7 +3876,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -3926,7 +3925,8 @@
 		<effectPoint>679</effectPoint>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
-		<mpConsume>24</mpConsume>
+		<mpConsume>19</mpConsume>
+		<mpInitialConsume>5</mpInitialConsume>
 		<reuseDelay>15000</reuseDelay>
 		<staticReuse>true</staticReuse>
 		<effects>
@@ -4024,7 +4024,8 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<mpConsume>38</mpConsume>
+		<mpConsume>30</mpConsume>
+		<mpInitialConsume>8</mpInitialConsume>
 		<reuseDelay>30000</reuseDelay>
 		<effects>
 			<effect name="Speed">
@@ -4191,7 +4192,7 @@
 		</mpConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -4255,7 +4256,7 @@
 			<value level="7">112</value>
 		</mpConsume>
 		<reuseDelay>3000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -4476,6 +4477,7 @@
 		</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>2000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -4530,7 +4532,7 @@
 			<value level="6">84</value>
 			<value level="7">85</value>
 		</magicLevel>
-		<mpConsume>
+		<mpInitialConsume>
 			<value level="1">56</value>
 			<value level="2">56</value>
 			<value level="3">56</value>
@@ -4538,10 +4540,10 @@
 			<value level="5">57</value>
 			<value level="6">58</value>
 			<value level="7">58</value>
-		</mpConsume>
+		</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="OpCheckCastRange">
 				<distance>200</distance>
@@ -4596,6 +4598,7 @@
 		</magicLevel>
 		<reuseDelay>6000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -4648,6 +4651,7 @@
 		</mpConsume>
 		<reuseDelay>40000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -4699,13 +4703,13 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<removedOnDamage>true</removedOnDamage>
 		<reuseDelay>4000</reuseDelay>
-		<trait>SLEEP</trait>
+		<trait>STUPOR</trait>
 		<effects>
 			<effect name="BlockActions">
 				<allowedSkills>10279;10517;10025;10776;11770;1904;11264;11093;13314;1912;7002;18721;18722;28203;30516;35190</allowedSkills>
 			</effect>
 			<effect name="DefenceTrait">
-				<SLEEP>100</SLEEP>
+				<STUPOR>100</STUPOR>
 			</effect>
 		</effects>
 	</skill>
@@ -4960,7 +4964,7 @@
 		<magicLevel>83</magicLevel>
 		<reuseDelay>45000</reuseDelay>
 		<staticReuse>true</staticReuse>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 		<effects>
 			<effect name="TargetMe" />
 			<effect name="GetAgro" />
@@ -5097,6 +5101,7 @@
 					<item>SWORD</item>
 					<item>BLUNT</item>
 					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
 					<item>POLE</item>
 					<item>DUAL</item>
 					<item>DUALBLUNT</item>
@@ -5320,6 +5325,7 @@
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>45000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5365,6 +5371,7 @@
 			<condition name="EquipWeapon">
 				<weaponType>
 					<item>DUAL</item>
+					<item>DUALBLUNT</item>
 					<item>SWORD</item>
 					<item>BLUNT</item>
 				</weaponType>
@@ -5515,7 +5522,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>38</mpConsume>
+		<mpInitialConsume>38</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
 		<conditions>
@@ -5561,10 +5568,10 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>83</magicLevel>
-		<mpConsume>82</mpConsume>
+		<mpInitialConsume>82</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>20000</reuseDelay>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5613,7 +5620,7 @@
 		<magicLevel>82</magicLevel>
 		<mpConsume>79</mpConsume>
 		<reuseDelay>8000</reuseDelay>
-		<trait>DISARM</trait>
+		<trait>OBSTRUCTION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5755,6 +5762,7 @@
 			<value level="25">83</value>
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<trait>DEBILITATION</trait>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>
@@ -5817,7 +5825,7 @@
 		<hitTime>800</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<mpConsume>38</mpConsume>
+		<mpInitialConsume>38</mpInitialConsume>
 		<nextAction>ATTACK</nextAction>
 		<reuseDelay>3000</reuseDelay>
 		<conditions>

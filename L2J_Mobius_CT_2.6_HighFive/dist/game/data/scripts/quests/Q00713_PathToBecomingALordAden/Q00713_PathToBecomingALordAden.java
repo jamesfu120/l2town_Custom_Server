@@ -1,25 +1,32 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00713_PathToBecomingALordAden;
 
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.FortManager;
+import org.l2jmobius.gameserver.managers.TerritoryWarManager;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
@@ -30,20 +37,33 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 
 /**
  * Path to Becoming a Lord - Aden (713)
- * @author Sacrifice
+ * @author Mobius
  */
 public class Q00713_PathToBecomingALordAden extends Quest
 {
+	// NPCs
 	private static final int LOGAN = 35274;
 	private static final int ORVEN = 30857;
 	
+	// Monsters
 	private static final int[] MOBS =
 	{
+		20666, // Taik Orc Seeker
 		20669, // Taik Orc Supply Leader
-		20665 // Taik Orc Supply
+		21345, // Ketra's Head Shaman
+		21371 // Varka's Head Magus
 	};
 	
+	// Misc
 	private static final int ADEN_CASTLE = 5;
+	private static final int KILL_COUNT = 100;
+	
+	// Logan will not crown anyone while either of Aden's forts stands alone.
+	private static final int[] ADEN_FORTS =
+	{
+		106, // Narsell Fortress
+		107 // Bayou Fortress
+	};
 	
 	public Q00713_PathToBecomingALordAden()
 	{
@@ -56,140 +76,156 @@ public class Q00713_PathToBecomingALordAden extends Quest
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
-		final Castle castle = CastleManager.getInstance().getCastleById(ADEN_CASTLE);
-		if (castle.getOwner() == null)
+		final QuestState qs = getQuestState(player, false);
+		if (qs == null)
 		{
-			return "Castle has no lord.";
+			return null;
 		}
 		
-		final QuestState qs = player.getQuestState(getName());
+		final Castle castle = CastleManager.getInstance().getCastleById(ADEN_CASTLE);
+		if (getCastleOwner(castle) != player)
+		{
+			return null;
+		}
+		
 		switch (event)
 		{
 			case "35274-02.html":
 			{
+				if (!qs.isCreated())
+				{
+					return null;
+				}
+				
 				qs.startQuest();
-				break;
+				return event;
+			}
+			case "30857-02.html":
+			{
+				return qs.isCond(1) ? event : null;
 			}
 			case "30857-03.html":
 			{
+				if (!qs.isCond(1))
+				{
+					return null;
+				}
+				
 				qs.setCond(2);
-				break;
+				return event;
 			}
 			case "35274-05.html":
 			{
-				if (castle.getOwner().getLeader().getPlayer() != null)
+				if (!qs.isCond(7))
 				{
-					final NpcSay packet = new NpcSay(npc.getObjectId(), ChatType.NPC_SHOUT, npc.getId(), NpcStringId.S1_HAS_BECOME_THE_LORD_OF_THE_TOWN_OF_ADEN_MAY_THERE_BE_GLORY_IN_THE_TERRITORY_OF_ADEN);
-					packet.addStringParameter(player.getName());
-					npc.broadcastPacket(packet);
-					qs.exitQuest(true, true);
+					return null;
 				}
-				break;
+				
+				if (castle.getSiege().isInProgress() || TerritoryWarManager.getInstance().isTWInProgress())
+				{
+					return "35274-06.html";
+				}
+				
+				if (hasIndependentFort())
+				{
+					return "35274-07.html";
+				}
+				
+				final NpcSay packet = new NpcSay(npc.getObjectId(), ChatType.NPC_SHOUT, npc.getId(), NpcStringId.S1_HAS_BECOME_THE_LORD_OF_THE_TOWN_OF_ADEN_MAY_THERE_BE_GLORY_IN_THE_TERRITORY_OF_ADEN);
+				packet.addStringParameter(player.getName());
+				npc.broadcastPacket(packet);
+				qs.exitQuest(true, true);
+				return event;
 			}
 		}
 		
-		return event;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player killer, boolean isSummon)
-	{
-		final QuestState qs = killer.getQuestState(getName());
-		if ((qs != null) && qs.isCond(4))
-		{
-			if (qs.getInt("mobs") < 100)
-			{
-				qs.set("mobs", String.valueOf(qs.getInt("mobs") + 1));
-			}
-			else
-			{
-				qs.setCond(5);
-			}
-		}
+		return null;
 	}
 	
 	@Override
 	public String onTalk(Npc npc, Player player)
 	{
-		final Castle castle = CastleManager.getInstance().getCastleById(ADEN_CASTLE);
-		if (castle.getOwner() == null)
+		final Player castleOwner = getCastleOwner(CastleManager.getInstance().getCastleById(ADEN_CASTLE));
+		if (castleOwner == null)
 		{
-			return "Castle has no lord.";
+			return getNoQuestMsg(player);
 		}
 		
 		final QuestState qs = getQuestState(player, true);
-		String htmltext = getNoQuestMsg(player);
-		final Player castleOwner = castle.getOwner().getLeader().getPlayer();
-		
-		switch (npc.getId())
+		if (npc.getId() == ORVEN)
 		{
-			case LOGAN:
+			if (qs.isCond(1))
 			{
-				if (qs.isCond(0))
-				{
-					if (castleOwner == qs.getPlayer())
-					{
-						if (!hasFort())
-						{
-							htmltext = "35274-01.html";
-						}
-						else
-						{
-							htmltext = "35274-00.html";
-							qs.exitQuest(true);
-						}
-					}
-					else
-					{
-						htmltext = "35274-00a.html";
-						qs.exitQuest(true);
-					}
-				}
-				else if (qs.isCond(1))
-				{
-					htmltext = "35274-03.html";
-				}
-				else if (qs.isCond(7))
-				{
-					htmltext = "35274-04.html";
-				}
-				break;
+				return "30857-01.html";
 			}
-			case ORVEN:
+			
+			if (qs.isCond(2))
 			{
-				if (qs.isCond(1))
-				{
-					htmltext = "30857-01.html";
-				}
-				else if (qs.isCond(2))
-				{
-					htmltext = "30857-04.html";
-				}
-				else if (qs.isCond(4))
-				{
-					htmltext = "30857-05.html";
-				}
-				else if (qs.isCond(5))
-				{
-					qs.setCond(7);
-					htmltext = "30857-06.html";
-				}
-				else if (qs.isCond(7))
-				{
-					htmltext = "30857-06.html";
-				}
-				break;
+				return "30857-04.html";
 			}
+			
+			return qs.isCond(7) ? "30857-06.html" : getNoQuestMsg(player);
 		}
 		
-		return htmltext;
+		if (qs.isCond(1))
+		{
+			return "35274-03.html";
+		}
+		
+		if (qs.isCond(7))
+		{
+			return "35274-04.html";
+		}
+		
+		if (!qs.isCond(0))
+		{
+			return getNoQuestMsg(player);
+		}
+		
+		if (castleOwner == player)
+		{
+			return "35274-01.html";
+		}
+		
+		qs.exitQuest(true);
+		return "35274-00a.html";
 	}
 	
-	private boolean hasFort()
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		for (Fort fortress : FortManager.getInstance().getForts())
+		final QuestState qs = getQuestState(killer, false);
+		if ((qs == null) || !qs.isCond(2))
 		{
-			if (fortress.getContractedCastleId() == ADEN_CASTLE)
+			return;
+		}
+		
+		final int kills = qs.getInt("mobs") + 1;
+		qs.set("mobs", String.valueOf(kills));
+		if (kills >= KILL_COUNT)
+		{
+			qs.setCond(7);
+		}
+	}
+	
+	private static Player getCastleOwner(Castle castle)
+	{
+		final Clan owner = castle.getOwner();
+		if (owner == null)
+		{
+			return null;
+		}
+		
+		final ClanMember leader = owner.getLeader();
+		return leader == null ? null : leader.getPlayer();
+	}
+	
+	private static boolean hasIndependentFort()
+	{
+		for (int fortId : ADEN_FORTS)
+		{
+			final Fort fort = FortManager.getInstance().getFortById(fortId);
+			if ((fort != null) && (fort.getContractedCastleId() != ADEN_CASTLE))
 			{
 				return true;
 			}

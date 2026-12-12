@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package quests.Q00024_InhabitantsOfTheForestOfTheDead;
 
@@ -28,7 +32,7 @@ import quests.Q00025_HidingBehindTheTruth.Q00025_HidingBehindTheTruth;
 
 /**
  * Inhabitants of the Forest of the Dead (24)
- * @author malyelfik
+ * @author malyelfik, Mobius
  */
 public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 {
@@ -76,6 +80,11 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			// Dorian
 			case "31389-02.htm":
 			{
+				if (!st.isCreated())
+				{
+					return null;
+				}
+				
 				final QuestState qs = player.getQuestState(Q00023_LidiasHeart.class.getSimpleName());
 				if ((player.getLevel() >= 65) && (qs != null) && qs.isCompleted())
 				{
@@ -87,11 +96,21 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31389-08.html":
 			{
+				if (!st.isCond(2))
+				{
+					return null;
+				}
+				
 				st.set("var", "1");
 				break;
 			}
 			case "31389-13.html":
 			{
+				if (!st.isCond(2) || (st.getInt("var") != 1))
+				{
+					return null;
+				}
+				
 				giveItems(player, SILVER_CROSS_OF_EINHASAD, 1);
 				st.setCond(3, true);
 				st.unset("var");
@@ -104,7 +123,7 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			}
 			case "31389-19.html":
 			{
-				if (!hasQuestItems(player, BROKEN_SILVER_CROSS_OF_EINHASAD))
+				if (!st.isCond(4) || !hasQuestItems(player, BROKEN_SILVER_CROSS_OF_EINHASAD))
 				{
 					return getNoQuestMsg(player);
 				}
@@ -119,6 +138,7 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			case "31389-11.html":
 			case "31389-12.html":
 			case "31389-16.html":
+			case "31389-16a.html":
 			case "31389-17.html":
 			{
 				break;
@@ -126,6 +146,11 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			// Lidia Maid
 			case "31532-04.html":
 			{
+				if (!st.isCond(5))
+				{
+					return null;
+				}
+				
 				giveItems(player, LIDIA_LETTER, 1);
 				st.setCond(6, true);
 				break;
@@ -144,27 +169,39 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 					st.set("var", "1");
 					htmltext = "31532-06.html";
 				}
-				else
+				else if (st.isCond(6))
 				{
-					if (st.isCond(6))
-					{
-						st.setCond(7, true);
-					}
+					st.setCond(7, true);
 				}
 				break;
 			}
 			case "31532-10.html":
 			{
+				if (!st.isCond(8) || (st.getInt("var") != 1))
+				{
+					return null;
+				}
+				
 				st.set("var", "2");
 				break;
 			}
 			case "31532-14.html":
 			{
+				if (!st.isCond(8) || (st.getInt("var") != 2))
+				{
+					return null;
+				}
+				
 				st.set("var", "3");
 				break;
 			}
 			case "31532-19.html":
 			{
+				if (!st.isCond(8) || (st.getInt("var") != 3))
+				{
+					return null;
+				}
+				
 				st.unset("var");
 				st.setCond(9, true);
 				break;
@@ -184,28 +221,43 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			// Mysterious Wizard
 			case "31522-03.html":
 			{
-				if (!hasQuestItems(player, SUSPICIOUS_TOTEM_DOLL))
+				if (!st.isCond(10) || !hasQuestItems(player, SUSPICIOUS_TOTEM_DOLL))
 				{
 					return getNoQuestMsg(player);
 				}
 				
-				takeItems(player, SUSPICIOUS_TOTEM_DOLL, 1);
+				takeItems(player, SUSPICIOUS_TOTEM_DOLL, -1);
 				st.set("var", "1");
 				break;
 			}
 			case "31522-08.html":
 			{
+				if (!st.isCond(10) || (st.getInt("var") != 1))
+				{
+					return null;
+				}
+				
 				st.unset("var");
 				st.setCond(11, true);
 				break;
 			}
 			case "31522-17.html":
 			{
+				if (!st.isCond(11) || (st.getInt("var") != 0))
+				{
+					return null;
+				}
+				
 				st.set("var", "1");
 				break;
 			}
 			case "31522-21.html":
 			{
+				if (!st.isCond(11) || (st.getInt("var") != 1))
+				{
+					return null;
+				}
+				
 				giveItems(player, TOTEM, 1);
 				addExpAndSp(player, 242105, 22529); // GoD: Harmony: 6191140 exp and 6118650 sp
 				st.exitQuest(false, true);
@@ -230,7 +282,7 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 			// Tombstone
 			case "31531-02.html":
 			{
-				if (!hasQuestItems(player, FLOWER_BOUQUET))
+				if (!st.isCond(1) || !hasQuestItems(player, FLOWER_BOUQUET))
 				{
 					return getNoQuestMsg(player);
 				}
@@ -247,17 +299,6 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 		}
 		
 		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final QuestState st = getQuestState(player, false);
-		if ((st != null) && st.isCond(9) && (getRandom(100) < 10))
-		{
-			giveItems(player, SUSPICIOUS_TOTEM_DOLL, 1);
-			st.setCond(10, true);
-		}
 	}
 	
 	@Override
@@ -345,7 +386,7 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 				else if (st.isCompleted())
 				{
 					final QuestState qs = player.getQuestState(Q00025_HidingBehindTheTruth.class.getSimpleName());
-					if (!((qs != null) && qs.isStarted()))
+					if ((qs == null) || qs.isCreated())
 					{
 						htmltext = "31522-22.html";
 					}
@@ -429,5 +470,17 @@ public class Q00024_InhabitantsOfTheForestOfTheDead extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final Player member = getRandomPartyMember(player, 9);
+		if ((member != null) && (getRandom(100) < 10))
+		{
+			giveItems(member, SUSPICIOUS_TOTEM_DOLL, 1);
+			playSound(member, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+			getQuestState(member, false).setCond(10);
+		}
 	}
 }

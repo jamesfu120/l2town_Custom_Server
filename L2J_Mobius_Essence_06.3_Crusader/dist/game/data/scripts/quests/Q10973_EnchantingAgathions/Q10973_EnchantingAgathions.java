@@ -77,6 +77,11 @@ public class Q10973_EnchantingAgathions extends Quest
 			}
 			case "30289-02.htm":
 			{
+				if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				giveItems(player, ENCHANT_SCROLL_AGATHION_GRIFFIN, 1);
 				player.sendPacket(new ExTutorialShowId(47));

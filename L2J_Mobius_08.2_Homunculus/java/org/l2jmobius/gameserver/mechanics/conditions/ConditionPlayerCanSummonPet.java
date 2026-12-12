@@ -17,7 +17,7 @@
 package org.l2jmobius.gameserver.mechanics.conditions;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
-import org.l2jmobius.gameserver.data.sql.CharSummonTable;
+import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.ItemTemplate;
@@ -25,18 +25,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
 /**
- * Player Can Summon condition implementation.
+ * This class checks if a {@code Player} is allowed to summon a pet.<br>
+ * It validates the requirements for summoning based on the current game state.
  * @author Zoey76
  */
 public class ConditionPlayerCanSummonPet extends Condition
 {
 	private final boolean _value;
 	
+	/**
+	 * Creates a new condition to check if a player can summon a pet.<br>
+	 * This constructor sets the required state for the condition.
+	 * @param value The boolean value used to determine if summoning is allowed.
+	 */
 	public ConditionPlayerCanSummonPet(boolean value)
 	{
 		_value = value;
 	}
 	
+	/**
+	 * Checks if a player is allowed to summon a pet.<br>
+	 * This method validates the current state of the {@code effector}.<br>
+	 * It returns {@code true} only if all conditions are met.
+	 * @param effector The {@code Creature} attempting to perform the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @param item The {@code ItemTemplate} associated with the action.
+	 * @return {@code true} if the player can summon a pet, otherwise {@code false}.
+	 */
 	@Override
 	public boolean testImpl(Creature effector, Creature effected, Skill skill, ItemTemplate item)
 	{
@@ -47,7 +63,7 @@ public class ConditionPlayerCanSummonPet extends Condition
 		}
 		
 		boolean canSummon = true;
-		if (PlayerConfig.RESTORE_PET_ON_RECONNECT && CharSummonTable.getInstance().getPets().containsKey(player.getObjectId()))
+		if (PlayerConfig.RESTORE_PET_ON_RECONNECT && SummonInfoTable.getInstance().getPets().containsKey(player.getObjectId()))
 		{
 			player.sendPacket(SystemMessageId.YOU_MAY_NOT_SUMMON_MULTIPLE_PETS_AT_THE_SAME_TIME);
 			canSummon = false;
@@ -57,7 +73,7 @@ public class ConditionPlayerCanSummonPet extends Condition
 			player.sendPacket(SystemMessageId.YOU_MAY_NOT_SUMMON_MULTIPLE_PETS_AT_THE_SAME_TIME);
 			canSummon = false;
 		}
-		else if (player.isFlyingMounted() || player.isMounted() || player.inObserverMode() || player.isTeleporting())
+		else if (player.isFlyingMounted() || player.isMounted() || player.getObserverMode().isActive() || player.isTeleporting())
 		{
 			canSummon = false;
 		}

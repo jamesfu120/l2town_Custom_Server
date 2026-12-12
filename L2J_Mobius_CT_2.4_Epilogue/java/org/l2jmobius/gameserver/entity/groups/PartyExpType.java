@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.entity.groups;
 
 /**
+ * Defines the different types of experience point distribution for parties.<br>
+ * This enum determines how {@code Experience} is shared among group members.
  * @author Mobius
  */
 public enum PartyExpType

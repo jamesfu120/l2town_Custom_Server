@@ -25,6 +25,10 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This class handles the server-to-client communication for friend list updates.<br>
+ * It informs the client about changes to a player's social connections.
+ */
 public class L2Friend extends ServerPacket
 {
 	private final int _action; // 1 - add, 2 - modify, 3 - remove.
@@ -32,6 +36,12 @@ public class L2Friend extends ServerPacket
 	private final int _objectId;
 	private final int _isOnline;
 	
+	/**
+	 * Creates a new {@code L2Friend} packet for a specific player.<br>
+	 * This constructor sets the action type and extracts data from the {@code Player}.
+	 * @param player The {@code Player} object to retrieve information from.
+	 * @param action The action type to perform, such as 1 for add, 2 for modify, or 3 for remove.
+	 */
 	public L2Friend(Player player, int action)
 	{
 		_action = action;
@@ -40,6 +50,13 @@ public class L2Friend extends ServerPacket
 		_isOnline = player.isOnline() ? 1 : 0;
 	}
 	
+	/**
+	 * Creates a new {@code L2Friend} packet.<br>
+	 * This constructor initializes the friend with a specific name and action type.<br>
+	 * The object ID and online status are set to default values.
+	 * @param name The name of the friend.
+	 * @param action The action to perform, such as 1 for add, 2 for modify, or 3 for remove.
+	 */
 	public L2Friend(String name, int action)
 	{
 		_action = action;

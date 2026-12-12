@@ -17,6 +17,8 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 /**
+ * Handles the client request to change a bookmark slot.<br>
+ * This packet allows the player to update their saved location bookmarks.
  * @author ShanSoft
  */
 public class RequestChangeBookMarkSlot extends ClientPacket

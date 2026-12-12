@@ -31,6 +31,8 @@ import org.l2jmobius.gameserver.network.serverpackets.UserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.elementalspirits.ElementalSpiritSetTalent;
 
 /**
+ * Handles the client packet for requesting extended elemental spirit set talents.<br>
+ * This class processes requests to view or interact with specific talent sets for {@code ElementalSpirit} entities.
  * @author JoeAlisson
  */
 public class ExElementalSpiritSetTalent extends ClientPacket
@@ -70,25 +72,26 @@ public class ExElementalSpiritSetTalent extends ClientPacket
 		boolean result = false;
 		if (spirit != null)
 		{
-			if ((_attackPoints > 0) && (spirit.getAvailableCharacteristicsPoints() >= _attackPoints))
+			final int availableCharacteristicsPoints = spirit.getAvailableCharacteristicsPoints();
+			if ((_attackPoints > 0) && (availableCharacteristicsPoints >= _attackPoints))
 			{
 				spirit.addAttackPoints(_attackPoints);
 				result = true;
 			}
 			
-			if ((_defensePoints > 0) && (spirit.getAvailableCharacteristicsPoints() >= _defensePoints))
+			if ((_defensePoints > 0) && (availableCharacteristicsPoints >= _defensePoints))
 			{
 				spirit.addDefensePoints(_defensePoints);
 				result = true;
 			}
 			
-			if ((_critRate > 0) && (spirit.getAvailableCharacteristicsPoints() >= _critRate))
+			if ((_critRate > 0) && (availableCharacteristicsPoints >= _critRate))
 			{
 				spirit.addCritRatePoints(_critRate);
 				result = true;
 			}
 			
-			if ((_critDamage > 0) && (spirit.getAvailableCharacteristicsPoints() >= _critDamage))
+			if ((_critDamage > 0) && (availableCharacteristicsPoints >= _critDamage))
 			{
 				spirit.addCritDamage(_critDamage);
 				result = true;

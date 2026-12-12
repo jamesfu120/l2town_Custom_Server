@@ -19,12 +19,19 @@ package org.l2jmobius.gameserver.network.loginserverpackets.receive;
 import org.l2jmobius.commons.network.packet.SimpleReadablePacket;
 
 /**
+ * Handles the request from a client to retrieve a list of available characters.<br>
+ * This packet is processed by the login server to return character data for a specific account.
  * @author mrTJO, mochitto
  */
 public class RequestCharacters extends SimpleReadablePacket
 {
 	private final String _account;
 	
+	/**
+	 * This constructor initializes a new {@code RequestCharacters} object.<br>
+	 * It takes raw decrypted data and parses the account information.
+	 * @param decrypt The raw byte array containing the decrypted packet data.
+	 */
 	public RequestCharacters(byte[] decrypt)
 	{
 		super(decrypt);
@@ -33,6 +40,11 @@ public class RequestCharacters extends SimpleReadablePacket
 		_account = readString();
 	}
 	
+	/**
+	 * Retrieves the account name associated with this request.<br>
+	 * This method returns the value stored in the {@code _account} field.
+	 * @return The account name as a {@code String}.
+	 */
 	public String getAccount()
 	{
 		return _account;

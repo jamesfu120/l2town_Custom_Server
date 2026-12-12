@@ -27,6 +27,10 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.GraciaSeedsConfig;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
 
+/**
+ * Manages the logic and data for {@code GraciaSeeds} within the game world.<br>
+ * This class handles seed-related mechanics and interactions as defined in the configuration.
+ */
 public class GraciaSeedsManager
 {
 	private static final Logger LOGGER = Logger.getLogger(GraciaSeedsManager.class.getName());
@@ -42,6 +46,12 @@ public class GraciaSeedsManager
 	private int _SoDState = 1;
 	private final Calendar _SoDLastStateChangeDate;
 	
+	/**
+	 * Initializes the {@code GraciaSeedsManager}.<br>
+	 * Sets the initial date for Seed of Destruction.<br>
+	 * Loads existing data from storage.<br>
+	 * Processes the current stages of the event.
+	 */
 	protected GraciaSeedsManager()
 	{
 		_SoDLastStateChangeDate = Calendar.getInstance();
@@ -49,13 +59,19 @@ public class GraciaSeedsManager
 		handleSodStages();
 	}
 	
+	/**
+	 * Saves the current state of a specific seed to the global variables.<br>
+	 * This method updates values based on the provided {@code seedType}.<br>
+	 * It handles data for Seed of Destruction, Seed of Infinity, and Seed of Annihilation.
+	 * @param seedType The type of seed to save.
+	 */
 	public void saveData(byte seedType)
 	{
 		switch (seedType)
 		{
 			case SODTYPE:
 			{
-				// Seed of Destruction
+				// Seed of Destruction.
 				GlobalVariablesManager.getInstance().set("SoDState", _SoDState);
 				GlobalVariablesManager.getInstance().set("SoDTiatKilled", _SoDTiatKilled);
 				GlobalVariablesManager.getInstance().set("SoDLSCDate", _SoDLastStateChangeDate.getTimeInMillis());
@@ -63,12 +79,12 @@ public class GraciaSeedsManager
 			}
 			case SOITYPE:
 			{
-				// Seed of Infinity
+				// Seed of Infinity.
 				break;
 			}
 			case SOATYPE:
 			{
-				// Seed of Annihilation
+				// Seed of Annihilation.
 				break;
 			}
 			default:
@@ -79,6 +95,11 @@ public class GraciaSeedsManager
 		}
 	}
 	
+	/**
+	 * Loads the Seed of Destruction data from global variables.<br>
+	 * It checks if the variable {@code SoDState} exists in {@code GlobalVariablesManager}.<br>
+	 * If it does not exist, it saves the initial values using {@code saveData}.
+	 */
 	public void loadData()
 	{
 		// Seed of Destruction variables
@@ -95,13 +116,18 @@ public class GraciaSeedsManager
 		}
 	}
 	
+	/**
+	 * Manages the progression logic for the Seed of Destruction event.<br>
+	 * It checks the current {@code _SoDState} and updates it based on elapsed time or completion status.<br>
+	 * This method handles transitions between different stages of the quest.
+	 */
 	private void handleSodStages()
 	{
 		switch (_SoDState)
 		{
 			case 1:
 			{
-				// Do nothing players should kill Tiat a few times
+				// Do nothing players should kill Tiat a few times.
 				break;
 			}
 			case 2:
@@ -125,17 +151,23 @@ public class GraciaSeedsManager
 			}
 			case 3:
 			{
-				// not implemented
+				// Not implemented.
 				setSoDState(1, true);
 				break;
 			}
 			default:
 			{
 				LOGGER.warning(getClass().getSimpleName() + ": Unknown Seed of Destruction state(" + _SoDState + ")! ");
+				break;
 			}
 		}
 	}
 	
+	/**
+	 * Updates the current state of the Seed of Destruction.<br>
+	 * This method checks for the {@code ENERGY_SEEDS} quest.<br>
+	 * It notifies the quest to stop the {@code StopSoDAi} event if it exists.
+	 */
 	public void updateSodState()
 	{
 		final Quest quest = ScriptManager.getInstance().getScript(ENERGY_SEEDS);
@@ -149,6 +181,12 @@ public class GraciaSeedsManager
 		}
 	}
 	
+	/**
+	 * Increments the count of Seed of Destruction Tiats killed.<br>
+	 * Checks if the kill threshold from {@code GraciaSeedsConfig} is met.<br>
+	 * Updates the current state and saves the data.<br>
+	 * Notifies the {@code EnergySeeds} quest if it exists.
+	 */
 	public void increaseSoDTiatKilled()
 	{
 		if (_SoDState == 1)
@@ -172,11 +210,23 @@ public class GraciaSeedsManager
 		}
 	}
 	
+	/**
+	 * Retrieves the total number of {@code SoDTiat} killed.<br>
+	 * This value is used to track progress in the Seed of Destruction event.
+	 * @return The current count of {@code SoDTiat} killed.
+	 */
 	public int getSoDTiatKilled()
 	{
 		return _SoDTiatKilled;
 	}
 	
+	/**
+	 * Updates the current state of the Seed of Destruction.<br>
+	 * This method also updates the last change timestamp and resets Tiat kills if the new state is {@code 1}.<br>
+	 * It triggers a stage handling update and optionally saves the data to the database.
+	 * @param value The new state integer to set for the Seed of Destruction.
+	 * @param doSave A boolean flag indicating whether to save the change to the database.
+	 */
 	public void setSoDState(int value, boolean doSave)
 	{
 		LOGGER.info(getClass().getSimpleName() + ": New Seed of Destruction state -> " + value + ".");
@@ -197,6 +247,12 @@ public class GraciaSeedsManager
 		}
 	}
 	
+	/**
+	 * Calculates the remaining time until the next Seed of Destruction state change.<br>
+	 * It checks the current {@code _SoDState} to determine the countdown.<br>
+	 * If the state is not currently active, it returns -1.
+	 * @return The remaining time in milliseconds or -1 if no timer is active.
+	 */
 	public long getSoDTimeForNextStateChange()
 	{
 		switch (_SoDState)
@@ -211,30 +267,41 @@ public class GraciaSeedsManager
 			}
 			case 3:
 			{
-				// not implemented yet
+				// Not implemented yet.
 				return -1;
 			}
 			default:
 			{
-				// this should not happen!
+				// This should not happen!.
 				return -1;
 			}
 		}
 	}
 	
+	/**
+	 * Retrieves the date when the Seed of Destruction last changed its state.<br>
+	 * This method returns a {@code Calendar} object containing that timestamp.
+	 * @return The {@code Calendar} object representing the last state change date.
+	 */
 	public Calendar getSoDLastStateChangeDate()
 	{
 		return _SoDLastStateChangeDate;
 	}
 	
+	/**
+	 * Retrieves the current state of the Seed of Destruction.<br>
+	 * This value is used to determine which stage the event is in.
+	 * @return The current {@code int} state of the Seed of Destruction.
+	 */
 	public int getSoDState()
 	{
 		return _SoDState;
 	}
 	
 	/**
-	 * Gets the single instance of {@code GraciaSeedsManager}.
-	 * @return single instance of {@code GraciaSeedsManager}
+	 * Retrieves the singleton instance of {@code GraciaSeedsManager}.<br>
+	 * This method provides a global access point to the manager.
+	 * @return The active {@code GraciaSeedsManager} instance.
 	 */
 	public static GraciaSeedsManager getInstance()
 	{

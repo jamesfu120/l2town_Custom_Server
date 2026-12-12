@@ -30,6 +30,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_sellable" val="false" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="91603" min="1" max="1" chance="100" /> <!-- Doll of Border - Frintezza - 30-day -->
 		</capsuled_items>
@@ -366,6 +367,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51339" level="1" /> <!-- Star Agathion's Gift Box -->
 		</skills>
@@ -381,6 +383,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6364" min="1" max="1" chance="7.692307" /> <!-- Forgotten Blade -->
 			<item id="6365" min="1" max="1" chance="7.692307" /> <!-- Basalt Battlehammer -->
@@ -408,6 +411,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6674" min="1" max="1" chance="5.882353" /> <!-- Sealed Imperial Crusader Breastplate -->
 			<item id="6675" min="1" max="1" chance="5.882353" /> <!-- Sealed Imperial Crusader Gaiters -->
@@ -437,6 +441,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51342" level="1" /> <!-- +10 A-grade Armor Pack -->
 		</skills>
@@ -452,6 +457,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="2415" min="1" max="1" minEnchant="10" maxEnchant="10" chance="2.941176" /> <!-- Sealed Avadon Circlet -->
 			<item id="2464" min="1" max="1" minEnchant="10" maxEnchant="10" chance="2.941176" /> <!-- Sealed Avadon Gloves -->
@@ -500,6 +506,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="6323" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Sealed Phoenix Necklace -->
 			<item id="6324" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Sealed Phoenix Earring -->
@@ -520,6 +527,7 @@
 		<set name="handler" val="ExtractableItems" />
 		<set name="extractableCountMin" val="1" />
 		<set name="extractableCountMax" val="1" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="918" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Adamantite Necklace -->
 			<item id="856" min="1" max="1" minEnchant="10" maxEnchant="10" chance="16.66667" /> <!-- Adamantite Earring -->
@@ -536,6 +544,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91632" name="Fire Dragon's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Zodiac Agathion with the dragon's power and for changing the dragon's element. Can be obtained from Pona in Giran. -->
@@ -544,6 +553,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91633" name="Earth Dragon's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Zodiac Agathion with the dragon's power and for changing the dragon's element. Can be obtained from Pona in Giran. -->
@@ -552,6 +562,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91634" name="Agathion's Soulstone" type="EtcItem">
 		<!-- Required for upgrading Agathion Gemini to High-grade Agathion. Take it to Pona in Giran. -->
@@ -560,6 +571,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91635" name="Master Fisherman's Treasure Chest" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -569,6 +581,7 @@
 		<set name="weight" val="10" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51363" level="1" /> <!-- Master Fisherman's Treasure Chest -->
 		</skills>
@@ -578,6 +591,7 @@
 		<set name="icon" val="icon.etc_old_key_i02" />
 		<set name="material" val="STEEL" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91637" name="Anniversary Talisman" additionalName="Sealed" type="Armor">
 		<!-- Acquired XP/ SP while hunting +15%. Enables the transformation skill. -->
@@ -611,6 +625,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49591" min="1" max="1" chance="100" /> <!-- Queen Ant's Ring Lv. 3 - 30-day -->
 			<item id="49592" min="1" max="1" chance="100" /> <!-- Orfen's Earring Lv. 3 - 30-day -->
@@ -621,7 +636,7 @@
 		<!-- Refined Romantic Chapeau: Gold. <Active skills>. 1. Refined Romantic Gold Chapeau Teleport: Teleports to the nearest town. Cooldown: 20 min. 2. Mysterious Aura: Makes your head bigger for 10 min. Cooldown: 20 min. <font color=eeaa22>Equipped in the left head accessory slot.</font> -->
 		<set name="icon" val="icon.bm_romantic_chaperon_gold" />
 		<set name="default_action" val="EQUIP" />
-		<set name="bodypart" val="hairall" />
+		<set name="bodypart" val="hair" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="is_tradable" val="false" />
@@ -655,6 +670,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51378" level="1" /> <!-- Anniversary Gift Box -->
 		</skills>
@@ -670,6 +686,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51379" level="1" /> <!-- Chronicle Pack -->
 		</skills>
@@ -686,6 +703,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="46254" min="1" max="1" chance="100" /> <!-- Dandy's Home Run Ball - Sealed -->
 			<item id="91643" min="1" max="1" chance="100" /> <!-- Chronicle Pack - Sealed -->
@@ -828,6 +846,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91653" name="Tarantula's Venom Sac" type="EtcItem">
 		<!-- A venom sac from a Tarantula. -->
@@ -839,6 +858,7 @@
 		<set name="is_depositable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="is_questitem" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91654" name="Adventurer's Mark Lv. 1" additionalName="Sealed" type="EtcItem">
 		<!-- A reward for completing the Adventurer's Journey mission. <Effect>. HP Recovery +5%. MP Recovery +10%. Double-click to see the list of hunting zones by level. Note!. Effects of several identical marks in the inventory do not stack, the higher-level mark takes precedence. -->
@@ -931,6 +951,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51388" level="1" /> <!-- Chicken Box -->
 		</skills>
@@ -943,6 +964,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91660" name="Shining Scroll of Mood Melody (1-hour)" type="EtcItem">
 		<!-- For 1 h., activates the following buffs: Might, Shield, Haste, Empower, Acumen, Wind Walk, Vampiric Rage, Berserker Spirit, Focus, Death Whisper, Guidance, Clarity, Wild Magic, Concentration. The effect remains after death. Note!. 1. Cannot be used along with Scroll of Mood Melody. 2. The effect is renewed upon re-use. <font color=eeaa22>Can be exchanged for Aden Coins through the Game Assistant.</font> -->
@@ -1111,6 +1133,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51403" level="1" /> <!-- Adena Fortune Box -->
 		</skills>
@@ -1317,6 +1340,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91682" name="Falchion Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Falchion's power. <Active Skill> Reinforced Falchion's Power I: Double-click to obtain D-grade Elven Long Sword enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Reinforced Falchion's Power II: Double-click to obtain D-grade Bastard Sword*Crimson Sword enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1325,6 +1349,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91683" name="Iron Hammer Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Iron Hammer's power. <Active Skill> Reinforced Iron Hammer's Power: Double-click to obtain D-grade Bonebreaker enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1333,6 +1358,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91684" name="Voodoo Doll Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Voodoo Doll's power. <Active Skill> Reinforced Voodoo Doll's Power: Double-click to obtain D-grade Staff of Life enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1341,6 +1367,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91685" name="Flanged Mace Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Flanged Mace's power. <Active Skill> Reinforced Flanged Mace's Power: Double-click to obtain D-grade Claymore enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1349,6 +1376,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91686" name="Sword Breaker Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Sword Breaker's power. <Active Skill> Reinforced Sword Breaker's Power: Double-click to obtain D-grade Mithril Dagger enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1357,6 +1385,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91687" name="Viper Fang Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Viper Fang's power. <Active Skill> Reinforced Viper Fang's Power: Double-click to obtain D-grade Scallop Jamadhr enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1365,6 +1394,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91688" name="Compound Bow Amulet" additionalName="30-day" type="EtcItem">
 		<!-- Available for 30 days. Contains the Reinforced Compound Bow's power. <Active Skill> Reinforced Compound Bow's Power: Double-click to obtain D-grade Light Bow enchanted from +8 to +16. Requires 1 Weapon Ticket from the L-Coin Store. Can be used only once a day. -->
@@ -1373,6 +1403,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91689" name="Blessed Scroll of Escape" additionalName="Sealed" type="EtcItem">
 		<!-- Can be used to teleport to the nearest village. Its casting time is very short. -->
@@ -1385,6 +1416,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51413" level="1" /> <!-- Blessed Scroll of Escape (Event) -->
 		</skills>
@@ -1479,6 +1511,7 @@
 		<set name="price" val="1000000" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="91696" name="Growth Treasure Chest" type="EtcItem">
 		<!-- Double-click to get more information about the contents. -->
@@ -1489,6 +1522,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="51417" level="1" /> <!-- Growth Treasure Chest -->
 		</skills>
@@ -1503,6 +1537,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="135" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Samurai Long Sword -->
 		</capsuled_items>
@@ -1517,6 +1552,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="206" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Demon's Staff -->
 		</capsuled_items>
@@ -1531,6 +1567,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="202" min="1" max="1" minEnchant="7" maxEnchant="7" chance="100" /> <!-- Mace of Underworld -->
 		</capsuled_items>

@@ -25,10 +25,21 @@ import org.l2jmobius.gameserver.mechanics.stats.IStatFunction;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 
 /**
+ * This class handles the final calculation for the maximum CP stat.<br>
+ * It ensures that the {@code Stat} value is correctly capped or adjusted based on specific rules.
  * @author UnAfraid
  */
 public class MaxCpFinalizer implements IStatFunction
 {
+	/**
+	 * Calculates the final value for a specific {@code Stat}.<br>
+	 * This method determines the base value based on the {@code Creature} type.<br>
+	 * It applies bonuses from {@code CON} and {@code CHA} stats.
+	 * @param creature The {@code Creature} to calculate the stat for.
+	 * @param base The {@code OptionalDouble} representing the base value.
+	 * @param stat The {@code Stat} type being calculated.
+	 * @return The final calculated double value.
+	 */
 	@Override
 	public double calc(Creature creature, OptionalDouble base, Stat stat)
 	{

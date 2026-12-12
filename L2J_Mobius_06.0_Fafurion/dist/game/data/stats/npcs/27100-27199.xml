@@ -213,7 +213,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27109" count="1" respawnTime="60" weightPoint="1" />
+				<npc id="27109" count="1" respawnTime="60" weightPoint="1" /> <!-- Handmaiden of Stenoa -->
 			</minions>
 		</parameters>
 		<race>BEAST</race>
@@ -285,7 +285,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27111" count="6" respawnTime="0" weightPoint="1" />
+				<npc id="27111" count="6" respawnTime="0" weightPoint="1" /> <!-- Cave Basilisk -->
 			</minions>
 		</parameters>
 		<race>BEAST</race>
@@ -360,7 +360,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27111" count="6" respawnTime="60" weightPoint="1" />
+				<npc id="27111" count="6" respawnTime="60" weightPoint="1" /> <!-- Cave Basilisk -->
 			</minions>
 		</parameters>
 		<race>BEAST</race>
@@ -401,7 +401,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27111" count="6" respawnTime="60" weightPoint="1" />
+				<npc id="27111" count="6" respawnTime="60" weightPoint="1" /> <!-- Cave Basilisk -->
 			</minions>
 		</parameters>
 		<race>BEAST</race>
@@ -442,7 +442,7 @@
 			<param name="MoveAroundSocial1" value="110" />
 			<param name="MoveAroundSocial2" value="110" />
 			<minions name="Privates">
-				<npc id="27115" count="2" respawnTime="60" weightPoint="1" />
+				<npc id="27115" count="2" respawnTime="60" weightPoint="1" /> <!-- Claw Of Succubus -->
 			</minions>
 		</parameters>
 		<race>DEMONIC</race>
@@ -1261,7 +1261,7 @@
 	<npc id="27181" level="60" type="Monster" name="Imperial Gravekeeper" title="Quest Monster">
 		<parameters>
 			<minions name="Privates">
-				<npc id="27180" count="4" respawnTime="360" weightPoint="1" />
+				<npc id="27180" count="4" respawnTime="360" weightPoint="1" /> <!-- Imperial Slave -->
 			</minions>
 		</parameters>
 		<race>UNDEAD</race>
@@ -1424,20 +1424,6 @@
 			<radius normal="21" grown="25" />
 			<height normal="40" grown="48" />
 		</collision>
-		<dropLists>
-			<drop>
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-		</dropLists>
 	</npc>
 	<npc id="27185" level="55" type="Monster" name="Fairy Tree of Wind" title="Quest Monster">
 		<parameters>
@@ -1445,7 +1431,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27189" count="3" respawnTime="220" weightPoint="1" />
+				<npc id="27189" count="3" respawnTime="220" weightPoint="1" /> <!-- Soul of Tree Guardian -->
 			</minions>
 		</parameters>
 		<race>PLANT</race>
@@ -1487,7 +1473,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27189" count="3" respawnTime="220" weightPoint="1" />
+				<npc id="27189" count="3" respawnTime="220" weightPoint="1" /> <!-- Soul of Tree Guardian -->
 			</minions>
 		</parameters>
 		<race>PLANT</race>
@@ -1528,7 +1514,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27189" count="3" respawnTime="220" weightPoint="1" />
+				<npc id="27189" count="3" respawnTime="220" weightPoint="1" /> <!-- Soul of Tree Guardian -->
 			</minions>
 		</parameters>
 		<race>PLANT</race>
@@ -1569,7 +1555,7 @@
 			<param name="MoveAroundSocial1" value="0" />
 			<param name="MoveAroundSocial2" value="0" />
 			<minions name="Privates">
-				<npc id="27189" count="3" respawnTime="220" weightPoint="1" />
+				<npc id="27189" count="3" respawnTime="220" weightPoint="1" /> <!-- Soul of Tree Guardian -->
 			</minions>
 		</parameters>
 		<race>PLANT</race>
@@ -1688,30 +1674,6 @@
 			<radius normal="14" grown="16" />
 			<height normal="27" grown="32" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="6" max="15" chance="70" /> <!-- Adena -->
-				<item id="734" min="1" max="1" chance="0.75" /> <!-- Wind Walk Potion -->
-				<item id="36561" min="1" max="1" chance="0.3" /> <!-- Cokes -->
-				<item id="36562" min="1" max="1" chance="0.0075" /> <!-- Greater Cokes -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36561" min="1" max="1" chance="0.75" /> <!-- Cokes -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27191" level="25" type="Monster" name="Malcom" title="Quest Monster">
 		<parameters>
@@ -1899,30 +1861,6 @@
 			<radius normal="20" grown="24" />
 			<height normal="48" grown="57" />
 		</collision>
-		<dropLists>
-			<drop>
-				<item id="57" min="11" max="26" chance="70" /> <!-- Adena -->
-				<item id="955" min="1" max="1" chance="0.075" /> <!-- Scroll: Enchant Weapon (D-grade) -->
-				<!-- Also drops herbs. -->
-				<item id="8600" min="1" max="1" chance="10" /> <!-- Herb of Life -->
-				<item id="8601" min="1" max="1" chance="8" /> <!-- Major Herb of Life -->
-				<item id="8602" min="1" max="1" chance="2" /> <!-- Superior Herb of Life -->
-				<item id="8603" min="1" max="1" chance="19.8" /> <!-- Herb of Mana -->
-				<item id="8604" min="1" max="1" chance="9.9" /> <!-- Major Herb of Mana -->
-				<item id="8605" min="1" max="1" chance="3.3" /> <!-- Superior Herb of Mana -->
-				<item id="34849" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Power -->
-				<item id="34850" min="1" max="1" chance="0.7" /> <!-- Mysterious Herb of Magic -->
-				<item id="13028" min="1" max="1" chance="0.1" /> <!-- Vitality Replenishing Herb -->
-			</drop>
-			<spoil>
-				<item id="36531" min="1" max="1" chance="4.036" /> <!-- Thread -->
-				<item id="36532" min="1" max="1" chance="0.075" /> <!-- Thin Braid -->
-				<item id="36533" min="1" max="1" chance="0.03" /> <!-- Synthetic Braid -->
-			</spoil>
-			<lucky>
-				<item id="39629" min="1" max="1" chance="100" /> <!-- Fortune Pocket - Stage 1 -->
-			</lucky>
-		</dropLists>
 	</npc>
 	<npc id="27196" level="40" type="Monster" name="Bluebacked Alligator" title="Quest Monster">
 		<parameters>

@@ -34,9 +34,8 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * This class handles following admin commands: - cw_info = displays cursed weapon status - cw_remove = removes a cursed weapon from the world, item id or name must be provided - cw_add = adds a cursed weapon into the world, item id or name must be provided. Target will be the weilder - cw_goto =
- * teleports GM to the specified cursed weapon - cw_reload = reloads instance manager
- * @version $Revision: 1.1.6.3 $ $Date: 2007/07/31 10:06:06 $
+ * This class handles administrative commands for managing cursed weapons.<br>
+ * It provides functionality to view status, add or remove items from the world, teleport to specific weapons, and reload the instance manager.
  */
 public class AdminCursedWeapons implements IAdminCommandHandler
 {
@@ -50,6 +49,13 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 		"admin_cw_info_menu"
 	};
 	
+	/**
+	 * Processes admin commands related to cursed weapons.<br>
+	 * It handles actions like viewing info, removing, adding, and teleporting to weapons.
+	 * @param command The full command string sent by the administrator.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was processed successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -66,7 +72,9 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 				activeChar.sendSysMessage("====== Cursed Weapons: ======");
 				for (CursedWeapon cw : cwm.getCursedWeapons())
 				{
-					activeChar.sendSysMessage("> " + cw.getName() + " (" + cw.getItemId() + ")");
+					final String name = cw.getName();
+					final int itemId = cw.getItemId();
+					activeChar.sendSysMessage("> " + name + " (" + itemId + ")");
 					if (cw.isActivated())
 					{
 						final Player pl = cw.getPlayer();
@@ -98,8 +106,9 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 				for (CursedWeapon cw : cwm.getCursedWeapons())
 				{
 					final int itemId = cw.getItemId();
+					final String name = cw.getName();
 					replyMSG.append("<table width=270><tr><td>Name:</td><td>");
-					replyMSG.append(cw.getName());
+					replyMSG.append(name);
 					replyMSG.append("</td></tr>");
 					
 					if (cw.isActivated())
@@ -231,6 +240,11 @@ public class AdminCursedWeapons implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all command strings handled by this class.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

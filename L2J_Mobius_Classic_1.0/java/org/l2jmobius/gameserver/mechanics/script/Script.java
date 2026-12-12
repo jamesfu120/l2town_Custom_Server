@@ -21,10 +21,14 @@
 package org.l2jmobius.gameserver.mechanics.script;
 
 /**
+ * Abstract base for executable scripts, registered as a quest with id {@code -1}.
  * @author Mobius
  */
 public abstract class Script extends Quest
 {
+	/**
+	 * Creates a script registered as a quest with id {@code -1} for subclass use.
+	 */
 	protected Script()
 	{
 		super(-1);

@@ -25,6 +25,8 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.homunculus.ExShowHomunculusList;
 
 /**
+ * This packet handles the request to evolve a homunculus.<br>
+ * It processes the evolution logic and updates the client state accordingly.
  * @author Mobius
  */
 public class ExHomunculusEvolve extends ClientPacket

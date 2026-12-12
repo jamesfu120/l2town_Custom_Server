@@ -28,17 +28,34 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if the distance between the caster and the target is within the allowed range.<br>
+ * This condition ensures that a {@code Skill} can only be executed if it meets specific spatial requirements.
  * @author Mobius
  */
 public class OpCheckCastRangeSkillCondition implements ISkillCondition
 {
 	private final int _distance;
 	
+	/**
+	 * Creates a new condition to check if a skill is within a specific range.<br>
+	 * It extracts the required distance from the provided {@code StatSet}.
+	 * @param params The {@code StatSet} containing the "distance" value.
+	 */
 	public OpCheckCastRangeSkillCondition(StatSet params)
 	{
 		_distance = params.getInt("distance");
 	}
 	
+	/**
+	 * Checks if the caster can use a specific skill on a target.<br>
+	 * This method verifies that the target is not {@code null}.<br>
+	 * It also checks if the distance between the caster and target meets the required range.<br>
+	 * Finally, it ensures the caster has a clear line of sight to the target.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being cast.
+	 * @param target The object that is the target of the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

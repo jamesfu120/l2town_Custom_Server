@@ -646,6 +646,7 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<reuseDelay>60000</reuseDelay>
 		<staticReuse>true</staticReuse>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="PhysicalAttack">
@@ -1233,10 +1234,6 @@
 				<minDamage>50</minDamage>
 				<skillId>50439</skillId> <!-- Retribution Defence -->
 				<skillLevel>
-					<value level="1">0</value>
-					<value level="2">0</value>
-					<value level="3">0</value>
-					<value level="4">0</value>
 					<value level="5">1</value>
 					<value level="6">2</value>
 					<value level="7">3</value>
@@ -2636,13 +2633,6 @@
 				<amount>8</amount>
 				<chance>100</chance>
 			</effect>
-			<effect name="AdditionalPotionHp" fromLevel="4" toLevel="6">
-				<amount>
-					<value level="1">50</value>
-					<value level="2">100</value>
-					<value level="3">200</value>
-				</amount>
-			</effect>
 			<effect name="TriggerSkillByDamageDealt" fromLevel="6" toLevel="6">
 				<attackerType>Creature</attackerType>
 				<minDamage>1</minDamage>
@@ -3199,6 +3189,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>SLEEP</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -3224,6 +3215,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="Mute" />
 			<effect name="PhysicalMute" />
@@ -3250,6 +3242,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>300000</reuseDelay>
+		<trait>SHOCK</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
@@ -3275,6 +3268,7 @@
 		<lvlBonusRate>30</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>180000</reuseDelay>
+		<trait>DERANGEMENT</trait>
 		<effects>
 			<effect name="BlockActions" />
 			<effect name="Fear" />

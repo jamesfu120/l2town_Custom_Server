@@ -1106,7 +1106,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="8757" toLevel="1" name="Infinity Dual Special Ability">
 		<!-- Blocks enemy's ability to use physical skills after a critical attack. Increases Max HP/ MP/ CP, Critical Rate for standard attacks, and PvP damage. Reflects debuff attack back on enemy. -->
@@ -1133,7 +1133,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="8759" toLevel="1" name="Infinity Fighter Special Ability">
 		<!-- Inflicts Stun on the enemy after a critical attack. Increases Maximum HP/ MP/ CP, P. Evasion, and PvP Damage. Reflects debuffs back to the enemy. -->
@@ -1160,7 +1160,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>SHOCK</trait>
+		<trait>CONFUSION</trait>
 	</skill>
 	<skill id="8761" toLevel="1" name="Infinity Dagger Special Ability">
 		<!-- Blocks enemy's magic skills after a critical attack. Increases Max MP/ CP, Atk. Spd., MP Recovery Rate, Critical Rate for standard attacks from behind. Absorbs some of the inflicted damage as HP. Increases PvP Damage. -->
@@ -1187,7 +1187,7 @@
 		<lvlBonusRate>20</lvlBonusRate>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>85</magicLevel>
-		<trait>DERANGEMENT</trait>
+		<trait>OBSTRUCTION</trait>
 	</skill>
 	<skill id="8763" toLevel="1" name="Infinity Stormer Special Ability">
 		<!-- After a critical attack, removes one or more of the enemy's buffs. Increases Max HP/ CP, Atk. Spd., P. Accuracy, and PvP Damage. Reflects debuffs back to the enemy. Increases the number of targets attacked with a spear. -->

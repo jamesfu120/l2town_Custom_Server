@@ -24,8 +24,8 @@ import org.l2jmobius.gameserver.data.xml.AdminData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 
 /**
- * This class handles RequestGmLista packet triggered by /gmlist command
- * @version $Revision: 1.1.4.2 $ $Date: 2005/03/27 15:29:30 $
+ * This class handles the {@code RequestGmLista} packet.<br>
+ * It is triggered when a player uses the {@code /gmlist} command.
  */
 public class RequestGmList extends ClientPacket
 {

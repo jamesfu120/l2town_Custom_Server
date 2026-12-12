@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet handles the exchange of pledge emblems between players.<br>
+ * It is used to synchronize emblem data across the network.
  * @author Sdw
  */
 public class ExPledgeEmblem extends ServerPacket
@@ -33,6 +35,14 @@ public class ExPledgeEmblem extends ServerPacket
 	private final byte[] _data;
 	private final int _chunkId;
 	
+	/**
+	 * Creates a new {@code ExPledgeEmblem} packet.<br>
+	 * This constructor initializes the emblem data for the client.
+	 * @param crestId The unique identifier for the crest.
+	 * @param chunkedData The raw byte array containing the emblem data.
+	 * @param clanId The identifier of the clan owning the emblem.
+	 * @param chunkId The specific chunk index for this piece of data.
+	 */
 	public ExPledgeEmblem(int crestId, byte[] chunkedData, int clanId, int chunkId)
 	{
 		_crestId = crestId;

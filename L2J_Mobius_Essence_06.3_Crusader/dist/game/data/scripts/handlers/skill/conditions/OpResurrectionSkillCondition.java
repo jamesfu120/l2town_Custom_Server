@@ -27,14 +27,29 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used to resurrect a target.<br>
+ * This condition ensures that the {@code Skill} is valid for bringing back a dead entity.
  * @author Sdw
  */
 public class OpResurrectionSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new instance of {@code OpResurrectionSkillCondition}.<br>
+	 * This constructor initializes the condition using the provided statistics.
+	 * @param params The {@code StatSet} containing the required parameters.
+	 */
 	public OpResurrectionSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the skill can be used on a specific target.<br>
+	 * It validates if the target is dead and not blocked from resurrection.
+	 * @param caster The {@code Creature} casting the skill.
+	 * @param skill The {@code Skill} being attempted.
+	 * @param target The {@code WorldObject} targeted by the skill.
+	 * @return {@code true} if the conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

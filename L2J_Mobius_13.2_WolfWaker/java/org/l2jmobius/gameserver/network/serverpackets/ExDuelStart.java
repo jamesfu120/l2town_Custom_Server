@@ -21,6 +21,8 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet is sent to the client to initiate an Ex Duel.<br>
+ * It informs the player that a duel session has started.
  * @author KenM
  */
 public class ExDuelStart extends ServerPacket
@@ -30,6 +32,11 @@ public class ExDuelStart extends ServerPacket
 	
 	private final boolean _partyDuel;
 	
+	/**
+	 * Initializes a new {@code ExDuelStart} packet.<br>
+	 * This constructor sets the duel type for the client.
+	 * @param isPartyDuel Set to {@code true} for a party duel or {@code false} for a player duel.
+	 */
 	public ExDuelStart(boolean isPartyDuel)
 	{
 		_partyDuel = isPartyDuel;

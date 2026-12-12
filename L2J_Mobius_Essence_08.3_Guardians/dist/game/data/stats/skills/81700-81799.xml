@@ -1311,12 +1311,14 @@
 		<icon>icon.etc_wit_symbol_i01</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-400</effectPoint>
+		<trait>PARALYZE</trait>
 	</skill>
 	<skill id="81757" toLevel="1" name="Arcane Silence">
 		<!-- All skills are blocked. -->
 		<icon>icon.etc_wit_symbol_i01</icon>
 		<operateType>A1</operateType>
 		<effectPoint>-400</effectPoint>
+		<trait>DERANGEMENT</trait>
 	</skill>
 	<skill id="81761" toLevel="1" name="M. Damage Resistance">
 		<icon>icon.skill3080</icon>

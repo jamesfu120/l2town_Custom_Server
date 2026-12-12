@@ -24,10 +24,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the modification of a character's enchantment rate.<br>
+ * It allows for adding or subtracting values to the {@code Stat.ENCHANT_RATE} stat.<br>
+ * Use this effect to adjust success chances during crafting or enchanting processes.
  * @author zarco
  */
 public class EnchantRate extends AbstractStatAddEffect
 {
+	/**
+	 * Creates a new {@code EnchantRate} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the values for this effect.
+	 */
 	public EnchantRate(StatSet params)
 	{
 		super(params, Stat.ENCHANT_RATE);

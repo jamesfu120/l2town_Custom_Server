@@ -28,12 +28,19 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Cp Heal Over Time effect implementation.
+ * This class handles the {@code CpHealOverTime} effect.<br>
+ * It manages the logic for healing a target over a period of time.
  */
 public class CpHealOverTime extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code CpHealOverTime} effect instance.<br>
+	 * This constructor initializes the healing power and tick count from the provided parameters.<br>
+	 * It ensures that the {@code power} key is used instead of {@code amount}.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public CpHealOverTime(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -45,6 +52,17 @@ public class CpHealOverTime extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Handles the periodic update of the CP heal over time effect.<br>
+	 * This method checks if the {@code effected} creature is alive and has room for CP changes.<br>
+	 * It calculates the new CP value based on the effect power and any active items.<br>
+	 * If the update is successful, it applies the change and returns {@code true}.
+	 * @param effector The creature who cast the skill.
+	 * @param effected The creature receiving the effect.
+	 * @param skill The skill that triggered this effect.
+	 * @param item The item used, if any.
+	 * @return {@code true} if the CP was updated successfully, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onActionTime(Creature effector, Creature effected, Skill skill, Item item)
 	{

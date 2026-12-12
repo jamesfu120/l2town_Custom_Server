@@ -24,13 +24,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
- * Format: (ch) d[ddddd]
+ * This packet sends the location of a cursed weapon to the client.<br>
+ * It contains a {@code double} value representing the coordinates in the format {@code (ch) d[ddddd]}.
  * @author -Wooden-
  */
 public class ExCursedWeaponLocation extends ServerPacket
 {
 	private final List<CursedWeaponInfo> _cursedWeaponInfo;
 	
+	/**
+	 * Creates a new {@code ExCursedWeaponLocation} packet.<br>
+	 * This constructor initializes the list of weapon information.
+	 * @param cursedWeaponInfo The list of {@code CursedWeaponInfo} objects to include.
+	 */
 	public ExCursedWeaponLocation(List<CursedWeaponInfo> cursedWeaponInfo)
 	{
 		_cursedWeaponInfo = cursedWeaponInfo;

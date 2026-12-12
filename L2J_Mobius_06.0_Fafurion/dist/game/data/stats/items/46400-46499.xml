@@ -48,6 +48,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46405" name="Mr. K's Gift Basket" type="EtcItem">
 		<!-- Mr. K's gift basket. Obtain 50 My Teleport Scrolls, 1 My Teleport Book, 10 Feathers of Blessing, 5 Emperor's Vitality Tonics, 5 Emperor's Rune 2-hour Boxes, 25 Vitality Replenishing Potions. Also, randomly get one of the following: Chic Silver Chapeau/ White Uniform Hat/ Ribbon Hairband. -->
@@ -59,6 +60,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46406" name="Angel Cat's Energy" type="EtcItem">
 		<!-- For 30 min., P. Atk. +5%, M. Atk. by 20%, P. Def. by 5%, M. Def. by 5%, Atk. Spd. by 5%, Casting Spd. by 5%, Max HP/ MP by 5%, and XP and SP acquired through hunting increase by 30%. Cannot be used in the Olympiad. Cannot be applied along with event buffs such as Angel Cat's Blessing and Letter Collector's Gift. -->
@@ -70,6 +72,7 @@
 		<set name="etcitem_type" val="POTION" />
 		<set name="weight" val="5" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46407" name="Tattered Monk Clothes" type="EtcItem">
 		<!-- Tattered clothes are the remains of the monks you battled in the Monastery of Silence. The clothes are nothing more than rags after their years of use. Let's take them to Greymore in the Monastery of Silence. -->
@@ -81,6 +84,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46408" name="Torch" type="EtcItem">
 		<!-- A torch that was requested by Blacksmith Vulcan at the Forge of the Gods, Lower Level. Collect these and take them to Vulcan. -->
@@ -92,6 +96,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46409" name="Plain Dinosaur Bone" type="EtcItem">
 		<!-- Singsing from the Primeval Isle requested bones so that the natives can conduct research. Collect these and take them to Karakawei. -->
@@ -103,6 +108,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46410" name="Dinosaur Tissue" type="EtcItem">
 		<!-- Dinosaur tissue used by magicians and Dwarven artisans for research. Collect these and take them to Dinn of Primeval Isle. -->
@@ -114,6 +120,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46411" name="Dinosaur Egg" type="EtcItem">
 		<!-- Ancient eggs used by magicians and Dwarven artisans for research. Collect these and take them to Dinn of Primeval Isle. -->
@@ -125,6 +132,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46412" name="Broken Golem Shard" type="EtcItem">
 		<!-- Shard obtained from hunting Golems in the Pavel Ruins. Collect these and take them to Collector Gutenhagen. -->
@@ -136,6 +144,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46413" name="Dinosaur Fang Necklace" type="EtcItem">
 		<!-- Dinosaur fang necklace obtained for defeating the Elroki Raiders who attacked the Primeval Isle Wharf. Collect these and take them to Dinn of Primeval Isle to get a reward. -->
@@ -147,6 +156,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46414" name="Sheep Hat - Physical" additionalName="7-day" type="Armor">
 		<!-- STR +3, P. Atk. +3% when equipped. Uses 2 hair accessory slots. -->
@@ -192,6 +202,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46418" name="Perfect Charm" additionalName="14-day" type="EtcItem">
 		<!-- If stored in the inventory, will receive STR, INT, CON, DEX, WIT, MEN, LUC, CHA +1. -->
@@ -224,6 +235,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46421" name="R Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Available for characters level 85-94. -->
@@ -236,6 +248,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46422" name="R95 Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Available for characters from level 95-98. -->
@@ -248,6 +261,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46423" name="R99 Sheep Bait" type="EtcItem">
 		<!-- Fishing bait. Fishing with this bait catches the same item as fishing with normal bait but rewards greater XP. Available for characters level 99 or higher. -->
@@ -260,6 +274,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46424" name="Sheep Hat" additionalName="14-day" type="Armor">
 		<!-- A sheep-shaped hat. Occupies 2 Hair Accessory slots. <Active Skill>. 1. Blessed Resurrection (Cooldown: 60 min). 2. Baa~: Use the skill to obtain 2 Sheep Bait Coupons (can be used only once a day). -->
@@ -282,6 +297,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="is_freightable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46426" name="For NPC_Right Hand Glass" type="Weapon">
 		<!-- For NPC. -->
@@ -387,6 +403,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46432" name="Divine Box" type="EtcItem">
 		<!-- Reward for defeating the pagans inside the Pagan Temple. Double-click to use. Cannot be used in the Olympiad. -->
@@ -397,6 +414,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="PAPER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46433" name="Cursed Grave Goods" type="EtcItem">
 		<!-- Items made by angry spirits to use physical force. Collect these and take them to Karuda in the Crypts of Disgrace to receive a reward. -->
@@ -416,6 +434,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46435" name="Heine Special Bait (85-89)" type="EtcItem">
 		<!-- Fishing Bait. When used, various types of fish can be caught. Has a very low chance of obtaining Wind Vitality Tonic, Heine Treasure Chest, or Seed Bracelet Treasure Chest. Can only be used by Lv.85-Lv.89. -->
@@ -428,6 +447,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46436" name="Heine Special Bait (90-94)" type="EtcItem">
 		<!-- Bait for fishing. Catch fresh fish and whales. Has a very low chance of obtaining Wind Vitality Tonic, Heine Treasure Chest, or a Seed Bracelet Treasure Chest. Can be used by characters Lv. 90- 94. -->
@@ -440,6 +460,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46437" name="Heine Special Bait (95-98)" type="EtcItem">
 		<!-- Fishing Bait. When used, various types of fish can be caught. Has a very low chance of obtaining Wind Vitality Tonic, Heine Treasure Chest, or Seed Bracelet Treasure Chest. Can only be used by Lv.95-Lv.98. -->
@@ -452,6 +473,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46438" name="Heine Special Bait (99~)" type="EtcItem">
 		<!-- Fishing Bait. When used, various types of fish can be caught. Has a very low chance of obtaining Wind Vitality Tonic, Heine Treasure Chest, or Seed Bracelet Treasure Chest. Can only be used above Lv.99. -->
@@ -464,6 +486,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="LURE" />
 		<set name="material" val="LIQUID" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46439" name="Heine Special Bait Coupon" type="EtcItem">
 		<!-- Exchange for 1 Heine Special Bait of your choice through a fishing guild member. -->
@@ -471,6 +494,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="material" val="LEATHER" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46440" name="Heine Treasure Chest" type="EtcItem">
 		<!-- Double-click to get Heine Fishing Coins. Has a chance of obtaining a Hidden Treasure Chest. -->
@@ -519,6 +543,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46445" name="Kain's Soul Crystal - Stage 2" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -526,6 +551,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46446" name="Kain's Soul Crystal - Stage 3" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -533,6 +559,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46447" name="Kain's Soul Crystal - Stage 4" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -540,6 +567,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46448" name="Kain's Soul Crystal - Stage 5" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -547,6 +575,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46449" name="Kain's Soul Crystal - Stage 6" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -554,6 +583,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46450" name="Kain's Soul Crystal - Stage 7" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -561,6 +591,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46451" name="Kain's Soul Crystal - Stage 8" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -568,6 +599,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46452" name="Kain's Soul Crystal - Stage 9" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -575,6 +607,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46453" name="Kain's Soul Crystal - Stage 10" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -582,6 +615,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46454" name="Kain's Soul Crystal - Stage 11" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -589,6 +623,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46455" name="Kain's Soul Crystal - Stage 12" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -596,6 +631,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46456" name="Kain's Soul Crystal - Stage 13" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -603,6 +639,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46457" name="Kain's Soul Crystal - Stage 14" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -610,6 +647,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46458" name="Kain's Soul Crystal - Stage 15" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -617,6 +655,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46459" name="Mermoden's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -624,6 +663,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46460" name="Mermoden's Soul Crystal - Stage 2" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -631,6 +671,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46461" name="Mermoden's Soul Crystal - Stage 3" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -638,6 +679,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46462" name="Mermoden's Soul Crystal - Stage 4" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -645,6 +687,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46463" name="Mermoden's Soul Crystal - Stage 5" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -652,6 +695,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46464" name="Mermoden's Soul Crystal - Stage 6" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -659,6 +703,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46465" name="Mermoden's Soul Crystal - Stage 7" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -666,6 +711,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46466" name="Mermoden's Soul Crystal - Stage 8" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -673,6 +719,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46467" name="Mermoden's Soul Crystal - Stage 9" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -680,6 +727,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46468" name="Mermoden's Soul Crystal - Stage 10" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -687,6 +735,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46469" name="Mermoden's Soul Crystal - Stage 11" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -694,6 +743,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46470" name="Mermoden's Soul Crystal - Stage 12" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -701,6 +751,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46471" name="Mermoden's Soul Crystal - Stage 13" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -708,6 +759,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46472" name="Mermoden's Soul Crystal - Stage 14" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -715,6 +767,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46473" name="Mermoden's Soul Crystal - Stage 15" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -722,6 +775,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46474" name="Leona's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -729,6 +783,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46475" name="Leona's Soul Crystal - Stage 2" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -736,6 +791,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46476" name="Leona's Soul Crystal - Stage 3" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -743,6 +799,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46477" name="Leona's Soul Crystal - Stage 4" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -750,6 +807,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46478" name="Leona's Soul Crystal - Stage 5" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -757,6 +815,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46479" name="Leona's Soul Crystal - Stage 6" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -764,6 +823,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46480" name="Leona's Soul Crystal - Stage 7" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -771,6 +831,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46481" name="Leona's Soul Crystal - Stage 8" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -778,6 +839,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46482" name="Leona's Soul Crystal - Stage 9" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -785,6 +847,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46483" name="Leona's Soul Crystal - Stage 10" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -792,6 +855,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46484" name="Leona's Soul Crystal - Stage 11" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -799,6 +863,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46485" name="Leona's Soul Crystal - Stage 12" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -806,6 +871,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46486" name="Leona's Soul Crystal - Stage 13" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -813,6 +879,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46487" name="Leona's Soul Crystal - Stage 14" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -820,6 +887,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46488" name="Leona's Soul Crystal - Stage 15" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -827,6 +895,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46489" name="Pantheon's Soul Crystal - Stage 1" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -834,6 +903,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46490" name="Pantheon's Soul Crystal - Stage 2" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -841,6 +911,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46491" name="Pantheon's Soul Crystal - Stage 3" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -848,6 +919,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46492" name="Pantheon's Soul Crystal - Stage 4" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -855,6 +927,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46493" name="Pantheon's Soul Crystal - Stage 5" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -862,6 +935,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46494" name="Pantheon's Soul Crystal - Stage 6" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. Can be compounded to upgrade and if it succeeds, the power of the soul sealed within the Soul Crystal will be enhanced. -->
@@ -869,6 +943,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46495" name="Pantheon's Soul Crystal - Stage 7" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -876,6 +951,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46496" name="Pantheon's Soul Crystal - Stage 8" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -883,6 +959,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46497" name="Pantheon's Soul Crystal - Stage 9" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -890,6 +967,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46498" name="Pantheon's Soul Crystal - Stage 10" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -897,6 +975,7 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="46499" name="Pantheon's Soul Crystal - Stage 11" type="EtcItem">
 		<!-- Crystal containing the soul of a monster. Can bestow special abilities to weapons. -->
@@ -904,5 +983,6 @@
 		<set name="etcitem_type" val="ENSOUL_STONE" />
 		<set name="weight" val="20" />
 		<set name="material" val="CRYSTAL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

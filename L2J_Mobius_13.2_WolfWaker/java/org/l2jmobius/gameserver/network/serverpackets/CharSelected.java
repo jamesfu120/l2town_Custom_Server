@@ -27,6 +27,8 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
 
 /**
+ * This packet is sent to the client when a character has been successfully selected.<br>
+ * It informs the {@code GameClient} that the login process for the specific character is complete.
  * @author Mobius
  */
 public class CharSelected extends ServerPacket
@@ -34,6 +36,12 @@ public class CharSelected extends ServerPacket
 	private final Player _player;
 	private final int _sessionId;
 	
+	/**
+	 * This constructor initializes a new {@code CharSelected} packet.<br>
+	 * It stores the specific {@code Player} and their unique {@code sessionId}.
+	 * @param player The {@code Player} object associated with this selection.
+	 * @param sessionId The unique identifier for the current session.
+	 */
 	public CharSelected(Player player, int sessionId)
 	{
 		_player = player;
@@ -52,7 +60,8 @@ public class CharSelected extends ServerPacket
 		buffer.writeInt(0); // ??
 		buffer.writeInt(_player.getAppearance().isFemale());
 		buffer.writeInt(_player.getRace().ordinal());
-		buffer.writeInt(_player.getPlayerClass().getId());
+		final int playerClassId = _player.getPlayerClass().getId();
+		buffer.writeInt(playerClassId);
 		buffer.writeInt(1); // active ??
 		buffer.writeInt(_player.getX());
 		buffer.writeInt(_player.getY());
@@ -66,9 +75,8 @@ public class CharSelected extends ServerPacket
 		buffer.writeInt(_player.getPkKills());
 		buffer.writeInt(GameTimeTaskManager.getInstance().getGameTime() % (24 * 60)); // "reset" on 24th hour
 		buffer.writeInt(0);
-		buffer.writeInt(_player.getPlayerClass().getId());
+		buffer.writeInt(playerClassId);
 		buffer.writeBytes(new byte[16]);
-		buffer.writeInt(0);
 		buffer.writeInt(0);
 		buffer.writeInt(0);
 		buffer.writeInt(0);

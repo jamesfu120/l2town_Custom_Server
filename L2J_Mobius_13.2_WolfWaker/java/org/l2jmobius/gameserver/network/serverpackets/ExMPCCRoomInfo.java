@@ -22,12 +22,19 @@ import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
 /**
+ * This packet provides information about a specific matching room to the client.<br>
+ * It is used to synchronize room details during the matchmaking process.
  * @author Sdw
  */
 public class ExMPCCRoomInfo extends ServerPacket
 {
 	private final CommandChannelMatchingRoom _room;
 	
+	/**
+	 * Creates a new {@code ExMPCCRoomInfo} packet.<br>
+	 * This constructor initializes the packet with specific room data.
+	 * @param room The {@code CommandChannelMatchingRoom} to be included in the packet.
+	 */
 	public ExMPCCRoomInfo(CommandChannelMatchingRoom room)
 	{
 		_room = room;

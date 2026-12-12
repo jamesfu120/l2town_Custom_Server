@@ -24,14 +24,31 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Checks if a skill can be used based on whether the player has changed their equipped weapon.<br>
+ * This condition validates specific weapon requirements for {@code Skill} execution.
  * @author Sdw
  */
 public class OpChangeWeaponSkillCondition implements ISkillCondition
 {
+	/**
+	 * Creates a new condition for checking weapon skills.<br>
+	 * This constructor initializes the requirements using a {@code StatSet}.
+	 * @param params The set of statistics used to define the condition.
+	 */
 	public OpChangeWeaponSkillCondition(StatSet params)
 	{
 	}
 	
+	/**
+	 * Checks if the caster can use a specific skill based on their current weapon.<br>
+	 * The caster must have an active {@code Weapon}.<br>
+	 * The weapon must have a valid change ID.<br>
+	 * The caster cannot be currently requesting an item.
+	 * @param caster The creature attempting to use the skill.
+	 * @param skill The skill being used.
+	 * @param target The object targeted by the skill.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
+	 */
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{

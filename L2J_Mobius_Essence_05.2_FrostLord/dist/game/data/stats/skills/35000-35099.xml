@@ -429,6 +429,16 @@
 		<!-- STR +1, INT +1. -->
 		<icon>icon.accessory_jjoro_masj_i00</icon>
 		<operateType>P</operateType>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>STR</stat>
+			</effect>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>INT</stat>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="35010" toLevel="1" name="Refined Romantic Chapeau">
 		<!-- STR +1, INT +1. -->
@@ -889,7 +899,6 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<trait>HOLD</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -927,7 +936,6 @@
 		<isMagic>2</isMagic>
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
-		<trait>HOLD</trait>
 		<effects>
 			<effect name="DispelBySlot">
 				<dispel>SEED_TALISMAN1,-1</dispel>
@@ -1995,15 +2003,15 @@
 			</effect>
 			<effect name="HpRegen">
 				<amount>2.31</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
 				<amount>1.54</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpRegen">
 				<amount>3.07</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxHp">
 				<amount>15</amount>
@@ -2017,8 +2025,16 @@
 				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="DamageShield">
-				<amount>6</amount>
+			<effect name="DamageByAttack">
+				<amount>-6</amount>
+				<type>PK</type>
+			</effect>
+			<effect name="DamageByAttack">
+				<amount>-6</amount>
+				<type>ENEMY_ALL</type>
+			</effect>
+			<effect name="AdditionalPotionHp">
+				<amount>100</amount>
 			</effect>
 		</effects>
 	</skill>
@@ -2044,15 +2060,15 @@
 			</effect>
 			<effect name="HpRegen">
 				<amount>2.31</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MpRegen">
 				<amount>1.54</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="CpRegen">
 				<amount>3.07</amount>
-				<mode>PER</mode>
+				<mode>DIFF</mode>
 			</effect>
 			<effect name="MaxHp">
 				<amount>10</amount>
@@ -2066,16 +2082,16 @@
 				<amount>10</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="MagicCriticalRate">
+			<effect name="CriticalDamage">
 				<amount>4</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="CriticalRate">
+			<effect name="MagicCriticalDamage">
 				<amount>4</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="DamageShield">
-				<amount>6</amount>
+			<effect name="AdditionalPotionHp">
+				<amount>100</amount>
 			</effect>
 		</effects>
 	</skill>

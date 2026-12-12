@@ -57,6 +57,7 @@ import org.l2jmobius.gameserver.entity.itemcontainer.PlayerInventory;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.mechanics.events.Containers;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenersContainer;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
@@ -65,6 +66,10 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.gacha.UniqueGachaSidebarInfo;
 import org.l2jmobius.gameserver.util.StatSet;
 
+/**
+ * Manages the logic and data for the unique gacha system.<br>
+ * This class handles item rewards, player progress, and database interactions related to gacha events.
+ */
 public class UniqueGachaManager
 {
 	private static final Logger LOGGER = Logger.getLogger(UniqueGachaManager.class.getName());
@@ -75,6 +80,7 @@ public class UniqueGachaManager
 	public static final int MINIMUM_CHANCE_AFTER_DOT = 6;
 	public static final String GACHA_PLAYER_VARIABLE = "GACHA_ROLL_COUNT";
 	public static final String GACHA_LOCK_PLAYER_VARIABLE = "UniqueGachaRoll";
+	private static final int MAX_HISTORY_ITEMS = 100;
 	
 	private static final List<GachaItemTimeStampHolder> EMPTY_LINKED_LIST = new ArrayList<>();
 	
@@ -94,14 +100,25 @@ public class UniqueGachaManager
 	private int _totalRewardCount = 0;
 	private int _totalChanceSumma = 0;
 	
+	/**
+	 * Initializes the {@code UniqueGachaManager}.<br>
+	 * This constructor restores gacha history and sets up periodic database tasks.<br>
+	 * It also registers login and logout event listeners for players.
+	 */
 	public UniqueGachaManager()
 	{
 		restoreGachaHistory(_gachaHistory);
 		ThreadPool.scheduleAtFixedRate(() -> storeGachaHistory(_gachaHistory), TimeUnit.MINUTES.toMillis(5), TimeUnit.MINUTES.toMillis(5));
-		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
-		Containers.Global().addListener(new ConsumerEventListener(Containers.Global(), EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
+		final ListenersContainer Global = Containers.Global();
+		Global.addListener(new ConsumerEventListener(Global, EventType.ON_PLAYER_LOGIN, (OnPlayerLogin event) -> onPlayerLogin(event), this));
+		Global.addListener(new ConsumerEventListener(Global, EventType.ON_PLAYER_LOGOUT, (OnPlayerLogout event) -> onPlayerLogout(event), this));
 	}
 	
+	/**
+	 * Reloads the gacha data from the database.<br>
+	 * This method clears all current rewards and costs.<br>
+	 * It then notifies the {@code UniqueGacha} script to refresh its data.
+	 */
 	public void reload()
 	{
 		final Quest quest = ScriptManager.getInstance().getScript("UniqueGacha");
@@ -119,6 +136,12 @@ public class UniqueGachaManager
 		quest.notifyEvent("RELOAD", null, null);
 	}
 	
+	/**
+	 * Updates the internal configuration of the manager.<br>
+	 * This method reads values from a {@code StatSet} object.<br>
+	 * It sets properties like activity status and currency IDs.
+	 * @param params The {@code StatSet} containing the new configuration values.
+	 */
 	public void setParameters(StatSet params)
 	{
 		_isActive = params.getBoolean("isActive", false);
@@ -128,6 +151,15 @@ public class UniqueGachaManager
 		_currencyItemId = params.getInt("currencyItemId", 57);
 	}
 	
+	/**
+	 * Adds a new reward to a specific gacha rank.<br>
+	 * This method registers an item with its associated properties into the rewards list.
+	 * @param rank The {@code UniqueGachaRank} this reward belongs to.
+	 * @param itemId The unique identifier for the item.
+	 * @param itemCount The quantity of the item to be awarded.
+	 * @param itemChance The probability weight for obtaining this specific item.
+	 * @param enchantLevel The enchantment level applied to the item.
+	 */
 	public void addReward(UniqueGachaRank rank, int itemId, long itemCount, int itemChance, int enchantLevel)
 	{
 		_totalRewardCount += 1;
@@ -136,11 +168,22 @@ public class UniqueGachaManager
 		_rewardItems.get(rank).add(new GachaItemHolder(itemId, itemCount, itemChance, enchantLevel, rank));
 	}
 	
+	/**
+	 * Adds a new game cost to the internal collection.<br>
+	 * This method maps a specific roll count to an item count.
+	 * @param rollCount The number of rolls associated with the cost.
+	 * @param itemCount The amount of items required for this cost.
+	 */
 	public void addGameCost(int rollCount, long itemCount)
 	{
 		_gameCosts.put(rollCount, itemCount);
 	}
 	
+	/**
+	 * Updates the total probability for each {@code UniqueGachaRank}.<br>
+	 * This method sums up all item chances within a rank.<br>
+	 * It then calls {@code recalculateVisibleItems()} to refresh the display.
+	 */
 	public void recalculateChances()
 	{
 		for (Entry<UniqueGachaRank, Set<GachaItemHolder>> entry : _rewardItems.entrySet())
@@ -157,6 +200,12 @@ public class UniqueGachaManager
 		recalculateVisibleItems();
 	}
 	
+	/**
+	 * Updates the list of items displayed to the user.<br>
+	 * This method sorts the {@code UniqueGachaRank.RANK_UR} rewards by their chance.<br>
+	 * It populates the {@code _visibleItems} collection with up to 5 items.<br>
+	 * The internal reward list is cleared after processing.
+	 */
 	private void recalculateVisibleItems()
 	{
 		final List<GachaItemHolder> rewards = new ArrayList<>(_rewardItems.getOrDefault(UniqueGachaRank.RANK_UR, Set.of()));
@@ -171,6 +220,12 @@ public class UniqueGachaManager
 		rewards.clear();
 	}
 	
+	/**
+	 * Handles the logic when a player logs into the server.<br>
+	 * It initializes the {@code GachaWarehouse} for active players.<br>
+	 * It also sends the correct sidebar information packet to the player.
+	 * @param event The login event containing the {@code Player} data.
+	 */
 	private void onPlayerLogin(OnPlayerLogin event)
 	{
 		final Player player = event == null ? null : event.getPlayer();
@@ -193,6 +248,11 @@ public class UniqueGachaManager
 		player.sendPacket(isActive() ? UniqueGachaSidebarInfo.GACHA_ON : UniqueGachaSidebarInfo.GACHA_OFF);
 	}
 	
+	/**
+	 * Handles the logic when a player logs out of the game.<br>
+	 * It removes the temporary warehouse associated with the {@code Player}.
+	 * @param event The {@code OnPlayerLogout} event containing the player data.
+	 */
 	private void onPlayerLogout(OnPlayerLogout event)
 	{
 		final Player player = event == null ? null : event.getPlayer();
@@ -209,52 +269,105 @@ public class UniqueGachaManager
 		}
 	}
 	
+	/**
+	 * Retrieves the set of items currently visible to players.<br>
+	 * This includes all rewards that are displayed in the gacha interface.
+	 * @return A {@code Set} of {@code GachaItemHolder} objects representing the visible items.
+	 */
 	public Set<GachaItemHolder> getVisibleItems()
 	{
 		return _visibleItems;
 	}
 	
+	/**
+	 * Retrieves the full list of reward items.<br>
+	 * The map organizes {@code GachaItemHolder} objects by their {@code UniqueGachaRank}.
+	 * @return A map where each key is a {@code UniqueGachaRank} and each value is a set of rewards.
+	 */
 	public Map<UniqueGachaRank, Set<GachaItemHolder>> getRewardItems()
 	{
 		return _rewardItems;
 	}
 	
+	/**
+	 * Retrieves the current costs for the game.<br>
+	 * The map contains roll counts as keys and item counts as values.
+	 * @return a {@code Map<Integer, Long>} containing the game costs.
+	 */
 	public Map<Integer, Long> getGameCosts()
 	{
 		return _gameCosts;
 	}
 	
+	/**
+	 * Checks if the manager is currently active.
+	 * @return {@code true} if the manager is active, {@code false} otherwise.
+	 */
 	public boolean isActive()
 	{
 		return _isActive;
 	}
 	
+	/**
+	 * Retrieves the timestamp when the current event expires.<br>
+	 * This value is used to determine if the gacha is still active.
+	 * @return The expiration period as a {@code long}.
+	 */
 	public long getActiveUntilPeriod()
 	{
 		return _activeUntilPeriod;
 	}
 	
+	/**
+	 * Retrieves the number of rolls required to guarantee a reward.<br>
+	 * This value is used by the {@code UniqueGachaManager} to track progress.
+	 * @return The total number of rolls for a guaranteed outcome.
+	 */
 	public int getGuaranteeRoll()
 	{
 		return _guaranteeRoll;
 	}
 	
+	/**
+	 * Checks if the probability display is currently enabled.<br>
+	 * This determines whether chance percentages are visible to players.
+	 * @return {@code true} if probabilities are shown, {@code false} otherwise.
+	 */
 	public boolean isShowProbability()
 	{
 		return _showProbability;
 	}
 	
+	/**
+	 * Retrieves the unique identifier for the currency used in this gacha.<br>
+	 * This ID corresponds to an entry in the item database.
+	 * @return The {@code int} ID of the currency item.
+	 */
 	public int getCurrencyItemId()
 	{
 		return _currencyItemId;
 	}
 	
+	/**
+	 * Retrieves the total amount of currency held by a specific {@code Player}.<br>
+	 * This method checks the player's inventory for the item ID defined by {@code getCurrencyItemId()}.<br>
+	 * It returns the count as an {@code int} and caps it at {@code Integer.MAX_VALUE}.
+	 * @param player The {@code Player} whose currency count is being retrieved.
+	 * @return The total amount of currency the player possesses.
+	 */
 	public int getCurrencyCount(Player player)
 	{
 		final long count = player.getInventory().getInventoryItemCount(getCurrencyItemId(), -1);
 		return (int) Math.min(Integer.MAX_VALUE, count);
 	}
 	
+	/**
+	 * Removes a specific amount of currency from the {@code Player}.<br>
+	 * This method checks if the inventory is valid and contains the required item.<br>
+	 * It then destroys the specified quantity using the {@code FEE} process type.
+	 * @param player The {@code Player} who will have their currency removed.
+	 * @param count The amount of currency to remove from the inventory.
+	 */
 	private void removeCurrency(Player player, long count)
 	{
 		final PlayerInventory inv = player.getInventory();
@@ -272,11 +385,25 @@ public class UniqueGachaManager
 		player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), count, player, true);
 	}
 	
+	/**
+	 * Calculates the number of rolls remaining until a guaranteed reward is given.<br>
+	 * It subtracts the current progress from the total required rolls.
+	 * @param player The {@code Player} whose progress is being checked.
+	 * @return The number of steps left to reach the guarantee.
+	 */
 	public int getStepsToGuaranteedReward(Player player)
 	{
 		return _guaranteeRoll - player.getVariables().getInt(GACHA_PLAYER_VARIABLE, 0);
 	}
 	
+	/**
+	 * Attempts to perform a gacha roll for the specified player.<br>
+	 * This method checks requirements and deducts currency before generating rewards.<br>
+	 * It handles progress tracking for guaranteed rewards and updates history.
+	 * @param player The {@code Player} who is performing the roll.
+	 * @param rollCount The number of times to roll in this attempt.
+	 * @return An {@code Entry} containing a list of {@code GachaItemHolder} rewards and a {@code Boolean} indicating if any rare items were won.
+	 */
 	public Entry<List<GachaItemHolder>, Boolean> tryToRoll(Player player, int rollCount)
 	{
 		if (!checkRequirements(player, rollCount))
@@ -299,7 +426,8 @@ public class UniqueGachaManager
 				playerRollProgress = isGuaranteed ? 0 : playerRollProgress;
 				final UniqueGachaRank rank = randomRank(isGuaranteed);
 				final GachaItemHolder item = getRandomReward(rank);
-				rare = rare || (item.getRank().equals(UniqueGachaRank.RANK_SR) || item.getRank().equals(UniqueGachaRank.RANK_UR));
+				final UniqueGachaRank itemRank = item.getRank();
+				rare = rare || (itemRank.equals(UniqueGachaRank.RANK_SR) || itemRank.equals(UniqueGachaRank.RANK_UR));
 				addItemToTemporaryWarehouse(player, item);
 				rewards.add(item);
 				addToHistory(player, item, roll);
@@ -315,6 +443,13 @@ public class UniqueGachaManager
 		return new AbstractMap.SimpleEntry<>(rewards, rare);
 	}
 	
+	/**
+	 * Verifies if the {@code Player} meets all conditions to perform a gacha roll.<br>
+	 * This checks for locks, valid costs, inventory access, and warehouse space.
+	 * @param player The {@code Player} attempting to perform the action.
+	 * @param rollCount The number of rolls requested by the player.
+	 * @return {@code true} if all requirements are met; {@code false} otherwise.
+	 */
 	private boolean checkRequirements(Player player, int rollCount)
 	{
 		if (player.getVariables().getBoolean(GACHA_LOCK_PLAYER_VARIABLE, false))
@@ -358,6 +493,15 @@ public class UniqueGachaManager
 		return true;
 	}
 	
+	/**
+	 * Records a gacha roll result into the player's history.<br>
+	 * This method creates a new {@code GachaItemTimeStampHolder}.<br>
+	 * It stores the item details and a generated timestamp.<br>
+	 * The data is saved in the internal history map for the specific {@code Player}.
+	 * @param player The {@code Player} who performed the roll.
+	 * @param item The {@code GachaItemHolder} received from the roll.
+	 * @param roll The roll number used to generate the timestamp.
+	 */
 	private void addToHistory(Player player, GachaItemHolder item, int roll)
 	{
 		final String count = String.valueOf(roll);
@@ -365,6 +509,14 @@ public class UniqueGachaManager
 		_gachaHistory.computeIfAbsent(player.getObjectId(), _ -> new ArrayList<>()).addLast(new GachaItemTimeStampHolder(item.getId(), item.getCount(), item.getEnchantLevel(), item.getRank(), Long.parseLong(timeStamp), false));
 	}
 	
+	/**
+	 * Adds a specific reward to the temporary warehouse of a {@code Player}.<br>
+	 * This method checks if the warehouse exists and if the item template is valid.<br>
+	 * It handles both stackable and non-stackable items during the addition process.
+	 * @param player The {@code Player} who owns the warehouse.
+	 * @param reward The {@code GachaItemHolder} containing the reward details.
+	 * @return {@code true} if all items were successfully added, otherwise {@code false}.
+	 */
 	private boolean addItemToTemporaryWarehouse(Player player, GachaItemHolder reward)
 	{
 		final GachaWarehouse warehouse = _temporaryWarehouse.get(player);
@@ -382,9 +534,10 @@ public class UniqueGachaManager
 		boolean isSuccess = false;
 		if (!template.isStackable())
 		{
-			for (long index = 0; index < reward.getCount(); index++)
+			final long rewardCount = reward.getCount();
+			for (long index = 0; index < rewardCount; index++)
 			{
-				final Item item = warehouse.addItem(ItemProcessType.REWARD, reward.getId(), reward.getCount(), player, null);
+				final Item item = warehouse.addItem(ItemProcessType.REWARD, reward.getId(), rewardCount, player, null);
 				if (item == null)
 				{
 					isSuccess = false;
@@ -402,6 +555,15 @@ public class UniqueGachaManager
 		return isSuccess;
 	}
 	
+	/**
+	 * Transfers specific items from the temporary warehouse to a {@code Player}.<br>
+	 * This method verifies if all requested items are available in sufficient quantities.<br>
+	 * If any item is missing or insufficient, the operation fails and returns {@code false}.<br>
+	 * Upon success, it moves the items to the player inventory and sends an update.
+	 * @param player The {@code Player} receiving the items.
+	 * @param requestedItems A list of {@code ItemHolder} objects defining what to move.
+	 * @return {@code true} if all items were successfully transferred, otherwise {@code false}.
+	 */
 	public boolean receiveItemsFromTemporaryWarehouse(Player player, List<ItemHolder> requestedItems)
 	{
 		final GachaWarehouse warehouse = _temporaryWarehouse.get(player);
@@ -479,6 +641,12 @@ public class UniqueGachaManager
 		return true;
 	}
 	
+	/**
+	 * Retrieves the items from a player's temporary warehouse.<br>
+	 * Returns an empty collection if no warehouse exists for the player.
+	 * @param player The {@code Player} whose warehouse is being accessed.
+	 * @return A {@code Collection} of {@code Item} objects found in the warehouse.
+	 */
 	public Collection<Item> getTemporaryWarehouse(Player player)
 	{
 		final GachaWarehouse warehouse = _temporaryWarehouse.get(player);
@@ -490,6 +658,13 @@ public class UniqueGachaManager
 		return warehouse.getItems();
 	}
 	
+	/**
+	 * Selects a random gacha rank based on configured probabilities.<br>
+	 * It determines if the result is an {@code UR}, {@code SR}, or {@code R} rank.<br>
+	 * The logic accounts for special guarantee rules when provided.
+	 * @param isGuaranteed Determines if the roll should favor higher ranks.
+	 * @return The selected {@code UniqueGachaRank}.
+	 */
 	private UniqueGachaRank randomRank(boolean isGuaranteed)
 	{
 		final int rollRank = Rnd.get(0, _totalChanceSumma);
@@ -511,8 +686,7 @@ public class UniqueGachaManager
 		return rank;
 	}
 	
-	// Old method with Collections.shuffle
-	// private GachaItemHolder getRandomReward(UniqueGachaRank rank)
+	// Old method using Collections.shuffle to get a random reward.
 	// {
 	// final List<GachaItemHolder> rollRewards = new ArrayList<>(_rewardItems.getOrDefault(rank, Set.of()));
 	// Collections.shuffle(rollRewards);
@@ -531,6 +705,13 @@ public class UniqueGachaManager
 	// return rewardItem;
 	// }
 	
+	/**
+	 * Selects a random reward based on the provided rank.<br>
+	 * It calculates the total weight of all items for that rank.<br>
+	 * A random item is chosen using weighted probabilities.
+	 * @param rank The {@code UniqueGachaRank} to determine which rewards to pick from.
+	 * @return The selected {@code GachaItemHolder} or {@code null} if no rewards exist.
+	 */
 	private GachaItemHolder getRandomReward(UniqueGachaRank rank)
 	{
 		final Set<GachaItemHolder> rollRewards = _rewardItems.getOrDefault(rank, Collections.emptySet());
@@ -567,21 +748,46 @@ public class UniqueGachaManager
 		return rewardItem;
 	}
 	
+	/**
+	 * Retrieves the total number of rewards available.<br>
+	 * This count includes all items across all ranks.
+	 * @return The total count of reward items as an {@code int}.
+	 */
 	public int getTotalRewardCount()
 	{
 		return _totalRewardCount;
 	}
 	
+	/**
+	 * Retrieves the history of gacha items obtained by a specific player.<br>
+	 * This method returns an empty list if no history exists for the {@code Player}.
+	 * @param player The {@code Player} whose history is being requested.
+	 * @return A {@code List} of {@code GachaItemTimeStampHolder} objects representing the player's gacha history.
+	 */
 	public List<GachaItemTimeStampHolder> getGachaCharacterHistory(Player player)
 	{
-		return _gachaHistory.getOrDefault(player.getObjectId(), EMPTY_LINKED_LIST);
+		final List<GachaItemTimeStampHolder> history = _gachaHistory.getOrDefault(player.getObjectId(), EMPTY_LINKED_LIST);
+		final int size = history.size();
+		if (size <= MAX_HISTORY_ITEMS)
+		{
+			return history;
+		}
+		
+		// The client shows up to 100 entries, send the newest ones.
+		return new ArrayList<>(history.subList(size - MAX_HISTORY_ITEMS, size));
 	}
 	
+	/**
+	 * Loads the gacha history from the database into a map.<br>
+	 * It keeps the newest 100 records of each character from the character_gacha_history table.<br>
+	 * The data is organized by character ID.
+	 * @param history A map where the key is the character ID and the value is a list of {@code GachaItemTimeStampHolder} objects.
+	 */
 	private static void restoreGachaHistory(Map<Integer, List<GachaItemTimeStampHolder>> history)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			Statement st = con.createStatement();
-			ResultSet rset = st.executeQuery("SELECT * FROM character_gacha_history ORDER BY receive_time ASC LIMIT 110"))
+			ResultSet rset = st.executeQuery("SELECT * FROM character_gacha_history ORDER BY receive_time ASC"))
 		{
 			while (rset.next())
 			{
@@ -591,7 +797,12 @@ public class UniqueGachaManager
 				final int enchantLevel = rset.getInt("item_enchant");
 				final int itemRank = rset.getInt("item_rank");
 				final long receiveTime = rset.getLong("receive_time");
-				history.computeIfAbsent(characterId, _ -> new ArrayList<>()).addLast(new GachaItemTimeStampHolder(itemId, itemCount, enchantLevel, UniqueGachaRank.getRankByClientId(itemRank), receiveTime, true));
+				final List<GachaItemTimeStampHolder> characterHistory = history.computeIfAbsent(characterId, _ -> new ArrayList<>());
+				characterHistory.addLast(new GachaItemTimeStampHolder(itemId, itemCount, enchantLevel, UniqueGachaRank.getRankByClientId(itemRank), receiveTime, true));
+				if (characterHistory.size() > MAX_HISTORY_ITEMS)
+				{
+					characterHistory.removeFirst();
+				}
 			}
 		}
 		catch (Exception e)
@@ -600,6 +811,12 @@ public class UniqueGachaManager
 		}
 	}
 	
+	/**
+	 * Saves the gacha history to the database.<br>
+	 * This method iterates through the provided map and inserts new records into the {@code character_gacha_history} table.<br>
+	 * It only saves items that have not been stored yet.
+	 * @param history A map where the key is the character ID and the value is a list of {@code GachaItemTimeStampHolder} objects.
+	 */
 	private static void storeGachaHistory(Map<Integer, List<GachaItemTimeStampHolder>> history)
 	{
 		final Map<Integer, List<GachaItemTimeStampHolder>> map = new HashMap<>(history);
@@ -640,11 +857,21 @@ public class UniqueGachaManager
 		}
 	}
 	
+	/**
+	 * Provides a default empty result for gacha rolls.<br>
+	 * This method returns an {@code Entry} containing an empty {@code List} and {@code false}.
+	 * @return An {@code Entry} with an empty list and the boolean value {@code false}.
+	 */
 	private static Entry<List<GachaItemHolder>, Boolean> returnEmptyList()
 	{
 		return new AbstractMap.SimpleEntry<>(Collections.emptyList(), false);
 	}
 	
+	/**
+	 * Retrieves the singleton instance of the {@code UniqueGachaManager}.<br>
+	 * Use this method to access the global manager for unique gacha events.
+	 * @return The active {@code UniqueGachaManager} instance.
+	 */
 	public static UniqueGachaManager getInstance()
 	{
 		return UniqueGachaManager.SingletonHolder.INSTANCE;

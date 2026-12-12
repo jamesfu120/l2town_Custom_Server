@@ -76,7 +76,7 @@ public class Q00104_SpiritOfMirrors extends Quest
 	public String onEvent(String event, Npc npc, Player player)
 	{
 		final QuestState qs = getQuestState(player, false);
-		if ((qs != null) && event.equalsIgnoreCase("30017-04.htm"))
+		if ((qs != null) && event.equalsIgnoreCase("30017-04.htm") && qs.isCreated() && (player.getLevel() >= MIN_LEVEL))
 		{
 			qs.startQuest();
 			giveItems(player, GALLINTS_OAK_WAND, 3);

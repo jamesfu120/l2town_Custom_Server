@@ -23,13 +23,19 @@ import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.network.serverpackets.ExVitalityPointInfo;
 
 /**
- * Task dedicated to reward player with vitality.
+ * This task is responsible for rewarding a {@code Player} with vitality.<br>
+ * It handles the logic for applying the vitality bonus to the actor's stats.
  * @author UnAfraid
  */
 public class VitalityTask implements Runnable
 {
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code VitalityTask} for a specific player.<br>
+	 * This task handles the logic for rewarding vitality.
+	 * @param player The {@code Player} who will receive the reward.
+	 */
 	public VitalityTask(Player player)
 	{
 		_player = player;

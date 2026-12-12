@@ -25,18 +25,32 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 
 /**
+ * This class handles the artificial intelligence for distrustful creatures.<br>
+ * It defines how these entities behave and interact with other actors in the game world.
  * @author Naker
  */
 public class DistrustAI extends AttackableAI
 {
 	private final Creature _forcedTarget;
 	
+	/**
+	 * Creates a new {@code DistrustAI} instance.<br>
+	 * This AI forces the actor to focus on a specific target.
+	 * @param actor The {@code Attackable} entity using this AI.
+	 * @param forcedTarget The {@code Creature} that the actor will target.
+	 */
 	public DistrustAI(Attackable actor, Creature forcedTarget)
 	{
 		super(actor);
 		_forcedTarget = forcedTarget;
 	}
 	
+	/**
+	 * This method updates the AI behavior for attacking a specific target.<br>
+	 * It checks if the {@code _forcedTarget} is valid and alive.<br>
+	 * The actor will move toward the target if it is out of range.<br>
+	 * If the target is visible, the actor performs an auto-attack.
+	 */
 	@Override
 	public void thinkAttack()
 	{

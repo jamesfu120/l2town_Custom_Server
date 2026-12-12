@@ -28,12 +28,13 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
+ * This class defines the artificial intelligence behavior for the {@code ScarletVanHalisha} boss.<br>
+ * It handles the specific combat logic and skill sequences used by this entity during encounters.
  * @author Micr0, Zerox, Mobius
  */
 public class ScarletVanHalisha extends Script
@@ -55,6 +56,11 @@ public class ScarletVanHalisha extends Script
 	private Skill _skill;
 	private long _lastRangedSkillTime;
 	
+	/**
+	 * Initializes the {@code ScarletVanHalisha} script.<br>
+	 * Registers specific attack and kill IDs for the boss.<br>
+	 * Sets up event listeners for spell completion.
+	 */
 	public ScarletVanHalisha()
 	{
 		addAttackId(HALISHA2, HALISHA3);
@@ -65,8 +71,15 @@ public class ScarletVanHalisha extends Script
 		addSpellFinishedId(HALISHA2, HALISHA3);
 	}
 	
+	/**
+	 * Handles specific events for the {@code ScarletVanHalisha} boss.<br>
+	 * It processes logic for attacking and selecting random targets.
+	 * @param event The name of the timer event to process.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance involved in the event.
+	 */
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
+	public void onTimerEvent(String event, Npc npc, Player player)
 	{
 		switch (event)
 		{
@@ -84,30 +97,56 @@ public class ScarletVanHalisha extends Script
 				break;
 			}
 		}
-		
-		return super.onEvent(event, npc, player);
 	}
 	
+	/**
+	 * This method is called when a spell cast by an {@code Npc} has finished.<br>
+	 * It triggers the next set of AI actions for the boss.
+	 * @param npc The {@code Npc} that performed the action.
+	 * @param player The {@code Player} who was targeted or involved.
+	 * @param skill The {@code Skill} that was just completed.
+	 */
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
 		getSkillAI(npc);
 	}
 	
+	/**
+	 * Handles the logic triggered when an {@code Npc} is attacked.<br>
+	 * This method starts specific timers for target selection and attack actions.
+	 * @param npc The {@code Npc} being attacked.
+	 * @param attacker The {@code Player} performing the attack.
+	 * @param damage The amount of damage dealt to the {@code Npc}.
+	 * @param isSummon Whether the attack was performed by a summon.
+	 */
 	@Override
 	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon)
 	{
-		startQuestTimer("RANDOM_TARGET", 5000, npc, null, true);
-		startQuestTimer("ATTACK", 500, npc, null, true);
+		startScriptTimer("RANDOM_TARGET", 5000, npc, true);
+		startScriptTimer("ATTACK", 500, npc, true);
 	}
 	
+	/**
+	 * This method is called when an {@code Npc} is killed by a {@code Player}.<br>
+	 * It cancels specific quest timers for the boss.
+	 * @param npc The {@code Npc} that was killed.
+	 * @param killer The {@code Player} who performed the kill.
+	 * @param isSummon Indicates if the kill was performed by a summon.
+	 */
 	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
-		cancelQuestTimers("ATTACK");
-		cancelQuestTimers("RANDOM_TARGET");
+		cancelScriptTimers("ATTACK");
+		cancelScriptTimers("RANDOM_TARGET");
 	}
 	
+	/**
+	 * Selects a random skill for the NPC based on its unique ID.<br>
+	 * It uses weighted probabilities to determine which attack to perform.
+	 * @param npc The {@code Npc} instance used to check the current ID.
+	 * @return The selected {@code Skill} object.
+	 */
 	private Skill getRndSkills(Npc npc)
 	{
 		switch (npc.getId())
@@ -167,6 +206,12 @@ public class ScarletVanHalisha extends Script
 		return SkillData.getInstance().getSkill(FRINTEZZA_DAEMON_ATTACK, 1);
 	}
 	
+	/**
+	 * Updates the AI behavior for a specific {@code Npc}.<br>
+	 * This method determines if the NPC should cast a skill or move toward a target.<br>
+	 * It checks for invulnerability, casting status, and range requirements.
+	 * @param npc The {@code Npc} instance to update.
+	 */
 	private synchronized void getSkillAI(Npc npc)
 	{
 		if (npc.isInvul() || npc.isCastingNow())
@@ -214,17 +259,26 @@ public class ScarletVanHalisha extends Script
 		}
 	}
 	
+	/**
+	 * Finds a random valid target for an {@code Npc} to use a specific {@code Skill}.<br>
+	 * It filters out invisible players and those outside the visible range.<br>
+	 * The method also checks if the player is within the required distance for the chosen skill.
+	 * @param npc The {@code Npc} performing the action.
+	 * @param skill The {@code Skill} being used to determine the target range.
+	 * @return A random {@code Creature} from the list of valid targets or {@code null}.
+	 */
 	private Creature getRandomTarget(Npc npc, Skill skill)
 	{
 		final List<Creature> result = new ArrayList<>();
-		for (Player obj : InstanceManager.getInstance().getWorld(npc).getAllowed())
+		for (Player obj : npc.getInstanceWorld().getAllowed())
 		{
 			if (obj.isPlayer() && obj.asPlayer().isInvisible())
 			{
 				continue;
 			}
 			
-			if (((obj.getZ() < (npc.getZ() - 100)) && (obj.getZ() > (npc.getZ() + 100))) || !GeoEngine.getInstance().canSeeTarget(obj, npc))
+			final int npcZ = npc.getZ();
+			if (((obj.getZ() < (npcZ - 100)) && (obj.getZ() > (npcZ + 100))) || !GeoEngine.getInstance().canSeeTarget(obj, npc))
 			{
 				continue;
 			}
@@ -268,6 +322,11 @@ public class ScarletVanHalisha extends Script
 		return getRandomEntry(result);
 	}
 	
+	/**
+	 * This is the entry point for the {@code ScarletVanHalisha} class.<br>
+	 * It initializes a new instance of the script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new ScarletVanHalisha();

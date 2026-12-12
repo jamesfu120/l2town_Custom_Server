@@ -32,6 +32,8 @@ import org.l2jmobius.gameserver.mechanics.html.styles.ButtonsStyle;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
+ * Handles the {@code /adminhelp} command for administrators.<br>
+ * It displays a help page listing all available administrative commands and their descriptions.
  * @author Mobius
  */
 public class AdminHelp implements IAdminCommandHandler
@@ -43,6 +45,13 @@ public class AdminHelp implements IAdminCommandHandler
 		"admin_instancezones",
 	};
 	
+	/**
+	 * Processes administrative help commands.<br>
+	 * This method handles requests for admin help, command lists, and instance zones.
+	 * @param command The command string sent by the player.
+	 * @param activeChar The {@code Player} who executed the command.
+	 * @return {@code true} if the command was handled successfully.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -106,6 +115,11 @@ public class AdminHelp implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of available admin commands.<br>
+	 * This method returns all registered command strings.
+	 * @return an array of {@code String} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

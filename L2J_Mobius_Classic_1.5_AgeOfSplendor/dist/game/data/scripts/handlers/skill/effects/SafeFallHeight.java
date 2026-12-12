@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the {@code SafeFallHeight} effect for skills.<br>
+ * It determines the maximum height a character can fall from without taking damage.<br>
+ * The effect modifies the player's safety threshold based on specific skill parameters.
  * @author Sdw
  */
 public class SafeFallHeight extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code SafeFallHeight} effect.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the configuration values.
+	 */
 	public SafeFallHeight(StatSet params)
 	{
 		super(params, Stat.FALL);

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_01" minZ="-3960" maxZ="-3360">
+				<node x="-24815" y="141202" />
+				<node x="-22929" y="140846" />
+				<node x="-23661" y="143422" />
+				<node x="-25233" y="143258" />
+			</territory>
+		</territories>
+		<npc id="20402" count="4" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23022" count="5" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_02" minZ="-3984" maxZ="-3084">
+				<node x="-25125" y="143410" />
+				<node x="-23225" y="143630" />
+				<node x="-21225" y="147442" />
+				<node x="-27205" y="146674" />
+				<node x="-26943" y="144403" />
+			</territory>
+		</territories>
+		<npc id="20402" count="6" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23022" count="8" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_03" minZ="-3448" maxZ="-2948">
+				<node x="-27061" y="146866" />
+				<node x="-22177" y="147650" />
+				<node x="-22181" y="148850" />
+				<node x="-26361" y="148734" />
+			</territory>
+		</territories>
+		<npc id="20402" count="7" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_04" minZ="-3472" maxZ="-2872">
+				<node x="-21961" y="147758" />
+				<node x="-19193" y="147802" />
+				<node x="-18933" y="148558" />
+				<node x="-22013" y="148882" />
+			</territory>
+		</territories>
+		<npc id="20402" count="6" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="4" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="4" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_05" minZ="-3184" maxZ="-2684">
+				<node x="-23823" y="149230" />
+				<node x="-22847" y="150148" />
+				<node x="-22843" y="151636" />
+				<node x="-25946" y="150728" />
+				<node x="-26414" y="149221" />
+			</territory>
+		</territories>
+		<npc id="20402" count="9" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_06" minZ="-3140" maxZ="-2640">
+				<node x="-18785" y="149382" />
+				<node x="-18733" y="150592" />
+				<node x="-20008" y="151397" />
+				<node x="-22349" y="151079" />
+				<node x="-22846" y="149385" />
+			</territory>
+		</territories>
+		<npc id="20402" count="9" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_07" minZ="-3720" maxZ="-2620">
+				<node x="-16096" y="147120" />
+				<node x="-15140" y="148560" />
+				<node x="-14808" y="150396" />
+				<node x="-17284" y="151476" />
+				<node x="-18280" y="151368" />
+				<node x="-18672" y="147460" />
+			</territory>
+		</territories>
+		<npc id="20402" count="8" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="9" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23022" count="8" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_08" minZ="-4020" maxZ="-3620">
+				<node x="-21737" y="139458" />
+				<node x="-19453" y="138571" />
+				<node x="-18579" y="142222" />
+				<node x="-22401" y="142921" />
+				<node x="-22838" y="142143" />
+			</territory>
+		</territories>
+		<npc id="20411" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20506" count="13" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="23022" count="13" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_10" minZ="-3928" maxZ="-3528">
+				<node x="-22547" y="143471" />
+				<node x="-18398" y="142595" />
+				<node x="-17505" y="144498" />
+				<node x="-17745" y="146122" />
+				<node x="-21118" y="146541" />
+				<node x="-21979" y="144911" />
+			</territory>
+		</territories>
+		<npc id="20411" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20506" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+		<npc id="23022" count="6" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+		<npc id="23023" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_11" minZ="-3956" maxZ="-3606">
+				<node x="-19188" y="138671" />
+				<node x="-15498" y="138506" />
+				<node x="-12880" y="140883" />
+				<node x="-17918" y="142340" />
+			</territory>
+		</territories>
+		<npc id="20411" count="12" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20506" count="10" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="23022" count="11" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_14" minZ="-3904" maxZ="-3404">
+				<node x="-16324" y="142577" />
+				<node x="-12824" y="141423" />
+				<node x="-12020" y="145321" />
+				<node x="-13589" y="146540" />
+				<node x="-17396" y="145940" />
+				<node x="-17061" y="144303" />
+			</territory>
+		</territories>
+		<npc id="20411" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20506" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="12" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+		<npc id="23022" count="7" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+		<npc id="23023" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_15" minZ="-3920" maxZ="-3220">
+				<node x="-14716" y="138416" />
+				<node x="-12820" y="137448" />
+				<node x="-8760" y="140204" />
+				<node x="-12604" y="140128" />
+			</territory>
+		</territories>
+		<npc id="20402" count="6" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23022" count="5" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_16" minZ="-3908" maxZ="-3308">
+				<node x="-12528" y="140540" />
+				<node x="-11068" y="140476" />
+				<node x="-10376" y="144760" />
+				<node x="-11568" y="145088" />
+			</territory>
+		</territories>
+		<npc id="20402" count="6" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20411" count="5" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20458" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23022" count="6" respawnTime="8sec" respawnRandom="5sec" /> <!-- Skeleton Warrior -->
+		<npc id="23023" count="4" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_17" minZ="-3736" maxZ="-3136">
+				<node x="-9056" y="140404" />
+				<node x="-7300" y="142764" />
+				<node x="-8580" y="144120" />
+				<node x="-10144" y="144524" />
+				<node x="-10936" y="140472" />
+			</territory>
+		</territories>
+		<npc id="20402" count="10" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20411" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20458" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23023" count="4" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_18" minZ="-3772" maxZ="-3072">
+				<node x="-7025" y="142601" />
+				<node x="-2811" y="143721" />
+				<node x="-2429" y="145033" />
+				<node x="-4145" y="146981" />
+				<node x="-7496" y="146912" />
+				<node x="-8404" y="144144" />
+			</territory>
+		</territories>
+		<npc id="20402" count="8" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20411" count="6" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20458" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="23023" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_19" minZ="-3848" maxZ="-2948">
+				<node x="-11520" y="145404" />
+				<node x="-8400" y="144584" />
+				<node x="-7345" y="147657" />
+				<node x="-8492" y="149701" />
+				<node x="-10137" y="149865" />
+				<node x="-12292" y="146524" />
+			</territory>
+		</territories>
+		<npc id="20402" count="7" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20458" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="7" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="gludio02_1922_20" minZ="-3388" maxZ="-2688">
+				<node x="-11536" y="147855" />
+				<node x="-10055" y="150199" />
+				<node x="-14170" y="151986" />
+				<node x="-14822" y="149594" />
+			</territory>
+		</territories>
+		<npc id="20402" count="8" respawnTime="15sec" respawnRandom="5sec" /> <!-- Veelan Bugbear Warrior -->
+		<npc id="20411" count="5" respawnTime="10sec" respawnRandom="5sec" /> <!-- Scavenger Bat -->
+		<npc id="20458" count="8" respawnTime="10sec" respawnRandom="5sec" /> <!-- Zombie Warrior -->
+		<npc id="20506" count="5" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Imp -->
+		<npc id="20507" count="5" respawnTime="15sec" respawnRandom="5sec" /> <!-- Ruin Imp Elder -->
+		<npc id="23023" count="5" respawnTime="10sec" respawnRandom="5sec" /> <!-- Ruin Bat -->
+	</spawn>
+	<spawn>
+		<territories>
+			<territory name="oren01_qm1918_01" minZ="-3472" maxZ="-2972">
+				<node x="-15080" y="150008" />
+				<node x="-11520" y="147780" />
+				<node x="-9940" y="149576" />
+				<node x="-13964" y="151396" />
+			</territory>
+		</territories>
+		<npc id="27024" count="7" respawnTime="3min" /> <!-- Undead Priest -->
+	</spawn>
+	<spawn name="RuinsOfDespair">
+		<group>
+			<npc id="27452" x="-17366" y="143132" z="-3888" heading="39248" respawnTime="60sec" /> <!-- Poslof -->
+			<npc id="33087" x="-19120" y="136816" z="-3760" respawnTime="60sec" /> <!-- Teleport Device -->
+			<npc id="33178" x="-19268" y="136854" z="-3760" heading="19408" respawnTime="60sec" /> <!-- Silvan -->
+			<npc id="33430" x="-20746" y="136445" z="-3896" heading="61052" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20782" y="136940" z="-3896" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20763" y="136893" z="-3896" heading="8948" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20736" y="136383" z="-3896" heading="10160" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20558" y="137262" z="-3896" heading="60648" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20548" y="137219" z="-3896" heading="11716" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20496" y="137226" z="-3896" heading="5324" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-20527" y="137336" z="-3896" heading="50968" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-18983" y="136799" z="-3760" heading="21164" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-18626" y="136872" z="-3736" heading="32296" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-18936" y="137004" z="-3760" heading="50420" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33430" x="-18951" y="136971" z="-3760" heading="13092" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33510" x="-8142" y="143228" z="-3424" heading="52857" respawnTime="60sec" /> <!-- Lef -->
+			<npc id="33432" x="-20518" y="137777" z="-3895" heading="-6452" respawnTime="60sec" /> <!-- Guard -->
+			<npc id="33432" x="-20563" y="135333" z="-3898" heading="22532" respawnTime="60sec" /> <!-- Guard -->
+		</group>
+	</spawn>
+</list>

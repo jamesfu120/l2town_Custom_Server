@@ -29,6 +29,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34603" min="5000" max="5000" chance="100" /> <!-- Mysterious Soulshot (No-grade) - Not Available -->
 			<item id="34610" min="1000" max="1000" chance="100" /> <!-- Mysterious Blessed Spiritshot (No-grade) - Not Available -->
@@ -53,6 +54,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29603" min="1" max="1" chance="100" /> <!-- Newbie Kit Lv. 3 -->
 			<item id="29654" min="30" max="30" chance="100" /> <!-- 1st Class Buff Scroll -->
@@ -72,6 +74,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29604" min="1" max="1" chance="100" /> <!-- Newbie Kit Lv. 4 -->
 			<item id="29608" min="1" max="1" chance="100" /> <!-- Ticket: Temporary Weapon (D-grade) -->
@@ -93,6 +96,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29529" min="1" max="1" chance="100" /> <!-- Package: Magic Necklace Making -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -114,6 +118,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29530" min="1" max="1" chance="100" /> <!-- Package: Tiger's Eye Making -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -135,6 +140,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29649" min="10" max="10" chance="100" /> <!-- XP/SP Scroll - Medium -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -156,6 +162,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29609" min="1" max="1" chance="100" /> <!-- Ticket: Temporary Weapon (C-grade) -->
 		</capsuled_items>
@@ -171,6 +178,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29609" name="Ticket: Temporary Weapon (C-grade)" type="EtcItem">
 		<!-- Take the ticket to a Dimensional Merchant in any village in order to exchange it for a 30-day C-grade weapon. Does not expire. The weapon cannot be enchanted. Both ticket and weapon cannot be exchanged. -->
@@ -180,6 +188,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29610" name="Katana" additionalName="30-day" type="Weapon">
 		<!-- Available for 30 days. -->
@@ -197,6 +206,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">122</stat>
 			<stat type="mAtk">68</stat>
@@ -222,6 +232,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">107</stat>
 			<stat type="mAtk">68</stat>
@@ -248,6 +259,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">122</stat>
 			<stat type="mAtk">68</stat>
@@ -274,6 +286,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">122</stat>
 			<stat type="mAtk">68</stat>
@@ -304,6 +317,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">277</stat>
 			<stat type="mAtk">75</stat>
@@ -330,6 +344,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">148</stat>
 			<stat type="mAtk">68</stat>
@@ -357,6 +372,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">86</stat>
 			<stat type="mAtk">91</stat>
@@ -384,6 +400,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">98</stat>
 			<stat type="mAtk">91</stat>
@@ -410,6 +427,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">119</stat>
 			<stat type="mAtk">100</stat>
@@ -436,6 +454,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">148</stat>
 			<stat type="mAtk">68</stat>
@@ -461,6 +480,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -486,6 +506,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">79</stat>
 			<stat type="mAtk">47</stat>
@@ -511,6 +532,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">69</stat>
 			<stat type="mAtk">47</stat>
@@ -538,6 +560,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">179</stat>
 			<stat type="mAtk">51</stat>
@@ -564,6 +587,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">79</stat>
 			<stat type="mAtk">47</stat>
@@ -590,6 +614,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -615,6 +640,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -641,6 +667,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">79</stat>
 			<stat type="mAtk">47</stat>
@@ -670,6 +697,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">96</stat>
 			<stat type="mAtk">47</stat>
@@ -697,6 +725,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">63</stat>
 			<stat type="mAtk">63</stat>
@@ -723,6 +752,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">63</stat>
 			<stat type="mAtk">63</stat>
@@ -750,6 +780,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="is_magic_weapon" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="pAtk">77</stat>
 			<stat type="mAtk">69</stat>
@@ -772,6 +803,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="10649" min="1" max="1" chance="100" /> <!-- Feather of Blessing -->
 			<item id="1539" min="5" max="5" chance="100" /> <!-- Top-grade HP Recovery Potion -->
@@ -790,6 +822,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="1538" min="1" max="1" chance="100" /> <!-- Blessed Scroll of Escape -->
 			<item id="10649" min="1" max="1" chance="100" /> <!-- Feather of Blessing -->
@@ -808,6 +841,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29653" min="30" max="30" chance="100" /> <!-- Haste Potion -->
 			<item id="29651" min="50" max="50" chance="100" /> <!-- Healing Potion - Event -->
@@ -830,6 +864,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29654" min="30" max="30" chance="100" /> <!-- 1st Class Buff Scroll -->
 			<item id="29636" min="1" max="1" chance="100" /> <!-- Newbie Kit Lv. 3 -->
@@ -849,6 +884,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34611" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (D-grade) - Not Available -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -870,6 +906,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34611" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (D-grade) - Not Available -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -890,6 +927,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34611" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (D-grade) - Not Available -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -910,6 +948,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="34611" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (D-grade) - Not Available -->
 			<item id="34604" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -931,6 +970,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="49573" min="1" max="1" chance="100" /> <!-- Samurai Black Long Sword - 30 days -->
 		</capsuled_items>
@@ -948,6 +988,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29642" name="Mysterious Blessed No-grade Spiritshot" additionalName="Not in Use" type="EtcItem">
 		<!-- Increases weapon's magic power. Used with No-grade weapons. Take it to the Dimensional Merchant to exchange for a new Spiritshot. -->
@@ -959,6 +1000,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29643" name="Mysterious Soulshot (D-grade)" additionalName="Not in Use" type="EtcItem">
 		<!-- Increases weapon's physical power. Used with D-grade weapons. Take it to the Dimensional Merchant to exchange for a new Soulshot. -->
@@ -971,6 +1013,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29644" name="Mysterious Blessed Spiritshot (D-grade)" additionalName="Not in Use" type="EtcItem">
 		<!-- Increases weapon's magic power. Used with D-grade weapons. Take it to the Dimensional Merchant to exchange for a new Spiritshot. -->
@@ -983,6 +1026,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29645" name="Mysterious Soulshot (C-grade)" additionalName="Not in Use" type="EtcItem">
 		<!-- Increases weapon's physical power. Used with C-grade weapons. Take it to the Dimensional Merchant to exchange for a new Soulshot. -->
@@ -995,6 +1039,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29646" name="Mysterious Blessed Spiritshot (C-grade)" additionalName="Not in Use" type="EtcItem">
 		<!-- Increases weapon's magic power. Used with C-grade weapons. Take it to the Dimensional Merchant to exchange for a new Spiritshot. -->
@@ -1007,6 +1052,7 @@
 		<set name="is_dropable" val="false" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29647" name="XP/SP Scroll" type="EtcItem">
 		<!-- Acquired XP/ SP +30% for 20 min. Effect remains after death. -->
@@ -1021,6 +1067,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="1" /> <!-- XP/SP Scroll -->
 		</skills>
@@ -1038,6 +1085,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="1" /> <!-- XP/SP Scroll -->
 		</skills>
@@ -1055,6 +1103,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="2" /> <!-- XP/SP Scroll - Normal -->
 		</skills>
@@ -1072,6 +1121,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
 		<set name="weight" val="5" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55000" level="4" /> <!-- XP/SP Scroll - High -->
 		</skills>
@@ -1140,6 +1190,7 @@
 		<set name="commissionItemType" val="POTION" />
 		<set name="is_event_restricted" val="true" />
 		<set name="for_npc" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<conditions addName="1" msgId="113">
 			<player flyMounted="false" />
 		</conditions>
@@ -1196,6 +1247,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29025" min="5000" max="5000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
 			<item id="29026" min="1000" max="1000" chance="100" /> <!-- Mysterious Blessed Spiritshot (D-grade) - Not Available -->
@@ -1222,6 +1274,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29643" min="1" max="1" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
 			<item id="29608" min="1" max="1" chance="100" /> <!-- Ticket: Temporary Weapon (D-grade) -->
@@ -1241,6 +1294,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29654" min="30" max="30" chance="100" /> <!-- 1st Class Buff Scroll -->
 			<item id="29659" min="1" max="1" chance="100" /> <!-- Adventurer's Package Lv. 4 -->
@@ -1260,6 +1314,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29693" min="1" max="1" chance="100" /> <!-- Chronicle Chest -->
 			<item id="49745" min="4500" max="4500" chance="100" /> <!-- Mysterious Blessed Soulshot (D-grade) - Not Available -->
@@ -1281,6 +1336,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29693" min="1" max="1" chance="100" /> <!-- Chronicle Chest -->
 			<item id="29025" min="4500" max="4500" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -1303,6 +1359,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29693" min="1" max="1" chance="100" /> <!-- Chronicle Chest -->
 			<item id="49745" min="4500" max="4500" chance="100" /> <!-- Mysterious Blessed Soulshot (D-grade) - Not Available -->
@@ -1325,6 +1382,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29649" min="20" max="20" chance="100" /> <!-- XP/SP Scroll - Medium -->
 			<item id="29025" min="4500" max="4500" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -1346,6 +1404,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29027" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (C-grade) - Not Available -->
 			<item id="29028" min="2000" max="2000" chance="100" /> <!-- Mysterious Blessed Spiritshot (C-grade) - Not Available -->
@@ -1367,6 +1426,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29695" min="3" max="3" chance="100" /> <!-- Quick Healing Potion - Event -->
 			<item id="29649" min="20" max="20" chance="100" /> <!-- XP/SP Scroll - Medium -->
@@ -1388,6 +1448,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29649" min="20" max="20" chance="100" /> <!-- XP/SP Scroll - Medium -->
 			<item id="29025" min="9000" max="9000" chance="100" /> <!-- Mysterious Soulshot (D-grade) - Not Available -->
@@ -1409,6 +1470,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29667" min="1" max="1" chance="100" /> <!-- Agathion - Griffin - 30 days -->
 		</capsuled_items>
@@ -1429,6 +1491,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="time" val="43200" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55059" level="1" /> <!-- Summon Agathion Griffin -->
 			<skill id="55060" level="1" /> <!-- Griffin's Benediction -->
@@ -1442,6 +1505,7 @@
 		<set name="is_tradable" val="false" />
 		<set name="is_dropable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29669" name="Castle XP/SP Scroll - Normal" type="EtcItem">
 		<!-- Acquired XP/ SP +35% for 20 min. The effect remains after death. -->
@@ -1454,6 +1518,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55061" level="2" /> <!-- Castle XP/ SP Scroll - Medium -->
 		</skills>
@@ -1469,6 +1534,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29671" name="Quick Castle Healing Potion" type="EtcItem">
 		<!-- Magic potion that instantly restores HP. Instant effect with no cooldown. Cannot be used when HP is full. -->
@@ -1480,6 +1546,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55063" level="1" /> <!-- Quick Castle Healing Potion -->
 		</skills>
@@ -1497,6 +1564,7 @@
 		<set name="is_freightable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55064" level="1" /> <!-- Major Quick Castle Healing Potion -->
 		</skills>
@@ -1513,6 +1581,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55065" level="1" /> <!-- Scroll: Castle Berserker Spirit -->
 		</skills>
@@ -1529,6 +1598,7 @@
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="immediate_effect" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55066" level="1" /> <!-- Scroll: Castle Death Whisper -->
 		</skills>
@@ -1546,6 +1616,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55067" level="1" /> <!-- Blessed Castle Scroll of Escape -->
 		</skills>
@@ -1562,6 +1633,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="commissionItemType" val="SCROLL_OTHER" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55068" level="1" /> <!-- Scroll: Castle Blessing -->
 		</skills>
@@ -1579,6 +1651,7 @@
 		<set name="time" val="14400" />
 		<set name="commissionItemType" val="RING" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">32</stat>
 		</stats>
@@ -1596,6 +1669,7 @@
 		<set name="weight" val="150" />
 		<set name="commissionItemType" val="RING" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">32</stat>
 		</stats>
@@ -1616,6 +1690,7 @@
 		<set name="time" val="14400" />
 		<set name="commissionItemType" val="EARRING" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 			<stat type="maxMp">10</stat>
@@ -1634,6 +1709,7 @@
 		<set name="weight" val="150" />
 		<set name="commissionItemType" val="EARRING" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">48</stat>
 			<stat type="maxMp">10</stat>
@@ -1655,6 +1731,7 @@
 		<set name="time" val="14400" />
 		<set name="commissionItemType" val="NECKLACE" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">64</stat>
 			<stat type="maxMp">20</stat>
@@ -1673,6 +1750,7 @@
 		<set name="weight" val="150" />
 		<set name="commissionItemType" val="NECKLACE" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<stats>
 			<stat type="mDef">64</stat>
 			<stat type="maxMp">20</stat>
@@ -1693,6 +1771,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ExtractableItems" />
+		<set name="is_oly_restricted" val="true" />
 		<capsuled_items>
 			<item id="29668" min="1" max="1" chance="100" /> <!-- Castle Owners' Coin -->
 		</capsuled_items>
@@ -1708,6 +1787,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39015" level="1" /> <!-- Scroll: Shield -->
 		</skills>
@@ -1723,6 +1803,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="39014" level="1" /> <!-- Scroll: Might -->
 		</skills>
@@ -1737,6 +1818,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="immediate_effect" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29687" name="Scroll: Agility" type="EtcItem">
 		<!-- Increases P. Evasion by 2 for 20 minutes when used. -->
@@ -1747,6 +1829,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29688" name="Scroll: Regeneration" type="EtcItem">
 		<!-- Increases HP Recovery by 10% for 20 minutes when used. -->
@@ -1757,6 +1840,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29689" name="Scroll: Magic Barrier" type="EtcItem">
 		<!-- Increases M. Def. by 23% for 20 minutes when used. -->
@@ -1767,6 +1851,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29690" name="Scroll: Blessed Body" type="EtcItem">
 		<!-- Increases Max HP by 10% for 20 minutes when used. -->
@@ -1777,6 +1862,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29691" name="Scroll: Blessed Soul" type="EtcItem">
 		<!-- Increases Max MP by 10% for 20 minutes when used. -->
@@ -1787,6 +1873,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="SCROLL" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 	<item id="29692" name="LineageII Chest" type="EtcItem">
 		<!-- A reward box given for collecting all the letters of the word “Lineage II”. -->
@@ -1796,6 +1883,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55072" level="1" /> <!-- Lineage II Chest -->
 		</skills>
@@ -1808,6 +1896,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55073" level="1" /> <!-- Chronicle Chest -->
 		</skills>
@@ -1820,6 +1909,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55074" level="1" /> <!-- Memories Chest -->
 		</skills>
@@ -1834,6 +1924,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55083" level="1" /> <!-- Quick Healing Potion -->
 		</skills>
@@ -1848,6 +1939,7 @@
 		<set name="is_stackable" val="true" />
 		<set name="etcitem_type" val="POTION" />
 		<set name="handler" val="ItemSkills" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55084" level="1" /> <!-- Major Quick Healing Potion -->
 		</skills>
@@ -1863,6 +1955,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55085" level="1" /> <!-- 1st Class Buff Scroll -->
 		</skills>
@@ -1878,6 +1971,7 @@
 		<set name="etcitem_type" val="SCROLL" />
 		<set name="handler" val="ItemSkills" />
 		<set name="immediate_effect" val="true" />
+		<set name="is_oly_restricted" val="true" />
 		<skills>
 			<skill id="55086" level="2" /> <!-- 2nd Class Buff Scroll -->
 		</skills>
@@ -1890,5 +1984,6 @@
 		<set name="weight" val="5" />
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
+		<set name="is_oly_restricted" val="true" />
 	</item>
 </list>

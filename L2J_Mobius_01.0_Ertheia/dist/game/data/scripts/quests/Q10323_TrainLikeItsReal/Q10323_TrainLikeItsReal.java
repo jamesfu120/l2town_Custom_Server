@@ -82,6 +82,11 @@ public class Q10323_TrainLikeItsReal extends Quest
 			}
 			case "33464-03.html":
 			{
+				if (!qs.isCreated())
+				{
+					break;
+				}
+				
 				qs.startQuest();
 				htmltext = event;
 				break;
@@ -105,14 +110,14 @@ public class Q10323_TrainLikeItsReal extends Quest
 					{
 						giveItems(player, SPIRITSHOTS);
 						showOnScreenMsg(player, NpcStringId.SPIRITSHOT_HAVE_BEEN_ADDED_TO_YOUR_INVENTORY, ExShowScreenMessage.TOP_CENTER, 4500);
-						getTimers().addTimer("SHOW_SCREENMSG", 4500, evnt -> showOnScreenMsg(player, NpcStringId.AUTOMATE_SPIRITSHOT_AS_SHOWN_IN_THE_TUTORIAL, ExShowScreenMessage.TOP_CENTER, 4500));
+						startScriptTimer("SHOW_SPIRITSHOT_SCREENMSG", 4500, player);
 						qs.setCond(5, true);
 					}
 					else
 					{
 						giveItems(player, SOULSHOTS);
 						showOnScreenMsg(player, NpcStringId.SOULSHOT_HAVE_BEEN_ADDED_TO_YOUR_INVENTORY, ExShowScreenMessage.TOP_CENTER, 4500);
-						getTimers().addTimer("SHOW_SCREENMSG", 4500, evnt -> showOnScreenMsg(player, NpcStringId.AUTOMATE_SOULSHOT_AS_SHOWN_IN_THE_TUTORIAL, ExShowScreenMessage.TOP_CENTER, 4500));
+						startScriptTimer("SHOW_SOULSHOT_SCREENMSG", 4500, player);
 						qs.setCond(4, true);
 					}
 					
@@ -143,6 +148,24 @@ public class Q10323_TrainLikeItsReal extends Quest
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		switch (event)
+		{
+			case "SHOW_SPIRITSHOT_SCREENMSG":
+			{
+				showOnScreenMsg(player, NpcStringId.AUTOMATE_SPIRITSHOT_AS_SHOWN_IN_THE_TUTORIAL, ExShowScreenMessage.TOP_CENTER, 4500);
+				break;
+			}
+			case "SHOW_SOULSHOT_SCREENMSG":
+			{
+				showOnScreenMsg(player, NpcStringId.AUTOMATE_SOULSHOT_AS_SHOWN_IN_THE_TUTORIAL, ExShowScreenMessage.TOP_CENTER, 4500);
+				break;
+			}
+		}
 	}
 	
 	@Override

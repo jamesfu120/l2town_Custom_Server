@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the removal of a {@code defenceIgnore} stat from a target.<br>
+ * It is used to strip away specific defensive buffs or debuffs during skill execution.
  * @author Geremy
  */
 public class DefenceIgnoreRemoval extends AbstractStatEffect
 {
+	/**
+	 * Creates a new instance of {@code DefenceIgnoreRemoval}.<br>
+	 * This effect handles the removal of defense ignore stats.
+	 * @param params The {@code StatSet} containing the configuration for this effect.
+	 */
 	public DefenceIgnoreRemoval(StatSet params)
 	{
 		super(params, Stat.DEFENCE_IGNORE_REMOVAL, Stat.DEFENCE_IGNORE_REMOVAL_ADD, true);

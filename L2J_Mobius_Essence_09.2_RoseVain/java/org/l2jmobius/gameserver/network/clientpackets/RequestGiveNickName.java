@@ -26,8 +26,14 @@ import org.l2jmobius.gameserver.entity.clan.ClanAccess;
 import org.l2jmobius.gameserver.entity.clan.ClanMember;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 
+/**
+ * Handles a request from the client to assign a nickname to a specific player.<br>
+ * This packet is typically used by clan members with sufficient {@code ClanAccess} permissions.
+ */
 public class RequestGiveNickName extends ClientPacket
 {
+	private static final int MAX_TITLE_LENGTH = 16;
+	
 	private String _target;
 	private String _title;
 	
@@ -44,6 +50,12 @@ public class RequestGiveNickName extends ClientPacket
 		final Player player = getPlayer();
 		if (player == null)
 		{
+			return;
+		}
+		
+		if (_title.length() > MAX_TITLE_LENGTH)
+		{
+			player.sendPacket(SystemMessageId.THE_ALLOWED_LENGTH_FOR_A_TITLE_EXCEEDED);
 			return;
 		}
 		

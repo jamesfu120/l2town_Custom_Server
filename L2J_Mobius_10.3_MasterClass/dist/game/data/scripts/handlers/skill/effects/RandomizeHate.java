@@ -34,29 +34,58 @@ import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Randomize Hate effect implementation.
+ * This class handles the {@code RandomizeHate} effect.<br>
+ * It applies a randomized hate value to an entity when triggered by a skill.
  */
 public class RandomizeHate extends AbstractEffect
 {
 	private final int _chance;
 	
+	/**
+	 * Creates a new {@code RandomizeHate} effect.<br>
+	 * This constructor initializes the effect using values from a {@code StatSet}.<br>
+	 * It sets the internal chance value based on the "chance" key.
+	 * @param params The {@code StatSet} containing the configuration data.
+	 */
 	public RandomizeHate(StatSet params)
 	{
 		_chance = params.getInt("chance", 100);
 	}
 	
+	/**
+	 * Determines if the effect succeeds based on a random chance.<br>
+	 * It uses the {@code _chance} value to calculate the probability.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} receiving the effect.
+	 * @param skill The {@code Skill} being used.
+	 * @return {@code true} if the effect succeeds, otherwise {@code false}.
+	 */
 	@Override
 	public boolean calcSuccess(Creature effector, Creature effected, Skill skill)
 	{
 		return Formulas.calcProbability(_chance, effector, effected, skill);
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Executes the instant effect of a skill.<br>
+	 * This method transfers the hate value from one target to another randomly selected creature.<br>
+	 * It ensures that the new target is not in the same clan as the original mob.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature currently being targeted by the effector.
+	 * @param skill The {@code Skill} being used to trigger this effect.
+	 * @param item The {@code Item} associated with the skill execution.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{

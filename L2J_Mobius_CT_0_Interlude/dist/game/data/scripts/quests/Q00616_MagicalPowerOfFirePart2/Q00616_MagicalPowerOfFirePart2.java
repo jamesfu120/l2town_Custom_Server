@@ -60,9 +60,74 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 		final long remain = test != 0 ? test - System.currentTimeMillis() : 0;
 		if (remain > 0)
 		{
-			startQuestTimer("spawn_npc", remain, null, null);
+			startScriptTimer("spawn_npc", remain);
 		}
 		else
+		{
+			addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
+		}
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		String htmltext = null;
+		if (player != null)
+		{
+			final QuestState qs = getQuestState(player, false);
+			if (qs == null)
+			{
+				return null;
+			}
+			
+			switch (event)
+			{
+				case "31379-02.html":
+				{
+					if (!qs.isCreated() || (player.getLevel() < MIN_LEVEL))
+					{
+						break;
+					}
+					
+					qs.startQuest();
+					htmltext = event;
+					break;
+				}
+				case "give_heart":
+				{
+					if (hasQuestItems(player, NASTRON_HEART))
+					{
+						addExpAndSp(player, 10000, 0);
+						qs.exitQuest(true, true);
+						htmltext = "31379-06.html";
+					}
+					else
+					{
+						htmltext = "31379-07.html";
+					}
+					break;
+				}
+				case "spawn_totem":
+				{
+					htmltext = (hasQuestItems(player, RED_TOTEM)) ? spawnNastron(npc, qs) : "31558-04.html";
+					break;
+				}
+			}
+		}
+		
+		return htmltext;
+	}
+	
+	@Override
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+		if (event.equals("despawn_nastron"))
+		{
+			npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "The power of constraint is getting weaker. Your ritual has failed!"));
+			npc.deleteMe();
+			addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
+		}
+		else if (event.equals("spawn_npc"))
 		{
 			addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
 		}
@@ -99,72 +164,14 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 	}
 	
 	@Override
-	public String onEvent(String event, Npc npc, Player player)
-	{
-		String htmltext = null;
-		if (player != null)
-		{
-			final QuestState qs = getQuestState(player, false);
-			if (qs == null)
-			{
-				return null;
-			}
-			
-			switch (event)
-			{
-				case "31379-02.html":
-				{
-					qs.startQuest();
-					htmltext = event;
-					break;
-				}
-				case "give_heart":
-				{
-					if (hasQuestItems(player, NASTRON_HEART))
-					{
-						addExpAndSp(player, 10000, 0);
-						qs.exitQuest(true, true);
-						htmltext = "31379-06.html";
-					}
-					else
-					{
-						htmltext = "31379-07.html";
-					}
-					break;
-				}
-				case "spawn_totem":
-				{
-					htmltext = (hasQuestItems(player, RED_TOTEM)) ? spawnNastron(npc, qs) : "31558-04.html";
-					break;
-				}
-			}
-		}
-		else
-		{
-			if (event.equals("despawn_nastron"))
-			{
-				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "The power of constraint is getting weaker. Your ritual has failed!"));
-				npc.deleteMe();
-				addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
-			}
-			else if (event.equals("spawn_npc"))
-			{
-				addSpawn(KETRA_TOTEM, 142368, -82512, -6487, 58000, false, 0, true);
-			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
 	public void onKill(Npc npc, Player killer, boolean isSummon)
 	{
 		final int respawnMinDelay = (int) (43200000 * NpcConfig.RAID_MIN_RESPAWN_MULTIPLIER);
 		final int respawnMaxDelay = (int) (129600000 * NpcConfig.RAID_MAX_RESPAWN_MULTIPLIER);
 		final int respawnDelay = getRandom(respawnMinDelay, respawnMaxDelay);
-		cancelQuestTimer("despawn_nastron", npc, null);
+		cancelScriptTimer("despawn_nastron", npc);
 		GlobalVariablesManager.getInstance().set("Q00616_respawn", String.valueOf(System.currentTimeMillis() + respawnDelay));
-		startQuestTimer("spawn_npc", respawnDelay, null, null);
+		startScriptTimer("spawn_npc", respawnDelay);
 		executeForEachPlayer(killer, npc, isSummon, true, false);
 	}
 	
@@ -224,7 +231,7 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 	
 	private String spawnNastron(Npc npc, QuestState qs)
 	{
-		if (getQuestTimer("spawn_npc", null, null) != null)
+		if (hasScriptTimer("spawn_npc"))
 		{
 			return "31558-03.html";
 		}
@@ -238,7 +245,7 @@ public class Q00616_MagicalPowerOfFirePart2 extends Quest
 		npc.deleteMe();
 		final Npc nastron = addSpawn(NASTRON, 142528, -82528, -6496, 0, false, 0);
 		nastron.broadcastPacket(new NpcSay(nastron, ChatType.NPC_GENERAL, "The magical power of fire is also the power of flames and lava! If you dare to confront it, only death will await you!"));
-		startQuestTimer("despawn_nastron", 1200000, nastron, null);
+		startScriptTimer("despawn_nastron", 1200000, nastron);
 		return "31558-02.html";
 	}
 }

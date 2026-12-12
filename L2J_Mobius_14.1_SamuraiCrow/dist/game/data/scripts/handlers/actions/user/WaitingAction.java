@@ -28,10 +28,21 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
 /**
+ * Handles the logic for a player who is currently in a waiting state.<br>
+ * This class manages the behavior and interactions of a {@code Player} while they are queued or idling.
  * @author Index
  */
 public class WaitingAction implements IActionUserHandler
 {
+	/**
+	 * Handles the logic for a player performing a waiting action.<br>
+	 * It checks if the player belongs to a clan with an assigned castle.<br>
+	 * The method sends a specific {@code SocialAction} packet based on leadership status.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param data The {@code ActionDataHolder} containing details about the action.
+	 * @param ctrlPressed Whether the {@code Ctrl} key is currently held down.
+	 * @param shiftPressed Whether the {@code Shift} key is currently held down.
+	 */
 	@Override
 	public void onAction(Player player, ActionDataHolder data, boolean ctrlPressed, boolean shiftPressed)
 	{

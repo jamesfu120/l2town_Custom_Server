@@ -28,6 +28,11 @@ import org.l2jmobius.gameserver.handler.IAdminCommandHandler;
 import org.l2jmobius.gameserver.network.Disconnection;
 import org.l2jmobius.gameserver.network.serverpackets.LeaveWorld;
 
+/**
+ * Handles the admin command to disconnect a player from the game world.<br>
+ * It processes the target player's name and sends a {@code LeaveWorld} packet.<br>
+ * This allows administrators to remove players for moderation purposes.
+ */
 public class AdminKick implements IAdminCommandHandler
 {
 	private static final String[] ADMIN_COMMANDS =
@@ -36,6 +41,14 @@ public class AdminKick implements IAdminCommandHandler
 		"admin_kick_non_gm"
 	};
 	
+	/**
+	 * Processes administrative kick commands.<br>
+	 * This method handles both single and mass player kicks.<br>
+	 * It returns {@code true} if the command was handled successfully.
+	 * @param command The raw string input from the admin.
+	 * @param activeChar The {@code Player} who sent the command.
+	 * @return {@code true} if the command was processed, otherwise {@code false}.
+	 */
 	@Override
 	public boolean onCommand(String command, Player activeChar)
 	{
@@ -73,6 +86,11 @@ public class AdminKick implements IAdminCommandHandler
 		return true;
 	}
 	
+	/**
+	 * Retrieves the list of valid commands for this handler.<br>
+	 * This method returns all strings that trigger an {@code AdminKick} action.
+	 * @return a {@code String[]} containing the command names.
+	 */
 	@Override
 	public String[] getCommandList()
 	{

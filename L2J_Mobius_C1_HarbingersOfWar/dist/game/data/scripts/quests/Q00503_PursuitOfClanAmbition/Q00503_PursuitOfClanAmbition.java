@@ -33,6 +33,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.network.serverpackets.TeleportToLocation;
 
 /**
+ * Pursuit Of Clan Ambition (503)
  * @author Jackass, Skache
  */
 public class Q00503_PursuitOfClanAmbition extends Quest
@@ -136,28 +137,48 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 		{
 			case "30760-08.htm":
 			{
+				if (!player.isClanLeader() || !st.isCreated() || (player.getClan().getLevel() != 4))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, GUSTAVS_1ST_LETTER, 1);
 				break;
 			}
 			case "30760-12.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(3))
+				{
+					break;
+				}
+				
 				giveItems(player, GUSTAVS_2ND_LETTER, 1);
 				st.setCond(4);
 				break;
 			}
 			case "30760-16.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(6))
+				{
+					break;
+				}
+				
 				giveItems(player, GUSTAVS_3RD_LETTER, 1);
 				st.setCond(7);
 				break;
 			}
 			case "30760-20.htm":
 			{
+				if (!player.isClanLeader() || !st.isStarted() || !hasQuestItems(player, SCEPTER_OF_JUDGMENT))
+				{
+					break;
+				}
+				
 				takeItems(player, SCEPTER_OF_JUDGMENT, -1);
 				giveItems(player, SEAL_OF_ASPIRATION, 1);
 				addExpAndSp(player, 0, 250000);
-				st.exitQuest(false, true);
+				st.exitQuest(true, true);
 				finishQuestToClan(player);
 				break;
 			}
@@ -165,21 +186,31 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			{
 				if ((st.getCond() == 11) || hasQuestItems(player, SCEPTER_OF_JUDGMENT))
 				{
-					st.setCond(13);
+					st.setCond(12);
 				}
 				break;
 			}
 			case "30760-23.htm":
 			{
+				if (!player.isClanLeader() || !st.isStarted() || !hasQuestItems(player, SCEPTER_OF_JUDGMENT))
+				{
+					break;
+				}
+				
 				takeItems(player, SCEPTER_OF_JUDGMENT, -1);
 				giveItems(player, SEAL_OF_ASPIRATION, 1);
 				addExpAndSp(player, 0, 250000);
-				st.exitQuest(false, true);
+				st.exitQuest(true, true);
 				finishQuestToClan(player);
 				break;
 			}
 			case "30645-03.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(1) || !hasQuestItems(player, GUSTAVS_1ST_LETTER))
+				{
+					break;
+				}
+				
 				setQuestToClanMembers(player);
 				takeItems(player, GUSTAVS_1ST_LETTER, -1);
 				st.setCond(2);
@@ -188,6 +219,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30763-02.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, MIST_DRAKE_EGG, 6);
 				giveItems(player, BROOCH_OF_THE_MAGPIE, 1);
 				st.set("kurt", "1");
@@ -195,6 +231,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30762-02.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, MIST_DRAKE_EGG, 4);
 				giveItems(player, BLITZ_WYRM_EGG, 3);
 				addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
@@ -204,6 +245,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30761-02.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(2))
+				{
+					break;
+				}
+				
 				giveItems(player, BLITZ_WYRM_EGG, 3);
 				addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
 				addSpawn(BLITZ_WYRM, npc.getX(), npc.getY(), npc.getZ(), npc.getHeading(), true, 0);
@@ -212,6 +258,11 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30512-03.htm":
 			{
+				if (!player.isClanLeader() || !st.isStarted() || !hasQuestItems(player, BROOCH_OF_THE_MAGPIE))
+				{
+					break;
+				}
+				
 				takeItems(player, BROOCH_OF_THE_MAGPIE, 1);
 				giveItems(player, BLACK_ANVIL_COIN, 1);
 				st.set("kurt", "2");
@@ -219,40 +270,75 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 			}
 			case "30764-03.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(4) || !hasQuestItems(player, GUSTAVS_2ND_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_2ND_LETTER, -1);
 				st.setCond(5);
 				break;
 			}
 			case "30764-05.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(4) || !hasQuestItems(player, GUSTAVS_2ND_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_2ND_LETTER, -1);
 				st.setCond(5);
 				break;
 			}
 			case "30764-06.htm":
 			{
+				if (!player.isClanLeader() || !st.isStarted() || !hasQuestItems(player, BLACK_ANVIL_COIN))
+				{
+					break;
+				}
+				
 				takeItems(player, BLACK_ANVIL_COIN, -1);
 				giveItems(player, RECIPE_TITANS_POWERSTONE, 1);
 				break;
 			}
 			case "30868-04.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(7) || !hasQuestItems(player, GUSTAVS_3RD_LETTER))
+				{
+					break;
+				}
+				
 				takeItems(player, GUSTAVS_3RD_LETTER, -1);
 				st.setCond(8);
 				break;
 			}
 			case "30868-06a.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(9))
+				{
+					break;
+				}
+				
 				st.setCond(10);
 				break;
 			}
 			case "30868-10.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(10))
+				{
+					break;
+				}
+				
 				st.setCond(11);
 				break;
 			}
 			case "30766-04.htm":
 			{
+				if (!player.isClanLeader() || !st.isCond(8))
+				{
+					break;
+				}
+				
 				st.setCond(9);
 				npc.broadcastPacket(new NpcSay(npc, ChatType.NPC_GENERAL, "Blood and honor!"));
 				final Npc sister1 = addSpawn(KALIS, 160665, 21209, -3710, npc.getHeading(), false, 180000);
@@ -296,7 +382,6 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 		
 		String htmltext = getNoQuestMsg(player);
 		final QuestState st = getQuestState(player, true);
-		
 		int state = st.getState();
 		if (!player.isClanLeader() && (state == State.CREATED) && (leaderSt != null) && leaderSt.isStarted())
 		{
@@ -387,7 +472,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 							{
 								htmltext = "30760-19.htm";
 							}
-							else if (cond == 13)
+							else if (cond == 12)
 							{
 								htmltext = "30760-24.htm";
 							}
@@ -414,7 +499,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 							{
 								htmltext = "30760-19t.htm";
 							}
-							else if (memberCond == 13)
+							else if (memberCond == 12)
 							{
 								htmltext = "30760-24t.htm";
 							}
@@ -512,7 +597,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 					{
 						if (player.isClanLeader())
 						{
-							if (getQuestItemsCount(player, BROOCH_OF_THE_MAGPIE) == 1)
+							if (getQuestItemsCount(player, BROOCH_OF_THE_MAGPIE) >= 1)
 							{
 								if (st.getInt("kurt") == 0)
 								{
@@ -639,7 +724,7 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 							{
 								htmltext = "30766-06.htm";
 							}
-							else if ((cond == 11) || (cond == 12) || (cond == 13))
+							else if ((cond == 11) || (cond == 12))
 							{
 								htmltext = "30766-07.htm";
 							}
@@ -767,6 +852,12 @@ public class Q00503_PursuitOfClanAmbition extends Quest
 	@Override
 	public void onKill(Npc npc, Player player, boolean isPet)
 	{
+		// Clan quest items only drop for the character's own killing blow, not a pet's or servitor's.
+		if (isPet)
+		{
+			return;
+		}
+		
 		QuestState st = null;
 		st = getClanLeaderQuestState(player, npc);
 		if ((st == null) || !st.isStarted())

@@ -33,6 +33,8 @@ import org.l2jmobius.gameserver.network.serverpackets.JoinParty;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
+ * Handles the client request to join a party after receiving an invitation.<br>
+ * This packet processes the {@code PartyRequest} and updates the player's group status.
  * @author Mobius
  */
 public class RequestAnswerJoinParty extends ClientPacket
@@ -77,55 +79,64 @@ public class RequestAnswerJoinParty extends ClientPacket
 		}
 		
 		requestor.sendPacket(new JoinParty(_response, requestor));
-		if (_response == 1)
+		switch (_response)
 		{
-			if (party.getMemberCount() >= PlayerConfig.ALT_PARTY_MAX_MEMBERS)
+			case 1:
 			{
-				final SystemMessage sm = new SystemMessage(SystemMessageId.THE_PARTY_IS_FULL);
-				player.sendPacket(sm);
-				requestor.sendPacket(sm);
-				return;
-			}
-			
-			// Assign the party to the leader upon accept of his partner.
-			if (requestorParty == null)
-			{
-				requestor.setParty(party);
-			}
-			
-			player.joinParty(party);
-			
-			final MatchingRoom requestorRoom = requestor.getMatchingRoom();
-			if (requestorRoom != null)
-			{
-				// Already seated: only the membership type changed, do not announce the entry again.
-				if (player.getMatchingRoom() != requestorRoom)
+				if (party.getMemberCount() >= PlayerConfig.ALT_PARTY_MAX_MEMBERS)
 				{
-					requestorRoom.addMember(player);
+					final SystemMessage sm = new SystemMessage(SystemMessageId.THE_PARTY_IS_FULL);
+					player.sendPacket(sm);
+					requestor.sendPacket(sm);
+					return;
 				}
-				else if (requestorRoom instanceof PartyMatchingRoom)
+				
+				// Assign the party to the leader upon accept of his partner.
+				if (requestorParty == null)
 				{
-					for (Player member : requestorRoom.getMembers())
+					requestor.setParty(party);
+				}
+				
+				player.joinParty(party);
+				
+				final MatchingRoom requestorRoom = requestor.getMatchingRoom();
+				if (requestorRoom != null)
+				{
+					// Already seated: only the membership type changed, do not announce the entry again.
+					if (player.getMatchingRoom() != requestorRoom)
 					{
-						member.sendPacket(new ExPartyRoomMember(member, (PartyMatchingRoom) requestorRoom));
+						requestorRoom.addMember(player);
+					}
+					else if (requestorRoom instanceof PartyMatchingRoom)
+					{
+						for (Player member : requestorRoom.getMembers())
+						{
+							member.sendPacket(new ExPartyRoomMember(member, (PartyMatchingRoom) requestorRoom));
+						}
 					}
 				}
+				break;
 			}
-		}
-		else if (_response == -1)
-		{
-			final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_SET_TO_REFUSE_PARTY_REQUESTS_AND_CANNOT_RECEIVE_A_PARTY_REQUEST);
-			sm.addPcName(player);
-			requestor.sendPacket(sm);
-			
-			if (party.getMemberCount() == 1)
+			case -1:
 			{
-				party.removePartyMember(requestor, PartyMessageType.NONE);
+				final SystemMessage sm = new SystemMessage(SystemMessageId.C1_IS_SET_TO_REFUSE_PARTY_REQUESTS_AND_CANNOT_RECEIVE_A_PARTY_REQUEST);
+				sm.addPcName(player);
+				requestor.sendPacket(sm);
+				
+				if (party.getMemberCount() == 1)
+				{
+					party.removePartyMember(requestor, PartyMessageType.NONE);
+				}
+				break;
 			}
-		}
-		else if (party.getMemberCount() == 1)
-		{
-			party.removePartyMember(requestor, PartyMessageType.NONE);
+			default:
+			{
+				if (party.getMemberCount() == 1)
+				{
+					party.removePartyMember(requestor, PartyMessageType.NONE);
+				}
+				break;
+			}
 		}
 		
 		party.setPendingInvitation(false);

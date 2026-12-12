@@ -25,7 +25,8 @@ import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 
 /**
- * Format:(ch) d[dd]
+ * This packet is sent by the client to save the current order of items in the inventory.<br>
+ * It ensures that the visual arrangement of items remains consistent across sessions.
  * @author -Wooden-
  */
 public class RequestSaveInventoryOrder extends ClientPacket

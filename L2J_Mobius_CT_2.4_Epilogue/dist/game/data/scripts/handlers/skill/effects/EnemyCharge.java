@@ -22,8 +22,8 @@ package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
-import org.l2jmobius.gameserver.mechanics.conditions.Condition;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.FlyType;
@@ -32,23 +32,43 @@ import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Enemy Charge effect implementation.
+ * Handles the logic for the enemy charge skill effect.<br>
+ * This class manages how an entity moves toward a target during a charge.<br>
+ * It ensures the movement is processed correctly within the game world.
  */
 public class EnemyCharge extends AbstractEffect
 {
-	public EnemyCharge(Condition attachCond, Condition applyCond, StatSet set, StatSet params)
+	/**
+	 * Creates a new {@code EnemyCharge} effect.<br>
+	 * This constructor initializes the effect with specific conditions and statistics.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
+	public EnemyCharge(StatSet params)
 	{
-		super(attachCond, applyCond, set, params);
 	}
 	
+	/**
+	 * Checks if the effect is triggered instantly.<br>
+	 * This method returns {@code true} for this specific effect.
+	 * @return {@code true} if the effect is instant, otherwise {@code false}.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Handles the initial logic when the effect starts.<br>
+	 * It moves the {@code effector} toward the {@code effected} creature.<br>
+	 * The movement is validated to ensure it stays within a reasonable distance.
+	 * @param effector The {@code Creature} performing the action.
+	 * @param effected The {@code Creature} being targeted by the effect.
+	 * @param skill The {@code Skill} that triggered this effect.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
-	public void onStart(Creature effector, Creature effected, Skill skill)
+	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
 		if (effector.isMovementDisabled())
 		{
@@ -74,8 +94,7 @@ public class EnemyCharge extends AbstractEffect
 		
 		int offset = Math.max(skill.getFlyRadius(), 30);
 		
-		// approximation for moving closer when z coordinates are different
-		// TODO: handle Z axis movement better
+		// Approximation for moving closer when Z coordinates are different; TODO: handle Z axis movement better.
 		offset -= Math.abs(dz);
 		if (offset < 5)
 		{
@@ -96,7 +115,7 @@ public class EnemyCharge extends AbstractEffect
 		final int x = curX + (int) ((distance - offset) * cos);
 		final int y = curY + (int) ((distance - offset) * sin);
 		final int z = effected.getZ();
-		final Location destination = GeoEngine.getInstance().getValidLocation(effector.getX(), effector.getY(), effector.getZ(), x, y, z, effector.getInstanceId());
+		final Location destination = GeoEngine.getInstance().getValidLocation(effector.getX(), effector.getY(), effector.getZ(), x, y, z, effector.getInstanceWorld());
 		effector.broadcastPacket(new FlyToLocation(effector, destination, FlyType.CHARGE));
 		effector.setXYZ(destination);
 		effector.broadcastPacket(new ValidateLocation(effector));

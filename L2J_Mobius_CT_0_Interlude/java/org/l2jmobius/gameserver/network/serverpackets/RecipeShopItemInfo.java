@@ -25,11 +25,21 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
+/**
+ * This packet provides information about an item available in a recipe shop.<br>
+ * It is sent to the client to display specific details for crafting recipes.
+ */
 public class RecipeShopItemInfo extends ServerPacket
 {
 	private final Player _player;
 	private final int _recipeId;
 	
+	/**
+	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
+	 * This packet sends information about a specific recipe to a player.
+	 * @param player The {@code Player} who will receive the packet.
+	 * @param recipeId The unique identifier for the recipe.
+	 */
 	public RecipeShopItemInfo(Player player, int recipeId)
 	{
 		_player = player;

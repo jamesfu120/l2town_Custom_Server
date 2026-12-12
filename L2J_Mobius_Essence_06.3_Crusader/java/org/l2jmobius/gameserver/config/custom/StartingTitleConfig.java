@@ -23,7 +23,8 @@ package org.l2jmobius.gameserver.config.custom;
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads all the custom starting title related configurations.
+ * This class loads all the custom starting title related configurations.<br>
+ * It handles the data required to assign titles to players upon character creation.
  * @author Mobius
  */
 public class StartingTitleConfig
@@ -35,6 +36,10 @@ public class StartingTitleConfig
 	public static boolean ENABLE_CUSTOM_STARTING_TITLE;
 	public static String CUSTOM_STARTING_TITLE;
 	
+	/**
+	 * Loads the custom starting title settings from the configuration file.<br>
+	 * This method populates the {@code ENABLE_CUSTOM_STARTING_TITLE} and {@code CUSTOM_STARTING_TITLE} variables.
+	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(STARTING_TITLE_CONFIG_FILE);

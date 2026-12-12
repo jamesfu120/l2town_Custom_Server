@@ -23,14 +23,12 @@ package quests.Q00051_OFullesSpecialBait;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Quest;
-import org.l2jmobius.gameserver.mechanics.script.QuestSound;
 import org.l2jmobius.gameserver.mechanics.script.QuestState;
 import org.l2jmobius.gameserver.mechanics.script.State;
 
 /**
- * O'Fulle's Special Bait (51)<br>
- * Original Jython script by Kilkenny.
- * @author nonom
+ * O'Fulle's Special Bait (51)
+ * @author nonom, Mobius
  */
 public class Q00051_OFullesSpecialBait extends Quest
 {
@@ -78,34 +76,14 @@ public class Q00051_OFullesSpecialBait extends Quest
 				}
 				break;
 			}
-		}
-		
-		return htmltext;
-	}
-	
-	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
-	{
-		final Player partyMember = getRandomPartyMember(player, 1);
-		if (partyMember == null)
-		{
-			return;
-		}
-		
-		final QuestState qs = getQuestState(partyMember, false);
-		if (getQuestItemsCount(player, LOST_BAIT) < 100)
-		{
-			if (getRandom(100) < 33)
+			default:
 			{
-				rewardItems(player, LOST_BAIT, 1);
-				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
+				htmltext = null;
+				break;
 			}
 		}
 		
-		if (getQuestItemsCount(player, LOST_BAIT) >= 100)
-		{
-			qs.setCond(2, true);
-		}
+		return htmltext;
 	}
 	
 	@Override
@@ -127,11 +105,26 @@ public class Q00051_OFullesSpecialBait extends Quest
 			}
 			case State.STARTED:
 			{
-				htmltext = (qs.isCond(1)) ? "31572-05.html" : "31572-04.html";
+				htmltext = (qs.isCond(2) && (getQuestItemsCount(player, LOST_BAIT) >= 100)) ? "31572-04.html" : "31572-05.html";
 				break;
 			}
 		}
 		
 		return htmltext;
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player player, boolean isSummon)
+	{
+		final QuestState qs = getRandomPartyMemberState(player, 1, 3, npc);
+		if (qs == null)
+		{
+			return;
+		}
+		
+		if (giveItemRandomly(qs.getPlayer(), npc, LOST_BAIT, 1, 100, 1.0, true))
+		{
+			qs.setCond(2, true);
+		}
 	}
 }

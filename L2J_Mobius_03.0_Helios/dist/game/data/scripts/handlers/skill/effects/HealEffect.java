@@ -24,10 +24,17 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Handles the logic for applying healing effects to a target.<br>
+ * This class modifies the {@code Stat} of an entity to restore health points.
  * @author Sdw, Mobius
  */
 public class HealEffect extends AbstractStatEffect
 {
+	/**
+	 * Creates a new {@code HealEffect} instance.<br>
+	 * This constructor initializes the effect using the provided statistics.
+	 * @param params The {@code StatSet} containing the healing values.
+	 */
 	public HealEffect(StatSet params)
 	{
 		super(params, Stat.HEAL_EFFECT, Stat.HEAL_EFFECT_ADD);

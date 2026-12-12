@@ -20,6 +20,10 @@
  */
 package org.l2jmobius.gameserver.network.enums;
 
+/**
+ * Defines the different types of mail messages available in the game.<br>
+ * This enumeration is used to categorize and handle various mail contents sent to players.
+ */
 public enum MailType
 {
 	INBOX("Inbox", "<a action=\"bypass _bbsmail\">Inbox</a>"),
@@ -30,17 +34,33 @@ public enum MailType
 	private final String _description;
 	private final String _bypass;
 	
+	/**
+	 * Private constructor for the {@code MailType} enum.<br>
+	 * It initializes the internal fields of each mail type.
+	 * @param description The display name for the mail category.
+	 * @param bypass The specific action string used to trigger a bypass.
+	 */
 	private MailType(String description, String bypass)
 	{
 		_description = description;
 		_bypass = bypass;
 	}
 	
+	/**
+	 * Returns the human-readable name of the mail type.<br>
+	 * This value is used to display the label in the user interface.
+	 * @return The description string associated with this {@code MailType}.
+	 */
 	public String getDescription()
 	{
 		return _description;
 	}
 	
+	/**
+	 * Retrieves the internal bypass string for this {@code MailType}.<br>
+	 * This value is used to handle specific actions in the game client.
+	 * @return The {@code String} representation of the bypass command.
+	 */
 	public String getBypass()
 	{
 		return _bypass;

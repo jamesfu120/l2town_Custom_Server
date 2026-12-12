@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.network.clientpackets;
 import org.l2jmobius.gameserver.network.holders.ClientHardwareInfoHolder;
 
 /**
+ * This packet is sent by the client to request hardware information from the server.<br>
+ * It allows the server to identify the user's system specifications.
  * @author Mobius
  */
 public class RequestHardWareInfo extends ClientPacket

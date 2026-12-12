@@ -20,10 +20,18 @@ import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This class handles the calculation of magical skill damage bonuses specifically for PvE content.<br>
+ * It applies a percentage-based modifier to the character's magic damage output.
  * @author Sdw
  */
 public class PveMagicalSkillDamageBonus extends AbstractStatPercentEffect
 {
+	/**
+	 * Creates a new {@code PveMagicalSkillDamageBonus} effect.<br>
+	 * This constructor initializes the bonus using the provided stats.<br>
+	 * It applies the values to the {@code Stat.PVE_MAGICAL_SKILL_DAMAGE} stat.
+	 * @param params The {@code StatSet} containing the bonus values.
+	 */
 	public PveMagicalSkillDamageBonus(StatSet params)
 	{
 		super(params, Stat.PVE_MAGICAL_SKILL_DAMAGE);

@@ -28,6 +28,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
 /**
+ * Handles the client request to claim a pledge bonus reward.<br>
+ * This packet processes rewards for {@code ClanMember} entities based on their {@code ClanRewardType}.
  * @author UnAfraid
  */
 public class RequestPledgeBonusReward extends ClientPacket
@@ -59,7 +61,7 @@ public class RequestPledgeBonusReward extends ClientPacket
 		final ClanMember member = clan.getClanMember(player.getObjectId());
 		if (clan.canClaimBonusReward(player, type))
 		{
-			final ClanRewardBonus bonus = type.getAvailableBonus(player.getClan());
+			final ClanRewardBonus bonus = type.getAvailableBonus(clan);
 			if (bonus != null)
 			{
 				final ItemHolder itemReward = bonus.getItemReward();

@@ -26,7 +26,8 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * Teleporter Belas AI
+ * This class defines the artificial intelligence for the {@code Belas} teleporter.<br>
+ * It handles the behavior and logic for this specific NPC within the Blackbird Campsite area.
  * @author Gigi
  */
 public class Belas extends Script
@@ -42,12 +43,24 @@ public class Belas extends Script
 	// private static final int MARK_OF_TRUST_MID_GRADE = 45843;
 	// private static final int MARK_OF_TRUST_HIGH_GRADE = 45848;
 	
+	/**
+	 * Private constructor for the {@code Belas} class.<br>
+	 * This constructor initializes the required talk IDs.
+	 */
 	private Belas()
 	{
 		addFirstTalkId(BELAS);
 		addTalkId(BELAS);
 	}
 	
+	/**
+	 * Handles specific events for the Belas NPC.<br>
+	 * This method processes teleportation requests and returns HTML text.
+	 * @param event The name of the event to trigger.
+	 * @param npc The {@code Npc} instance involved in the event.
+	 * @param player The {@code Player} instance interacting with the NPC.
+	 * @return The resulting HTML string or {@code null}.
+	 */
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
@@ -86,12 +99,24 @@ public class Belas extends Script
 		return htmltext;
 	}
 	
+	/**
+	 * This method handles the first interaction between a {@code Player} and an {@code Npc}.<br>
+	 * It returns the name of the HTML file to display.
+	 * @param npc The {@code Npc} entity that is being interacted with.
+	 * @param player The {@code Player} entity who initiated the conversation.
+	 * @return A {@code String} representing the filename of the dialogue to show.
+	 */
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
 		return "34056.html";
 	}
 	
+	/**
+	 * This is the entry point for the {@code Belas} class.<br>
+	 * It initializes a new instance of the {@code Belas} script.
+	 * @param args Command line arguments passed to the application.
+	 */
 	public static void main(String[] args)
 	{
 		new Belas();

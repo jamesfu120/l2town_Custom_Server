@@ -1217,8 +1217,8 @@
 			<attack physical="62137.927480447" magical="6633.91546902241" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="515.508021390374" magical="297.559167681474" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -1316,7 +1316,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.218725431" magical="23735.2253026945" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.218725431" magical="23735.2253026945" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="35" />
@@ -1324,7 +1324,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1344,7 +1344,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -1363,7 +1363,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="168685.529579963" magical="23735.1975041198" random="30" critical="8" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="168685.529579963" magical="23735.1975041198" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="48" />
@@ -1371,7 +1371,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1390,7 +1390,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai type="ARCHER" aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -1408,7 +1408,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.084135468" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.084135468" magical="23735.1975041198" random="10" critical="4" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="35" />
@@ -1416,7 +1416,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1435,7 +1435,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -1453,7 +1453,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206713.99536847" magical="23735.2056484964" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206713.99536847" magical="23735.2056484964" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.3565018156" />
 			<speed>
 				<walk ground="32" />
@@ -1461,7 +1461,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1480,7 +1480,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -1511,7 +1511,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.218725431" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.218725431" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="32" />
@@ -1519,7 +1519,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1538,7 +1538,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_HIGH</clan>
 			</clanList>
@@ -1557,7 +1557,7 @@
 		<equipment rhand="13979" lhand="13980" /> <!-- Monster Only (Dragontroop Commando) / Monster Only (Dragontroop Defender) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206713.99536847" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206713.99536847" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.5664160401" magical="1450.3565018156" />
 			<speed>
 				<walk ground="36" />
@@ -1565,7 +1565,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1606,7 +1606,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.084135468" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.084135468" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="50" />
@@ -1614,7 +1614,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1633,7 +1633,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23133" level="103" type="Monster" name="Etina Priests">
 		<parameters>
@@ -1655,7 +1655,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.218725431" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.218725431" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="60" />
@@ -1663,7 +1663,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1682,7 +1682,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23134" level="103" type="Monster" name="Etina Protectors">
 		<parameters>
@@ -1704,7 +1704,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.218725431" magical="23735.2253026945" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.218725431" magical="23735.2253026945" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="30" />
@@ -1712,7 +1712,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1732,7 +1732,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23135" level="103" type="Monster" name="Etina Punishers">
 		<parameters>
@@ -1754,7 +1754,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.141796223" magical="23735.2032703384" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.141796223" magical="23735.2032703384" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.5625" magical="1450.42629262926" />
 			<speed>
 				<walk ground="50" />
@@ -1762,7 +1762,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1778,7 +1778,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23136" level="103" type="Monster" name="Etina Commination">
 		<parameters>
@@ -1800,7 +1800,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206713.99536847" magical="23735.2056484964" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206713.99536847" magical="23735.2056484964" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.3565018156" />
 			<speed>
 				<walk ground="50" />
@@ -1808,7 +1808,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1827,7 +1827,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23137" level="103" type="Monster" name="Etina Darkmongers">
 		<parameters>
@@ -1849,7 +1849,7 @@
 		<acquire exp="894810384" sp="894807" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206714.084135468" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206714.084135468" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.7217630854" magical="1450.42913382247" />
 			<speed>
 				<walk ground="50" />
@@ -1857,7 +1857,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1876,7 +1876,7 @@
 			<skill id="6093" level="1" /> <!-- Panther Hide -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="600" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23138" level="103" type="Monster" name="Etina Bladesmen" title="Watchman of the Altar">
 		<parameters>
@@ -1890,7 +1890,7 @@
 		<acquire exp="1789620768" sp="1789615" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="1024526.01156069" hpRegen="9.5" mp="25074.5874587459" mpRegen="3.3" />
-			<attack physical="206713.99536847" magical="23735.1975041198" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="206713.99536847" magical="23735.1975041198" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2501.5664160401" magical="1450.3565018156" />
 			<speed>
 				<walk ground="30" />
@@ -1898,7 +1898,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1918,7 +1918,7 @@
 			<skill id="6093" level="1" /> <!-- Panther Hide -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300" />
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300" />
 	</npc>
 	<npc id="23139" level="102" type="Monster" name="Embryo Researcher">
 		<parameters>
@@ -1933,7 +1933,7 @@
 		<equipment rhand="10278" lhand="10278" /> <!-- Monster Only (Behamah Dual) / Monster Only (Behamah Dual) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008.092485549" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="184364.734329896" magical="20790.7894635582" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="184364.734329896" magical="20790.7894635582" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2231.40495867769" magical="1293.5134541536" />
 			<speed>
 				<walk ground="29" />
@@ -1941,7 +1941,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -1961,7 +1961,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -1980,7 +1980,7 @@
 		<acquire exp="731391143" sp="731384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008.092485549" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="150447.837824635" magical="20790.7894635582" random="30" critical="8" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="150447.837824635" magical="20790.7894635582" random="5" critical="8" accuracy="0" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2231.40495867769" magical="1293.5134541536" />
 			<speed>
 				<walk ground="30" />
@@ -1988,7 +1988,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -2008,7 +2008,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai type="ARCHER" aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai type="ARCHER" aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -2027,7 +2027,7 @@
 		<acquire exp="731391143" sp="731384" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008.092485549" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="184364.695743195" magical="20790.7729859767" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="184364.695743195" magical="20790.7729859767" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2231.40495867769" magical="1293.47265317407" />
 			<speed>
 				<walk ground="40" />
@@ -2035,7 +2035,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -2055,7 +2055,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -2074,7 +2074,7 @@
 		<equipment rhand="13979" lhand="13980" /> <!-- Monster Only (Dragontroop Commando) / Monster Only (Dragontroop Defender) -->
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="946008.092485549" hpRegen="9.5" mp="24690.4290429043" mpRegen="3.3" />
-			<attack physical="184364.888194368" magical="20790.8505259346" random="30" critical="4" accuracy="4.75" attackSpeed="250" type="SWORD" range="40" distance="80" width="120" />
+			<attack physical="184364.888194368" magical="20790.8505259346" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="2231.23253159076" magical="1293.47265317407" />
 			<speed>
 				<walk ground="30" />
@@ -2082,7 +2082,7 @@
 			</speed>
 			<attribute>
 				<attack type="DARK" value="400" />
-				<defence fire="400" water="400" wind="400" earth="400" holy="350" dark="400" />
+				<defence fire="500" water="500" wind="500" earth="500" holy="450" dark="500" />
 			</attribute>
 		</stats>
 		<status attackable="true" />
@@ -2102,7 +2102,7 @@
 			<skill id="5467" level="1" /> <!-- Dark Attack -->
 			<skill id="14765" level="3" /> <!-- Blood Siphon Resistance -->
 		</skillList>
-		<ai aggroRange="300" isAggressive="true" clanHelpRange="300">
+		<ai aggroRange="400" isAggressive="true" clanHelpRange="300">
 			<clanList>
 				<clan>EMBRYO_LOW</clan>
 			</clanList>
@@ -2130,7 +2130,7 @@
 			<attack physical="9309.49639606959" magical="991.122050317562" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="526.063829787234" magical="305.104978582965" />
 			<attribute>
-				<attack type="DARK" value="400" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
@@ -2171,7 +2171,7 @@
 			<attack physical="65164.108953835" magical="6936.97244026951" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="526.063829787234" magical="305.104978582965" />
 			<attribute>
-				<attack type="DARK" value="400" />
+				<attack type="DARK" value="300" />
 				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
@@ -2214,8 +2214,8 @@
 			<attack physical="8465.05177072622" magical="906.440029526151" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="505.376344086022" magical="290.287093225452" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2256,8 +2256,8 @@
 			<attack physical="59253.1226497084" magical="6344.35246364684" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="505.376344086022" magical="290.287093225452" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2300,8 +2300,8 @@
 			<attack physical="7692.79048977716" magical="828.083276257366" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="388.833992094862" magical="248.503111180683" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2380,8 +2380,8 @@
 			<attack physical="7784.88691618934" magical="828.039140063131" critical="4" attackSpeed="253" range="40" type="DUAL" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="388.96873877111" magical="248.740289048668" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2461,8 +2461,8 @@
 			<attack physical="7692.58020273998" magical="828.083276257366" critical="1" attackSpeed="253" range="40" type="BLUNT" distance="80" width="120" random="20" accuracy="9" />
 			<defence physical="485.98634567014" magical="276.312216201857" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2542,8 +2542,8 @@
 			<attack physical="8066.96885663762" magical="865.774502099058" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="495.421040875586" magical="283.01956389502" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2617,8 +2617,8 @@
 			<attack physical="8163.708868547" magical="865.774502099058" critical="4" attackSpeed="253" range="80" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="396.667344035765" magical="254.767491491164" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2801,7 +2801,7 @@
 				<walk ground="80" />
 				<run ground="170" />
 			</speed>
-			<attack physical="526.101745045844" magical="213.078714928697" critical="1" attackSpeed="253" range="40" />
+			<attack physical="526.101745045844" magical="213.078714928697" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="204.968944099379" magical="165.459644511739" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2857,7 +2857,7 @@
 				<walk ground="27" />
 				<run ground="174" />
 			</speed>
-			<attack physical="436.610211094747" magical="258.00905098395" critical="4" attackSpeed="253" range="40" />
+			<attack physical="436.610211094747" magical="258.00905098395" random="10" critical="4" accuracy="5" attackSpeed="253" range="40" />
 			<defence physical="300" magical="199.645521476975" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2916,7 +2916,7 @@
 				<walk ground="15" />
 				<run ground="180" />
 			</speed>
-			<attack physical="436.610211094747" magical="258.00905098395" critical="1" attackSpeed="253" range="40" />
+			<attack physical="436.610211094747" magical="258.00905098395" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="300" magical="199.645521476975" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -2977,7 +2977,7 @@
 				<walk ground="80" />
 				<run ground="180" />
 			</speed>
-			<attack physical="390.372212406111" magical="377.3683783083" critical="8" attackSpeed="253" range="1100" />
+			<attack physical="390.372212406111" magical="377.3683783083" random="5" critical="8" accuracy="0" attackSpeed="253" range="1100" />
 			<defence physical="298.066595059076" magical="157.941210191003" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3037,7 +3037,7 @@
 				<walk ground="15" />
 				<run ground="180" />
 			</speed>
-			<attack physical="526.101745045844" magical="213.078714928697" critical="1" attackSpeed="253" range="40" />
+			<attack physical="526.101745045844" magical="213.078714928697" random="20" critical="1" accuracy="9" attackSpeed="253" range="40" />
 			<defence physical="204.968944099379" magical="165.459644511739" />
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3140,8 +3140,8 @@
 			<attack physical="48935.0519726682" magical="5295.0688213131" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="466.826406676031" magical="262.863449182081" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3201,8 +3201,8 @@
 			<attack physical="6666.56535039797" magical="220.472102424285" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="320.69123083953" magical="307.715352147972" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3266,8 +3266,8 @@
 			<attack physical="4777.03104227803" magical="578.747562056147" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="414.772727272727" magical="226.897689768977" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3324,8 +3324,8 @@
 			<attack physical="4777.03104227803" magical="177.330701299812" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="290.340909090909" magical="272.277227722772" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3384,8 +3384,8 @@
 			<attack physical="5008.73387369234" magical="604.80071865412" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="423.21520287622" magical="232.5656294443" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3443,8 +3443,8 @@
 			<attack physical="4811.68558593157" magical="578.6640435344" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="331.851119894598" magical="204.368262913248" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3506,8 +3506,8 @@
 			<attack physical="5008.94154699233" magical="182.011099117453" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="296.026520988" magical="278.918492773777" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3568,8 +3568,8 @@
 			<attack physical="5008.94154699233" magical="604.80071865412" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="423.16384180791" magical="232.32831757752" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3628,8 +3628,8 @@
 			<attack physical="5252.25434646479" magical="632.317148021893" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="431.460674157303" magical="238.338440585632" />
 			<attribute>
-				<attack type="FIRE" value="180" />
-				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3691,8 +3691,8 @@
 			<attack physical="5252.15109316676" magical="632.317148021893" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="431.460674157303" magical="238.439574294508" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3754,8 +3754,8 @@
 			<attack physical="5512.0148404454" magical="212.604604502607" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="308.379888268156" magical="293.157807400852" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3827,8 +3827,8 @@
 			<attack physical="5512.0148404454" magical="212.604604502607" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="308.379888268156" magical="292.990192874036" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3891,8 +3891,8 @@
 			<attack physical="4501.18836351988" magical="662.055324652957" critical="8" attackSpeed="253" range="1100" type="BOW" distance="10" width="0" random="5" accuracy="0" />
 			<defence physical="351.95530726257" magical="219.77616756089" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -3951,8 +3951,8 @@
 			<attack physical="5516.00352513571" magical="212.604604502607" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="308.278313864906" magical="292.990192874036" />
 			<attribute>
-				<attack type="FIRE" value="180" />
-				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4008,8 +4008,8 @@
 			<attack physical="4779.47961396749" magical="529.574245175043" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="398.850574712644" magical="215.849171124009" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4067,8 +4067,8 @@
 			<attack physical="4345.10489212567" magical="168.455045608061" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="278.996865203762" magical="258.991416383018" />
 			<attribute>
-				<attack type="WIND" value="180" />
-				<defence fire="100" water="100" wind="100" earth="50" holy="100" dark="100" />
+				<attack type="WIND" value="200" />
+				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4144,8 +4144,8 @@
 			<attack physical="4555.94812896518" magical="553.531805021303" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="406.857142857143" magical="221.404997642621" />
 			<attribute>
-				<attack type="WIND" value="180" />
-				<defence fire="100" water="100" wind="100" earth="50" holy="100" dark="100" />
+				<attack type="WIND" value="200" />
+				<defence fire="200" water="200" wind="200" earth="150" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4203,8 +4203,8 @@
 			<attack physical="4348.37509150807" magical="529.715464973757" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="398.499097558659" magical="215.695550746297" />
 			<attribute>
-				<attack type="WIND" value="180" />
-				<defence fire="100" water="100" wind="100" earth="50" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4264,8 +4264,8 @@
 			<attack physical="4777.03104227803" magical="578.747562056147" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="414.772727272727" magical="226.897689768977" />
 			<attribute>
-				<attack type="EARTH" value="180" />
-				<defence fire="100" water="100" wind="50" earth="100" holy="100" dark="100" />
+				<attack type="EARTH" value="200" />
+				<defence fire="200" water="200" wind="150" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4321,8 +4321,8 @@
 			<attack physical="4786.82378072591" magical="578.629531748554" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="414.772727272727" magical="226.897689768977" />
 			<attribute>
-				<attack type="FIRE" value="180" />
-				<defence fire="100" water="50" wind="100" earth="100" holy="100" dark="100" />
+				<attack type="FIRE" value="200" />
+				<defence fire="200" water="150" wind="200" earth="200" holy="200" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -4380,8 +4380,8 @@
 			<attack physical="4776.8221890161" magical="578.747562056147" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="414.631855747558" magical="226.882192351467" />
 			<attribute>
-				<attack type="DARK" value="180" />
-				<defence fire="100" water="100" wind="100" earth="100" holy="50" dark="100" />
+				<attack type="DARK" value="200" />
+				<defence fire="200" water="200" wind="200" earth="200" holy="150" dark="200" />
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
@@ -5688,8 +5688,8 @@
 			<attack physical="90600.4447739066" magical="15600.4769693884" critical="4" attackSpeed="253" range="40" type="SWORD" distance="80" width="120" random="10" accuracy="5" />
 			<defence physical="332.972972972973" magical="138.063160017529" />
 			<attribute>
-				<attack type="DARK" value="330" />
-				<defence fire="250" water="250" wind="250" earth="250" holy="200" dark="250" />
+				<attack type="DARK" value="300" />
+				<defence fire="350" water="350" wind="350" earth="350" holy="300" dark="350" />
 			</attribute>
 			<abnormalResist physical="0" magical="0" />
 		</stats>

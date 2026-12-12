@@ -30,6 +30,9 @@ import org.l2jmobius.gameserver.mechanics.script.State;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 
+/**
+ * Test Of Magus (228)
+ */
 public class Q00228_TestOfMagus extends Quest
 {
 	// NPCs
@@ -85,7 +88,6 @@ public class Q00228_TestOfMagus extends Quest
 	
 	// Rewards
 	private static final int MARK_OF_MAGUS = 2840;
-	private static final int DIMENSIONAL_DIAMOND = 7562;
 	
 	public Q00228_TestOfMagus()
 	{
@@ -110,48 +112,72 @@ public class Q00228_TestOfMagus extends Quest
 		{
 			case "30629-04.htm":
 			{
+				if (!st.isCreated() || (player.getLevel() < 39))
+				{
+					break;
+				}
+				
 				st.startQuest();
 				giveItems(player, RUKAL_LETTER, 1);
-				if (!player.getVariables().getBoolean("secondClassChange39", false))
-				{
-					htmltext = "30629-04a.htm";
-					giveItems(player, DIMENSIONAL_DIAMOND, DF_REWARD_39.get(player.getPlayerClass().getId()));
-					player.getVariables().set("secondClassChange39", true);
-				}
 				break;
 			}
 			case "30629-10.htm":
 			{
+				if (!st.isCond(4) || !hasQuestItems(player, GOLDEN_SEED_1, GOLDEN_SEED_2, GOLDEN_SEED_3, LILAC_CHARM))
+				{
+					break;
+				}
+				
 				st.setCond(5, true);
-				takeItems(player, GOLDEN_SEED_1, 1);
-				takeItems(player, GOLDEN_SEED_2, 1);
-				takeItems(player, GOLDEN_SEED_3, 1);
-				takeItems(player, LILAC_CHARM, 1);
+				takeItems(player, GOLDEN_SEED_1, -1);
+				takeItems(player, GOLDEN_SEED_2, -1);
+				takeItems(player, GOLDEN_SEED_3, -1);
+				takeItems(player, LILAC_CHARM, -1);
 				giveItems(player, SCORE_OF_ELEMENTS, 1);
 				break;
 			}
 			case "30391-02.htm":
 			{
+				if (!st.isCond(1) || !hasQuestItems(player, RUKAL_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(2, true);
-				takeItems(player, RUKAL_LETTER, 1);
+				takeItems(player, RUKAL_LETTER, -1);
 				giveItems(player, PARINA_LETTER, 1);
 				break;
 			}
 			case "30612-02.htm":
 			{
+				if (!st.isCond(2) || !hasQuestItems(player, PARINA_LETTER))
+				{
+					break;
+				}
+				
 				st.setCond(3, true);
-				takeItems(player, PARINA_LETTER, 1);
+				takeItems(player, PARINA_LETTER, -1);
 				giveItems(player, LILAC_CHARM, 1);
 				break;
 			}
 			case "30412-02.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, SYLPH_CHARM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, SYLPH_CHARM, 1);
 				break;
 			}
 			case "30409-03.htm":
 			{
+				if (!st.isStarted() || hasQuestItems(player, SERPENT_CHARM))
+				{
+					break;
+				}
+				
 				playSound(player, QuestSound.ITEMSOUND_QUEST_ITEMGET);
 				giveItems(player, SERPENT_CHARM, 1);
 				break;
@@ -215,13 +241,13 @@ public class Q00228_TestOfMagus extends Quest
 						else if (cond == 6)
 						{
 							htmltext = "30629-12.htm";
-							takeItems(player, SCORE_OF_ELEMENTS, 1);
-							takeItems(player, TONE_OF_EARTH, 1);
-							takeItems(player, TONE_OF_FIRE, 1);
-							takeItems(player, TONE_OF_WATER, 1);
-							takeItems(player, TONE_OF_WIND, 1);
+							takeItems(player, SCORE_OF_ELEMENTS, -1);
+							takeItems(player, TONE_OF_EARTH, -1);
+							takeItems(player, TONE_OF_FIRE, -1);
+							takeItems(player, TONE_OF_WATER, -1);
+							takeItems(player, TONE_OF_WIND, -1);
 							giveItems(player, MARK_OF_MAGUS, 1);
-							addExpAndSp(player, 139039, 40000);
+							addExpAndSp(player, 50000, 6400);
 							player.broadcastPacket(new SocialAction(player.getObjectId(), 3));
 							st.exitQuest(false, true);
 						}
@@ -281,7 +307,7 @@ public class Q00228_TestOfMagus extends Quest
 								{
 									htmltext = "30413-03.htm";
 									takeItems(player, DAZZLING_DROP, 20);
-									takeItems(player, UNDINE_CHARM, 1);
+									takeItems(player, UNDINE_CHARM, -1);
 									giveItems(player, TONE_OF_WATER, 1);
 									
 									if (hasQuestItems(player, TONE_OF_FIRE, TONE_OF_WIND, TONE_OF_EARTH))
@@ -325,7 +351,7 @@ public class Q00228_TestOfMagus extends Quest
 								{
 									htmltext = "30411-03.htm";
 									takeItems(player, FLAME_CRYSTAL, 5);
-									takeItems(player, SALAMANDER_CHARM, 1);
+									takeItems(player, SALAMANDER_CHARM, -1);
 									giveItems(player, TONE_OF_FIRE, 1);
 									
 									if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_WIND, TONE_OF_EARTH))
@@ -368,7 +394,7 @@ public class Q00228_TestOfMagus extends Quest
 								{
 									htmltext = "30412-04.htm";
 									takeItems(player, HARPY_FEATHER, 20);
-									takeItems(player, SYLPH_CHARM, 1);
+									takeItems(player, SYLPH_CHARM, -1);
 									takeItems(player, WINDSUS_MANE, 10);
 									takeItems(player, WYRM_WINGBONE, 10);
 									giveItems(player, TONE_OF_WIND, 1);
@@ -414,7 +440,7 @@ public class Q00228_TestOfMagus extends Quest
 									takeItems(player, EN_IRONGOLEM_SCRAP, 10);
 									takeItems(player, EN_MONSTEREYE_SHELL, 10);
 									takeItems(player, EN_STONEGOLEM_POWDER, 10);
-									takeItems(player, SERPENT_CHARM, 1);
+									takeItems(player, SERPENT_CHARM, -1);
 									giveItems(player, TONE_OF_EARTH, 1);
 									
 									if (hasQuestItems(player, TONE_OF_WATER, TONE_OF_FIRE, TONE_OF_WIND))
