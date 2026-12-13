@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="22602" level="73" type="Monster" name="Mutant Bird">
+	<npc id="22602" level="73" type="Monster" name="突變鳥">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -78,7 +78,7 @@
 			<height normal="85" />
 		</collision>
 	</npc>
-	<npc id="22603" level="74" type="Monster" name="Mutant Bird">
+	<npc id="22603" level="74" type="Monster" name="突變鳥">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -160,7 +160,7 @@
 			<height normal="85" />
 		</collision>
 	</npc>
-	<npc id="22604" level="74" type="Monster" name="Dra Hawk">
+	<npc id="22604" level="74" type="Monster" name="龍鷹">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -237,7 +237,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22605" level="75" type="Monster" name="Dra Hawk">
+	<npc id="22605" level="75" type="Monster" name="龍鷹">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -314,7 +314,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22606" level="76" type="Monster" name="Floating Skeleton">
+	<npc id="22606" level="76" type="Monster" name="浮游骷髏">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -398,7 +398,7 @@
 			<height normal="39" />
 		</collision>
 	</npc>
-	<npc id="22607" level="77" type="Monster" name="Floating Skeleton">
+	<npc id="22607" level="77" type="Monster" name="浮游骷髏">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -470,7 +470,7 @@
 			<height normal="39" />
 		</collision>
 	</npc>
-	<npc id="22608" level="75" type="Monster" name="Floating Zombie">
+	<npc id="22608" level="75" type="Monster" name="浮游殭屍">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -539,7 +539,7 @@
 			<height normal="50" />
 		</collision>
 	</npc>
-	<npc id="22609" level="76" type="Monster" name="Floating Zombie">
+	<npc id="22609" level="76" type="Monster" name="浮游殭屍">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -612,7 +612,7 @@
 			<height normal="50" />
 		</collision>
 	</npc>
-	<npc id="22610" level="75" type="Monster" name="Mutated Drake Wing">
+	<npc id="22610" level="75" type="Monster" name="變種龍獸翼">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -688,7 +688,7 @@
 			<height normal="63" />
 		</collision>
 	</npc>
-	<npc id="22611" level="76" type="Monster" name="Mutated Drake Wing">
+	<npc id="22611" level="76" type="Monster" name="變種龍獸翼">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -768,7 +768,7 @@
 			<height normal="63" />
 		</collision>
 	</npc>
-	<npc id="22612" level="76" type="Monster" name="Drak">
+	<npc id="22612" level="76" type="Monster" name="德拉克">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -851,7 +851,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22613" level="77" type="Monster" name="Drak">
+	<npc id="22613" level="77" type="Monster" name="德拉克">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -932,7 +932,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22614" level="74" type="Monster" name="Vulture Rider">
+	<npc id="22614" level="74" type="Monster" name="禿鷹騎士">
 		<parameters>
 			<param name="MoveAroundSocial" value="105" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -1018,7 +1018,7 @@
 			<height normal="90" />
 		</collision>
 	</npc>
-	<npc id="22615" level="75" type="Monster" name="Vulture Rider">
+	<npc id="22615" level="75" type="Monster" name="禿鷹騎士">
 		<parameters>
 			<param name="MoveAroundSocial" value="105" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -1098,7 +1098,7 @@
 			<height normal="90" />
 		</collision>
 	</npc>
-	<npc id="22617" level="82" type="Monster" name="Spiked Stakato">
+	<npc id="22617" level="82" type="Monster" name="釘刺司塔卡拓">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4032" level="9" />
 		</parameters>
@@ -1157,7 +1157,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22618" level="82" type="Monster" name="Spiked Stakato Worker">
+	<npc id="22618" level="82" type="Monster" name="釘刺司塔卡拓工人">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4067" level="9" />
 		</parameters>
@@ -1217,7 +1217,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22619" level="82" type="Monster" name="Spiked Stakato Guard">
+	<npc id="22619" level="82" type="Monster" name="釘刺司塔卡拓警備兵">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4067" level="9" />
 		</parameters>
@@ -1277,7 +1277,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22620" level="82" type="Monster" name="Female Spiked Stakato">
+	<npc id="22620" level="82" type="Monster" name="雌性釘刺司塔卡拓">
 		<parameters>
 			<param name="ai_type" value="n_spike_stakato_guard" />
 			<param name="silhouette" value="22619" />
@@ -1346,7 +1346,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22621" level="82" type="Monster" name="Male Spiked Stakato">
+	<npc id="22621" level="82" type="Monster" name="雄性釘刺司塔卡拓">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22620" count="1" respawnTime="0" weightPoint="1" /> <!-- Female Spiked Stakato -->
@@ -1416,7 +1416,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22622" level="83" type="Monster" name="Male Spiked Stakato">
+	<npc id="22622" level="83" type="Monster" name="雄性釘刺司塔卡拓">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4232" level="9" />
 			<skill name="SelfRangeDDMagic" id="4571" level="7" />
@@ -1483,7 +1483,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22623" level="82" type="Monster" name="Spiked Stakato Wizard">
+	<npc id="22623" level="82" type="Monster" name="釘刺司塔卡拓巫師">
 		<parameters>
 			<skill name="W_LongRangeDDMagic" id="4563" level="9" />
 			<skill name="W_ShortRangeDDMagic" id="4257" level="9" />
@@ -1545,7 +1545,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22624" level="82" type="Monster" name="Cannibal Stakato Minion">
+	<npc id="22624" level="82" type="Monster" name="食人司塔卡拓部下">
 		<parameters>
 			<skill name="PhysicalSpecial1" id="4232" level="8" />
 			<skill name="PhysicalSpecial2" id="6167" level="9" />
@@ -1610,7 +1610,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22625" level="83" type="Monster" name="Cannibal Stakato Warchief">
+	<npc id="22625" level="83" type="Monster" name="食人司塔卡拓首領">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22624" count="1" respawnTime="0" weightPoint="1" /> <!-- Cannibal Stakato Minion -->
@@ -1681,7 +1681,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22626" level="83" type="Monster" name="Cannibal Stakato Warchief">
+	<npc id="22626" level="83" type="Monster" name="食人司塔卡拓首領">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22624" count="3" respawnTime="360" weightPoint="1" /> <!-- Cannibal Stakato Minion -->
@@ -1750,7 +1750,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22627" level="83" type="Monster" name="Spiked Stakato Warrior">
+	<npc id="22627" level="83" type="Monster" name="釘刺司塔卡拓士兵">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4032" level="9" />
 		</parameters>
@@ -1809,7 +1809,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22628" level="83" type="Monster" name="Spiked Stakato Drone">
+	<npc id="22628" level="83" type="Monster" name="雄性釘刺司塔卡拓">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4232" level="9" />
 		</parameters>
@@ -1869,7 +1869,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22629" level="83" type="Monster" name="Spiked Stakato Guard Captain">
+	<npc id="22629" level="83" type="Monster" name="釘刺司塔卡拓警衛隊長">
 		<parameters>
 			<skill name="PhysicalSpecial" id="4032" level="9" />
 		</parameters>
@@ -1929,7 +1929,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22630" level="83" type="Monster" name="Spiked Stakato Nurse">
+	<npc id="22630" level="83" type="Monster" name="釘刺司塔卡拓褓姆">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22632" count="1" respawnTime="0" weightPoint="1" /> <!-- Spiked Stakato Baby -->
@@ -1999,7 +1999,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22631" level="83" type="Monster" name="Spiked Stakato Nurse">
+	<npc id="22631" level="83" type="Monster" name="釘刺司塔卡拓褓姆">
 		<parameters>
 			<skill name="DDMagic1" id="4100" level="9" />
 			<skill name="DDMagic2" id="4078" level="9" />
@@ -2065,7 +2065,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22632" level="82" type="Monster" name="Spiked Stakato Baby">
+	<npc id="22632" level="82" type="Monster" name="釘刺司塔卡拓幼蟲">
 		<parameters>
 			<param name="ai_type" value="n_spike_stakato_raider" />
 			<param name="silhouette" value="22629" />
@@ -2132,7 +2132,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22633" level="83" type="Monster" name="Spiked Stakato Shaman">
+	<npc id="22633" level="83" type="Monster" name="釘刺司塔卡拓咒術士">
 		<parameters>
 			<skill name="W_LongRangeDDMagic" id="4563" level="9" />
 			<skill name="W_ShortRangeDDMagic" id="4158" level="9" />
@@ -2196,7 +2196,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22634" level="78" type="Monster" name="Scarlet Stakato Worker">
+	<npc id="22634" level="78" type="Monster" name="緋紅司塔卡拓工人">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" />
@@ -2250,7 +2250,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22635" level="78" type="Monster" name="Scarlet Stakato Soldier">
+	<npc id="22635" level="78" type="Monster" name="緋紅司塔卡拓士兵">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4580" level="9" />
@@ -2304,7 +2304,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22636" level="78" type="Monster" name="Scarlet Stakato Noble">
+	<npc id="22636" level="78" type="Monster" name="緋紅司塔卡拓貴族">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
@@ -2358,7 +2358,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22637" level="78" type="Monster" name="Tepra Scorpion">
+	<npc id="22637" level="78" type="Monster" name="帝芙拉天蠍">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" />
@@ -2412,7 +2412,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22638" level="78" type="Monster" name="Tepra Scarab">
+	<npc id="22638" level="78" type="Monster" name="帝芙拉聖甲蟲">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" />
@@ -2466,7 +2466,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22639" level="78" type="Monster" name="Assassin Beetle">
+	<npc id="22639" level="78" type="Monster" name="暗殺甲蟲">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
@@ -2521,7 +2521,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22640" level="78" type="Monster" name="Mercenary of Destruction">
+	<npc id="22640" level="78" type="Monster" name="破滅的傭兵">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
@@ -2577,7 +2577,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22641" level="78" type="Monster" name="Knight of Destruction">
+	<npc id="22641" level="78" type="Monster" name="破滅的騎士">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" />
@@ -2631,7 +2631,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22642" level="78" type="Monster" name="Lava-spawn Golem">
+	<npc id="22642" level="78" type="Monster" name="熔岩高崙">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Probablity" value="2000" />
@@ -2687,7 +2687,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22643" level="78" type="Monster" name="Magma Golem">
+	<npc id="22643" level="78" type="Monster" name="岩漿高崙">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill02_Probablity" value="2000" />
@@ -2744,7 +2744,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22644" level="78" type="Monster" name="Arimanes of Destruction">
+	<npc id="22644" level="78" type="Monster" name="破滅的亞利曼那斯">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4589" level="9" />
@@ -2802,7 +2802,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22645" level="78" type="Monster" name="Balor of Destruction">
+	<npc id="22645" level="78" type="Monster" name="破滅的巴羅爾">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4599" level="9" />
@@ -2861,7 +2861,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22646" level="78" type="Monster" name="Ashuras of Destruction">
+	<npc id="22646" level="78" type="Monster" name="破滅的阿修拉斯">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_AttackSplash" value="1" />
@@ -2919,7 +2919,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22647" level="78" type="Monster" name="Lavasillisk">
+	<npc id="22647" level="78" type="Monster" name="熔岩邪惡蜥蜴">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" /> <!-- NPC Fire Burn -->
@@ -2971,7 +2971,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22648" level="78" type="Monster" name="Blazing Ifrit">
+	<npc id="22648" level="78" type="Monster" name="熾熱的伊佛利特">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4605" level="9" />
@@ -3023,7 +3023,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22649" level="78" type="Monster" name="Magma Drake">
+	<npc id="22649" level="78" type="Monster" name="岩漿龍獸">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4560" level="9" />
@@ -3075,7 +3075,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22680" level="81" type="Monster" name="Grave Robber Worker" title="Lunatic">
+	<npc id="22680" level="81" type="Monster" name="盜墓者工人" title="Lunatic">
 		<parameters>
 			<skill name="Skill01_ID" id="5082" level="1" />
 			<skill name="SelfBuff" id="6145" level="1" />
@@ -3150,7 +3150,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22681" level="82" type="Monster" name="Grave Robber Warrior" title="Lunatic">
+	<npc id="22681" level="82" type="Monster" name="盜墓者戰士" title="Lunatic">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
 			<skill name="Skill01_ID" id="5082" level="1" />
@@ -3228,7 +3228,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22689" level="82" type="Monster" name="Spelunking Bug">
+	<npc id="22689" level="82" type="Monster" name="礦山蟲">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="SelfBuff" id="6145" level="1" />
@@ -3304,7 +3304,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22690" level="82" type="Monster" name="Earth Wyrm's Descendant">
+	<npc id="22690" level="82" type="Monster" name="地蟲的後裔">
 		<parameters>
 			<param name="DeBuffProb" value="5000" />
 			<skill name="Skill01_ID" id="4582" level="9" />
@@ -3380,7 +3380,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22691" level="81" type="Monster" name="Ragna Orc" title="Possessed">
+	<npc id="22691" level="81" type="Monster" name="羅格那獸人" title="Possessed">
 		<parameters>
 			<skill name="Skill01_ID" id="4032" level="9" />
 		</parameters>
@@ -3458,7 +3458,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22692" level="82" type="Monster" name="Ragna Orc Warrior" title="Possessed">
+	<npc id="22692" level="82" type="Monster" name="羅格那獸人戰士" title="Possessed">
 		<parameters>
 			<param name="BuffDelay" value="10" />
 			<skill name="Skill01_ID" id="4032" level="9" />
@@ -3539,7 +3539,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22693" level="82" type="Monster" name="Ragna Orc Hero" title="Possessed">
+	<npc id="22693" level="82" type="Monster" name="羅格那獸人英雄" title="Possessed">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="BuffDelay" value="10" />
@@ -3629,7 +3629,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22694" level="82" type="Monster" name="Ragna Orc Commander" title="Possessed">
+	<npc id="22694" level="82" type="Monster" name="羅格那獸人司令官" title="Possessed">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<minions name="Privates1">
@@ -3721,7 +3721,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22695" level="81" type="Monster" name="Ragna Orc Healer" title="Possessed">
+	<npc id="22695" level="81" type="Monster" name="羅格那獸人治療師" title="Possessed">
 		<parameters>
 			<param name="HealProb" value="3333" />
 			<param name="SelfRangeHealProb" value="1500" />
@@ -3803,7 +3803,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22696" level="81" type="Monster" name="Ragna Orc Shaman" title="Possessed">
+	<npc id="22696" level="81" type="Monster" name="羅格那獸人咒術士" title="Possessed">
 		<parameters>
 			<param name="SelfRangeHealProb" value="1000" />
 			<param name="Skill01_Probablity" value="10000" />
@@ -3892,7 +3892,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22697" level="82" type="Monster" name="Ragna Orc Seer" title="Possessed">
+	<npc id="22697" level="82" type="Monster" name="羅格那獸人預言者" title="Possessed">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="DeBuffProb" value="2000" />
@@ -3988,7 +3988,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22698" level="81" type="Monster" name="Ragna Orc Archer" title="Possessed">
+	<npc id="22698" level="81" type="Monster" name="羅格那獸人射手" title="Possessed">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4040" level="9" />
@@ -4067,7 +4067,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22699" level="82" type="Monster" name="Ragna Orc Sniper" title="Possessed">
+	<npc id="22699" level="82" type="Monster" name="羅格那獸人狙擊手" title="Possessed">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="4040" level="9" />

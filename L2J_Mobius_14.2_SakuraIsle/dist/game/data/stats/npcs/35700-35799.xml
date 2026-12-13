@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="35700" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35700" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -46,7 +46,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35701" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35701" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -95,7 +95,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35702" level="105" type="Defender" name="Rebel Commander" title="Southern Fortress">
+	<npc id="35702" level="105" type="Defender" name="叛亂軍隊長" title="Southern Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -171,7 +171,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35703" level="103" type="Defender" name="Rebel Elite Soldier" title="Southern Fortress">
+	<npc id="35703" level="103" type="Defender" name="叛亂軍精銳兵" title="Southern Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -237,7 +237,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35704" level="103" type="Defender" name="Rebel Private" title="Southern Fortress">
+	<npc id="35704" level="103" type="Defender" name="叛亂軍士兵" title="Southern Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -299,7 +299,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35705" level="102" type="Defender" name="Guardsman" title="Southern Fortress">
+	<npc id="35705" level="102" type="Defender" name="禁衛兵" title="Southern Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -364,7 +364,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35706" level="102" type="Defender" name="Protector" title="Southern Fortress">
+	<npc id="35706" level="102" type="Defender" name="護衛兵" title="Southern Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -429,7 +429,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35707" level="75" type="Folk" name="Main Machine" title="Control Room">
+	<npc id="35707" level="75" type="Folk" name="主機械裝置" title="Control Room">
 		<parameters>
 			<param name="barrack_id" value="3" />
 			<param name="fortress_id" value="102" />
@@ -480,7 +480,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="35708" level="75" type="Folk" name="Backup Power Unit" title="Control Room">
+	<npc id="35708" level="75" type="Folk" name="輔助電力裝置" title="Control Room">
 		<parameters>
 			<param name="broadcast_range" value="2000" />
 		</parameters>
@@ -526,7 +526,7 @@
 			<height normal="15.5" />
 		</collision>
 	</npc>
-	<npc id="35709" level="75" type="Folk" name="Control Panel" title="Control Room">
+	<npc id="35709" level="75" type="Folk" name="控制裝置" title="Control Room">
 		<parameters>
 			<param name="barrack_id" value="3" />
 			<param name="fortress_id" value="102" />
@@ -576,7 +576,7 @@
 			<height normal="42.5" />
 		</collision>
 	</npc>
-	<npc id="35710" level="75" type="Folk" name="Power Control Unit" title="Control Room">
+	<npc id="35710" level="75" type="Folk" name="電力控制裝置" title="Control Room">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -618,7 +618,7 @@
 			<height normal="59.5" />
 		</collision>
 	</npc>
-	<npc id="35711" level="105" type="Defender" name="Dwarven Gunner">
+	<npc id="35711" level="105" type="Defender" name="砲兵矮人">
 		<parameters>
 			<param name="MoveAroundSocial" value="165" />
 			<param name="MoveAroundSocial1" value="165" />
@@ -692,7 +692,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35712" level="103" type="Defender" name="Scout Golem" title="Control Room">
+	<npc id="35712" level="103" type="Defender" name="偵查高崙" title="Control Room">
 		<parameters>
 			<param name="MoveAroundSocial" value="30" />
 			<param name="MoveAroundSocial1" value="30" />
@@ -753,7 +753,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35713" level="105" type="FortCommander" name="Garrison Chief" title="Garrison">
+	<npc id="35713" level="105" type="FortCommander" name="守備隊長" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -835,7 +835,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35714" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35714" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -903,7 +903,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35715" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35715" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -969,7 +969,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35716" level="105" type="FortCommander" name="Support Unit Captain" title="Support Unit">
+	<npc id="35716" level="105" type="FortCommander" name="支援隊長" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -1057,7 +1057,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35717" level="102" type="Defender" name="Mage" title="Support Unit">
+	<npc id="35717" level="102" type="Defender" name="巫師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="127" />
@@ -1137,7 +1137,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35718" level="102" type="Defender" name="Healer" title="Support Unit">
+	<npc id="35718" level="102" type="Defender" name="牧師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -1209,7 +1209,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35719" level="105" type="FortCommander" name="Archer Commander" title="Archer Unit">
+	<npc id="35719" level="105" type="FortCommander" name="弓兵隊長" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -1281,7 +1281,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35720" level="103" type="Defender" name="Archer" title="Archer Unit">
+	<npc id="35720" level="103" type="Defender" name="弓兵隊員" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -1348,7 +1348,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35721" level="105" type="FortCommander" name="General" title="Officers' Barracks">
+	<npc id="35721" level="105" type="FortCommander" name="將軍" title="Officers' Barracks">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -1420,7 +1420,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35722" level="105" type="Defender" name="Minister" title="Officers' Barracks">
+	<npc id="35722" level="105" type="Defender" name="將官" title="Officers' Barracks">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -1490,7 +1490,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35723" level="80" type="Monster" name="Ballista" title="Southern Fortress">
+	<npc id="35723" level="80" type="Monster" name="弩砲" title="Southern Fortress">
 		<parameters>
 			<param name="FameValue" value="30" />
 			<param name="Armor" value="60" />
@@ -1535,7 +1535,7 @@
 			<height normal="59" />
 		</collision>
 	</npc>
-	<npc id="35724" level="105" type="Monster" name="Mercenary Captain">
+	<npc id="35724" level="105" type="Monster" name="傭兵隊隊長">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1624,7 +1624,7 @@
 			<height normal="24.5" />
 		</collision>
 	</npc>
-	<npc id="35725" level="103" type="Monster" name="Mercenary Private">
+	<npc id="35725" level="103" type="Monster" name="傭兵隊士兵">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -1674,7 +1674,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35726" level="20" type="Folk" name="Flagpole">
+	<npc id="35726" level="20" type="Folk" name="旗桿">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1711,7 +1711,7 @@
 			<height normal="72.5" />
 		</collision>
 	</npc>
-	<npc id="35727" level="75" type="FortManager" name="Foreman" title="Hive Fortress">
+	<npc id="35727" level="75" type="FortManager" name="監督官" title="Hive Fortress">
 		<parameters>
 			<param name="fnAgitBuff" value="fortressbuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -1759,7 +1759,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35728" level="75" type="Folk" name="Suspicious Merchant" title="Hive Fortress">
+	<npc id="35728" level="75" type="Folk" name="可疑的商人" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -1805,7 +1805,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35729" level="75" type="Folk" name="Garrison Chief" title="Hive Fortress">
+	<npc id="35729" level="75" type="Folk" name="守備隊長" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -1854,7 +1854,7 @@
 			<height normal="23.75" />
 		</collision>
 	</npc>
-	<npc id="35730" level="75" type="Folk" name="Archer Commander" title="Hive Fortress">
+	<npc id="35730" level="75" type="Folk" name="弓兵隊長" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -1895,7 +1895,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35731" level="75" type="Folk" name="Support Unit Captain" title="Hive Fortress">
+	<npc id="35731" level="75" type="Folk" name="支援隊長" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -1936,7 +1936,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35732" level="75" type="Folk" name="Chief Engineer" title="Hive Fortress">
+	<npc id="35732" level="75" type="Folk" name="工兵隊管理員" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="144" />
@@ -1977,7 +1977,7 @@
 			<height normal="19" />
 		</collision>
 	</npc>
-	<npc id="35733" level="75" type="FortLogistics" name="Supply Officer" title="Hive Fortress">
+	<npc id="35733" level="75" type="FortLogistics" name="補給整備官" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="88" />
@@ -2038,7 +2038,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="35734" level="100" type="Monster" name="Supplies">
+	<npc id="35734" level="100" type="Monster" name="寶物箱子">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2076,7 +2076,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="35735" level="75" type="Folk" name="Warder" title="Hive Fortress">
+	<npc id="35735" level="75" type="Folk" name="收容所管理人" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2124,7 +2124,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35736" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35736" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2170,7 +2170,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35737" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35737" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2216,7 +2216,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35738" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35738" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2265,7 +2265,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35739" level="105" type="Defender" name="Rebel Commander" title="Hive Fortress">
+	<npc id="35739" level="105" type="Defender" name="叛亂軍隊長" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -2341,7 +2341,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35740" level="103" type="Defender" name="Rebel Elite Soldier" title="Hive Fortress">
+	<npc id="35740" level="103" type="Defender" name="叛亂軍精銳兵" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2407,7 +2407,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35741" level="103" type="Defender" name="Rebel Private" title="Hive Fortress">
+	<npc id="35741" level="103" type="Defender" name="叛亂軍士兵" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -2469,7 +2469,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35742" level="102" type="Defender" name="Guardsman" title="Hive Fortress">
+	<npc id="35742" level="102" type="Defender" name="禁衛兵" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2534,7 +2534,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35743" level="102" type="Defender" name="Protector" title="Hive Fortress">
+	<npc id="35743" level="102" type="Defender" name="護衛兵" title="Hive Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -2599,7 +2599,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35744" level="75" type="Folk" name="Power Control Unit" title="Control Room">
+	<npc id="35744" level="75" type="Folk" name="電力控制裝置" title="Control Room">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2641,7 +2641,7 @@
 			<height normal="59.5" />
 		</collision>
 	</npc>
-	<npc id="35745" level="105" type="Defender" name="Dwarven Gunner">
+	<npc id="35745" level="105" type="Defender" name="砲兵矮人">
 		<parameters>
 			<param name="MoveAroundSocial" value="165" />
 			<param name="MoveAroundSocial1" value="165" />
@@ -2714,7 +2714,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35746" level="105" type="FortCommander" name="Garrison Chief" title="Garrison">
+	<npc id="35746" level="105" type="FortCommander" name="守備隊長" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -2796,7 +2796,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35747" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35747" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2864,7 +2864,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35748" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35748" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -2930,7 +2930,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35749" level="105" type="FortCommander" name="Support Unit Captain" title="Support Unit">
+	<npc id="35749" level="105" type="FortCommander" name="支援隊長" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -3018,7 +3018,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35750" level="102" type="Defender" name="Mage" title="Support Unit">
+	<npc id="35750" level="102" type="Defender" name="巫師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="127" />
@@ -3098,7 +3098,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35751" level="102" type="Defender" name="Healer" title="Support Unit">
+	<npc id="35751" level="102" type="Defender" name="牧師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -3170,7 +3170,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35752" level="105" type="FortCommander" name="Archer Commander" title="Archer Unit">
+	<npc id="35752" level="105" type="FortCommander" name="弓兵隊長" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -3242,7 +3242,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35753" level="103" type="Defender" name="Archer" title="Archer Unit">
+	<npc id="35753" level="103" type="Defender" name="弓兵隊員" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -3309,7 +3309,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35754" level="80" type="Monster" name="Ballista" title="Hive Fortress">
+	<npc id="35754" level="80" type="Monster" name="弩砲" title="Hive Fortress">
 		<parameters>
 			<param name="FameValue" value="30" />
 			<param name="Armor" value="60" />
@@ -3354,7 +3354,7 @@
 			<height normal="59" />
 		</collision>
 	</npc>
-	<npc id="35755" level="105" type="Monster" name="Mercenary Captain">
+	<npc id="35755" level="105" type="Monster" name="傭兵隊隊長">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3443,7 +3443,7 @@
 			<height normal="24.5" />
 		</collision>
 	</npc>
-	<npc id="35756" level="103" type="Monster" name="Mercenary Private">
+	<npc id="35756" level="103" type="Monster" name="傭兵隊士兵">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -3493,7 +3493,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35757" level="20" type="Folk" name="Flagpole">
+	<npc id="35757" level="20" type="Folk" name="旗桿">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3530,7 +3530,7 @@
 			<height normal="72.5" />
 		</collision>
 	</npc>
-	<npc id="35758" level="75" type="FortManager" name="Foreman" title="Valley Fortress">
+	<npc id="35758" level="75" type="FortManager" name="監督官" title="Valley Fortress">
 		<parameters>
 			<param name="fnAgitBuff" value="fortressbuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -3578,7 +3578,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35759" level="75" type="Folk" name="Suspicious Merchant" title="Valley Fortress">
+	<npc id="35759" level="75" type="Folk" name="可疑的商人" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -3624,7 +3624,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35760" level="75" type="Folk" name="Garrison Chief" title="Valley Fortress">
+	<npc id="35760" level="75" type="Folk" name="守備隊長" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -3673,7 +3673,7 @@
 			<height normal="23.75" />
 		</collision>
 	</npc>
-	<npc id="35761" level="75" type="Folk" name="Archer Commander" title="Valley Fortress">
+	<npc id="35761" level="75" type="Folk" name="弓兵隊長" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -3714,7 +3714,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35762" level="75" type="Folk" name="General" title="Valley Fortress">
+	<npc id="35762" level="75" type="Folk" name="將軍" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -3756,7 +3756,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="35763" level="75" type="Folk" name="Support Unit Captain" title="Valley Fortress">
+	<npc id="35763" level="75" type="Folk" name="支援隊長" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -3797,7 +3797,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35764" level="75" type="Folk" name="Chief Engineer" title="Valley Fortress">
+	<npc id="35764" level="75" type="Folk" name="工兵隊管理員" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="144" />
@@ -3838,7 +3838,7 @@
 			<height normal="19" />
 		</collision>
 	</npc>
-	<npc id="35765" level="75" type="FortLogistics" name="Supply Officer" title="Valley Fortress">
+	<npc id="35765" level="75" type="FortLogistics" name="補給整備官" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="88" />
@@ -3899,7 +3899,7 @@
 			<height normal="17" />
 		</collision>
 	</npc>
-	<npc id="35766" level="100" type="Monster" name="Supplies">
+	<npc id="35766" level="100" type="Monster" name="寶物箱子">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3937,7 +3937,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="35767" level="75" type="Folk" name="Warder" title="Valley Fortress">
+	<npc id="35767" level="75" type="Folk" name="收容所管理人" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -3985,7 +3985,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="35768" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35768" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -4031,7 +4031,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35769" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35769" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -4077,7 +4077,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35770" level="75" type="FortDoorman" name="Gatekeeper">
+	<npc id="35770" level="75" type="FortDoorman" name="守門人">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -4126,7 +4126,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35771" level="105" type="Defender" name="Rebel Commander" title="Valley Fortress">
+	<npc id="35771" level="105" type="Defender" name="叛亂軍隊長" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -4202,7 +4202,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35772" level="103" type="Defender" name="Rebel Elite Soldier" title="Valley Fortress">
+	<npc id="35772" level="103" type="Defender" name="叛亂軍精銳兵" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -4268,7 +4268,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35773" level="103" type="Defender" name="Rebel Private" title="Valley Fortress">
+	<npc id="35773" level="103" type="Defender" name="叛亂軍士兵" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="92" />
@@ -4330,7 +4330,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35774" level="102" type="Defender" name="Guardsman" title="Valley Fortress">
+	<npc id="35774" level="102" type="Defender" name="禁衛兵" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -4395,7 +4395,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35775" level="102" type="Defender" name="Protector" title="Valley Fortress">
+	<npc id="35775" level="102" type="Defender" name="護衛兵" title="Valley Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -4460,7 +4460,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35776" level="75" type="Folk" name="Main Machine" title="Control Room">
+	<npc id="35776" level="75" type="Folk" name="主機械裝置" title="Control Room">
 		<parameters>
 			<param name="barrack_id" value="3" />
 			<param name="fortress_id" value="104" />
@@ -4511,7 +4511,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="35777" level="75" type="Folk" name="Backup Power Unit" title="Control Room">
+	<npc id="35777" level="75" type="Folk" name="輔助電力裝置" title="Control Room">
 		<parameters>
 			<param name="broadcast_range" value="2000" />
 		</parameters>
@@ -4557,7 +4557,7 @@
 			<height normal="15.5" />
 		</collision>
 	</npc>
-	<npc id="35778" level="75" type="Folk" name="Control Panel" title="Control Room">
+	<npc id="35778" level="75" type="Folk" name="控制裝置" title="Control Room">
 		<parameters>
 			<param name="barrack_id" value="3" />
 			<param name="fortress_id" value="104" />
@@ -4607,7 +4607,7 @@
 			<height normal="42.5" />
 		</collision>
 	</npc>
-	<npc id="35779" level="75" type="Folk" name="Power Control Unit" title="Control Room">
+	<npc id="35779" level="75" type="Folk" name="電力控制裝置" title="Control Room">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -4649,7 +4649,7 @@
 			<height normal="59.5" />
 		</collision>
 	</npc>
-	<npc id="35780" level="105" type="Defender" name="Dwarven Gunner">
+	<npc id="35780" level="105" type="Defender" name="砲兵矮人">
 		<parameters>
 			<param name="MoveAroundSocial" value="165" />
 			<param name="MoveAroundSocial1" value="165" />
@@ -4723,7 +4723,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35781" level="103" type="Defender" name="Scout Golem" title="Control Room">
+	<npc id="35781" level="103" type="Defender" name="偵查高崙" title="Control Room">
 		<parameters>
 			<param name="MoveAroundSocial" value="30" />
 			<param name="MoveAroundSocial1" value="30" />
@@ -4784,7 +4784,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35782" level="105" type="FortCommander" name="Garrison Chief" title="Garrison">
+	<npc id="35782" level="105" type="FortCommander" name="守備隊長" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -4866,7 +4866,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35783" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35783" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -4934,7 +4934,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35784" level="103" type="Defender" name="Lookout" title="Garrison">
+	<npc id="35784" level="103" type="Defender" name="守備隊員" title="Garrison">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -5000,7 +5000,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35785" level="105" type="FortCommander" name="Support Unit Captain" title="Support Unit">
+	<npc id="35785" level="105" type="FortCommander" name="支援隊長" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -5088,7 +5088,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35786" level="102" type="Defender" name="Mage" title="Support Unit">
+	<npc id="35786" level="102" type="Defender" name="巫師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="127" />
@@ -5168,7 +5168,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35787" level="102" type="Defender" name="Healer" title="Support Unit">
+	<npc id="35787" level="102" type="Defender" name="牧師" title="Support Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -5240,7 +5240,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35788" level="105" type="FortCommander" name="Archer Commander" title="Archer Unit">
+	<npc id="35788" level="105" type="FortCommander" name="弓兵隊長" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />
@@ -5312,7 +5312,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35789" level="103" type="Defender" name="Archer" title="Archer Unit">
+	<npc id="35789" level="103" type="Defender" name="弓兵隊員" title="Archer Unit">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="79" />
@@ -5379,7 +5379,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35790" level="105" type="FortCommander" name="General" title="Officers' Barracks">
+	<npc id="35790" level="105" type="FortCommander" name="將軍" title="Officers' Barracks">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -5451,7 +5451,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35791" level="105" type="Defender" name="Minister" title="Officers' Barracks">
+	<npc id="35791" level="105" type="Defender" name="將官" title="Officers' Barracks">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -5521,7 +5521,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="35792" level="80" type="Monster" name="Ballista" title="Valley Fortress">
+	<npc id="35792" level="80" type="Monster" name="弩砲" title="Valley Fortress">
 		<parameters>
 			<param name="FameValue" value="30" />
 			<param name="Armor" value="60" />
@@ -5566,7 +5566,7 @@
 			<height normal="59" />
 		</collision>
 	</npc>
-	<npc id="35793" level="105" type="Monster" name="Mercenary Captain">
+	<npc id="35793" level="105" type="Monster" name="傭兵隊隊長">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -5655,7 +5655,7 @@
 			<height normal="24.5" />
 		</collision>
 	</npc>
-	<npc id="35794" level="103" type="Monster" name="Mercenary Private">
+	<npc id="35794" level="103" type="Monster" name="傭兵隊士兵">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -5705,7 +5705,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35795" level="20" type="Folk" name="Flagpole">
+	<npc id="35795" level="20" type="Folk" name="旗桿">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -5742,7 +5742,7 @@
 			<height normal="72.5" />
 		</collision>
 	</npc>
-	<npc id="35796" level="75" type="FortManager" name="Foreman" title="Ivory Fortress">
+	<npc id="35796" level="75" type="FortManager" name="監督官" title="Ivory Fortress">
 		<parameters>
 			<param name="fnAgitBuff" value="fortressbuff" />
 			<param name="MoveAroundSocial" value="0" />
@@ -5790,7 +5790,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="35797" level="75" type="Folk" name="Suspicious Merchant" title="Ivory Fortress">
+	<npc id="35797" level="75" type="Folk" name="可疑的商人" title="Ivory Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="140" />
@@ -5836,7 +5836,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="35798" level="75" type="Folk" name="Garrison Chief" title="Ivory Fortress">
+	<npc id="35798" level="75" type="Folk" name="守備隊長" title="Ivory Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -5885,7 +5885,7 @@
 			<height normal="23.75" />
 		</collision>
 	</npc>
-	<npc id="35799" level="75" type="Folk" name="Archer Commander" title="Ivory Fortress">
+	<npc id="35799" level="75" type="Folk" name="弓兵隊長" title="Ivory Fortress">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="105" />

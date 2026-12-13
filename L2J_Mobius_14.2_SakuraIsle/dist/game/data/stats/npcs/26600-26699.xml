@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="26600" level="110" type="Monster" name="Ronin Warrior">
+	<npc id="26600" level="110" type="Monster" name="浪人戰士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -24,7 +24,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26601" level="110" type="Monster" name="Ronin Warrior">
+	<npc id="26601" level="110" type="Monster" name="浪人戰士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -48,7 +48,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26602" level="110" type="Monster" name="Elite Ronin Warrior">
+	<npc id="26602" level="110" type="Monster" name="浪人精銳戰士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -72,7 +72,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26603" level="110" type="Monster" name="Elite Ronin Warrior">
+	<npc id="26603" level="110" type="Monster" name="浪人精銳戰士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -96,7 +96,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26604" level="110" type="Monster" name="Kunoichi">
+	<npc id="26604" level="110" type="Monster" name="女忍者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -120,7 +120,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26605" level="110" type="Monster" name="Kunoichi">
+	<npc id="26605" level="110" type="Monster" name="女忍者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -144,7 +144,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26606" level="110" type="Monster" name="Ninja">
+	<npc id="26606" level="110" type="Monster" name="忍者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -168,7 +168,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26607" level="110" type="Monster" name="Ninja">
+	<npc id="26607" level="110" type="Monster" name="忍者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -192,7 +192,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="26608" level="110" type="Monster" name="Yokai Kitsune">
+	<npc id="26608" level="110" type="Monster" name="妖怪狐獸">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -224,7 +224,7 @@
 			<height normal="39.9" />
 		</collision>
 	</npc>
-	<npc id="26609" level="110" type="Monster" name="Yokai Shooter">
+	<npc id="26609" level="110" type="Monster" name="妖怪弓箭手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -257,7 +257,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26610" level="110" type="Monster" name="Yokai Fighter">
+	<npc id="26610" level="110" type="Monster" name="妖怪武士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -289,7 +289,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26611" level="110" type="RaidBoss" name="Ao Oni" title="Yokai General">
+	<npc id="26611" level="110" type="RaidBoss" name="青鬼魅" title="Yokai General">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -324,7 +324,7 @@
 			<height normal="89" />
 		</collision>
 	</npc>
-	<npc id="26612" level="120" type="Monster" name="Yokai Kitsune">
+	<npc id="26612" level="120" type="Monster" name="妖怪狐獸">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -359,7 +359,7 @@
 			<height normal="39.9" />
 		</collision>
 	</npc>
-	<npc id="26613" level="120" type="Monster" name="Yokai Shooter">
+	<npc id="26613" level="120" type="Monster" name="妖怪弓箭手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -395,7 +395,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26614" level="120" type="Monster" name="Yokai Fighter">
+	<npc id="26614" level="120" type="Monster" name="妖怪武士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -430,7 +430,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26615" level="120" type="RaidBoss" name="Kuro Oni" title="Yokai General">
+	<npc id="26615" level="120" type="RaidBoss" name="黒鬼魅" title="Yokai General">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -467,7 +467,7 @@
 			<height normal="89" />
 		</collision>
 	</npc>
-	<npc id="26616" level="130" type="Monster" name="Yokai Kitsune">
+	<npc id="26616" level="130" type="Monster" name="妖怪狐獸">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -502,7 +502,7 @@
 			<height normal="39.9" />
 		</collision>
 	</npc>
-	<npc id="26617" level="130" type="Monster" name="Yokai Shooter">
+	<npc id="26617" level="130" type="Monster" name="妖怪弓箭手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -538,7 +538,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26618" level="130" type="Monster" name="Yokai Fighter">
+	<npc id="26618" level="130" type="Monster" name="妖怪武士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -573,7 +573,7 @@
 			<height normal="52.9" />
 		</collision>
 	</npc>
-	<npc id="26619" level="130" type="RaidBoss" name="Aka Oni" title="Yokai General">
+	<npc id="26619" level="130" type="RaidBoss" name="赤鬼魅" title="Yokai General">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -610,7 +610,7 @@
 			<height normal="89" />
 		</collision>
 	</npc>
-	<npc id="26620" level="110" type="Monster" name="Chaos Golem Gunner">
+	<npc id="26620" level="110" type="Monster" name="渾沌高崙砲手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -642,7 +642,7 @@
 			<height normal="63.3" />
 		</collision>
 	</npc>
-	<npc id="26621" level="110" type="Monster" name="Chaos Dwarf Guardian">
+	<npc id="26621" level="110" type="Monster" name="渾沌矮人監視兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -675,7 +675,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="26622" level="110" type="Monster" name="Chaos Dwarf Defender">
+	<npc id="26622" level="110" type="Monster" name="渾沌矮人護衛">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -707,7 +707,7 @@
 			<height normal="23.4" />
 		</collision>
 	</npc>
-	<npc id="26623" level="110" type="Monster" name="Chaos Golems' War Machine">
+	<npc id="26623" level="110" type="Monster" name="渾沌高崙戰爭機器">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -739,7 +739,7 @@
 			<height normal="65.3" />
 		</collision>
 	</npc>
-	<npc id="26624" level="110" type="RaidBoss" name="Chaos' Fortress Golem 1" title="New Ultimate Weapon">
+	<npc id="26624" level="110" type="RaidBoss" name="渾沌核心高崙1號" title="New Ultimate Weapon">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -774,7 +774,7 @@
 			<height normal="126" />
 		</collision>
 	</npc>
-	<npc id="26625" level="120" type="Monster" name="Chaos Golem Gunner">
+	<npc id="26625" level="120" type="Monster" name="渾沌高崙砲手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -809,7 +809,7 @@
 			<height normal="63.3" />
 		</collision>
 	</npc>
-	<npc id="26626" level="120" type="Monster" name="Chaos Dwarf Guardian">
+	<npc id="26626" level="120" type="Monster" name="渾沌矮人監視兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -845,7 +845,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="26627" level="120" type="Monster" name="Chaos Dwarf Defender">
+	<npc id="26627" level="120" type="Monster" name="渾沌矮人護衛">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -880,7 +880,7 @@
 			<height normal="23.4" />
 		</collision>
 	</npc>
-	<npc id="26628" level="120" type="Monster" name="Chaos Golems' War Machine">
+	<npc id="26628" level="120" type="Monster" name="渾沌高崙戰爭機器">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -915,7 +915,7 @@
 			<height normal="65.3" />
 		</collision>
 	</npc>
-	<npc id="26629" level="120" type="RaidBoss" name="Chaos' Fortress Golem 2" title="New Ultimate Weapon">
+	<npc id="26629" level="120" type="RaidBoss" name="渾沌核心高崙2號" title="New Ultimate Weapon">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -952,7 +952,7 @@
 			<height normal="126" />
 		</collision>
 	</npc>
-	<npc id="26630" level="130" type="Monster" name="Chaos Golem Gunner">
+	<npc id="26630" level="130" type="Monster" name="渾沌高崙砲手">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -987,7 +987,7 @@
 			<height normal="63.3" />
 		</collision>
 	</npc>
-	<npc id="26631" level="130" type="Monster" name="Chaos Dwarf Guardian">
+	<npc id="26631" level="130" type="Monster" name="渾沌矮人監視兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -1023,7 +1023,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="26632" level="130" type="Monster" name="Chaos Dwarf Defender">
+	<npc id="26632" level="130" type="Monster" name="渾沌矮人護衛">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -1058,7 +1058,7 @@
 			<height normal="23.4" />
 		</collision>
 	</npc>
-	<npc id="26633" level="130" type="Monster" name="Chaos Golems' War Machine">
+	<npc id="26633" level="130" type="Monster" name="渾沌高崙戰爭機器">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1093,7 +1093,7 @@
 			<height normal="65.3" />
 		</collision>
 	</npc>
-	<npc id="26634" level="130" type="RaidBoss" name="Chaos' Fortress Golem 3" title="New Ultimate Weapon">
+	<npc id="26634" level="130" type="RaidBoss" name="渾沌核心高崙3號" title="New Ultimate Weapon">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>

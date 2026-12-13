@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="34600" level="99" type="Folk" name="Chloe" title="Conquest Guide">
+	<npc id="34600" level="99" type="Folk" name="克蘿伊" title="Conquest Guide">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -34,7 +34,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34601" level="99" type="Folk" name="Lilly" title="Happy">
+	<npc id="34601" level="99" type="Folk" name="莉莉" title="Happy">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -60,7 +60,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34602" level="99" type="Folk" name="Catshi Meow-Meow" title="Conquest Adventurer">
+	<npc id="34602" level="99" type="Folk" name="貓貓市喵嗚" title="Conquest Adventurer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -85,7 +85,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34603" level="99" type="Folk" name="Jenny" title="Secret Shop Keeper">
+	<npc id="34603" level="99" type="Folk" name="傑尼" title="Secret Shop Keeper">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -111,7 +111,7 @@
 			<skill id="4416" level="26" /> <!-- Ertheians -->
 		</skillList>
 	</npc>
-	<npc id="34604" level="99" type="Folk" name="Moon Rabbit" title="Full Moon Keeper">
+	<npc id="34604" level="99" type="Folk" name="月兔" title="Full Moon Keeper">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -135,7 +135,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34605" level="99" type="Folk" name="Full Moon" title="Harvest Day">
+	<npc id="34605" level="99" type="Folk" name="圓月" title="Harvest Day">
 		<race>ETC</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -159,7 +159,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34606" level="99" type="Folk" name="Akira" title="BuffToon Event">
+	<npc id="34606" level="99" type="Folk" name="阿基拉" title="BuffToon Event">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -184,7 +184,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34607" level="99" type="Folk" name="Priest Guard" title="Tower of Insolence (7th Floor)">
+	<npc id="34607" level="99" type="Folk" name="祭司團警衛兵" title="Tower of Insolence (7th Floor)">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -210,7 +210,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34608" level="99" type="Folk" name="Priest Guard" title="Tower of Insolence (8th Floor)">
+	<npc id="34608" level="99" type="Folk" name="祭司團警衛兵" title="Tower of Insolence (8th Floor)">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -236,7 +236,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34609" level="99" type="Folk" name="Priest Guard" title="Tower of Insolence (9th Floor)">
+	<npc id="34609" level="99" type="Folk" name="祭司團警衛兵" title="Tower of Insolence (9th Floor)">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -262,7 +262,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34610" level="99" type="Folk" name="Gableena" title="Foreteller">
+	<npc id="34610" level="99" type="Folk" name="小丑蕾娜" title="Foreteller">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -287,7 +287,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34611" level="99" type="Folk" name="Amora" title="Celebrating 18th Anniversary">
+	<npc id="34611" level="99" type="Folk" name="阿摩勒" title="Celebrating 18th Anniversary">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
@@ -313,7 +313,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
 	</npc>
-	<npc id="34612" level="99" type="Folk" name="21st Anniversary Light" title="Undying">
+	<npc id="34612" level="99" type="Folk" name="21週年之光" title="Undying">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -338,7 +338,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34613" level="99" type="Folk" name="Galaxia" title="Earth Angel">
+	<npc id="34613" level="99" type="Folk" name="加洛西亞" title="Earth Angel">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -364,7 +364,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34614" level="99" type="Folk" name="Galaxia's Herald">
+	<npc id="34614" level="99" type="Folk" name="加洛西亞的傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -389,7 +389,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34615" level="99" type="Folk" name="Galaxia's Herald">
+	<npc id="34615" level="99" type="Folk" name="加洛西亞的傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
@@ -414,7 +414,7 @@
 			<skill id="4416" level="8" /> <!-- Angels -->
 		</skillList>
 	</npc>
-	<npc id="34616" level="99" type="Folk" name="Space-temporal Rift">
+	<npc id="34616" level="99" type="Folk" name="時空龜裂">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -439,7 +439,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34617" level="99" type="Folk" name="Teleport Device">
+	<npc id="34617" level="99" type="Folk" name="傳送裝置">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -464,7 +464,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34618" level="99" type="Teleporter" name="Researchers' Teleporter" title="Isle of Prayer's Researcher">
+	<npc id="34618" level="99" type="Teleporter" name="調查團傳送師" title="Isle of Prayer's Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -489,7 +489,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34619" level="99" type="Folk" name="Researchers' Guard" title="Isle of Prayer's Researcher">
+	<npc id="34619" level="99" type="Folk" name="調查團護衛兵" title="Isle of Prayer's Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -515,7 +515,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34620" level="99" type="Folk" name="Floweret" title="Petal Fortune Teller">
+	<npc id="34620" level="99" type="Folk" name="芙拉溫" title="Petal Fortune Teller">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -540,7 +540,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34621" level="99" type="Folk" name="Louis" title="Candy Collector">
+	<npc id="34621" level="99" type="Folk" name="魯伊" title="Candy Collector">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -565,7 +565,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34622" level="99" type="Folk" name="Dois" title="Mail Collector">
+	<npc id="34622" level="99" type="Folk" name="杜伊" title="Mail Collector">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
@@ -590,7 +590,7 @@
 			<skill id="4416" level="13" /> <!-- Fairies -->
 		</skillList>
 	</npc>
-	<npc id="34623" level="99" type="Folk" name="Nymph" title="Blue Earth' Child">
+	<npc id="34623" level="99" type="Folk" name="寧芙" title="Blue Earth' Child">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
@@ -615,7 +615,7 @@
 			<skill id="4416" level="13" /> <!-- Fairies -->
 		</skillList>
 	</npc>
-	<npc id="34624" level="99" type="Teleporter" name="Researchers' Teleporter" title="Alligator Island's Researcher">
+	<npc id="34624" level="99" type="Teleporter" name="調查團傳送師" title="Alligator Island's Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -640,7 +640,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34625" level="99" type="Folk" name="Researchers' Guard" title="Alligator Island's Researcher">
+	<npc id="34625" level="99" type="Folk" name="調查團護衛兵" title="Alligator Island's Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -666,7 +666,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34626" level="99" type="Teleporter" name="Expedition Teleporter" title="Swamp of Screams Expedition">
+	<npc id="34626" level="99" type="Teleporter" name="遠征隊傳送師" title="Swamp of Screams Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -691,7 +691,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34627" level="99" type="Folk" name="Expedition Guard" title="Swamp of Screams Expedition">
+	<npc id="34627" level="99" type="Folk" name="遠征隊護衛兵" title="Swamp of Screams Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -717,7 +717,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34628" level="99" type="Teleporter" name="Expedition Teleporter" title="Blazing Swamp Expedition">
+	<npc id="34628" level="99" type="Teleporter" name="遠征隊傳送師" title="Blazing Swamp Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -742,7 +742,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34629" level="99" type="Folk" name="Expedition Guard" title="Blazing Swamp Expedition">
+	<npc id="34629" level="99" type="Folk" name="遠征隊護衛兵" title="Blazing Swamp Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -768,7 +768,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34630" level="99" type="Teleporter" name="Overseer Teleporter" title="Isle of Souls Observers">
+	<npc id="34630" level="99" type="Teleporter" name="監視團傳送師" title="Isle of Souls Observers">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>KAMAEL</race>
 		<sex>FEMALE</sex>
@@ -794,7 +794,7 @@
 			<skill id="4416" level="25" /> <!-- Kamael -->
 		</skillList>
 	</npc>
-	<npc id="34631" level="99" type="Folk" name="Overseer Marksman" title="Isle of Souls Overseers">
+	<npc id="34631" level="99" type="Folk" name="監視團狙擊兵" title="Isle of Souls Overseers">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>KAMAEL</race>
 		<sex>FEMALE</sex>
@@ -820,7 +820,7 @@
 			<skill id="4416" level="25" /> <!-- Kamael -->
 		</skillList>
 	</npc>
-	<npc id="34632" level="99" type="Teleporter" name="Overseer Teleporter" title="Plunderous Plains Overseers">
+	<npc id="34632" level="99" type="Teleporter" name="監視團傳送師" title="Plunderous Plains Overseers">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -845,7 +845,7 @@
 			<skill id="4416" level="18" /> <!-- Dwarves -->
 		</skillList>
 	</npc>
-	<npc id="34633" level="99" type="Folk" name="Overseer Guardian" title="Plunderous Plains Overseers">
+	<npc id="34633" level="99" type="Folk" name="監視團護衛兵" title="Plunderous Plains Overseers">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -871,7 +871,7 @@
 			<skill id="4416" level="18" /> <!-- Dwarves -->
 		</skillList>
 	</npc>
-	<npc id="34634" level="99" type="Folk" name="Fioren" title="Parnassus' Priestess">
+	<npc id="34634" level="99" type="Folk" name="皮歐蓮" title="Parnassus' Priestess">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -897,7 +897,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34635" level="99" type="Folk" name="Jamoa" title="Expedition Captain">
+	<npc id="34635" level="99" type="Folk" name="查摩爾" title="Expedition Captain">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -922,7 +922,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34636" level="99" type="Folk" name="Pantheon" title="Museum Manager">
+	<npc id="34636" level="99" type="Folk" name="潘提翁" title="Museum Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -947,7 +947,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34637" level="99" type="Folk" name="Morendo">
+	<npc id="34637" level="99" type="Folk" name="摩列多">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
@@ -972,7 +972,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
 	</npc>
-	<npc id="34638" level="99" type="Folk" name="Pomposo">
+	<npc id="34638" level="99" type="Folk" name="封波索">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -997,7 +997,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34639" level="99" type="Folk" name="Dolloroso">
+	<npc id="34639" level="99" type="Folk" name="多羅羅梭">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -1022,7 +1022,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34640" level="99" type="Folk" name="Dolce">
+	<npc id="34640" level="99" type="Folk" name="多采">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -1047,7 +1047,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34641" level="99" type="Folk" name="Cantabile" title="Village Manager">
+	<npc id="34641" level="99" type="Folk" name="卡塔比磊" title="Village Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -1073,7 +1073,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34642" level="99" type="Folk" name="Amoroso" title="Zone 1">
+	<npc id="34642" level="99" type="Folk" name="艾姆婁所" title="Zone 1">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -1098,7 +1098,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34643" level="99" type="Folk" name="Delicato" title="Zone 2">
+	<npc id="34643" level="99" type="Folk" name="鐵禮卡托" title="Zone 2">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -1123,7 +1123,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34644" level="99" type="Folk" name="Comodo" title="Zone 3">
+	<npc id="34644" level="99" type="Folk" name="寇莫哆" title="Zone 3">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -1148,7 +1148,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34645" level="99" type="Folk" name="Noah" title="Aden Mage Guardian">
+	<npc id="34645" level="99" type="Folk" name="諾亞" title="Aden Mage Guardian">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -1173,7 +1173,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34646" level="99" type="Teleporter" name="Lionel Hunter" title="Eva's Knight">
+	<npc id="34646" level="99" type="Teleporter" name="利歐納爾 杭特" title="Eva's Knight">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -1199,7 +1199,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34647" level="99" type="Teleporter" name="Patrol Teleporter" title="Alligator Beach">
+	<npc id="34647" level="99" type="Teleporter" name="偵查隊傳送師" title="Alligator Beach">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -1224,7 +1224,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34648" level="99" type="Folk" name="Patrol Guard" title="Alligator Beach">
+	<npc id="34648" level="99" type="Folk" name="偵查隊護衛兵" title="Alligator Beach">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -1249,7 +1249,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34649" level="99" type="Folk" name="Freya" title="Ice Doll's Owner">
+	<npc id="34649" level="99" type="Folk" name="芙蕾雅" title="Ice Doll's Owner">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -1274,7 +1274,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34650" level="99" type="Folk" name="Benusta" title="Spirit Forest">
+	<npc id="34650" level="99" type="Folk" name="貝努斯塔" title="Spirit Forest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -1299,7 +1299,7 @@
 			<skill id="4416" level="16" /> <!-- Dark Elves -->
 		</skillList>
 	</npc>
-	<npc id="34651" level="99" type="Folk" name="Benusta" title="Ashen Shadow Camp">
+	<npc id="34651" level="99" type="Folk" name="貝努斯塔" title="Ashen Shadow Camp">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -1324,7 +1324,7 @@
 			<skill id="4416" level="16" /> <!-- Dark Elves -->
 		</skillList>
 	</npc>
-	<npc id="34652" level="99" type="Folk" name="Benusta" title="Crystal Prison">
+	<npc id="34652" level="99" type="Folk" name="貝努斯塔" title="Crystal Prison">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -1349,7 +1349,7 @@
 			<skill id="4416" level="16" /> <!-- Dark Elves -->
 		</skillList>
 	</npc>
-	<npc id="34653" level="99" type="Folk" name="Benusta" title="Nightmare Kamaloka">
+	<npc id="34653" level="99" type="Folk" name="貝努斯塔" title="Nightmare Kamaloka">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -1374,7 +1374,7 @@
 			<skill id="4416" level="16" /> <!-- Dark Elves -->
 		</skillList>
 	</npc>
-	<npc id="34654" level="99" type="Folk" name="Benusta" title="Krofin's Nest">
+	<npc id="34654" level="99" type="Folk" name="貝努斯塔" title="Krofin's Nest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -1399,7 +1399,7 @@
 			<skill id="4416" level="16" /> <!-- Dark Elves -->
 		</skillList>
 	</npc>
-	<npc id="34655" level="99" type="Folk" name="Fire Flower" title="Full of Fire Power">
+	<npc id="34655" level="99" type="Folk" name="火焰之花" title="Full of Fire Power">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1424,7 +1424,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34656" level="99" type="Folk" name="Life Flower" title="Filled with Fire Energy">
+	<npc id="34656" level="99" type="Folk" name="生命之花" title="Filled with Fire Energy">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1449,7 +1449,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34657" level="99" type="Folk" name="Power Flower" title="Imbued with Fire Power">
+	<npc id="34657" level="99" type="Folk" name="力量之花" title="Imbued with Fire Power">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1474,7 +1474,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34658" level="99" type="Folk" name="Sacred Fire">
+	<npc id="34658" level="99" type="Folk" name="神聖火">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1499,7 +1499,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34659" level="99" type="Folk" name="Blaze" title="Primal Fire">
+	<npc id="34659" level="99" type="Folk" name="布雷茲" title="Primal Fire">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -1524,7 +1524,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34660" level="99" type="Folk" name="Lilly" title="Celebrating the 19th Anniversary">
+	<npc id="34660" level="99" type="Folk" name="莉莉" title="Celebrating the 19th Anniversary">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -1550,7 +1550,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34661" level="99" type="Folk" name="Fire" title="Teleporter">
+	<npc id="34661" level="99" type="Folk" name="火花" title="Teleporter">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -1575,7 +1575,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34662" level="99" type="Folk" name="Sacred Fire">
+	<npc id="34662" level="99" type="Folk" name="神聖火">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1600,7 +1600,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34663" level="99" type="Folk" name="Fire Power Zealot" title="Fire Keeper">
+	<npc id="34663" level="99" type="Folk" name="管理火之力者" title="Fire Keeper">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1625,7 +1625,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34664" level="99" type="Guard" name="Flame Power Guard" title="Fire Defender">
+	<npc id="34664" level="99" type="Guard" name="蒐集火之力者" title="Fire Defender">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1661,7 +1661,7 @@
 			<height normal="65" />
 		</collision>
 	</npc>
-	<npc id="34665" level="99" type="Folk" name="Teleport Device" title="Conquest">
+	<npc id="34665" level="99" type="Folk" name="傳送裝置" title="Conquest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1686,7 +1686,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34666" level="99" type="Folk" name="Teleport Device" title="Conquest">
+	<npc id="34666" level="99" type="Folk" name="傳送裝置" title="Conquest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1711,7 +1711,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34667" level="99" type="Folk" name="Teleport Device" title="Conquest">
+	<npc id="34667" level="99" type="Folk" name="傳送裝置" title="Conquest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1736,7 +1736,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34668" level="99" type="Folk" name="Casgard" title="Fire Fortress Guide">
+	<npc id="34668" level="99" type="Folk" name="卡司凱德" title="Fire Fortress Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -1761,7 +1761,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34669" level="99" type="Folk" name="Ishrin" title="Fire Fortress Guide">
+	<npc id="34669" level="99" type="Folk" name="伊修琳" title="Fire Fortress Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -1786,7 +1786,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34670" level="99" type="Folk" name="Kellond" title="Fire Fortress Guide">
+	<npc id="34670" level="99" type="Folk" name="凱里歐德" title="Fire Fortress Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -1812,7 +1812,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34671" level="99" type="Guard" name="Elven Village Gardener" title="Shadow of the Mother Tree">
+	<npc id="34671" level="99" type="Guard" name="精靈村莊護衛兵" title="Shadow of the Mother Tree">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -1837,7 +1837,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34672" level="99" type="Folk" name="Rad" title="Soccer Fan">
+	<npc id="34672" level="99" type="Folk" name="雷蒂" title="Soccer Fan">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1862,7 +1862,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34673" level="99" type="Folk" name="Davil" title="Soccer Fan">
+	<npc id="34673" level="99" type="Folk" name="巴特洛" title="Soccer Fan">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1887,7 +1887,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34674" level="99" type="Folk" name="Huny" title="Match Girl">
+	<npc id="34674" level="99" type="Folk" name="哈妮" title="Match Girl">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1909,7 +1909,7 @@
 			<height normal="19" />
 		</collision>
 	</npc>
-	<npc id="34675" level="99" type="Folk" name="Decorated Tree">
+	<npc id="34675" level="99" type="Folk" name="裝飾樹">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1934,7 +1934,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34676" level="99" type="Folk" name="Christmas Tree" title="Happy New Year!">
+	<npc id="34676" level="99" type="Folk" name="聖誕樹" title="Happy New Year!">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -1959,7 +1959,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34677" level="99" type="Folk" name="Black Rabbit" title="2023">
+	<npc id="34677" level="99" type="Folk" name="黑兔" title="2023">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -1984,7 +1984,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34678" level="99" type="Folk" name="Festival Fairy" title="Dano Festival Manager">
+	<npc id="34678" level="99" type="Folk" name="秋蓉" title="Dano Festival Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
@@ -2009,7 +2009,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
 	</npc>
-	<npc id="34679" level="105" type="Folk" name="Herphah">
+	<npc id="34679" level="105" type="Folk" name="海勒芙雅">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -2034,7 +2034,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34680" level="105" type="Folk" name="Teleport Device">
+	<npc id="34680" level="105" type="Folk" name="傳送裝置">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -2059,7 +2059,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34681" level="105" type="Folk" name="Mimic" title="Mysterious Treasure Chest">
+	<npc id="34681" level="105" type="Folk" name="擬身怪" title="Mysterious Treasure Chest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -2084,7 +2084,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="34682" level="99" type="Teleporter" name="Researchers' Teleporter" title="Frost Island Researcher">
+	<npc id="34682" level="99" type="Teleporter" name="調查團傳送師" title="Frost Island Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2109,7 +2109,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34683" level="99" type="Folk" name="Researchers' Guard" title="Frost Island Researcher">
+	<npc id="34683" level="99" type="Folk" name="調查團護衛兵" title="Frost Island Researcher">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2135,7 +2135,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34684" level="99" type="Teleporter" name="Expedition Teleporter" title="Wasteland Expedition">
+	<npc id="34684" level="99" type="Teleporter" name="遠征隊傳送師" title="Wasteland Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -2160,7 +2160,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34685" level="99" type="Folk" name="Expedition Guard" title="Wasteland Expedition">
+	<npc id="34685" level="99" type="Folk" name="遠征隊護衛兵" title="Wasteland Expedition">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>FEMALE</sex>
@@ -2186,7 +2186,7 @@
 			<skill id="4416" level="17" /> <!-- Orcs -->
 		</skillList>
 	</npc>
-	<npc id="34686" level="99" type="Teleporter" name="Overseer Teleporter" title="Elven Forest Observer">
+	<npc id="34686" level="99" type="Teleporter" name="監視團傳送師" title="Elven Forest Observer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2211,7 +2211,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34687" level="99" type="Folk" name="Overseer Guardian" title="Elven Forest Observer">
+	<npc id="34687" level="99" type="Folk" name="監視團護衛兵" title="Elven Forest Observer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2236,7 +2236,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34688" level="99" type="Teleporter" name="Patrol Teleporter" title="Alligator Island">
+	<npc id="34688" level="99" type="Teleporter" name="偵查隊傳送師" title="Alligator Island">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2261,7 +2261,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34689" level="99" type="Folk" name="Patrol Guard" title="Alligator Island">
+	<npc id="34689" level="99" type="Folk" name="偵查隊護衛兵" title="Alligator Island">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2286,7 +2286,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34690" level="99" type="Folk" name="Coco Breeze" title="Event Manager">
+	<npc id="34690" level="99" type="Folk" name="可可微風" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2311,7 +2311,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34691" level="99" type="Folk" name="L-grade Heavy Armor">
+	<npc id="34691" level="99" type="Folk" name="L級重裝">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -2336,7 +2336,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34692" level="99" type="Folk" name="L-grade Light Armor">
+	<npc id="34692" level="99" type="Folk" name="L級輕裝">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -2361,7 +2361,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34693" level="99" type="Folk" name="L-grade Robe">
+	<npc id="34693" level="99" type="Folk" name="L級長袍">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -2386,7 +2386,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34694" level="99" type="Teleporter" name="Gatekeeper Ziggurat">
+	<npc id="34694" level="99" type="Teleporter" name="廟塔守門人">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -2411,7 +2411,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34695" level="99" type="Folk" name="Ivory Tower Researcher" title="Time Rift">
+	<npc id="34695" level="99" type="Folk" name="象牙塔調查員" title="Time Rift">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2436,7 +2436,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34696" level="85" type="Folk" name="Tarti" title="Training Assistant">
+	<npc id="34696" level="85" type="Folk" name="塔勒媞" title="Training Assistant">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -2461,7 +2461,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34697" level="99" type="Folk" name="Seo Airy">
+	<npc id="34697" level="99" type="Folk" name="艾伊勒賽歐">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -2486,7 +2486,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34698" level="99" type="Folk" name="Well" title="Dano Festival Event">
+	<npc id="34698" level="99" type="Folk" name="水井" title="Dano Festival Event">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -2511,7 +2511,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34699" level="99" type="Folk" name="Sel Mahum Messenger">
+	<npc id="34699" level="99" type="Folk" name="賽爾豺狼傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>

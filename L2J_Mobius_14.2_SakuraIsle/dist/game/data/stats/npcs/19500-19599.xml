@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="19501" level="99" type="Monster" name="Beleth">
+	<npc id="19501" level="99" type="Monster" name="巴列斯">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -41,7 +41,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19502" level="99" type="Monster" name="Darion">
+	<npc id="19502" level="99" type="Monster" name="達里昂">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -81,7 +81,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19518" level="99" type="Monster" name="Wormhole">
+	<npc id="19518" level="99" type="Monster" name="蟲洞">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -275,7 +275,7 @@
 			<height normal="27.5" />
 		</collision>
 	</npc>
-	<npc id="19529" level="99" type="Monster" name="Seed Teleport Device">
+	<npc id="19529" level="99" type="Monster" name="種子移動裝置">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -302,7 +302,7 @@
 			<skill id="4416" level="2" /> <!-- Magical Creatures -->
 		</skillList>
 	</npc>
-	<npc id="19530" level="97" type="Monster" name="Suppressed Tumor" title="Protection Target">
+	<npc id="19530" level="97" type="Monster" name="抑制的腫瘤體" title="Protection Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -332,7 +332,7 @@
 			<skill id="4413" level="14" /> <!-- High M. Def. -->
 		</skillList>
 	</npc>
-	<npc id="19531" level="97" type="Monster" name="Suppressed Tumor" title="Protection Target">
+	<npc id="19531" level="97" type="Monster" name="抑制的腫瘤體" title="Protection Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -362,7 +362,7 @@
 			<skill id="4413" level="14" /> <!-- High M. Def. -->
 		</skillList>
 	</npc>
-	<npc id="19532" level="97" type="Monster" name="Suppressed Tumor" title="Protection Target">
+	<npc id="19532" level="97" type="Monster" name="抑制的腫瘤體" title="Protection Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -392,7 +392,7 @@
 			<skill id="4413" level="14" /> <!-- High M. Def. -->
 		</skillList>
 	</npc>
-	<npc id="19533" level="97" type="Monster" name="Suppressed Tumor" title="Protection Target">
+	<npc id="19533" level="97" type="Monster" name="抑制的腫瘤體" title="Protection Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -422,7 +422,7 @@
 			<skill id="4413" level="14" /> <!-- High M. Def. -->
 		</skillList>
 	</npc>
-	<npc id="19534" level="97" type="Monster" name="Suppressed Tumor" title="Protection Target">
+	<npc id="19534" level="97" type="Monster" name="抑制的腫瘤體" title="Protection Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -452,7 +452,7 @@
 			<skill id="4413" level="14" /> <!-- High M. Def. -->
 		</skillList>
 	</npc>
-	<npc id="19535" level="99" type="Monster" name="Evil Tumor" title="Target">
+	<npc id="19535" level="99" type="Monster" name="邪惡的腫瘤體" title="Target">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -616,7 +616,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="19543" level="99" type="Monster" name="Invisible Kekropus NPC">
+	<npc id="19543" level="99" type="Monster" name="凱克洛普斯引導透明NPC">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -656,7 +656,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19544" level="99" type="Monster" name="Invisible Anghel Waterfall NPC">
+	<npc id="19544" level="99" type="Monster" name="昂赫瀑布透明NPC">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -696,7 +696,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="19545" level="99" type="Monster" name="Flame of Calm">
+	<npc id="19545" level="99" type="Monster" name="安息火焰">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -736,7 +736,7 @@
 			<height normal="60" />
 		</collision>
 	</npc>
-	<npc id="19546" level="4" type="Monster" name="Dummy" title="Training">
+	<npc id="19546" level="4" type="Monster" name="稻草人" title="Training">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
@@ -767,7 +767,7 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="19547" level="4" type="Monster" name="Dummy" title="Wizard">
+	<npc id="19547" level="4" type="Monster" name="稻草人" title="Wizard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -799,7 +799,7 @@
 			<height normal="45" />
 		</collision>
 	</npc>
-	<npc id="19552" level="20" type="FriendlyNpc" name="Ricky">
+	<npc id="19552" level="20" type="FriendlyNpc" name="利基">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="79" int="34" dex="42" wit="66" con="75" men="12">
@@ -831,7 +831,7 @@
 			<skill id="4390" level="1" /> <!-- Mystic Immunity -->
 		</skillList>
 	</npc>
-	<npc id="19553" level="102" type="Monster" name="Dimensional Imp" title="Treasure Guard">
+	<npc id="19553" level="102" type="Monster" name="次元安普" title="Treasure Guard">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<acquire exp="33629" sp="33" />
@@ -880,7 +880,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="19554" level="103" type="Monster" name="Unworldly Imp" title="Treasure Guard">
+	<npc id="19554" level="103" type="Monster" name="異界安普" title="Treasure Guard">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<acquire exp="34292" sp="34" />
@@ -932,7 +932,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="19555" level="104" type="Monster" name="Abyssal Imp" title="Treasure Guard">
+	<npc id="19555" level="104" type="Monster" name="深淵安普" title="Treasure Guard">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<acquire exp="34961" sp="34" />
@@ -984,7 +984,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="19556" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19556" level="99" type="Monster" name="次元陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="10806" level="2" />
@@ -1030,7 +1030,7 @@
 			<height normal="20" />
 		</collision>
 	</npc>
-	<npc id="19557" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19557" level="99" type="Monster" name="次元陷阱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1070,7 +1070,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19558" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19558" level="99" type="Monster" name="次元陷阱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1110,7 +1110,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19559" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19559" level="99" type="Monster" name="次元陷阱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1150,7 +1150,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19560" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19560" level="99" type="Monster" name="次元陷阱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1190,7 +1190,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19561" level="99" type="Monster" name="Dimensional Trap">
+	<npc id="19561" level="99" type="Monster" name="次元陷阱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1230,7 +1230,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19562" level="99" type="Monster" name="Dimensional Light">
+	<npc id="19562" level="99" type="Monster" name="次元光泉">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1310,7 +1310,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19564" level="99" type="Monster" name="Invisible Dimensional Fragment NPC">
+	<npc id="19564" level="99" type="Monster" name="次元破片透明NPC">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1350,7 +1350,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19565" level="99" type="Monster" name="Invisible Turek Orc Quest NPC">
+	<npc id="19565" level="99" type="Monster" name="土瑞克任務透明NPC">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1390,7 +1390,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19566" level="76" type="Monster" name="Von Hellmann">
+	<npc id="19566" level="76" type="Monster" name="潘 哈曼">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
@@ -1424,7 +1424,7 @@
 			<height normal="28" grown="34.5" />
 		</collision>
 	</npc>
-	<npc id="19567" level="76" type="Monster" name="Vampire Soldier">
+	<npc id="19567" level="76" type="Monster" name="吸血鬼士兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
@@ -1456,7 +1456,7 @@
 			<height normal="23.5" grown="29" />
 		</collision>
 	</npc>
-	<npc id="19568" level="85" type="Monster" name="Wizard Initiate">
+	<npc id="19568" level="85" type="Monster" name="神聖巫師">
 		<parameters>
 			<skill name="Skill01_ID" id="16356" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -1492,7 +1492,7 @@
 			<height normal="40.5" />
 		</collision>
 	</npc>
-	<npc id="19569" level="85" type="Monster" name="Soldier Initiate">
+	<npc id="19569" level="85" type="Monster" name="神聖士兵">
 		<parameters>
 			<skill name="Skill01_ID" id="16354" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -1528,7 +1528,7 @@
 			<height normal="43" grown="51.6" />
 		</collision>
 	</npc>
-	<npc id="19570" level="85" type="Monster" name="Slayer Initiate">
+	<npc id="19570" level="85" type="Monster" name="神聖殺手">
 		<parameters>
 			<skill name="Skill01_ID" id="16354" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -1567,7 +1567,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="19571" level="85" type="Monster" name="Makkum">
+	<npc id="19571" level="85" type="Monster" name="馬夏爾">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1600,7 +1600,7 @@
 			<height normal="68" />
 		</collision>
 	</npc>
-	<npc id="19572" level="85" type="Monster" name="Abyssal Shadow">
+	<npc id="19572" level="85" type="Monster" name="深淵闇魔">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1633,7 +1633,7 @@
 			<height normal="37" />
 		</collision>
 	</npc>
-	<npc id="19573" level="85" type="Monster" name="Secluded Shadow">
+	<npc id="19573" level="85" type="Monster" name="遁隱闇魔">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1666,7 +1666,7 @@
 			<height normal="36.5" />
 		</collision>
 	</npc>
-	<npc id="19574" level="99" type="Monster" name="Cowing">
+	<npc id="19574" level="99" type="Monster" name="卡溫格利德">
 		<race>CONSTRUCT</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1748,7 +1748,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19576" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19576" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1782,7 +1782,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19577" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19577" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1816,7 +1816,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19578" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19578" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1850,7 +1850,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19579" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19579" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1884,7 +1884,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19580" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19580" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1918,7 +1918,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19581" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19581" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1952,7 +1952,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19582" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19582" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1986,7 +1986,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19583" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19583" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2020,7 +2020,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19584" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19584" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2054,7 +2054,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19585" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19585" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2088,7 +2088,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19586" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19586" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2122,7 +2122,7 @@
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 		</skillList>
 	</npc>
-	<npc id="19587" level="98" type="Monster" name="Tainted Dimensional Treasure Chest">
+	<npc id="19587" level="98" type="Monster" name="扭曲次元寶箱">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2236,7 +2236,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19590" level="99" type="Folk" name="Guardian">
+	<npc id="19590" level="99" type="Folk" name="警衛兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2269,7 +2269,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="19591" level="99" type="Folk" name="Guardian">
+	<npc id="19591" level="99" type="Folk" name="警衛兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2302,7 +2302,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="19592" level="99" type="Folk" name="Elite Guard">
+	<npc id="19592" level="99" type="Folk" name="精銳警衛兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2335,7 +2335,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="19593" level="99" type="Monster" name="Bomb">
+	<npc id="19593" level="99" type="Monster" name="炸彈">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2408,7 +2408,7 @@
 			<skill id="4390" level="1" /> <!-- Mystic Immunity -->
 		</skillList>
 	</npc>
-	<npc id="19596" level="104" type="Monster" name="Fake Kelbim">
+	<npc id="19596" level="104" type="Monster" name="展示用凱爾烈光">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -2446,7 +2446,7 @@
 			<skill id="4415" level="1" /> <!-- Bare Hands -->
 		</skillList>
 	</npc>
-	<npc id="19597" level="99" type="Monster" name="Kelbim's Cry">
+	<npc id="19597" level="99" type="Monster" name="凱爾烈光的吶喊">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -2526,7 +2526,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="19599" level="103" type="Monster" name="Giant Atelia">
+	<npc id="19599" level="103" type="Monster" name="巨大阿斯塔廷">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>

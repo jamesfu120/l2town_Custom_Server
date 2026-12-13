@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="34000" level="99" type="Folk" name="Ferin">
+	<npc id="34000" level="99" type="Folk" name="愛琵樂 德 肯恩">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -39,7 +39,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34001" level="85" type="FriendlyNpc" name="Ferin">
+	<npc id="34001" level="85" type="FriendlyNpc" name="愛琵樂 德 肯恩">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -78,7 +78,7 @@
 			<skill id="4416" level="26" /> <!-- Ertheians -->
 		</skillList>
 	</npc>
-	<npc id="34002" level="99" type="Folk" name="Dolkin" title="Master">
+	<npc id="34002" level="99" type="Folk" name="都爾欽" title="Master">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<mpReward value="20" type="PER" ticks="10" affects="PARTY" />
@@ -115,7 +115,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34003" level="99" type="Folk" name="Victory">
+	<npc id="34003" level="99" type="Folk" name="畢克利">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -153,7 +153,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34004" level="99" type="Folk" name="Sayha's Herald" title="Victorious">
+	<npc id="34004" level="99" type="Folk" name="沙哈的傳令" title="Victorious">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -190,7 +190,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34005" level="99" type="Folk" name="Dia">
+	<npc id="34005" level="99" type="Folk" name="戴亞">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -266,7 +266,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34008" level="99" type="Folk" name="Noelle" title="Event Manager">
+	<npc id="34008" level="99" type="Folk" name="諾艾樂" title="Event Manager">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -302,7 +302,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34009" level="99" type="Folk" name="Christmas Tree" title="Happy New Year!">
+	<npc id="34009" level="99" type="Folk" name="聖誕樹" title="Happy New Year!">
 		<race>CONSTRUCT</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -338,7 +338,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34010" level="99" type="Folk" name="Galup" title="High Horse">
+	<npc id="34010" level="99" type="Folk" name="貝古夫 丹 馬力歐" title="High Horse">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -375,7 +375,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34011" level="99" type="Folk" name="Dandy" title="Dreaming">
+	<npc id="34011" level="99" type="Folk" name="丹帝" title="Dreaming">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DRAGON</race>
 		<sex>MALE</sex>
@@ -412,7 +412,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34012" level="99" type="Folk" name="Dandy" title="Dreaming">
+	<npc id="34012" level="99" type="Folk" name="丹帝" title="Dreaming">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DRAGON</race>
 		<sex>MALE</sex>
@@ -449,7 +449,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34013" level="99" type="Folk" name="Infinite Chest">
+	<npc id="34013" level="99" type="Folk" name="無限的箱子">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -486,7 +486,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34014" level="99" type="Folk" name="Harp Zu Hestui">
+	<npc id="34014" level="99" type="Folk" name="夏勒普 蘇 黑斯吐伊">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>MALE</sex>
@@ -523,7 +523,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34015" level="99" type="Folk" name="Bora" title="GM Helper">
+	<npc id="34015" level="99" type="Folk" name="寶拉" title="GM Helper">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -560,7 +560,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34016" level="99" type="Folk" name="Golden Mermaid" title="Event Manager">
+	<npc id="34016" level="99" type="Folk" name="金色美人魚" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -598,7 +598,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34017" level="99" type="Folk" name="Yuna" title="Maphr's Agent">
+	<npc id="34017" level="99" type="Folk" name="悠那" title="Maphr's Agent">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -636,7 +636,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34018" level="99" type="Folk" name="Merlot">
+	<npc id="34018" level="99" type="Folk" name="梅勒洛">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -673,7 +673,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34019" level="99" type="Folk" name="Merlot" title="Dimensional Guide">
+	<npc id="34019" level="99" type="Folk" name="梅勒洛" title="Dimensional Guide">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -710,7 +710,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34020" level="99" type="Folk" name="Coni" title="Troupe Leader">
+	<npc id="34020" level="99" type="Folk" name="寇寧" title="Troupe Leader">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -747,7 +747,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34021" level="99" type="Folk" name="Airi" title="Happy Bride">
+	<npc id="34021" level="99" type="Folk" name="愛莉" title="Happy Bride">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -784,7 +784,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34022" level="99" type="Folk" name="Taeyo" title="Happy Groom">
+	<npc id="34022" level="99" type="Folk" name="泰優" title="Happy Groom">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -821,7 +821,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34023" level="99" type="Folk" name="Jan" title="Beer Artisan">
+	<npc id="34023" level="99" type="Folk" name="杯 比阿司" title="Beer Artisan">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>MALE</sex>
@@ -858,7 +858,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34024" level="99" type="Folk" name="Gibbs" title="Foreteller">
+	<npc id="34024" level="99" type="Folk" name="吉博思" title="Foreteller">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -895,7 +895,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34025" level="99" type="Folk" name="Kableon" title="Talkative">
+	<npc id="34025" level="99" type="Folk" name="卡普萊歐" title="Talkative">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -932,7 +932,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34026" level="99" type="Folk" name="Transformer" title="Transformation Expert">
+	<npc id="34026" level="99" type="Folk" name="特萊斯帕蒙" title="Transformation Expert">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -969,7 +969,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34027" level="99" type="Folk" name="Kableon">
+	<npc id="34027" level="99" type="Folk" name="卡普萊歐">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1449,7 +1449,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34040" level="99" type="Folk" name="Festi">
+	<npc id="34040" level="99" type="Folk" name="菲斯諦">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -1486,7 +1486,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34041" level="99" type="Folk" name="Stival">
+	<npc id="34041" level="99" type="Folk" name="斯諦帕">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -1523,7 +1523,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34042" level="99" type="Folk" name="Aden Messenger">
+	<npc id="34042" level="99" type="Folk" name="亞丁城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1561,7 +1561,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34043" level="99" type="Folk" name="Giran's Messenger">
+	<npc id="34043" level="99" type="Folk" name="奇岩城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1599,7 +1599,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34044" level="99" type="Folk" name="Goddard's Messenger">
+	<npc id="34044" level="99" type="Folk" name="高達特城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1637,7 +1637,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34045" level="99" type="Folk" name="Gludio's Messenger">
+	<npc id="34045" level="99" type="Folk" name="古魯丁城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1675,7 +1675,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34046" level="99" type="Folk" name="Gludin's Messenger">
+	<npc id="34046" level="99" type="Folk" name="古魯丁村莊傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1713,7 +1713,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34047" level="99" type="Folk" name="Schuttgart Messenger">
+	<npc id="34047" level="99" type="Folk" name="修加特城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1751,7 +1751,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34048" level="99" type="Folk" name="Oren's Messenger">
+	<npc id="34048" level="99" type="Folk" name="歐瑞城鎮傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1789,7 +1789,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34049" level="99" type="Folk" name="Gainak Messenger">
+	<npc id="34049" level="99" type="Folk" name="卡伊納克傳令">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -1827,7 +1827,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34051" level="99" type="Folk" name="Kaysia" title="Shadai's Disciple">
+	<npc id="34051" level="99" type="Folk" name="可伊希亞" title="Shadai's Disciple">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -1864,7 +1864,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34052" level="99" type="Teleporter" name="Teleport Device" title="Atelia Castle">
+	<npc id="34052" level="99" type="Teleporter" name="移動裝置" title="Atelia Castle">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1901,7 +1901,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34053" level="99" type="Teleporter" name="Teleport Device" title="Atelia Fortress">
+	<npc id="34053" level="99" type="Teleporter" name="移動裝置" title="Atelia Fortress">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1938,7 +1938,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34054" level="99" type="Folk" name="Ferin">
+	<npc id="34054" level="99" type="Folk" name="愛琵樂 德 肯恩">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -1975,7 +1975,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34055" level="99" type="Folk" name="Cyphona" title="Master">
+	<npc id="34055" level="99" type="Folk" name="奇坡那" title="Master">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -2013,7 +2013,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34056" level="99" type="Folk" name="Belas" title="Magister">
+	<npc id="34056" level="99" type="Folk" name="貝爾拉思" title="Magister">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ERTHEIA</race>
 		<sex>FEMALE</sex>
@@ -2051,7 +2051,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34057" level="99" type="Folk" name="Elikia" title="Verdure Elder">
+	<npc id="34057" level="99" type="Folk" name="耶里吉亞" title="Verdure Elder">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>MALE</sex>
@@ -2089,7 +2089,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34058" level="99" type="Folk" name="Adolph" title="Aden Vanguard Commandant">
+	<npc id="34058" level="99" type="Folk" name="阿道夫" title="Aden Vanguard Commandant">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2127,7 +2127,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34059" level="99" type="Folk" name="Barton" title="Aden Vanguard">
+	<npc id="34059" level="99" type="Folk" name="巴頓" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>MALE</sex>
@@ -2165,7 +2165,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34060" level="99" type="Folk" name="Hayuk" title="Aden Vanguard">
+	<npc id="34060" level="99" type="Folk" name="哈優克" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>MALE</sex>
@@ -2203,7 +2203,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34061" level="99" type="Folk" name="Elise" title="Aden Vanguard">
+	<npc id="34061" level="99" type="Folk" name="愛莉絲" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2241,7 +2241,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34062" level="99" type="Folk" name="Eliyah" title="Aden Vanguard">
+	<npc id="34062" level="99" type="Folk" name="艾里亞" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2278,7 +2278,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34063" level="99" type="Folk" name="Glenkinchie" title="Blackbird Clan Member">
+	<npc id="34063" level="99" type="Folk" name="葛萊肯齊" title="Blackbird Clan Member">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2315,7 +2315,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34064" level="99" type="Folk" name="Hurak" title="Blackbird Clan Member">
+	<npc id="34064" level="99" type="Folk" name="修拉克" title="Blackbird Clan Member">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ORC</race>
 		<sex>MALE</sex>
@@ -2352,7 +2352,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34065" level="99" type="Folk" name="Laffian" title="Blackbird Clan Member">
+	<npc id="34065" level="99" type="Folk" name="納匹昂" title="Blackbird Clan Member">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DARK_ELF</race>
 		<sex>FEMALE</sex>
@@ -2389,7 +2389,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34066" level="99" type="Folk" name="Sherry" title="Blackbird Clan Member">
+	<npc id="34066" level="99" type="Folk" name="夏利" title="Blackbird Clan Member">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2426,7 +2426,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34072" level="99" type="Folk" name="Secret Teleport Device" title="Atelia Castle">
+	<npc id="34072" level="99" type="Folk" name="秘密移動裝置" title="Atelia Castle">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>ETC</sex>
@@ -2464,7 +2464,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34073" level="99" type="Folk" name="Atelia Control Device">
+	<npc id="34073" level="99" type="Folk" name="阿斯塔廷控制裝置">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>CONSTRUCT</race>
 		<sex>FEMALE</sex>
@@ -2502,7 +2502,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34074" level="99" type="Warehouse" name="Julia" title="Warehouse Keeper">
+	<npc id="34074" level="99" type="Warehouse" name="茱莉亞" title="Warehouse Keeper">
 		<race>ELF</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2537,7 +2537,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34075" level="99" type="Warehouse" name="Saylem" title="Warehouse Keeper">
+	<npc id="34075" level="99" type="Warehouse" name="賽羅爾" title="Warehouse Keeper">
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2572,7 +2572,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34076" level="99" type="Merchant" name="Mion" title="Grocer">
+	<npc id="34076" level="99" type="Merchant" name="米恩" title="Grocer">
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2607,7 +2607,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34077" level="99" type="Merchant" name="Nika" title="Grocer">
+	<npc id="34077" level="99" type="Merchant" name="娜吉兒" title="Grocer">
 		<race>KAMAEL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2642,7 +2642,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34078" level="100" type="Folk" name="Training Soldier">
+	<npc id="34078" level="100" type="Folk" name="隨行士兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -2678,7 +2678,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34079" level="99" type="Merchant" name="Goody" title="Equipment Merchant">
+	<npc id="34079" level="99" type="Merchant" name="古德" title="Equipment Merchant">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2714,7 +2714,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34080" level="99" type="Merchant" name="Pritty" title="Beauty Merchant">
+	<npc id="34080" level="99" type="Merchant" name="波莉緹" title="Beauty Merchant">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2750,7 +2750,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34081" level="99" type="Merchant" name="Supree" title="Grocer">
+	<npc id="34081" level="99" type="Merchant" name="詩普利" title="Grocer">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2786,7 +2786,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34082" level="99" type="Folk" name="Tyke" title="Rewards Manager">
+	<npc id="34082" level="99" type="Folk" name="堤可" title="Rewards Manager">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2822,7 +2822,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34083" level="99" type="Folk" name="Nevele" title="Event Manager">
+	<npc id="34083" level="99" type="Folk" name="以列本" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -2859,7 +2859,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34084" level="99" type="Folk" name="Piero">
+	<npc id="34084" level="99" type="Folk" name="比耶">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>ETC</sex>
@@ -2896,7 +2896,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34085" level="99" type="Folk" name="Eleveny" title="Group Reward Box">
+	<npc id="34085" level="99" type="Folk" name="伊萊柏霓" title="Group Reward Box">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>ETC</sex>
@@ -2935,7 +2935,7 @@
 			<skill id="16518" level="1" /> <!-- Invincibility (event) -->
 		</skillList>
 	</npc>
-	<npc id="34086" level="99" type="Folk" name="Eleveny">
+	<npc id="34086" level="99" type="Folk" name="伊萊柏霓">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>ETC</sex>
@@ -2972,7 +2972,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34087" level="99" type="Teleporter" name="Herb Collector">
+	<npc id="34087" level="99" type="Teleporter" name="藥草採集家">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -3008,7 +3008,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34088" level="99" type="Folk" name="Santa Claus" title="Event Manager">
+	<npc id="34088" level="99" type="Folk" name="聖誕老人" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -3044,7 +3044,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34089" level="99" type="Folk" name="Devianne" title="Truth Seeker">
+	<npc id="34089" level="99" type="Folk" name="帝凡安諾" title="Truth Seeker">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -3080,7 +3080,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34090" level="103" type="Folk" name="Adolph" title="Aden Vanguard">
+	<npc id="34090" level="103" type="Folk" name="阿道夫" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FRIEND</race>
 		<sex>MALE</sex>
@@ -3119,7 +3119,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34091" level="103" type="Folk" name="Barton" title="Aden Vanguard">
+	<npc id="34091" level="103" type="Folk" name="巴頓" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FRIEND</race>
 		<sex>MALE</sex>
@@ -3158,7 +3158,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34092" level="103" type="Folk" name="Hayuk" title="Aden Vanguard">
+	<npc id="34092" level="103" type="Folk" name="哈優克" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FRIEND</race>
 		<sex>MALE</sex>
@@ -3197,7 +3197,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34093" level="103" type="Folk" name="Elise" title="Aden Vanguard">
+	<npc id="34093" level="103" type="Folk" name="愛莉絲" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FRIEND</race>
 		<sex>FEMALE</sex>
@@ -3236,7 +3236,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34094" level="103" type="Folk" name="Eliyah" title="Aden Vanguard">
+	<npc id="34094" level="103" type="Folk" name="艾里亞" title="Aden Vanguard">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FRIEND</race>
 		<sex>FEMALE</sex>
@@ -3274,7 +3274,7 @@
 			<skill id="15207" level="1" /> <!-- Debuff Immunity -->
 		</skillList>
 	</npc>
-	<npc id="34095" level="70" type="Folk" name="Neti" title="Refugee">
+	<npc id="34095" level="70" type="Folk" name="奈提" title="Refugee">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -3311,7 +3311,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34096" level="70" type="Folk" name="Sir Klaus Vasper">
+	<npc id="34096" level="70" type="Folk" name="卡瑞 巴司柏 閣下">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>MALE</sex>
@@ -3348,7 +3348,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34097" level="70" type="Folk" name="Adonius" title="Priest">
+	<npc id="34097" level="70" type="Folk" name="阿多紐斯" title="Priest">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>MALE</sex>
@@ -3385,7 +3385,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34098" level="70" type="Folk" name="Kluto" title="Blacksmith">
+	<npc id="34098" level="70" type="Folk" name="克魯托" title="Blacksmith">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>MALE</sex>
@@ -3422,7 +3422,7 @@
 			<skill id="4045" level="1" /> <!-- Boss Neutralization Resistance -->
 		</skillList>
 	</npc>
-	<npc id="34099" level="70" type="Folk" name="Yeniche" title="Grand Master">
+	<npc id="34099" level="70" type="Folk" name="耶尼契" title="Grand Master">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>KAMAEL</race>
 		<sex>FEMALE</sex>

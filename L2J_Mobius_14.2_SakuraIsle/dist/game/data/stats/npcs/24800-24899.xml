@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="24800" level="115" type="Monster" name="Knight Agar" title="Ashen Shadow Elite Warrior">
+	<npc id="24800" level="115" type="Monster" name="哈卡爾騎士" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -49,7 +49,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24801" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Elite Warrior">
+	<npc id="24801" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -93,7 +93,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24802" level="115" type="Monster" name="Rogue Fiord" title="Ashen Shadow Elite Warrior">
+	<npc id="24802" level="115" type="Monster" name="沛歐勒德盜賊" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -137,7 +137,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24803" level="115" type="Monster" name="Archer Torn" title="Ashen Shadow Elite Warrior">
+	<npc id="24803" level="115" type="Monster" name="芒刺弓箭手" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -181,7 +181,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24804" level="115" type="Monster" name="Mage Kenaz" title="Ashen Shadow Elite Warrior">
+	<npc id="24804" level="115" type="Monster" name="克納茲巫師" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -226,7 +226,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24805" level="115" type="Monster" name="Enchanter Nied" title="Ashen Shadow Elite Warrior">
+	<npc id="24805" level="115" type="Monster" name="尼德法師" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -270,7 +270,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24806" level="115" type="Monster" name="Summoner Inke" title="Ashen Shadow Elite Warrior">
+	<npc id="24806" level="115" type="Monster" name="英格召喚士" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -314,7 +314,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24807" level="115" type="Monster" name="Healer Zera" title="Ashen Shadow Elite Warrior">
+	<npc id="24807" level="115" type="Monster" name="傑拉牧師" title="Ashen Shadow Elite Warrior">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -358,7 +358,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24808" level="115" type="Monster" name="Soul Specter" title="Summoner Inke">
+	<npc id="24808" level="115" type="Monster" name="鬼靈之魂" title="Summoner Inke">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -399,7 +399,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24809" level="115" type="Monster" name="Banshee Queen" title="Summoner Inke">
+	<npc id="24809" level="115" type="Monster" name="班席女王" title="Summoner Inke">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -441,7 +441,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24811" level="115" type="Monster" name="Unit Signalman" title="Ashen Shadow">
+	<npc id="24811" level="115" type="Monster" name="軍團通信兵" title="Ashen Shadow">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -481,7 +481,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24812" level="115" type="Monster" name="Legion Guardian" title="Ashen Shadow">
+	<npc id="24812" level="115" type="Monster" name="軍團警衛兵" title="Ashen Shadow">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -521,7 +521,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24813" level="115" type="Monster" name="Knight Agar" title="Ashen Shadow Commander">
+	<npc id="24813" level="115" type="Monster" name="哈卡爾騎士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -566,7 +566,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24814" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24814" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -611,7 +611,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24815" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24815" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -656,7 +656,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24816" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24816" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -701,7 +701,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24817" level="115" type="Monster" name="Rogue Fiord" title="Ashen Shadow Commander">
+	<npc id="24817" level="115" type="Monster" name="沛歐勒德盜賊" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -746,7 +746,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24818" level="115" type="Monster" name="Archer Torn" title="Ashen Shadow Commander">
+	<npc id="24818" level="115" type="Monster" name="芒刺弓箭手" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -791,7 +791,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24819" level="115" type="Monster" name="Archer Torn" title="Ashen Shadow Commander">
+	<npc id="24819" level="115" type="Monster" name="芒刺弓箭手" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -836,7 +836,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24820" level="115" type="Monster" name="Mage Kenaz" title="Ashen Shadow Commander">
+	<npc id="24820" level="115" type="Monster" name="克納茲巫師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -881,7 +881,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24821" level="115" type="Monster" name="Enchanter Nied" title="Ashen Shadow Commander">
+	<npc id="24821" level="115" type="Monster" name="尼德法師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -926,7 +926,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24822" level="115" type="Monster" name="Summoner Inke" title="Ashen Shadow Commander">
+	<npc id="24822" level="115" type="Monster" name="英格召喚士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -971,7 +971,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24823" level="115" type="Monster" name="Healer Zera" title="Ashen Shadow Commander">
+	<npc id="24823" level="115" type="Monster" name="傑拉牧師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1016,7 +1016,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24824" level="115" type="Monster" name="Healer Zera" title="Ashen Shadow Commander">
+	<npc id="24824" level="115" type="Monster" name="傑拉牧師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1061,7 +1061,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24825" level="115" type="Monster" name="Knight Agar" title="Ashen Shadow Commander">
+	<npc id="24825" level="115" type="Monster" name="哈卡爾騎士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1106,7 +1106,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24826" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24826" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1151,7 +1151,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24827" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24827" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1196,7 +1196,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24828" level="115" type="Monster" name="Warrior Ule" title="Ashen Shadow Commander">
+	<npc id="24828" level="115" type="Monster" name="烏爾鬥士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1241,7 +1241,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24829" level="115" type="Monster" name="Rogue Fiord" title="Ashen Shadow Commander">
+	<npc id="24829" level="115" type="Monster" name="沛歐勒德盜賊" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1286,7 +1286,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24830" level="115" type="Monster" name="Archer Torn" title="Ashen Shadow Commander">
+	<npc id="24830" level="115" type="Monster" name="芒刺弓箭手" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1331,7 +1331,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24831" level="115" type="Monster" name="Archer Torn" title="Ashen Shadow Commander">
+	<npc id="24831" level="115" type="Monster" name="芒刺弓箭手" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1376,7 +1376,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24832" level="115" type="Monster" name="Mage Kenaz" title="Ashen Shadow Commander">
+	<npc id="24832" level="115" type="Monster" name="克納茲巫師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1421,7 +1421,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24833" level="115" type="Monster" name="Enchanter Nied" title="Ashen Shadow Commander">
+	<npc id="24833" level="115" type="Monster" name="尼德法師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1466,7 +1466,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24834" level="115" type="Monster" name="Summoner Inke" title="Ashen Shadow Commander">
+	<npc id="24834" level="115" type="Monster" name="英格召喚士" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1511,7 +1511,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24835" level="115" type="Monster" name="Healer Zera" title="Ashen Shadow Commander">
+	<npc id="24835" level="115" type="Monster" name="傑拉牧師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1556,7 +1556,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24836" level="115" type="Monster" name="Healer Zera" title="Ashen Shadow Commander">
+	<npc id="24836" level="115" type="Monster" name="傑拉牧師" title="Ashen Shadow Commander">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1601,7 +1601,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="24837" level="115" type="Monster" name="Nerva Orc Mercenary">
+	<npc id="24837" level="115" type="Monster" name="奈勒巴獸人傭兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1648,7 +1648,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24838" level="115" type="Monster" name="Tel Mahum Rogue">
+	<npc id="24838" level="115" type="Monster" name="假面豺狼掠奪者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1695,7 +1695,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24839" level="115" type="Monster" name="Wild Monkey">
+	<npc id="24839" level="115" type="Monster" name="凶狠蒙奇">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1742,7 +1742,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24840" level="115" type="Monster" name="Dwarf Archaeologist">
+	<npc id="24840" level="115" type="Monster" name="矮人考古學家">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>MALE</sex>
@@ -1788,7 +1788,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24841" level="115" type="Monster" name="Nerva Orc Shaman">
+	<npc id="24841" level="115" type="Monster" name="奈勒巴獸人咒術士">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1835,7 +1835,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24842" level="115" type="Monster" name="Tel Mahum Astrologer">
+	<npc id="24842" level="115" type="Monster" name="假面豺狼占星術師">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1882,7 +1882,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24843" level="124" type="Monster" name="Royal Guardsman">
+	<npc id="24843" level="124" type="Monster" name="王室禁衛隊員">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -1948,7 +1948,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24844" level="124" type="Monster" name="Royal Troop Chief">
+	<npc id="24844" level="124" type="Monster" name="王室禁衛隊長">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -2014,7 +2014,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24845" level="124" type="Monster" name="Royal Field Officer">
+	<npc id="24845" level="124" type="Monster" name="王室作戰參謀">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -2080,7 +2080,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24846" level="124" type="Monster" name="Commander of Operations">
+	<npc id="24846" level="124" type="Monster" name="作戰司令官">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -2146,7 +2146,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24847" level="124" type="Monster" name="Elite Wizard">
+	<npc id="24847" level="124" type="Monster" name="專屬妖術師">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -2212,7 +2212,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24848" level="124" type="Monster" name="Great Mage">
+	<npc id="24848" level="124" type="Monster" name="首席妖術師">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="829101" sp="746" />
@@ -2278,7 +2278,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24849" level="120" type="Monster" name="Resurrected Pondus" title="Atelia Defender">
+	<npc id="24849" level="120" type="Monster" name="雷許瑞馮杜斯" title="Atelia Defender">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="300" type="DIFF" ticks="10" affects="PARTY" />
@@ -2317,7 +2317,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24850" level="116" type="Monster" name="Resurrected Excuro" title="Atelia Defender">
+	<npc id="24850" level="116" type="Monster" name="雷許瑞艾斯庫" title="Atelia Defender">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<mpReward value="400" type="DIFF" ticks="10" affects="PARTY" />
@@ -2356,7 +2356,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24851" level="112" type="Monster" name="Resurrected Spira" title="Atelia Defender">
+	<npc id="24851" level="112" type="Monster" name="雷許瑞斯皮拉" title="Atelia Defender">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="300" type="DIFF" ticks="10" affects="PARTY" />
@@ -2395,7 +2395,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24852" level="120" type="Monster" name="Embryo Manchidai">
+	<npc id="24852" level="120" type="Monster" name="胚胎 曼池達伊">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="300" type="DIFF" ticks="10" affects="PARTY" />
@@ -2434,7 +2434,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24853" level="116" type="Monster" name="Embryo Raven">
+	<npc id="24853" level="116" type="Monster" name="胚胎渡鴉">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="400" type="DIFF" ticks="10" affects="PARTY" />
@@ -2473,7 +2473,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24854" level="112" type="Monster" name="Embryo Guardian">
+	<npc id="24854" level="112" type="Monster" name="胚胎護衛">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="17421" /> <!-- Helios Stormer -->
@@ -2513,7 +2513,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24855" level="120" type="Monster" name="Atelia Yuyurina">
+	<npc id="24855" level="120" type="Monster" name="阿斯塔廷優優莉娜">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="300" type="DIFF" ticks="10" affects="PARTY" />
@@ -2552,7 +2552,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24856" level="116" type="Monster" name="Atelia Raven">
+	<npc id="24856" level="116" type="Monster" name="阿斯塔廷渡鴉">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<mpReward value="400" type="DIFF" ticks="10" affects="PARTY" />
@@ -2591,7 +2591,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24857" level="112" type="Monster" name="Atelia Wizard">
+	<npc id="24857" level="112" type="Monster" name="阿斯塔廷巫師">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="17391" /> <!-- Specter Caster -->
@@ -2631,7 +2631,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24858" level="116" type="Monster" name="Platinum Tribe Archer">
+	<npc id="24858" level="116" type="Monster" name="白金族射手">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="288" /> <!-- Carnage Bow -->
@@ -2683,7 +2683,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24859" level="116" type="Monster" name="Platinum Tribe Shaman">
+	<npc id="24859" level="116" type="Monster" name="白金族咒術士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="202" /> <!-- Mace of Underworld -->
@@ -2735,7 +2735,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24860" level="116" type="Monster" name="Platinum Tribe's Fighter">
+	<npc id="24860" level="116" type="Monster" name="白金族士兵">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="242" /> <!-- Soulfire Dirk -->
@@ -2787,7 +2787,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24861" level="116" type="Monster" name="Platinum Tribe Warrior">
+	<npc id="24861" level="116" type="Monster" name="白金族戰士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="148" /> <!-- Sword of Valhalla -->
@@ -2839,7 +2839,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24862" level="116" type="Monster" name="Platinum Tribe Hero">
+	<npc id="24862" level="116" type="Monster" name="白金族勇士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="147" /> <!-- Tear of Darkness -->
@@ -2891,7 +2891,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24863" level="116" type="Monster" name="Insolence Seal Keeper" title="Elite Monster">
+	<npc id="24863" level="116" type="Monster" name="傲慢的封印守護者" title="Elite Monster">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="97" /> <!-- Lance -->
@@ -2943,7 +2943,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24864" level="118" type="Monster" name="Elite Platinum Tribe Archer">
+	<npc id="24864" level="118" type="Monster" name="白金族精銳射手">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="288" /> <!-- Carnage Bow -->
@@ -2995,7 +2995,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24865" level="118" type="Monster" name="Elite Platinum Tribe Shaman">
+	<npc id="24865" level="118" type="Monster" name="白金族精銳咒術士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="202" /> <!-- Mace of Underworld -->
@@ -3047,7 +3047,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24866" level="118" type="Monster" name="Platinum Tribe's Elite Fighter">
+	<npc id="24866" level="118" type="Monster" name="白金族精銳士兵">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="242" /> <!-- Soulfire Dirk -->
@@ -3099,7 +3099,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24867" level="118" type="Monster" name="Elite Platinum Tribe Warrior">
+	<npc id="24867" level="118" type="Monster" name="白金族精銳戰士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="148" /> <!-- Sword of Valhalla -->
@@ -3151,7 +3151,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24868" level="118" type="Monster" name="Elite Platinum Tribe Hero">
+	<npc id="24868" level="118" type="Monster" name="白金族精銳勇士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="147" /> <!-- Tear of Darkness -->
@@ -3203,7 +3203,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24869" level="118" type="Monster" name="Insolence Seal Keeper" title="Elite Monster">
+	<npc id="24869" level="118" type="Monster" name="傲慢的封印守護者" title="Elite Monster">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="97" /> <!-- Lance -->
@@ -3255,7 +3255,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24870" level="120" type="Monster" name="Divine Platinum Tribe Shooter">
+	<npc id="24870" level="120" type="Monster" name="白金族神聖射手">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="288" /> <!-- Carnage Bow -->
@@ -3308,7 +3308,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24871" level="120" type="Monster" name="Divine Platinum Tribe Shaman">
+	<npc id="24871" level="120" type="Monster" name="白金族神聖咒術士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="202" /> <!-- Mace of Underworld -->
@@ -3361,7 +3361,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24872" level="120" type="Monster" name="Platinum Tribe's Divine Fighter">
+	<npc id="24872" level="120" type="Monster" name="白金族神聖士兵">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="242" /> <!-- Soulfire Dirk -->
@@ -3414,7 +3414,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24873" level="120" type="Monster" name="Divine Platinum Tribe Warrior">
+	<npc id="24873" level="120" type="Monster" name="白金族神聖戰士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="148" /> <!-- Sword of Valhalla -->
@@ -3467,7 +3467,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24874" level="120" type="Monster" name="Divine Platinum Tribe Hero">
+	<npc id="24874" level="120" type="Monster" name="白金族神聖勇士">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="147" /> <!-- Tear of Darkness -->
@@ -3520,7 +3520,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24875" level="120" type="Monster" name="Insolence Seal Keeper" title="Elite Monster">
+	<npc id="24875" level="120" type="Monster" name="傲慢的封印守護者" title="Elite Monster">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="97" /> <!-- Lance -->
@@ -3572,7 +3572,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24876" level="118" type="Monster" name="Guide of Splendor">
+	<npc id="24876" level="118" type="Monster" name="光輝的引導">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="193" /> <!-- Stick of Faith -->
@@ -3676,7 +3676,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24877" level="118" type="Monster" name="Herald of Splendor">
+	<npc id="24877" level="118" type="Monster" name="光輝的傳令">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="326" /> <!-- Heathen's Book -->
@@ -3780,7 +3780,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24878" level="118" type="Monster" name="Believer of Splendor">
+	<npc id="24878" level="118" type="Monster" name="光輝的盟誓">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="193" /> <!-- Stick of Faith -->
@@ -3885,7 +3885,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24879" level="118" type="Monster" name="Observer of Splendor">
+	<npc id="24879" level="118" type="Monster" name="光輝的視線">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="288" /> <!-- Carnage Bow -->
@@ -3989,7 +3989,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24880" level="118" type="Monster" name="Wiseman of Splendor">
+	<npc id="24880" level="118" type="Monster" name="光輝的智慧">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="202" /> <!-- Mace of Underworld -->
@@ -4095,7 +4095,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24881" level="126" type="Monster" name="Springs' Dwarf Hero">
+	<npc id="24881" level="126" type="Monster" name="噴泉矮人帕拉岡">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4160,7 +4160,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24882" level="126" type="Monster" name="Springs Scavenger">
+	<npc id="24882" level="126" type="Monster" name="噴泉拾荒者">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4225,7 +4225,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24883" level="126" type="Monster" name="Springs Dwarf Defender">
+	<npc id="24883" level="126" type="Monster" name="噴泉矮人守護者">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4290,7 +4290,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24884" level="126" type="Monster" name="Springs Dwarf Berserker">
+	<npc id="24884" level="126" type="Monster" name="噴泉矮人狂戰士">
 		<race>DWARF</race>
 		<sex>MALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4355,7 +4355,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24885" level="126" type="Monster" name="Springs Dwarf Priest">
+	<npc id="24885" level="126" type="Monster" name="噴泉矮人祭司">
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4420,7 +4420,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24886" level="126" type="Monster" name="Springs Yeti">
+	<npc id="24886" level="126" type="Monster" name="噴泉雪人">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<acquire exp="980106" sp="882" />
@@ -4485,7 +4485,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="24887" level="120" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24887" level="120" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4526,7 +4526,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24888" level="122" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24888" level="122" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4567,7 +4567,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24889" level="124" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24889" level="124" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4608,7 +4608,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24890" level="126" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24890" level="126" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4649,7 +4649,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24891" level="128" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24891" level="128" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4690,7 +4690,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24892" level="130" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24892" level="130" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4731,7 +4731,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24893" level="120" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24893" level="120" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4783,7 +4783,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24894" level="122" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24894" level="122" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4835,7 +4835,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24895" level="124" type="Monster" name="Mimic" title="Baium's Treasure">
+	<npc id="24895" level="124" type="Monster" name="擬身怪" title="Baium's Treasure">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>MALE</sex>
@@ -4888,7 +4888,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24896" level="120" type="Monster" name="Heaven's Palace Caretaker">
+	<npc id="24896" level="120" type="Monster" name="天宮凝視者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
@@ -4942,7 +4942,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24897" level="120" type="Monster" name="Heaven's Palace Pilgrim">
+	<npc id="24897" level="120" type="Monster" name="天宮巡禮者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
@@ -4996,7 +4996,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24898" level="120" type="Monster" name="Heaven's Palace Keeper">
+	<npc id="24898" level="120" type="Monster" name="天宮守護者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
@@ -5050,7 +5050,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="24899" level="120" type="Monster" name="Heaven's Palace Herald">
+	<npc id="24899" level="120" type="Monster" name="天宮先驅者">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>

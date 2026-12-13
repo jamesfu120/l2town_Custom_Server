@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="22701" level="81" type="Monster" name="Varangka's Monster">
+	<npc id="22701" level="81" type="Monster" name="巴蘭卡的魔物">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
 			<skill name="Skill01_ID" id="4032" level="9" />
@@ -80,7 +80,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22702" level="82" type="Monster" name="Varangka's Destroyer">
+	<npc id="22702" level="82" type="Monster" name="巴蘭卡的毀滅者">
 		<parameters>
 			<param name="DeBuffProb" value="2000" />
 			<param name="Skill01_Probablity" value="10000" />
@@ -168,7 +168,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22703" level="81" type="Monster" name="Morek Dark Fighter">
+	<npc id="22703" level="81" type="Monster" name="被污染的莫列克戰士">
 		<parameters>
 			<param name="Skill01_Probablity" value="1000" />
 			<skill name="Skill01_ID" id="4160" level="10" />
@@ -226,7 +226,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22704" level="81" type="Monster" name="Batur Dark Fighter">
+	<npc id="22704" level="81" type="Monster" name="被污染的巴吐戰士">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="1000" />
@@ -295,7 +295,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22705" level="82" type="Monster" name="Contaminated Batur Commander">
+	<npc id="22705" level="82" type="Monster" name="被污染的巴吐指揮官">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="1000" />
@@ -363,7 +363,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22706" level="82" type="Monster" name="Turka Subordinate's Ghost">
+	<npc id="22706" level="82" type="Monster" name="圖魯卡部下怨靈">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="1000" />
@@ -431,7 +431,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22707" level="82" type="Monster" name="Turka Chieftain's Ghost" title="Cemetery Keeper">
+	<npc id="22707" level="82" type="Monster" name="圖魯卡首領怨靈" title="Cemetery Keeper">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="1000" />
@@ -498,7 +498,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22746" level="88" type="Monster" name="Bgurent">
+	<npc id="22746" level="88" type="Monster" name="巴格連特">
 		<parameters>
 			<skill name="Skill01_ID" id="6382" level="1" />
 			<skill name="Skill02_ID" id="6384" level="1" />
@@ -556,7 +556,7 @@
 			<height normal="30.5" />
 		</collision>
 	</npc>
-	<npc id="22747" level="88" type="Monster" name="Brakian">
+	<npc id="22747" level="88" type="Monster" name="布拉奇安">
 		<parameters>
 			<skill name="Skill01_ID" id="6384" level="2" />
 			<skill name="Skill02_ID" id="6385" level="1" />
@@ -614,7 +614,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="22748" level="88" type="Monster" name="Groikan">
+	<npc id="22748" level="88" type="Monster" name="格洛伊坎">
 		<parameters>
 			<skill name="Skill01_ID" id="6386" level="1" />
 			<skill name="Skill02_ID" id="6387" level="1" />
@@ -672,7 +672,7 @@
 			<height normal="31" />
 		</collision>
 	</npc>
-	<npc id="22749" level="88" type="Monster" name="Treykan">
+	<npc id="22749" level="88" type="Monster" name="特雷坎">
 		<parameters>
 			<skill name="Skill01_ID" id="6381" level="1" />
 			<skill name="Skill02_ID" id="6388" level="1" />
@@ -731,7 +731,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="22750" level="89" type="Monster" name="Elite Bgurent" title="Bistakon">
+	<npc id="22750" level="89" type="Monster" name="精銳巴格連特" title="Bistakon">
 		<parameters>
 			<skill name="Skill01_ID" id="6382" level="1" />
 			<skill name="Skill02_ID" id="6384" level="1" />
@@ -794,7 +794,7 @@
 			<height normal="40.5" />
 		</collision>
 	</npc>
-	<npc id="22751" level="89" type="Monster" name="Elite Brakian" title="Bistakon">
+	<npc id="22751" level="89" type="Monster" name="精銳布拉齊安" title="Bistakon">
 		<parameters>
 			<skill name="Skill01_ID" id="6384" level="2" />
 			<skill name="Skill02_ID" id="6385" level="1" />
@@ -857,7 +857,7 @@
 			<height normal="41.5" />
 		</collision>
 	</npc>
-	<npc id="22752" level="89" type="Monster" name="Elite Groikan" title="Bistakon">
+	<npc id="22752" level="89" type="Monster" name="精銳格洛伊坎" title="Bistakon">
 		<parameters>
 			<skill name="Skill01_ID" id="6386" level="1" />
 			<skill name="Skill02_ID" id="6387" level="1" />
@@ -920,7 +920,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="22753" level="89" type="Monster" name="Elite Treykan" title="Bistakon">
+	<npc id="22753" level="89" type="Monster" name="精銳特雷坎" title="Bistakon">
 		<parameters>
 			<skill name="Skill01_ID" id="6381" level="1" />
 			<skill name="Skill02_ID" id="6388" level="1" />
@@ -983,7 +983,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="22754" level="88" type="Monster" name="Turtlelian">
+	<npc id="22754" level="88" type="Monster" name="托特黎安">
 		<parameters>
 			<skill name="Skill01_ID" id="6409" level="1" />
 			<skill name="Skill02_ID" id="6410" level="1" />
@@ -1043,7 +1043,7 @@
 			<height normal="28.5" />
 		</collision>
 	</npc>
-	<npc id="22755" level="88" type="Monster" name="Krajian">
+	<npc id="22755" level="88" type="Monster" name="克拉奇安">
 		<parameters>
 			<skill name="Skill01_ID" id="6413" level="1" />
 			<skill name="Skill02_ID" id="6414" level="1" />
@@ -1101,7 +1101,7 @@
 			<height normal="36" />
 		</collision>
 	</npc>
-	<npc id="22756" level="88" type="Monster" name="Tardyon">
+	<npc id="22756" level="88" type="Monster" name="塔迪翁">
 		<parameters>
 			<skill name="Skill01_ID" id="6416" level="1" />
 			<skill name="Skill02_ID" id="6417" level="1" />
@@ -1159,7 +1159,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22757" level="89" type="Monster" name="Elite Turtlelian" title="Reptilikon">
+	<npc id="22757" level="89" type="Monster" name="精銳托特黎安" title="Reptilikon">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22755" count="1" respawnTime="360" weightPoint="1" /> <!-- Krajian -->
@@ -1229,7 +1229,7 @@
 			<height normal="42" />
 		</collision>
 	</npc>
-	<npc id="22758" level="89" type="Monster" name="Elite Krajian" title="Reptilikon">
+	<npc id="22758" level="89" type="Monster" name="精銳克拉奇安" title="Reptilikon">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22755" count="1" respawnTime="360" weightPoint="1" /> <!-- Krajian -->
@@ -1297,7 +1297,7 @@
 			<height normal="48" />
 		</collision>
 	</npc>
-	<npc id="22759" level="89" type="Monster" name="Elite Tardyon" title="Reptilikon">
+	<npc id="22759" level="89" type="Monster" name="精銳塔迪翁" title="Reptilikon">
 		<parameters>
 			<minions name="Privates">
 				<npc id="22755" count="1" respawnTime="360" weightPoint="1" /> <!-- Krajian -->
@@ -1365,7 +1365,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="22760" level="88" type="Monster" name="Kanibi">
+	<npc id="22760" level="88" type="Monster" name="卡尼比">
 		<parameters>
 			<skill name="Skill01_ID" id="6393" level="1" />
 			<skill name="Skill02_ID" id="6394" level="1" />
@@ -1426,7 +1426,7 @@
 			<height normal="45.5" />
 		</collision>
 	</npc>
-	<npc id="22761" level="88" type="Monster" name="Kiriona">
+	<npc id="22761" level="88" type="Monster" name="奇里歐納">
 		<parameters>
 			<skill name="Skill01_ID" id="6396" level="1" />
 			<skill name="Skill02_ID" id="6397" level="1" />
@@ -1485,7 +1485,7 @@
 			<height normal="33" />
 		</collision>
 	</npc>
-	<npc id="22762" level="88" type="Monster" name="Kaiona">
+	<npc id="22762" level="88" type="Monster" name="卡伊歐納">
 		<parameters>
 			<skill name="Skill01_ID" id="6399" level="1" />
 			<skill name="Skill02_ID" id="6400" level="1" />
@@ -1544,7 +1544,7 @@
 			<height normal="37.5" />
 		</collision>
 	</npc>
-	<npc id="22763" level="89" type="Monster" name="Elite Kanibi" title="Kokracon">
+	<npc id="22763" level="89" type="Monster" name="精銳卡尼比" title="Kokracon">
 		<parameters>
 			<skill name="Skill01_ID" id="6393" level="1" />
 			<skill name="Skill02_ID" id="6394" level="1" />
@@ -1610,7 +1610,7 @@
 			<height normal="69.5" />
 		</collision>
 	</npc>
-	<npc id="22764" level="89" type="Monster" name="Elite Kiriona" title="Kokracon">
+	<npc id="22764" level="89" type="Monster" name="精銳奇里歐納" title="Kokracon">
 		<parameters>
 			<skill name="Skill01_ID" id="6396" level="1" />
 			<skill name="Skill02_ID" id="6397" level="1" />
@@ -1674,7 +1674,7 @@
 			<height normal="46" />
 		</collision>
 	</npc>
-	<npc id="22765" level="89" type="Monster" name="Elite Kaiona" title="Kokracon">
+	<npc id="22765" level="89" type="Monster" name="精銳卡伊歐納" title="Kokracon">
 		<parameters>
 			<skill name="Skill01_ID" id="6399" level="1" />
 			<skill name="Skill02_ID" id="6400" level="1" />
@@ -1738,7 +1738,7 @@
 			<height normal="49.5" />
 		</collision>
 	</npc>
-	<npc id="22766" level="85" type="Monster" name="Mithril Millipede">
+	<npc id="22766" level="85" type="Monster" name="礦山的地底蟲">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="1" sp="1" />
@@ -1777,7 +1777,7 @@
 			<height normal="8" />
 		</collision>
 	</npc>
-	<npc id="22767" level="85" type="Monster" name="Frozen Labyrinth' Knight">
+	<npc id="22767" level="85" type="Monster" name="冰宮騎士">
 		<parameters>
 			<skill name="Skill01_ID" id="6290" level="1" />
 			<skill name="Skill02_ID" id="6292" level="1" />
@@ -1823,7 +1823,7 @@
 			<height normal="31" />
 		</collision>
 	</npc>
-	<npc id="22789" level="83" type="Monster" name="Solina's Guide">
+	<npc id="22789" level="83" type="Monster" name="索黎那引導者">
 		<parameters>
 			<skill name="Skill01_ID" id="6303" level="1" />
 			<skill name="Skill02_ID" id="6304" level="1" />
@@ -1906,7 +1906,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22790" level="83" type="Monster" name="Solina's Savior">
+	<npc id="22790" level="83" type="Monster" name="索黎那救贖者">
 		<parameters>
 			<skill name="Skill01_ID" id="6305" level="1" />
 			<skill name="Skill02_ID" id="6306" level="1" />
@@ -1989,7 +1989,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22791" level="83" type="Monster" name="Solina's Pilgrim">
+	<npc id="22791" level="83" type="Monster" name="索黎那求道者">
 		<parameters>
 			<param name="Skill01_Probablity" value="10000" />
 			<param name="Skill01_Check_Dist" value="1" />
@@ -2076,7 +2076,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22792" level="83" type="Monster" name="Solina's Ascetic">
+	<npc id="22792" level="83" type="Monster" name="索黎那苦行者">
 		<parameters>
 			<skill name="Skill01_ID" id="6309" level="1" />
 			<skill name="Skill02_ID" id="6677" level="1" />
@@ -2161,7 +2161,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22793" level="83" type="Monster" name="Solina's Acolyte">
+	<npc id="22793" level="83" type="Monster" name="索黎那修行者">
 		<parameters>
 			<skill name="Skill01_ID" id="6310" level="1" />
 		</parameters>
@@ -2244,7 +2244,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22794" level="84" type="Monster" name="Divine Judge">
+	<npc id="22794" level="84" type="Monster" name="神聖審判者">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="6314" level="1" />
@@ -2320,7 +2320,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22795" level="84" type="Monster" name="Divine Manager">
+	<npc id="22795" level="84" type="Monster" name="神聖仲裁者">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="6309" level="1" />
@@ -2393,7 +2393,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22796" level="84" type="Monster" name="Divine Supervisor">
+	<npc id="22796" level="84" type="Monster" name="神聖掌管者">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="6317" level="1" />
@@ -2464,7 +2464,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22797" level="84" type="Monster" name="Divine Worshiper">
+	<npc id="22797" level="84" type="Monster" name="神聖禮拜者">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<skill name="Skill01_ID" id="6327" level="1" />
@@ -2535,7 +2535,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22798" level="84" type="Monster" name="Divine Keeper">
+	<npc id="22798" level="84" type="Monster" name="神聖守護者">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="100" />
@@ -2620,7 +2620,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22799" level="84" type="Monster" name="Divine Fighter">
+	<npc id="22799" level="84" type="Monster" name="神聖鬥士">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Skill01_Probablity" value="100" />

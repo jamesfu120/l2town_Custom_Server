@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="22400" level="83" type="Monster" name="Parme's Healer">
+	<npc id="22400" level="83" type="Monster" name="帕爾米的治療者">
 		<parameters>
 			<skill name="MagicHeal" id="4065" level="9" />
 		</parameters>
@@ -43,7 +43,7 @@
 			<height normal="27.5" />
 		</collision>
 	</npc>
-	<npc id="22401" level="83" type="Monster" name="Parme's Healer">
+	<npc id="22401" level="83" type="Monster" name="帕爾米的治療者">
 		<parameters>
 			<skill name="MagicHeal" id="4065" level="9" />
 		</parameters>
@@ -86,7 +86,7 @@
 			<height normal="27.5" />
 		</collision>
 	</npc>
-	<npc id="22402" level="83" type="Monster" name="Shadow Column">
+	<npc id="22402" level="83" type="Monster" name="暗雲的石柱">
 		<parameters>
 			<skill name="SelfRangeDDmagic" id="4614" level="9" />
 			<skill name="selfbuff" id="5417" level="1" />
@@ -132,7 +132,7 @@
 			<height normal="80" />
 		</collision>
 	</npc>
-	<npc id="22416" level="82" type="Monster" name="Kechi's Guard Captain">
+	<npc id="22416" level="82" type="Monster" name="基亞齊的警衛隊長">
 		<parameters>
 			<param name="MoveAroundSocial" value="124" />
 			<param name="MoveAroundSocial1" value="124" />
@@ -197,7 +197,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="22417" level="82" type="Monster" name="Kechi's Guard">
+	<npc id="22417" level="82" type="Monster" name="基亞齊的警衛隊">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -271,7 +271,7 @@
 			<height normal="52" />
 		</collision>
 	</npc>
-	<npc id="22418" level="82" type="Monster" name="Burning Ailith">
+	<npc id="22418" level="82" type="Monster" name="燃燒的盲者">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -326,7 +326,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22419" level="82" type="Monster" name="Flame Ailith">
+	<npc id="22419" level="82" type="Monster" name="火焰盲者">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -391,7 +391,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22420" level="82" type="Monster" name="Brimstone Ailith">
+	<npc id="22420" level="82" type="Monster" name="赤黃的盲者">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -453,7 +453,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="22443" level="45" type="Monster" name="Kertang's Messenger">
+	<npc id="22443" level="45" type="Monster" name="柯爾堂的使者">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -509,7 +509,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22444" level="55" type="Monster" name="Kertang's Messenger">
+	<npc id="22444" level="55" type="Monster" name="柯爾堂的使者">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -565,7 +565,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22445" level="65" type="Monster" name="Kertang's Messenger">
+	<npc id="22445" level="65" type="Monster" name="柯爾堂的使者">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -622,7 +622,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22446" level="75" type="Monster" name="Kertang's Messenger">
+	<npc id="22446" level="75" type="Monster" name="柯爾堂的使者">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -679,7 +679,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22447" level="80" type="Monster" name="Kertang's Messenger">
+	<npc id="22447" level="80" type="Monster" name="柯爾堂的使者">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -739,7 +739,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22452" level="120" type="Monster" name="Savage Kanabion">
+	<npc id="22452" level="120" type="Monster" name="野性 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -804,7 +804,7 @@
 			<height normal="46.4" />
 		</collision>
 	</npc>
-	<npc id="22453" level="120" type="Monster" name="Savage Kanabion" title="Doppler">
+	<npc id="22453" level="120" type="Monster" name="野性 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="215" />
 			<param name="MoveAroundSocial1" value="215" />
@@ -874,7 +874,7 @@
 			<height normal="46.4" />
 		</collision>
 	</npc>
-	<npc id="22454" level="120" type="Monster" name="Savage Kanabion" title="Void">
+	<npc id="22454" level="120" type="Monster" name="野性 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -944,7 +944,7 @@
 			<height normal="60.7" />
 		</collision>
 	</npc>
-	<npc id="22455" level="125" type="Monster" name="Begrudged Kanabion">
+	<npc id="22455" level="125" type="Monster" name="怨恨 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="138" />
 			<param name="MoveAroundSocial1" value="138" />
@@ -1009,7 +1009,7 @@
 			<height normal="41.25" />
 		</collision>
 	</npc>
-	<npc id="22456" level="125" type="Monster" name="Begrudged Kanabion" title="Doppler">
+	<npc id="22456" level="125" type="Monster" name="怨恨 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="75" />
 			<param name="MoveAroundSocial1" value="75" />
@@ -1077,7 +1077,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22457" level="125" type="Monster" name="Begrudged Kanabion" title="Void">
+	<npc id="22457" level="125" type="Monster" name="怨恨 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -1145,7 +1145,7 @@
 			<height normal="56.25" />
 		</collision>
 	</npc>
-	<npc id="22458" level="130" type="Monster" name="Fallen Kanabion">
+	<npc id="22458" level="130" type="Monster" name="墮落 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="120" />
@@ -1209,7 +1209,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22459" level="130" type="Monster" name="Fallen Kanabion" title="Doppler">
+	<npc id="22459" level="130" type="Monster" name="墮落 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="126" />
 			<param name="MoveAroundSocial1" value="126" />
@@ -1276,7 +1276,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22460" level="130" type="Monster" name="Fallen Kanabion" title="Void">
+	<npc id="22460" level="130" type="Monster" name="墮落 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1344,7 +1344,7 @@
 			<height normal="76" />
 		</collision>
 	</npc>
-	<npc id="22461" level="105" type="Monster" name="Sturdy White Skull Kanabion">
+	<npc id="22461" level="105" type="Monster" name="強韌白骨 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="115" />
 			<param name="MoveAroundSocial1" value="90" />
@@ -1410,7 +1410,7 @@
 			<height normal="43.5" grown="51" />
 		</collision>
 	</npc>
-	<npc id="22462" level="105" type="Monster" name="Sturdy White Skull Kanabion" title="Doppler">
+	<npc id="22462" level="105" type="Monster" name="強韌白骨 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1479,7 +1479,7 @@
 			<height normal="39" />
 		</collision>
 	</npc>
-	<npc id="22463" level="105" type="Monster" name="Sturdy White Skull Kanabion" title="Void">
+	<npc id="22463" level="105" type="Monster" name="強韌白骨 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="81" />
@@ -1549,7 +1549,7 @@
 			<height normal="44.25" />
 		</collision>
 	</npc>
-	<npc id="22464" level="110" type="Monster" name="Sturdy Fervent Kanabion">
+	<npc id="22464" level="110" type="Monster" name="強韌冷血 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -1615,7 +1615,7 @@
 			<height normal="36.75" grown="45" />
 		</collision>
 	</npc>
-	<npc id="22465" level="110" type="Monster" name="Sturdy Fervent Kanabion" title="Doppler">
+	<npc id="22465" level="110" type="Monster" name="強韌冷血 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -1684,7 +1684,7 @@
 			<height normal="48.75" grown="58.5" />
 		</collision>
 	</npc>
-	<npc id="22466" level="110" type="Monster" name="Sturdy Fervent Kanabion" title="Void">
+	<npc id="22466" level="110" type="Monster" name="強韌冷血 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="70" />
 			<param name="MoveAroundSocial1" value="70" />
@@ -1754,7 +1754,7 @@
 			<height normal="54" grown="65.85" />
 		</collision>
 	</npc>
-	<npc id="22467" level="115" type="Monster" name="Sturdy Kanabion Swordsman">
+	<npc id="22467" level="115" type="Monster" name="強韌鬼面 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="50" />
@@ -1819,7 +1819,7 @@
 			<height normal="62.39775" />
 		</collision>
 	</npc>
-	<npc id="22468" level="115" type="Monster" name="Sturdy Kanabion Swordsman" title="Doppler">
+	<npc id="22468" level="115" type="Monster" name="強韌鬼面 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="50" />
@@ -1887,7 +1887,7 @@
 			<height normal="75" />
 		</collision>
 	</npc>
-	<npc id="22469" level="115" type="Monster" name="Sturdy Kanabion Swordsman" title="Void">
+	<npc id="22469" level="115" type="Monster" name="強韌鬼面 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -1956,7 +1956,7 @@
 			<height normal="75" grown="92.25" />
 		</collision>
 	</npc>
-	<npc id="22470" level="120" type="Monster" name="Sturdy Savage Kanabion">
+	<npc id="22470" level="120" type="Monster" name="強韌野性 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="35" />
 			<param name="MoveAroundSocial1" value="35" />
@@ -2022,7 +2022,7 @@
 			<height normal="46.4" />
 		</collision>
 	</npc>
-	<npc id="22471" level="120" type="Monster" name="Sturdy Savage Kanabion" title="Doppler">
+	<npc id="22471" level="120" type="Monster" name="強韌野性 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -2091,7 +2091,7 @@
 			<height normal="46.4" />
 		</collision>
 	</npc>
-	<npc id="22472" level="120" type="Monster" name="Sturdy Savage Kanabion" title="Void">
+	<npc id="22472" level="120" type="Monster" name="強韌野性 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -2160,7 +2160,7 @@
 			<height normal="60.7" />
 		</collision>
 	</npc>
-	<npc id="22473" level="125" type="Monster" name="Sturdy Begrudged Kanabion">
+	<npc id="22473" level="125" type="Monster" name="強韌怨恨 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2226,7 +2226,7 @@
 			<height normal="41.25" />
 		</collision>
 	</npc>
-	<npc id="22474" level="125" type="Monster" name="Sturdy Begrudged Kanabion" title="Doppler">
+	<npc id="22474" level="125" type="Monster" name="強韌怨恨 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2295,7 +2295,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22475" level="125" type="Monster" name="Sturdy Begrudged Kanabion" title="Void">
+	<npc id="22475" level="125" type="Monster" name="強韌怨恨 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="74" />
@@ -2364,7 +2364,7 @@
 			<height normal="56.25" />
 		</collision>
 	</npc>
-	<npc id="22476" level="130" type="Monster" name="Sturdy Fallen Kanabion">
+	<npc id="22476" level="130" type="Monster" name="強韌墮落 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -2429,7 +2429,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22477" level="130" type="Monster" name="Sturdy Fallen Kanabion" title="Doppler">
+	<npc id="22477" level="130" type="Monster" name="強韌墮落 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2497,7 +2497,7 @@
 			<height normal="51" />
 		</collision>
 	</npc>
-	<npc id="22478" level="130" type="Monster" name="Sturdy Fallen Kanabion" title="Void">
+	<npc id="22478" level="130" type="Monster" name="強韌墮落 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -2566,7 +2566,7 @@
 			<height normal="76" />
 		</collision>
 	</npc>
-	<npc id="22479" level="70" type="Monster" name="Ruptured Kanabion">
+	<npc id="22479" level="70" type="Monster" name="破裂 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -2650,7 +2650,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22480" level="70" type="Monster" name="Ruptured Kanabion" title="Doppler">
+	<npc id="22480" level="70" type="Monster" name="破裂 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -2737,7 +2737,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22481" level="72" type="Monster" name="Ruptured Kanabion" title="Void">
+	<npc id="22481" level="72" type="Monster" name="破裂 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="110" />
 			<param name="MoveAroundSocial1" value="110" />
@@ -2826,7 +2826,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22482" level="75" type="Monster" name="Kanabion Swordsman">
+	<npc id="22482" level="75" type="Monster" name="鬼面 卡納比昂">
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -2910,7 +2910,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22483" level="75" type="Monster" name="Kanabion Swordsman" title="Doppler">
+	<npc id="22483" level="75" type="Monster" name="鬼面 卡納比昂" title="Doppler">
 		<parameters>
 			<param name="MoveAroundSocial" value="160" />
 			<param name="MoveAroundSocial1" value="160" />
@@ -2997,7 +2997,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22484" level="77" type="Monster" name="Kanabion Swordsman" title="Void">
+	<npc id="22484" level="77" type="Monster" name="鬼面 卡納比昂" title="Void">
 		<parameters>
 			<param name="MoveAroundSocial" value="160" />
 			<param name="MoveAroundSocial1" value="160" />
@@ -3088,7 +3088,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="22485" level="29" type="Monster" name="Labyrinth Watcher">
+	<npc id="22485" level="29" type="Monster" name="迷宮監視者">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -3147,7 +3147,7 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="22486" level="29" type="Monster" name="Labyrinth Watcher">
+	<npc id="22486" level="29" type="Monster" name="迷宮監視者">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -3203,7 +3203,7 @@
 			<height normal="37" grown="44.5" />
 		</collision>
 	</npc>
-	<npc id="22487" level="29" type="Monster" name="Labyrinth Caretaker">
+	<npc id="22487" level="29" type="Monster" name="迷宮觀察者">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="100" />
@@ -3263,7 +3263,7 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="22488" level="125" type="Monster" name="Kitsune">
+	<npc id="22488" level="125" type="Monster" name="闇鴉武士之狐">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -3321,7 +3321,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="22489" level="125" type="Monster" name="Kitsune">
+	<npc id="22489" level="125" type="Monster" name="闇鴉武士之狐">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -3376,7 +3376,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="22490" level="125" type="Monster" name="Yokai">
+	<npc id="22490" level="125" type="Monster" name="闇鴉武士妖怪">
 		<parameters>
 			<param name="MoveAroundSocial" value="120" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3435,7 +3435,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22491" level="125" type="Monster" name="Yokai">
+	<npc id="22491" level="125" type="Monster" name="闇鴉武士妖怪">
 		<parameters>
 			<param name="MoveAroundSocial" value="116" />
 			<param name="MoveAroundSocial1" value="116" />
@@ -3493,7 +3493,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22492" level="125" type="Monster" name="Yokai Shooter">
+	<npc id="22492" level="125" type="Monster" name="闇鴉武士妖怪弓手">
 		<parameters>
 			<param name="MoveAroundSocial" value="116" />
 			<param name="MoveAroundSocial1" value="116" />
@@ -3548,7 +3548,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22493" level="125" type="Monster" name="Yokai Shooter">
+	<npc id="22493" level="125" type="Monster" name="闇鴉武士妖怪弓手">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3607,7 +3607,7 @@
 			<height normal="40" />
 		</collision>
 	</npc>
-	<npc id="22494" level="125" type="Monster" name="Yokai Warrior">
+	<npc id="22494" level="125" type="Monster" name="闇鴉武士妖怪戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3665,7 +3665,7 @@
 			<height normal="43" />
 		</collision>
 	</npc>
-	<npc id="22495" level="125" type="Monster" name="Yokai Warrior">
+	<npc id="22495" level="125" type="Monster" name="闇鴉武士妖怪戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
 			<param name="MoveAroundSocial1" value="80" />
@@ -3720,7 +3720,7 @@
 			<height normal="43" />
 		</collision>
 	</npc>
-	<npc id="22496" level="125" type="Monster" name="Red Warrior (F)">
+	<npc id="22496" level="125" type="Monster" name="闇鴉武士紅色女戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
 			<param name="MoveAroundSocial1" value="0" />
@@ -3780,7 +3780,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="22497" level="125" type="Monster" name="Blue Warrior (F)">
+	<npc id="22497" level="125" type="Monster" name="闇鴉武士黑色女戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="78" />
 			<param name="MoveAroundSocial1" value="78" />
@@ -3839,7 +3839,7 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
-	<npc id="22498" level="125" type="Monster" name="Red Warrior (M)">
+	<npc id="22498" level="125" type="Monster" name="闇鴉武士紅色男戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="78" />
 			<param name="MoveAroundSocial1" value="78" />
@@ -3895,7 +3895,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="22499" level="125" type="Monster" name="Blue Warrior (M)">
+	<npc id="22499" level="125" type="Monster" name="闇鴉武士黑色男戰士">
 		<parameters>
 			<param name="MoveAroundSocial" value="90" />
 			<param name="MoveAroundSocial1" value="90" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="23801" level="101" type="Monster" name="Lillim's Troop Knight">
+	<npc id="23801" level="101" type="Monster" name="莉莉恩禁衛騎士">
 		<!-- Lillim Royal Knight -->
 		<race>DEMONIC</race>
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Nephilim Lord -->
@@ -48,7 +48,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23802" level="101" type="Monster" name="Lilim's Slayer">
+	<npc id="23802" level="101" type="Monster" name="莉莉恩刺客">
 		<!-- Lillim Slayer -->
 		<race>DEMONIC</race>
 		<acquire exp="1563" sp="1" />
@@ -95,7 +95,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23803" level="101" type="Monster" name="Gigantic Healer">
+	<npc id="23803" level="101" type="Monster" name="巨神祈禱師">
 		<!-- Gigantic Healer -->
 		<race>DIVINE</race>
 		<equipment rhand="5793" /> <!-- Tomb Savant A -->
@@ -143,7 +143,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23804" level="101" type="Monster" name="Lillim's Great Magus">
+	<npc id="23804" level="101" type="Monster" name="莉莉恩大魔導士">
 		<!-- Lillim Great Magus -->
 		<race>DEMONIC</race>
 		<acquire exp="1563" sp="1" />
@@ -190,7 +190,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23805" level="101" type="Monster" name="Nephilim Guardsman">
+	<npc id="23805" level="101" type="Monster" name="那芙琳禁衛兵">
 		<!-- Nephilim Royal Guard -->
 		<race>DIVINE</race>
 		<acquire exp="1563" sp="1" />
@@ -237,7 +237,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23806" level="101" type="Monster" name="Wandering Dead of the Dimension" title="Dimensional Rift Raider">
+	<npc id="23806" level="101" type="Monster" name="飄蕩的次元亡者" title="Dimensional Rift Raider">
 		<!-- Wandering Dead of the Dimension -->
 		<race>UNDEAD</race>
 		<acquire exp="3127" sp="2" />
@@ -284,7 +284,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23807" level="101" type="Monster" name="Wandering Dimensional Spirit" title="Dimensional Rift Raider">
+	<npc id="23807" level="101" type="Monster" name="飄蕩的次元英靈" title="Dimensional Rift Raider">
 		<!-- Wandering Dimensional Spirit -->
 		<race>BEAST</race>
 		<acquire exp="3127" sp="2" />
@@ -331,7 +331,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23808" level="101" type="Monster" name="Lost Soul of the Dimension" title="Dimensional Rift Raider">
+	<npc id="23808" level="101" type="Monster" name="徘徊的次元靈魂" title="Dimensional Rift Raider">
 		<!-- Lost Soul of the Dimension -->
 		<race>UNDEAD</race>
 		<acquire exp="3127" sp="2" />
@@ -378,7 +378,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23809" level="101" type="Monster" name="Lost Dimensional Evil Thoughts" title="Dimensional Rift Raider">
+	<npc id="23809" level="101" type="Monster" name="徘徊的次元邪念" title="Dimensional Rift Raider">
 		<!-- Lost Dimensional Evil Thoughts -->
 		<race>DEMONIC</race>
 		<acquire exp="3127" sp="2" />
@@ -425,7 +425,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23810" level="101" type="Monster" name="Roaming Vengeance of the Dimension" title="Dimensional Rift Raider">
+	<npc id="23810" level="101" type="Monster" name="遊蕩的次元怨念" title="Dimensional Rift Raider">
 		<!-- Roaming Vengeance of the Dimension -->
 		<race>HUMANOID</race>
 		<equipment rhand="10128" /> <!-- For Monster only (Crossbow) -->
@@ -473,7 +473,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23811" level="102" type="Monster" name="Cantera Tanya">
+	<npc id="23811" level="102" type="Monster" name="崁泰拉塔尼亞">
 		<parameters>
 			<skill name="Skill01_ID" id="32896" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -549,7 +549,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23812" level="102" type="Monster" name="Cantera Deathmoz">
+	<npc id="23812" level="102" type="Monster" name="崁泰拉達思摩斯">
 		<parameters>
 			<skill name="Skill01_ID" id="32896" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -625,7 +625,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23813" level="102" type="Monster" name="Cantera Floxis">
+	<npc id="23813" level="102" type="Monster" name="崁泰拉波路希斯">
 		<parameters>
 			<skill name="Skill01_ID" id="32896" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -696,7 +696,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23814" level="102" type="Monster" name="Cantera Belika">
+	<npc id="23814" level="102" type="Monster" name="崁泰拉貝利卡">
 		<parameters>
 			<skill name="Skill01_ID" id="32896" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -767,7 +767,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23815" level="102" type="Monster" name="Cantera Bridget">
+	<npc id="23815" level="102" type="Monster" name="崁泰拉布尼佶特">
 		<parameters>
 			<skill name="Skill01_ID" id="32896" level="1" />
 			<param name="Skill01_Probablity" value="2000" />
@@ -838,7 +838,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23818" level="115" type="Monster" name="Nephilim Priest">
+	<npc id="23818" level="115" type="Monster" name="那芙琳神官">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
@@ -883,7 +883,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23819" level="115" type="Monster" name="Nephilim Watchman">
+	<npc id="23819" level="115" type="Monster" name="那芙琳衛兵">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DIVINE</race>
 		<sex>MALE</sex>
@@ -928,7 +928,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23820" level="115" type="Monster" name="Nephilim Swordsman">
+	<npc id="23820" level="115" type="Monster" name="那芙琳劍士">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="1198928" sp="1079" />
@@ -981,7 +981,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23821" level="115" type="Monster" name="Giant Fighter">
+	<npc id="23821" level="115" type="Monster" name="奇坎特戰士">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="5791" /> <!-- Monster Only (Tomb Guardian A) -->
@@ -1035,7 +1035,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23822" level="120" type="Monster" name="Lilim's Magus">
+	<npc id="23822" level="120" type="Monster" name="莉莉恩魔導士">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="3204174" sp="2883" />
@@ -1089,7 +1089,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23823" level="120" type="Monster" name="Lilim's Butcher">
+	<npc id="23823" level="120" type="Monster" name="莉莉恩殺戮者">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="234" lhand="234" /> <!-- Demon's Dagger / Demon's Dagger -->
@@ -1144,7 +1144,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23824" level="120" type="Monster" name="Lilim's Guardian">
+	<npc id="23824" level="120" type="Monster" name="莉莉恩騎士">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Monster Only (Nephilim Lord) -->
@@ -1199,7 +1199,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23825" level="120" type="Monster" name="Lith Warrior">
+	<npc id="23825" level="120" type="Monster" name="鎖鏈戰士">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="5795" /> <!-- Monster Only (Tomb Guardian A) -->
@@ -1254,7 +1254,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23826" level="125" type="Monster" name="Nephilim Bishop">
+	<npc id="23826" level="125" type="Monster" name="那芙琳主教">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="4179712" sp="3761" />
@@ -1309,7 +1309,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23827" level="125" type="Monster" name="Nephilim Guardsman">
+	<npc id="23827" level="125" type="Monster" name="那芙琳禁衛兵">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="4179712" sp="3761" />
@@ -1364,7 +1364,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23828" level="125" type="Monster" name="Nephilim Battlemaster">
+	<npc id="23828" level="125" type="Monster" name="那芙琳司令官">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="4179712" sp="3761" />
@@ -1419,7 +1419,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23829" level="125" type="Monster" name="Giant Adept">
+	<npc id="23829" level="125" type="Monster" name="奇坎特追隨者">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="5793" /> <!-- Monster Only (Tomb Savant A) -->
@@ -1475,7 +1475,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23830" level="130" type="Monster" name="Lillim's Great Magus">
+	<npc id="23830" level="130" type="Monster" name="莉莉恩大魔導士">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="5470337" sp="4923" />
@@ -1529,7 +1529,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23831" level="130" type="Monster" name="Lilim's Assassin">
+	<npc id="23831" level="130" type="Monster" name="莉莉暗殺者">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="236" lhand="236" /> <!-- Soul Separator / Soul Separator -->
@@ -1584,7 +1584,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23832" level="130" type="Monster" name="Lillim's Troop Knight">
+	<npc id="23832" level="130" type="Monster" name="莉莉恩禁衛騎士">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="5800" lhand="5799" /> <!-- Nephilim Lord / Monster Only (Nephilim Lord) -->
@@ -1639,7 +1639,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23833" level="130" type="Monster" name="Risha's Adept">
+	<npc id="23833" level="130" type="Monster" name="鎖鏈追隨者">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="5797" /> <!-- Monster Only (Tomb Savant A) -->
@@ -1694,7 +1694,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23834" level="126" type="Monster" name="Langk Lizardman Commander">
+	<npc id="23834" level="126" type="Monster" name="朗克蜥蜴人指揮官">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="2227517" sp="2004" />
@@ -1769,7 +1769,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23835" level="126" type="Monster" name="Felim Lizardman Support Archer">
+	<npc id="23835" level="126" type="Monster" name="菲林蜥蜴人支援弓兵">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2227517" sp="2004" />
@@ -1844,7 +1844,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23836" level="126" type="Monster" name="Felim Lizardman Reservist">
+	<npc id="23836" level="126" type="Monster" name="菲林蜥蜴人支援兵">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2227517" sp="2004" />
@@ -1919,7 +1919,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23837" level="126" type="Monster" name="Maille Lizardman Reservist">
+	<npc id="23837" level="126" type="Monster" name="雄性蜥蜴人支援兵">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<equipment rhand="69" lhand="627" /> <!-- Bastard Sword / Aspis -->
@@ -1995,7 +1995,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23838" level="126" type="Monster" name="Maille Lizardman Support Shaman">
+	<npc id="23838" level="126" type="Monster" name="雄性蜥蜴人支援術士">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="6" /> <!-- Apprentice's Wand -->
@@ -2071,7 +2071,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23839" level="126" type="Monster" name="Delu Lizardman Support Shaman">
+	<npc id="23839" level="126" type="Monster" name="德魯蜥蜴人支援術士">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<equipment rhand="7" /> <!-- Apprentice's Rod -->
@@ -2147,7 +2147,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23840" level="116" type="Monster" name="Resurrected Patrol">
+	<npc id="23840" level="116" type="Monster" name="復活的巡邏兵">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="195788" sp="176" />
@@ -2212,7 +2212,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23841" level="116" type="Monster" name="Resurrected Knight">
+	<npc id="23841" level="116" type="Monster" name="復活的騎士">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="195788" sp="176" />
@@ -2277,7 +2277,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23842" level="116" type="Monster" name="Resurrected Shooter">
+	<npc id="23842" level="116" type="Monster" name="復活的弓箭手">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2343,7 +2343,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23843" level="116" type="Monster" name="Resurrected Wizard">
+	<npc id="23843" level="116" type="Monster" name="復活的魔法師">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<acquire exp="195788" sp="176" />
@@ -2408,7 +2408,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23844" level="116" type="Monster" name="Resurrected Shooter" title="Bathin's Praetorian">
+	<npc id="23844" level="116" type="Monster" name="復活的弓箭手" title="Bathin's Praetorian">
 		<race>BUG</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2474,7 +2474,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23845" level="116" type="Monster" name="Resurrected Wizard" title="Bathin's Praetorian">
+	<npc id="23845" level="116" type="Monster" name="復活的魔法師" title="Bathin's Praetorian">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="195788" sp="176" />
@@ -2539,7 +2539,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23846" level="118" type="Monster" name="Cursed Slayer">
+	<npc id="23846" level="118" type="Monster" name="受詛咒的殺戮者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="318369" sp="286" />
@@ -2604,7 +2604,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23847" level="118" type="Monster" name="Cursed Destroyer">
+	<npc id="23847" level="118" type="Monster" name="受詛咒的破壞者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="318369" sp="286" />
@@ -2669,7 +2669,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23848" level="118" type="Monster" name="Cursed Chaser">
+	<npc id="23848" level="118" type="Monster" name="受詛咒的追蹤者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2735,7 +2735,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23849" level="118" type="Monster" name="Cursed Elder">
+	<npc id="23849" level="118" type="Monster" name="受詛咒的賢者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="318369" sp="286" />
@@ -2800,7 +2800,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23850" level="118" type="Monster" name="Cursed Chaser" title="Bathin's Praetorian">
+	<npc id="23850" level="118" type="Monster" name="受詛咒的追蹤者" title="Bathin's Praetorian">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2866,7 +2866,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23851" level="118" type="Monster" name="Cursed Elder" title="Bathin's Praetorian">
+	<npc id="23851" level="118" type="Monster" name="受詛咒的賢者" title="Bathin's Praetorian">
 		<race>DEMONIC</race>
 		<sex>FEMALE</sex>
 		<acquire exp="318369" sp="286" />
@@ -2931,7 +2931,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23852" level="120" type="Monster" name="Keeper of Radiance" title="Legate">
+	<npc id="23852" level="120" type="Monster" name="光輝守護者" title="Legate">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<acquire exp="506204" sp="455" />
@@ -3008,7 +3008,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23853" level="120" type="Monster" name="Warrior of Radiance">
+	<npc id="23853" level="120" type="Monster" name="光輝戰士">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<acquire exp="506204" sp="455" />
@@ -3084,7 +3084,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23854" level="120" type="Monster" name="Shooter of Radiance">
+	<npc id="23854" level="120" type="Monster" name="光輝弓箭手">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -3162,7 +3162,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23855" level="120" type="Monster" name="Servitor of Radiance">
+	<npc id="23855" level="120" type="Monster" name="光輝祈願士">
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
 		<acquire exp="506204" sp="455" />
@@ -3238,7 +3238,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23856" level="122" type="Monster" name="Elite Keeper of Radiance" title="Legate">
+	<npc id="23856" level="122" type="Monster" name="光輝精銳守護者" title="Legate">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="809333" sp="728" />
@@ -3314,7 +3314,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23857" level="122" type="Monster" name="Elite Warrior of Radiance">
+	<npc id="23857" level="122" type="Monster" name="光輝精銳戰士">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="809333" sp="728" />
@@ -3390,7 +3390,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23858" level="122" type="Monster" name="Elite Shooter of Radiance">
+	<npc id="23858" level="122" type="Monster" name="光輝精銳弓箭手">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -3467,7 +3467,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23859" level="122" type="Monster" name="Elite Servitor of Radiance">
+	<npc id="23859" level="122" type="Monster" name="光輝精銳祈願士">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="809333" sp="728" />
@@ -3544,7 +3544,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23860" level="124" type="Monster" name="Divine Keeper of Radiance" title="Legate">
+	<npc id="23860" level="124" type="Monster" name="光輝神聖守護者" title="Legate">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="1288877" sp="1159" />
@@ -3620,7 +3620,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23861" level="124" type="Monster" name="Divine Warrior of Radiance">
+	<npc id="23861" level="124" type="Monster" name="光輝神聖戰士">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="1288877" sp="1159" />
@@ -3696,7 +3696,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23862" level="124" type="Monster" name="Divine Shooter of Radiance">
+	<npc id="23862" level="124" type="Monster" name="光輝神聖弓箭手">
 		<race>DRAGON</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -3773,7 +3773,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23863" level="124" type="Monster" name="Divine Servitor of Radiance">
+	<npc id="23863" level="124" type="Monster" name="光輝神聖祈願士">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="1288877" sp="1159" />
@@ -3849,7 +3849,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23864" level="126" type="Monster" name="Judge of Pledge">
+	<npc id="23864" level="126" type="Monster" name="誓約審判者">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="2058224" sp="1852" />
@@ -3926,7 +3926,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23865" level="126" type="Monster" name="Caretaker of Pledge">
+	<npc id="23865" level="126" type="Monster" name="誓約凝視者">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -4004,7 +4004,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23866" level="126" type="Monster" name="Pilgrim of Pledge">
+	<npc id="23866" level="126" type="Monster" name="誓約巡禮者">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2058224" sp="1852" />
@@ -4081,7 +4081,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23867" level="126" type="Monster" name="Servitor of Pledge" title="Angel of Vengeance">
+	<npc id="23867" level="126" type="Monster" name="誓約祈願士" title="Angel of Vengeance">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2058224" sp="1852" />
@@ -4159,7 +4159,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23868" level="126" type="Monster" name="Watcher of Pledge">
+	<npc id="23868" level="126" type="Monster" name="誓約監視者">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2058224" sp="1852" />
@@ -4236,7 +4236,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23869" level="128" type="Monster" name="Elite Judge of Pledge">
+	<npc id="23869" level="128" type="Monster" name="誓約精銳審判者">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="3284597" sp="2956" />
@@ -4314,7 +4314,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23870" level="128" type="Monster" name="Elite Caretaker of Pledge">
+	<npc id="23870" level="128" type="Monster" name="誓約精銳凝視者">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -4392,7 +4392,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23871" level="128" type="Monster" name="Elite Pilgrim of Pledge">
+	<npc id="23871" level="128" type="Monster" name="誓約精銳巡禮者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="3284597" sp="2956" />
@@ -4469,7 +4469,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23872" level="128" type="Monster" name="Elite Servitor of Pledge" title="Angel of Vengeance">
+	<npc id="23872" level="128" type="Monster" name="誓約精銳祈願士" title="Angel of Vengeance">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="3284597" sp="2956" />
@@ -4546,7 +4546,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23873" level="128" type="Monster" name="Elite Watcher of Pledge">
+	<npc id="23873" level="128" type="Monster" name="誓約精銳監視者">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="3284597" sp="2956" />
@@ -4623,7 +4623,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23874" level="130" type="Monster" name="Divine Judge of Pledge">
+	<npc id="23874" level="130" type="Monster" name="誓約神聖審判者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5246550" sp="4721" />
@@ -4700,7 +4700,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23875" level="130" type="Monster" name="Divine Caretaker of Pledge">
+	<npc id="23875" level="130" type="Monster" name="誓約神聖凝視者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -4779,7 +4779,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23876" level="130" type="Monster" name="Divine Pilgrim of Pledge">
+	<npc id="23876" level="130" type="Monster" name="誓約神聖巡禮者">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5246550" sp="4721" />
@@ -4856,7 +4856,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23877" level="130" type="Monster" name="Divine Servitor of Pledge" title="Angel of Vengeance">
+	<npc id="23877" level="130" type="Monster" name="誓約神聖祈願士" title="Angel of Vengeance">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="5246550" sp="4721" />
@@ -4933,7 +4933,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23878" level="130" type="Monster" name="Divine Watcher of Pledge">
+	<npc id="23878" level="130" type="Monster" name="誓約神聖監視者">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<acquire exp="5246550" sp="4721" />
@@ -5010,7 +5010,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23879" level="124" type="Monster" name="Superion Guardian">
+	<npc id="23879" level="124" type="Monster" name="修佩利歐守護者">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<acquire exp="56529748" sp="50876" />
@@ -5052,7 +5052,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23880" level="124" type="Monster" name="Superion Shooter">
+	<npc id="23880" level="124" type="Monster" name="修佩利歐弓手">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<equipment rhand="47163" /> <!-- Monsters only_Bayou Fortress Bow -->
@@ -5095,7 +5095,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23881" level="124" type="Monster" name="Superion Magus">
+	<npc id="23881" level="124" type="Monster" name="修佩利歐巫師">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<acquire exp="56529748" sp="50876" />
@@ -5137,7 +5137,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23882" level="122" type="Monster" name="Nerva Orc Magus">
+	<npc id="23882" level="122" type="Monster" name="奈勒巴獸人魔導士">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="8688" /> <!-- Daimon Crystal -->
@@ -5226,7 +5226,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23883" level="122" type="Monster" name="Nerva Orc Scout">
+	<npc id="23883" level="122" type="Monster" name="奈勒巴獸人偵查兵">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="15304" /> <!-- Transparent Crossbow (NPC) -->
@@ -5315,7 +5315,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23884" level="122" type="Monster" name="Nerva Orc Reservist">
+	<npc id="23884" level="122" type="Monster" name="奈勒巴獸人支援兵">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="15559" /> <!-- Skull Edge -->
@@ -5404,7 +5404,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23885" level="122" type="Monster" name="Nerva Orc Pikeman">
+	<npc id="23885" level="122" type="Monster" name="奈勒巴獸人槍兵">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="17421" /> <!-- Helios Stormer -->
@@ -5493,7 +5493,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23886" level="122" type="Monster" name="Kasha Orc Special Support Warrior">
+	<npc id="23886" level="122" type="Monster" name="卡沙獸人支援特戰士">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="83263" /> <!-- Kasha Orc Warrior's Club -->
@@ -5582,7 +5582,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23887" level="122" type="Monster" name="Kasha Orc Support Berserker">
+	<npc id="23887" level="122" type="Monster" name="卡沙獸人支援狂戰士">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<equipment rhand="83265" /> <!-- Kasha Orc General's Two-handed Sword -->
@@ -5670,7 +5670,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23888" level="126" type="Monster" name="Nerva Orc Priest">
+	<npc id="23888" level="126" type="Monster" name="奈勒巴獸人神官">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="8688" /> <!-- Daimon Crystal -->
@@ -5759,7 +5759,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23889" level="126" type="Monster" name="Nerva Orc Bloodhound">
+	<npc id="23889" level="126" type="Monster" name="奈勒巴獸人偵查兵">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="15304" /> <!-- Transparent Crossbow (NPC) -->
@@ -5848,7 +5848,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23890" level="126" type="Monster" name="Nerva Orc Fanatic">
+	<npc id="23890" level="126" type="Monster" name="奈勒巴獸人狂信者">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="17332" lhand="15588" /> <!-- Apocalypse Buster / Elegia Sigil -->
@@ -5937,7 +5937,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23891" level="126" type="Monster" name="Nerva Orc Reservist">
+	<npc id="23891" level="126" type="Monster" name="奈勒巴獸人支援兵">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="15559" /> <!-- Skull Edge -->
@@ -6024,7 +6024,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23892" level="126" type="Monster" name="Nerva Orc Footman">
+	<npc id="23892" level="126" type="Monster" name="奈勒巴獸人步兵">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<equipment rhand="17325" /> <!-- Apocalypse Cutter -->
@@ -6112,7 +6112,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23893" level="126" type="Monster" name="Nerva Orc Woodcutter">
+	<npc id="23893" level="126" type="Monster" name="奈勒巴獸人伐木兵">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="2227517" sp="2004" />
@@ -6199,7 +6199,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23894" level="126" type="Monster" name="Nerva Orc Commander">
+	<npc id="23894" level="126" type="Monster" name="奈勒巴獸人副隊長">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="2227517" sp="2004" />
@@ -6287,7 +6287,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23895" level="126" type="Monster" name="Kasha Orc Training Mentor">
+	<npc id="23895" level="126" type="Monster" name="卡布獸人訓練教官">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<equipment rhand="83266" /> <!-- Kasha Orc General's Spear -->
@@ -6375,7 +6375,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23896" level="130" type="Monster" name="Kasha Orc Shaman">
+	<npc id="23896" level="130" type="Monster" name="卡布獸人巫師">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="3108146" sp="2797" />
@@ -6461,7 +6461,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23897" level="130" type="Monster" name="Kasha Orc Destroyer">
+	<npc id="23897" level="130" type="Monster" name="卡沙獸人破壞者">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<equipment rhand="83263" /> <!-- Kasha Orc Warrior's Club -->
@@ -6548,7 +6548,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23898" level="130" type="Monster" name="Kasha Orc Combatant">
+	<npc id="23898" level="130" type="Monster" name="卡沙獸人戰鬥家">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="83264" /> <!-- Kasha Orc Warrior's Fists -->
@@ -6635,7 +6635,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23899" level="130" type="Monster" name="Kasha Orc Berserker">
+	<npc id="23899" level="130" type="Monster" name="卡沙獸人狂戰士">
 		<race>BUG</race>
 		<sex>MALE</sex>
 		<equipment rhand="83265" /> <!-- Kasha Orc General's Two-handed Sword -->

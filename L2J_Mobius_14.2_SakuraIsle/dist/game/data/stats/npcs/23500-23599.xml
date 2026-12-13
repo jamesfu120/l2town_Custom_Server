@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="23500" level="99" type="Monster" name="Flame Crow">
+	<npc id="23500" level="99" type="Monster" name="炎燄鉗爪">
 		<parameters>
 			<skill name="Skill01_ID" id="32852" level="1" />
 			<param name="Skill01_Probablity" value="100" />
@@ -62,7 +62,7 @@
 			</spoil>
 		</dropLists>
 	</npc>
-	<npc id="23501" level="99" type="Monster" name="Flame Rael">
+	<npc id="23501" level="99" type="Monster" name="炎燄拉爾">
 		<parameters>
 			<skill name="Skill01_ID" id="18217" level="5" />
 			<skill name="Skill02_ID" id="32854" level="1" />
@@ -125,7 +125,7 @@
 			</spoil>
 		</dropLists>
 	</npc>
-	<npc id="23502" level="99" type="Monster" name="Blazing Salamander">
+	<npc id="23502" level="99" type="Monster" name="炎燄火蜥蜴">
 		<parameters>
 			<skill name="Skill01_ID" id="32849" level="1" />
 			<param name="Skill01_Probablity" value="100" />
@@ -185,7 +185,7 @@
 			</spoil>
 		</dropLists>
 	</npc>
-	<npc id="23503" level="99" type="Monster" name="Blazing Drake">
+	<npc id="23503" level="99" type="Monster" name="炎燄飛龍">
 		<parameters>
 			<skill name="Skill01_ID" id="32854" level="1" />
 			<param name="Skill01_Probablity" value="100" />
@@ -245,7 +245,7 @@
 			</spoil>
 		</dropLists>
 	</npc>
-	<npc id="23505" level="101" type="Monster" name="Fortress Bandit">
+	<npc id="23505" level="101" type="Monster" name="要塞突擊兵">
 		<parameters>
 			<skill name="Skill01_ID" id="23638" level="1" />
 			<skill name="Skill02_ID" id="23639" level="1" />
@@ -320,7 +320,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23506" level="101" type="Monster" name="Fortress' Chief Keeper">
+	<npc id="23506" level="101" type="Monster" name="要塞護衛隊長">
 		<parameters>
 			<skill name="Skill01_ID" id="23636" level="1" />
 			<skill name="Skill02_ID" id="23637" level="1" />
@@ -399,7 +399,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23507" level="101" type="Monster" name="Atelia Brave Soldier">
+	<npc id="23507" level="101" type="Monster" name="阿斯塔廷血氣兵">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23640" level="1" />
@@ -474,7 +474,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23508" level="101" type="Monster" name="Atelia Elite Captain">
+	<npc id="23508" level="101" type="Monster" name="阿斯塔廷精銳隊長">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23642" level="1" />
@@ -551,7 +551,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23509" level="102" type="Monster" name="Fortress Dark Wizard">
+	<npc id="23509" level="102" type="Monster" name="要塞黑魔術師">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23645" level="1" />
@@ -628,7 +628,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23510" level="102" type="Monster" name="Fortress' Fire Wizard">
+	<npc id="23510" level="102" type="Monster" name="阿斯塔廷火焰術士">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23645" level="1" />
@@ -707,7 +707,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23511" level="102" type="Monster" name="Fortress Archon">
+	<npc id="23511" level="102" type="Monster" name="要塞統治者">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -778,7 +778,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23512" level="102" type="Monster" name="Atelia High Priest">
+	<npc id="23512" level="102" type="Monster" name="阿斯塔廷上位祭司">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -849,7 +849,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23530" level="101" type="Monster" name="Fortress' Chief Keeper" title="Kelbim's Call">
+	<npc id="23530" level="101" type="Monster" name="要塞護衛隊長" title="Kelbim's Call">
 		<parameters>
 			<skill name="Skill01_ID" id="23637" level="1" /> <!-- Dark Provoke -->
 		</parameters>
@@ -923,7 +923,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23532" level="101" type="Monster" name="Atelia Elite Captain" title="Kelbim's Call">
+	<npc id="23532" level="101" type="Monster" name="阿斯塔廷精銳隊長" title="Kelbim's Call">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -995,7 +995,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23535" level="102" type="Monster" name="Fortress Archon" title="Kelbim's Call">
+	<npc id="23535" level="102" type="Monster" name="要塞統治者" title="Kelbim's Call">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1066,7 +1066,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23536" level="102" type="Monster" name="Atelia High Priest" title="Kelbim's Call">
+	<npc id="23536" level="102" type="Monster" name="阿斯塔廷上位祭司" title="Kelbim's Call">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1137,7 +1137,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23537" level="102" type="Monster" name="Atelia Elite Captain" title="Atelia Infuser">
+	<npc id="23537" level="102" type="Monster" name="阿斯塔廷精銳隊長" title="Atelia Infuser">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1209,7 +1209,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23538" level="103" type="Monster" name="Atelia High Priest" title="Atelia Infuser">
+	<npc id="23538" level="103" type="Monster" name="阿斯塔廷上位祭司" title="Atelia Infuser">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -1280,7 +1280,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23539" level="104" type="Monster" name="Atelia Gates' Chief Keeper" title="Gate Guardian">
+	<npc id="23539" level="104" type="Monster" name="阿斯塔廷關口守護隊長" title="Gate Guardian">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23654" level="1" />
@@ -1333,7 +1333,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="23541" level="102" type="Monster" name="Kerberos Liger">
+	<npc id="23541" level="102" type="Monster" name="地獄犬 萊傑">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -1399,7 +1399,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23542" level="103" type="Monster" name="Kerberos Fort">
+	<npc id="23542" level="103" type="Monster" name="地獄犬 普羅">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -1465,7 +1465,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23543" level="102" type="Monster" name="Kerberos Nero">
+	<npc id="23543" level="102" type="Monster" name="地獄犬 奈羅">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -1532,7 +1532,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23544" level="103" type="Monster" name="Fury Sylph Barrena">
+	<npc id="23544" level="103" type="Monster" name="茯里昔波 帕萊納">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -1599,7 +1599,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23545" level="102" type="Monster" name="Furious Kiku">
+	<npc id="23545" level="102" type="Monster" name="茯里 奇庫">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="7140" sp="7" />
@@ -1653,7 +1653,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23546" level="103" type="Monster" name="Fury Sylph Temptress">
+	<npc id="23546" level="103" type="Monster" name="茯里昔波 拉畢都">
 		<!-- FIX ME NO INFO ABOUT THIS NPC -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -1720,7 +1720,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23547" level="103" type="Monster" name="Fury Sylph Purka">
+	<npc id="23547" level="103" type="Monster" name="茯里昔波 普勒卡">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23667" level="1" />
@@ -1794,7 +1794,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23548" level="102" type="Monster" name="Fury Kerberos Liger">
+	<npc id="23548" level="102" type="Monster" name="茯里地獄犬 萊傑">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -1843,7 +1843,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="23549" level="102" type="Monster" name="Fury Kerberos Nero">
+	<npc id="23549" level="102" type="Monster" name="茯里地獄犬 奈羅">
 		<!-- Source: www.l2wiki.com -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -1893,7 +1893,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="23550" level="102" type="Monster" name="Kerberos Liger" title="Night Spirit">
+	<npc id="23550" level="102" type="Monster" name="地獄犬 萊傑" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -1960,7 +1960,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23551" level="103" type="Monster" name="Kerberos Fort" title="Night Spirit">
+	<npc id="23551" level="103" type="Monster" name="地獄犬 普羅" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -2027,7 +2027,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23552" level="102" type="Monster" name="Kerberos Nero" title="Night Spirit">
+	<npc id="23552" level="102" type="Monster" name="地獄犬 奈羅" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -2096,7 +2096,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23553" level="103" type="Monster" name="Fury Sylph Barrena" title="Night Spirit">
+	<npc id="23553" level="103" type="Monster" name="茯里昔波 帕萊納" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -2164,7 +2164,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23554" level="102" type="Monster" name="Furious Kiku">
+	<npc id="23554" level="102" type="Monster" name="茯里 奇庫">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="7140" sp="7" />
@@ -2218,7 +2218,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="23555" level="103" type="Monster" name="Fury Sylph Temptress" title="Night Spirit">
+	<npc id="23555" level="103" type="Monster" name="茯里昔波 拉畢都" title="Night Spirit">
 		<!-- FIX ME NO INFO ABOUT THIS NPC -->
 		<race>ELEMENTAL</race>
 		<acquire exp="74076" sp="74" />
@@ -2286,7 +2286,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23556" level="103" type="Monster" name="Fury Sylph Purka" title="Night Spirit">
+	<npc id="23556" level="103" type="Monster" name="茯里昔波 普勒卡" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23667" level="1" />
@@ -2360,7 +2360,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23557" level="102" type="Monster" name="Fury Kerberos Liger">
+	<npc id="23557" level="102" type="Monster" name="茯里地獄犬 萊傑">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -2410,7 +2410,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="23558" level="102" type="Monster" name="Fury Kerberos Nero">
+	<npc id="23558" level="102" type="Monster" name="茯里地獄犬 奈羅">
 		<!-- Source: www.l2wiki.com -->
 		<race>ELEMENTAL</race>
 		<acquire exp="60535" sp="60" />
@@ -2462,7 +2462,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="23559" level="102" type="Monster" name="El Floato">
+	<npc id="23559" level="102" type="Monster" name="巨大 佛洛吐">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="7140" sp="7" />
@@ -2510,7 +2510,7 @@
 			<height normal="14" />
 		</collision>
 	</npc>
-	<npc id="23560" level="102" type="Monster" name="El Floato">
+	<npc id="23560" level="102" type="Monster" name="巨大 佛洛吐">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="7140" sp="7" />
@@ -2558,7 +2558,7 @@
 			<height normal="14" />
 		</collision>
 	</npc>
-	<npc id="23561" level="103" type="Monster" name="Harpe">
+	<npc id="23561" level="103" type="Monster" name="哈勒非">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="370382" sp="370" />
@@ -2621,7 +2621,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23562" level="103" type="Monster" name="Harpe" title="Night Spirit">
+	<npc id="23562" level="103" type="Monster" name="哈勒非" title="Night Spirit">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<acquire exp="370382" sp="370" />
@@ -2684,7 +2684,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23563" level="104" type="Monster" name="Croamis" title="Gatekeeper">
+	<npc id="23563" level="104" type="Monster" name="可洛阿米斯" title="Gatekeeper">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2727,7 +2727,7 @@
 			<height normal="50" />
 		</collision>
 	</npc>
-	<npc id="23564" level="103" type="Monster" name="Croa">
+	<npc id="23564" level="103" type="Monster" name="可洛牙">
 		<!-- Source: www.l2wiki.com -->
 		<race>ELEMENTAL</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2770,7 +2770,7 @@
 			<height normal="50" />
 		</collision>
 	</npc>
-	<npc id="23565" level="103" type="Monster" name="Amis">
+	<npc id="23565" level="103" type="Monster" name="牙米斯">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>ELEMENTAL</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2812,7 +2812,7 @@
 			<height normal="50" />
 		</collision>
 	</npc>
-	<npc id="23566" level="104" type="Monster" name="Nymph Rose">
+	<npc id="23566" level="104" type="Monster" name="寧芙玫瑰">
 		<!-- Source: www.l2wiki.com -->
 		<race>PLANT</race>
 		<acquire exp="137012" sp="123" />
@@ -2873,7 +2873,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23567" level="104" type="Monster" name="Nymph Rose">
+	<npc id="23567" level="104" type="Monster" name="寧芙玫瑰">
 		<!-- Source: www.l2wiki.com -->
 		<race>PLANT</race>
 		<acquire exp="137012" sp="123" />
@@ -2934,7 +2934,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23568" level="104" type="Monster" name="Nymph Lily">
+	<npc id="23568" level="104" type="Monster" name="寧芙百合">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3001,7 +3001,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23569" level="104" type="Monster" name="Nymph Lily">
+	<npc id="23569" level="104" type="Monster" name="寧芙百合">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3068,7 +3068,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23570" level="104" type="Monster" name="Nymph Tulip">
+	<npc id="23570" level="104" type="Monster" name="寧芙鬱金香">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3137,7 +3137,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23571" level="104" type="Monster" name="Nymph Tulip">
+	<npc id="23571" level="104" type="Monster" name="寧芙鬱金香">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3206,7 +3206,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23572" level="104" type="Monster" name="Nymph Cosmos">
+	<npc id="23572" level="104" type="Monster" name="寧芙大波斯菊">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3271,7 +3271,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23573" level="104" type="Monster" name="Nymph Cosmos">
+	<npc id="23573" level="104" type="Monster" name="寧芙大波斯菊">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3336,7 +3336,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23578" level="104" type="Monster" name="Nymph Guardian" title="Guardian of the Flower">
+	<npc id="23578" level="104" type="Monster" name="寧芙守護者" title="Guardian of the Flower">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23715" level="2" />
@@ -3406,7 +3406,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23581" level="104" type="Monster" name="Apherus">
+	<npc id="23581" level="104" type="Monster" name="阿芙蘿絲">
 		<!-- Source: www.l2on.net -->
 		<race>PLANT</race>
 		<acquire exp="137012" sp="123" />
@@ -3465,7 +3465,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23586" level="103" type="Monster" name="Geork" title="Embryo Master Artisan">
+	<npc id="23586" level="103" type="Monster" name="凱渥勒克" title="Embryo Master Artisan">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<acquire exp="1287271" sp="1287" />
@@ -3515,7 +3515,7 @@
 			<height normal="29.5" />
 		</collision>
 	</npc>
-	<npc id="23587" level="103" type="Monster" name="Burnstein" title="Embryo Commander">
+	<npc id="23587" level="103" type="Monster" name="班斯塔因" title="Embryo Commander">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<acquire exp="1872395" sp="1872" />
@@ -3558,7 +3558,7 @@
 			<height normal="28.25" />
 		</collision>
 	</npc>
-	<npc id="23588" level="102" type="Monster" name="Hummel" title="Embryo Quartermaster">
+	<npc id="23588" level="102" type="Monster" name="赫蒙" title="Embryo Quartermaster">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<race>HUMANOID</race>
 		<acquire exp="573806" sp="573" />
@@ -3603,7 +3603,7 @@
 			<height normal="47" />
 		</collision>
 	</npc>
-	<npc id="23589" level="101" type="Monster" name="Fortress Investigator">
+	<npc id="23589" level="101" type="Monster" name="要塞情報兵">
 		<race>HUMANOID</race>
 		<acquire exp="6075" sp="6" />
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3652,7 +3652,7 @@
 			</limited>
 		</dropLists>
 	</npc>
-	<npc id="23590" level="103" type="Monster" name="Adolph" title="Aden Vanguard's Brainwashed">
+	<npc id="23590" level="103" type="Monster" name="阿道夫" title="Aden Vanguard's Brainwashed">
 		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<equipment rhand="17383" lhand="17401" /> <!-- Specter Cutter / Seraph Shield -->
@@ -3695,7 +3695,7 @@
 			<skill id="23709" level="3" /> <!-- Chaos Breaker -->
 		</skillList>
 	</npc>
-	<npc id="23591" level="103" type="Monster" name="Barton" title="Aden Vanguard's Brainwashed">
+	<npc id="23591" level="103" type="Monster" name="巴頓" title="Aden Vanguard's Brainwashed">
 		<race>ORC</race>
 		<sex>MALE</sex>
 		<equipment rhand="17393" /> <!-- Specter Dual Swords -->
@@ -3739,7 +3739,7 @@
 			<skill id="23708" level="3" /> <!-- Dark Breaker -->
 		</skillList>
 	</npc>
-	<npc id="23592" level="103" type="Monster" name="Hayuk" title="Aden Vanguard's Brainwashed">
+	<npc id="23592" level="103" type="Monster" name="哈優克" title="Aden Vanguard's Brainwashed">
 		<race>ELF</race>
 		<sex>MALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -3782,7 +3782,7 @@
 			<skill id="23708" level="3" /> <!-- Dark Breaker -->
 		</skillList>
 	</npc>
-	<npc id="23593" level="103" type="Monster" name="Elise" title="Aden Vanguard's Brainwashed">
+	<npc id="23593" level="103" type="Monster" name="愛莉絲" title="Aden Vanguard's Brainwashed">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="17392" /> <!-- Specter Retributer -->
@@ -3826,7 +3826,7 @@
 			<skill id="23706" level="3" /> <!-- Dark Fire -->
 		</skillList>
 	</npc>
-	<npc id="23594" level="103" type="Monster" name="Eliyah" title="Aden Vanguard's Brainwashed">
+	<npc id="23594" level="103" type="Monster" name="艾里亞" title="Aden Vanguard's Brainwashed">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3868,7 +3868,7 @@
 			<skill id="23748" level="1" /> <!-- Elemental Destruction -->
 		</skillList>
 	</npc>
-	<npc id="23595" level="101" type="Monster" name="Fortress Bandit">
+	<npc id="23595" level="101" type="Monster" name="要塞突擊兵">
 		<parameters>
 			<skill name="Skill01_ID" id="23638" level="1" />
 			<skill name="Skill02_ID" id="23639" level="1" />
@@ -3926,7 +3926,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="23596" level="102" type="Monster" name="Fortress' Chief Keeper">
+	<npc id="23596" level="102" type="Monster" name="要塞守護隊長">
 		<parameters>
 			<skill name="Skill01_ID" id="23636" level="1" />
 			<skill name="Skill02_ID" id="23637" level="1" />
@@ -3986,7 +3986,7 @@
 			<height normal="35.5" />
 		</collision>
 	</npc>
-	<npc id="23597" level="101" type="Monster" name="Atelia Brave Soldier">
+	<npc id="23597" level="101" type="Monster" name="阿斯塔廷血氣兵">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23640" level="1" />
@@ -4044,7 +4044,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="23598" level="102" type="Monster" name="Atelia Elite Captain">
+	<npc id="23598" level="102" type="Monster" name="阿斯塔廷精銳隊長">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23642" level="1" />
@@ -4102,7 +4102,7 @@
 			<height normal="35.5" />
 		</collision>
 	</npc>
-	<npc id="23599" level="102" type="Monster" name="Fortress Dark Wizard">
+	<npc id="23599" level="102" type="Monster" name="要塞黑魔術師">
 		<!-- Source: www.l2wiki.com (2015-04-08) -->
 		<parameters>
 			<skill name="Skill01_ID" id="23645" level="1" />

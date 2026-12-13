@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="27701" level="112" type="Monster" name="Daril">
+	<npc id="27701" level="112" type="Monster" name="德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -96,7 +96,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27702" level="112" type="Monster" name="Atron">
+	<npc id="27702" level="112" type="Monster" name="亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -192,7 +192,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27703" level="112" type="Monster" name="Seo">
+	<npc id="27703" level="112" type="Monster" name="賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -288,7 +288,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27704" level="112" type="Monster" name="Craigo">
+	<npc id="27704" level="112" type="Monster" name="柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -384,7 +384,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27705" level="112" type="Monster" name="Kiku">
+	<npc id="27705" level="112" type="Monster" name="奇庫">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -480,7 +480,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27706" level="112" type="Monster" name="Floato">
+	<npc id="27706" level="112" type="Monster" name="佛洛吐">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="682565" sp="614" />
@@ -576,7 +576,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27707" level="116" type="Monster" name="Daril Phran">
+	<npc id="27707" level="116" type="Monster" name="佛蘭德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -672,7 +672,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27708" level="116" type="Monster" name="Atron Phran">
+	<npc id="27708" level="116" type="Monster" name="佛蘭亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -768,7 +768,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27709" level="116" type="Monster" name="Seo Phran">
+	<npc id="27709" level="116" type="Monster" name="佛蘭賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -864,7 +864,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27710" level="116" type="Monster" name="Craigo Phran">
+	<npc id="27710" level="116" type="Monster" name="佛蘭柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -960,7 +960,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27711" level="116" type="Monster" name="Kiku Phran">
+	<npc id="27711" level="116" type="Monster" name="佛蘭奇庫">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -1056,7 +1056,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27712" level="116" type="Monster" name="Floato Phran">
+	<npc id="27712" level="116" type="Monster" name="佛蘭佛洛吐">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1228483" sp="1105" />
@@ -1152,7 +1152,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27713" level="116" type="Monster" name="Daril Asa Ar">
+	<npc id="27713" level="116" type="Monster" name="阿夏亞勒德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -1249,7 +1249,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27714" level="116" type="Monster" name="Seo Asa Ar">
+	<npc id="27714" level="116" type="Monster" name="阿夏亞勒賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -1346,7 +1346,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27715" level="116" type="Monster" name="Floato Asa Ar">
+	<npc id="27715" level="116" type="Monster" name="阿夏亞勒佛洛吐">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -1443,7 +1443,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27716" level="116" type="Monster" name="Asa Ar Hunter">
+	<npc id="27716" level="116" type="Monster" name="阿夏亞勒獵人">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -1541,7 +1541,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27717" level="116" type="Monster" name="Asa Ar Sorceress">
+	<npc id="27717" level="116" type="Monster" name="阿夏亞勒造字家">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -1638,7 +1638,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27718" level="116" type="Monster" name="Saida Asa Ar">
+	<npc id="27718" level="116" type="Monster" name="阿夏亞勒持鐮者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -1735,7 +1735,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27719" level="120" type="Monster" name="Atron Asa Mide">
+	<npc id="27719" level="120" type="Monster" name="阿夏迷泰亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -1832,7 +1832,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27720" level="120" type="Monster" name="Craigo Asa Mide">
+	<npc id="27720" level="120" type="Monster" name="阿夏迷泰柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -1929,7 +1929,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27721" level="120" type="Monster" name="Kerberos Asa Mide">
+	<npc id="27721" level="120" type="Monster" name="阿夏迷泰地獄犬">
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -2026,7 +2026,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27722" level="120" type="Monster" name="Asa Mide Hunter">
+	<npc id="27722" level="120" type="Monster" name="阿夏迷泰獵人">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2124,7 +2124,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27723" level="120" type="Monster" name="Asa Mide Sorceress">
+	<npc id="27723" level="120" type="Monster" name="阿夏迷泰造字家">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -2221,7 +2221,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27724" level="120" type="Monster" name="Saida Asa Mide">
+	<npc id="27724" level="120" type="Monster" name="阿夏迷泰持鐮者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -2318,7 +2318,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27725" level="120" type="Monster" name="Asa Mide Blader">
+	<npc id="27725" level="120" type="Monster" name="阿夏迷泰刀手">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -2415,7 +2415,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27726" level="124" type="Monster" name="Atron Asa Telro">
+	<npc id="27726" level="124" type="Monster" name="阿夏太羅亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -2512,7 +2512,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27727" level="124" type="Monster" name="Craigo Asa Telro">
+	<npc id="27727" level="124" type="Monster" name="阿夏太羅柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -2609,7 +2609,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27728" level="124" type="Monster" name="Beor Asa Telro">
+	<npc id="27728" level="124" type="Monster" name="阿夏太羅野獸人">
 		<race>BEAST</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -2706,7 +2706,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27729" level="124" type="Monster" name="Asa Telro Hunter">
+	<npc id="27729" level="124" type="Monster" name="阿夏太羅獵人">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2804,7 +2804,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27730" level="124" type="Monster" name="Asa Telro Sorceress">
+	<npc id="27730" level="124" type="Monster" name="阿夏太羅造字家">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -2901,7 +2901,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27731" level="124" type="Monster" name="Saida Asa Telro">
+	<npc id="27731" level="124" type="Monster" name="阿夏太羅持鐮者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -2998,7 +2998,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27732" level="124" type="Monster" name="Asa Telro Blader">
+	<npc id="27732" level="124" type="Monster" name="阿夏太羅刀手">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -3095,7 +3095,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27733" level="124" type="Monster" name="Asa Telro Guard">
+	<npc id="27733" level="124" type="Monster" name="阿夏太羅守護者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -3192,7 +3192,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27734" level="116" type="Monster" name="Daril Nox Ar">
+	<npc id="27734" level="116" type="Monster" name="諾克斯亞勒德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -3290,7 +3290,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27735" level="116" type="Monster" name="Seo Nox Ar">
+	<npc id="27735" level="116" type="Monster" name="諾克斯亞勒賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -3388,7 +3388,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27736" level="116" type="Monster" name="Floato Nox Ar">
+	<npc id="27736" level="116" type="Monster" name="諾克斯亞勒">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -3486,7 +3486,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27737" level="116" type="Monster" name="Nox Ar Hunter">
+	<npc id="27737" level="116" type="Monster" name="諾克斯亞勒獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -3585,7 +3585,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27738" level="116" type="Monster" name="Nox Ar Sorceress">
+	<npc id="27738" level="116" type="Monster" name="諾克斯亞勒造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -3683,7 +3683,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27739" level="116" type="Monster" name="Saida Nox Ar">
+	<npc id="27739" level="116" type="Monster" name="諾克斯亞勒持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -3781,7 +3781,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27740" level="120" type="Monster" name="Atron Nox Mide">
+	<npc id="27740" level="120" type="Monster" name="諾克斯迷泰亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -3878,7 +3878,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27741" level="120" type="Monster" name="Craigo Nox Mide">
+	<npc id="27741" level="120" type="Monster" name="諾克斯迷泰柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -3975,7 +3975,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27742" level="120" type="Monster" name="Kerberos Nox Mide">
+	<npc id="27742" level="120" type="Monster" name="諾克斯迷泰地獄犬">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -4072,7 +4072,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27743" level="120" type="Monster" name="Nox Mide Hunter">
+	<npc id="27743" level="120" type="Monster" name="諾克斯迷泰獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -4170,7 +4170,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27744" level="120" type="Monster" name="Nox Mide Sorceress">
+	<npc id="27744" level="120" type="Monster" name="諾克斯迷泰造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -4267,7 +4267,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27745" level="120" type="Monster" name="Saida Nox Mide">
+	<npc id="27745" level="120" type="Monster" name="諾克斯迷泰持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -4364,7 +4364,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27746" level="120" type="Monster" name="Nox Mide Blader">
+	<npc id="27746" level="120" type="Monster" name="諾克斯迷泰刀手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -4461,7 +4461,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27747" level="124" type="Monster" name="Atron Nox Telro">
+	<npc id="27747" level="124" type="Monster" name="諾克斯太羅亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -4559,7 +4559,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27748" level="124" type="Monster" name="Craigo Nox Telro">
+	<npc id="27748" level="124" type="Monster" name="諾克斯太羅柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -4657,7 +4657,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27749" level="124" type="Monster" name="Beor Nox Telro">
+	<npc id="27749" level="124" type="Monster" name="諾克斯太羅野獸人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -4755,7 +4755,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27750" level="124" type="Monster" name="Nox Telro Hunter">
+	<npc id="27750" level="124" type="Monster" name="諾克斯太羅獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -4854,7 +4854,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27751" level="124" type="Monster" name="Nox Telro Sorceress">
+	<npc id="27751" level="124" type="Monster" name="諾克斯太羅造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -4952,7 +4952,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27752" level="124" type="Monster" name="Saida Nox Telro">
+	<npc id="27752" level="124" type="Monster" name="諾克斯太羅持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -5050,7 +5050,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27753" level="124" type="Monster" name="Nox Telro Blader">
+	<npc id="27753" level="124" type="Monster" name="諾克斯太羅刀手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -5148,7 +5148,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27754" level="124" type="Monster" name="Nox Telro Guard">
+	<npc id="27754" level="124" type="Monster" name="諾克斯太羅守護者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -5246,7 +5246,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27755" level="116" type="Monster" name="Daril Anima Ar">
+	<npc id="27755" level="116" type="Monster" name="阿尼瑪亞勒德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -5344,7 +5344,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27756" level="116" type="Monster" name="Seo Anima Ar">
+	<npc id="27756" level="116" type="Monster" name="阿尼瑪亞勒賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -5442,7 +5442,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27757" level="116" type="Monster" name="Floato Anima Ar">
+	<npc id="27757" level="116" type="Monster" name="阿尼瑪亞勒佛洛吐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -5540,7 +5540,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27758" level="116" type="Monster" name="Anima Ar Hunter">
+	<npc id="27758" level="116" type="Monster" name="阿尼瑪亞勒獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -5639,7 +5639,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27759" level="116" type="Monster" name="Anima Ar Sorceress">
+	<npc id="27759" level="116" type="Monster" name="阿尼瑪亞勒造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -5737,7 +5737,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27760" level="116" type="Monster" name="Saida Anima Ar">
+	<npc id="27760" level="116" type="Monster" name="阿尼瑪亞勒持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -5835,7 +5835,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27761" level="120" type="Monster" name="Atron Anima Mide">
+	<npc id="27761" level="120" type="Monster" name="阿尼瑪迷泰亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -5932,7 +5932,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27762" level="120" type="Monster" name="Craigo Anima Mide">
+	<npc id="27762" level="120" type="Monster" name="阿尼瑪迷泰柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -6029,7 +6029,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27763" level="120" type="Monster" name="Kerberos Anima Mide">
+	<npc id="27763" level="120" type="Monster" name="阿尼瑪迷泰地獄犬">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -6126,7 +6126,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27764" level="120" type="Monster" name="Anima Mide Hunter">
+	<npc id="27764" level="120" type="Monster" name="阿尼瑪迷泰獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -6224,7 +6224,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27765" level="120" type="Monster" name="Anima Mide Sorceress">
+	<npc id="27765" level="120" type="Monster" name="阿尼瑪迷泰造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -6321,7 +6321,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27766" level="120" type="Monster" name="Saida Anima Mide">
+	<npc id="27766" level="120" type="Monster" name="阿尼瑪迷泰持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -6417,7 +6417,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27767" level="120" type="Monster" name="Anima Mide Blader">
+	<npc id="27767" level="120" type="Monster" name="阿尼瑪迷泰刀少">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -6514,7 +6514,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27768" level="124" type="Monster" name="Atron Anima Telro">
+	<npc id="27768" level="124" type="Monster" name="阿尼瑪太羅亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -6612,7 +6612,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27769" level="124" type="Monster" name="Craigo Anima Telro">
+	<npc id="27769" level="124" type="Monster" name="阿尼瑪太羅柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -6710,7 +6710,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27770" level="124" type="Monster" name="Beor Anima Telro">
+	<npc id="27770" level="124" type="Monster" name="阿尼瑪太羅野獸人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -6807,7 +6807,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27771" level="124" type="Monster" name="Anima Telro Hunter">
+	<npc id="27771" level="124" type="Monster" name="阿尼瑪太羅獵人">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -6906,7 +6906,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27772" level="124" type="Monster" name="Anima Telro Sorceress">
+	<npc id="27772" level="124" type="Monster" name="阿尼瑪太羅造字家">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -7004,7 +7004,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27773" level="124" type="Monster" name="Saida Anima Telro">
+	<npc id="27773" level="124" type="Monster" name="阿尼瑪太羅持鐮者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -7102,7 +7102,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27774" level="124" type="Monster" name="Anima Telro Blader">
+	<npc id="27774" level="124" type="Monster" name="阿尼瑪太羅刀手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -7200,7 +7200,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27775" level="124" type="Monster" name="Anima Telro Guard">
+	<npc id="27775" level="124" type="Monster" name="阿尼瑪太羅守護者">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -7297,7 +7297,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27776" level="124" type="Monster" name="Catshi Trickster" title="Asa Guardian">
+	<npc id="27776" level="124" type="Monster" name="貓貓市魔彈射手" title="Asa Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -7324,7 +7324,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27777" level="124" type="Monster" name="Catshi Muse" title="Asa Guardian">
+	<npc id="27777" level="124" type="Monster" name="貓貓市術士" title="Asa Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7350,7 +7350,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27778" level="124" type="Monster" name="Catshi Ripper" title="Asa Guardian">
+	<npc id="27778" level="124" type="Monster" name="貓貓市拳鬥士" title="Asa Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7376,7 +7376,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27779" level="124" type="Monster" name="Catshi Trickster" title="Nox Guardian">
+	<npc id="27779" level="124" type="Monster" name="貓貓市魔彈射手" title="Nox Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -7403,7 +7403,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27780" level="124" type="Monster" name="Catshi Muse" title="Nox Guardian">
+	<npc id="27780" level="124" type="Monster" name="貓貓市術士" title="Nox Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7428,7 +7428,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27781" level="124" type="Monster" name="Catshi Ripper" title="Nox Guardian">
+	<npc id="27781" level="124" type="Monster" name="貓貓市拳鬥士" title="Nox Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7453,7 +7453,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27782" level="124" type="Monster" name="Catshi Trickster" title="Anima Guardian">
+	<npc id="27782" level="124" type="Monster" name="貓貓市魔彈射手" title="Anima Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -7480,7 +7480,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27783" level="124" type="Monster" name="Catshi Muse" title="Anima Guardian">
+	<npc id="27783" level="124" type="Monster" name="貓貓市術士" title="Anima Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7506,7 +7506,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27784" level="124" type="Monster" name="Catshi Ripper" title="Anima Guardian">
+	<npc id="27784" level="124" type="Monster" name="貓貓市拳鬥士" title="Anima Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -7532,7 +7532,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27785" level="124" type="Monster" name="Vita">
+	<npc id="27785" level="124" type="Monster" name="貝塔">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -7557,7 +7557,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27786" level="124" type="Monster" name="Ignis">
+	<npc id="27786" level="124" type="Monster" name="伊格尼斯">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -7582,7 +7582,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27787" level="124" type="Monster" name="Garden of Flames">
+	<npc id="27787" level="124" type="Monster" name="火焰庭園">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -7608,7 +7608,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27788" level="124" type="Monster" name="Fiery Field">
+	<npc id="27788" level="124" type="Monster" name="塔歐倫平原">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -7633,7 +7633,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27789" level="124" type="Monster" name="Fire Source">
+	<npc id="27789" level="124" type="Monster" name="火之根源地">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
@@ -7658,7 +7658,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27790" level="124" type="Monster" name="Life Source">
+	<npc id="27790" level="124" type="Monster" name="生命根源">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -7683,7 +7683,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27791" level="124" type="Monster" name="Battle Soul">
+	<npc id="27791" level="124" type="Monster" name="戰鬥魂">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -7709,7 +7709,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27792" level="124" type="Monster" name="Fire Totem">
+	<npc id="27792" level="124" type="Monster" name="火之圖騰">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -7734,7 +7734,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27793" level="124" type="Monster" name="Flame Spark">
+	<npc id="27793" level="124" type="Monster" name="火之片段">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
@@ -7759,7 +7759,7 @@
 			<skill id="32675" level="1" /> <!-- Improved Immunity -->
 		</skillList>
 	</npc>
-	<npc id="27794" level="120" type="Monster" name="Delia Gof">
+	<npc id="27794" level="120" type="Monster" name="高普德里爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -7856,7 +7856,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27795" level="120" type="Monster" name="Aselon Gof">
+	<npc id="27795" level="120" type="Monster" name="高普亞斯倫">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -7953,7 +7953,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27796" level="120" type="Monster" name="Retel Gof">
+	<npc id="27796" level="120" type="Monster" name="高普拉泰爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -8050,7 +8050,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27797" level="120" type="Monster" name="Catshi Gof Wizard">
+	<npc id="27797" level="120" type="Monster" name="高普貓貓市巫師">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />
@@ -8142,7 +8142,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27798" level="120" type="Monster" name="Catshi Gof Archer">
+	<npc id="27798" level="120" type="Monster" name="高普貓貓市弓手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -8240,7 +8240,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27799" level="120" type="Monster" name="Catshi Gof Warrior">
+	<npc id="27799" level="120" type="Monster" name="高普貓貓市鬥士">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="2854139" sp="2568" />

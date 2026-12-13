@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="18001" level="60" type="Monster" name="Blood Queen">
+	<npc id="18001" level="60" type="Monster" name="血之女王">
 		<parameters>
 			<param name="MoveAroundSocial" value="60" />
 			<param name="MoveAroundSocial1" value="60" />
@@ -71,7 +71,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="18009" level="120" type="FestivalMonster" name="Golden Goblin" title="Transformation">
+	<npc id="18009" level="120" type="FestivalMonster" name="黃金哥布林" title="Transformation">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -125,7 +125,7 @@
 			<height normal="16.5" />
 		</collision>
 	</npc>
-	<npc id="18010" level="130" type="FestivalMonster" name="Mimic" title="Aluminum">
+	<npc id="18010" level="130" type="FestivalMonster" name="擬身怪" title="Aluminum">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -169,7 +169,7 @@
 			<height normal="13.5" />
 		</collision>
 	</npc>
-	<npc id="18011" level="130" type="FestivalMonster" name="Mimic" title="Gilded">
+	<npc id="18011" level="130" type="FestivalMonster" name="擬身怪" title="Gilded">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -211,7 +211,7 @@
 			<height normal="24.5" />
 		</collision>
 	</npc>
-	<npc id="18012" level="130" type="FestivalMonster" name="Mimic" title="Golden">
+	<npc id="18012" level="130" type="FestivalMonster" name="擬身怪" title="Golden">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -265,7 +265,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="18013" level="130" type="FestivalMonster" name="Mimic" title="True Golden">
+	<npc id="18013" level="130" type="FestivalMonster" name="擬身怪" title="True Golden">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -322,7 +322,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="18014" level="120" type="Monster" name="Magic Controller">
+	<npc id="18014" level="120" type="Monster" name="魔力控制裝置">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -416,7 +416,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18016" level="120" type="FestivalMonster" name="Ramona">
+	<npc id="18016" level="120" type="FestivalMonster" name="拉莫娜">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -457,7 +457,7 @@
 			<height normal="87" />
 		</collision>
 	</npc>
-	<npc id="18017" level="120" type="Monster" name="Magic Controller">
+	<npc id="18017" level="120" type="Monster" name="魔力控制裝置">
 		<race>ETC</race>
 		<sex>MALE</sex>
 		<acquire exp="1" sp="1" />
@@ -529,7 +529,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18019" level="120" type="FestivalMonster" name="Ramona">
+	<npc id="18019" level="120" type="FestivalMonster" name="拉莫娜">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -662,7 +662,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18022" level="120" type="FestivalMonster" name="Ramona">
+	<npc id="18022" level="120" type="FestivalMonster" name="拉莫娜">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -708,7 +708,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18023" level="125" type="FestivalMonster" name="Laviki" title="Kasha Orc Militiaman">
+	<npc id="18023" level="125" type="FestivalMonster" name="拉貝奇" title="Kasha Orc Militiaman">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -758,7 +758,7 @@
 			<height normal="85" />
 		</collision>
 	</npc>
-	<npc id="18024" level="125" type="FestivalMonster" name="Togob" title="Kasha Orc Special Warrior">
+	<npc id="18024" level="125" type="FestivalMonster" name="吐克巴" title="Kasha Orc Special Warrior">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -805,7 +805,7 @@
 			<height normal="99" />
 		</collision>
 	</npc>
-	<npc id="18025" level="125" type="FestivalMonster" name="Kenuan" title="Kasha Orc Elder Wizard">
+	<npc id="18025" level="125" type="FestivalMonster" name="克姆安" title="Kasha Orc Elder Wizard">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -853,7 +853,7 @@
 			<height normal="81" />
 		</collision>
 	</npc>
-	<npc id="18026" level="125" type="FestivalMonster" name="Morhi" title="Kasha Orc Tactic Mentor">
+	<npc id="18026" level="125" type="FestivalMonster" name="莫特錫" title="Kasha Orc Tactic Mentor">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -938,7 +938,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18028" level="130" type="Monster" name="Chaos Statue">
+	<npc id="18028" level="130" type="Monster" name="渾沌石像">
 		<parameters>
 			<param name="NoFnHi" value="1" />
 			<param name="MoveAroundSocial" value="0" />
@@ -1018,7 +1018,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18030" level="99" type="FriendlyNpc" name="Fire Altar">
+	<npc id="18030" level="99" type="FriendlyNpc" name="火之祭壇">
 		<race>CONSTRUCT</race>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
 			<vitals hp="8446.44475689713" hpRegen="11.4" mp="2355" mpRegen="30" />
@@ -1053,7 +1053,7 @@
 			<height normal="90" />
 		</collision>
 	</npc>
-	<npc id="18031" level="99" type="FestivalMonster" name="Chaos Power Absorber">
+	<npc id="18031" level="99" type="FestivalMonster" name="吸收渾沌之力目標">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1095,7 +1095,7 @@
 			<height normal="85" />
 		</collision>
 	</npc>
-	<npc id="18032" level="99" type="FestivalMonster" name="Chaos Power Absorber">
+	<npc id="18032" level="99" type="FestivalMonster" name="吸收渾沌之力目標">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1142,7 +1142,7 @@
 			<height normal="99" />
 		</collision>
 	</npc>
-	<npc id="18033" level="99" type="FestivalMonster" name="Chaos Power Absorber">
+	<npc id="18033" level="99" type="FestivalMonster" name="吸收渾沌之力目標">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1191,7 +1191,7 @@
 			<height normal="81" />
 		</collision>
 	</npc>
-	<npc id="18034" level="99" type="FestivalMonster" name="Chaos Power Absorber">
+	<npc id="18034" level="99" type="FestivalMonster" name="吸收渾沌之力目標">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1328,7 +1328,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18037" level="130" type="FestivalMonster" name="Atrus">
+	<npc id="18037" level="130" type="FestivalMonster" name="亞特魯斯">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1371,7 +1371,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18038" level="130" type="FestivalMonster" name="Atrus">
+	<npc id="18038" level="130" type="FestivalMonster" name="亞特魯斯">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1417,7 +1417,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18039" level="99" type="FestivalMonster" name="Danger Area">
+	<npc id="18039" level="99" type="FestivalMonster" name="危險地帶">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1470,7 +1470,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="18040" level="99" type="FestivalMonster" name="Powerful Device">
+	<npc id="18040" level="99" type="FestivalMonster" name="結界裝置">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1513,7 +1513,7 @@
 			<height normal="90" />
 		</collision>
 	</npc>
-	<npc id="18041" level="61" type="FestivalMonster" name="">
+	<npc id="18041" level="61" type="FestivalMonster" name="凶煞的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1649,7 +1649,7 @@
 			<height normal="177.9" />
 		</collision>
 	</npc>
-	<npc id="18044" level="110" type="FestivalMonster" name="Chaos' Fortress Generator" title="Upper Deck">
+	<npc id="18044" level="110" type="FestivalMonster" name="渾沌核心發電機" title="Upper Deck">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1702,7 +1702,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18045" level="110" type="FestivalMonster" name="Chaos' Fortress Generator" title="Lower Deck">
+	<npc id="18045" level="110" type="FestivalMonster" name="渾沌核心發電機" title="Lower Deck">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1756,7 +1756,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18046" level="120" type="FestivalMonster" name="Chaos' Fortress Generator" title="Upper Deck">
+	<npc id="18046" level="120" type="FestivalMonster" name="渾沌核心發電機" title="Upper Deck">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1803,7 +1803,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18047" level="120" type="FestivalMonster" name="Chaos' Fortress Generator" title="Lower Deck">
+	<npc id="18047" level="120" type="FestivalMonster" name="渾沌核心發電機" title="Lower Deck">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1852,7 +1852,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18048" level="130" type="FestivalMonster" name="Chaos' Fortress Generator" title="Upper Deck">
+	<npc id="18048" level="130" type="FestivalMonster" name="渾沌核心發電機" title="Upper Deck">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1904,7 +1904,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18049" level="130" type="FestivalMonster" name="Chaos' Fortress Generator" title="Lower Deck">
+	<npc id="18049" level="130" type="FestivalMonster" name="渾沌核心發電機" title="Lower Deck">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -1959,7 +1959,7 @@
 			<height normal="150" />
 		</collision>
 	</npc>
-	<npc id="18050" level="99" type="FestivalMonster" name="Chaos Dwarf Walker">
+	<npc id="18050" level="99" type="FestivalMonster" name="渾沌矮人行者">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2002,7 +2002,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="18051" level="78" type="FestivalMonster" name="Archer Victim of Forbidden Path">
+	<npc id="18051" level="78" type="FestivalMonster" name="密謀者的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2044,7 +2044,7 @@
 			<height normal="27" />
 		</collision>
 	</npc>
-	<npc id="18052" level="78" type="FestivalMonster" name="Warrior Victim of Forbidden Path">
+	<npc id="18052" level="78" type="FestivalMonster" name="密謀者的祭物戰士">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2091,7 +2091,7 @@
 			<height normal="24" grown="28.8" />
 		</collision>
 	</npc>
-	<npc id="18053" level="78" type="FestivalMonster" name="Follower Victim of Forbidden Path">
+	<npc id="18053" level="78" type="FestivalMonster" name="密謀者的祭物信徒">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2141,7 +2141,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18054" level="78" type="FestivalMonster" name="Berserker Victim of Forbidden Path">
+	<npc id="18054" level="78" type="FestivalMonster" name="密謀者的祭物狂戰士">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2189,7 +2189,7 @@
 			<height normal="35" grown="42.2" />
 		</collision>
 	</npc>
-	<npc id="18055" level="78" type="FestivalMonster" name="Fanatic Victim of Forbidden Path">
+	<npc id="18055" level="78" type="FestivalMonster" name="密謀者的祭物狂信者">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2238,7 +2238,7 @@
 			<height normal="34.8" />
 		</collision>
 	</npc>
-	<npc id="18056" level="76" type="FestivalMonster" name="Sniper Victim of Forbidden Path">
+	<npc id="18056" level="76" type="FestivalMonster" name="密謀者的祭物狙擊兵">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2280,7 +2280,7 @@
 			<height normal="32.4" />
 		</collision>
 	</npc>
-	<npc id="18057" level="78" type="FestivalMonster" name="Apostle Victim of Forbidden Path">
+	<npc id="18057" level="78" type="FestivalMonster" name="密謀者的祭物使徒">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2324,7 +2324,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="18058" level="78" type="FestivalMonster" name="Saint Victim of Forbidden Path">
+	<npc id="18058" level="78" type="FestivalMonster" name="密謀者的祭物聖者">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="TWILIGHT" />
@@ -2371,7 +2371,7 @@
 			<height normal="28.8" />
 		</collision>
 	</npc>
-	<npc id="18059" level="34" type="FestivalMonster" name="Hierarch Offering of the Branded">
+	<npc id="18059" level="34" type="FestivalMonster" name="烙印的祭物首領">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2421,7 +2421,7 @@
 			<height normal="26.4" />
 		</collision>
 	</npc>
-	<npc id="18060" level="32" type="FestivalMonster" name="Offering of the Branded">
+	<npc id="18060" level="32" type="FestivalMonster" name="烙印的祭物">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2465,7 +2465,7 @@
 			<height normal="21" />
 		</collision>
 	</npc>
-	<npc id="18061" level="28" type="FestivalMonster" name="Shooter Offering of the Branded">
+	<npc id="18061" level="28" type="FestivalMonster" name="烙印的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2507,7 +2507,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="18062" level="29" type="FestivalMonster" name="Warrior Offering of the Branded">
+	<npc id="18062" level="29" type="FestivalMonster" name="烙印的祭物戰士">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2554,7 +2554,7 @@
 			<height normal="23" grown="27.6" />
 		</collision>
 	</npc>
-	<npc id="18063" level="29" type="FestivalMonster" name="Follower Offering of the Branded">
+	<npc id="18063" level="29" type="FestivalMonster" name="烙印的祭物信徒">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2604,7 +2604,7 @@
 			<height normal="22" />
 		</collision>
 	</npc>
-	<npc id="18064" level="37" type="FestivalMonster" name="Berserker Offering of the Branded">
+	<npc id="18064" level="37" type="FestivalMonster" name="烙印的祭物狂戰士">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2652,7 +2652,7 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="18065" level="34" type="FestivalMonster" name="Fanatic Offering of the Branded">
+	<npc id="18065" level="34" type="FestivalMonster" name="烙印的祭物狂信者">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2701,7 +2701,7 @@
 			<height normal="26.4" />
 		</collision>
 	</npc>
-	<npc id="18066" level="32" type="FestivalMonster" name="Sniper Offering of the Branded">
+	<npc id="18066" level="32" type="FestivalMonster" name="烙印的祭物狙擊兵">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2743,7 +2743,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="18067" level="34" type="FestivalMonster" name="Apostle Offering of the Branded">
+	<npc id="18067" level="34" type="FestivalMonster" name="烙印的祭物使徒">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2787,7 +2787,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18068" level="39" type="FestivalMonster" name="Saint Offering of the Branded">
+	<npc id="18068" level="39" type="FestivalMonster" name="烙印的祭物聖者">
 		<parameters>
 			<param name="RoomIndex" value="1" />
 			<param name="SSQPart" value="DAWN" />
@@ -2834,7 +2834,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18069" level="45" type="FestivalMonster" name="Apostate's Elder Offering">
+	<npc id="18069" level="45" type="FestivalMonster" name="叛教的祭物首領">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -2884,7 +2884,7 @@
 			<height normal="27.6" />
 		</collision>
 	</npc>
-	<npc id="18070" level="43" type="FestivalMonster" name="Apostate's Offering">
+	<npc id="18070" level="43" type="FestivalMonster" name="叛教的祭物">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -2928,7 +2928,7 @@
 			<height normal="22" grown="26.4" />
 		</collision>
 	</npc>
-	<npc id="18071" level="39" type="FestivalMonster" name="Apostate's Archer Offering">
+	<npc id="18071" level="39" type="FestivalMonster" name="叛教的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -2970,7 +2970,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18072" level="40" type="FestivalMonster" name="Apostate's Warrior Offering">
+	<npc id="18072" level="40" type="FestivalMonster" name="叛教的祭物戰士">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3017,7 +3017,7 @@
 			<height normal="20" />
 		</collision>
 	</npc>
-	<npc id="18073" level="40" type="FestivalMonster" name="Apostate's Follower Offering">
+	<npc id="18073" level="40" type="FestivalMonster" name="叛教的祭物信徒">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3067,7 +3067,7 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="18074" level="48" type="FestivalMonster" name="Apostate's Berserker Offering">
+	<npc id="18074" level="48" type="FestivalMonster" name="叛教的祭物狂戰士">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3115,7 +3115,7 @@
 			<height normal="32" />
 		</collision>
 	</npc>
-	<npc id="18075" level="45" type="FestivalMonster" name="Apostate's Fanatic Offering">
+	<npc id="18075" level="45" type="FestivalMonster" name="叛教的祭物狂信者">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3164,7 +3164,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18076" level="43" type="FestivalMonster" name="Apostate's Sniper Offering">
+	<npc id="18076" level="43" type="FestivalMonster" name="叛教的祭物狙擊兵">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3206,7 +3206,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18077" level="45" type="FestivalMonster" name="Apostate's Apostle Offering">
+	<npc id="18077" level="45" type="FestivalMonster" name="叛教的祭物使徒">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3250,7 +3250,7 @@
 			<height normal="24" grown="28.8" />
 		</collision>
 	</npc>
-	<npc id="18078" level="50" type="FestivalMonster" name="Apostate's Saint Offering">
+	<npc id="18078" level="50" type="FestivalMonster" name="叛教的祭物聖者">
 		<parameters>
 			<param name="RoomIndex" value="2" />
 			<param name="SSQPart" value="DAWN" />
@@ -3297,7 +3297,7 @@
 			<height normal="28.8" grown="34.9" />
 		</collision>
 	</npc>
-	<npc id="18079" level="56" type="FestivalMonster" name="Witch's Elder Offering">
+	<npc id="18079" level="56" type="FestivalMonster" name="魔道的祭物首領">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3347,7 +3347,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="18080" level="54" type="FestivalMonster" name="Witch's Offering">
+	<npc id="18080" level="54" type="FestivalMonster" name="魔道的祭物">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3391,7 +3391,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18081" level="50" type="FestivalMonster" name="Witch's Archer Offering">
+	<npc id="18081" level="50" type="FestivalMonster" name="魔道的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3433,7 +3433,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18082" level="51" type="FestivalMonster" name="Witch's Warrior Offering">
+	<npc id="18082" level="51" type="FestivalMonster" name="魔道的祭物戰士">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3480,7 +3480,7 @@
 			<height normal="20" />
 		</collision>
 	</npc>
-	<npc id="18083" level="51" type="FestivalMonster" name="Witch's Follower Offering">
+	<npc id="18083" level="51" type="FestivalMonster" name="魔道的祭物信徒">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3530,7 +3530,7 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="18084" level="59" type="FestivalMonster" name="Witch's Berserker Offering">
+	<npc id="18084" level="59" type="FestivalMonster" name="魔道的祭物狂戰士">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3578,7 +3578,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="18085" level="56" type="FestivalMonster" name="Witch's Fanatic Offering">
+	<npc id="18085" level="56" type="FestivalMonster" name="魔道的祭物狂信者">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3627,7 +3627,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18086" level="54" type="FestivalMonster" name="Witch's Sniper Offering">
+	<npc id="18086" level="54" type="FestivalMonster" name="魔道的祭物狙擊兵">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3669,7 +3669,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18087" level="56" type="FestivalMonster" name="Witch's Apostle Offering">
+	<npc id="18087" level="56" type="FestivalMonster" name="魔道的祭物使徒">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3713,7 +3713,7 @@
 			<height normal="24" grown="28.8" />
 		</collision>
 	</npc>
-	<npc id="18088" level="61" type="FestivalMonster" name="Witch's Saint Offering">
+	<npc id="18088" level="61" type="FestivalMonster" name="魔道的祭物聖者">
 		<parameters>
 			<param name="RoomIndex" value="3" />
 			<param name="SSQPart" value="DAWN" />
@@ -3760,7 +3760,7 @@
 			<height normal="28.8" grown="34.9" />
 		</collision>
 	</npc>
-	<npc id="18089" level="67" type="FestivalMonster" name="Elder Offering of Dark Omen">
+	<npc id="18089" level="67" type="FestivalMonster" name="凶煞的祭物首領">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -3810,7 +3810,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="18090" level="65" type="FestivalMonster" name="Offering of Dark Omen">
+	<npc id="18090" level="65" type="FestivalMonster" name="凶煞的祭物">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -3854,7 +3854,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18091" level="61" type="FestivalMonster" name="Archer Offering of Dark Omen">
+	<npc id="18091" level="61" type="FestivalMonster" name="凶煞的祭物弓箭手">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -3896,7 +3896,7 @@
 			<height normal="21.5" />
 		</collision>
 	</npc>
-	<npc id="18092" level="62" type="FestivalMonster" name="Warrior Offering of Dark Omen">
+	<npc id="18092" level="62" type="FestivalMonster" name="凶煞的祭物戰士">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -3943,7 +3943,7 @@
 			<height normal="20" />
 		</collision>
 	</npc>
-	<npc id="18093" level="62" type="FestivalMonster" name="Follower Offering of Dark Omen">
+	<npc id="18093" level="62" type="FestivalMonster" name="凶煞的祭物信徒">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -3993,7 +3993,7 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="18094" level="70" type="FestivalMonster" name="Berserker Offering of Dark Omen">
+	<npc id="18094" level="70" type="FestivalMonster" name="凶煞的祭物狂戰士">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -4041,7 +4041,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="18095" level="67" type="FestivalMonster" name="Fanatic Offering of Dark Omen">
+	<npc id="18095" level="67" type="FestivalMonster" name="凶煞的祭物狂信者">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -4090,7 +4090,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18096" level="65" type="FestivalMonster" name="Sniper Offering of Dark Omen">
+	<npc id="18096" level="65" type="FestivalMonster" name="凶煞的祭物狙擊兵">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -4132,7 +4132,7 @@
 			<height normal="25.3" />
 		</collision>
 	</npc>
-	<npc id="18097" level="67" type="FestivalMonster" name="Apostle Offering of Dark Omen">
+	<npc id="18097" level="67" type="FestivalMonster" name="凶煞的祭物使徒">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -4176,7 +4176,7 @@
 			<height normal="24" grown="28.8" />
 		</collision>
 	</npc>
-	<npc id="18098" level="72" type="FestivalMonster" name="Saint Offering of Dark Omen">
+	<npc id="18098" level="72" type="FestivalMonster" name="凶煞的祭物聖者">
 		<parameters>
 			<param name="RoomIndex" value="4" />
 			<param name="SSQPart" value="DAWN" />
@@ -4223,7 +4223,7 @@
 			<height normal="28.8" grown="34.9" />
 		</collision>
 	</npc>
-	<npc id="18099" level="78" type="FestivalMonster" name="Elder Victim of Forbidden Path">
+	<npc id="18099" level="78" type="FestivalMonster" name="密謀者的祭物首領">
 		<parameters>
 			<param name="RoomIndex" value="5" />
 			<param name="SSQPart" value="DAWN" />

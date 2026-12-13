@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="13001" level="70" type="Folk" name="Heart of Warding">
+	<npc id="13001" level="70" type="Folk" name="結界的心臟">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire exp="1" />
@@ -38,7 +38,7 @@
 			<height normal="120" />
 		</collision>
 	</npc>
-	<npc id="13002" level="20" type="ControlTower" name="Life Control Tower">
+	<npc id="13002" level="20" type="ControlTower" name="生命守護塔">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire exp="1" />
@@ -76,7 +76,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13003" level="20" type="Folk" name="Life Control Tower">
+	<npc id="13003" level="20" type="Folk" name="生命守護塔">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire exp="1" />
@@ -114,7 +114,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13004" level="20" type="FlameTower" name="Flame Control Tower">
+	<npc id="13004" level="20" type="FlameTower" name="火炎守護塔">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire exp="1" />
@@ -152,7 +152,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13005" level="20" type="Folk" name="Flame Control Tower">
+	<npc id="13005" level="20" type="Folk" name="火炎守護塔">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<acquire exp="1" />
@@ -190,7 +190,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13006" level="70" type="Folk" name="Christmas Tree">
+	<npc id="13006" level="70" type="Folk" name="聖誕樹">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="1" />
@@ -228,7 +228,7 @@
 			<height normal="0.01" />
 		</collision>
 	</npc>
-	<npc id="13007" level="70" type="Folk" name="Special Christmas Tree">
+	<npc id="13007" level="70" type="Folk" name="高級聖誕樹">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<acquire exp="1" />
@@ -350,7 +350,7 @@
 			<height normal="18.5" />
 		</collision>
 	</npc>
-	<npc id="13016" level="1" type="Monster" name="Royal Pumpkin">
+	<npc id="13016" level="1" type="Monster" name="優良的葫蘆王">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -388,7 +388,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13017" level="1" type="Monster" name="Royal Large Pumpkin">
+	<npc id="13017" level="1" type="Monster" name="優良的大葫蘆王">
 		<race>ETC</race>
 		<sex>ETC</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -985,7 +985,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13031" level="80" type="Monster" name="Pig">
+	<npc id="13031" level="80" type="Monster" name="胖胖豬">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1034,7 +1034,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="13032" level="80" type="Monster" name="Pig">
+	<npc id="13032" level="80" type="Monster" name="胖胖豬">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1075,7 +1075,7 @@
 			<height normal="18.3" />
 		</collision>
 	</npc>
-	<npc id="13033" level="80" type="Monster" name="Pig">
+	<npc id="13033" level="80" type="Monster" name="胖胖豬">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1116,7 +1116,7 @@
 			<height normal="18.3" />
 		</collision>
 	</npc>
-	<npc id="13034" level="80" type="Monster" name="Huge Pig">
+	<npc id="13034" level="80" type="Monster" name="超神豬">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1168,7 +1168,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="13035" level="80" type="Monster" name="Golden Pig">
+	<npc id="13035" level="80" type="Monster" name="黃金豬豬">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1220,7 +1220,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="13036" level="80" type="Chest" name="Alchemist's Chest">
+	<npc id="13036" level="80" type="Chest" name="寶箱">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -1279,7 +1279,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="13037" level="28" type="Folk" name="Trap">
+	<npc id="13037" level="28" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="1" />
@@ -1321,7 +1321,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13038" level="36" type="Folk" name="Trap">
+	<npc id="13038" level="36" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="2" />
@@ -1363,7 +1363,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13039" level="43" type="Folk" name="Trap">
+	<npc id="13039" level="43" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="3" />
@@ -1405,7 +1405,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13040" level="49" type="Folk" name="Trap">
+	<npc id="13040" level="49" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="4" />
@@ -1447,7 +1447,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13041" level="55" type="Folk" name="Trap">
+	<npc id="13041" level="55" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="5" />
@@ -1489,7 +1489,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13042" level="60" type="Folk" name="Trap">
+	<npc id="13042" level="60" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="6" />
@@ -1531,7 +1531,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13043" level="64" type="Folk" name="Trap">
+	<npc id="13043" level="64" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="7" />
@@ -1573,7 +1573,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13044" level="68" type="Folk" name="Trap">
+	<npc id="13044" level="68" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="8" />
@@ -1615,7 +1615,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13045" level="72" type="Folk" name="Trap">
+	<npc id="13045" level="72" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5267" level="9" />
@@ -1657,7 +1657,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13046" level="49" type="Folk" name="Trap">
+	<npc id="13046" level="49" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="1" />
@@ -1699,7 +1699,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13047" level="55" type="Folk" name="Trap">
+	<npc id="13047" level="55" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="2" />
@@ -1741,7 +1741,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13048" level="60" type="Folk" name="Trap">
+	<npc id="13048" level="60" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="3" />
@@ -1783,7 +1783,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13049" level="64" type="Folk" name="Trap">
+	<npc id="13049" level="64" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="4" />
@@ -1825,7 +1825,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13050" level="68" type="Folk" name="Trap">
+	<npc id="13050" level="68" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="5" />
@@ -1867,7 +1867,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13051" level="72" type="Folk" name="Trap">
+	<npc id="13051" level="72" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5268" level="6" />
@@ -1909,7 +1909,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13052" level="55" type="Folk" name="Trap">
+	<npc id="13052" level="55" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5270" level="1" />
@@ -1951,7 +1951,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13053" level="60" type="Folk" name="Trap">
+	<npc id="13053" level="60" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5270" level="2" />
@@ -1993,7 +1993,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13054" level="64" type="Folk" name="Trap">
+	<npc id="13054" level="64" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5270" level="3" />
@@ -2035,7 +2035,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13055" level="68" type="Folk" name="Trap">
+	<npc id="13055" level="68" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5270" level="4" />
@@ -2077,7 +2077,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13056" level="72" type="Folk" name="Trap">
+	<npc id="13056" level="72" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5270" level="5" />
@@ -2119,7 +2119,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13057" level="40" type="Folk" name="Trap">
+	<npc id="13057" level="40" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="1" />
@@ -2161,7 +2161,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13058" level="46" type="Folk" name="Trap">
+	<npc id="13058" level="46" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="2" />
@@ -2203,7 +2203,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13059" level="52" type="Folk" name="Trap">
+	<npc id="13059" level="52" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="3" />
@@ -2245,7 +2245,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13060" level="58" type="Folk" name="Trap">
+	<npc id="13060" level="58" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="4" />
@@ -2287,7 +2287,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13061" level="62" type="Folk" name="Trap">
+	<npc id="13061" level="62" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="5" />
@@ -2329,7 +2329,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13062" level="66" type="Folk" name="Trap">
+	<npc id="13062" level="66" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="6" />
@@ -2371,7 +2371,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13063" level="70" type="Folk" name="Trap">
+	<npc id="13063" level="70" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="7" />
@@ -2413,7 +2413,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13064" level="74" type="Folk" name="Trap">
+	<npc id="13064" level="74" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="1" />
 			<skill name="trap_skill" id="5271" level="8" />
@@ -2455,7 +2455,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13065" level="52" type="Folk" name="Trap">
+	<npc id="13065" level="52" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="1" />
@@ -2497,7 +2497,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13066" level="58" type="Folk" name="Trap">
+	<npc id="13066" level="58" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="2" />
@@ -2539,7 +2539,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13067" level="62" type="Folk" name="Trap">
+	<npc id="13067" level="62" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="3" />
@@ -2581,7 +2581,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13068" level="66" type="Folk" name="Trap">
+	<npc id="13068" level="66" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="4" />
@@ -2623,7 +2623,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13069" level="70" type="Folk" name="Trap">
+	<npc id="13069" level="70" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="5" />
@@ -2665,7 +2665,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13070" level="74" type="Folk" name="Trap">
+	<npc id="13070" level="74" type="Folk" name="陷阱">
 		<parameters>
 			<param name="trap_skill_type" value="0" />
 			<skill name="trap_skill" id="5269" level="6" />
@@ -2707,7 +2707,7 @@
 			<height normal="10" />
 		</collision>
 	</npc>
-	<npc id="13071" level="43" type="Decoy" name="Illusion">
+	<npc id="13071" level="43" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="1" />
 		</parameters>
@@ -2747,7 +2747,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13072" level="52" type="Decoy" name="Illusion">
+	<npc id="13072" level="52" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="2" />
 		</parameters>
@@ -2787,7 +2787,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13073" level="60" type="Decoy" name="Illusion">
+	<npc id="13073" level="60" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="3" />
 		</parameters>
@@ -2827,7 +2827,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13074" level="66" type="Decoy" name="Illusion">
+	<npc id="13074" level="66" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="4" />
 		</parameters>
@@ -2867,7 +2867,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13075" level="70" type="Decoy" name="Illusion">
+	<npc id="13075" level="70" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="5" />
 		</parameters>
@@ -2907,7 +2907,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13076" level="74" type="Decoy" name="Illusion">
+	<npc id="13076" level="74" type="Decoy" name="虛像">
 		<parameters>
 			<skill name="decoy_skill" id="5272" level="6" />
 		</parameters>
@@ -2947,7 +2947,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13077" level="55" type="Folk" name="Onyx Beast">
+	<npc id="13077" level="55" type="Folk" name="瑪瑙獸">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2984,7 +2984,7 @@
 			<height normal="14.5" />
 		</collision>
 	</npc>
-	<npc id="13078" level="55" type="Folk" name="Fate Knight">
+	<npc id="13078" level="55" type="Folk" name="死亡之刃">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3021,7 +3021,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13079" level="55" type="Folk" name="Grail Apostle">
+	<npc id="13079" level="55" type="Folk" name="門徒聖杯">
 		<race>DIVINE</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3058,7 +3058,7 @@
 			<height normal="35" />
 		</collision>
 	</npc>
-	<npc id="13080" level="55" type="Folk" name="Grail Apostle">
+	<npc id="13080" level="55" type="Folk" name="門徒聖杯">
 		<race>DIVINE</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3095,7 +3095,7 @@
 			<height normal="30" />
 		</collision>
 	</npc>
-	<npc id="13081" level="55" type="Folk" name="Unicorn">
+	<npc id="13081" level="55" type="Folk" name="獨角獸">
 		<race>ELEMENTAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3132,7 +3132,7 @@
 			<height normal="28" />
 		</collision>
 	</npc>
-	<npc id="13082" level="55" type="Folk" name="Lilim's Knight">
+	<npc id="13082" level="55" type="Folk" name="莉莉恩騎士">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3169,7 +3169,7 @@
 			<height normal="25.5" />
 		</collision>
 	</npc>
-	<npc id="13083" level="55" type="Folk" name="Golem Guardian">
+	<npc id="13083" level="55" type="Folk" name="高崙守護者">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3206,7 +3206,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13084" level="55" type="Folk" name="Inferno Drake">
+	<npc id="13084" level="55" type="Folk" name="煉獄龍獸">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3243,7 +3243,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="13085" level="55" type="Folk" name="Dragon Bomber">
+	<npc id="13085" level="55" type="Folk" name="暴烈龍">
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3280,7 +3280,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="13086" level="55" type="Folk" name="Zariche">
+	<npc id="13086" level="55" type="Folk" name="薩雷奇">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="8190" /> <!-- Demonic Sword Zariche -->
@@ -3318,7 +3318,7 @@
 			<height normal="31.5725" />
 		</collision>
 	</npc>
-	<npc id="13087" level="55" type="Folk" name="Akamanah">
+	<npc id="13087" level="55" type="Folk" name="阿卡瑪那夫">
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
 		<equipment rhand="8689" /> <!-- Blood Sword Akamanah -->
@@ -3356,7 +3356,7 @@
 			<height normal="32.7295" />
 		</collision>
 	</npc>
-	<npc id="13088" level="55" type="Folk" name="Final Form">
+	<npc id="13088" level="55" type="Folk" name="最終形體">
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3393,7 +3393,7 @@
 			<height normal="38" />
 		</collision>
 	</npc>
-	<npc id="13089" level="55" type="Folk" name="Final Form">
+	<npc id="13089" level="55" type="Folk" name="最終形體">
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3430,7 +3430,7 @@
 			<height normal="32.7615" />
 		</collision>
 	</npc>
-	<npc id="13090" level="55" type="Folk" name="Native">
+	<npc id="13090" level="55" type="Folk" name="原住民">
 		<race>HUMAN</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3467,7 +3467,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="13091" level="55" type="Folk" name="Yeti">
+	<npc id="13091" level="55" type="Folk" name="雪人">
 		<race>GIANT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3504,7 +3504,7 @@
 			<height normal="27.5" />
 		</collision>
 	</npc>
-	<npc id="13092" level="55" type="Folk" name="Buffalo">
+	<npc id="13092" level="55" type="Folk" name="野牛">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3541,7 +3541,7 @@
 			<height normal="31" grown="38" />
 		</collision>
 	</npc>
-	<npc id="13093" level="55" type="Folk" name="Pig">
+	<npc id="13093" level="55" type="Folk" name="豬　">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3578,7 +3578,7 @@
 			<height normal="18.3" />
 		</collision>
 	</npc>
-	<npc id="13094" level="55" type="Folk" name="Zombie">
+	<npc id="13094" level="55" type="Folk" name="人形殭屍">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3615,7 +3615,7 @@
 			<height normal="24.6" />
 		</collision>
 	</npc>
-	<npc id="13095" level="55" type="Folk" name="Fairy">
+	<npc id="13095" level="55" type="Folk" name="小精靈">
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3652,7 +3652,7 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-	<npc id="13096" level="55" type="Folk" name="Rabbit">
+	<npc id="13096" level="55" type="Folk" name="兔子">
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3727,7 +3727,7 @@
 			<height normal="0.1" />
 		</collision>
 	</npc>
-	<npc id="13098" level="80" type="Folk" name="Event Treasure Chest">
+	<npc id="13098" level="80" type="Folk" name="活動寶箱">
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -3771,7 +3771,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="13099" level="55" type="Folk" name="Zaken">
+	<npc id="13099" level="55" type="Folk" name="札肯">
 		<race>UNDEAD</race>
 		<sex>MALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">

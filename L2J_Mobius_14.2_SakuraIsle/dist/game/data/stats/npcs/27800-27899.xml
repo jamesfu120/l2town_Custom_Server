@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="27800" level="120" type="Monster" name="Catshi Gof Avenger">
+	<npc id="27800" level="120" type="Monster" name="高普貓貓市復仇者">
 		<parameters>
 			<minions name="Privates">
 				<npc id="27797" count="1" respawnTime="360" weightPoint="1" /> <!-- Catshi Gof Wizard -->
@@ -104,7 +104,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27801" level="116" type="Monster" name="Seo Agel">
+	<npc id="27801" level="116" type="Monster" name="艾格勒賽歐">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -200,7 +200,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27802" level="116" type="Monster" name="Craigo Agel">
+	<npc id="27802" level="116" type="Monster" name="艾格勒柯瑞格">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -295,7 +295,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27803" level="116" type="Monster" name="Catshi Agel Wizard">
+	<npc id="27803" level="116" type="Monster" name="艾格勒貓貓市巫師">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -390,7 +390,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27804" level="116" type="Monster" name="Catshi Agel Archer">
+	<npc id="27804" level="116" type="Monster" name="艾格勒貓貓市弓手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -486,7 +486,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27805" level="116" type="Monster" name="Catshi Agel Warrior">
+	<npc id="27805" level="116" type="Monster" name="艾格勒貓貓市鬥士">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -581,7 +581,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27806" level="116" type="Monster" name="Catshi Agel Knight">
+	<npc id="27806" level="116" type="Monster" name="艾格勒貓貓市騎士">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="1573994" sp="1416" />
@@ -676,7 +676,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27807" level="116" type="Monster" name="Catshi Agel Avenger">
+	<npc id="27807" level="116" type="Monster" name="艾格勒貓貓市復仇者">
 		<parameters>
 			<minions name="Privates">
 				<npc id="27803" count="1" respawnTime="360" weightPoint="1" /> <!-- Catshi Agel Wizard -->
@@ -779,7 +779,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27808" level="124" type="Monster" name="Renard Vita">
+	<npc id="27808" level="124" type="Monster" name="貝塔勒納爾">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -875,7 +875,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27810" level="124" type="Monster" name="Catshi Vita Wizard">
+	<npc id="27810" level="124" type="Monster" name="貝塔貓貓市巫師">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -971,7 +971,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27811" level="124" type="Monster" name="Catshi Vita Archer">
+	<npc id="27811" level="124" type="Monster" name="貝塔貓貓市弓手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -1068,7 +1068,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27812" level="124" type="Monster" name="Catshi Vita Warrior">
+	<npc id="27812" level="124" type="Monster" name="貝塔貓貓市鬥士">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -1164,7 +1164,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27813" level="124" type="Monster" name="Catshi Vita Knight">
+	<npc id="27813" level="124" type="Monster" name="貝塔貓貓市騎士">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -1260,7 +1260,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27814" level="124" type="Monster" name="Vita Sorceress">
+	<npc id="27814" level="124" type="Monster" name="貝塔造字家">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -1356,7 +1356,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27815" level="124" type="Monster" name="Vita Seeker">
+	<npc id="27815" level="124" type="Monster" name="貝塔獵人">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -1453,7 +1453,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27816" level="124" type="Monster" name="Vita Reaper">
+	<npc id="27816" level="124" type="Monster" name="貝塔持鐮者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="5200736" sp="4680" />
@@ -1549,7 +1549,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27817" level="128" type="Monster" name="Beor Ignis">
+	<npc id="27817" level="128" type="Monster" name="伊格尼斯野獸人">
 		<race>BEAST</race>
 		<sex>MALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -1646,7 +1646,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27819" level="128" type="Monster" name="Catshi Ignis Wizard">
+	<npc id="27819" level="128" type="Monster" name="伊格尼斯貓貓市巫師">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -1743,7 +1743,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27820" level="128" type="Monster" name="Catshi Ignis Archer">
+	<npc id="27820" level="128" type="Monster" name="伊格尼斯貓貓市弓手">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -1841,7 +1841,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27821" level="128" type="Monster" name="Ignis Sorceress">
+	<npc id="27821" level="128" type="Monster" name="伊格尼斯造字家">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -1938,7 +1938,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27822" level="128" type="Monster" name="Ignis Seeker">
+	<npc id="27822" level="128" type="Monster" name="伊格尼斯獵人">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2036,7 +2036,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27823" level="128" type="Monster" name="Ignis Reaper">
+	<npc id="27823" level="128" type="Monster" name="伊格尼斯持鐮者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -2133,7 +2133,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27824" level="128" type="Monster" name="Ignis Blader">
+	<npc id="27824" level="128" type="Monster" name="伊格尼斯刀手">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -2230,7 +2230,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27825" level="128" type="Monster" name="Ignis Guardian">
+	<npc id="27825" level="128" type="Monster" name="伊格尼斯守護者">
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
 		<acquire exp="6000705" sp="5400" />
@@ -2327,7 +2327,7 @@
 			</drop>
 		</dropLists>
 	</npc>
-	<npc id="27826" level="124" type="Monster" name="Catshi Trickster" title="Vita Guardian">
+	<npc id="27826" level="124" type="Monster" name="貓貓市魔彈射手" title="Vita Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2354,7 +2354,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27827" level="124" type="Monster" name="Catshi Muse" title="Vita Guardian">
+	<npc id="27827" level="124" type="Monster" name="貓貓市術士" title="Vita Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2380,7 +2380,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27828" level="124" type="Monster" name="Catshi Guard" title="Vita Guardian">
+	<npc id="27828" level="124" type="Monster" name="貓貓市守護者" title="Vita Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2406,7 +2406,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27829" level="128" type="Monster" name="Catshi Trickster" title="Ignis Guardian">
+	<npc id="27829" level="128" type="Monster" name="貓貓市魔彈射手" title="Ignis Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<equipment rhand="15302" /> <!-- Transparent Bow (NPC) -->
@@ -2433,7 +2433,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27830" level="128" type="Monster" name="Catshi Muse" title="Ignis Guardian">
+	<npc id="27830" level="128" type="Monster" name="貓貓市術士" title="Ignis Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">
@@ -2459,7 +2459,7 @@
 			<skill id="62206" level="10" /> <!-- Evasion Reduction -->
 		</skillList>
 	</npc>
-	<npc id="27831" level="128" type="Monster" name="Catshi Guard" title="Ignis Guardian">
+	<npc id="27831" level="128" type="Monster" name="貓貓市守護者" title="Ignis Guardian">
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
 		<stats str="88" int="79" dex="55" wit="78" con="82" men="78">

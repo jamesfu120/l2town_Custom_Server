@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/npcs.xsd">
-	<npc id="34800" level="99" type="Folk" name="Red Flower">
+	<npc id="34800" level="99" type="Folk" name="紅花">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>PLANT</race>
 		<sex>FEMALE</sex>
@@ -25,7 +25,7 @@
 			<skill id="4416" level="5" /> <!-- Plants -->
 		</skillList>
 	</npc>
-	<npc id="34801" level="99" type="Folk" name="Fully-grown Tree">
+	<npc id="34801" level="99" type="Folk" name="茂密樹木">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ETC</race>
 		<sex>FEMALE</sex>
@@ -50,7 +50,7 @@
 			<skill id="4416" level="19" /> <!-- Others -->
 		</skillList>
 	</npc>
-	<npc id="34802" level="99" type="Folk" name="Firewood Bundle">
+	<npc id="34802" level="99" type="Folk" name="木柴堆">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>FAIRY</race>
 		<sex>FEMALE</sex>
@@ -75,7 +75,7 @@
 			<skill id="4416" level="13" /> <!-- Fairies -->
 		</skillList>
 	</npc>
-	<npc id="34803" level="99" type="Folk" name="Flownia" title="Elven Village's Ambassador">
+	<npc id="34803" level="99" type="Folk" name="普羅尼亞" title="Elven Village's Ambassador">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELF</race>
 		<sex>FEMALE</sex>
@@ -100,7 +100,7 @@
 			<skill id="4416" level="15" /> <!-- Elves -->
 		</skillList>
 	</npc>
-	<npc id="34804" level="99" type="Folk" name="Ribo" title="Fate Changer">
+	<npc id="34804" level="99" type="Folk" name="黎荷" title="Fate Changer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -125,7 +125,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34805" level="99" type="Folk" name="Princess Bluebonnet" title="Waiting for Prince">
+	<npc id="34805" level="99" type="Folk" name="北長尾山雀公主" title="Waiting for Prince">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -150,7 +150,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34806" level="99" type="Folk" name="Croaking Frog">
+	<npc id="34806" level="99" type="Folk" name="喊叫的青蛙">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -175,7 +175,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34807" level="99" type="Folk" name="Embarrassed Frog">
+	<npc id="34807" level="99" type="Folk" name="小眼青蛙">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -200,7 +200,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34808" level="99" type="Folk" name="Popeyed Frog">
+	<npc id="34808" level="99" type="Folk" name="大眼青蛙">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ANIMAL</race>
 		<sex>FEMALE</sex>
@@ -225,7 +225,7 @@
 			<skill id="4416" level="4" /> <!-- Animals -->
 		</skillList>
 	</npc>
-	<npc id="34809" level="99" type="Folk" name="Big-eyed Frog Prince">
+	<npc id="34809" level="99" type="Folk" name="大眼青蛙王子">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -250,7 +250,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34810" level="99" type="Folk" name="Candy" title="Lollipop Lover">
+	<npc id="34810" level="99" type="Folk" name="坎迪亞" title="Lollipop Lover">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -275,7 +275,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34811" level="99" type="Folk" name="Chief Explorer Toma" title="Golden Compass Explorer">
+	<npc id="34811" level="99" type="Folk" name="調查隊長 多瑪" title="Golden Compass Explorer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -300,7 +300,7 @@
 			<skill id="4416" level="18" /> <!-- Dwarves -->
 		</skillList>
 	</npc>
-	<npc id="34812" level="99" type="Folk" name="Meirin" title="Golden Compass Explorer">
+	<npc id="34812" level="99" type="Folk" name="梅伊琳" title="Golden Compass Explorer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>DWARF</race>
 		<sex>FEMALE</sex>
@@ -325,7 +325,7 @@
 			<skill id="4416" level="18" /> <!-- Dwarves -->
 		</skillList>
 	</npc>
-	<npc id="34813" level="99" type="Folk" name="Evelyn" title="Golden Compass Explorer">
+	<npc id="34813" level="99" type="Folk" name="伊芙琳" title="Golden Compass Explorer">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMANOID</race>
 		<sex>FEMALE</sex>
@@ -351,7 +351,7 @@
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 		</skillList>
 	</npc>
-	<npc id="34814" level="99" type="Folk" name="Annie" title="Event Manager">
+	<npc id="34814" level="99" type="Folk" name="安妮" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
@@ -377,7 +377,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
 	</npc>
-	<npc id="34815" level="99" type="Folk" name="Annie" title="Event Manager">
+	<npc id="34815" level="99" type="Folk" name="安妮" title="Event Manager">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>ELEMENTAL</race>
 		<sex>FEMALE</sex>
@@ -403,7 +403,7 @@
 			<skill id="4416" level="7" /> <!-- Spirits -->
 		</skillList>
 	</npc>
-	<npc id="34816" level="99" type="Folk" name="Samurai Hierarch">
+	<npc id="34816" level="99" type="Folk" name="闇鴉武士 長老">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<race>HUMAN</race>
 		<sex>FEMALE</sex>
@@ -428,7 +428,7 @@
 			<skill id="4416" level="14" /> <!-- Humans -->
 		</skillList>
 	</npc>
-	<npc id="34817" level="99" type="Folk" name="Ruby" title="Fire Horse Year's Guardian Angel">
+	<npc id="34817" level="99" type="Folk" name="露比" title="Fire Horse Year's Guardian Angel">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<sex>FEMALE</sex>
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
@@ -454,7 +454,7 @@
 			<height normal="16" />
 		</collision>
 	</npc>
-	<npc id="34818" level="99" type="Folk" name="Sweetberry">
+	<npc id="34818" level="99" type="Folk" name="薔薇貝黎">
 		<!-- AUTO GENERATED NPC TODO: FIX IT -->
 		<sex>FEMALE</sex>
 		<stats str="164" int="188" dex="55" wit="78" con="111" men="149">
