@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
-	<item id="83700" name="Samurai's Special Dragon Weapon - Lv. 2" additionalName="Lindvior" type="Weapon">
+	<item id="83700" name="闇鴉武士專用龍武器-2階段" additionalName="Lindvior" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_wind" />
 		<set name="default_action" val="EQUIP" />
@@ -23,7 +23,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83701" name="Samurai's Special Dragon Weapon - Lv. 2" additionalName="Valakas" type="Weapon">
+	<item id="83701" name="闇鴉武士專用龍武器-2階段" additionalName="Valakas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_fire" />
 		<set name="default_action" val="EQUIP" />
@@ -46,7 +46,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83702" name="Samurai's Special Dragon Weapon - Lv. 2" additionalName="Antharas" type="Weapon">
+	<item id="83702" name="闇鴉武士專用龍武器-2階段" additionalName="Antharas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_earth" />
 		<set name="default_action" val="EQUIP" />
@@ -69,7 +69,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83703" name="Samurai's Special Dragon Weapon - Lv. 3" additionalName="Lindvior" type="Weapon">
+	<item id="83703" name="闇鴉武士專用龍武器-3階段" additionalName="Lindvior" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_wind" />
 		<set name="default_action" val="EQUIP" />
@@ -92,7 +92,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83704" name="Samurai's Special Dragon Weapon - Lv. 3" additionalName="Valakas" type="Weapon">
+	<item id="83704" name="闇鴉武士專用龍武器-3階段" additionalName="Valakas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_fire" />
 		<set name="default_action" val="EQUIP" />
@@ -115,7 +115,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83705" name="Samurai's Special Dragon Weapon - Lv. 3" additionalName="Antharas" type="Weapon">
+	<item id="83705" name="闇鴉武士專用龍武器-3階段" additionalName="Antharas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="icon.crow_katana_earth" />
 		<set name="default_action" val="EQUIP" />
@@ -138,7 +138,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83706" name="Samurai's Special Dragon Weapon - Lv. 4" additionalName="Lindvior" type="Weapon">
+	<item id="83706" name="闇鴉武士專用龍武器-4階段" additionalName="Lindvior" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="Icon.weapon_i.lind_weapon_bg0000" />
 		<set name="default_action" val="EQUIP" />
@@ -161,7 +161,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83707" name="Samurai's Special Dragon Weapon - Lv. 4" additionalName="Valakas" type="Weapon">
+	<item id="83707" name="闇鴉武士專用龍武器-4階段" additionalName="Valakas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="Icon.weapon_i.valrakas_weapon_bg0000" />
 		<set name="default_action" val="EQUIP" />
@@ -184,7 +184,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83708" name="Samurai's Special Dragon Weapon - Lv. 4" additionalName="Antharas" type="Weapon">
+	<item id="83708" name="闇鴉武士專用龍武器-4階段" additionalName="Antharas" type="Weapon">
 		<!-- Samurai's Special Weapon -->
 		<set name="icon" val="Icon.weapon_i.antaras_weapon_bg0000" />
 		<set name="default_action" val="EQUIP" />
@@ -207,7 +207,7 @@
 			<stat type="pAtkRange">40</stat>
 		</stats>
 	</item>
-	<item id="83709" name="Update Festival Kit" additionalName="Event" type="EtcItem">
+	<item id="83709" name="更新紀念包裹" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Swift Growth Cookie (600 pcs.), Sealed Fire Source Pack (25 pcs.) (5 pcs.), Divine Fire Pack (10 pcs.) (5 pcs.), Fire Orb Pack (100 pcs.) (5 pcs.), Homunculus' Shiny Hourglass (15 pcs.), Solaris (25 pcs.), Shining Relic Summon Coupon - 11-time (3 pcs.), Aether Pack (10 pcs.) (100 pcs.), Mother Nornil's Ornament (1 pc.), Update Festival Coupon (1 pc.). -->
 		<set name="icon" val="icon.lineage2_birthday_package" />
 		<set name="default_action" val="PEEL" />
@@ -231,7 +231,7 @@
 			<item id="83711" min="1" max="1" chance="100" /> <!-- Update Festival Coupon - Event -->
 		</capsuled_items>
 	</item>
-	<item id="83710" name="Mother Nornil's Ornament" additionalName="Event" type="EtcItem">
+	<item id="83710" name="聖母諾爾妮裝飾品" additionalName="Event" type="EtcItem">
 		<!-- Can be added to a collection. -->
 		<set name="icon" val="BranchSys3.Icon.g_japan_twohand_sword" />
 		<set name="immediate_effect" val="true" />
@@ -241,7 +241,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83711" name="Update Festival Coupon" additionalName="Event" type="EtcItem">
+	<item id="83711" name="更新紀念交換券" additionalName="Event" type="EtcItem">
 		<!-- Can be exchanged for rare items. -->
 		<set name="icon" val="BranchSys3.icon1.g_luckygame_card_trade_i00" />
 		<set name="immediate_effect" val="true" />
@@ -251,7 +251,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83712" name="Challenge Pack: Silvery Accessory" additionalName="Event" type="EtcItem">
+	<item id="83712" name="艾勒傑特裝備挑戰之盒" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following items with a certain chance. <Items to obtain>. Silvery Circlet. Silvery Shirt. Silvery Brooch. Silvery Bracelet. Silvery Seed Bracelet. Silvery Artifact Book. Update Festival Coupon -->
 		<set name="icon" val="icon.bm_dragon_present_5" />
 		<set name="default_action" val="PEEL" />
@@ -274,7 +274,7 @@
 			<item id="82992" min="1" max="1" chance="14.285714" /> <!-- Silvery Artifact Book -->
 		</capsuled_items>
 	</item>
-	<item id="83713" name="Challenge Pack: Dark Dragon's Accessory" additionalName="Event" type="EtcItem">
+	<item id="83713" name="黑暗龍飾品挑戰禮盒" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following items with a certain chance. <Items to obtain>. Dark Dragon's Necklace. Dark Dragon's Earring. Dark Dragon's Ring. Update Festival Coupon -->
 		<set name="icon" val="icon.bm_dragon_present_3" />
 		<set name="default_action" val="PEEL" />
@@ -294,7 +294,7 @@
 			<item id="83528" min="1" max="1" chance="25" /> <!-- Dark Dragon's Ring -->
 		</capsuled_items>
 	</item>
-	<item id="83714" name="Challenge Pack: Orb" additionalName="Event" type="EtcItem">
+	<item id="83714" name="礦石挑戰禮盒" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain one of the following items with a certain chance. <Items to obtain>. Orb of Fire. Orb of Water. Orb of Air. Orb of Earth. Update Festival Coupon -->
 		<set name="icon" val="icon.bm_dragon_present_4" />
 		<set name="default_action" val="PEEL" />
@@ -315,7 +315,7 @@
 			<item id="83361" min="1" max="1" chance="20" /> <!-- Orb of Earth - Elysia -->
 		</capsuled_items>
 	</item>
-	<item id="83715" name="Kit: Chaos Aether" additionalName="Event" type="EtcItem">
+	<item id="83715" name="渾沌的乙醚組合包" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Chaos Aether (600 pcs.). -->
 		<set name="icon" val="icon.chaotic_ether_package_lv1" />
 		<set name="default_action" val="PEEL" />
@@ -330,7 +330,7 @@
 			<item id="83182" min="600" max="600" chance="100" /> <!-- Chaos Aether -->
 		</capsuled_items>
 	</item>
-	<item id="83716" name="Samurai's Power Pack" additionalName="Samurai" type="EtcItem">
+	<item id="83716" name="蘊含正規武士之力的禮盒" additionalName="Samurai" type="EtcItem">
 		<!-- Samurai's Power Pack. -->
 		<set name="icon" val="icon.event_hero_treasure_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -347,7 +347,7 @@
 			<item id="80320" min="1" max="1" chance="100" /> <!-- Paulina Twilight Bracelet -->
 		</capsuled_items>
 	</item>
-	<item id="83717" name="Baluan's Reward Pack" type="EtcItem">
+	<item id="83717" name="帕洛安獎勵禮盒" type="EtcItem">
 		<!-- A reward from Bellra for defeating Baluan in a command channel. Double-click to obtain rare items. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -447,7 +447,7 @@
 			<item id="80120" min="1" max="1" chance="1.204819" /> <!-- Leviathan Sigil -->
 		</capsuled_items>
 	</item>
-	<item id="83718" name="Loyalty Reward - Promise Beneath the Cherry Blossom" additionalName="Samurai" type="EtcItem">
+	<item id="83718" name="忠義祕笈-櫻花下的盟誓" additionalName="Samurai" type="EtcItem">
 		<!-- 'I swear I'll always be on the side of justice and will be faithful to the truth, no matter what. This cherry blossom is a witness of my promise, so let its every petal keep the memory of my words said under the branches of the cherry tree.'. Can be added to the event collection 'Promise Beneath the Cherry Blossom'. <font color=EEAA22><Acquisition></font>. Complete the event quest in special instance zone Path of the Samurai. To enter the instance zone, teleport to Underground Gainak through Event Manager Annie and talk to Lailly. -->
 		<set name="icon" val="icon.skill_book_crow" />
 		<set name="immediate_effect" val="true" />
@@ -457,7 +457,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83719" name="(New Class) Samurai" additionalName="Event" type="EtcItem">
+	<item id="83719" name="(新職業)闇鴉武士" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -473,7 +473,7 @@
 			<item id="83617" min="20" max="20" chance="100" /> <!-- Supply Pack (2-hour) -->
 		</capsuled_items>
 	</item>
-	<item id="83720" name="(New Solo Instance Zone) Callax's Altar" additionalName="Event" type="EtcItem">
+	<item id="83720" name="(新單人副本)卡拉克斯祭壇" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -489,7 +489,7 @@
 			<item id="82903" min="10" max="10" chance="100" /> <!-- Solaris -->
 		</capsuled_items>
 	</item>
-	<item id="83721" name="(Command Channel Raid) Baluan's Throne" additionalName="Event" type="EtcItem">
+	<item id="83721" name="(聯合狩獵)帕洛安權座" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -505,7 +505,7 @@
 			<item id="82400" min="20" max="20" chance="100" /> <!-- Augmenting Stone Pack -->
 		</capsuled_items>
 	</item>
-	<item id="83722" name="(Update) Exalted Abilities" additionalName="Event" type="EtcItem">
+	<item id="83722" name="(更新)榮耀天賦" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -521,7 +521,7 @@
 			<item id="13016" min="20" max="20" chance="100" /> <!-- My Teleport Scroll -->
 		</capsuled_items>
 	</item>
-	<item id="83723" name="(Event) Golden Compass' Trial" additionalName="Event" type="EtcItem">
+	<item id="83723" name="(活動)黃金羅盤" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -537,7 +537,7 @@
 			<item id="83006" min="8" max="8" chance="100" /> <!-- Relic Summon Coupon - 11-time -->
 		</capsuled_items>
 	</item>
-	<item id="83724" name="(Event) Colorful Nymphs" additionalName="Event" type="EtcItem">
+	<item id="83724" name="(活動)楓葉大作戰" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -553,7 +553,7 @@
 			<item id="82931" min="1" max="1" chance="100" /> <!-- Guaranteed C-grade Relic Summon Coupon - 1-time -->
 		</capsuled_items>
 	</item>
-	<item id="83725" name="(Event) Anniversary Event" additionalName="Event" type="EtcItem">
+	<item id="83725" name="(活動)22週年活動" additionalName="Event" type="EtcItem">
 		<!-- A pack with a special reward to commemorate the upcoming update. -->
 		<set name="icon" val="icon.etc_treasure_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -569,7 +569,7 @@
 			<item id="82634" min="1" max="1" chance="100" /> <!-- Top-grade Homunculus' Hourglass - Event -->
 		</capsuled_items>
 	</item>
-	<item id="83726" name="Enhanced Artifact - Damage" additionalName="Balance" type="Armor">
+	<item id="83726" name="高級聖紋石傷害" additionalName="Balance" type="Armor">
 		<!-- An enhanced artifact that increases damage. Can be equipped in a balance artifact slot. Damage +16%. Cannot be upgraded. -->
 		<set name="icon" val="icon.level2_artifact_a_upgrade_1" />
 		<set name="default_action" val="EQUIP" />
@@ -583,7 +583,7 @@
 			<skill id="36180" level="2" /> <!-- Enhanced Artifact - Damage -->
 		</skills>
 	</item>
-	<item id="83727" name="Enhanced Artifact - Received Damage" additionalName="Balance" type="Armor">
+	<item id="83727" name="高級聖紋石被擊傷害" additionalName="Balance" type="Armor">
 		<!-- An enhanced artifact that decreases received damage. Can be equipped in a balance artifact slot. Received damage -16%. Cannot be upgraded. -->
 		<set name="icon" val="icon.level2_artifact_a_upgrade_2" />
 		<set name="default_action" val="EQUIP" />
@@ -597,7 +597,7 @@
 			<skill id="36267" level="2" /> <!-- Enhanced Artifact - Received Damage Reduction -->
 		</skills>
 	</item>
-	<item id="83728" name="Superior Agathion Charm: Fire Dragon" additionalName="Not available" type="Armor">
+	<item id="83728" name="最高級火龍壺精幸運符" additionalName="Not available" type="Armor">
 		<!-- Not available -->
 		<set name="icon" val="icon.agathion_fire_dragon_star_2" />
 		<set name="default_action" val="EQUIP" />
@@ -614,7 +614,7 @@
 			<skill id="35087" level="1" /> <!-- Agathion's Cute Trick -->
 		</skills>
 	</item>
-	<item id="83729" name="Benusta's Reward Pack" additionalName="Lv. 5" type="EtcItem">
+	<item id="83729" name="貝努斯塔報酬箱" additionalName="Lv. 5" type="EtcItem">
 		<!-- Double-click to obtain one of the available rewards: a superior jewel Lv. 5, various items or adena. -->
 		<set name="icon" val="icon.etc_treasure_box_i06" />
 		<set name="default_action" val="PEEL" />
@@ -659,7 +659,7 @@
 			<item id="83363" min="1" max="1" chance="3.448276" /> <!-- Wisdom Crystal -->
 		</capsuled_items>
 	</item>
-	<item id="83730" name="Christmas Gift Pouch" additionalName="Event" type="EtcItem">
+	<item id="83730" name="聖誕禮物包裹" additionalName="Event" type="EtcItem">
 		<!-- Happy New Year!. Double-click to obtain the following gifts:. Einhasad's Golden Coin (100 pcs.). Chaos Aether (600 pcs.). Royal Honey Dark Beer (100 pcs.). Glowing Royal Dragon's Attribute Potion (100 pcs.). Nevit's Shining Royal Gold Hourglass (100 pcs.). Freya's Royal Ice Rose (100 pcs.). Solaris (10 pcs.). Aether (1000 pcs.). Shining Relic Summon Coupon - 11-time (5 pcs.) -->
 		<set name="icon" val="icon.etc_x_mas_tree_i00" />
 		<set name="default_action" val="PEEL" />
@@ -682,7 +682,7 @@
 			<item id="83182" min="600" max="600" chance="100" /> <!-- Chaos Aether -->
 		</capsuled_items>
 	</item>
-	<item id="83731" name="Raspberry Cookie" additionalName="Event" type="EtcItem">
+	<item id="83731" name="薔薇貝黎餅乾" additionalName="Event" type="EtcItem">
 		<!-- A sweet New Year treat. For 30 min., all Critical Rate +5%, all attack power +10%, P./ M. Def. +10%, damage +5%, acquired XP/ SP +10%, Vitality bonus +10%, received damage -5%. <font color=EEAA22>Note!</font>. The effect remains after death, after switching to a dual class, or entering instance zones. Removed when entering the Olympiad or the Ceremony of Chaos. -->
 		<set name="icon" val="icon.ev_roseberry_cookie" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -696,7 +696,7 @@
 			<skill id="39924" level="1" /> <!-- Raspberry Cookie -->
 		</skills>
 	</item>
-	<item id="83732" name="Ruby's Rune" additionalName="Event" type="EtcItem">
+	<item id="83732" name="露比古文" additionalName="Event" type="EtcItem">
 		<!-- A mysterious rune with the Red Horse year's symbol engraved on it. <font color=EEAA22><When in inventory></font>. Acquired XP/ SP +20%. On killing monsters, <font color=ff6666>Fire Horse Year's Patron Sweetberry</font> may appear and give you a gift. <font color=ff6666><Hunting zones></font>. Sweetberry spawns with a small chance on killing monsters in the following zones:. Solo hunting zones up to Lv. 120 (Silent Valley, Desert Quarry, Beleth's Magic Circle) -->
 		<set name="icon" val="icon.ev_2026_rune" />
 		<set name="immediate_effect" val="true" />
@@ -709,7 +709,7 @@
 			<skill id="39925" level="1" /> <!-- Ruby's Rune -->
 		</skills>
 	</item>
-	<item id="83733" name="Ruby's Coin" additionalName="Event" type="EtcItem">
+	<item id="83733" name="露比幣" additionalName="Event" type="EtcItem">
 		<!-- A coin filled with the energy of Red Horse, the symbol of 2026. <font color=EEAA22><How to use></font>. Can be exchanged for various items through Ruby on the event stage in any town or used as a material for the event craft. -->
 		<set name="icon" val="icon.ev_2026_coin" />
 		<set name="immediate_effect" val="true" />
@@ -717,7 +717,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83734" name="Gran Kain's Superior Shining Enchant Scroll" type="EtcItem">
+	<item id="83734" name="閃耀的格蘭肯最高級強化卷軸" type="EtcItem">
 		<!-- Can be used for enchanting the following items. In case of failure, the enchant value remains the same. <Items for enchanting>. Radiant Warrior's Circlet. Radiant Wizard's Circlet. Radiant Knight's Circlet. Noble Warrior's Circlet. Noble Wizard's Circlet. Noble Knight's Circlet. Warrior's Circlet. Wizard's Circlet. Knight's Circlet. Dragon Rind Leather Shirt. Dragon Leather Shirt. Dragon Skin Shirt. La Vie En Rose's Superior Brooch. La Vie En Rose's Enhanced Brooch. Kaliel's Superior Bracelet. Kaliel's Refined Bracelet. Kaliel's Bracelet. Superior Seed Bracelet Lv. 4. Unique Artifact Book Lv. 3. Improved Artifact Book Lv. 3. Artifact Book Lv. 3 -->
 		<set name="icon" val="icon.bm_grankain_higher_enchant_scroll" />
 		<set name="default_action" val="SKILL_REDUCE" />
@@ -731,7 +731,7 @@
 			<skill id="39927" level="1" /> <!-- Gran Kain's Superior Shining Enchant Scroll -->
 		</skills>
 	</item>
-	<item id="83735" name="Blessed Enchant Scroll Coupon" type="EtcItem">
+	<item id="83735" name="祝福的強化卷軸交換券" type="EtcItem">
 		<!-- Double-click to exchange for the following items. <Items to obtain>. Blessed Scroll: Enchant Circlet. Blessed Scroll: Enchant Dragon Leather Shirt. Blessed Scroll: Enchant Kaliel's Bracelet. Blessed Scroll: Enchant Brooch. Blessed Scroll: Enchant Artifact Book. Scroll: Enchant Superior Seed Bracelet -->
 		<set name="icon" val="icon.bm_blessed_enchant_scroll_ticket" />
 		<set name="immediate_effect" val="true" />
@@ -739,7 +739,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83736" name="Augmenting Stone Exchange Coupon" type="EtcItem">
+	<item id="83736" name="精煉石交換券" type="EtcItem">
 		<!-- Double-click to obtain one of the following items of your choice: Augmenting Stone: Shirt, Augmenting Stone: Kaliel's Bracelet, Augmenting Stone: Superior Seed Bracelet, Augmenting Stone: Artifact Book, Augmenting Stone: Mask, Augmenting Stone: Brooch, Augmenting Stone: Circlet, Augmenting Stone: Accessory. -->
 		<set name="icon" val="icon.bm_variation_stone_ticket" />
 		<set name="immediate_effect" val="true" />
@@ -747,7 +747,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83737" name="Augmenting Stone Exchange Coupon" type="EtcItem">
+	<item id="83737" name="精煉石交換券" type="EtcItem">
 		<!-- Double-click to obtain one of the following items of your choice: Augmenting Stone: Shirt, Augmenting Stone: Kaliel's Bracelet, Augmenting Stone: Superior Seed Bracelet, Augmenting Stone: Artifact Book, Augmenting Stone: Mask, Augmenting Stone: Brooch, Augmenting Stone: Circlet, Augmenting Stone: Accessory. -->
 		<set name="icon" val="icon.bm_variation_stone_ticket" />
 		<set name="immediate_effect" val="true" />
@@ -757,7 +757,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83738" name="+10 Greater Fire Dragon Agathion Pack" additionalName="Event" type="EtcItem">
+	<item id="83738" name="+10高級火龍壺精禮盒" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain +10 Greater Fire Dragon Agathion. -->
 		<set name="icon" val="BranchSys.br_gold_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -772,7 +772,7 @@
 			<item id="81444" min="1" max="1" minEnchant="10" maxEnchant="10" chance="100" /> <!-- Greater Agathion Charm: Fire Dragon -->
 		</capsuled_items>
 	</item>
-	<item id="83739" name="Black Mile Coupon 2026" additionalName="Event" type="EtcItem">
+	<item id="83739" name="26年黑色優惠交換券" additionalName="Event" type="EtcItem">
 		<!-- Can be exchanged for one of the following items: My Teleport Scroll - Event (1 pc.), Aether Pack (10 pcs.) (1 pc.), Supply Pack (2-hour) (1 pc.). -->
 		<set name="icon" val="BranchSys3.icon1.g_luckygame_card_trade_i00" />
 		<set name="immediate_effect" val="true" />
@@ -782,7 +782,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83740" name="Freya's Orb" additionalName="Event" type="Armor">
+	<item id="83740" name="芙蕾雅礦石" additionalName="Event" type="Armor">
 		<!-- An orb imbued with Freya's power. <Upgrade>. Use Freya's Scroll of Blessing. -->
 		<set name="icon" val="icon.bm_freya_jewel_lv1" />
 		<set name="default_action" val="EQUIP" />
@@ -795,7 +795,7 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
-	<item id="83741" name="Freya's Shopping Bag" additionalName="Event" type="EtcItem">
+	<item id="83741" name="芙蕾雅的禮物袋" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain Freya's Scroll of Blessing and Freya's Lucky Pack (1 pc.). -->
 		<set name="icon" val="icon.bm_freya_bag" />
 		<set name="default_action" val="PEEL" />
@@ -815,7 +815,7 @@
 			<item id="83742" min="1" max="1" chance="100" /> <!-- Freya's Lucky Pack - Event -->
 		</capsuled_items>
 	</item>
-	<item id="83742" name="Freya's Lucky Pack" additionalName="Event" type="EtcItem">
+	<item id="83742" name="芙蕾雅幸運箱" additionalName="Event" type="EtcItem">
 		<!-- Double-click to obtain 1 rare item. -->
 		<set name="icon" val="icon.bm_freya_gift_box" />
 		<set name="default_action" val="PEEL" />
@@ -892,7 +892,7 @@
 			<item id="83361" min="1" max="1" chance="1.587302" /> <!-- Orb of Earth - Elysia -->
 		</capsuled_items>
 	</item>
-	<item id="83743" name="Dry Ice" additionalName="Event" type="EtcItem">
+	<item id="83743" name="乾冰" additionalName="Event" type="EtcItem">
 		<!-- A trophy obtained when fighting with Cold. <font color=EEAA22><How to use></font>. Can be used as a material in the event craft. -->
 		<set name="icon" val="icon.ev_dryice" />
 		<set name="immediate_effect" val="true" />

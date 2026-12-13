@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/items.xsd">
-	<item id="38400" name="Expertise Rune Pack" additionalName="C-grade" type="EtcItem">
+	<item id="38400" name="專家古文禮盒" additionalName="C-grade" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain C-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -15,7 +15,7 @@
 			<item id="38399" min="1" max="1" chance="100" /> <!-- C-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38401" name="B-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38401" name="專家古文-B" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to equip B-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -28,7 +28,7 @@
 			<skill id="17571" level="1" /> <!-- B-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38402" name="Expertise Rune Pack" additionalName="B-grade" type="EtcItem">
+	<item id="38402" name="專家古文禮盒" additionalName="B-grade" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain B-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -43,7 +43,7 @@
 			<item id="38401" min="1" max="1" chance="100" /> <!-- B-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38403" name="A-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38403" name="專家古文-A" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to equip A-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -56,7 +56,7 @@
 			<skill id="17572" level="1" /> <!-- A-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38404" name="Expertise Rune Pack" additionalName="A-grade" type="EtcItem">
+	<item id="38404" name="專家古文禮盒" additionalName="A-grade" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain A-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -71,7 +71,7 @@
 			<item id="38403" min="1" max="1" chance="100" /> <!-- A-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38405" name="S-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38405" name="專家古文-S" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to equip S-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -84,7 +84,7 @@
 			<skill id="17573" level="1" /> <!-- S-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38406" name="Expertise Rune Pack" additionalName="S-grade" type="EtcItem">
+	<item id="38406" name="專家古文禮盒" additionalName="S-grade" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain S-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -99,7 +99,7 @@
 			<item id="38405" min="1" max="1" chance="100" /> <!-- S-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38407" name="Expertise Rune (S80-grade)" additionalName="2-hour" type="EtcItem">
+	<item id="38407" name="專家古文-S80" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to use S80-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -112,7 +112,7 @@
 			<skill id="17574" level="1" /> <!-- S80-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38408" name="Expertise Rune Pack" additionalName="S80-grade" type="EtcItem">
+	<item id="38408" name="專家古文禮盒" additionalName="S80-grade" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain S80-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i00" />
 		<set name="default_action" val="PEEL" />
@@ -127,7 +127,7 @@
 			<item id="38407" min="1" max="1" chance="100" /> <!-- S80-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38409" name="R-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38409" name="專家古文-R" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to equip R-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -140,7 +140,7 @@
 			<skill id="17575" level="1" /> <!-- R-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38410" name="Expertise Rune Pack" additionalName="R" type="EtcItem">
+	<item id="38410" name="專家古文禮盒" additionalName="R" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain R-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i01" />
 		<set name="default_action" val="PEEL" />
@@ -155,7 +155,7 @@
 			<item id="38409" min="1" max="1" chance="100" /> <!-- R-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38411" name="R95-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38411" name="專家古文-R95" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to use R95-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -168,7 +168,7 @@
 			<skill id="17576" level="1" /> <!-- R95-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38412" name="Expertise Rune Pack" additionalName="R95" type="EtcItem">
+	<item id="38412" name="專家古文禮盒" additionalName="R95" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain R95-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i02" />
 		<set name="default_action" val="PEEL" />
@@ -183,7 +183,7 @@
 			<item id="38411" min="1" max="1" chance="100" /> <!-- R95-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38413" name="R99-grade Expertise Rune" additionalName="2-hour" type="EtcItem">
+	<item id="38413" name="專家古文-R99" additionalName="2-hour" type="EtcItem">
 		<!-- Available for 2 h. When in inventory, allows you to use R99-grade equipment without penalty. -->
 		<set name="icon" val="br_cashtex.item.br_cash_rune_of_feather_i00" />
 		<set name="is_tradable" val="false" />
@@ -196,7 +196,7 @@
 			<skill id="17577" level="1" /> <!-- R99-grade Expertise Rune -->
 		</skills>
 	</item>
-	<item id="38414" name="Expertise Rune Pack" additionalName="R99" type="EtcItem">
+	<item id="38414" name="專家古文禮盒" additionalName="R99" type="EtcItem">
 		<!-- Can be exchanged for Powerful Fish through the Fishing Guild members. Double-click to obtain R99-grade Expertise Rune (2-hour). -->
 		<set name="icon" val="icon.etc_equip_item_box_i03" />
 		<set name="default_action" val="PEEL" />
@@ -211,7 +211,7 @@
 			<item id="38413" min="1" max="1" chance="100" /> <!-- R99-grade Expertise Rune - 2-hour -->
 		</capsuled_items>
 	</item>
-	<item id="38415" name="Blue Mackerel Appearance Stone: Dual Blunt Weapon" additionalName="30-day" type="EtcItem">
+	<item id="38415" name="青花魚加工石-雙鈍器" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of dual blunt weapons to that of Blue Mackerel for 30 d. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -226,7 +226,7 @@
 			<skill id="17589" level="1" /> <!-- Appearance Stone: Blue Mackerel - Dual Blunt Weapons -->
 		</skills>
 	</item>
-	<item id="38416" name="Trumpetfish Appearance Stone: Dual Dagger" additionalName="30-day" type="EtcItem">
+	<item id="38416" name="斑點管口魚加工石-雙匕首" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of dual daggers to that of Trumpetfish for 30 d. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -241,7 +241,7 @@
 			<skill id="17590" level="1" /> <!-- Appearance Stone: Trumpetfish - Dual Daggers -->
 		</skills>
 	</item>
-	<item id="38417" name="Blue Mackerel Appearance Stone: Dual Blunt Weapon" type="EtcItem">
+	<item id="38417" name="青花魚加工石-雙鈍器" type="EtcItem">
 		<!-- Changes the appearance of dual blunt weapons to that of Blue Mackerel. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -255,7 +255,7 @@
 			<skill id="17603" level="1" /> <!-- Appearance Stone: Blue Mackerel - Dual Blunt Weapons -->
 		</skills>
 	</item>
-	<item id="38418" name="Trumpetfish Appearance Stone: Dual Dagger" type="EtcItem">
+	<item id="38418" name="斑點管口魚加工石-雙匕首" type="EtcItem">
 		<!-- Turns the appearance of a dual dagger into that of a Trumpetfish. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -269,7 +269,7 @@
 			<skill id="17604" level="1" /> <!-- Appearance Stone: Trumpetfish - Dual Daggers -->
 		</skills>
 	</item>
-	<item id="38419" name="Blue Mackerel Appearance Stone: One-handed Blunt Weapon" additionalName="30-day" type="EtcItem">
+	<item id="38419" name="青花魚加工石-單手鈍器" additionalName="30-day" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt weapon to that of Blue Mackerel for 30 d. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -284,7 +284,7 @@
 			<skill id="17591" level="1" /> <!-- Appearance Stone: Blue Mackerel - One-handed Blunt Weapon -->
 		</skills>
 	</item>
-	<item id="38420" name="Blue Mackerel Appearance Stone: One-handed Blunt Weapon" type="EtcItem">
+	<item id="38420" name="青花魚加工石-單手鈍器" type="EtcItem">
 		<!-- Changes the appearance of a one-handed blunt weapon to that of Blue Mackerel. -->
 		<set name="icon" val="icon.shape_shifting_dualblunt_i00" />
 		<set name="is_stackable" val="true" />
@@ -298,7 +298,7 @@
 			<skill id="17605" level="1" /> <!-- Appearance Stone: Blue Mackerel - One-handed Blunt Weapon -->
 		</skills>
 	</item>
-	<item id="38421" name="Blue Mackerel: One-handed Blunt Weapon" type="Weapon">
+	<item id="38421" name="青花魚-單手鈍器" type="Weapon">
 		<!-- Blue Mackerel-shaped weapon. Type: one-handed blunt weapon. An item for changing a weapon's appearance. -->
 		<set name="icon" val="icon.wp_fishing1" />
 		<set name="default_action" val="EQUIP" />
@@ -324,7 +324,7 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 	</item>
-	<item id="38422" name="Trumpetfish: Dual Dagger" type="Weapon">
+	<item id="38422" name="斑點管口魚- 雙匕首" type="Weapon">
 		<!-- Trumpetfish-shaped weapon. Dual Dagger. -->
 		<set name="icon" val="icon.wp_fishing13" />
 		<set name="default_action" val="EQUIP" />
@@ -351,7 +351,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38423" name="Blue Mackerel: Dual Blunt Weapon" type="Weapon">
+	<item id="38423" name="青花魚-雙鈍器" type="Weapon">
 		<!-- Blue Mackerel-shaped weapon. Type: dual blunt weapons. An item for changing a weapon's appearance. -->
 		<set name="icon" val="icon.wp_fishing11" />
 		<set name="default_action" val="EQUIP" />
@@ -377,7 +377,7 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 	</item>
-	<item id="38424" name="Monster Only: Amden Sword" type="Weapon">
+	<item id="38424" name="怪物專用_闇丁劍" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="icon.Summon_orc_1hs_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -403,7 +403,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38425" name="Monster Only: Amden Blunt Weapon" type="Weapon">
+	<item id="38425" name="怪物專用_闇丁鈍器" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="BranchSys3.Icon.g_beam_dualblunt" />
 		<set name="default_action" val="EQUIP" />
@@ -429,7 +429,7 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 	</item>
-	<item id="38426" name="Monster Only: Amden Bow" type="Weapon">
+	<item id="38426" name="怪物專用_闇丁弓" type="Weapon">
 		<!-- Monster weapon. Bow -->
 		<set name="icon" val="icon.pailaka_invader_bow_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -456,7 +456,7 @@
 			<stat type="randomDamage">5</stat>
 		</stats>
 	</item>
-	<item id="38427" name="Monster Only: Centaur Weapon" type="Weapon">
+	<item id="38427" name="怪物專用_肯塔武器" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="icon.Summon_orc_1hs_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -482,7 +482,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38428" name="Monster Only: Minotaur Dagger" type="Weapon">
+	<item id="38428" name="怪物專用_米諾匕首" type="Weapon">
 		<!-- Monster weapon. Dagger -->
 		<set name="icon" val="icon.Deathslayer_a_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -508,7 +508,7 @@
 			<stat type="randomDamage">5</stat>
 		</stats>
 	</item>
-	<item id="38429" name="Monster Only: Tiger Sword" type="Weapon">
+	<item id="38429" name="怪物專用_泰伊卡劍" type="Weapon">
 		<!-- Monster weapon. One-handed sword type. Base appearance of Monster Weapon Appearance Stone. -->
 		<set name="icon" val="icon.Summon_orc_1hs_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -534,7 +534,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38430" name="Monster Only: Tiger Bow" type="Weapon">
+	<item id="38430" name="怪物專用_泰伊卡弓" type="Weapon">
 		<!-- Monster weapon. Bow -->
 		<set name="icon" val="icon.pailaka_invader_bow_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -561,7 +561,7 @@
 			<stat type="randomDamage">5</stat>
 		</stats>
 	</item>
-	<item id="38431" name="Monster Only: Tiger Dagger" type="Weapon">
+	<item id="38431" name="怪物專用_泰伊卡匕首" type="Weapon">
 		<!-- A monster weapon. Type: dual daggers. -->
 		<set name="icon" val="icon.Deathslayer_a_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -587,7 +587,7 @@
 			<stat type="randomDamage">5</stat>
 		</stats>
 	</item>
-	<item id="38432" name="Monster Only: Tiger Jewel" type="Weapon">
+	<item id="38432" name="怪物專用_泰伊卡寶石" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="icon.Summon_orc_1hs_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -607,7 +607,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38433" name="Monster Only: Tiger Blunt Weapon" type="Weapon">
+	<item id="38433" name="怪物專用_泰伊卡鈍器" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="BranchSys3.Icon.g_beam_dualblunt" />
 		<set name="default_action" val="EQUIP" />
@@ -633,7 +633,7 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 	</item>
-	<item id="38434" name="Monster Only: Tiger Polearm" type="Weapon">
+	<item id="38434" name="怪物專用_泰伊卡長戟" type="Weapon">
 		<!-- Monster weapon. Spear. -->
 		<set name="icon" val="icon.Summon_orc_pole_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -659,7 +659,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38435" name="Monster Only: Tiger Shield" type="Weapon">
+	<item id="38435" name="怪物專用_泰伊卡盾牌" type="Weapon">
 		<!-- Monster weapon. Shield -->
 		<set name="icon" val="icon.Summon_orc_shield_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -675,7 +675,7 @@
 			<stat type="pDef">25</stat>
 		</stats>
 	</item>
-	<item id="38436" name="Monster Only: Tiger Sigil" type="Armor">
+	<item id="38436" name="怪物專用_泰伊卡符印" type="Armor">
 		<!-- Monster weapon. Shield -->
 		<set name="icon" val="icon.Summon_orc_shield_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -691,7 +691,7 @@
 			<stat type="pDef">25</stat>
 		</stats>
 	</item>
-	<item id="38437" name="Monster Only: Tiger Staff" type="Weapon">
+	<item id="38437" name="怪物專用_泰伊卡魔杖" type="Weapon">
 		<!-- Monster weapon. Spear. -->
 		<set name="icon" val="icon.Summon_orc_pole_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -717,7 +717,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38438" name="Agathion Virgo Pack Lv. 5" type="EtcItem">
+	<item id="38438" name="處女座壺精禮盒5階段" type="EtcItem">
 		<!-- Double-click to obtain Agathion Bracelet: Virgo Lv. 5. -->
 		<set name="icon" val="icon.etc_exchange_box_i00" />
 		<set name="weight" val="10" />
@@ -731,7 +731,7 @@
 			<item id="38161" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Virgo Lv. 5 -->
 		</capsuled_items>
 	</item>
-	<item id="38439" name="Agathion Virgo Pack Lv. 4" type="EtcItem">
+	<item id="38439" name="處女座壺精禮盒4階段" type="EtcItem">
 		<!-- Double-click to obtain Agathion Bracelet: Virgo Lv. 4. -->
 		<set name="icon" val="icon.etc_exchange_box_i00" />
 		<set name="weight" val="10" />
@@ -745,7 +745,7 @@
 			<item id="38162" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Virgo Lv. 4 -->
 		</capsuled_items>
 	</item>
-	<item id="38440" name="Agathion Virgo Pack Lv. 3" type="EtcItem">
+	<item id="38440" name="處女座壺精禮盒3階段" type="EtcItem">
 		<!-- Double-click to obtain Agathion Bracelet: Virgo Lv. 3. -->
 		<set name="icon" val="icon.etc_exchange_box_i00" />
 		<set name="weight" val="10" />
@@ -759,7 +759,7 @@
 			<item id="38163" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Virgo Lv. 3 -->
 		</capsuled_items>
 	</item>
-	<item id="38441" name="Agathion Virgo Pack Lv. 2" type="EtcItem">
+	<item id="38441" name="處女座壺精禮盒2階段" type="EtcItem">
 		<!-- Double-click to obtain Agathion Bracelet: Virgo Lv. 2. -->
 		<set name="icon" val="icon.etc_exchange_box_i00" />
 		<set name="weight" val="10" />
@@ -773,7 +773,7 @@
 			<item id="38164" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Virgo Lv. 2 -->
 		</capsuled_items>
 	</item>
-	<item id="38442" name="Agathion Virgo Pack Lv. 1" type="EtcItem">
+	<item id="38442" name="處女座壺精禮盒1階段" type="EtcItem">
 		<!-- Double-click to obtain Agathion Bracelet: Virgo Lv. 1. -->
 		<set name="icon" val="icon.etc_exchange_box_i00" />
 		<set name="weight" val="10" />
@@ -787,7 +787,7 @@
 			<item id="38165" min="1" max="1" chance="100" /> <!-- Agathion Bracelet: Virgo Lv. 1 -->
 		</capsuled_items>
 	</item>
-	<item id="38443" name="Monster Only: Centaur Axe" type="Weapon">
+	<item id="38443" name="怪物專用_肯塔巨斧" type="Weapon">
 		<!-- Monster weapon. One-handed Sword. -->
 		<set name="icon" val="icon.Summon_orc_1hs_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -813,7 +813,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38444" name="Monster Only: Centaur Shield" type="Weapon">
+	<item id="38444" name="怪物專用_肯塔盾牌" type="Weapon">
 		<!-- Monster weapon. Shield -->
 		<set name="icon" val="icon.Summon_orc_shield_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -829,7 +829,7 @@
 			<stat type="pDef">25</stat>
 		</stats>
 	</item>
-	<item id="38445" name="Monster Only: One-handed Blunt Weapon" type="Weapon">
+	<item id="38445" name="怪物專用_單手鈍器" type="Weapon">
 		<!-- Monster weapon. One-handed Blunt weapon -->
 		<set name="icon" val="BranchSys3.Icon.g_beam_dualblunt" />
 		<set name="default_action" val="EQUIP" />
@@ -855,7 +855,7 @@
 			<stat type="randomDamage">20</stat>
 		</stats>
 	</item>
-	<item id="38446" name="Monster Only: Centaur Throwing Blade" type="Weapon">
+	<item id="38446" name="怪物專用_肯塔投擲槍" type="Weapon">
 		<!-- Monster weapon. Dagger -->
 		<set name="icon" val="icon.Deathslayer_a_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -881,7 +881,7 @@
 			<stat type="randomDamage">5</stat>
 		</stats>
 	</item>
-	<item id="38447" name="Monster Only: Miniotaur Polearm" type="Weapon">
+	<item id="38447" name="怪物專用_米諾長竿" type="Weapon">
 		<!-- Monster weapon. Spear. -->
 		<set name="icon" val="icon.Summon_orc_pole_wp_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -907,7 +907,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38448" name="Monster Only: Minotaur Two-handed Axe" type="Weapon">
+	<item id="38448" name="怪物專用_米諾雙手巨斧" type="Weapon">
 		<!-- A monster weapon. Type: two-handed blunt weapon. -->
 		<set name="icon" val="BranchSys3.Icon.g_beam_dualdagger" />
 		<set name="default_action" val="EQUIP" />
@@ -934,7 +934,7 @@
 			<stat type="randomDamage">10</stat>
 		</stats>
 	</item>
-	<item id="38449" name="Agathion Capricorn Lv. 5" type="Armor">
+	<item id="38449" name="魔羯座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Capricorn. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_dec_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -956,7 +956,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38450" name="Agathion Capricorn Lv. 4" type="Armor">
+	<item id="38450" name="魔羯座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Capricorn. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_dec_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -978,7 +978,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38451" name="Agathion Capricorn Lv. 3" type="Armor">
+	<item id="38451" name="魔羯座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Capricorn. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_dec_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1000,7 +1000,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38452" name="Agathion Capricorn Lv. 2" type="Armor">
+	<item id="38452" name="魔羯座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Capricorn. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_dec_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1021,7 +1021,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38453" name="Agathion Capricorn Lv. 1" type="Armor">
+	<item id="38453" name="魔羯座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Capricorn. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_dec_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1041,7 +1041,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38454" name="Agathion Libra Lv. 5" type="Armor">
+	<item id="38454" name="天秤座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Libra. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_sep_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1063,7 +1063,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38455" name="Agathion Libra Lv. 4" type="Armor">
+	<item id="38455" name="天秤座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Libra. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_sep_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1085,7 +1085,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38456" name="Agathion Libra Lv. 3" type="Armor">
+	<item id="38456" name="天秤座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Libra. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_sep_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1107,7 +1107,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38457" name="Agathion Libra Lv. 2" type="Armor">
+	<item id="38457" name="天秤座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Libra. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_sep_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1128,7 +1128,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38458" name="Agathion Libra Lv. 1" type="Armor">
+	<item id="38458" name="天秤座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Libra. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_sep_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1148,7 +1148,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38459" name="Agathion Aries Lv. 5" type="Armor">
+	<item id="38459" name="牡羊座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aries. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_march_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1170,7 +1170,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38460" name="Agathion Aries Lv. 4" type="Armor">
+	<item id="38460" name="牡羊座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aries. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_march_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1192,7 +1192,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38461" name="Agathion Aries Lv. 3" type="Armor">
+	<item id="38461" name="牡羊座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aries. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_march_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1214,7 +1214,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38462" name="Agathion Aries Lv. 2" type="Armor">
+	<item id="38462" name="牡羊座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aries. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_march_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1235,7 +1235,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38463" name="Agathion Aries Lv. 1" type="Armor">
+	<item id="38463" name="牡羊座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aries. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_march_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1255,7 +1255,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38464" name="Agathion Taurus Lv. 5" type="Armor">
+	<item id="38464" name="金牛座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Taurus. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_april_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1277,7 +1277,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38465" name="Agathion Taurus Lv. 4" type="Armor">
+	<item id="38465" name="金牛座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Taurus. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_april_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1299,7 +1299,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38466" name="Agathion Taurus Lv. 3" type="Armor">
+	<item id="38466" name="金牛座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Taurus. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_april_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1321,7 +1321,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38467" name="Agathion Taurus Lv. 2" type="Armor">
+	<item id="38467" name="金牛座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Taurus. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_april_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1342,7 +1342,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38468" name="Agathion Taurus Lv. 1" type="Armor">
+	<item id="38468" name="金牛座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Taurus. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_april_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1362,7 +1362,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38469" name="Agathion Leo Lv. 5" type="Armor">
+	<item id="38469" name="獅子座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Leo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_july_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1384,7 +1384,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38470" name="Agathion Leo Lv. 4" type="Armor">
+	<item id="38470" name="獅子座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Leo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_july_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1406,7 +1406,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38471" name="Agathion Leo Lv. 3" type="Armor">
+	<item id="38471" name="獅子座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Leo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_july_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1428,7 +1428,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38472" name="Agathion Leo Lv. 2" type="Armor">
+	<item id="38472" name="獅子座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Leo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_july_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1449,7 +1449,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38473" name="Agathion Leo Lv. 1" type="Armor">
+	<item id="38473" name="獅子座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Leo. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_july_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1469,7 +1469,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38474" name="Agathion Gemini Lv. 5" type="Armor">
+	<item id="38474" name="雙子座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Gemini. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_may_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1491,7 +1491,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38475" name="Agathion Gemini Lv. 4" type="Armor">
+	<item id="38475" name="雙子座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Gemini. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_may_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1513,7 +1513,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38476" name="Agathion Gemini Lv. 3" type="Armor">
+	<item id="38476" name="雙子座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Gemini. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_may_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1535,7 +1535,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38477" name="Agathion Gemini Lv. 2" type="Armor">
+	<item id="38477" name="雙子座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Gemini. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_may_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1556,7 +1556,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38478" name="Agathion Gemini Lv. 1" type="Armor">
+	<item id="38478" name="雙子座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Gemini. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_may_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1576,7 +1576,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38479" name="Agathion Scorpio Lv. 5" type="Armor">
+	<item id="38479" name="天蠍座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Scorpio. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_oct_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1598,7 +1598,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38480" name="Agathion Scorpio Lv. 4" type="Armor">
+	<item id="38480" name="天蠍座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Scorpio. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_oct_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1620,7 +1620,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38481" name="Agathion Scorpio Lv. 3" type="Armor">
+	<item id="38481" name="天蠍座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Scorpio. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_oct_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1642,7 +1642,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38482" name="Agathion Scorpio Lv. 2" type="Armor">
+	<item id="38482" name="天蠍座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Scorpio. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_oct_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1663,7 +1663,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38483" name="Agathion Scorpio Lv. 1" type="Armor">
+	<item id="38483" name="天蠍座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Scorpio. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_oct_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1683,7 +1683,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38484" name="Agathion Aquarius Lv. 5" type="Armor">
+	<item id="38484" name="水瓶座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aquarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_jan_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1705,7 +1705,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38485" name="Agathion Aquarius Lv. 4" type="Armor">
+	<item id="38485" name="水瓶座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aquarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_jan_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1727,7 +1727,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38486" name="Agathion Aquarius Lv. 3" type="Armor">
+	<item id="38486" name="水瓶座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aquarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_jan_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1749,7 +1749,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38487" name="Agathion Aquarius Lv. 2" type="Armor">
+	<item id="38487" name="水瓶座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aquarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_jan_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1770,7 +1770,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38488" name="Agathion Aquarius Lv. 1" type="Armor">
+	<item id="38488" name="水瓶座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Aquarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_jan_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1790,7 +1790,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38489" name="Agathion Pisces Lv. 5" type="Armor">
+	<item id="38489" name="雙魚座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Pisces. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_feb_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1812,7 +1812,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38490" name="Agathion Pisces Lv. 4" type="Armor">
+	<item id="38490" name="雙魚座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Pisces. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_feb_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1834,7 +1834,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38491" name="Agathion Pisces Lv. 3" type="Armor">
+	<item id="38491" name="雙魚座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Pisces. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_feb_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1856,7 +1856,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38492" name="Agathion Pisces Lv. 2" type="Armor">
+	<item id="38492" name="雙魚座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Pisces. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_feb_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1877,7 +1877,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38493" name="Agathion Pisces Lv. 1" type="Armor">
+	<item id="38493" name="雙魚座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Pisces. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_feb_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1897,7 +1897,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38494" name="Agathion Sagittarius Lv. 5" type="Armor">
+	<item id="38494" name="射手座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Sagittarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_nov_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1919,7 +1919,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38495" name="Agathion Sagittarius Lv. 4" type="Armor">
+	<item id="38495" name="射手座壺精手鐲4階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Sagittarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Attack: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_nov_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1941,7 +1941,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38496" name="Agathion Sagittarius Lv. 3" type="Armor">
+	<item id="38496" name="射手座壺精手鐲3階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Sagittarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. 2. Enhanced Attribute Resistance: Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_nov_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1963,7 +1963,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38497" name="Agathion Sagittarius Lv. 2" type="Armor">
+	<item id="38497" name="射手座壺精手鐲2階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Sagittarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN +1. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_nov_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -1984,7 +1984,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38498" name="Agathion Sagittarius Lv. 1" type="Armor">
+	<item id="38498" name="射手座壺精手鐲1階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Sagittarius. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_nov_i00" />
 		<set name="default_action" val="EQUIP" />
@@ -2004,7 +2004,7 @@
 			<skill id="35069" level="1" /> <!-- Agathion's Main Slot -->
 		</skills>
 	</item>
-	<item id="38499" name="Agathion Cancer Lv. 5" type="Armor">
+	<item id="38499" name="巨蟹座壺精手鐲5階段" type="Armor">
 		<!-- A bracelet for summoning Agathion Cancer. <Active skill>. 1. Agathion Teleport: Teleports to Aden/ Rune/ Giran/ Heine (cooldown: 30 min.). <Item skill>. 1. Balanced Power: STR/ INT/ CON/ DEX/ WIT/ MEN/ CHA/ LUC +1. 2. Attribute Enhancement: Fire/ Water/ Earth/ Wind/ Dark/ Holy Atk. Rate +50, Fire/ Water/ Earth/ Wind/ Dark/ Holy Resistance +30. -->
 		<set name="icon" val="BranchIcon.accessary_lbracelet_sign_agathion_june_i00" />
 		<set name="default_action" val="EQUIP" />
