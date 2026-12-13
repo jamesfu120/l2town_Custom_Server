@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="14800" toLevel="1" name="Attribute Resistance - GM's Blessing">
+	<skill id="14800" toLevel="1" name="屬性抵抗-GM的祝福">
 		<!-- The GM is always by your side. For 1 h., Attribute Resistance +30. -->
 		<icon>icon.skill11565</icon>
 		<operateType>A2</operateType>
@@ -45,7 +45,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14801" toLevel="1" name="Debuff Resistance - GM's Blessing">
+	<skill id="14801" toLevel="1" name="詛咒抵抗-GM的祝福">
 		<!-- The GM is always by your side. For 1 h., Infection/ Obstruction/ Stupor/ Confusion Resistance +50. -->
 		<icon>icon.skill11567</icon>
 		<operateType>A2</operateType>
@@ -85,7 +85,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14802" toLevel="1" name="Mental Resistance - GM's Blessing">
+	<skill id="14802" toLevel="1" name="心靈抵抗-GM的祝福">
 		<!-- The GM is always by your side. For 1 h., Buff Cancel Resistance +30. -->
 		<icon>icon.skill11824</icon>
 		<operateType>A2</operateType>
@@ -127,7 +127,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14803" toLevel="1" name="Garden's Dark Magic">
+	<skill id="14803" toLevel="1" name="庭園黑魔法">
 		<!-- Inflicts Paralysis. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0279</icon>
 		<operateType>A2</operateType>
@@ -153,7 +153,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14804" toLevel="10" name="Damage Reflection Resistance">
+	<skill id="14804" toLevel="10" name="傷害反射攻擊抵抗">
 		<!-- Level 1: Slightly resistant to Damage Reflection attack. -->
 		<!-- Level 2: Slightly resistant to Damage Reflection attack. -->
 		<!-- Level 3: Slightly resistant to Damage Reflection attack. -->
@@ -293,7 +293,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14814" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14814" toLevel="1" name="即死攻擊抵抗">
 		<!-- Slightly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -305,7 +305,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14815" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14815" toLevel="1" name="即死攻擊抵抗">
 		<!-- Slightly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -317,7 +317,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14816" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14816" toLevel="1" name="即死攻擊抵抗">
 		<!-- Slightly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -329,7 +329,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14817" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14817" toLevel="1" name="即死攻擊抵抗">
 		<!-- Resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -341,7 +341,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14818" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14818" toLevel="1" name="即死攻擊抵抗">
 		<!-- Resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -353,7 +353,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14819" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14819" toLevel="1" name="即死攻擊抵抗">
 		<!-- Resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -365,7 +365,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14820" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14820" toLevel="1" name="即死攻擊抵抗">
 		<!-- Highly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -377,7 +377,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14821" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14821" toLevel="1" name="即死攻擊抵抗">
 		<!-- Highly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -389,7 +389,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14822" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14822" toLevel="1" name="即死攻擊抵抗">
 		<!-- Highly resistant to Half-kill and Lethal Strike. -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -401,7 +401,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14823" toLevel="1" name="Lethal Strike Resistance">
+	<skill id="14823" toLevel="1" name="即死攻擊抵抗">
 		<!-- Half-kill and Lethal Strike Immunity -->
 		<icon>icon.skill0263</icon>
 		<operateType>P</operateType>
@@ -413,7 +413,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14824" toLevel="1" name="Event Neutralization Resistance">
+	<skill id="14824" toLevel="1" name="活動弱化抗性">
 		<icon>icon.skill0000</icon>
 		<operateType>P</operateType>
 		<magicCriticalRate>-5</magicCriticalRate>
@@ -433,7 +433,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14825" toLevel="9" name="Peace Attack">
+	<skill id="14825" toLevel="9" name="和平之擊">
 		<!-- Level 1: Uses the strength of peace to attack the target with 1007 power. -->
 		<!-- Level 2: Uses the strength of peace to attack the target with 9992 power. -->
 		<!-- Level 3: Uses the strength of peace to attack the target with 485 power. -->
@@ -481,7 +481,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14826" toLevel="9" name="Intensity Slash">
+	<skill id="14826" toLevel="9" name="強烈斬擊">
 		<!-- Level 1: Uses aligned power to attack nearby targets with 831 power. -->
 		<!-- Level 2: Uses aligned power to attack nearby targets with 8287 power. -->
 		<!-- Level 3: Uses aligned power to attack nearby targets with 400 power. -->
@@ -530,7 +530,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14827" toLevel="9" name="Lovely Fire">
+	<skill id="14827" toLevel="9" name="愛之火焰">
 		<!-- Level 1: Uses magic power filled with love to attack the target with 62 power. -->
 		<!-- Level 2: Uses magic power filled with love to attack the target with 150 power. -->
 		<!-- Level 3: Uses magic power filled with love to attack the target with 49 power. -->
@@ -579,7 +579,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14828" toLevel="9" name="Purity Blast">
+	<skill id="14828" toLevel="9" name="純粹衝擊">
 		<!-- Level 1: Uses Holy magic to deal M. damage to nearby enemies. Power 50. -->
 		<!-- Level 2: Uses Holy magic to deal M. damage to nearby enemies. Power 120. -->
 		<!-- Level 3: Uses Holy magic to deal M. damage to nearby enemies. Power 39. -->
@@ -631,7 +631,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14829" toLevel="9" name="Grace Strike">
+	<skill id="14829" toLevel="9" name="優雅強擊">
 		<!-- Level 1: Attacks the target with awe-inspiring blows with 1187 power. -->
 		<!-- Level 2: Attacks the target with awe-inspiring blows with 11,821 power. -->
 		<!-- Level 3: Attacks the target with awe-inspiring blows with 571 power. -->
@@ -679,7 +679,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14830" toLevel="9" name="Gray Explosion">
+	<skill id="14830" toLevel="9" name="虔誠爆裂">
 		<!-- Level 1: Attacks nearby targets with a reverent heart with 985 power. -->
 		<!-- Level 2: Attacks nearby targets with a reverent heart with 9861 power. -->
 		<!-- Level 3: Attacks nearby targets with a reverent heart with 473 power. -->
@@ -728,7 +728,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14831" toLevel="9" name="Mystic Lightning">
+	<skill id="14831" toLevel="9" name="神祕之箭">
 		<!-- Level 1: Attacks the target with mysterious magic with 69 power. -->
 		<!-- Level 2: Attacks the target with mysterious magic with 166 power. -->
 		<!-- Level 3: Attacks the target with mysterious magic with 54 power. -->
@@ -777,7 +777,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14832" toLevel="9" name="Platonic Tempest">
+	<skill id="14832" toLevel="9" name="潔淨風暴">
 		<!-- Level 1: Concentrates Holy magic to deal M. damage to nearby enemies. Power 55. -->
 		<!-- Level 2: Concentrates Holy magic to deal M. damage to nearby enemies. Power 133. -->
 		<!-- Level 3: Concentrates Holy magic to deal M. damage to nearby enemies. Power 43. -->
@@ -829,7 +829,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14833" toLevel="1" name="Tersi's Holy Water">
+	<skill id="14833" toLevel="1" name="泰爾錫聖水">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>TARGET</targetType>
@@ -853,7 +853,7 @@
 			</condition>
 		</conditions>
 	</skill>
-	<skill id="14834" toLevel="1" name="Larva Blow">
+	<skill id="14834" toLevel="1" name="幼蟲一擊">
 		<!-- Stun and immobilization for a time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
@@ -884,7 +884,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14835" toLevel="1" name="Dwarf Explosion">
+	<skill id="14835" toLevel="1" name="矮人爆發">
 		<!-- Stun and immobilization for a time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -909,7 +909,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14836" toLevel="1" name="Nonsense">
+	<skill id="14836" toLevel="1" name="幼兒禁言">
 		<!-- Stun and immobilization for a time. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill0092</icon>
 		<operateType>A2</operateType>
@@ -939,7 +939,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14837" toLevel="1" name="Poor and Pitiful Creature">
+	<skill id="14837" toLevel="1" name="可憐之囚">
 		<!-- Immobilized midair. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill11052</icon>
 		<operateType>A2</operateType>
@@ -980,7 +980,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14838" toLevel="1" name="Hide">
+	<skill id="14838" toLevel="1" name="隱身">
 		<!-- Hide status. -->
 		<icon>icon.skill11541</icon>
 		<operateType>A2</operateType>
@@ -1012,7 +1012,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14839" toLevel="1" name="Cancel Hide">
+	<skill id="14839" toLevel="1" name="解除隱身">
 		<!-- Cancels the Hide state. -->
 		<icon>icon.skill01703</icon>
 		<operateType>A1</operateType>
@@ -1029,7 +1029,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14840" toLevel="1" name="Adolph: Superior Aggression Aura">
+	<skill id="14840" toLevel="1" name="阿道夫極致挑撥靈氣">
 		<!-- Provokes nearby enemies into attacking you. -->
 		<icon>icon.skill10027</icon>
 		<operateType>A1</operateType>
@@ -1052,7 +1052,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14841" toLevel="1" name="Adolph: Superior Aggression Aura">
+	<skill id="14841" toLevel="1" name="阿道夫極致挑撥靈氣">
 		<!-- Provokes nearby enemies into attacking you. -->
 		<icon>icon.skill10027</icon>
 		<operateType>A1</operateType>
@@ -1075,7 +1075,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14842" toLevel="1" name="Adolph: Superior Aggression Aura">
+	<skill id="14842" toLevel="1" name="阿道夫極致挑撥靈氣">
 		<!-- Provokes nearby enemies into attacking you. -->
 		<icon>icon.skill10027</icon>
 		<operateType>A1</operateType>
@@ -1098,7 +1098,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14843" toLevel="1" name="Adolph: Chain Hydra">
+	<skill id="14843" toLevel="1" name="阿道夫灼蛇鎖鍊">
 		<!-- Pulls target and nearby enemies toward you. Inflicted status: Pull. -->
 		<icon>icon.skill10016</icon>
 		<operateType>A1</operateType>
@@ -1134,7 +1134,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14844" toLevel="1" name="Adolph: Chain Hydra">
+	<skill id="14844" toLevel="1" name="阿道夫灼蛇鎖鍊">
 		<!-- Pulls target and nearby enemies toward you. Inflicted status: Pull. -->
 		<icon>icon.skill10016</icon>
 		<operateType>A1</operateType>
@@ -1170,7 +1170,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14845" toLevel="1" name="Adolph: Chain Hydra">
+	<skill id="14845" toLevel="1" name="阿道夫灼蛇鎖鍊">
 		<!-- Pulls target and nearby enemies toward you. Inflicted status: Pull. -->
 		<icon>icon.skill10016</icon>
 		<operateType>A1</operateType>
@@ -1206,7 +1206,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14846" toLevel="1" name="Adolph: Justice Punishment">
+	<skill id="14846" toLevel="1" name="阿道夫正義斷罪">
 		<!-- Deals P. damage to the target. Power 13,673. P./ M. Atk. -20%. Inflicted status: Debilitation. -->
 		<icon>icon.skill10010</icon>
 		<operateType>A2</operateType>
@@ -1247,7 +1247,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14847" toLevel="1" name="Adolph: Justice Punishment">
+	<skill id="14847" toLevel="1" name="阿道夫正義斷罪">
 		<!-- Deals P. damage to the target. Power 16,034. P./ M. Atk. -20%. Inflicted status: Debilitation. -->
 		<icon>icon.skill10010</icon>
 		<operateType>A2</operateType>
@@ -1288,7 +1288,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14848" toLevel="1" name="Adolph: Justice Punishment">
+	<skill id="14848" toLevel="1" name="阿道夫正義斷罪">
 		<!-- Deals P. damage to the target. Power 18,395. P./ M. Atk. -20%. Inflicted status: Debilitation. -->
 		<icon>icon.skill10010</icon>
 		<operateType>A2</operateType>
@@ -1329,7 +1329,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14849" toLevel="1" name="Adolph: Shield Wave">
+	<skill id="14849" toLevel="1" name="阿道夫盾牌震波">
 		<!-- Attacks the enemies in front with 9516 power and stuns them for 9 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10012</icon>
 		<operateType>A2</operateType>
@@ -1363,7 +1363,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14850" toLevel="1" name="Adolph: Shield Wave">
+	<skill id="14850" toLevel="1" name="阿道夫盾牌震波">
 		<!-- Attacks the enemies in front with 11162 power and stuns them for 9 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10012</icon>
 		<operateType>A2</operateType>
@@ -1397,7 +1397,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14851" toLevel="1" name="Adolph: Shield Wave">
+	<skill id="14851" toLevel="1" name="阿道夫盾牌震波">
 		<!-- Attacks the enemies in front with 12809 power and stuns them for 9 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10012</icon>
 		<operateType>A2</operateType>
@@ -1431,7 +1431,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14852" toLevel="1" name="Adolph: Supreme Defense">
+	<skill id="14852" toLevel="1" name="阿道夫最終極限防禦">
 		<!-- For 30 sec., P. Def. +4000, M. Def. +4000. Skills that deal more than 300 damage, deal only 300 damage, 40% of the damage is reflected back to the enemy. Buff Cancel Resistance +80%. -->
 		<icon>icon.skill10017</icon>
 		<operateType>A2</operateType>
@@ -1471,7 +1471,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14853" toLevel="1" name="Adolph: Supreme Defense">
+	<skill id="14853" toLevel="1" name="阿道夫最終極限防禦">
 		<!-- For 30 sec., P. Def. +4000, M. Def. +4000. Skills that deal more than 300 damage, deal only 300 damage, 40% of the damage is reflected back to the enemy. Buff Cancel Resistance +80%. -->
 		<icon>icon.skill10017</icon>
 		<operateType>A2</operateType>
@@ -1511,7 +1511,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14854" toLevel="1" name="Adolph: Supreme Defense">
+	<skill id="14854" toLevel="1" name="阿道夫最終極限防禦">
 		<!-- For 30 sec., P. Def. +4000, M. Def. +4000. Skills that deal more than 300 damage, deal only 300 damage, 40% of the damage is reflected back to the enemy. Buff Cancel Resistance +80%. -->
 		<icon>icon.skill10017</icon>
 		<operateType>A2</operateType>
@@ -1551,7 +1551,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14855" toLevel="1" name="Barton's Hurricane Rush">
+	<skill id="14855" toLevel="1" name="巴頓暴風突擊">
 		<!-- Rushes in with the shoulder to attack the enemy and stuns for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10267</icon>
 		<operateType>DA2</operateType>
@@ -1579,7 +1579,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14856" toLevel="1" name="Barton's Hurricane Rush">
+	<skill id="14856" toLevel="1" name="巴頓暴風突擊">
 		<!-- Rushes in with the shoulder to attack the enemy and stuns for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10267</icon>
 		<operateType>DA2</operateType>
@@ -1607,7 +1607,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14857" toLevel="1" name="Barton's Hurricane Rush">
+	<skill id="14857" toLevel="1" name="巴頓暴風突擊">
 		<!-- Rushes in with the shoulder to attack the enemy and stuns for 3 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10267</icon>
 		<operateType>DA2</operateType>
@@ -1635,7 +1635,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14858" toLevel="1" name="Barton's Infinity Strike">
+	<skill id="14858" toLevel="1" name="巴頓無限連擊">
 		<!-- Inflicts a powerful attack on the target. Power 15,303. -->
 		<icon>icon.skill10275</icon>
 		<operateType>A1</operateType>
@@ -1657,7 +1657,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14859" toLevel="1" name="Barton's Infinity Strike">
+	<skill id="14859" toLevel="1" name="巴頓無限連擊">
 		<!-- Inflicts a powerful attack on the target. Power 17,947. -->
 		<icon>icon.skill10275</icon>
 		<operateType>A1</operateType>
@@ -1679,7 +1679,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14860" toLevel="1" name="Barton's Infinity Strike">
+	<skill id="14860" toLevel="1" name="巴頓無限連擊">
 		<!-- Inflicts a powerful attack on the target. Power 20,592. -->
 		<icon>icon.skill10275</icon>
 		<operateType>A1</operateType>
@@ -1701,7 +1701,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14861" toLevel="1" name="Barton: Sonic Star">
+	<skill id="14861" toLevel="1" name="巴頓五芒星耀">
 		<!-- Attacks with Sonic Star. Power 11,557. -->
 		<icon>icon.skill10281</icon>
 		<operateType>A1</operateType>
@@ -1722,7 +1722,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14862" toLevel="1" name="Barton: Sonic Star">
+	<skill id="14862" toLevel="1" name="巴頓五芒星耀">
 		<!-- Attacks with Sonic Star. Power 13,553. -->
 		<icon>icon.skill10281</icon>
 		<operateType>A1</operateType>
@@ -1743,7 +1743,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14863" toLevel="1" name="Barton: Sonic Star">
+	<skill id="14863" toLevel="1" name="巴頓五芒星耀">
 		<!-- Attacks with Sonic Star. Power 15,549. -->
 		<icon>icon.skill10281</icon>
 		<operateType>A1</operateType>
@@ -1764,7 +1764,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14864" toLevel="1" name="Barton: Power Bomber">
+	<skill id="14864" toLevel="1" name="巴頓強力炸彈">
 		<!-- Deals physical damage to the target with 11159 power and knocks it down for 2 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A2</operateType>
@@ -1808,7 +1808,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14865" toLevel="1" name="Barton: Power Bomber">
+	<skill id="14865" toLevel="1" name="巴頓強力炸彈">
 		<!-- Deals physical damage to the target with 13102 power and knocks it down for 2 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A2</operateType>
@@ -1852,7 +1852,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14866" toLevel="1" name="Barton: Power Bomber">
+	<skill id="14866" toLevel="1" name="巴頓強力炸彈">
 		<!-- Deals physical damage to the target with 15046 power and knocks it down for 2 sec. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10262</icon>
 		<operateType>A2</operateType>
@@ -1896,7 +1896,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14867" toLevel="1" name="Barton's Berserker Rage">
+	<skill id="14867" toLevel="1" name="巴頓狂暴化">
 		<!-- You have reached your physical limit. Increases Debuff Resistance, Speed, P. Atk., Accuracy, P. Def., Atk. Spd. and Critical Damage for basic attacks. When the target is killed, recovers 20% HP. When HP<60%, P. Atk. +10%, Critical Rate for basic attacks +10%. When HP<30%, P. Atk. +30%, Critical Rate for basic attacks +30%. -->
 		<icon>icon.skill10274</icon>
 		<operateType>A2</operateType>
@@ -1969,7 +1969,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14868" toLevel="1" name="Barton's Berserker Rage">
+	<skill id="14868" toLevel="1" name="巴頓狂暴化">
 		<!-- You have reached your physical limit. Increases Debuff Resistance, Speed, P. Atk., Accuracy, P. Def., Atk. Spd. and Critical Damage for basic attacks. When the target is killed, recovers 20% HP. When HP<60%, P. Atk. +10%, Critical Rate for basic attacks +10%. When HP<30%, P. Atk. +30%, Critical Rate for basic attacks +30%. -->
 		<icon>icon.skill10274</icon>
 		<operateType>A2</operateType>
@@ -2043,7 +2043,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14869" toLevel="1" name="Barton's Berserker Rage">
+	<skill id="14869" toLevel="1" name="巴頓狂暴化">
 		<!-- You have reached your physical limit. Increases Debuff Resistance, Speed, P. Atk., Accuracy, P. Def., Atk. Spd. and Critical Damage for basic attacks. When the target is killed, recovers 20% HP. When HP<60%, P. Atk. +10%, Critical Rate for basic attacks +10%. When HP<30%, P. Atk. +30%, Critical Rate for basic attacks +30%. -->
 		<icon>icon.skill10274</icon>
 		<operateType>A2</operateType>
@@ -2117,7 +2117,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14870" toLevel="1" name="Hayuk: Multiple Arrows">
+	<skill id="14870" toLevel="1" name="哈優克多重箭矢">
 		<!-- Attacks the target and nearby enemies with 23,391 power. -->
 		<icon>icon.skill10771</icon>
 		<operateType>A1</operateType>
@@ -2142,7 +2142,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14871" toLevel="1" name="Hayuk: Multiple Arrows">
+	<skill id="14871" toLevel="1" name="哈優克多重箭矢">
 		<!-- Attacks the target and nearby enemies with 27,459 power. -->
 		<icon>icon.skill10771</icon>
 		<operateType>A1</operateType>
@@ -2167,7 +2167,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14872" toLevel="1" name="Hayuk: Multiple Arrows">
+	<skill id="14872" toLevel="1" name="哈優克多重箭矢">
 		<!-- Attacks the target and nearby enemies with 31,527 power. -->
 		<icon>icon.skill10771</icon>
 		<operateType>A1</operateType>
@@ -2192,7 +2192,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14873" toLevel="1" name="Hayuk: Heavy Arrow Rain">
+	<skill id="14873" toLevel="1" name="哈優克箭雨風暴">
 		<!-- Rains down arrows on the target and nearby enemies with 22,526 power. -->
 		<icon>icon.skill10772</icon>
 		<operateType>A1</operateType>
@@ -2216,7 +2216,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14874" toLevel="1" name="Hayuk: Heavy Arrow Rain">
+	<skill id="14874" toLevel="1" name="哈優克箭雨風暴">
 		<!-- Rains down arrows on the target and nearby enemies with 26,448 power. -->
 		<icon>icon.skill10772</icon>
 		<operateType>A1</operateType>
@@ -2240,7 +2240,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14875" toLevel="1" name="Hayuk: Heavy Arrow Rain">
+	<skill id="14875" toLevel="1" name="哈優克箭雨風暴">
 		<!-- Rains down arrows on the target and nearby enemies with 30,371 power. -->
 		<icon>icon.skill10772</icon>
 		<operateType>A1</operateType>
@@ -2264,7 +2264,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14876" toLevel="1" name="Hayuk: Recoil Shot">
+	<skill id="14876" toLevel="1" name="哈優克慣性射擊">
 		<!-- Shoots an arrow with 24888 power. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10770</icon>
 		<operateType>A2</operateType>
@@ -2301,7 +2301,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14877" toLevel="1" name="Hayuk: Recoil Shot">
+	<skill id="14877" toLevel="1" name="哈優克慣性射擊">
 		<!-- Shoots an arrow with 26565 power. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10770</icon>
 		<operateType>A2</operateType>
@@ -2338,7 +2338,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14878" toLevel="1" name="Hayuk: Recoil Shot">
+	<skill id="14878" toLevel="1" name="哈優克慣性射擊">
 		<!-- Shoots an arrow with 28242 power. Inflicted status: Confusion (Fear, Aerial Yoke, Faint, Charm, Stun, Paralysis, Knockback, Knockdown). -->
 		<icon>icon.skill10770</icon>
 		<operateType>A2</operateType>
@@ -2375,7 +2375,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14879" toLevel="1" name="Hayuk: Pinpoint Shot">
+	<skill id="14879" toLevel="1" name="哈優克精密射擊">
 		<!-- Attacks the faraway target's weak point. Power 22,198. Ignores 30% of the target's P. Def. -->
 		<icon>icon.skill10763</icon>
 		<operateType>A1</operateType>
@@ -2397,7 +2397,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14880" toLevel="1" name="Hayuk: Pinpoint Shot">
+	<skill id="14880" toLevel="1" name="哈優克精密射擊">
 		<!-- Attacks the faraway target's weak point. Power 26,075. Ignores 30% of the target's P. Def. -->
 		<icon>icon.skill10763</icon>
 		<operateType>A1</operateType>
@@ -2419,7 +2419,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14881" toLevel="1" name="Hayuk: Pinpoint Shot">
+	<skill id="14881" toLevel="1" name="哈優克精密射擊">
 		<!-- Attacks the faraway target's weak point. Power 29,176. Ignores 30% of the target's P. Def. -->
 		<icon>icon.skill10763</icon>
 		<operateType>A1</operateType>
@@ -2441,7 +2441,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14882" toLevel="1" name="Hayuk's Quick Evasion">
+	<skill id="14882" toLevel="1" name="哈優克迴避射擊">
 		<!-- Momentarily teleports backward for 300 units. -->
 		<icon>icon.skill10774</icon>
 		<operateType>DA3</operateType>
@@ -2463,7 +2463,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14883" toLevel="1" name="Eliyah's Mass Exile">
+	<skill id="14883" toLevel="1" name="艾里亞廣域次元放逐">
 		<!-- Banishes nearby enemies surrounding the target to another dimension. The exiled enemy becomes incapacitated and invincible against attacks, skills, and debuffs. The enemy's HP -282 per second. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11296</icon>
 		<operateType>A2</operateType>
@@ -2502,7 +2502,7 @@
 			<effect name="DebuffBlock" />
 		</effects>
 	</skill>
-	<skill id="14884" toLevel="1" name="Eliyah's Mass Exile">
+	<skill id="14884" toLevel="1" name="艾里亞廣域次元放逐">
 		<!-- Banishes nearby enemies surrounding the target to another dimension. The exiled enemy becomes incapacitated and invincible against attacks, skills, and debuffs. The enemy's HP -296 per second. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11296</icon>
 		<operateType>A2</operateType>
@@ -2542,7 +2542,7 @@
 			<effect name="DebuffBlock" />
 		</effects>
 	</skill>
-	<skill id="14885" toLevel="1" name="Eliyah's Mass Exile">
+	<skill id="14885" toLevel="1" name="艾里亞廣域次元放逐">
 		<!-- Banishes nearby enemies surrounding the target to another dimension. The exiled enemy becomes incapacitated and invincible against attacks, skills, and debuffs. The enemy's HP -313 per second. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill11296</icon>
 		<operateType>A2</operateType>
@@ -2582,7 +2582,7 @@
 			<effect name="DebuffBlock" />
 		</effects>
 	</skill>
-	<skill id="14886" toLevel="1" name="Eliyah: Summon Death Gate">
+	<skill id="14886" toLevel="1" name="艾里亞召喚死亡之門">
 		<!-- Summons Death Gate that holds enemies in place and deal them damage. -->
 		<icon>icon.skill11266</icon>
 		<operateType>A1</operateType>
@@ -2604,7 +2604,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14887" toLevel="1" name="Eliyah: Summon Death Gate">
+	<skill id="14887" toLevel="1" name="艾里亞召喚死亡之門">
 		<!-- Summons Death Gate that holds enemies in place and deal them damage. -->
 		<icon>icon.skill11266</icon>
 		<operateType>A1</operateType>
@@ -2626,7 +2626,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14888" toLevel="1" name="Eliyah: Summon Death Gate">
+	<skill id="14888" toLevel="1" name="艾里亞召喚死亡之門">
 		<!-- Summons Death Gate that holds enemies in place and deal them damage. -->
 		<icon>icon.skill11266</icon>
 		<operateType>A1</operateType>
@@ -2648,7 +2648,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14889" toLevel="1" name="Adolph: Aggression">
+	<skill id="14889" toLevel="1" name="阿道夫挑撥">
 		<!-- Provokes the enemy into attacking you with 12439 power. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill10026</icon>
 		<operateType>A2</operateType>
@@ -2675,7 +2675,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14890" toLevel="1" name="Adolph: Aggression">
+	<skill id="14890" toLevel="1" name="阿道夫挑撥">
 		<!-- Provokes the enemy into attacking you with 12660 power. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill10026</icon>
 		<operateType>A2</operateType>
@@ -2702,7 +2702,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14891" toLevel="1" name="Adolph: Aggression">
+	<skill id="14891" toLevel="1" name="阿道夫挑撥">
 		<!-- Provokes the enemy into attacking you with 12772 power. Inflicted status: Obstruction (Disarm, Hold, Blind, Block, Aggression, Silence, Banishment, Bluff, Stealth). -->
 		<icon>icon.skill10026</icon>
 		<operateType>A2</operateType>
@@ -2729,7 +2729,7 @@
 			<effect name="GetAgro" />
 		</effects>
 	</skill>
-	<skill id="14892" toLevel="1" name="Guardian Spirit's Blow">
+	<skill id="14892" toLevel="1" name="守護精靈的一擊">
 		<!-- Inflicts a Guardian Spirit's blow. -->
 		<icon>icon.skill0003</icon>
 		<operateType>A1</operateType>
@@ -2748,7 +2748,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14893" toLevel="1" name="Guardian Spirit's Blow">
+	<skill id="14893" toLevel="1" name="守護精靈的一擊">
 		<!-- Inflicts a Guardian Spirit's blow. -->
 		<icon>icon.skill0003</icon>
 		<operateType>A1</operateType>
@@ -2767,7 +2767,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14894" toLevel="1" name="Guardian Spirit's Blow">
+	<skill id="14894" toLevel="1" name="守護精靈的一擊">
 		<!-- Inflicts a Guardian Spirit's blow. -->
 		<icon>icon.skill0003</icon>
 		<operateType>A1</operateType>
@@ -2786,7 +2786,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14895" toLevel="1" name="Guardian Spirit's Rage">
+	<skill id="14895" toLevel="1" name="守護精靈的憤怒">
 		<!-- Attacks nearby enemies. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -2807,7 +2807,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14896" toLevel="1" name="Guardian Spirit's Rage">
+	<skill id="14896" toLevel="1" name="守護精靈的憤怒">
 		<!-- Attacks nearby enemies. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -2828,7 +2828,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14897" toLevel="1" name="Guardian Spirit's Rage">
+	<skill id="14897" toLevel="1" name="守護精靈的憤怒">
 		<!-- Attacks nearby enemies. -->
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
@@ -2849,7 +2849,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="14898" toLevel="1" name="Elise's Progressive Heal">
+	<skill id="14898" toLevel="1" name="愛莉絲連鎖治癒">
 		<!-- Heals the target and the 10 most injured allies around the target by up to 40% of their Max HP. The recovery amount decreases starting from the most injured person. -->
 		<icon>icon.skill11828</icon>
 		<operateType>A1</operateType>
@@ -2868,7 +2868,7 @@
 		<magicLevel>85</magicLevel>
 		<reuseDelay>5000</reuseDelay>
 	</skill>
-	<skill id="14899" toLevel="1" name="Elise's Radiant Heal">
+	<skill id="14899" toLevel="1" name="愛莉絲治癒之光">
 		<!-- Heals the target with 1488 power. If HP is full, CP is restored with the remaining power. -->
 		<icon>icon.skill11755</icon>
 		<operateType>A1</operateType>

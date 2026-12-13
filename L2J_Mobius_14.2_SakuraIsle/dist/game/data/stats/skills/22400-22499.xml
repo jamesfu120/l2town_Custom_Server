@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/skills.xsd">
-	<skill id="22400" toLevel="1" name="Transformation Scroll: Zaken">
+	<skill id="22400" toLevel="1" name="變身卷軸-札肯">
 		<!-- Transforms into Zaken. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -27,7 +27,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22401" toLevel="1" name="Transformation Scroll: Ranku">
+	<skill id="22401" toLevel="1" name="變身卷軸-勞庫">
 		<!-- Transforms into Ranku. -->
 		<icon>icon.skilltransform1</icon>
 		<operateType>A2</operateType>
@@ -54,7 +54,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22402" toLevel="1" name="Agathion Chuchu's Gift">
+	<skill id="22402" toLevel="1" name="啾啾壺精的禮物">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -210,7 +210,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22403" toLevel="1" name="Extra Pass: Kamaloka (Hall of Nightmares)">
+	<skill id="22403" toLevel="1" name="追加入場券-欲界(惡夢之廳)">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -227,7 +227,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22404" toLevel="1" name="Pathfinder's Reward">
+	<skill id="22404" toLevel="1" name="開拓者獎勵品">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -287,7 +287,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22405" toLevel="1" name="Weapon Pack (S84-grade)">
+	<skill id="22405" toLevel="1" name="S84特級武器禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -347,7 +347,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22406" toLevel="1" name="Elegia Armor Pack">
+	<skill id="22406" toLevel="1" name="殤曲防具禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -416,7 +416,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22407" toLevel="1" name="PA Vitality">
+	<skill id="22407" toLevel="1" name="活動之力">
 		<!-- For 60 min., recovers Vitality when acquiring XP while hunting. -->
 		<icon>icon.etc_pccafe_point_i00</icon>
 		<operateType>A2</operateType>
@@ -440,7 +440,7 @@
 			<condition name="CanUseVitalityIncreaseItem" />
 		</conditions>
 	</skill>
-	<skill id="22408" toLevel="1" name="Enchanting Tool Box">
+	<skill id="22408" toLevel="1" name="強化道具箱">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -473,11 +473,11 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22409" toLevel="1" name="Raid Boss' Soul Pack">
+	<skill id="22409" toLevel="1" name="狩獵首領靈魂箱子">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 	</skill>
-	<skill id="22410" toLevel="1" name="Adventurer's Song - Eva's Protection">
+	<skill id="22410" toLevel="1" name="冒險家之歌-伊娃加護">
 		<!-- Eva's protection weakens Shillien's energy. -->
 		<icon>BranchSys3.Icon.g_sing_of_adventurer_eva_r</icon>
 		<operateType>A2</operateType>
@@ -500,7 +500,7 @@
 			</condition>
 		</conditions>
 	</skill>
-	<skill id="22411" toLevel="1" name="Adventurer's Song - Eva's Protection">
+	<skill id="22411" toLevel="1" name="冒險家之歌-伊娃加護">
 		<!-- Eva's protection weakens Shillien's energy. -->
 		<icon>BranchSys3.Icon.g_sing_of_adventurer_eva_r</icon>
 		<operateType>A2</operateType>
@@ -523,7 +523,7 @@
 			</condition>
 		</conditions>
 	</skill>
-	<skill id="22412" toLevel="1" name="Weapon Conversion - Emerald One-handed Sword">
+	<skill id="22412" toLevel="1" name="武器變換-單手光束劍">
 		<!-- For 2 h., a one-handed sword is changed into an Emerald Weapon. -->
 		<icon>BranchSys3.Icon.g_beam_1h_sword</icon>
 		<operateType>A2</operateType>
@@ -542,7 +542,7 @@
 		<specialLevel>-2</specialLevel>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="22413" toLevel="1" name="Weapon Conversion - Dual Emerald Weapons">
+	<skill id="22413" toLevel="1" name="武器變換-雙刀光束劍">
 		<!-- For 2 h., a dual sword is changed into dual Emerald Weapons. -->
 		<icon>BranchSys3.Icon.g_beam_1h_sword</icon>
 		<operateType>A2</operateType>
@@ -561,7 +561,7 @@
 		<specialLevel>-2</specialLevel>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="22414" toLevel="1" name="Halloween Gift Box">
+	<skill id="22414" toLevel="1" name="萬聖夜禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -597,7 +597,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22415" toLevel="1" name="Halloween Cookie">
+	<skill id="22415" toLevel="1" name="萬聖夜餅乾">
 		<!-- For 60 min., Speed +33. -->
 		<icon>BranchSys3.Icon.ev_halloween_cookie</icon>
 		<operateType>A2</operateType>
@@ -623,7 +623,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22416" toLevel="1" name="Halloween Special Cookie">
+	<skill id="22416" toLevel="1" name="萬聖夜特製餅乾">
 		<!-- For 60 min., Max MP +20%, HP Recovery Rate +20%, M. Critical Rate +2%, Critical Damage for basic attacks +20%, P. Atk. +10%, P. Def. +20%, Atk. Spd. +20%, M. Atk. +20%, M. Def. +20%, Casting Spd. +20%, Debuff Resistance +10%, received P. Critical Damage -30%, Speed -15%. With a certain chance, increases P. Critical Damage when hit. -->
 		<icon>BranchSys3.Icon.ev_halloween_cookie</icon>
 		<operateType>A2</operateType>
@@ -703,7 +703,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22417" toLevel="1" name="Equip Magic Saddle">
+	<skill id="22417" toLevel="1" name="裝備魔法馬鞍">
 		<!-- When the magic saddle is equipped, your mount runs at maximum speed for 30 sec. -->
 		<icon>BranchSys3.Icon.s_g_magic_saddle_up</icon>
 		<operateType>A2</operateType>
@@ -721,7 +721,7 @@
 		<reuseDelay>45000</reuseDelay>
 		<withoutAction>true</withoutAction>
 	</skill>
-	<skill id="22418" toLevel="1" name="Root of Evolution">
+	<skill id="22418" toLevel="1" name="進化的根源">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -734,7 +734,7 @@
 		<reuseDelay>86400000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="22419" toLevel="1" name="Weapon Modification - R-grade">
+	<skill id="22419" toLevel="1" name="武器加工-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -744,7 +744,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22420" toLevel="1" name="Weapon Modification - S-grade">
+	<skill id="22420" toLevel="1" name="武器加工-S級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -754,7 +754,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22421" toLevel="1" name="Weapon Modification - A-grade">
+	<skill id="22421" toLevel="1" name="武器加工-A級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -764,7 +764,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22422" toLevel="1" name="Weapon Modification - B-grade">
+	<skill id="22422" toLevel="1" name="武器加工-B級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -774,7 +774,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22423" toLevel="1" name="Weapon Modification - C-grade">
+	<skill id="22423" toLevel="1" name="武器加工-C級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -784,7 +784,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22424" toLevel="1" name="Weapon Modification - D-grade">
+	<skill id="22424" toLevel="1" name="武器加工-D級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -794,7 +794,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22425" toLevel="1" name="Blessed R-grade Weapon Appearance Stone">
+	<skill id="22425" toLevel="1" name="祝福的武器加工-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -804,7 +804,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22426" toLevel="1" name="Blessed S-grade Weapon Appearance Stone">
+	<skill id="22426" toLevel="1" name="祝福的武器加工-S級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -814,7 +814,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22427" toLevel="1" name="Blessed A-grade Weapon Appearance Stone">
+	<skill id="22427" toLevel="1" name="祝福的武器加工-A級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -824,7 +824,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22428" toLevel="1" name="Blessed B-grade Weapon Appearance Stone">
+	<skill id="22428" toLevel="1" name="祝福的武器加工-B級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -834,7 +834,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22429" toLevel="1" name="Blessed C-grade Weapon Appearance Stone">
+	<skill id="22429" toLevel="1" name="祝福的武器加工-C級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -844,7 +844,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22430" toLevel="1" name="Blessed D-grade Weapon Appearance Stone">
+	<skill id="22430" toLevel="1" name="祝福的武器加工-D級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -854,7 +854,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22431" toLevel="1" name="R-grade Weapon Restoration">
+	<skill id="22431" toLevel="1" name="武器復原-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -864,7 +864,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22432" toLevel="1" name="S-grade Weapon Restoration">
+	<skill id="22432" toLevel="1" name="武器復原-S級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -874,7 +874,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22433" toLevel="1" name="A-grade Weapon Restoration">
+	<skill id="22433" toLevel="1" name="武器復原-A級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -884,7 +884,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22434" toLevel="1" name="B-grade Weapon Restoration">
+	<skill id="22434" toLevel="1" name="武器復原-B級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -894,7 +894,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22435" toLevel="1" name="C-grade Weapon Restoration">
+	<skill id="22435" toLevel="1" name="武器復原-C級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -904,7 +904,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22436" toLevel="1" name="D-grade Weapon Restoration">
+	<skill id="22436" toLevel="1" name="武器復原-D級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -914,7 +914,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22437" toLevel="1" name="(Test) Emerald Sword Modification Stone">
+	<skill id="22437" toLevel="1" name="(測試)翡翠劍武器加工">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -924,7 +924,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22438" toLevel="1" name="Scroll: Enchant R-grade Weapon">
+	<skill id="22438" toLevel="1" name="武器強化卷軸-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -934,7 +934,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22439" toLevel="1" name="Ancient Crystal: Enchant R-grade Weapon">
+	<skill id="22439" toLevel="1" name="古代武器強化結晶-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -944,7 +944,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22440" toLevel="1" name="Sacred Crystal: Enchant R-grade Weapon">
+	<skill id="22440" toLevel="1" name="神聖武器強化結晶-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -954,7 +954,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22441" toLevel="1" name="Scroll: Enchant R-grade Weapon">
+	<skill id="22441" toLevel="1" name="防具強化卷軸-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -964,7 +964,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22442" toLevel="1" name="Scroll: Enchant R-grade Weapon">
+	<skill id="22442" toLevel="1" name="古代防具強化結晶-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -974,7 +974,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22443" toLevel="1" name="Scroll: Enchant R-grade Armor">
+	<skill id="22443" toLevel="1" name="神聖防具強化結晶-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -984,7 +984,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22444" toLevel="1" name="Radiant Fortuna Box">
+	<skill id="22444" toLevel="1" name="燦爛幸運箱">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1050,7 +1050,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22445" toLevel="1" name="Radiant Fortuna Cube">
+	<skill id="22445" toLevel="1" name="燦爛幸運晶體">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1116,7 +1116,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22446" toLevel="1" name="R-grade Soulshot">
+	<skill id="22446" toLevel="1" name="靈魂彈-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1126,7 +1126,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22447" toLevel="1" name="Blessed R-grade Spiritshot">
+	<skill id="22447" toLevel="1" name="祝福的魔靈彈-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1136,7 +1136,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22448" toLevel="5" name="Medium Package: R-grade Soulshots">
+	<skill id="22448" toLevel="5" name="靈魂彈-R級中型組合包">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1152,7 +1152,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22449" toLevel="10" name="Greater Package: R-grade Soulshots">
+	<skill id="22449" toLevel="10" name="靈魂彈-R級大型組合包">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1168,7 +1168,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22450" toLevel="5" name="Medium Package: Blessed R-grade Spiritshots">
+	<skill id="22450" toLevel="5" name="祝福的魔靈彈-R級中型組合包">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1184,7 +1184,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22451" toLevel="10" name="Greater Package: Blessed R-grade Spiritshots">
+	<skill id="22451" toLevel="10" name="祝福的魔靈彈-R級大型組合包">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1200,7 +1200,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22452" toLevel="1" name="Santa Girl's Gift Box">
+	<skill id="22452" toLevel="1" name="聖誕少女禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1326,7 +1326,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22453" toLevel="1" name="Talisman Pack">
+	<skill id="22453" toLevel="1" name="護身符禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1620,7 +1620,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22454" toLevel="1" name="Scroll: Enchant D-grade Weapon">
+	<skill id="22454" toLevel="1" name="武器強化卷軸-D級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1630,7 +1630,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22455" toLevel="1" name="Scroll: Enchant D-grade Armor">
+	<skill id="22455" toLevel="1" name="防具強化卷軸-D級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1640,7 +1640,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22456" toLevel="1" name="Scroll: Enchant C-grade Weapon">
+	<skill id="22456" toLevel="1" name="武器強化卷軸-C級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1650,7 +1650,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22457" toLevel="1" name="Scroll: Enchant C-grade Armor">
+	<skill id="22457" toLevel="1" name="防具強化卷軸-C級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1660,7 +1660,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22458" toLevel="1" name="Scroll: Enchant B-grade Weapon">
+	<skill id="22458" toLevel="1" name="武器強化卷軸-B級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1670,7 +1670,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22459" toLevel="1" name="Scroll: Enchant B-grade Armor">
+	<skill id="22459" toLevel="1" name="防具強化卷軸-B級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1680,7 +1680,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22460" toLevel="1" name="Scroll: Enchant A-grade Weapon">
+	<skill id="22460" toLevel="1" name="武器強化卷軸-A級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1690,7 +1690,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22461" toLevel="1" name="Scroll: Enchant A-grade Armor">
+	<skill id="22461" toLevel="1" name="防具強化卷軸-A級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1700,7 +1700,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22462" toLevel="1" name="Scroll: Enchant S-grade Weapon">
+	<skill id="22462" toLevel="1" name="武器強化卷軸-S級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1710,7 +1710,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22463" toLevel="1" name="Scroll: Enchant S-grade Armor">
+	<skill id="22463" toLevel="1" name="防具強化卷軸-S級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1720,7 +1720,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22464" toLevel="1" name="Scroll: Enchant R-grade Weapon">
+	<skill id="22464" toLevel="1" name="武器強化卷軸-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1730,7 +1730,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22465" toLevel="1" name="Scroll: Enchant R-grade Weapon">
+	<skill id="22465" toLevel="1" name="防具強化卷軸-R級">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>ITEM</targetType>
@@ -1740,7 +1740,7 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>1</magicLevel>
 	</skill>
-	<skill id="22466" toLevel="1" name="Scroll of Escape">
+	<skill id="22466" toLevel="1" name="返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1753,7 +1753,7 @@
 			<condition name="OpCanEscape" />
 		</conditions>
 	</skill>
-	<skill id="22467" toLevel="1" name="Scroll of Escape: Castle">
+	<skill id="22467" toLevel="1" name="城堡返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1766,7 +1766,7 @@
 			<condition name="OpCanEscape" />
 		</conditions>
 	</skill>
-	<skill id="22468" toLevel="1" name="Scroll of Escape: Clan Hall">
+	<skill id="22468" toLevel="1" name="根據地返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1779,7 +1779,7 @@
 			<condition name="OpCanEscape" />
 		</conditions>
 	</skill>
-	<skill id="22469" toLevel="1" name="Blessed Scroll of Escape">
+	<skill id="22469" toLevel="1" name="祝福的返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1800,7 +1800,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22470" toLevel="1" name="Blessed Scroll of Escape: Castle">
+	<skill id="22470" toLevel="1" name="祝福的城堡返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1814,7 +1814,7 @@
 			<condition name="OpCanEscape" />
 		</conditions>
 	</skill>
-	<skill id="22471" toLevel="1" name="Blessed Scroll of Escape: Clan Hall">
+	<skill id="22471" toLevel="1" name="祝福的根據地返回卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1828,7 +1828,7 @@
 			<condition name="OpCanEscape" />
 		</conditions>
 	</skill>
-	<skill id="22472" toLevel="1" name="Blessed Scroll of Resurrection (Pet)">
+	<skill id="22472" toLevel="1" name="祝福的寵物復活卷軸">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>PC_BODY</targetType>
@@ -1855,7 +1855,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22473" toLevel="1" name="Agathion Pack">
+	<skill id="22473" toLevel="1" name="壺精禮盒">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1885,7 +1885,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22474" toLevel="10" name="R-grade Soulshots (10,000)">
+	<skill id="22474" toLevel="10" name="靈魂彈 R 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1901,7 +1901,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22475" toLevel="5" name="Blessed R-grade Spiritshots (10,000)">
+	<skill id="22475" toLevel="5" name="祝福的魔靈彈 R 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1917,7 +1917,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22476" toLevel="3" name="R-grade Soulshots (3000)">
+	<skill id="22476" toLevel="3" name="靈魂彈 R 3000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1933,7 +1933,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22477" toLevel="3" name="Blessed R-grade Spiritshot (3000)">
+	<skill id="22477" toLevel="3" name="祝福的魔靈彈 R 3000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1949,7 +1949,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22478" toLevel="10" name="S-grade Soulshots (10,000)">
+	<skill id="22478" toLevel="10" name="靈魂彈 S 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1965,7 +1965,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22479" toLevel="10" name="S-grade Soulshots (10,000)">
+	<skill id="22479" toLevel="10" name="靈魂彈 S 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -1981,7 +1981,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22480" toLevel="1" name="Leaf of Appreciation">
+	<skill id="22480" toLevel="1" name="幼苗的氣息">
 		<!-- For 1 h., Max MP +20%, MP Recovery Rate +20%, HP Recovery Rate +20%, M. Critical Rate +2%, Critical Damage +20%, P. Atk. +10%, P. Def. +20%, Atk. Spd. +20%, M. Atk. +20%, M. Def. +20%, Casting Spd. +20%, Debuff Resistance +10%, Speed -20%, Skill MP Consumption -5%. -->
 		<icon>icon.etc_leaf_green_i00</icon>
 		<operateType>A2</operateType>
@@ -1998,7 +1998,7 @@
 		<reuseDelay>10000</reuseDelay>
 		<staticReuse>true</staticReuse>
 	</skill>
-	<skill id="22481" toLevel="10" name="Mysterious D-grade Soulshots (10,000)">
+	<skill id="22481" toLevel="10" name="神祕的靈魂彈 D 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2014,7 +2014,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22482" toLevel="5" name="Mysterious D-grade Soulshots (5000)">
+	<skill id="22482" toLevel="5" name="神祕的靈魂彈 D 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2030,7 +2030,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22483" toLevel="10" name="Mysterious C-grade Soulshots (10,000)">
+	<skill id="22483" toLevel="10" name="神祕的靈魂彈 C 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2046,7 +2046,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22484" toLevel="5" name="Mysterious C-grade Soulshots (5000)">
+	<skill id="22484" toLevel="5" name="神祕的靈魂彈 C 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2062,7 +2062,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22485" toLevel="10" name="Mysterious B-grade Soulshots (10,000)">
+	<skill id="22485" toLevel="10" name="神祕的靈魂彈 B 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2078,7 +2078,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22486" toLevel="5" name="Mysterious B-grade Soulshots (5000)">
+	<skill id="22486" toLevel="5" name="神祕的靈魂彈 B 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2094,7 +2094,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22487" toLevel="10" name="Mysterious A-grade Soulshots (10,000)">
+	<skill id="22487" toLevel="10" name="神祕的靈魂彈 A 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2110,7 +2110,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22488" toLevel="5" name="Mysterious A-grade Soulshots (5000)">
+	<skill id="22488" toLevel="5" name="神祕的靈魂彈 A 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2126,7 +2126,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22489" toLevel="10" name="Mysterious D-grade Spiritshots (10,000)">
+	<skill id="22489" toLevel="10" name="神祕的魔靈彈 D 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2142,7 +2142,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22490" toLevel="5" name="Mysterious D-grade Spiritshots (5000)">
+	<skill id="22490" toLevel="5" name="神祕的魔靈彈 D 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2158,7 +2158,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22491" toLevel="10" name="Mysterious C-grade Spiritshots (10,000)">
+	<skill id="22491" toLevel="10" name="神祕的魔靈彈 C 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2174,7 +2174,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22492" toLevel="5" name="Mysterious C-grade Spiritshots (5000)">
+	<skill id="22492" toLevel="5" name="神祕的魔靈彈 C 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2190,7 +2190,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22493" toLevel="10" name="Mysterious B-grade Spiritshots (10,000)">
+	<skill id="22493" toLevel="10" name="神祕的魔靈彈 B 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2206,7 +2206,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22494" toLevel="5" name="Mysterious B-grade Spiritshots (5000)">
+	<skill id="22494" toLevel="5" name="神祕的魔靈彈 B 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2222,7 +2222,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22495" toLevel="10" name="Mysterious A-grade Spiritshots (10,000)">
+	<skill id="22495" toLevel="10" name="神祕的魔靈彈 A 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2238,7 +2238,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22496" toLevel="5" name="Mysterious A-grade Spiritshots (5000)">
+	<skill id="22496" toLevel="5" name="神祕的魔靈彈 A 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2254,7 +2254,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22497" toLevel="10" name="Mysterious S-grade Spiritshots (10,000)">
+	<skill id="22497" toLevel="10" name="神祕的魔靈彈 S 10000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2270,7 +2270,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22498" toLevel="5" name="Mysterious S-grade Spiritshots (5000)">
+	<skill id="22498" toLevel="5" name="神祕的魔靈彈 S 5000">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
@@ -2286,7 +2286,7 @@
 			</effect>
 		</effects>
 	</skill>
-	<skill id="22499" toLevel="1" name="Extra Pass: Rim Kamaloka">
+	<skill id="22499" toLevel="1" name="追加入場券-邊緣欲界">
 		<!-- none -->
 		<operateType>A1</operateType>
 		<itemConsumeCount>1</itemConsumeCount>
