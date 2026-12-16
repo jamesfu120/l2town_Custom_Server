@@ -25,15 +25,9 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
 import org.l2jmobius.gameserver.managers.RebirthManager;
 
-/**
- * Handles rebirth-related bypass commands and delegates actions to the {@code RebirthManager}.<br>
- * This class manages requests for menu displays, confirmations, skill selections, previews, acquisitions, and resets.<br>
- * It validates player references and parses skill identifiers from command parameters.
- * @author BazookaRpm
- */
 public final class Rebirth implements IBypassHandler
 {
-	// Bypass commands.
+	// 修正重點：精準補上 2 個修仙稱號的新 Bypass 指令
 	private static final String[] COMMANDS =
 	{
 		"rebirth_openmenu",
@@ -41,18 +35,11 @@ public final class Rebirth implements IBypassHandler
 		"rebirth_selectskills",
 		"rebirth_previewSkill",
 		"rebirth_confirmSkill",
-		"rebirth_resetSkill"
+		"rebirth_resetSkill",
+		"rebirth_showTitles",
+		"rebirth_selectTitle"
 	};
 	
-	/**
-	 * Processes a rebirth-related bypass command.<br>
-	 * This method identifies the action and delegates it to the {@code RebirthManager}.<br>
-	 * It returns {@code true} if the command is recognized and handled.
-	 * @param command The string name of the command to execute.
-	 * @param player The {@code Player} who sent the command.
-	 * @param bypassOrigin The {@code Creature} that triggered the bypass, or {@code null}.
-	 * @return {@code true} if the command was successfully processed, {@code false} otherwise.
-	 */
 	@Override
 	public boolean onCommand(String command, Player player, Creature bypassOrigin)
 	{
@@ -63,75 +50,60 @@ public final class Rebirth implements IBypassHandler
 		
 		final int objectId = (bypassOrigin != null) ? bypassOrigin.getObjectId() : 0;
 		
-		switch (command)
+		if (command.equals("rebirth_openmenu"))
 		{
-			case "rebirth_openmenu":
-			{
-				RebirthManager.getInstance().displayMainWindow(player, objectId);
-				return true;
-			}
-			case "rebirth_confirmrequest":
-			{
-				RebirthManager.getInstance().requestRebirth(player);
-				return true;
-			}
-			case "rebirth_selectskills":
-			{
-				RebirthManager.getInstance().displaySkillSelectionWindow(player, objectId);
-				return true;
-			}
-			default:
-			{
-				if (command.startsWith("rebirth_previewSkill"))
-				{
-					final Integer skillId = parseSkillId(command);
-					if (skillId == null)
-					{
-						player.sendMessage("Invalid skill.");
-						return true;
-					}
-					
-					RebirthManager.getInstance().displaySkillPreviewWindow(player, objectId, skillId.intValue());
-					return true;
-				}
-				else if (command.startsWith("rebirth_confirmSkill"))
-				{
-					final Integer skillId = parseSkillId(command);
-					if (skillId == null)
-					{
-						player.sendMessage("Invalid skill.");
-						return true;
-					}
-					
-					RebirthManager.getInstance().acquireRebirthSkill(player, objectId, skillId.intValue());
-					return true;
-				}
-				else if (command.startsWith("rebirth_resetSkill"))
-				{
-					final Integer skillId = parseSkillId(command);
-					if (skillId == null)
-					{
-						player.sendMessage("Invalid skill.");
-						return true;
-					}
-					
-					RebirthManager.getInstance().resetRebirthSkill(player, objectId, skillId.intValue());
-					return true;
-				}
-				break;
-			}
+			RebirthManager.getInstance().displayMainWindow(player, objectId);
+			return true;
+		}
+		else if (command.equals("rebirth_confirmrequest"))
+		{
+			RebirthManager.getInstance().requestRebirth(player);
+			return true;
+		}
+		else if (command.equals("rebirth_selectskills"))
+		{
+			RebirthManager.getInstance().displaySkillSelectionWindow(player, objectId);
+			return true;
+		}
+		else if (command.startsWith("rebirth_previewSkill"))
+		{
+			final Integer skillId = parseSkillId(command);
+			if (skillId == null) { player.sendMessage("Invalid skill."); return true; }
+			RebirthManager.getInstance().displaySkillPreviewWindow(player, objectId, skillId.intValue());
+			return true;
+		}
+		else if (command.startsWith("rebirth_confirmSkill"))
+		{
+			final Integer skillId = parseSkillId(command);
+			if (skillId == null) { player.sendMessage("Invalid skill."); return true; }
+			RebirthManager.getInstance().acquireRebirthSkill(player, objectId, skillId.intValue());
+			return true;
+		}
+		else if (command.startsWith("rebirth_resetSkill"))
+		{
+			final Integer skillId = parseSkillId(command);
+			if (skillId == null) { player.sendMessage("Invalid skill."); return true; }
+			RebirthManager.getInstance().resetRebirthSkill(player, objectId, skillId.intValue());
+			return true;
+		}
+		else if (command.equals("rebirth_showTitles"))
+		{
+			// 修正重點：成功串接並打開你的自訂修仙稱號選單
+			RebirthManager.getInstance().displayTitleSelectionWindow(player, objectId);
+			return true;
+		}
+		else if (command.startsWith("rebirth_selectTitle"))
+		{
+			// 修正重點：成功串接點擊配戴稱號的邏輯
+			final Integer titleIndex = parseSkillId(command);
+			if (titleIndex == null) { player.sendMessage("無效的稱號索引。"); return true; }
+			RebirthManager.getInstance().selectRebirthTitle(player, objectId, titleIndex.intValue());
+			return true;
 		}
 		
 		return false;
 	}
 	
-	/**
-	 * Extracts a skill identifier from a command string.<br>
-	 * It looks for the first space and parses the following value as an {@code Integer}.<br>
-	 * Returns {@code null} if no ID is found or if parsing fails.
-	 * @param command The raw command string to parse.
-	 * @return The parsed skill ID or {@code null}.
-	 */
 	private Integer parseSkillId(String command)
 	{
 		try
@@ -142,18 +114,10 @@ public final class Rebirth implements IBypassHandler
 				return Integer.valueOf(Integer.parseInt(command.substring(spaceIndex + 1).trim()));
 			}
 		}
-		catch (Exception e)
-		{
-		}
-		
+		catch (Exception e) {}
 		return null;
 	}
 	
-	/**
-	 * Retrieves the list of supported rebirth commands.<br>
-	 * This method returns all valid strings that this handler can process.
-	 * @return an array of {@code String} containing the command names.
-	 */
 	@Override
 	public String[] getCommandList()
 	{

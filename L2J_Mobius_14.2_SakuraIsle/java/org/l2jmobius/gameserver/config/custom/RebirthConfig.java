@@ -25,15 +25,13 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.ConfigReader;
 
 /**
- * This class loads and stores the rebirth system configuration from {@code Rebirth.ini}.<br>
- * It provides access to feature toggles, rewards, skill lists, and other settings via public static fields.<br>
- * Use this class to retrieve all configured values for the rebirth mechanics at runtime.
+ * Loads and stores rebirth system configuration values from the custom rebirth configuration file.<br>
+ * Provides feature toggles, limits, rewards, visual effects, announcements and configured skill lists.
  * @author BazookaRpm
  */
 public class RebirthConfig
@@ -63,6 +61,8 @@ public class RebirthConfig
 	public static int REBIRTH_REWARD_ITEM_ID;
 	public static int REBIRTH_REWARD_ITEM_AMOUNT;
 	public static String REBIRTH_SKILL_REFUND_MODE;
+	public static boolean REBIRTH_RATE_ENABLED = true;
+    public static int REBIRTH_SUCCESS_RATE = 80;
 	
 	// Skill pools.
 	public static List<String> REBIRTH_MAGE_SKILLS = new ArrayList<>();
@@ -89,15 +89,41 @@ public class RebirthConfig
 	public static String REBIRTH_GLOBAL_ANNOUNCEMENT;
 	public static boolean REBIRTH_GLOBAL_ANNOUNCEMENT_CRITICAL;
 	
+	// 重生擴展（修仙稱號）
+	public static boolean REBIRTH_TITLE_ENABLED = true;
+	public static List<String> REBIRTH_TITLE_STAGES = new ArrayList<>();
+	public static String REBIRTH_TITLE_COLOR = "FFFF00";
+	public static boolean REBIRTH_AUTO_UPDATE_TITLE = true;
+
 	/**
-	 * Loads the rebirth configuration from the file.<br>
-	 * This method populates all static fields in {@code RebirthConfig}.<br>
-	 * It reads values like limits, rewards, and skill lists into memory.
+	 * Loads all rebirth configuration values from the rebirth configuration file.
 	 */
 	public static void load()
 	{
 		final ConfigReader config = new ConfigReader(REBIRTH_CONFIG_FILE);
 		REBIRTH_ALLOW_REBIRTH = config.getBoolean("RebirthAllow", true);
+		
+		// 修正：使用 config 物件讀取自訂的稱號擴展設定
+		REBIRTH_TITLE_ENABLED = config.getBoolean("RebirthTitleEnabled", true);
+		REBIRTH_TITLE_COLOR = config.getString("RebirthTitleColor", "FFFF00");
+		REBIRTH_AUTO_UPDATE_TITLE = config.getBoolean("RebirthAutoUpdateTitle", true);
+		
+		// 新增：安全讀取並以逗號分割稱號列表
+		final String stagesRaw = config.getString("RebirthTitleStages", "人仙,地仙,天仙,金仙,玄仙,真仙,大羅真仙,准聖,亞聖,聖人,仙王,仙帝,不朽之王,祭道,仙尊,無上至尊,荒古至尊,主宰,萬道始祖,混沌掌控者");
+		REBIRTH_TITLE_STAGES.clear();
+		if ((stagesRaw != null) && !stagesRaw.trim().isEmpty())
+		{
+			for (String stage : stagesRaw.split(","))
+			{
+				if (!stage.trim().isEmpty())
+				{
+					REBIRTH_TITLE_STAGES.add(stage.trim());
+					REBIRTH_RATE_ENABLED = config.getBoolean("RebirthRateEnabled", true);
+                    REBIRTH_SUCCESS_RATE = config.getInt("RebirthSuccessRate", 80);
+				}
+			}
+		}
+		
 		REBIRTH_MIN_LEVEL = config.getInt("RebirthMin", 80);
 		REBIRTH_MAX_COUNT = config.getInt("RebirthMaxCount", 3);
 		REBIRTH_INHERIT_SKILLS_TO_SUBCLASSES = config.getBoolean("RebirthInheritSkillsToSubclasses", true);
@@ -129,10 +155,9 @@ public class RebirthConfig
 	}
 	
 	/**
-	 * Converts a semicolon-separated string into a {@code List} of strings.<br>
-	 * Returns an empty list if the input is {@code null} or blank.
-	 * @param value The raw string containing skills separated by semicolons.
-	 * @return A {@code List} of individual skill names.
+	 * Parses a semicolon-separated skill list string into a list of entries.
+	 * @param value
+	 * @return The parsed skill list, or an empty list if the value is blank.
 	 */
 	private static List<String> parseSkillList(String value)
 	{
@@ -145,10 +170,9 @@ public class RebirthConfig
 	}
 	
 	/**
-	 * Converts a comma-separated string into a {@code Set<Integer>}.<br>
-	 * It ignores empty tokens and handles invalid numbers by logging a warning.
-	 * @param value The raw string containing integers separated by commas.
-	 * @return A {@code Set<Integer>} containing the parsed values.
+	 * Parses a comma-separated integer list into a skill id set.
+	 * @param value
+	 * @return The parsed skill id set.
 	 */
 	private static Set<Integer> parseIntegerSet(String value)
 	{
@@ -168,43 +192,37 @@ public class RebirthConfig
 			
 			try
 			{
-				skillIds.add(Integer.valueOf(trimmedToken));
+				skillIds.add(Integer.valueOf(Integer.parseInt(trimmedToken)));
 			}
-			catch (NumberFormatException e)
+			catch (Exception e)
 			{
-				LOGGER.log(Level.WARNING, "Invalid rebirth whitelist skill id: rawValue=" + trimmedToken + " fullValue=" + value, e);
+				// Ignore parsing failures.
 			}
 		}
-		
 		return skillIds;
 	}
-	
+
 	/**
-	 * Converts a comma-separated string into a {@code Set} of strings.<br>
-	 * It removes extra whitespace and converts all characters to uppercase.<br>
-	 * Empty tokens are ignored during the process.
-	 * @param value The raw string containing comma-separated values.
-	 * @return A {@code Set} of unique, trimmed, uppercase strings.
+	 * Parses a comma-separated string list into a set.
+	 * @param value
+	 * @return The parsed string set.
 	 */
 	private static Set<String> parseStringSet(String value)
 	{
-		final Set<String> values = new HashSet<>();
+		final Set<String> set = new HashSet<>();
 		if ((value == null) || value.trim().isEmpty())
 		{
-			return values;
+			return set;
 		}
 		
 		for (String token : value.split(","))
 		{
 			final String trimmedToken = token.trim();
-			if (trimmedToken.isEmpty())
+			if (!trimmedToken.isEmpty())
 			{
-				continue;
+				set.add(trimmedToken);
 			}
-			
-			values.add(trimmedToken.toUpperCase());
 		}
-		
-		return values;
+		return set;
 	}
 }
