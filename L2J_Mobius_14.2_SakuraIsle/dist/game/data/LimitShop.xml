@@ -5,7 +5,7 @@
 		<ingredient id="48472" count="8000" /> <!-- Einhasad's Golden Coin -->
 		<production id="83362" accountMonthlyLimit="1" /> <!-- Orb of Elements -->
 	</product>
-	<product id="325062501" category="0">
+	<product id="325062301" category="0">
 		<ingredient id="48472" count="16000" /> <!-- Einhasad's Golden Coin -->
 		<production id="60907" accountBuyLimit="1" /> <!-- Kit: Illusory Equipment Assist -->
 	</product>
@@ -45,16 +45,16 @@
 		<ingredient id="48472" count="800" /> <!-- Einhasad's Golden Coin -->
 		<production id="28588" /> <!-- Ferios Cloak -->
 	</product>
-
-	<!-- category 1 -->
-	<product id="360" category="1">
+	<product id="360" category="0">
 		<ingredient id="48472" count="8" /> <!-- Einhasad's Golden Coin -->
 		<production id="47951" /> <!-- Crystal of Determination -->
 	</product>
-	<product id="361" category="1">
+	<product id="361" category="0">
 		<ingredient id="48472" count="14" /> <!-- Einhasad's Golden Coin -->
 		<production id="47952" /> <!-- Crystal of Protection -->
 	</product>
+
+	<!-- category 1 -->
 	<product id="362" category="1">
 		<ingredient id="48472" count="600" /> <!-- Einhasad's Golden Coin -->
 		<production id="80839" /> <!-- Crystal of Dawn -->
@@ -315,13 +315,9 @@
 		<ingredient id="57" count="1500000" /> <!-- Adena -->
 		<production id="82305" accountDailyLimit="500" /> <!-- Beora's Ancient Energy -->
 	</product>
-	
-	<!-- Category 5 -->
-	<product id="326031801" category="5">
+	<product id="326031801" category="4">
 		<ingredient id="48472" count="100" /> <!-- Einhasad's Golden Coin -->
-		<production id="61176" accountBuyLimit="1" /> <!-- Tarti's Assist Kit -->
-		<production id="61177" accountBuyLimit="1" /> <!-- Adventurers' Guild Assist Kit -->
-		<production id="61178" accountBuyLimit="1" /> <!-- Traders' Association Assist Kit -->
 		<production id="61179" accountBuyLimit="1" /> <!-- Fishing Guild Assist Kit -->
 	</product>
+	
 </list>
