@@ -2,9 +2,9 @@
 物質界有好多奇怪的規矩。聽說在這裡連買件衣服都得花費金幣呢！<br>
 所以我拜託澤菲拉幫我一起研究如何製造有價值的物品，好讓翼人族也能賺取一些金幣。研究過程雖然很辛苦，但一切都很值得！<br>
 怎麼樣？要不要和我們一起踏上探索奧秘的旅程呢？不過要記住，只有等級 40 以上且完成第 1 次解放的翼人族才能學習這項技能喔。<br>
-<Button ALIGN=LEFT ICON="Normal" action="bypass -h Script AlchemistManager open_tutorial">「告訴我更多關於鍊金術的事。」</Button>
-<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h Script AlchemistManager learn_skill">「我想習得鍊金術技能。」</Button>
-<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h package_deposit" msg="1040">「我想寄放同帳號共享道具。」</Button>
-<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h package_withdraw">「我想領取寄放的道具。」</Button>
-<Button ALIGN=LEFT ICON="QUEST" action="bypass Script">任務</button>
+<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h npc_%objectId%_Chat 1">「告訴我更多關於鍊金術的事。」</Button>
+<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h npc_%objectId%_AlchemySkillList">「我想習得鍊金術技能。」</Button>
+<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h npc_%objectId%_DepositP">「我想寄放同帳號共享道具。」</Button>
+<Button ALIGN=LEFT ICON="NORMAL" action="bypass -h npc_%objectId%_WithdrawP">「我想領取寄放的道具。」</Button>
+<Button ALIGN=LEFT ICON="QUEST" action="bypass -h npc_%objectId%_Quest">任務</Button>
 </body></html>
