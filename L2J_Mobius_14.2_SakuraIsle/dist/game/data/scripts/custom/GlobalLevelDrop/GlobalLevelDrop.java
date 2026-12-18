@@ -9,19 +9,19 @@ import java.util.Properties;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.util.Rnd;
-import org.l2jmobius.gameserver.model.actor.Attackable;
-import org.l2jmobius.gameserver.model.actor.Player;
-import org.l2jmobius.gameserver.model.events.EventType;
-import org.l2jmobius.gameserver.model.events.ListenerRegisterType;
-import org.l2jmobius.gameserver.model.events.annotations.RegisterEvent;
-import org.l2jmobius.gameserver.model.events.annotations.RegisterType;
-import org.l2jmobius.gameserver.model.events.impl.creature.npc.OnAttackableKill;
-import org.l2jmobius.gameserver.model.quest.Quest;
+import org.l2jmobius.gameserver.entity.actor.Attackable;
+import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.ListenerRegisterType;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
+import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableKill;
+import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * 全等級怪物自訂掉落腳本 (支援貨幣 + ABCDS/R/R100+ 隨機裝備池 + 熱重載)
+ * 全等級怪物自訂掉落腳本 (適用 L2J-Mobius 14.2 SakuraIsle)
  */
-public class GlobalLevelDrop extends Quest
+public class GlobalLevelDrop extends Script
 {
 	private static final Logger LOGGER = Logger.getLogger(GlobalLevelDrop.class.getName());
 	private static final String CONFIG_PATH = "./config/Custom/GlobalLevelDrop.ini";
@@ -67,15 +67,14 @@ public class GlobalLevelDrop extends Quest
 	
 	public GlobalLevelDrop()
 	{
-		super(-1);
 		loadConfig();
 	}
 	
 	@Override
-	public boolean reload()
+	public void reload()
 	{
 		loadConfig();
-		return super.reload();
+		super.reload();
 	}
 	
 	public static void loadConfig()
@@ -270,4 +269,3 @@ public class GlobalLevelDrop extends Quest
 		new GlobalLevelDrop();
 	}
 }
-
