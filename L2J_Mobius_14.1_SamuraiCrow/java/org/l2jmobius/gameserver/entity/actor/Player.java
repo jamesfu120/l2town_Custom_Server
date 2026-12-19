@@ -230,6 +230,7 @@ import org.l2jmobius.gameserver.entity.item.holders.PremiumItem;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.ActionType;
 import org.l2jmobius.gameserver.entity.item.type.ArmorType;
+import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.entity.item.type.EtcItemType;
 import org.l2jmobius.gameserver.entity.item.type.ItemType;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
@@ -4561,9 +4562,14 @@ public class Player extends Playable
 		return _recentFakeDeathEndTime > GameTimeTaskManager.getInstance().getGameTicks();
 	}
 	
-	public boolean isFakeDeath()
+		public boolean isFakeDeath()
 	{
 		return isAffected(EffectFlag.FAKE_DEATH);
+	}
+	
+	public boolean isFakeDeathSeenBy(Creature creature)
+	{
+		return isFakeDeath() && (creature != null) && (creature.isRaid() || (creature.isMonster() && creature.asMonster().isAggressive()));
 	}
 	
 	@Override
@@ -6898,9 +6904,9 @@ public class Player extends Playable
 				return true;
 			}
 			
-			// Fishing rods are enabled for all players.
+			// Fishing rods and event weapons are enabled for all players.
 			final ItemType itemType = item.getItemType();
-			if (itemType == WeaponType.FISHINGROD)
+			if ((itemType == WeaponType.FISHINGROD) || (item.getTemplate().getCrystalType() == CrystalType.EVENT))
 			{
 				return item.isEquipable();
 			}
