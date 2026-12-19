@@ -19,7 +19,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableK
 import org.l2jmobius.gameserver.mechanics.script.Script;
 
 /**
- * 全等級怪物自訂掉落腳本 (適用 L2J-Mobius 14.2 SakuraIsle)
+ * 全等級怪物自訂掉落腳本 (強化高等打低等防洗機制)
  */
 public class GlobalLevelDrop extends Script
 {
@@ -100,9 +100,9 @@ public class GlobalLevelDrop extends Script
 		try (InputStream is = new FileInputStream(file))
 		{
 			props.load(is);
-			_enabled = Boolean.parseBoolean(props.getProperty("EnableGlobalLevelDrop", "True"));
-			_onlyNormalMonsters = Boolean.parseBoolean(props.getProperty("OnlyNormalMonsters", "True"));
-			_maxLevelDiff = Integer.parseInt(props.getProperty("MaxLevelDifference", "9"));
+			_enabled = Boolean.parseBoolean(props.getProperty("EnableGlobalLevelDrop", "True").trim());
+			_onlyNormalMonsters = Boolean.parseBoolean(props.getProperty("OnlyNormalMonsters", "True").trim());
+			_maxLevelDiff = Integer.parseInt(props.getProperty("MaxLevelDifference", "9").trim());
 			
 			// 讀取一般貨幣與道具
 			parseDropList(props.getProperty("Drop_Lv1_40", ""), _dropsLv1_40);
@@ -111,19 +111,19 @@ public class GlobalLevelDrop extends Script
 			parseDropList(props.getProperty("Drop_Lv101_130", ""), _dropsLv101_130);
 			
 			// 讀取隨機裝備池
-			_equipChanceLv1_40 = Double.parseDouble(props.getProperty("EquipChance_Lv1_40", "0"));
+			_equipChanceLv1_40 = Double.parseDouble(props.getProperty("EquipChance_Lv1_40", "0").trim());
 			parseEquipPool(props.getProperty("EquipPool_Lv1_40", ""), _equipPoolLv1_40);
 			
-			_equipChanceLv41_70 = Double.parseDouble(props.getProperty("EquipChance_Lv41_70", "0"));
+			_equipChanceLv41_70 = Double.parseDouble(props.getProperty("EquipChance_Lv41_70", "0").trim());
 			parseEquipPool(props.getProperty("EquipPool_Lv41_70", ""), _equipPoolLv41_70);
 			
-			_equipChanceLv71_100 = Double.parseDouble(props.getProperty("EquipChance_Lv71_100", "0"));
+			_equipChanceLv71_100 = Double.parseDouble(props.getProperty("EquipChance_Lv71_100", "0").trim());
 			parseEquipPool(props.getProperty("EquipPool_Lv71_100", ""), _equipPoolLv71_100);
 			
-			_equipChanceLv101_130 = Double.parseDouble(props.getProperty("EquipChance_Lv101_130", "0"));
+			_equipChanceLv101_130 = Double.parseDouble(props.getProperty("EquipChance_Lv101_130", "0").trim());
 			parseEquipPool(props.getProperty("EquipPool_Lv101_130", ""), _equipPoolLv101_130);
 			
-			LOGGER.info("[GlobalLevelDrop] 設定檔載入成功！狀態: " + (_enabled ? "開啟" : "關閉"));
+			LOGGER.info("[GlobalLevelDrop] 設定檔載入成功！狀態: " + (_enabled ? "開啟" : "關閉") + " | 最大等級差限制: " + _maxLevelDiff);
 		}
 		catch (Exception e)
 		{
@@ -199,13 +199,21 @@ public class GlobalLevelDrop extends Script
 			return;
 		}
 		
+		// 排除假人 (Fake Player) 避免洗道具
+		if (player.isFakePlayer())
+		{
+			return;
+		}
+		
 		if (_onlyNormalMonsters && (!monster.isMonster() || monster.isRaid() || monster.isRaidMinion()))
 		{
 			return;
 		}
 		
+		// 嚴格等級差過濾 (例如 100 級打 40 級怪，差距 60 > 9，直接擋掉不掉落)
+		final int playerLevel = player.getLevel();
 		final int mobLevel = monster.getLevel();
-		if ((_maxLevelDiff > 0) && (Math.abs(player.getLevel() - mobLevel) > _maxLevelDiff))
+		if ((_maxLevelDiff > 0) && (Math.abs(playerLevel - mobLevel) > _maxLevelDiff))
 		{
 			return;
 		}
