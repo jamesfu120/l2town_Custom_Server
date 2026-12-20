@@ -701,6 +701,7 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 			}
 			
 			res = onEvent(event, npc, player);
+			onTimerEvent(event, npc, player);
 		}
 		catch (Exception e)
 		{
@@ -6600,4 +6601,18 @@ public class Quest implements IEventTimerEvent<String>, IEventTimerCancel<String
 	{
 		ThreadPool.schedule(() -> player.sendPacket(new ExQuestDialog(getId(), QuestDialogType.END)), 2000);
 	}
+		public void startScriptTimer(String name, long time, Npc npc, Player player, boolean repeating)
+	{
+		startQuestTimer(name, time, npc, player, repeating);
+	}
+
+	public void startScriptTimer(String name, long time, Npc npc, Player player)
+	{
+		startQuestTimer(name, time, npc, player, false);
+	}
+
+	public void onTimerEvent(String event, Npc npc, Player player)
+	{
+	}
+
 }

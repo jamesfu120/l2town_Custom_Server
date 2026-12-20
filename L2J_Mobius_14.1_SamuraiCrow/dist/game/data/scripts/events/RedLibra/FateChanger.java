@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.holders.player.AutoUseSettingsHolder;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Shortcut;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
+import org.l2jmobius.gameserver.entity.cubic.Cubic;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
@@ -336,7 +337,11 @@ public abstract class FateChanger extends Script
 		}
 		
 		player.abortCast();
-		player.getCubicList().stopAll();
+				for (Cubic cubic : player.getCubics().values())
+		{
+			cubic.deactivate();
+		}
+		player.getCubics().clear();
 		player.getEffectList().stopAllToggles();
 		stopBuffs(player); // Also ends the skills that replace other skills.
 		stopAutoUse(player);

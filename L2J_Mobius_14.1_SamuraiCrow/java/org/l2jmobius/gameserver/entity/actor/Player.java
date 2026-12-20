@@ -10284,9 +10284,13 @@ public class Player extends Playable
 	 * Get the player's cubics.
 	 * @return the cubics
 	 */
-	public Map<Integer, Cubic> getCubics()
+	 public Map<Integer, Cubic> getCubics()
 	{
 		return _cubics;
+	}
+	public java.util.Collection<Cubic> getCubicList()
+	{
+		return _cubics.values();
 	}
 	
 	/**
