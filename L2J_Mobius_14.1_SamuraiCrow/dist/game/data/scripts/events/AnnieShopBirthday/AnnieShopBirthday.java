@@ -152,24 +152,10 @@ public class AnnieShopBirthday extends LongTimeEvent
 		super.stopEvent();
 	}
 	
-	@Override
+		@Override
 	public void onSpawn(Npc npc)
 	{
-		startScriptTimer("SHOUT", 300000, npc, null, true);
-	}
-	
-	@Override
-	public void onTimerEvent(String event, Npc npc, Player player)
-	{
-		if (event.equals("SHOUT"))
-		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, SHOUTS[getRandom(SHOUTS.length)]);
-			startScriptTimer("FIREWORK", 1000, npc, null);
-		}
-		else
-		{
-			npc.broadcastPacket(new MagicSkillUse(npc, npc, FIREWORKS[getRandom(FIREWORKS.length)], 1, 0, 0));
-		}
+		startQuestTimer("SHOUT", 300000, npc, null, true);
 	}
 	
 	@Override
@@ -181,6 +167,18 @@ public class AnnieShopBirthday extends LongTimeEvent
 	@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		if (event.equals("SHOUT"))
+		{
+			npc.broadcastSay(ChatType.NPC_GENERAL, SHOUTS[getRandom(SHOUTS.length)]);
+			startQuestTimer("FIREWORK", 1000, npc, null);
+			return null;
+		}
+		else if (event.equals("FIREWORK"))
+		{
+			npc.broadcastPacket(new MagicSkillUse(npc, npc, FIREWORKS[getRandom(FIREWORKS.length)], 1, 0, 0));
+			return null;
+		}
+		
 		if (!isEventPeriod() || (npc.getId() != ANNIE))
 		{
 			return null;

@@ -398,9 +398,73 @@ public class ColorfulNymphs extends Script
 		return null;
 	}
 	
-	@Override
+		@Override
 	public String onEvent(String event, Npc npc, Player player)
 	{
+		if (event.equals("NYMPH_TITLE") || event.equals("NYMPH_CLOCK") || event.equals("RED_ADENA") || event.equals("NYMPH_EXPIRE"))
+		{
+			final int nymphId = npc.getObjectId();
+			final NymphState state = _nymphs.get(nymphId);
+			if (state == null)
+			{
+				return null;
+			}
+			
+			synchronized (state)
+			{
+				if (!_nymphs.containsKey(nymphId))
+				{
+					return null;
+				}
+				
+				switch (event)
+				{
+					case "NYMPH_TITLE":
+					{
+						npc.broadcastInfo();
+						break;
+					}
+					case "NYMPH_CLOCK":
+					{
+						npc.broadcastPacket(new MagicSkillUse(npc, npc, RETURN_CLOCK, 1, CLOCK_TIME, 0));
+						break;
+					}
+					case "RED_ADENA":
+					{
+						if (getRandom(100) < RED_ADENA_CHANCE)
+						{
+							giveReward(state.session, ADENA, ADENA_COUNT);
+						}
+						break;
+					}
+					case "NYMPH_EXPIRE":
+					{
+						if ((System.currentTimeMillis() + HIT_INTERVAL) < state.expireTime)
+						{
+							break;
+						}
+						
+						if (state.color == YELLOW)
+						{
+							setColor(state, GREEN);
+							startClock(npc);
+							startExpire(state, NYMPH_TIME);
+							break;
+						}
+						
+						if (state.color == RED)
+						{
+							giveCrate(state.session, RED);
+						}
+						
+						removeNymph(state);
+						break;
+					}
+				}
+			}
+			return null;
+		}
+		
 		final GardenSession session = _sessions.get(player.getObjectId());
 		if ((session == null) || !isInside(player, session))
 		{
@@ -424,77 +488,7 @@ public class ColorfulNymphs extends Script
 		
 		return null;
 	}
-	
-	@Override
-	public void onTimerEvent(String event, Npc npc, Player player)
-	{
-		final int nymphId = npc.getObjectId();
-		final NymphState state = _nymphs.get(nymphId);
-		if (state == null)
-		{
-			return;
-		}
-		
-		synchronized (state)
-		{
-			// Painted away while this timer waited.
-			if (!_nymphs.containsKey(nymphId))
-			{
-				return;
-			}
-			
-			switch (event)
-			{
-				case "NYMPH_TITLE":
-				{
-					npc.broadcastInfo();
-					break;
-				}
-				case "NYMPH_CLOCK":
-				{
-					npc.broadcastPacket(new MagicSkillUse(npc, npc, RETURN_CLOCK, 1, CLOCK_TIME, 0));
-					break;
-				}
-				case "RED_ADENA":
-				{
-					if (getRandom(100) < RED_ADENA_CHANCE)
-					{
-						giveReward(state.session, ADENA, ADENA_COUNT);
-					}
-					break;
-				}
-				case "NYMPH_EXPIRE":
-				{
-					// A paint that came first has moved the expire time, the margin covers timers that run early.
-					if ((System.currentTimeMillis() + HIT_INTERVAL) < state.expireTime)
-					{
-						break;
-					}
-					
-					if (state.color == YELLOW)
-					{
-						setColor(state, GREEN);
-						startClock(npc);
-						startExpire(state, NYMPH_TIME);
-						break;
-					}
-					
-					if (state.color == RED)
-					{
-						giveCrate(state.session, RED);
-					}
-					
-					removeNymph(state);
-					break;
-				}
-				default:
-				{
-					break;
-				}
-			}
-		}
-	}
-	
+
 	/**
 	 * Paints the Nymph instead of damaging it.
 	 * @param event The damage event of the Nymph.
@@ -574,7 +568,7 @@ public class ColorfulNymphs extends Script
 					setColor(state, GREEN);
 				}
 				
-				cancelScriptTimer("NYMPH_CLOCK", nymph, null);
+				cancelQuestTimer("NYMPH_CLOCK", nymph, null);
 				startExpire(state, WRONG_PAINT_TIME);
 				nymph.broadcastPacket(new MagicSkillUse(nymph, player, skillId, 1, 0, 0));
 				return;
@@ -595,7 +589,7 @@ public class ColorfulNymphs extends Script
 			}
 			
 			clearStar(state);
-			cancelScriptTimer("NYMPH_CLOCK", nymph, null);
+			cancelQuestTimer("NYMPH_CLOCK", nymph, null);
 			if (getRandom(100) < GOLDEN_CHANCE)
 			{
 				setColor(state, GOLDEN);
@@ -614,7 +608,7 @@ public class ColorfulNymphs extends Script
 			{
 				setColor(state, RED);
 				startExpire(state, RED_NYMPH_TIME);
-				startScriptTimer("RED_ADENA", RED_ADENA_DELAY, nymph, null);
+				startQuestTimer("RED_ADENA", RED_ADENA_DELAY, nymph, null);
 				nymph.broadcastSay(ChatType.NPC_GENERAL, RED_SAYINGS[getRandom(RED_SAYINGS.length)]);
 				rollStar(state);
 			}
@@ -955,21 +949,21 @@ public class ColorfulNymphs extends Script
 		nymph.setDisplayEffect(color);
 		nymph.setTitle(COLOR_TITLES[color - 1]);
 		nymph.broadcastInfo();
-		startScriptTimer("NYMPH_TITLE", 500, nymph, null);
+		startQuestTimer("NYMPH_TITLE", 500, nymph, null);
 	}
 	
 	private void startExpire(NymphState state, int time)
 	{
 		final Npc nymph = state.npc;
 		state.expireTime = System.currentTimeMillis() + time;
-		cancelScriptTimer("NYMPH_EXPIRE", nymph, null);
-		startScriptTimer("NYMPH_EXPIRE", time, nymph, null);
+		cancelQuestTimer("NYMPH_EXPIRE", nymph, null);
+		startQuestTimer("NYMPH_EXPIRE", time, nymph, null);
 	}
 	
 	private void startClock(Npc nymph)
 	{
-		cancelScriptTimer("NYMPH_CLOCK", nymph, null);
-		startScriptTimer("NYMPH_CLOCK", CLOCK_DELAY, nymph, null);
+		cancelQuestTimer("NYMPH_CLOCK", nymph, null);
+		startQuestTimer("NYMPH_CLOCK", CLOCK_DELAY, nymph, null);
 	}
 	
 	private void rollStar(NymphState state)
