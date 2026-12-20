@@ -174,6 +174,10 @@ public class Maguen extends Script
 	@Override
 	public void onSpellFinished(Npc npc, Player player, Skill skill)
 	{
+		if (player == null)
+{
+	return;
+}
 		final BuffInfo bInfo = player.getEffectList().getFirstBuffInfoByAbnormalType(B_PLASMA1.getSkill().getAbnormalType());
 		final BuffInfo cInfo = player.getEffectList().getFirstBuffInfoByAbnormalType(C_PLASMA1.getSkill().getAbnormalType());
 		final BuffInfo rInfo = player.getEffectList().getFirstBuffInfoByAbnormalType(R_PLASMA1.getSkill().getAbnormalType());
