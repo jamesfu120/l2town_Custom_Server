@@ -386,7 +386,7 @@
 		
 		<!-- Orc Village -->
 		<skill skillName="Grounding" skillId="31393" skillLevel="1" getLevel="120" levelUpSp="436393">
-			<item id="81453" count="2" /> <!-- Enhanced Rune Stone -->
+			<item id="81453,82356" count="2" /> <!-- Enhanced Rune Stone -->
 		</skill>
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="1" getLevel="85" autoGet="true" />
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="2" getLevel="120" autoGet="true" />
@@ -395,5 +395,25 @@
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="5" getLevel="126" autoGet="true" />
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="6" getLevel="128" autoGet="true" />
 		<skill skillName="Accuracy Bonus" skillId="62204" skillLevel="7" getLevel="130" autoGet="true" />
+		
+		<!-- Sakura Isle -->
+		<skill skillName="Back Step" skillId="30509" skillLevel="6" getLevel="105" levelUpSp="87688">
+			<item id="81887,39738" count="8" /> <!-- Rune Stone -->
+		</skill>
+		<skill skillName="Back Step" skillId="30509" skillLevel="7" getLevel="115" levelUpSp="436393">
+			<item id="81887,39738" count="16" /> <!-- Rune Stone -->
+		</skill>
+		<skill skillName="Fluid Weave" skillId="30514" skillLevel="4" getLevel="120" levelUpSp="436393">
+			<item id="81887,39738" count="64" /> <!-- Rune Stone -->
+		</skill>
+		<skill skillName="Gravity Switch" skillId="30928" skillLevel="2" getLevel="110" levelUpSp="436393">
+			<item id="81887,39738" count="16" /> <!-- Rune Stone -->
+		</skill>
+		<skill skillName="Gravity Switch" skillId="30928" skillLevel="3" getLevel="115" levelUpSp="436393">
+			<item id="81887,39738" count="32" /> <!-- Rune Stone -->
+		</skill>
+		<skill skillName="Grounding" skillId="31393" skillLevel="2" getLevel="115" levelUpSp="436393">
+			<item id="81453,82356" count="1" /> <!-- Enhanced Rune Stone -->
+		</skill>
 	</skillTree>
 </list>
