@@ -72,6 +72,7 @@ import org.l2jmobius.gameserver.entity.residences.ClanHall;
 import org.l2jmobius.gameserver.entity.spawns.NpcSpawnTemplate;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.entity.zone.ZoneRegion;
 import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.entity.zone.type.ClanHallZone;
 import org.l2jmobius.gameserver.entity.zone.type.TaxZone;
@@ -1296,10 +1297,13 @@ public class Npc extends Creature
 			getSkillChannelized().abortChannelization();
 		}
 		
-		ZoneManager.getInstance().getRegion(this).removeFromZones(this);
-		
+		final ZoneRegion region = ZoneManager.getInstance().getRegion(this);
+      if (region != null)
+        {
+	       region.removeFromZones(this);
+        }
 		return super.deleteMe();
-	}
+    }
 	
 	/**
 	 * @return the Spawn object that manage this Npc.

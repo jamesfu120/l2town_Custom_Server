@@ -5982,11 +5982,10 @@ public abstract class Creature extends WorldObject
 		}
 		
 		final ZoneRegion oldZoneRegion = ZoneManager.getInstance().getRegion(this);
-		if (oldZoneRegion != newZoneRegion)
-		{
-			oldZoneRegion.removeFromZones(this);
-			newZoneRegion.revalidateZones(this);
-		}
+		if (oldZoneRegion != null)
+{
+	oldZoneRegion.removeFromZones(this);
+}
 		
 		super.setXYZ(newX, newY, newZ);
 	}
