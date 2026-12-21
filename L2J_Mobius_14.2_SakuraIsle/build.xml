@@ -22,7 +22,7 @@
 		IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	</description>
 
-	<property name="build" location="../build" />
+	<property name="build" location="build" />
 	<property name="build.bin" location="${build}/bin" />
 	<property name="build.dist" location="${build}/dist" />
 	<property name="build.dist.libs" location="${build.dist}/libs" />
@@ -100,7 +100,7 @@
 			<manifest>
 				<attribute name="Build-By" value="${user.name}" />
 				<attribute name="Build-Date" value="${time.stamp}" />
-				<attribute name="Implementation-URL" value="http://www.l2jmobius.org/" />
+				<attribute name="Implementation-URL" value="http://l2jmobius.org" />
 				<attribute name="Class-Path" value="${manifest.libs}" />
 				<attribute name="Main-Class" value="org.l2jmobius.loginserver.LoginServer" />
 			</manifest>
@@ -120,7 +120,7 @@
 			<manifest>
 				<attribute name="Build-By" value="${user.name}" />
 				<attribute name="Build-Date" value="${time.stamp}" />
-				<attribute name="Implementation-URL" value="http://www.l2jmobius.org/" />
+				<attribute name="Implementation-URL" value="http://l2jmobius.org" />
 				<attribute name="Class-Path" value="${manifest.libs}" />
 				<attribute name="Main-Class" value="org.l2jmobius.gameserver.GameServer" />
 			</manifest>
@@ -148,7 +148,7 @@
 			<manifest>
 				<attribute name="Build-By" value="${user.name}" />
 				<attribute name="Build-Date" value="${time.stamp}" />
-				<attribute name="Implementation-URL" value="http://www.l2jmobius.org/" />
+				<attribute name="Implementation-URL" value="http://l2jmobius.org" />
 				<attribute name="Class-Path" value="${manifest.libs}" />
 				<attribute name="Main-Class" value="org.l2jmobius.tools.dashboard.ControlCenterApplication" />
 				<attribute name="SplashScreen-Image" value="org/l2jmobius/tools/dashboard/ui/images/splash.png" />
@@ -167,7 +167,7 @@
 				<attribute name="Build-By" value="${user.name}" />
 				<attribute name="Build-Date" value="${time.stamp}" />
 				<attribute name="Class-Path" value="${manifest.libs}" />
-				<attribute name="Implementation-URL" value="http://www.l2jmobius.org/" />
+				<attribute name="Implementation-URL" value="http://l2jmobius.org" />
 				<attribute name="Main-Class" value="org.l2jmobius.tools.DatabaseInstaller" />
 			</manifest>
 		</jar>
