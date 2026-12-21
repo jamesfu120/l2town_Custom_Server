@@ -148,7 +148,12 @@ public class IceAndFlame extends LongTimeEvent
 	{
 		super.startEvent();
 		
-		startScriptTimer("SPAWN", SPAWN_INTERVAL - (System.currentTimeMillis() % SPAWN_INTERVAL), SPAWN_INTERVAL, null, null);
+				// 原本報錯的第 151 行：
+		// startScriptTimer("SPAWN", SPAWN_INTERVAL - (System.currentTimeMillis() % SPAWN_INTERVAL), SPAWN_INTERVAL, null, null);
+
+		// 改成下面這行（直接支援 14.1）：
+		startScriptTimer("SPAWN", SPAWN_INTERVAL, null, null, true);
+
 		for (Player player : World.getPlayers())
 		{
 			giveAdvent(player);
