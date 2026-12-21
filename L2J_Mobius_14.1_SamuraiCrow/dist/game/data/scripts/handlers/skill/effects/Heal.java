@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -33,13 +37,21 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * Heal effect implementation.
- * @author UnAfraid
+ * This class handles the logic for a healing effect.<br>
+ * It applies health restoration to a {@code Creature} when triggered by a skill.<br>
+ * It serves as an implementation of {@code AbstractEffect}.
+ * @author UnAfraid, RootShell
  */
 public class Heal extends AbstractEffect
 {
 	private final double _power;
 	
+	/**
+	 * Creates a new {@code Heal} effect.<br>
+	 * This constructor initializes the healing power from the provided parameters.<br>
+	 * It ensures that the {@code power} value is used instead of an {@code amount} key.
+	 * @param params The {@code StatSet} containing the configuration values for this effect.
+	 */
 	public Heal(StatSet params)
 	{
 		_power = params.getDouble("power", 0);
@@ -50,18 +62,37 @@ public class Heal extends AbstractEffect
 		}
 	}
 	
+	/**
+	 * Retrieves the type of effect associated with this instance.<br>
+	 * This method returns a constant value from {@code EffectType}.
+	 * @return The {@code EffectType} for this heal effect.
+	 */
 	@Override
 	public EffectType getEffectType()
 	{
 		return EffectType.HEAL;
 	}
 	
+	/**
+	 * Checks if the effect occurs instantly.<br>
+	 * This method always returns {@code true}.
+	 * @return {@code true} if the effect is instant.
+	 */
 	@Override
 	public boolean isInstant()
 	{
 		return true;
 	}
 	
+	/**
+	 * Applies the healing effect instantly to a target.<br>
+	 * This method calculates the heal amount based on stats, items, and skills.<br>
+	 * It handles special cases like spiritshots, critical heals, and overheal prevention.
+	 * @param effector The creature performing the action.
+	 * @param effected The creature receiving the healing effect.
+	 * @param skill The {@code Skill} being used to trigger the heal.
+	 * @param item The {@code Item} used in the action, if any.
+	 */
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
@@ -86,7 +117,7 @@ public class Heal extends AbstractEffect
 		final boolean sps = skill.isMagic() && effector.isChargedShot(ShotType.SPIRITSHOTS);
 		final boolean bss = skill.isMagic() && effector.isChargedShot(ShotType.BLESSED_SPIRITSHOTS);
 		final double shotsBonus = effector.getStat().getValue(Stat.SHOTS_BONUS);
-		if (((sps || bss) && (effector.isPlayer() && effector.asPlayer().isMageClass())) || effector.isSummon())
+		if ((sps || bss) && ((effector.isPlayer() && effector.asPlayer().isMageClass()) || effector.isSummon()))
 		{
 			staticShotBonus = skill.getMpConsume(); // static bonus for spiritshots
 			mAtkMul = bss ? 4 * shotsBonus : 2 * shotsBonus;
@@ -99,8 +130,7 @@ public class Heal extends AbstractEffect
 		}
 		else
 		{
-			// no static bonus
-			// grade dynamic bonus
+			// No static bonus or dynamic bonus.
 			final Item weaponInst = effector.getActiveWeaponInstance();
 			if (weaponInst != null)
 			{
@@ -123,19 +153,22 @@ public class Heal extends AbstractEffect
 			{
 				amount *= 3;
 				effector.sendPacket(SystemMessageId.M_CRITICAL);
-				effector.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+				final int objectId = effector.getObjectId();
+				final int effectedObjectId = effected.getObjectId();
+				effector.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				if (effected.isPlayer() && (effected != effector))
 				{
-					effected.sendPacket(new ExMagicAttackInfo(effector.getObjectId(), effected.getObjectId(), ExMagicAttackInfo.CRITICAL_HEAL));
+					effected.sendPacket(new ExMagicAttackInfo(objectId, effectedObjectId, ExMagicAttackInfo.CRITICAL_HEAL));
 				}
 			}
 		}
 		
 		// Prevents overheal
-		amount = Math.min(amount, Math.max(0, effected.getMaxRecoverableHp() - effected.getCurrentHp()));
+		final double currentHp = effected.getCurrentHp();
+		amount = Math.min(amount, Math.max(0, effected.getMaxRecoverableHp() - currentHp));
 		if (amount != 0)
 		{
-			final double newHp = amount + effected.getCurrentHp();
+			final double newHp = amount + currentHp;
 			effected.setCurrentHp(newHp, false);
 			effected.broadcastStatusUpdate(effector);
 		}
