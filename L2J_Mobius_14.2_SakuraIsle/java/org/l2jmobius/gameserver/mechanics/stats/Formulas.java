@@ -412,7 +412,7 @@ public class Formulas
 	 */
 	public static double calcCriticalHeightBonus(ILocational from, ILocational target)
 	{
-		return ((((Math.clamp(from.getZ() - target.getZ(), -25, 25) * 4) / 5) + 10) / 100) + 1;
+		return ((((Math.clamp(from.getZ() - target.getZ(), -25, 25) * 4.0) / 5) + 10) / 100) + 1;
 	}
 	
 	/**
@@ -741,7 +741,7 @@ public class Formulas
 		}
 		
 		final int degreeside = target.isAffected(EffectFlag.PHYSICAL_SHIELD_ANGLE_ALL) ? 360 : 120;
-		if ((degreeside < 360) && (Math.abs(target.calculateDirectionTo(attacker) - LocationUtil.convertHeadingToDegree(target.getHeading())) > (degreeside / 2)))
+		if ((degreeside < 360) && (Math.abs(Math.IEEEremainder(target.calculateDirectionTo(attacker) - LocationUtil.convertHeadingToDegree(target.getHeading()), 360.0)) > (degreeside / 2)))
 		{
 			return 0;
 		}
