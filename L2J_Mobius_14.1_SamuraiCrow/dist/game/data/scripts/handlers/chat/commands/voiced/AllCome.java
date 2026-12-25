@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.l2jmobius.commons.threads.ThreadPool;
-import org.l2jmobius.gameserver.ai.enums.CtrlIntention;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.entity.World;
@@ -274,7 +273,7 @@ public class AllCome implements IVoicedCommandHandler
 			return true;
 		}
 		
-		// ==========================================
+				// ==========================================
 		// 指令 3：.allcome 隊長一鍵召喚假人隊友至身邊
 		// ==========================================
 		if (command.equalsIgnoreCase("allcome"))
@@ -286,7 +285,8 @@ public class AllCome implements IVoicedCommandHandler
 				return false;
 			}
 			
-			if (activeChar.isInCombat() || activeChar.isDead() || activeChar.isInOlympiadMode() || activeChar.isInsideZone(ZoneId.SIEGE) || (activeChar.getInstanceId() > 0))
+			// 移除 isInCombat() 限制，讓隊長在練功戰鬥中也能隨時召喚隊友
+			if (activeChar.isDead() || activeChar.isInOlympiadMode() || activeChar.isInsideZone(ZoneId.SIEGE) || (activeChar.getInstanceId() > 0))
 			{
 				activeChar.sendMessage("目前狀態或所在區域無法召喚隊友。");
 				return false;
@@ -295,12 +295,13 @@ public class AllCome implements IVoicedCommandHandler
 			int summonedCount = 0;
 			for (Player member : party.getMembers())
 			{
-				if ((member == activeChar) || !member.isFakePlayer())
+				if ((member == null) || (member == activeChar) || !member.isFakePlayer())
 				{
 					continue;
 				}
 				
-				if (member.isInStoreMode() || ((member.getTitle() != null) && member.getTitle().contains("隨機商店")))
+				// 統一過濾所有擺攤與工房假人
+				if (member.isInStoreMode() || ((member.getTitle() != null) && (member.getTitle().contains("隨機商店") || member.getTitle().contains("百貨") || member.getTitle().contains("工房"))))
 				{
 					continue;
 				}
@@ -310,30 +311,41 @@ public class AllCome implements IVoicedCommandHandler
 					member.doRevive();
 				}
 				
+				// 強制中斷假人當前所有行為與目標鎖定
 				member.abortAttack();
 				member.abortCast();
 				member.stopMove(null);
 				member.setTarget(null);
-				member.getAI().setIntention(CtrlIntention.AI_INTENTION_IDLE);
 				
-				final int offsetX = Rnd.get(-80, 80);
-				final int offsetY = Rnd.get(-80, 80);
+				final int targetX = activeChar.getX() + Rnd.get(-80, 80);
+				final int targetY = activeChar.getY() + Rnd.get(-80, 80);
+				final int targetZ = activeChar.getZ();
+				final int heading = activeChar.getHeading();
+				final int instanceId = activeChar.getInstanceId();
 				
+				// 執行傳送並立即觸發 onTeleported()，確保跨地圖能立即顯形
 				member.setTeleporting(false, false);
-				member.teleToLocation(activeChar.getX() + offsetX, activeChar.getY() + offsetY, activeChar.getZ(), activeChar.getHeading(), activeChar.getInstanceId());
+				member.teleToLocation(targetX, targetY, targetZ, heading, instanceId);
+				member.onTeleported();
+				member.broadcastUserInfo();
 				
-				// 延遲 300 毫秒模擬真實客戶端載入完成，確保跨地圖區塊時能正確刷新視野封包
+				// 雙重保險：200 毫秒後若假人仍未在身邊（被遠程 AI 迴圈覆蓋），再次強制拉回並刷新
 				ThreadPool.schedule(() ->
 				{
 					if ((member != null) && member.isSpawned())
 					{
-						member.onTeleported();
+						if (member.calculateDistance3D(activeChar) > 300)
+						{
+							member.abortAttack();
+							member.stopMove(null);
+							member.teleToLocation(targetX, targetY, targetZ, heading, instanceId);
+							member.onTeleported();
+						}
 						member.broadcastUserInfo();
-						// member.updateKnownObjects();
 					}
-				}, 300);
+				}, 200);
+				
 				summonedCount++;
-
 			}
 			
 			if (summonedCount > 0)
