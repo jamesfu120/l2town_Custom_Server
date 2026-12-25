@@ -34,6 +34,8 @@ import org.l2jmobius.gameserver.entity.item.Weapon;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.handler.TargetHandler;
+import org.l2jmobius.gameserver.handler.ITargetTypeHandler;
+import org.l2jmobius.gameserver.handler.TargetHandler;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDamageDealt;
@@ -194,10 +196,18 @@ public class TriggerSkillByDamageDealt extends AbstractEffect
 			}
 		}
 		
-		WorldObject target = null;
+				WorldObject target = null;
+		final ITargetTypeHandler targetHandler = TargetHandler.getInstance().getHandler(_targetType);
+		if (targetHandler == null)
+		{
+			final int skillId = _triggerSkills == null ? _skill.getSkillId() : _triggerSkills.get(0).getSkillId();
+			LOGGER.warning("TriggerSkillByDamageDealt: Missing TargetHandler for TargetType: " + _targetType + " (Trigger Skill ID: " + skillId + ")");
+			return;
+		}
+		
 		try
 		{
-			target = TargetHandler.getInstance().getHandler(_targetType).getTarget(event.getAttacker(), event.getTarget(), _triggerSkills == null ? _skill.getSkill() : _triggerSkills.get(0).getSkill(), false, false, false);
+			target = targetHandler.getTarget(event.getAttacker(), event.getTarget(), _triggerSkills == null ? _skill.getSkill() : _triggerSkills.get(0).getSkill(), false, false, false);
 		}
 		catch (Exception e)
 		{

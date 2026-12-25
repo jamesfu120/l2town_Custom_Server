@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.ai.enums.CtrlIntention;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.entity.World;
@@ -311,15 +313,27 @@ public class AllCome implements IVoicedCommandHandler
 				member.abortAttack();
 				member.abortCast();
 				member.stopMove(null);
+				member.setTarget(null);
+				member.getAI().setIntention(CtrlIntention.AI_INTENTION_IDLE);
 				
 				final int offsetX = Rnd.get(-80, 80);
 				final int offsetY = Rnd.get(-80, 80);
 				
 				member.setTeleporting(false, false);
 				member.teleToLocation(activeChar.getX() + offsetX, activeChar.getY() + offsetY, activeChar.getZ(), activeChar.getHeading(), activeChar.getInstanceId());
-				member.onTeleported();
-				member.broadcastUserInfo();
+				
+				// 延遲 300 毫秒模擬真實客戶端載入完成，確保跨地圖區塊時能正確刷新視野封包
+				ThreadPool.schedule(() ->
+				{
+					if ((member != null) && member.isSpawned())
+					{
+						member.onTeleported();
+						member.broadcastUserInfo();
+						// member.updateKnownObjects();
+					}
+				}, 300);
 				summonedCount++;
+
 			}
 			
 			if (summonedCount > 0)
