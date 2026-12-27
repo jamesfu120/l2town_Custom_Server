@@ -37,6 +37,7 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationGacha;
 import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationGachaUI;
+import org.l2jmobius.gameserver.network.serverpackets.subjugation.ExSubjugationSidebar;
 
 /**
  * Handles the client request to perform a subjugation gacha action.<br>
@@ -123,6 +124,11 @@ public class RequestSubjugationGacha extends ClientPacket
 			}
 			
 			player.sendPacket(new ExSubjugationGachaUI(_category, curKeys));
+			// The bottom bar shows the last hunted category and kept the old key count until the next kill.
+			if (player.getPurgeLastCategory() == _category)
+			{
+				player.sendPacket(new ExSubjugationSidebar(player, player.getPurgePoints().get(_category)));
+			}
 			player.sendPacket(new ExSubjugationGacha(rewards));
 		}
 	}
