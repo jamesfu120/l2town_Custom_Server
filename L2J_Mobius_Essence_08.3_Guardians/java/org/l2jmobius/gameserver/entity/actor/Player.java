@@ -7011,7 +7011,7 @@ public class Player extends Playable
 					{
 						final SystemMessage msg = new SystemMessage(SystemMessageId.IF_YOUR_REPUTATION_REACHES_S1_OR_YOUR_PK_COUNTER_IS_S2_OR_LESS_YOU_WILL_BE_TELEPORTED_TO_THE_UNDERGROUND_LABYRINTH);
 						msg.addInt((int) PrisonConfig.REPUTATION_FOR_ZONE_1);
-						msg.addByte(PrisonConfig.PK_FOR_ZONE_1);
+						msg.addInt(PrisonConfig.PK_FOR_ZONE_1);
 						sendPacket(msg);
 					}
 				}

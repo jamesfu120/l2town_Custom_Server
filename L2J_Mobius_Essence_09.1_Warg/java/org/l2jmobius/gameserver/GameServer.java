@@ -42,6 +42,7 @@ import org.l2jmobius.gameserver.config.ConfigLoader;
 import org.l2jmobius.gameserver.config.DevelopmentConfig;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.GeoEngineConfig;
+import org.l2jmobius.gameserver.config.PrisonConfig;
 import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.config.custom.CustomMailManagerConfig;
 import org.l2jmobius.gameserver.config.custom.MultilingualSupportConfig;
@@ -214,6 +215,7 @@ import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.OnServerStart;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
+import org.l2jmobius.gameserver.mechanics.prison.PrisonManager;
 import org.l2jmobius.gameserver.mechanics.vip.VipManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.GamePacketHandler;
@@ -404,6 +406,11 @@ public class GameServer
 		BeautyShopData.getInstance();
 		MentorManager.getInstance();
 		VipManager.getInstance();
+		
+		if (PrisonConfig.ENABLE_PRISON)
+		{
+			PrisonManager.restorePrisoners();
+		}
 		
 		if (PremiumSystemConfig.PREMIUM_SYSTEM_ENABLED)
 		{

@@ -73,7 +73,7 @@ public class PrisonManager
 			
 			final SystemMessage msg = new SystemMessage(SystemMessageId.YOUR_REPUTATION_HAS_REACHED_S1_OR_YOUR_PK_COUNTER_IS_S2_OR_LESS_SO_YOU_ARE_TELEPORTED_TO_THE_UNDERGROUND_LABYRINTH);
 			msg.addInt(player.getReputation());
-			msg.addByte(PrisonConfig.PK_FOR_ZONE_1);
+			msg.addInt(PrisonConfig.PK_FOR_ZONE_2);
 			player.sendPacket(msg);
 		}
 		else if ((player.getPkKills() >= PrisonConfig.PK_FOR_ZONE_1) && (player.getReputation() < 0))
@@ -82,7 +82,7 @@ public class PrisonManager
 			
 			final SystemMessage msg = new SystemMessage(SystemMessageId.YOUR_REPUTATION_HAS_REACHED_S1_OR_YOUR_PK_COUNTER_IS_S2_OR_LESS_SO_YOU_ARE_TELEPORTED_TO_THE_UNDERGROUND_LABYRINTH);
 			msg.addInt(player.getReputation());
-			msg.addByte(PrisonConfig.PK_FOR_ZONE_1);
+			msg.addInt(PrisonConfig.PK_FOR_ZONE_1);
 			player.sendPacket(msg);
 		}
 	}
@@ -127,12 +127,17 @@ public class PrisonManager
 	 */
 	public static void loadPrisoner(Player player)
 	{
+		final int objectId = player.getObjectId();
 		if (player.getReputation() >= 0)
 		{
+			if (PRISONERS.containsKey(objectId))
+			{
+				removePrisoner(objectId);
+			}
+			
 			return;
 		}
 		
-		final int objectId = player.getObjectId();
 		if (PRISONERS.containsKey(objectId))
 		{
 			player.setPrisonerInfo(PRISONERS.get(objectId));
@@ -228,18 +233,15 @@ public class PrisonManager
 	
 	/**
 	 * Saves all current prisoner data to the database.<br>
-	 * This method clears the existing records in the {@code prisoners} table.<br>
-	 * It then inserts updated information for every entry in the {@code PRISONERS} map.
+	 * This method writes the row of every entry in the {@code PRISONERS} map.
 	 */
 	public static void savePrisoners()
 	{
 		if (!PRISONERS.isEmpty())
 		{
 			try (Connection con = DatabaseFactory.getConnection();
-				PreparedStatement dps = con.prepareStatement("DELETE FROM prisoners");
-				PreparedStatement ips = con.prepareStatement("INSERT INTO prisoners (charId,sentenceTime,timeSpent,zoneId) VALUES (?,?,?,?)"))
+				PreparedStatement ips = con.prepareStatement("REPLACE INTO prisoners (charId,sentenceTime,timeSpent,zoneId) VALUES (?,?,?,?)"))
 			{
-				dps.executeUpdate();
 				for (Entry<Integer, Prisoner> entry : PRISONERS.entrySet())
 				{
 					final Prisoner prisoner = entry.getValue();
@@ -279,6 +281,26 @@ public class PrisonManager
 		catch (Exception e)
 		{
 			LOGGER.log(Level.SEVERE, "Error restoring prisoner.", e);
+		}
+	}
+	
+	/**
+	 * Removes a prisoner from memory and from the database, so a later login cannot bring the served sentence back.
+	 * @param charId The object id of the released character.
+	 */
+	public static void removePrisoner(int charId)
+	{
+		PRISONERS.remove(charId);
+		
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement("DELETE FROM prisoners WHERE charId=?"))
+		{
+			statement.setInt(1, charId);
+			statement.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "Could not delete prisoner " + charId + ".", e);
 		}
 	}
 	

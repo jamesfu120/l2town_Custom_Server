@@ -21,6 +21,8 @@
 package org.l2jmobius.gameserver.network.clientpackets.prison;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.mechanics.prison.Prisoner;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserInfo;
 
@@ -31,16 +33,10 @@ import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserInfo;
  */
 public class RequestPrisonUserInfo extends ClientPacket
 {
-	private int _prisonType;
-	private int _itemAmount;
-	private int _timeRemain;
-	
 	@Override
 	protected void readImpl()
 	{
-		_prisonType = readInt(); // Prison Type
-		_itemAmount = readInt(); // Item Amount
-		_timeRemain = readInt(); // Remain time
+		readByte(); // Dummy.
 	}
 	
 	@Override
@@ -52,6 +48,15 @@ public class RequestPrisonUserInfo extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExPrisonUserInfo(_prisonType, _itemAmount, _timeRemain));
+		final Prisoner prisoner = player.getPrisonerInfo();
+		final ItemHolder bail = prisoner.getBailHolder();
+		if (!player.isPrisoner() || (bail == null))
+		{
+			player.sendPacket(new ExPrisonUserInfo(0, 0, 0)); // Type 0 hides the window.
+			return;
+		}
+		
+		final long itemCount = player.getInventory().getInventoryItemCount(bail.getId(), -1);
+		player.sendPacket(new ExPrisonUserInfo(prisoner.getZoneId(), (int) Math.min(itemCount, Integer.MAX_VALUE), (int) Math.max(prisoner.getTimeLeft(), 0)));
 	}
 }

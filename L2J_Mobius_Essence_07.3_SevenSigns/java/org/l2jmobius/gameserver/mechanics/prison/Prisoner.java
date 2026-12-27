@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserDonation;
+import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserExit;
 
 /**
  * Represents a player who is currently incarcerated within the prison system.<br>
@@ -252,7 +253,8 @@ public class Prisoner
 			player.teleToLocation(PrisonManager.getReleaseLoc(_zoneId), 250);
 			_zoneId = 0;
 			setBailHolder(null);
-			PrisonManager.PRISONERS.remove(_charId);
+			PrisonManager.removePrisoner(_charId);
+			player.sendPacket(new ExPrisonUserExit());
 			
 			if (!fromTimer && (sentenceTask != null))
 			{

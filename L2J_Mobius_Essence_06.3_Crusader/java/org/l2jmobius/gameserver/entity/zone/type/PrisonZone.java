@@ -32,6 +32,7 @@ import org.l2jmobius.gameserver.entity.zone.ZoneType;
 import org.l2jmobius.gameserver.mechanics.prison.PrisonManager;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
+import org.l2jmobius.gameserver.network.serverpackets.prison.ExPrisonUserEnter;
 
 /**
  * Represents a zone type that does not contain any prisons.<br>
@@ -114,6 +115,7 @@ public class PrisonZone extends ZoneType
 			{
 				player.getPrisonerInfo().startSentenceTimer(player);
 				applyEffects(player);
+				player.sendPacket(new ExPrisonUserEnter(player.getPrisonerInfo().getZoneId()));
 				
 				World.broadcastToAllOnlinePlayersOnScreen(player.getName() + ", Underground Labyrinth is available.");
 				World.broadcastToAllOnlinePlayers(new PlaySound("systemmsg_eu.17"));
