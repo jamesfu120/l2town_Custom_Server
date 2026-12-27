@@ -91,6 +91,7 @@ public class DatabaseIdManager
 		"DELETE FROM character_offline_play_group WHERE character_offline_play_group.leaderId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM character_tpbookmark WHERE character_tpbookmark.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM character_variables WHERE character_variables.charId NOT IN (SELECT charId FROM characters)",
+		"DELETE FROM prisoners WHERE prisoners.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM character_revenge_history WHERE character_revenge_history.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM bot_reported_char_data WHERE bot_reported_char_data.botId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM clan_privs WHERE clan_privs.clan_id NOT IN (SELECT clan_id FROM clan_data)",
