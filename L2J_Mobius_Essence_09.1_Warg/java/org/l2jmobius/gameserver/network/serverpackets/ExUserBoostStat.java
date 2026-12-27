@@ -61,7 +61,7 @@ public class ExUserBoostStat extends ServerPacket
 		{
 			case VITALITY:
 			{
-				final int vitalityBonus = (int) (stat.getVitalityExpBonus() * 1000);
+				final int vitalityBonus = (int) Math.round(stat.getVitalityExpBonus() * 100); // Shown as it is, in percent like the other two.
 				if (vitalityBonus > 0)
 				{
 					count = 1;
