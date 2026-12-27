@@ -83,7 +83,7 @@ public class PlainsOfTheLizardmenPurge extends Script
 			final PlayerPurgeHolder purgeData = (killer.getPurgePoints().get(CATEGORY) == null) ? null : killer.getPurgePoints().get(CATEGORY);
 			final int currentPurgePoints = (purgeData == null) ? 0 : purgeData.getPoints();
 			final int currentKeys = (purgeData == null) ? 0 : purgeData.getKeys();
-			final int remainingKeys = (purgeData == null) ? 0 : purgeData.getRemainingKeys();
+			final int remainingKeys = (purgeData == null) ? MAX_KEYS : purgeData.getRemainingKeys();
 			killer.getPurgePoints().put(CATEGORY, new PlayerPurgeHolder(Math.min(PURGE_MAX_POINT, currentPurgePoints + pointsForMob), currentKeys, remainingKeys));
 			lastCategory(killer);
 			checkPurgeComplete(killer);

@@ -40,7 +40,6 @@ import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.PlayerPurgeHolder;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
 import org.l2jmobius.gameserver.network.enums.MailType;
@@ -59,17 +58,17 @@ public class PurgeRankingManager
 	protected static final Logger LOGGER = Logger.getLogger(PurgeRankingManager.class.getName());
 	
 	private static final Map<Integer, Map<Integer, StatSet>> _ranking = new HashMap<>();
-	private static final String RESTORE_SUBJUGATION = "SELECT *, `points` + `keys` * 1000000 as `total` FROM `character_purge` WHERE `category`=? ORDER BY `total` DESC";
+	private static final String RESTORE_SUBJUGATION = "SELECT *, `points` + `keys` * 1000000 as `total` FROM `character_purge` WHERE `category`=? AND `charId` IN (SELECT `charId` FROM `characters`) ORDER BY `total` DESC";
 	private static final String DELETE_SUBJUGATION = "DELETE FROM character_purge WHERE charId=? and category=?";
 	
 	/**
 	 * Initializes the {@code PurgeRankingManager}.<br>
-	 * It updates the rankings from the database immediately.<br>
+	 * It loads the rankings from the database immediately.<br>
 	 * It also schedules a recurring task to refresh the data every 5 minutes.
 	 */
 	public PurgeRankingManager()
 	{
-		updateRankingFromDB();
+		restoreRanking(); // Weekly rewards wait for the task, they need a loaded ranking.
 		
 		int nextDate = Calendar.getInstance().get(Calendar.MINUTE);
 		while ((nextDate % 5) != 0)
@@ -92,6 +91,7 @@ public class PurgeRankingManager
 		if ((Calendar.getInstance().get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY) && ((System.currentTimeMillis() - lastPurgeRewards) > (604800000 /* 1 week */ - 600000 /* task delay x2 */)))
 		{
 			GlobalVariablesManager.getInstance().set(GlobalVariablesManager.PURGE_REWARD_TIME, System.currentTimeMillis());
+			GlobalVariablesManager.getInstance().storeMe(); // A crash would reward the same week twice.
 			for (int category = 1; category <= 9; category++)
 			{
 				final Map<String, Integer> top5 = getTop5(category);
@@ -181,8 +181,8 @@ public class PurgeRankingManager
 						final Player onlinePlayer = World.getPlayer(charId);
 						if (onlinePlayer != null)
 						{
-							onlinePlayer.getPurgePoints().clear();
-							onlinePlayer.sendPacket(new ExSubjugationSidebar(null, new PlayerPurgeHolder(0, 0, 0)));
+							onlinePlayer.getPurgePoints().remove(category); // The other zones keep their keys.
+							onlinePlayer.sendPacket(new ExSubjugationSidebar(onlinePlayer, onlinePlayer.getPurgePoints().get(onlinePlayer.getPurgeLastCategory())));
 						}
 						
 						counter++;
@@ -191,6 +191,14 @@ public class PurgeRankingManager
 			}
 		}
 		
+		restoreRanking();
+	}
+	
+	/**
+	 * Reloads the ranking of every category from the database.
+	 */
+	private void restoreRanking()
+	{
 		// Clear ranking.
 		_ranking.clear();
 		
