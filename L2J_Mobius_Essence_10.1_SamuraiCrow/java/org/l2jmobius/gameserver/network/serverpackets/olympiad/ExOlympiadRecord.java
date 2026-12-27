@@ -28,7 +28,6 @@ import java.util.Calendar;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -42,7 +41,9 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
  */
 public class ExOlympiadRecord extends ServerPacket
 {
-	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT charId, class_id, olympiad_points, competitions_won, competitions_lost, " + "(SELECT COUNT(*) FROM olympiad_nobles_eom WHERE olympiad_points > t.olympiad_points) AS previousPlaceTotal " + "FROM olympiad_nobles_eom t WHERE class_id = ? ORDER BY olympiad_points DESC LIMIT " + RankManager.PLAYER_LIMIT;
+	// Selected by charId: a class_id filter returned the results of the class leader to every player of that class.
+	private static final String BETTER_RESULT = "(olympiad_points > t.olympiad_points OR (olympiad_points = t.olympiad_points AND competitions_won > t.competitions_won))";
+	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT class_id, olympiad_points, competitions_won, competitions_lost, (SELECT COUNT(*) FROM olympiad_nobles_eom WHERE " + BETTER_RESULT + ") AS betterTotal, (SELECT COUNT(*) FROM olympiad_nobles_eom) AS countTotal, (SELECT COUNT(*) FROM olympiad_nobles_eom WHERE class_id = t.class_id AND " + BETTER_RESULT + ") AS betterInClass, (SELECT COUNT(*) FROM olympiad_nobles_eom WHERE class_id = t.class_id) AS countInClass FROM olympiad_nobles_eom t WHERE charId = ?";
 	
 	private final int _gameRuleType;
 	private final int _type;
@@ -51,18 +52,20 @@ public class ExOlympiadRecord extends ServerPacket
 	private final int _competitionLost;
 	private final int _remainingWeeklyMatches;
 	private final int _previousPlace;
+	private final int _previousPlaceCount;
 	private final int _previousWins;
 	private final int _previousLoses;
 	private final int _previousPoints;
 	private final int _previousClass;
 	private final int _previousPlaceTotal;
+	private final int _previousPlaceTotalCount;
 	private final boolean _inCompPeriod;
 	private final int _currentCycle;
 	
 	/**
 	 * Creates a new {@code ExOlympiadRecord} for a specific player.<br>
 	 * This constructor initializes the record with current olympiad statistics.<br>
-	 * It also fetches historical data from the database based on the player's class.
+	 * It also fetches the player's own results of the previous cycle from the database.
 	 * @param player The {@code Player} whose data will be recorded.
 	 * @param gameRuleType The type of game rule to apply to this record.
 	 */
@@ -82,27 +85,31 @@ public class ExOlympiadRecord extends ServerPacket
 		
 		// Initialize previous cycle data.
 		int previousPlace = 0;
+		int previousPlaceCount = 0;
 		int previousWins = 0;
 		int previousLoses = 0;
 		int previousPoints = 0;
 		int previousClass = 0;
 		int previousPlaceTotal = 0;
+		int previousPlaceTotalCount = 0;
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(GET_PREVIOUS_CYCLE_DATA))
 		{
-			statement.setInt(1, player.getBaseClass());
+			statement.setInt(1, objectId);
 			
 			try (ResultSet rset = statement.executeQuery())
 			{
 				if (rset.next())
 				{
-					previousPlace = rset.getRow();
+					previousPlace = rset.getInt("betterInClass") + 1;
+					previousPlaceCount = rset.getInt("countInClass");
 					previousWins = rset.getInt("competitions_won");
 					previousLoses = rset.getInt("competitions_lost");
 					previousPoints = rset.getInt("olympiad_points");
 					previousClass = rset.getInt("class_id");
-					previousPlaceTotal = rset.getInt("previousPlaceTotal") + 1;
+					previousPlaceTotal = rset.getInt("betterTotal") + 1;
+					previousPlaceTotalCount = rset.getInt("countTotal");
 				}
 			}
 		}
@@ -112,11 +119,13 @@ public class ExOlympiadRecord extends ServerPacket
 		}
 		
 		_previousPlace = previousPlace;
+		_previousPlaceCount = previousPlaceCount;
 		_previousWins = previousWins;
 		_previousLoses = previousLoses;
 		_previousPoints = previousPoints;
 		_previousClass = previousClass;
 		_previousPlaceTotal = previousPlaceTotal;
+		_previousPlaceTotalCount = previousPlaceTotalCount;
 	}
 	
 	@Override
@@ -131,11 +140,11 @@ public class ExOlympiadRecord extends ServerPacket
 		// Previous Cycle.
 		buffer.writeInt(_previousClass); // nPrevClassType
 		buffer.writeInt(_previousPlaceTotal); // nPrevRank in all servers
-		buffer.writeInt(2); // nPrevRankCount number of participants with 25+ matches
+		buffer.writeInt(_previousPlaceTotalCount); // nPrevRankCount
 		buffer.writeInt(_previousPlace); // nPrevClassRank in all servers
-		buffer.writeInt(4); // nPrevClassRankCount number of participants with 25+ matches
-		buffer.writeInt(5); // nPrevClassRankByServer in current server
-		buffer.writeInt(6); // nPrevClassRankByServerCount number of participants with 25+ matches
+		buffer.writeInt(_previousPlaceCount); // nPrevClassRankCount
+		buffer.writeInt(_previousPlace); // nPrevClassRankByServer in current server
+		buffer.writeInt(_previousPlaceCount); // nPrevClassRankByServerCount
 		buffer.writeInt(_previousPoints); // nPrevPoint
 		buffer.writeInt(_previousWins); // nPrevWinCount
 		buffer.writeInt(_previousLoses); // nPrevLoseCount
