@@ -24,8 +24,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.xml.PetData;
-import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -40,22 +38,19 @@ import org.l2jmobius.gameserver.util.StatSet;
 public class ExPetRankingMyInfo extends ServerPacket
 {
 	private final int _petId;
-	private final Player _player;
 	private final Entry<Integer, StatSet> _ranking;
 	private final Entry<Integer, StatSet> _snapshotRanking;
 	private final Map<Integer, StatSet> _rankingList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
 	/**
-	 * Creates a new {@code ExPetRankingMyInfo} packet for a specific player and pet.<br>
+	 * Creates a new {@code ExPetRankingMyInfo} packet for a specific pet.<br>
 	 * This constructor retrieves the ranking data for the given {@code petId}.<br>
 	 * It fetches both current and snapshot rankings from the {@code RankManager}.
-	 * @param player The {@code Player} who will receive this information.
 	 * @param petId The unique identifier of the pet to rank.
 	 */
-	public ExPetRankingMyInfo(Player player, int petId)
+	public ExPetRankingMyInfo(int petId)
 	{
-		_player = player;
 		_petId = petId;
 		
 		final Map<Integer, StatSet> rankingList = RankManager.getInstance().getPetRankList();
@@ -72,63 +67,42 @@ public class ExPetRankingMyInfo extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_PET_RANKING_MY_INFO.writeId(this, buffer);
+		final StatSet pet = _ranking != null ? _ranking.getValue() : null;
+		buffer.writeSizedString(pet != null ? pet.getString("name", "") : "");
 		buffer.writeInt(_petId);
-		buffer.writeShort(1);
-		buffer.writeInt(-1);
-		buffer.writeInt(0);
+		buffer.writeInt(pet != null ? 1000000 + pet.getInt("npcId", 0) : 0);
+		buffer.writeShort(pet != null ? pet.getInt("petType", 0) : 0);
+		buffer.writeShort(pet != null ? pet.getInt("level", 0) : 0);
 		buffer.writeInt(_ranking != null ? _ranking.getKey() : 0); // server rank
 		buffer.writeInt(_snapshotRanking != null ? _snapshotRanking.getKey() : 0); // snapshot server rank
-		if (_petId > 0)
+		buffer.writeInt(getTypeRank(_ranking, _rankingList)); // type rank
+		buffer.writeInt(getTypeRank(_snapshotRanking, _snapshotList)); // snapshot type rank
+	}
+	
+	/**
+	 * Counts the place of a pet among the pets of its own type.
+	 * @param ranking The entry of the pet, or {@code null} if it is not ranked.
+	 * @param list The server ranking the entry belongs to.
+	 * @return The place starting from 1, or {@code 0} if the pet is not ranked.
+	 */
+	private static int getTypeRank(Entry<Integer, StatSet> ranking, Map<Integer, StatSet> list)
+	{
+		if (ranking == null)
 		{
-			int typeRank = 1;
-			boolean found = false;
-			final int petEvolveIndex = _player.getPetEvolve(_petId).getIndex();
-			for (StatSet ss : _rankingList.values())
+			return 0;
+		}
+		
+		final int place = ranking.getKey();
+		final int type = ranking.getValue().getInt("petType", 0);
+		int rank = 1;
+		for (Entry<Integer, StatSet> entry : list.entrySet())
+		{
+			if ((entry.getKey() < place) && (entry.getValue().getInt("petType", 0) == type))
 			{
-				if (ss.getInt("petType", -1) == PetData.getInstance().getTypeByIndex(petEvolveIndex))
-				{
-					if (ss.getInt("controlledItemObjId", -1) == _petId)
-					{
-						found = true;
-						buffer.writeInt(typeRank);
-						break;
-					}
-					
-					typeRank++;
-				}
-			}
-			
-			if (!found)
-			{
-				buffer.writeInt(0);
-			}
-			
-			int snapshotTypeRank = 1;
-			boolean snapshotFound = false;
-			for (StatSet ss : _snapshotList.values())
-			{
-				if (ss.getInt("petType", -1) == PetData.getInstance().getTypeByIndex(petEvolveIndex))
-				{
-					if (ss.getInt("controlledItemObjId", -1) == _petId)
-					{
-						snapshotFound = true;
-						buffer.writeInt(snapshotTypeRank);
-						break;
-					}
-					
-					snapshotTypeRank++;
-				}
-			}
-			
-			if (!snapshotFound)
-			{
-				buffer.writeInt(0);
+				rank++;
 			}
 		}
-		else
-		{
-			buffer.writeInt(0);
-			buffer.writeInt(0);
-		}
+		
+		return rank;
 	}
 }

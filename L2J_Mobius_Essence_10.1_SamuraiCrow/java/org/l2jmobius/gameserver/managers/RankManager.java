@@ -35,6 +35,7 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.config.ServerConfig;
+import org.l2jmobius.gameserver.data.enums.EvolveLevel;
 import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.PetData;
@@ -60,7 +61,7 @@ public class RankManager
 	private static final String SELECT_CHARACTERS = "SELECT charId,char_name,level,race,base_class, clanid FROM characters WHERE (" + CURRENT_TIME + " - cast(lastAccess as signed) < " + TIME_LIMIT + ") AND accesslevel = 0 AND level > 39 ORDER BY exp DESC, onlinetime DESC LIMIT " + PLAYER_LIMIT;
 	private static final String SELECT_CHARACTERS_PVP = "SELECT charId,char_name,level,race,base_class, clanid, deaths, kills, pvpkills FROM characters WHERE (" + CURRENT_TIME + " - cast(lastAccess as signed) < " + TIME_LIMIT + ") AND accesslevel = 0 AND level > 39 ORDER BY kills DESC, onlinetime DESC LIMIT " + PLAYER_LIMIT;
 	private static final String SELECT_CHARACTERS_BY_RACE = "SELECT charId FROM characters WHERE (" + CURRENT_TIME + " - cast(lastAccess as signed) < " + TIME_LIMIT + ") AND accesslevel = 0 AND level > 39 AND race = ? ORDER BY exp DESC, onlinetime DESC LIMIT " + PLAYER_LIMIT;
-	private static final String SELECT_PETS = "SELECT characters.charId, pets.exp, characters.char_name, pets.level as petLevel, characters.race as char_race, characters.level as char_level, characters.clanId, pet_evolves.index, pet_evolves.level as evolveLevel, pets.item_obj_id, item_id FROM characters, items, pets, pet_evolves WHERE pets.ownerId = characters.charId AND pet_evolves.itemObjId = items.object_id AND pet_evolves.itemObjId = pets.item_obj_id AND (" + CURRENT_TIME + " - cast(characters.lastAccess as signed) < " + TIME_LIMIT + ") AND characters.accesslevel = 0 AND pets.level > 39 ORDER BY pets.exp DESC, characters.onlinetime DESC LIMIT " + PLAYER_LIMIT;
+	private static final String SELECT_PETS = "SELECT characters.charId, pets.exp, characters.char_name, pets.level as petLevel, characters.race as char_race, characters.level as char_level, characters.clanId, pet_evolves.index, pet_evolves.level as evolveLevel, pets.item_obj_id, item_id FROM pets INNER JOIN characters ON pets.ownerId = characters.charId INNER JOIN items ON pets.item_obj_id = items.object_id LEFT JOIN pet_evolves ON pet_evolves.itemObjId = pets.item_obj_id WHERE (" + CURRENT_TIME + " - cast(characters.lastAccess as signed) < " + TIME_LIMIT + ") AND characters.accesslevel = 0 AND pets.level > 39 ORDER BY pets.exp DESC, characters.onlinetime DESC LIMIT " + PLAYER_LIMIT;
 	private static final String SELECT_CLANS = "SELECT characters.level, characters.char_name, clan_data.clan_id, clan_data.clan_level, clan_data.clan_name, clan_data.reputation_score, clan_data.exp FROM characters, clan_data WHERE characters.charId = clan_data.leader_id AND characters.clanid = clan_data.clan_id AND dissolving_expiry_time = 0 AND characters.accesslevel = 0 ORDER BY exp DESC LIMIT " + PLAYER_LIMIT;
 	
 	private static final String GET_CURRENT_CYCLE_DATA = "SELECT characters.char_name, characters.level, characters.base_class, characters.clanid, olympiad_nobles.charId, olympiad_nobles.olympiad_points, olympiad_nobles.competitions_won, olympiad_nobles.competitions_lost, olympiad_nobles.competitions_drawn FROM characters, olympiad_nobles WHERE characters.charId = olympiad_nobles.charId ORDER BY olympiad_nobles.olympiad_points DESC, olympiad_nobles.competitions_won DESC LIMIT " + PLAYER_LIMIT;
@@ -273,6 +274,13 @@ public class RankManager
 				int i = 1;
 				while (result.next())
 				{
+					final int itemId = result.getInt("item_id");
+					final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(itemId);
+					if (petData == null)
+					{
+						continue;
+					}
+					
 					final StatSet stats = new StatSet();
 					final int controlledItemObjId = result.getInt("item_obj_id");
 					stats.set("controlledItemObjId", controlledItemObjId);
@@ -295,9 +303,11 @@ public class RankManager
 						stats.set("clanName", "");
 					}
 					
-					final PetDataHolder petData = PetData.getInstance().getPetDataHolderByItemId(result.getInt("item_id"));
+					// The item only gives the last loaded form of the pet. A pet that never evolved has no evolve row and reads as level 0.
+					final EvolveLevel evolveLevel = EvolveLevel.values()[result.getInt("evolveLevel")];
+					final PetDataHolder form = evolveLevel == EvolveLevel.None ? PetData.getInstance().getPetDataHolderByEvolve(itemId, evolveLevel) : PetData.getInstance().getPetDataHolderByEvolve(itemId, evolveLevel, result.getInt("index"));
 					stats.set("petType", petData.getType());
-					stats.set("npcId", petData.getNpcId());
+					stats.set("npcId", form != null ? form.getNpcId() : petData.getNpcId());
 					
 					mainPetList.put(i++, stats);
 				}

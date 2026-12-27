@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.data.holders.PetDataHolder;
 import org.l2jmobius.gameserver.data.xml.PetData;
 import org.l2jmobius.gameserver.data.xml.PetTypeData;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;
@@ -179,11 +180,12 @@ public abstract class AbstractItemPacket extends AbstractComponentPacket<ItemLis
 			final PetEvolveHolder petData = item.getPetData();
 			if (petData != null)
 			{
+				final PetDataHolder petHolder = PetData.getInstance().getPetDataHolderByItemId(item.getItem().getId());
 				buffer.writeInt(petData.getEvolve().ordinal());
 				buffer.writeInt(PetTypeData.getInstance().getIdByName(petData.getName())); // PetName id from PetName_ClassicAden-eu.
 				buffer.writeInt(0); // SkillId
 				buffer.writeInt(0); // SkillLevel
-				buffer.writeInt(PetData.getInstance().getTypeByIndex(petData.getIndex())); // Pet id.
+				buffer.writeInt(petHolder == null ? 0 : petHolder.getType()); // Pet id.
 				buffer.writeLong(petData.getExp());
 			}
 			else
@@ -268,11 +270,12 @@ public abstract class AbstractItemPacket extends AbstractComponentPacket<ItemLis
 			final PetEvolveHolder petData = item.getPetData();
 			if (petData != null)
 			{
+				final PetDataHolder petHolder = PetData.getInstance().getPetDataHolderByItemId(item.getItem().getId());
 				buffer.writeInt(petData.getEvolve().ordinal());
 				buffer.writeInt(PetTypeData.getInstance().getIdByName(petData.getName())); // PetName id from PetName_ClassicAden-eu.
 				buffer.writeInt(0); // SkillId
 				buffer.writeInt(0); // SkillLevel
-				buffer.writeInt(PetData.getInstance().getTypeByIndex(petData.getIndex())); // Pet id.
+				buffer.writeInt(petHolder == null ? 0 : petHolder.getType()); // Pet id.
 				buffer.writeLong(petData.getExp());
 			}
 			else

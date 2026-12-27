@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.serverpackets.ranking;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -46,9 +47,18 @@ import org.l2jmobius.gameserver.util.StatSet;
  */
 public class ExPetRankingList extends ServerPacket
 {
+	// The tabs of the client window in their order, it has no class tab.
+	private static final RankingCategory[] TABS =
+	{
+		RankingCategory.SERVER,
+		RankingCategory.RACE,
+		RankingCategory.CLAN,
+		RankingCategory.FRIEND
+	};
+	
 	private final Player _player;
-	private final int _season;
-	private final int _tabId;
+	private final int _group;
+	private final int _scope;
 	private final int _type;
 	private final int _petItemObjectId;
 	private final Map<Integer, StatSet> _playerList;
@@ -58,16 +68,16 @@ public class ExPetRankingList extends ServerPacket
 	 * Creates a new ranking list packet for extra pets.<br>
 	 * This constructor initializes the data needed to send rankings to a player.
 	 * @param player The {@code Player} who will receive this packet.
-	 * @param season The current ranking season number.
-	 * @param tabId The specific UI tab identifier for the ranking.
+	 * @param group The tab, 0 server, 1 race, 2 clan and 3 friends.
+	 * @param scope The list of the tab, 0 top and 1 around the selected pet.
 	 * @param type The category or type of pet being ranked.
 	 * @param petItemObjectId The unique object ID for the pet item.
 	 */
-	public ExPetRankingList(Player player, int season, int tabId, int type, int petItemObjectId)
+	public ExPetRankingList(Player player, int group, int scope, int type, int petItemObjectId)
 	{
 		_player = player;
-		_season = season;
-		_tabId = tabId;
+		_group = group;
+		_scope = scope;
 		_type = type;
 		_petItemObjectId = petItemObjectId;
 		_playerList = RankManager.getInstance().getPetRankList();
@@ -78,15 +88,15 @@ public class ExPetRankingList extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_PET_RANKING_LIST.writeId(this, buffer);
-		buffer.writeByte(_season);
-		buffer.writeByte(_tabId);
+		buffer.writeByte(_group);
+		buffer.writeByte(_scope);
 		buffer.writeShort(_type);
 		buffer.writeInt(_petItemObjectId);
 		if (!_playerList.isEmpty())
 		{
 			// The group comes from the client; an out-of-range one threw here.
-			final RankingCategory category = (_tabId >= 0) && (_tabId < RankingCategory.values().length) ? RankingCategory.values()[_tabId] : null;
-			final RankingScope scope = category == null ? null : category.getScopeByGroup(_season);
+			final RankingCategory category = (_group >= 0) && (_group < TABS.length) ? TABS[_group] : null;
+			final RankingScope scope = category == null ? null : category.getScopeByGroup(_scope);
 			if (scope == null)
 			{
 				buffer.writeInt(0);
@@ -120,7 +130,10 @@ public class ExPetRankingList extends ServerPacket
 			}
 			case RACE:
 			{
-				writeScopeData(buffer, scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("petType") == _type).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("petType") == _type).toList());
+				// Around the selected pet the client hides its type list but still sends the type selected there before.
+				final Entry<Integer, StatSet> ownPet = scope == RankingScope.SELF ? findPet(_playerList.entrySet()) : null;
+				final int type = ownPet == null ? _type : ownPet.getValue().getInt("petType");
+				writeScopeData(buffer, scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("petType") == type).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("petType") == type).toList());
 				break;
 			}
 			case CLAN:
@@ -140,6 +153,26 @@ public class ExPetRankingList extends ServerPacket
 	}
 	
 	/**
+	 * Finds the pet selected in the window, or the first pet of the player when none is selected.
+	 * @param pets The ranking entries to search.
+	 * @return The entry of the pet, or {@code null} if it is not ranked.
+	 */
+	private Entry<Integer, StatSet> findPet(Collection<Entry<Integer, StatSet>> pets)
+	{
+		final String key = _petItemObjectId > 0 ? "controlledItemObjId" : "ownerId";
+		final int objectId = _petItemObjectId > 0 ? _petItemObjectId : _player.getObjectId();
+		for (Entry<Integer, StatSet> pet : pets)
+		{
+			if (pet.getValue().getInt(key, 0) == objectId)
+			{
+				return pet;
+			}
+		}
+		
+		return null;
+	}
+	
+	/**
 	 * Writes the ranking data to the provided {@code WriteBuffer}.<br>
 	 * It filters and sorts the list based on the specified {@code RankingScope}.<br>
 	 * The method handles different display limits like top ranks or a self-centered view.
@@ -151,8 +184,9 @@ public class ExPetRankingList extends ServerPacket
 	private void writeScopeData(WriteBuffer buffer, RankingScope scope, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot)
 	{
 		// SELF centres on the requested pet (else the player's first); "charId" is not in pet rows, so it was always empty.
-		Entry<Integer, StatSet> playerData = list.stream().filter(it -> (_petItemObjectId > 0) ? (it.getValue().getInt("controlledItemObjId", 0) == _petItemObjectId) : (it.getValue().getInt("ownerId", 0) == _player.getObjectId())).findFirst().orElse(null);
+		final Entry<Integer, StatSet> playerData = findPet(list);
 		final int indexOf = list.indexOf(playerData);
+		int rank = 1;
 		final List<Entry<Integer, StatSet>> limited;
 		switch (scope)
 		{
@@ -173,7 +207,9 @@ public class ExPetRankingList extends ServerPacket
 			}
 			case SELF:
 			{
-				limited = playerData == null ? Collections.emptyList() : list.subList(Math.max(0, indexOf - 10), Math.min(list.size(), indexOf + 10));
+				final int start = Math.max(0, indexOf - 10);
+				limited = playerData == null ? Collections.emptyList() : list.subList(start, Math.min(list.size(), indexOf + 10));
+				rank = start + 1; // The place in this list, the key is the place on the server.
 				break;
 			}
 			default:
@@ -183,21 +219,19 @@ public class ExPetRankingList extends ServerPacket
 			}
 		}
 		
-		// The previous rank is the position in the snapshot of the same filter (its key in SELF), 0 = new. Non-SELF scopes wrote the
+		// The previous rank is the position in the snapshot of the same filter, 0 = new. Non-SELF scopes wrote the
 		// current rank (no change ever shown), and a pet missing from the snapshot wrote no field and shifted the rest of the packet.
 		final Map<Integer, Integer> previousRanks = new HashMap<>();
 		int position = 0;
 		for (Entry<Integer, StatSet> ssData : snapshot.stream().sorted(Entry.comparingByKey()).toList())
 		{
 			position++;
-			previousRanks.put(ssData.getValue().getInt("controlledItemObjId", 0), scope == RankingScope.SELF ? ssData.getKey() : position);
+			previousRanks.put(ssData.getValue().getInt("controlledItemObjId", 0), position);
 		}
 		
 		buffer.writeInt(limited.size());
-		int rank = 1;
 		for (Entry<Integer, StatSet> data : limited.stream().sorted(Entry.comparingByKey()).toList())
 		{
-			int curRank = rank++;
 			final StatSet pet = data.getValue();
 			buffer.writeSizedString(pet.getString("name", ""));
 			buffer.writeSizedString(pet.getString("owner_name", ""));
@@ -207,7 +241,7 @@ public class ExPetRankingList extends ServerPacket
 			buffer.writeShort(pet.getInt("level", 1));
 			buffer.writeShort(pet.getInt("owner_race", 0));
 			buffer.writeShort(pet.getInt("owner_level", 1));
-			buffer.writeInt(scope == RankingScope.SELF ? data.getKey() : curRank); // rank
+			buffer.writeInt(rank++); // rank
 			buffer.writeInt(previousRanks.getOrDefault(pet.getInt("controlledItemObjId", 0), 0)); // previous rank
 		}
 	}

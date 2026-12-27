@@ -329,19 +329,6 @@ public class PetData implements IXmlReader
 	}
 	
 	/**
-	 * Retrieves the type of a pet based on its index.<br>
-	 * This method searches for a pet holder that matches the provided {@code index}.<br>
-	 * If no matching pet is found, it returns {@code 0}.
-	 * @param index The unique index to search for.
-	 * @return The type of the pet at the given index, or {@code 0} if not found.
-	 */
-	public int getTypeByIndex(int index)
-	{
-		final Entry<Integer, PetDataHolder> first = _pets.entrySet().stream().filter(it -> it.getValue().getIndex() == index).findFirst().orElse(null);
-		return first == null ? 0 : first.getValue().getType();
-	}
-	
-	/**
 	 * Retrieves a specific {@code PetDataHolder} based on evolution criteria.<br>
 	 * This method filters pets by their item ID, evolution level, and index.
 	 * @param itemId The unique identifier of the item.

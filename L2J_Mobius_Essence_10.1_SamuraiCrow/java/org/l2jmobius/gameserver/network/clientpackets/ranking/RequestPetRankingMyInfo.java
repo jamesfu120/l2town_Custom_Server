@@ -48,6 +48,6 @@ public class RequestPetRankingMyInfo extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExPetRankingMyInfo(player, _petId));
+		player.sendPacket(new ExPetRankingMyInfo(_petId));
 	}
 }

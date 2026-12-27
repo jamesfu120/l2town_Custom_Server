@@ -31,17 +31,17 @@ import org.l2jmobius.gameserver.network.serverpackets.ranking.ExPetRankingList;
  */
 public class RequestPetRankingList extends ClientPacket
 {
-	private int _season;
-	private int _tabId;
+	private int _group;
+	private int _scope;
 	private int _type;
 	private int _petItemObjectId;
 	
 	@Override
 	protected void readImpl()
 	{
-		_season = readByte();
-		_tabId = readByte();
-		_type = readByte();
+		_group = readByte();
+		_scope = readByte();
+		_type = readShort();
 		_petItemObjectId = readInt();
 	}
 	
@@ -54,6 +54,6 @@ public class RequestPetRankingList extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExPetRankingList(player, _season, _tabId, _type, _petItemObjectId));
+		player.sendPacket(new ExPetRankingList(player, _group, _scope, _type, _petItemObjectId));
 	}
 }
