@@ -26,6 +26,7 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeDefenderList;
+import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeDefenderList;
 
 /**
  * This packet is sent by the client to confirm a player's presence on the siege waiting list.<br>
@@ -86,10 +87,6 @@ public class RequestConfirmSiegeWaitingList extends ClientPacket
 				{
 					castle.getSiege().approveSiegeDefenderClan(_clanId);
 				}
-				else
-				{
-					return;
-				}
 			}
 			else if ((castle.getSiege().checkIsDefenderWaiting(clan)) || (castle.getSiege().checkIsDefender(clan)))
 			{
@@ -97,7 +94,8 @@ public class RequestConfirmSiegeWaitingList extends ClientPacket
 			}
 		}
 		
-		// Update the defender list.
+		// Update the defender list. The castle war window ignores the old packet and kept showing the previous list.
 		player.sendPacket(new SiegeDefenderList(castle));
+		player.sendPacket(new MercenaryCastleWarCastleSiegeDefenderList(_castleId));
 	}
 }

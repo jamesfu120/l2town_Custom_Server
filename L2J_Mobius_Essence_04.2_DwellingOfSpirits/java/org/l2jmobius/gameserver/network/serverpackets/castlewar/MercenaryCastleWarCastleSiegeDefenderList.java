@@ -59,7 +59,11 @@ public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
 		_castle = CastleManager.getInstance().getCastleById(castleId);
 		
 		// Owner.
-		_owner = _castle.getOwner();
+		_owner = _castle != null ? _castle.getOwner() : null;
+		if (_castle == null)
+		{
+			return;
+		}
 		
 		// Defenders.
 		for (SiegeClan siegeClan : _castle.getSiege().getDefenderClans())
@@ -111,7 +115,7 @@ public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
 				buffer.writeString(_owner.getLeaderName());
 				buffer.writeInt(_owner.getCrestId());
 				buffer.writeInt(0); // time (seconds)
-				buffer.writeInt(SiegeClanType.OWNER.ordinal());
+				buffer.writeInt(SiegeClanType.OWNER.ordinal() + 1); // The client counts from 1: owner, waiting, approved.
 				
 				buffer.writeInt(_owner.isRecruitMercenary());
 				buffer.writeLong(_owner.getRewardMercenary());
@@ -142,7 +146,7 @@ public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
 				buffer.writeString(defender.getLeaderName());
 				buffer.writeInt(defender.getCrestId());
 				buffer.writeInt(0); // time (seconds)
-				buffer.writeInt(SiegeClanType.DEFENDER.ordinal());
+				buffer.writeInt(SiegeClanType.DEFENDER.ordinal() + 1);
 				
 				buffer.writeInt(defender.isRecruitMercenary());
 				buffer.writeLong(defender.getRewardMercenary());
@@ -173,7 +177,7 @@ public class MercenaryCastleWarCastleSiegeDefenderList extends ServerPacket
 				buffer.writeString(defender.getLeaderName());
 				buffer.writeInt(defender.getCrestId());
 				buffer.writeInt(0); // time (seconds)
-				buffer.writeInt(SiegeClanType.DEFENDER_PENDING.ordinal());
+				buffer.writeInt(SiegeClanType.DEFENDER_PENDING.ordinal() + 1);
 				
 				buffer.writeInt(defender.isRecruitMercenary());
 				buffer.writeLong(defender.getRewardMercenary());

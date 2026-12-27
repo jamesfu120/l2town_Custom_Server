@@ -55,6 +55,11 @@ public class MercenaryCastleWarCastleSiegeAttackerList extends ServerPacket
 	{
 		_castleId = castleId;
 		_castle = CastleManager.getInstance().getCastleById(castleId);
+		if (_castle == null)
+		{
+			return;
+		}
+		
 		for (SiegeClan siegeclan : _castle.getSiege().getAttackerClans())
 		{
 			final Clan clan = ClanTable.getInstance().getClan(siegeclan.getClanId());
