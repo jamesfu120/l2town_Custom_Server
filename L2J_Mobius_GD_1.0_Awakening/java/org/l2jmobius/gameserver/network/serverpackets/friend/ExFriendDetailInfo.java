@@ -139,7 +139,7 @@ public class ExFriendDetailInfo extends ServerPacket
 		buffer.writeString(_allyName);
 		buffer.writeByte(_createDate.get(Calendar.MONTH) + 1);
 		buffer.writeByte(_createDate.get(Calendar.DAY_OF_MONTH));
-		buffer.writeInt(-1);
+		buffer.writeInt(_isOnline ? -1 : PlayerInfoTable.getInstance().getLastAccessDelay(_friendObjectId)); // Seconds since logout, the client shows -1 as online.
 		buffer.writeString(_friendMemo);
 	}
 }
