@@ -50,6 +50,7 @@ import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.ItemCommissionManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.managers.MentorManager;
+import org.l2jmobius.gameserver.managers.events.ClanDungeonRankingManager;
 import org.l2jmobius.gameserver.network.enums.CharacterDeleteFailType;
 import org.l2jmobius.gameserver.network.holders.CharacterInfoHolder;
 import org.l2jmobius.gameserver.network.holders.ClientHardwareInfoHolder;
@@ -508,6 +509,7 @@ public class GameClient extends Client<org.l2jmobius.commons.network.Connection<
 		
 		PlayerInfoTable.getInstance().removeName(objectId);
 		SummonInfoTable.getInstance().removeCharacter(objectId);
+		ClanDungeonRankingManager.getInstance().deletePlayerFromDungeonRanking(objectId);
 		
 		try (Connection con = DatabaseFactory.getConnection())
 		{
@@ -532,6 +534,12 @@ public class GameClient extends Client<org.l2jmobius.commons.network.Connection<
 			}
 			
 			try (PreparedStatement ps = con.prepareStatement("DELETE FROM character_macroses WHERE charId=?"))
+			{
+				ps.setInt(1, objectId);
+				ps.execute();
+			}
+			
+			try (PreparedStatement ps = con.prepareStatement("DELETE FROM character_purge WHERE charId=?"))
 			{
 				ps.setInt(1, objectId);
 				ps.execute();
