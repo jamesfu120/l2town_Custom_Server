@@ -325,7 +325,6 @@ public class RecipeManager
 				calculateAltStatChange();
 			}
 			
-			updateMakeInfo(true);
 			updateCurMp();
 			updateCurLoad();
 			
@@ -499,7 +498,7 @@ public class RecipeManager
 			}
 			else
 			{
-				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId()));
+				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId(), success));
 			}
 		}
 		
@@ -699,7 +698,15 @@ public class RecipeManager
 		
 		private void abort()
 		{
-			updateMakeInfo(false);
+			if (_target == _player)
+			{
+				updateMakeInfo(false);
+			}
+			else // Nothing was made, so the customer gets no failed result.
+			{
+				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId()));
+			}
+			
 			_player.setCrafting(false);
 			_activeMakers.remove(_player.getObjectId());
 		}

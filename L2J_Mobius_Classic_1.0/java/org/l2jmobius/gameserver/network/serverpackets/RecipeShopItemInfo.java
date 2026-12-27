@@ -33,17 +33,33 @@ public class RecipeShopItemInfo extends ServerPacket
 {
 	private final Player _player;
 	private final int _recipeId;
+	private final int _makingResult;
 	
 	/**
 	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
-	 * This packet sends information about a specific recipe to a player.
-	 * @param player The {@code Player} who will receive the packet.
+	 * This packet shows a recipe of the workshop before anything is made.
+	 * @param player The {@code Player} who owns the workshop.
 	 * @param recipeId The unique identifier for the recipe.
 	 */
 	public RecipeShopItemInfo(Player player, int recipeId)
 	{
 		_player = player;
 		_recipeId = recipeId;
+		_makingResult = -1;
+	}
+	
+	/**
+	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
+	 * This packet shows the customer the result of the manufacture.
+	 * @param player The {@code Player} who owns the workshop.
+	 * @param recipeId The unique identifier for the recipe.
+	 * @param success Whether the item was created.
+	 */
+	public RecipeShopItemInfo(Player player, int recipeId, boolean success)
+	{
+		_player = player;
+		_recipeId = recipeId;
+		_makingResult = success ? 1 : 0;
 	}
 	
 	@Override
@@ -54,7 +70,7 @@ public class RecipeShopItemInfo extends ServerPacket
 		buffer.writeInt(_recipeId);
 		buffer.writeInt((int) _player.getCurrentMp());
 		buffer.writeInt(_player.getMaxMp());
-		buffer.writeInt(0xffffffff);
+		buffer.writeInt(_makingResult); // item creation: -1 none, 0 failed, 1 success
 		buffer.writeLong(0);
 	}
 }

@@ -36,19 +36,39 @@ public class RecipeShopItemInfo extends ServerPacket
 {
 	private final Player _player;
 	private final int _recipeId;
+	private final int _makingResult;
 	private final double _craftRate;
 	private final double _craftCritical;
 	
 	/**
 	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
-	 * This packet sends information about a specific recipe to a player.
-	 * @param player The {@code Player} who will receive the packet.
+	 * This packet shows a recipe of the workshop before anything is made.
+	 * @param player The {@code Player} who owns the workshop.
 	 * @param recipeId The unique identifier for the recipe.
 	 */
 	public RecipeShopItemInfo(Player player, int recipeId)
 	{
 		_player = player;
 		_recipeId = recipeId;
+		_makingResult = -1;
+		
+		final PlayerStat stat = _player.getStat();
+		_craftRate = stat.getValue(Stat.CRAFT_RATE, 0);
+		_craftCritical = stat.getValue(Stat.CRAFTING_CRITICAL, 0);
+	}
+	
+	/**
+	 * Creates a new {@code RecipeShopItemInfo} packet.<br>
+	 * This packet shows the customer the result of the manufacture.
+	 * @param player The {@code Player} who owns the workshop.
+	 * @param recipeId The unique identifier for the recipe.
+	 * @param success Whether the item was created.
+	 */
+	public RecipeShopItemInfo(Player player, int recipeId, boolean success)
+	{
+		_player = player;
+		_recipeId = recipeId;
+		_makingResult = success ? 1 : 0;
 		
 		final PlayerStat stat = _player.getStat();
 		_craftRate = stat.getValue(Stat.CRAFT_RATE, 0);
@@ -63,7 +83,7 @@ public class RecipeShopItemInfo extends ServerPacket
 		buffer.writeInt(_recipeId);
 		buffer.writeInt((int) _player.getCurrentMp());
 		buffer.writeInt(_player.getMaxMp());
-		buffer.writeInt(0xffffffff); // item creation none/success/failed
+		buffer.writeInt(_makingResult); // item creation: -1 none, 0 failed, 1 success
 		buffer.writeLong(0); // manufacturePrice
 		buffer.writeByte(0); // Trigger offering window if 1
 		buffer.writeLong(0); // Adena worth of items for maximum offering.

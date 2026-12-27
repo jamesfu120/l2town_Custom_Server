@@ -38,7 +38,7 @@ public class RecipeItemMakeInfo extends ServerPacket
 {
 	private final int _id;
 	private final Player _player;
-	private final boolean _success;
+	private final int _makingResult;
 	
 	/**
 	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
@@ -51,12 +51,12 @@ public class RecipeItemMakeInfo extends ServerPacket
 	{
 		_id = id;
 		_player = player;
-		_success = success;
+		_makingResult = success ? 1 : 0;
 	}
 	
 	/**
 	 * Creates a new {@code RecipeItemMakeInfo} packet.<br>
-	 * This constructor sets the success status to {@code true}.
+	 * This constructor opens the window without a result, nothing is made yet.
 	 * @param id The unique identifier of the recipe item.
 	 * @param player The {@code Player} who performed the action.
 	 */
@@ -64,7 +64,7 @@ public class RecipeItemMakeInfo extends ServerPacket
 	{
 		_id = id;
 		_player = player;
-		_success = true;
+		_makingResult = -1;
 	}
 	
 	@Override
@@ -82,6 +82,6 @@ public class RecipeItemMakeInfo extends ServerPacket
 		buffer.writeInt(!recipe.isDwarvenRecipe()); // 0 = Dwarven - 1 = Common
 		buffer.writeInt((int) _player.getCurrentMp());
 		buffer.writeInt(_player.getMaxMp());
-		buffer.writeInt(_success); // item creation success/failed
+		buffer.writeInt(_makingResult); // item creation: -1 none, 0 failed, 1 success
 	}
 }

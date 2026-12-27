@@ -330,7 +330,6 @@ public class RecipeManager
 				calculateAltStatChange();
 			}
 			
-			updateMakeInfo(true);
 			updateCurMp();
 			updateCurLoad();
 			
@@ -501,7 +500,7 @@ public class RecipeManager
 			}
 			else
 			{
-				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId()));
+				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId(), success));
 			}
 		}
 		
@@ -704,7 +703,15 @@ public class RecipeManager
 		
 		private void abort()
 		{
-			updateMakeInfo(false);
+			if (_target == _player)
+			{
+				updateMakeInfo(false);
+			}
+			else // Nothing was made, so the customer gets no failed result.
+			{
+				_target.sendPacket(new RecipeShopItemInfo(_player, _recipeList.getId()));
+			}
+			
 			_player.setCrafting(false);
 			_activeMakers.remove(_player.getObjectId());
 		}
@@ -824,8 +831,6 @@ public class RecipeManager
 				// faster crafting -> less XP you can use ALT_GAME_CREATION_XP_RATE/SP to modify XP/SP gained (default = 1)
 				_player.addExpAndSp((int) stat.getValue(Stat.EXPSP_RATE, _exp * PlayerConfig.ALT_GAME_CREATION_XP_RATE * PlayerConfig.ALT_GAME_CREATION_SPEED), (int) stat.getValue(Stat.EXPSP_RATE, _sp * PlayerConfig.ALT_GAME_CREATION_SP_RATE * PlayerConfig.ALT_GAME_CREATION_SPEED));
 			}
-			
-			updateMakeInfo(true); // success
 		}
 	}
 	
