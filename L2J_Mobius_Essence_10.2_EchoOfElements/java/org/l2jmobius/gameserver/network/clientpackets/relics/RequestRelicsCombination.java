@@ -208,7 +208,7 @@ public class RequestRelicsCombination extends ClientPacket
 		
 		final int successCount = successCompoundIds.size();
 		final int failCount = failCompoundIds.size();
-		if (successCount > failCount)
+		if (successCount == 0)
 		{
 			player.sendPacket(new ExShowScreenMessage("Relics compound has failed.", ExShowScreenMessage.TOP_CENTER, 5000, 0, true, false));
 		}

@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -399,44 +400,146 @@ public class RelicData implements IXmlReader
 	 */
 	public Entry<Boolean, Integer> getRelicByCompound(RelicGrade grade)
 	{
-		final RelicGrade successGrade = RelicGrade.values()[grade.ordinal() + 1];
-		final long successWeight = getRelicsByGrade(successGrade).stream().mapToLong(relic ->
-		{
-			final float div = Math.max(1.0f, relic.getCompoundUpGradeChanceModifier());
-			final long summonChance = relic.getSummonChance() / 100_000_000L;
-			final long scaledSummonChance = Math.max(1, summonChance);
-			return Math.max(1, (long) (scaledSummonChance / div));
-		}).sum();
-		if (successWeight <= 0)
+		final int successChance = getCompoundSuccessChance(grade);
+		if (successChance <= 0)
 		{
 			return new SimpleEntry<>(false, 0);
 		}
 		
-		final int normalizedSuccessWeight = (int) Math.min(100, successWeight);
-		final boolean success = Rnd.get(100) < normalizedSuccessWeight;
-		final RelicGrade resultGrade = success ? successGrade : grade;
-		final Collection<RelicDataHolder> relics = getRelicsByGrade(resultGrade);
-		if (relics.isEmpty())
+		final boolean success = Rnd.get(100) < successChance;
+		return new SimpleEntry<>(success, rollCompoundRelic(success ? getNextGrade(grade) : grade, grade));
+	}
+	
+	/**
+	 * Retrieves the grade given by a successful compound.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @return The next {@code RelicGrade}, or {@code null} for the last one.
+	 */
+	private RelicGrade getNextGrade(RelicGrade grade)
+	{
+		final RelicGrade[] grades = RelicGrade.values();
+		final int nextIndex = grade.ordinal() + 1;
+		return nextIndex < grades.length ? grades[nextIndex] : null;
+	}
+	
+	/**
+	 * Calculates the chance of a compound to give a relic of the next grade.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @return The chance in percent, 0 if the next grade has no relics.
+	 */
+	private int getCompoundSuccessChance(RelicGrade grade)
+	{
+		final Collection<RelicDataHolder> relics = getRelicsByGrade(getNextGrade(grade));
+		if (relics == null)
 		{
-			return new SimpleEntry<>(success, 0);
+			return 0;
 		}
 		
-		final long totalWeight = Math.max(1, relics.stream().mapToLong(relic -> calculateCompoundChance(relic.getRelicId(), grade)).sum());
-		final long relicRng = Rnd.get(totalWeight);
-		long cumulativeWeight = 0;
-		final List<RelicDataHolder> relicList = new ArrayList<>(relics);
-		for (RelicDataHolder relic : relicList)
+		long successWeight = 0;
+		for (RelicDataHolder relic : relics)
 		{
-			final int relicId = relic.getRelicId();
-			cumulativeWeight += calculateCompoundChance(relicId, grade);
-			if (relicRng < cumulativeWeight)
+			final float div = Math.max(1.0f, relic.getCompoundUpGradeChanceModifier());
+			final long scaledSummonChance = Math.max(1, relic.getSummonChance() / 100_000_000L);
+			successWeight += Math.max(1, (long) (scaledSummonChance / div));
+		}
+		
+		return (int) Math.min(100, successWeight);
+	}
+	
+	/**
+	 * Calculates the sum of the compound chances of some relics.
+	 * @param relics The relics to check.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @return The total weight, 0 if none of them has a compound chance.
+	 */
+	private long getTotalCompoundWeight(Collection<RelicDataHolder> relics, RelicGrade grade)
+	{
+		long totalWeight = 0;
+		for (RelicDataHolder relic : relics)
+		{
+			totalWeight += calculateCompoundChance(relic.getRelicId(), grade);
+		}
+		
+		return totalWeight;
+	}
+	
+	/**
+	 * Selects a relic of a grade by its compound chance, or any of them if all of these chances are 0.
+	 * @param resultGrade The {@code RelicGrade} of the relic to select.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @return The relic ID, or 0 if the grade has no relics.
+	 */
+	private int rollCompoundRelic(RelicGrade resultGrade, RelicGrade grade)
+	{
+		final Collection<RelicDataHolder> relics = getRelicsByGrade(resultGrade);
+		if ((relics == null) || relics.isEmpty())
+		{
+			return 0;
+		}
+		
+		final long totalWeight = getTotalCompoundWeight(relics, grade);
+		if (totalWeight > 0)
+		{
+			long random = Rnd.get(totalWeight);
+			for (RelicDataHolder relic : relics)
 			{
-				return new SimpleEntry<>(success, relicId);
+				final int relicId = relic.getRelicId();
+				random -= calculateCompoundChance(relicId, grade);
+				if (random < 0)
+				{
+					return relicId;
+				}
 			}
 		}
 		
-		final RelicDataHolder randomRelic = relicList.get(Rnd.get(relicList.size() - 1)); // ERROR
-		return new SimpleEntry<>(success, randomRelic.getRelicId());
+		final List<RelicDataHolder> relicList = new ArrayList<>(relics);
+		return relicList.get(Rnd.get(relicList.size())).getRelicId();
+	}
+	
+	/**
+	 * Retrieves the chances shown by the client, the same as {@code getRelicByCompound} and {@code getGuaranteedRelicByCompound} roll.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @param guaranteed {@code true} for the guaranteed compound, which gives only the next grade.
+	 * @return The relic IDs and chances (100% is 10_000_000_000), empty if the grade can not be compounded.
+	 */
+	public Map<Integer, Long> getCompoundChances(RelicGrade grade, boolean guaranteed)
+	{
+		final Map<Integer, Long> result = new LinkedHashMap<>();
+		final int successChance = getCompoundSuccessChance(grade);
+		if (successChance > 0)
+		{
+			addCompoundChances(result, getNextGrade(grade), grade, guaranteed ? 100 : successChance);
+			if (!guaranteed)
+			{
+				addCompoundChances(result, grade, grade, 100 - successChance);
+			}
+		}
+		
+		return result;
+	}
+	
+	/**
+	 * Splits a chance between the relics of a grade, as {@code rollCompoundRelic} does.
+	 * @param result The map to fill.
+	 * @param resultGrade The {@code RelicGrade} of the relics.
+	 * @param grade The {@code RelicGrade} being compounded.
+	 * @param chance The chance in percent to split.
+	 */
+	private void addCompoundChances(Map<Integer, Long> result, RelicGrade resultGrade, RelicGrade grade, int chance)
+	{
+		final Collection<RelicDataHolder> relics = getRelicsByGrade(resultGrade);
+		if (relics == null)
+		{
+			return;
+		}
+		
+		final double totalWeight = getTotalCompoundWeight(relics, grade);
+		for (RelicDataHolder relic : relics)
+		{
+			final int relicId = relic.getRelicId();
+			final double share = totalWeight > 0 ? calculateCompoundChance(relicId, grade) / totalWeight : 1.0 / relics.size();
+			result.put(relicId, Math.round(chance * 100_000_000L * share));
+		}
 	}
 	
 	/**
@@ -466,28 +569,7 @@ public class RelicData implements IXmlReader
 	 */
 	public int getGuaranteedRelicByCompound(RelicGrade grade)
 	{
-		final RelicGrade successGrade = RelicGrade.values()[grade.ordinal() + 1];
-		final Collection<RelicDataHolder> relics = getRelicsByGrade(successGrade);
-		if ((relics == null) || relics.isEmpty())
-		{
-			return 0;
-		}
-		
-		final long totalWeight = Math.max(1, relics.stream().mapToLong(relic -> calculateCompoundChance(relic.getRelicId(), grade)).sum());
-		final long relicRng = Rnd.get(totalWeight);
-		long cumulativeWeight = 0;
-		final List<RelicDataHolder> relicList = new ArrayList<>(relics);
-		for (RelicDataHolder relic : relicList)
-		{
-			final int relicId = relic.getRelicId();
-			cumulativeWeight += calculateCompoundChance(relicId, grade);
-			if (relicRng < cumulativeWeight)
-			{
-				return relicId;
-			}
-		}
-		
-		return relicList.get(Rnd.get(relicList.size())).getRelicId();
+		return rollCompoundRelic(getNextGrade(grade), grade);
 	}
 	
 	/**

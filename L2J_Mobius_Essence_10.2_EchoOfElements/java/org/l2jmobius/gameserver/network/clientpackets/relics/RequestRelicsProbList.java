@@ -44,6 +44,7 @@ public class RequestRelicsProbList extends ClientPacket
 	private static final int TYPE_COUPON = 4;
 	private static final int TYPE_SUMMON = 0;
 	private static final int TYPE_COMBINE = 1;
+	private static final int TYPE_GUARANTEED_COMBINE = 3;
 	
 	private int _type;
 	private int _value;
@@ -59,7 +60,7 @@ public class RequestRelicsProbList extends ClientPacket
 	protected void runImpl()
 	{
 		final Player player = getPlayer();
-		if ((player == null) || ((_type != 4) && (_value >= RelicGrade.values().length)))
+		if ((player == null) || ((_type != TYPE_COUPON) && ((_value < 0) || (_value >= RelicGrade.values().length))))
 		{
 			return;
 		}
@@ -84,27 +85,27 @@ public class RequestRelicsProbList extends ClientPacket
 			}
 			case TYPE_SUMMON:
 			{
+				// The roll uses the share of the sum, which is not exactly 100% in RelicData.xml.
+				double totalChance = 0;
+				for (RelicDataHolder relicHolder : RelicData.getInstance().getRelics())
+				{
+					totalChance += relicHolder.getSummonChance();
+				}
+				
 				for (RelicDataHolder relicHolder : RelicData.getInstance().getRelics().stream().filter(relic -> relic.getSummonChance() > 0).sorted(Comparator.comparingInt(RelicDataHolder::getGradeOrdinal).reversed()).toList())
 				{
-					relics.put(relicHolder.getRelicId(), relicHolder.getSummonChance());
+					relics.put(relicHolder.getRelicId(), Math.round(10_000_000_000L * (relicHolder.getSummonChance() / totalChance)));
 				}
 				break;
 			}
 			case TYPE_COMBINE:
 			{
-				final RelicGrade[] gradeValues = RelicGrade.values();
-				for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(gradeValues[_value]))
-				{
-					relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), gradeValues[_value]));
-				}
-				
-				if ((_value + 1) != gradeValues.length)
-				{
-					for (RelicDataHolder relicHolder : RelicData.getInstance().getRelicsByGrade(gradeValues[_value + 1]))
-					{
-						relics.put(relicHolder.getRelicId(), RelicData.getInstance().calculateCompoundChance(relicHolder.getRelicId(), gradeValues[_value]));
-					}
-				}
+				relics.putAll(RelicData.getInstance().getCompoundChances(RelicGrade.values()[_value], false));
+				break;
+			}
+			case TYPE_GUARANTEED_COMBINE:
+			{
+				relics.putAll(RelicData.getInstance().getCompoundChances(RelicGrade.values()[_value], true));
 				break;
 			}
 		}
