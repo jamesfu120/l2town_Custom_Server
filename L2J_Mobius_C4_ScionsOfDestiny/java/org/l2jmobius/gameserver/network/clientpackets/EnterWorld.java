@@ -61,6 +61,7 @@ import org.l2jmobius.gameserver.managers.CoupleManager;
 import org.l2jmobius.gameserver.managers.DimensionalRiftManager;
 import org.l2jmobius.gameserver.managers.InstanceManager;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
+import org.l2jmobius.gameserver.managers.PetitionManager;
 import org.l2jmobius.gameserver.managers.PinSecurityManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.managers.ServerRestartManager;
@@ -399,6 +400,11 @@ public class EnterWorld extends ClientPacket
 		player.sendPacket(PartySmallWindowDeleteAll.STATIC_PACKET);
 		
 		player.sendPacket(new SkillCoolTime(player));
+		
+		if (PlayerConfig.PETITIONING_ALLOWED)
+		{
+			PetitionManager.getInstance().checkPetitionMessages(player);
+		}
 		for (Item i : player.getInventory().getItems())
 		{
 			if (i.isTimeLimitedItem())

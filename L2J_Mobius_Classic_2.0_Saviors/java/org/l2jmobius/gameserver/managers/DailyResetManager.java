@@ -157,6 +157,7 @@ public class DailyResetManager
 		resetDailyMissionRewards();
 		resetAttendanceRewards();
 		resetVip();
+		PetitionManager.getInstance().clearCompletedPetitions(); // They count towards the daily limit.
 		
 		// Trigger daily reset event.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_DAILY_RESET))

@@ -138,6 +138,7 @@ public class DailyResetManager
 		resetDailyItems();
 		resetNevit();
 		resetRecommends();
+		PetitionManager.getInstance().clearCompletedPetitions(); // They count towards the daily limit.
 		
 		// Trigger daily reset event.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_DAILY_RESET))

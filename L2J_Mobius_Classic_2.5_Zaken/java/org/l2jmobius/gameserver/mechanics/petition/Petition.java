@@ -1,23 +1,27 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.petition;
 
 import java.util.Collection;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.IdManager;
@@ -31,7 +35,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 /**
  * Represents a community petition within the game world.<br>
  * It manages the collection of votes and handles the logic for public requests.
- * @author xban1x
+ * @author xban1x, JankisLT
  */
 public class Petition
 {
@@ -40,9 +44,9 @@ public class Petition
 	private final PetitionType _type;
 	private PetitionState _state = PetitionState.PENDING;
 	private final String _content;
-	private final Collection<CreatureSay> _messageLog = ConcurrentHashMap.newKeySet();
-	private final Player _petitioner;
-	private Player _responder;
+	private final Collection<CreatureSay> _messageLog = new ConcurrentLinkedQueue<>(); // Replayed on login, so it must keep the order.
+	private volatile Player _petitioner;
+	private volatile Player _responder;
 	
 	/**
 	 * Creates a new {@code Petition} instance.<br>
@@ -90,6 +94,7 @@ public class Petition
 	 */
 	public boolean endPetitionConsultation(PetitionState endState)
 	{
+		final boolean consulted = _state == PetitionState.IN_PROCESS;
 		setState(endState);
 		
 		if ((_responder != null) && _responder.isOnline())
@@ -116,7 +121,8 @@ public class Petition
 		}
 		
 		// End petition consultation and inform them, if they are still online. And if petitioner is online, enable Evaluation button.
-		if ((_petitioner != null) && _petitioner.isOnline())
+		// A petition that no GM accepted has no service to rate.
+		if (consulted && (_petitioner != null) && _petitioner.isOnline())
 		{
 			_petitioner.sendPacket(SystemMessageId.THIS_ENDS_THE_GM_PETITION_CONSULTATION_NPLEASE_GIVE_US_FEEDBACK_ON_THE_PETITION_SERVICE);
 			_petitioner.sendPacket(PetitionVotePacket.STATIC_PACKET);
@@ -256,5 +262,30 @@ public class Petition
 		}
 		
 		_responder = respondingAdmin;
+	}
+	
+	/**
+	 * Replaces the stored {@code Player} of a participant who logged in again.<br>
+	 * The previous object stays offline, so the consultation would never reach the player.
+	 * @param player The {@code Player} who entered the world.
+	 */
+	public void updateParticipant(Player player)
+	{
+		final int objectId = player.getObjectId();
+		if ((_responder != null) && (_responder.getObjectId() == objectId))
+		{
+			_responder = player;
+		}
+		
+		if ((_petitioner != null) && (_petitioner.getObjectId() == objectId))
+		{
+			_petitioner = player;
+			
+			// The feedback is refused without the GM name.
+			if ((_responder != null) && (_state == PetitionState.IN_PROCESS))
+			{
+				player.setLastPetitionGmName(_responder.getName());
+			}
+		}
 	}
 }

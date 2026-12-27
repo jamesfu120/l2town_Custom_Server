@@ -1,26 +1,30 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.managers;
 
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.l2jmobius.gameserver.config.PlayerConfig;
@@ -37,7 +41,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 /**
  * Manages the lifecycle and logic of player petitions.<br>
  * This class handles creating, updating, and processing {@code Petition} objects within the game world.
- * @author Tempy
+ * @author Tempy, JankisLT
  */
 public class PetitionManager
 {
@@ -54,18 +58,18 @@ public class PetitionManager
 	 */
 	protected PetitionManager()
 	{
-		_pendingPetitions = new HashMap<>();
-		_completedPetitions = new HashMap<>();
+		_pendingPetitions = new ConcurrentHashMap<>();
+		_completedPetitions = new ConcurrentHashMap<>();
 	}
 	
 	/**
 	 * Removes all entries from the completed petitions collection.<br>
 	 * This method clears the internal storage of finished petitions.<br>
-	 * It logs the number of pending petitions remaining after the clear operation.
+	 * It logs the number of petitions that were removed.
 	 */
 	public void clearCompletedPetitions()
 	{
-		final int numPetitions = _pendingPetitions.size();
+		final int numPetitions = _completedPetitions.size();
 		_completedPetitions.clear();
 		LOGGER.info(getClass().getSimpleName() + ": Completed petition data cleared. " + numPetitions + " petitions removed.");
 	}
@@ -170,6 +174,7 @@ public class PetitionManager
 					continue;
 				}
 				
+				currPetition.updateParticipant(petitioner);
 				final Player currPetitioner = currPetition.getPetitioner();
 				if ((currPetitioner != null) && (currPetitioner.getObjectId() == petitionerObjectId))
 				{
@@ -177,8 +182,6 @@ public class PetitionManager
 					{
 						petitioner.sendPacket(logMessage);
 					}
-					
-					return;
 				}
 			}
 		}
@@ -601,7 +604,8 @@ public class PetitionManager
 		html.replace("%type%", currPetition.getTypeAsString());
 		html.replace("%petitioner%", petitioner.getName());
 		html.replace("%online%", (petitioner.isOnline() ? "00FF00" : "999999"));
-		html.replace("%text%", currPetition.getContent());
+		// Typed by the player: a tag could offer the GM an admin bypass and a trailing backslash made replace throw.
+		html.replace("%text%", currPetition.getContent().replace("\\", "\\\\").replace("<", "&lt;").replace(">", "&gt;"));
 		player.sendPacket(html);
 	}
 	
