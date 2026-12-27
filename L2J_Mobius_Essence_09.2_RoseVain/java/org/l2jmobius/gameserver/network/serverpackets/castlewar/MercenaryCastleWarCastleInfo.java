@@ -38,6 +38,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
  */
 public class MercenaryCastleWarCastleInfo extends ServerPacket
 {
+	private final int _castleId;
 	private final Castle _castle;
 	
 	/**
@@ -47,6 +48,7 @@ public class MercenaryCastleWarCastleInfo extends ServerPacket
 	 */
 	public MercenaryCastleWarCastleInfo(int castleId)
 	{
+		_castleId = castleId;
 		_castle = CastleManager.getInstance().getCastleById(castleId);
 	}
 	
@@ -57,7 +59,7 @@ public class MercenaryCastleWarCastleInfo extends ServerPacket
 		
 		if (_castle == null)
 		{
-			buffer.writeInt(_castle.getResidenceId());
+			buffer.writeInt(_castleId);
 			buffer.writeInt(0);
 			buffer.writeInt(0);
 			buffer.writeSizedString("");
@@ -71,8 +73,8 @@ public class MercenaryCastleWarCastleInfo extends ServerPacket
 		
 		final Clan clan = _castle.getOwner();
 		buffer.writeInt(_castle.getResidenceId());
-		buffer.writeInt(clan != null ? clan.getCrestId() : 0); // CastleOwnerPledgeSID
-		buffer.writeInt(clan != null ? clan.getCrestLargeId() : 0); // CastleOwnerPledgeCrestDBID
+		buffer.writeInt(clan != null ? clan.getId() : 0); // CastleOwnerPledgeSID, the client finds the crest by it
+		buffer.writeInt(clan != null ? clan.getCrestId() : 0); // CastleOwnerPledgeCrestDBID
 		buffer.writeSizedString(clan != null ? clan.getName() : "-"); // CastleOwnerPledgeName
 		buffer.writeSizedString(clan != null ? clan.getLeaderName() : "-"); // CastleOwnerPledgeMasterName
 		buffer.writeInt(_castle.getTaxPercent(CastleTaxType.BUY)); // CastleTaxRate
