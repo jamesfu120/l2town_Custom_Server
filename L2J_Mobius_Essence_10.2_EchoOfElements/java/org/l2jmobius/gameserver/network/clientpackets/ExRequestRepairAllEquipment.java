@@ -85,7 +85,7 @@ public class ExRequestRepairAllEquipment extends ClientPacket
 		
 		if (!player.destroyItemByItemId(ItemProcessType.FEE, REPAIR_FEE_ITEM_ID, repairAllFeeCount, null, true))
 		{
-			player.sendPacket(new ExRepairAllEquipment(0)); // Fail.
+			player.sendPacket(new ExRepairAllEquipment(2)); // Not enough money.
 			return;
 		}
 		

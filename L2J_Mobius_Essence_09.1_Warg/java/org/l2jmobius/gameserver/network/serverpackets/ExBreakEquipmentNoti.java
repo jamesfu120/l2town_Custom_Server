@@ -42,7 +42,6 @@ public class ExBreakEquipmentNoti extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_BREAK_EQUIPMENT_NOTI.writeId(this, buffer);
-		buffer.writeInt(_breakCount);
-		buffer.writeInt(_weaponBreakCount);
+		buffer.writeInt(_breakCount + _weaponBreakCount); // This client reads a single count.
 	}
 }
