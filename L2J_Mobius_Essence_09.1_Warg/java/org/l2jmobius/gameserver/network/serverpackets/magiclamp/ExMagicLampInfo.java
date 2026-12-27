@@ -51,8 +51,8 @@ public class ExMagicLampInfo extends ServerPacket
 		_expPercentage = _player.getLampExp() / 10;
 		
 		final PlayerStat stat = _player.getStat();
-		_count = (int) stat.getValue(Stat.LAMP_BONUS_EXP, 0);
-		_bonus = (int) stat.getValue(Stat.LAMP_BONUS_BUFFS_COUNT, 0);
+		_bonus = (int) stat.getValue(Stat.LAMP_BONUS_EXP, 0);
+		_count = (int) stat.getValue(Stat.LAMP_BONUS_BUFFS_COUNT, 0);
 	}
 	
 	@Override

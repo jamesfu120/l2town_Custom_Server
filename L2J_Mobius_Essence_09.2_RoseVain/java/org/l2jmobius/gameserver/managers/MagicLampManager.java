@@ -161,7 +161,8 @@ public class MagicLampManager
 		}
 		
 		final long baseLampExp = (long) (MagicLampConfig.MAGIC_LAMP_MAX_LEVEL_EXP * baseContributionPercentage);
-		final long lampExp = (long) ((Math.max(exp, baseLampExp) * levelMultiplier * player.getStat().getExpBonusMultiplier()) * (rateModifiers ? (MagicLampConfig.MAGIC_LAMP_CHARGE_RATE * player.getStat().getMul(Stat.MAGIC_LAMP_EXP_RATE, 1)) : 1));
+		final double lampRate = 1 + (player.getStat().getAdd(Stat.MAGIC_LAMP_EXP_RATE, 0) / 100); // MagicLampExpRate adds percents.
+		final long lampExp = (long) ((Math.max(exp, baseLampExp) * levelMultiplier * player.getStat().getExpBonusMultiplier()) * (rateModifiers ? (MagicLampConfig.MAGIC_LAMP_CHARGE_RATE * lampRate) : 1));
 		long totalLampExp = lampExp + player.getLampExp();
 		if (totalLampExp >= MagicLampConfig.MAGIC_LAMP_MAX_LEVEL_EXP)
 		{

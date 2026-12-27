@@ -20,6 +20,7 @@
  */
 package handlers.skill.effects;
 
+import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
@@ -70,5 +71,22 @@ public class MagicLampExpRate extends AbstractStatPercentEffect
 		}
 		
 		player.sendPacket(new ExMagicLampInfo(player));
+	}
+	
+	/**
+	 * Refreshes the lamp information, the client kept showing the bonus of the last effect after it ended.<br>
+	 * It is delayed because the stats are recalculated after this method.
+	 * @param effector The {@code Creature} who used the skill.
+	 * @param effected The {@code Creature} losing the effect.
+	 * @param skill The {@code Skill} that ended.
+	 */
+	@Override
+	public void onExit(Creature effector, Creature effected, Skill skill)
+	{
+		final Player player = effected.asPlayer();
+		if (player != null)
+		{
+			ThreadPool.schedule(() -> player.sendPacket(new ExMagicLampInfo(player)), 300);
+		}
 	}
 }
