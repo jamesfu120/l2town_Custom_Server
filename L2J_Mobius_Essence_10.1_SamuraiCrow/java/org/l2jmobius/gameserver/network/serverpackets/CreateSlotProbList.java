@@ -20,8 +20,11 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.Map;
+import java.util.Map.Entry;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
-import org.l2jmobius.gameserver.data.holders.RandomCraftRewardItemHolder;
+import org.l2jmobius.gameserver.data.holders.RandomCraftRewardDataHolder;
 import org.l2jmobius.gameserver.data.xml.RandomCraftData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -34,21 +37,19 @@ import org.l2jmobius.gameserver.network.ServerPackets;
  */
 public class CreateSlotProbList extends ServerPacket
 {
-	private final RandomCraftRewardItemHolder _rewardList;
+	private final Map<RandomCraftRewardDataHolder, Double> _rewards;
 	private final int _slot;
-	private final double _chance;
 	
 	/**
 	 * This constructor initializes a new {@code CreateSlotProbList} packet.<br>
-	 * It sets the specific slot index for the player's craft rewards.
+	 * The client asks only once, on game start, so it gets every possible reward and not the current item of the slot.
 	 * @param player The {@code Player} who is receiving the packet.
 	 * @param slot The integer ID of the slot to be processed.
 	 */
 	public CreateSlotProbList(Player player, int slot)
 	{
 		_slot = slot;
-		_rewardList = player.getRandomCraft().getRewards().get(_slot);
-		_chance = RandomCraftData.getInstance().getRewardChance(_rewardList.getItemId());
+		_rewards = RandomCraftData.getInstance().getRewardProbabilities();
 	}
 	
 	@Override
@@ -57,9 +58,13 @@ public class CreateSlotProbList extends ServerPacket
 		ServerPackets.EX_CRAFT_SLOT_PROB_LIST.writeId(this, buffer);
 		buffer.writeInt(_slot);
 		
-		buffer.writeInt(1);
-		buffer.writeInt(_rewardList.getItemId());
-		buffer.writeLong(_rewardList.getItemCount());
-		buffer.writeInt((int) _chance * 1000000);
+		buffer.writeInt(_rewards.size());
+		for (Entry<RandomCraftRewardDataHolder, Double> entry : _rewards.entrySet())
+		{
+			final RandomCraftRewardDataHolder reward = entry.getKey();
+			buffer.writeInt(reward.getItemId());
+			buffer.writeLong(reward.getCount());
+			buffer.writeInt((int) Math.round(entry.getValue() * 1000000)); // The client shows 6 decimals.
+		}
 	}
 }

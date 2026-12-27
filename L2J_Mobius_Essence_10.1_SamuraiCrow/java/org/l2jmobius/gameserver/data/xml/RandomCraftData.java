@@ -23,7 +23,9 @@ package org.l2jmobius.gameserver.data.xml;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -47,6 +49,7 @@ public class RandomCraftData implements IXmlReader
 	private static final Map<Integer, RandomCraftExtractDataHolder> EXTRACT_DATA = new HashMap<>();
 	private static final Map<Integer, RandomCraftRewardDataHolder> REWARD_DATA = new HashMap<>();
 	
+	private volatile Map<RandomCraftRewardDataHolder, Double> _rewardProbabilities = Collections.emptyMap();
 	private List<RandomCraftRewardDataHolder> _randomRewards = null;
 	private int _randomRewardIndex = 0;
 	
@@ -89,6 +92,47 @@ public class RandomCraftData implements IXmlReader
 		}
 		
 		randomizeRewards();
+		calculateRewardProbabilities();
+	}
+	
+	/**
+	 * Calculates how likely {@code getNewReward()} is to return each reward.<br>
+	 * One random value is compared with the shuffled rewards, so every reward with a higher chance is equally likely.
+	 */
+	private void calculateRewardProbabilities()
+	{
+		final List<RandomCraftRewardDataHolder> rewards = new ArrayList<>(REWARD_DATA.values());
+		rewards.sort(Comparator.comparingDouble(RandomCraftRewardDataHolder::getChance));
+		
+		final int count = rewards.size();
+		final double[] probabilities = new double[count];
+		double probability = 0;
+		double previousChance = 0;
+		for (int i = 0; i < count; i++)
+		{
+			final double chance = rewards.get(i).getChance();
+			probability += (chance - previousChance) / (count - i);
+			probabilities[i] = probability;
+			previousChance = chance;
+		}
+		
+		// Most likely first.
+		final Map<RandomCraftRewardDataHolder, Double> result = new LinkedHashMap<>();
+		for (int i = count - 1; i >= 0; i--)
+		{
+			result.put(rewards.get(i), probabilities[i]);
+		}
+		
+		_rewardProbabilities = Collections.unmodifiableMap(result);
+	}
+	
+	/**
+	 * Retrieves all possible rewards with their real probability in percent, most likely first.
+	 * @return An unmodifiable map of rewards and probabilities.
+	 */
+	public Map<RandomCraftRewardDataHolder, Double> getRewardProbabilities()
+	{
+		return _rewardProbabilities;
 	}
 	
 	/**
