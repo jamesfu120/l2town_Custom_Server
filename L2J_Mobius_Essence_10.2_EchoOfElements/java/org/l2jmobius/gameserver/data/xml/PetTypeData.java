@@ -199,6 +199,24 @@ public class PetTypeData implements IXmlReader
 	}
 	
 	/**
+	 * Checks if a skill is one of those a pet gets with its name on the first evolution.
+	 * @param skillId The unique identifier for the skill.
+	 * @return {@code true} if a pet type gives the skill, {@code false} otherwise.
+	 */
+	public boolean isTypeSkill(int skillId)
+	{
+		for (SkillHolder skill : _skills.values())
+		{
+			if (skill.getSkillId() == skillId)
+			{
+				return true;
+			}
+		}
+		
+		return false;
+	}
+	
+	/**
 	 * Provides the global instance of {@code PetTypeData}.<br>
 	 * This method follows the singleton pattern.<br>
 	 * Use this to access pet data throughout the application.

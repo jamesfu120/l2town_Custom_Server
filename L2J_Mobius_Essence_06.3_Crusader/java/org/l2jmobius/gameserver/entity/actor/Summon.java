@@ -700,7 +700,6 @@ public abstract class Summon extends Playable
 			{
 				if (isPet())
 				{
-					getSkills().forEach((id, skill) -> asPet().storePetSkills(id, skill.getLevel()));
 					owner.setPet(null);
 				}
 				else

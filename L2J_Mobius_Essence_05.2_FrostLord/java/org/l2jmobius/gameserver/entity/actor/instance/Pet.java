@@ -26,6 +26,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Future;
 import java.util.logging.Level;
@@ -45,7 +46,9 @@ import org.l2jmobius.gameserver.data.holders.PetLevelData;
 import org.l2jmobius.gameserver.data.sql.PetEffectTable;
 import org.l2jmobius.gameserver.data.sql.SummonInfoTable;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
+import org.l2jmobius.gameserver.data.xml.PetAcquireList;
 import org.l2jmobius.gameserver.data.xml.PetData;
+import org.l2jmobius.gameserver.data.xml.PetTypeData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
@@ -77,6 +80,7 @@ import org.l2jmobius.gameserver.mechanics.skill.EffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.holders.PetSkillAcquireHolder;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangeNpcState;
 import org.l2jmobius.gameserver.network.serverpackets.ExStorageMaxCount;
@@ -98,9 +102,8 @@ public class Pet extends Summon
 	private static final String ADD_SKILL_SAVE = "INSERT INTO character_pet_skills_save (petObjItemId,skill_id,skill_level,skill_sub_level,remaining_time,buff_index) VALUES (?,?,?,?,?,?)";
 	private static final String RESTORE_SKILL_SAVE = "SELECT petObjItemId,skill_id,skill_level,skill_sub_level,remaining_time,buff_index FROM character_pet_skills_save WHERE petObjItemId=? ORDER BY buff_index ASC";
 	private static final String DELETE_SKILL_SAVE = "DELETE FROM character_pet_skills_save WHERE petObjItemId=?";
-	private static final String SELECT_PET_SKILLS = "SELECT * FROM pet_skills WHERE petObjItemId=?";
+	private static final String SELECT_PET_SKILLS = "SELECT * FROM pet_skills WHERE petObjItemId=? ORDER BY skillLevel"; // Every learned level has its own row, the highest is added last.
 	private static final String INSERT_PET_SKILLS = "INSERT INTO pet_skills (petObjItemId, skillId, skillLevel) VALUES (?,?,?) ON DUPLICATE KEY UPDATE skillId=VALUES(skillId), skillLevel=VALUES(skillLevel), petObjItemId=VALUES(petObjItemId)";
-	private static final String DELETE_PET_SKILLS = "DELETE FROM pet_skills WHERE petObjItemId=?";
 	private static final String SELECT_EVOLVED_PETS = "SELECT * FROM pet_evolves WHERE itemObjId=?";
 	private static final String UPDATE_EVOLVED_PETS = "REPLACE INTO pet_evolves (`itemObjId`, `index`, `level`) VALUES (?, ?, ?)";
 	
@@ -214,23 +217,33 @@ public class Pet extends Summon
 	}
 	
 	/**
-	 * Restores the skills for this pet from the database.<br>
-	 * It fetches all skills associated with the {@code _controlObjectId}.<br>
-	 * The method then clears the old skill entries in the database.
+	 * Restores the learned skills of this pet from the database.<br>
+	 * The rows stay in the database: clearing them here lost every learned skill when the server crashed with the pet out.
 	 */
 	public void restoreSkills()
 	{
+		final List<PetSkillAcquireHolder> learnableSkills = PetAcquireList.getInstance().getSkills(getPetData().getType());
+		final Set<Integer> learnableIds = new HashSet<>();
+		if (learnableSkills != null)
+		{
+			for (PetSkillAcquireHolder learnableSkill : learnableSkills)
+			{
+				learnableIds.add(learnableSkill.getSkillId());
+			}
+		}
+		
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps1 = con.prepareStatement(SELECT_PET_SKILLS);
-			PreparedStatement ps2 = con.prepareStatement(DELETE_PET_SKILLS))
+			PreparedStatement ps1 = con.prepareStatement(SELECT_PET_SKILLS))
 		{
 			ps1.setInt(1, _controlObjectId);
 			try (ResultSet rset = ps1.executeQuery())
 			{
 				while (rset.next())
 				{
-					final Skill skill = SkillData.getInstance().getSkill(rset.getInt("skillId"), rset.getInt("skillLevel"));
-					if (skill == null)
+					// Old rows also hold skills of worn items and the weight penalty, restoring them made those permanent.
+					final int skillId = rset.getInt("skillId");
+					final Skill skill = SkillData.getInstance().getSkill(skillId, rset.getInt("skillLevel"));
+					if ((skill == null) || (!learnableIds.contains(skillId) && !PetTypeData.getInstance().isTypeSkill(skillId)))
 					{
 						continue;
 					}
@@ -238,9 +251,6 @@ public class Pet extends Summon
 					addSkill(skill);
 				}
 			}
-			
-			ps2.setInt(1, _controlObjectId);
-			ps2.executeUpdate();
 		}
 		catch (Exception e)
 		{
@@ -978,10 +988,6 @@ public class Pet extends Summon
 		// sendPacket(SystemMessageId.THE_PET_HAS_BEEN_KILLED_IF_YOU_DON_T_RESURRECT_IT_WITHIN_24_H_THE_PET_S_BODY_WILL_DISAPPEAR_ALONG_WITH_ALL_THE_PET_S_ITEMS);
 		// Pet related - Added the following.
 		storeMe();
-		for (Skill skill : getAllSkills())
-		{
-			storePetSkills(skill.getId(), skill.getLevel());
-		}
 		
 		DecayTaskManager.getInstance().add(this);
 		if (owner != null)

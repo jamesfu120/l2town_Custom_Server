@@ -134,7 +134,9 @@ public class ExEvolvePet extends ClientPacket
 		{
 			final Entry<Integer, SkillHolder> skillType = PetTypeData.getInstance().getRandomSkill();
 			final String name = PetTypeData.getInstance().getNamePrefix(skillType.getKey()) + " " + PetTypeData.getInstance().getRandomName();
-			evolved.addSkill(skillType.getValue().getSkill());
+			final SkillHolder typeSkill = skillType.getValue();
+			evolved.addSkill(typeSkill.getSkill());
+			evolved.storePetSkills(typeSkill.getSkillId(), typeSkill.getSkillLevel());
 			evolved.setName(name);
 			PetData.getInstance().setPetName(controlItem.getObjectId(), name);
 		}
