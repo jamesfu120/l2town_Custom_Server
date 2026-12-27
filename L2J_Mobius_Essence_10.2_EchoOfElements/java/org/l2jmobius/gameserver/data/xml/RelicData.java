@@ -89,6 +89,8 @@ public class RelicData implements IXmlReader
 	public void load()
 	{
 		RELICS.clear();
+		SUMMON_CATEGORIES.clear();
+		ACTIVE_SUMMON_CATEGORIES.clear();
 		
 		if (RelicSystemConfig.RELIC_SYSTEM_ENABLED)
 		{

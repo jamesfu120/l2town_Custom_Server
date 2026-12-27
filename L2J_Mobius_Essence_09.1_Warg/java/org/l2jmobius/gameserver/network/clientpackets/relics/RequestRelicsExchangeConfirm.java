@@ -23,7 +23,6 @@ package org.l2jmobius.gameserver.network.clientpackets.relics;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsExchangeConfirm;
-import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsPointInfo;
 
 /**
  * This packet is sent by the client to confirm a relic exchange request.<br>
@@ -51,25 +50,8 @@ public class RequestRelicsExchangeConfirm extends ClientPacket
 			return;
 		}
 		
-		final String pityKey = "RELIC_EXCHANGE_REMAIN_" + _index;
-		final int currentPity = player.getVariables().getInt(pityKey, 0);
-		
-		// Validate if pity was reached before confirming.
-		if (currentPity < 165)
-		{
-			player.sendPacket(new ExRelicsExchangeConfirm(_index, false, _relicsId));
-			return;
-		}
-		
 		// TODO: Deliver the guaranteed doll/relic from the _index slot.
-		// RelicGrade grade = RelicGrade.values()[_index];
-		// RelicData.getInstance().getGuaranteedRelicByGrade(grade); // It depends on how the data is structured.
-		
-		// Reset pity progress.
-		player.getVariables().set(pityKey, 0);
-		player.getVariables().storeMe();
-		
-		player.sendPacket(new ExRelicsPointInfo(player));
-		player.sendPacket(new ExRelicsExchangeConfirm(_index, true, _relicsId));
+		// Refused until then, so the points are kept.
+		player.sendPacket(new ExRelicsExchangeConfirm(_index, false, _relicsId));
 	}
 }

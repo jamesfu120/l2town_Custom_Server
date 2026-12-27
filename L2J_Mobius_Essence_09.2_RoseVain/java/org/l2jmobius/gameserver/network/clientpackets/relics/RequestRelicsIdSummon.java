@@ -60,8 +60,9 @@ public class RequestRelicsIdSummon extends ClientPacket
 			return;
 		}
 		
+		// The client is only offered the active categories.
 		final RelicSummonCategoryHolder category = RelicData.getInstance().getRelicSummonCategory(_summonCategoryId);
-		if ((category == null) || !player.destroyItemByItemId(ItemProcessType.DESTROY, category.getPriceId(), category.getPriceCount(), player, false))
+		if ((category == null) || !RelicData.getInstance().getRelicActiveCategories().contains(category) || !player.destroyItemByItemId(ItemProcessType.DESTROY, category.getPriceId(), category.getPriceCount(), player, false))
 		{
 			return;
 		}
