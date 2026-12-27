@@ -456,6 +456,7 @@ public class Party extends AbstractPlayerGroup
 				return;
 			}
 			
+			finishLootRequest(false); // cancel on leave, the collected answers no longer match the members
 			_members.remove(player);
 			recalculatePartyLevel();
 			

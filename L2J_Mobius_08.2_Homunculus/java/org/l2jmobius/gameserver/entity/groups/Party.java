@@ -45,6 +45,8 @@ import org.l2jmobius.gameserver.entity.actor.Attackable;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
+import org.l2jmobius.gameserver.entity.groups.matching.MatchingRoom;
+import org.l2jmobius.gameserver.entity.groups.matching.PartyMatchingRoom;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
@@ -600,6 +602,7 @@ public class Party extends AbstractPlayerGroup
 				return;
 			}
 			
+			finishLootRequest(false); // cancel on leave, the collected answers no longer match the members
 			_members.remove(player);
 			recalculatePartyLevel();
 			
@@ -1473,6 +1476,14 @@ public class Party extends AbstractPlayerGroup
 			final SystemMessage sm = new SystemMessage(SystemMessageId.PARTY_LOOT_WAS_CHANGED_TO_S1);
 			sm.addSystemString(_changeRequestDistributionType.getSysStringId());
 			broadcastPacket(sm);
+			
+			// The party room of the leader kept the old type and showed it again with its next update.
+			final Player leader = getLeader();
+			final MatchingRoom room = leader == null ? null : leader.getMatchingRoom();
+			if ((room instanceof PartyMatchingRoom) && room.isLeader(leader))
+			{
+				((PartyMatchingRoom) room).changeLootType(_changeRequestDistributionType);
+			}
 		}
 		else
 		{
