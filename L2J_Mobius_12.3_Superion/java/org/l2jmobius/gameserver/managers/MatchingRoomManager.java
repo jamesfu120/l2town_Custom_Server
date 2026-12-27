@@ -175,8 +175,8 @@ public class MatchingRoomManager
 	/**
 	 * Retrieves a list of command channel matching rooms.<br>
 	 * The results are filtered by the specified location and level range.
-	 * @param location The map location ID to filter by.
-	 * @param level The player level to check against room limits.
+	 * @param location The map location ID to filter by, negative for any.
+	 * @param level The player level to check against room limits, negative for any.
 	 * @return A {@code List} of {@code MatchingRoom} objects that match the criteria.
 	 */
 	public List<MatchingRoom> getCCMathchingRooms(int location, int level)
@@ -187,8 +187,8 @@ public class MatchingRoomManager
 		{
 			for (MatchingRoom room : rooms.values())
 			{
-				if ((room.getLocation() == location) //
-					&& ((room.getMinLevel() <= level) && (room.getMaxLevel() >= level)))
+				if (((location < 0) || (room.getLocation() == location)) //
+					&& ((level < 0) || ((room.getMinLevel() <= level) && (room.getMaxLevel() >= level))))
 				{
 					result.add(room);
 				}
