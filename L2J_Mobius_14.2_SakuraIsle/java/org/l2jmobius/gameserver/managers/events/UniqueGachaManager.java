@@ -368,22 +368,23 @@ public class UniqueGachaManager
 	 * It then destroys the specified quantity using the {@code FEE} process type.
 	 * @param player The {@code Player} who will have their currency removed.
 	 * @param count The amount of currency to remove from the inventory.
+	 * @return {@code true} if the currency was taken, otherwise {@code false}.
 	 */
-	private void removeCurrency(Player player, long count)
+	private boolean removeCurrency(Player player, long count)
 	{
 		final PlayerInventory inv = player.getInventory();
 		if ((inv == null) || !inv.canManipulateWithItemId(_currencyItemId))
 		{
-			return;
+			return false;
 		}
 		
 		final Item item = inv.getItemByItemId(_currencyItemId);
 		if (item == null)
 		{
-			return;
+			return false;
 		}
 		
-		player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), count, player, true);
+		return player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), count, player, true);
 	}
 	
 	/**
@@ -418,7 +419,11 @@ public class UniqueGachaManager
 		try
 		{
 			player.getVariables().set(GACHA_LOCK_PLAYER_VARIABLE, true);
-			removeCurrency(player, _gameCosts.get(rollCount));
+			if (!removeCurrency(player, _gameCosts.get(rollCount)))
+			{
+				return returnEmptyList();
+			}
+			
 			int playerRollProgress = player.getVariables().getInt(GACHA_PLAYER_VARIABLE, 0);
 			for (int roll = 0; roll < rollCount; roll++)
 			{
@@ -453,7 +458,8 @@ public class UniqueGachaManager
 	 */
 	private boolean checkRequirements(Player player, int rollCount)
 	{
-		if (player.getVariables().getBoolean(GACHA_LOCK_PLAYER_VARIABLE, false))
+		// The data stays loaded after the event period.
+		if (!_isActive || (System.currentTimeMillis() > _activeUntilPeriod) || player.getVariables().getBoolean(GACHA_LOCK_PLAYER_VARIABLE, false))
 		{
 			return false;
 		}
@@ -538,11 +544,17 @@ public class UniqueGachaManager
 			final long rewardCount = reward.getCount();
 			for (long index = 0; index < rewardCount; index++)
 			{
-				final Item item = warehouse.addItem(ItemProcessType.REWARD, reward.getId(), rewardCount, player, null);
+				final Item item = warehouse.addItem(ItemProcessType.REWARD, reward.getId(), 1, player, null);
 				if (item == null)
 				{
 					isSuccess = false;
 					break;
+				}
+				
+				if (reward.getEnchantLevel() > 0)
+				{
+					item.setEnchantLevel(reward.getEnchantLevel());
+					item.updateDatabase();
 				}
 				
 				isSuccess = true;
@@ -732,7 +744,7 @@ public class UniqueGachaManager
 		}
 		
 		// Generate random index.
-		int randomIndex = Rnd.get(0, rollChance);
+		int randomIndex = Rnd.get(rollChance);
 		int cumulativeChance = 0;
 		
 		// Find the reward item corresponding to the random index.
