@@ -26,14 +26,12 @@ import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ExHeroList;
 import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
  * Handles the artificial intelligence for the {@code MonumentOfHeroes} NPC.<br>
@@ -263,9 +261,7 @@ public class MonumentOfHeroes extends Script
 			}
 			case "legendCertification":
 			{
-				final StatSet legendRank = RankManager.getInstance().getOlyRankList().get(1);
-				final boolean isLegendCandidate = (legendRank != null) && (player.getObjectId() == legendRank.getInt("charId", 0));
-				if (isLegendCandidate && Hero.getInstance().isUnclaimedHero(player.getObjectId()))
+				if ((player.getObjectId() == Hero.getInstance().getLegendId()) && Hero.getInstance().isUnclaimedHero(player.getObjectId()))
 				{
 					htmltext = "MonumentOfHeroes-heroCertification.html";
 				}

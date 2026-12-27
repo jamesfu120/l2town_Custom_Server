@@ -11704,24 +11704,12 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Checks if the player has the legend status.<br>
-	 * This method retrieves the value from {@code PlayerVariables}.<br>
-	 * It returns {@code false} if the variable is not set.
-	 * @return {@code true} if the player is a legend, otherwise {@code false}.
+	 * Checks if the player has the legend status.
+	 * @return {@code true} if the player is the legend of the last finished Olympiad season, {@code false} otherwise.
 	 */
 	public boolean isLegend()
 	{
-		return getVariables().getBoolean(PlayerVariables.IS_LEGEND, false);
-	}
-	
-	/**
-	 * Sets whether the player has the legend status.<br>
-	 * This updates the {@code IS_LEGEND} variable in the player's variables map.
-	 * @param legend The boolean value to set for the legend status.
-	 */
-	public void setLegend(boolean legend)
-	{
-		getVariables().set(PlayerVariables.IS_LEGEND, legend);
+		return Hero.getInstance().isLegend(getObjectId());
 	}
 	
 	/**

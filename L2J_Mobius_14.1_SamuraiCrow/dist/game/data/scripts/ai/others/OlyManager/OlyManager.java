@@ -42,7 +42,6 @@ import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
 import org.l2jmobius.gameserver.handler.BypassHandler;
 import org.l2jmobius.gameserver.handler.IBypassHandler;
-import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.mechanics.olympiad.CompetitionType;
 import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
 import org.l2jmobius.gameserver.mechanics.olympiad.Olympiad;
@@ -52,7 +51,6 @@ import org.l2jmobius.gameserver.mechanics.olympiad.OlympiadManager;
 import org.l2jmobius.gameserver.mechanics.script.Script;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchList;
-import org.l2jmobius.gameserver.util.StatSet;
 
 /**
  * Manages the artificial intelligence for Olympiad-related events.<br>
@@ -350,14 +348,7 @@ public class OlyManager extends Script implements IBypassHandler
 	
 	private boolean hasActiveLegend()
 	{
-		final StatSet legendRank = RankManager.getInstance().getOlyRankList().get(1);
-		if (legendRank == null)
-		{
-			return false;
-		}
-		
-		final int legendId = legendRank.getInt("charId", 0);
-		return (legendId > 0) && Hero.getInstance().getHeroes().containsKey(legendId);
+		return Hero.getInstance().getHeroes().containsKey(Hero.getInstance().getLegendId());
 	}
 	
 	/**
