@@ -60,6 +60,10 @@ public class RequestAnswerFriendInvite extends ClientPacket
 			return;
 		}
 		
+		// Cleared before the checks below, so neither player stays busy.
+		player.setActiveRequester(null);
+		requestor.onTransactionResponse();
+		
 		final int objectId = requestor.getObjectId();
 		final int playerObjectId = player.getObjectId();
 		
@@ -123,8 +127,5 @@ public class RequestAnswerFriendInvite extends ClientPacket
 		{
 			requestor.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_ADD_A_FRIEND_TO_YOUR_FRIENDS_LIST));
 		}
-		
-		player.setActiveRequester(null);
-		requestor.onTransactionResponse();
 	}
 }

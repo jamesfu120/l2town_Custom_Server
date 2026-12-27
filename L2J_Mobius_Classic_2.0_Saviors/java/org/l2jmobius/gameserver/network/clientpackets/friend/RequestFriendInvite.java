@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
+import org.l2jmobius.gameserver.entity.actor.request.FriendRequest;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
@@ -160,6 +161,10 @@ public class RequestFriendInvite extends ClientPacket
 		
 		// Friend request sent.
 		player.onTransactionRequest(friend);
+		final FriendRequest request = new FriendRequest(player, friend);
+		request.scheduleTimeout(Player.REQUEST_TIMEOUT * 1000);
+		friend.removeRequest(FriendRequest.class);
+		friend.addRequest(request);
 		friend.sendPacket(new FriendAddRequest(player.getName()));
 		sm = new SystemMessage(SystemMessageId.YOU_VE_REQUESTED_C1_TO_BE_ON_YOUR_FRIENDS_LIST);
 		sm.addString(_name);
