@@ -280,8 +280,7 @@ public class CreatureSay extends ServerPacket
 			
 			if (_shareLocation)
 			{
-				buffer.writeByte(1);
-				buffer.writeShort(_shareId);
+				buffer.writeInt((_shareId << 8) + 1); // The client returns this int when the link is used.
 			}
 			else
 			{

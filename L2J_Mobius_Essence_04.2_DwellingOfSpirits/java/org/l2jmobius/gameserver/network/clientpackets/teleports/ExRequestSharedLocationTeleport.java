@@ -23,11 +23,15 @@ package org.l2jmobius.gameserver.network.clientpackets.teleports;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.data.holders.SharedTeleportHolder;
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.request.SayuneRequest;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.zone.ZoneId;
+import org.l2jmobius.gameserver.managers.CastleManager;
 import org.l2jmobius.gameserver.managers.SharedTeleportManager;
+import org.l2jmobius.gameserver.mechanics.siege.Castle;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 
@@ -88,7 +92,7 @@ public class ExRequestSharedLocationTeleport extends ClientPacket
 			return;
 		}
 		
-		if (player.isInStoreMode() || player.cannotEscape() || ((!PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_TELEPORT || !PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_USE_GK) && (player.getReputation() < 0)))
+		if (player.isInStoreMode() || player.hasRequest(SayuneRequest.class) || player.cannotEscape() || ((!PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_TELEPORT || !PlayerConfig.ALT_GAME_KARMA_PLAYER_CAN_USE_GK) && (player.getReputation() < 0)))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_RIGHT_NOW);
 			return;
@@ -100,6 +104,18 @@ public class ExRequestSharedLocationTeleport extends ClientPacket
 			return;
 		}
 		
+		// A place shared before the siege led into the castle during it.
+		final Location location = teleport.getLocation();
+		if (!PlayerConfig.TELEPORT_WHILE_SIEGE_IN_PROGRESS)
+		{
+			final Castle castle = CastleManager.getInstance().getCastle(location.getX(), location.getY(), location.getZ());
+			if ((castle != null) && castle.getSiege().isInProgress())
+			{
+				player.sendPacket(SystemMessageId.YOU_CANNOT_TELEPORT_TO_A_VILLAGE_THAT_IS_IN_A_SIEGE);
+				return;
+			}
+		}
+		
 		if (player.destroyItemByItemId(ItemProcessType.FEE, Inventory.LCOIN_ID, GeneralConfig.TELEPORT_SHARE_LOCATION_COST, player, true))
 		{
 			teleport.decrementCount();
@@ -107,9 +123,10 @@ public class ExRequestSharedLocationTeleport extends ClientPacket
 			{
 				SharedTeleportManager.getInstance().removeTeleport(_id);
 			}
+			
 			player.abortCast();
 			player.stopMove(null);
-			player.teleToLocation(teleport.getLocation());
+			player.teleToLocation(location);
 		}
 	}
 }
