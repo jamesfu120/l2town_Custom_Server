@@ -105,8 +105,31 @@ public class RequestMagicSkillUse extends ClientPacket
 				if ((skill != null) && (pet != null))
 				{
 					player.onActionRequest();
+					
+					// Same checks as PetSkillUse, a starved pet refused every order except the skills used from its skill window.
+					if (pet.isPet() && pet.asPet().isUncontrollable())
+					{
+						player.sendPacket(SystemMessageId.WHEN_YOUR_GUARDIAN_S_SATIETY_REACHES_0_YOU_CANNOT_CONTROL_IT);
+						player.sendPacket(ActionFailed.STATIC_PACKET);
+						return;
+					}
+					
+					if (pet.isBetrayed())
+					{
+						player.sendPacket(SystemMessageId.YOUR_SERVITOR_IS_UNRESPONSIVE_AND_WILL_NOT_OBEY_ANY_ORDERS);
+						player.sendPacket(ActionFailed.STATIC_PACKET);
+						return;
+					}
+					
+					if (pet.isPet() && ((pet.getLevel() - player.getLevel()) > 20))
+					{
+						player.sendPacket(SystemMessageId.YOUR_GUARDIAN_S_LEVEL_IS_TOO_HIGH_YOU_CANNOT_CONTROL_IT);
+						player.sendPacket(ActionFailed.STATIC_PACKET);
+						return;
+					}
+					
 					pet.setTarget(null);
-					pet.useMagic(skill, null, _ctrlPressed, false);
+					pet.useMagic(skill, null, _ctrlPressed, _shiftPressed);
 					return;
 				}
 			}
