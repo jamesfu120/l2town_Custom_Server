@@ -20,20 +20,24 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
+import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 
 /**
- * Handles the client request to view the previous page of items in a recipe shop.<br>
- * This packet allows players to navigate through large inventories of recipes.
+ * Handles the client request to go back from a recipe to the list of the workshop.
  */
 public class RequestRecipeShopManagePrev extends ClientPacket
 {
+	private int _manufacturerId;
+	
 	@Override
 	protected void readImpl()
 	{
+		_manufacturerId = remaining() >= 4 ? readInt() : 0; // 4 bytes, the object id of the workshop owner.
 	}
 	
 	@Override
@@ -45,13 +49,14 @@ public class RequestRecipeShopManagePrev extends ClientPacket
 			return;
 		}
 		
-		if (player.isAlikeDead() || (player.getTarget() == null) || !player.getTarget().isPlayer())
+		// The client names the workshop it goes back to, the target may be somebody else by now.
+		final WorldObject target = _manufacturerId > 0 ? World.getPlayer(_manufacturerId) : player.getTarget();
+		if (player.isAlikeDead() || (target == null) || !target.isPlayer() || (target.asPlayer().getPrivateStoreType() != PrivateStoreType.MANUFACTURE) || (target.getInstanceWorld() != player.getInstanceWorld()))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
 		
-		final WorldObject target = player.getTarget();
 		if (player.calculateDistance2D(target) > 250)
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
