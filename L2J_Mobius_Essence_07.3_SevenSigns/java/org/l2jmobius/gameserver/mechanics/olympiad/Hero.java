@@ -790,14 +790,11 @@ public class Hero
 				final StatSet newHero = new StatSet();
 				newHero.set(Olympiad.CHAR_NAME, hero.getString(Olympiad.CHAR_NAME));
 				newHero.set(Olympiad.CLASS_ID, hero.getInt(Olympiad.CLASS_ID));
-				if (hero.getInt(LEGEND_COUNT, 0) == 1)
-				{
-					newHero.set(LEGEND_COUNT, 1);
-				}
-				else
-				{
-					newHero.set(COUNT, 1);
-				}
+				
+				// Both counts are set, the next season reads them again.
+				final int legend = hero.getInt(LEGEND_COUNT, 0);
+				newHero.set(COUNT, 1 - legend);
+				newHero.set(LEGEND_COUNT, legend);
 				
 				newHero.set(PLAYED, 1);
 				newHero.set(CLAIMED, false);

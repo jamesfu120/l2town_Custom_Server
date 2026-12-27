@@ -63,7 +63,7 @@ public class ExHeroList extends ServerPacket
 			buffer.writeInt(0); // hero.getInt(Hero.CLAN_CREST, 0)
 			buffer.writeString(hero.getString(Hero.ALLY_NAME, ""));
 			buffer.writeInt(0); // hero.getInt(Hero.ALLY_CREST, 0)
-			buffer.writeInt(hero.getInt(Hero.COUNT));
+			buffer.writeInt(hero.getInt(Hero.COUNT, 0) + hero.getInt(Hero.LEGEND_COUNT, 0)); // A season won as the legend is counted separately.
 			buffer.writeInt(ServerConfig.SERVER_ID);
 			buffer.writeByte(0); // 272
 		}

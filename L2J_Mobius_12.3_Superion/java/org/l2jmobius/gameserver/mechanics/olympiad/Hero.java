@@ -771,19 +771,14 @@ public class Hero
 		
 		for (StatSet hero : newHeroes)
 		{
-			final int legendId = RankManager.getInstance().getOlyRankList().get(1).getInt("charId", 0);
+			final int legend = hero.getInt(LEGEND_COUNT, 0); // Set by the Olympiad, the rank list is up to 30 minutes old and can be empty.
 			final int charId = hero.getInt(Olympiad.CHAR_ID);
 			final StatSet oldHero = COMPLETE_HEROS.get(charId);
 			if (oldHero != null)
 			{
 				final int count = oldHero.getInt(COUNT);
 				oldHero.set(COUNT, count + 1);
-				if (charId == legendId)
-				{
-					final int legendCount = oldHero.getInt(LEGEND_COUNT);
-					oldHero.set(LEGEND_COUNT, legendCount + 1);
-				}
-				
+				oldHero.set(LEGEND_COUNT, oldHero.getInt(LEGEND_COUNT) + legend);
 				oldHero.set(PLAYED, 1);
 				oldHero.set(CLAIMED, false);
 				HEROES.put(charId, oldHero);
@@ -794,11 +789,7 @@ public class Hero
 				newHero.set(Olympiad.CHAR_NAME, hero.getString(Olympiad.CHAR_NAME));
 				newHero.set(Olympiad.CLASS_ID, hero.getInt(Olympiad.CLASS_ID));
 				newHero.set(COUNT, 1);
-				if (charId == legendId)
-				{
-					newHero.set(LEGEND_COUNT, 1);
-				}
-				
+				newHero.set(LEGEND_COUNT, legend);
 				newHero.set(PLAYED, 1);
 				newHero.set(CLAIMED, false);
 				HEROES.put(charId, newHero);
