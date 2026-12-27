@@ -95,7 +95,7 @@ public class RequestFriendDel extends ClientPacket
 			final Player target = World.getPlayer(_name);
 			if (target != null)
 			{
-				friends.remove(objectId);
+				target.getFriends().remove(objectId);
 			}
 		}
 		catch (Exception e)
