@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.data.xml;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
@@ -160,6 +161,7 @@ public class TransformData implements IXmlReader
 											
 											set.set("actions", z.getTextContent());
 											final int[] actions = set.getIntArray("actions", " ");
+											Arrays.sort(actions); // The allowed actions are found with a binary search.
 											templateData.setBasicActionList(actions);
 											break;
 										}
