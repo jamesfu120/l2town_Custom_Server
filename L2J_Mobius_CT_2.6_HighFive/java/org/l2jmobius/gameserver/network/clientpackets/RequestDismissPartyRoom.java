@@ -48,7 +48,7 @@ public class RequestDismissPartyRoom extends ClientPacket
 		}
 		
 		final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(_roomid);
-		if (room == null)
+		if ((room == null) || (room.getOwner() != player))
 		{
 			return;
 		}
