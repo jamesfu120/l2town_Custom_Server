@@ -30,8 +30,71 @@
 		<!-- Level 1: Due to the Dancing Cat's energy, all stats +1 for 24 h. A party with new classes (Warg and Samurai) can get an enhanced buff of Lv. 2. -->
 		<!-- Level 2: Dancing Cat gives his blessing to the new classes Warg and Samurai. For 24 h., Max HP/ MP/ CP +5%, damage +5%, all stats +1, received damage -5%. -->
 		<icon>icon.skill_sing</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
+		<targetType>SELF</targetType>
+		<abnormalLevel>
+			<value level="1">1</value>
+			<value level="2">2</value>
+		</abnormalLevel>
+		<abnormalTime>86400</abnormalTime>
+		<abnormalType>BR_EVENT_BUF2</abnormalType>
+		<affectScope>SINGLE</affectScope>
+		<blockedInOlympiad>true</blockedInOlympiad>
+		<castRange>900</castRange>
 		<effectPoint>100</effectPoint>
+		<irreplaceableBuff>true</irreplaceableBuff>
+		<isMagic>4</isMagic>
+		<stayAfterDeath>true</stayAfterDeath>
+		<effects>
+			<effect name="StatUp">
+				<amount>1</amount>
+				<stat>STR,DEX,CON,INT,WIT,MEN,LUC,CHA</stat>
+			</effect>
+			<effect name="MaxHp" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxMp" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MaxCp" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalAttackDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalAttackDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpPhysicalSkillDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvePhysicalSkillDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PvpMagicalSkillDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="PveMagicalSkillDamageBonus" fromLevel="2" toLevel="2">
+				<amount>5</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="DamageByAttack" fromLevel="2" toLevel="2">
+				<amount>-5</amount>
+				<type>PK</type>
+			</effect>
+			<effect name="DamageByAttack" fromLevel="2" toLevel="2">
+				<amount>-5</amount>
+				<type>ENEMY_ALL</type>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="34305" toLevel="1" name="Lineage II Anniversary Gift">
 		<!-- Double-click to obtain one of the nine letters. -->

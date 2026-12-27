@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<event name="Dancing Party" active="12 11 2025-10 12 2025" enableShrines="false" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/eventConfig.xsd">
+	<spawnlist>
+		<!-- Giran_group -->
+		<add npc="33295" x="82467" y="148621" z="-3448" heading="32470" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="82346" y="148750" z="-3448" heading="32470" /> <!-- Dancing Cat -->
+		<add npc="34353" x="82617" y="148617" z="-3448" heading="48854" /> <!-- Dancing Cat -->
+		<add npc="34353" x="82312" y="148625" z="-3448" heading="7894" /> <!-- Dancing Cat -->
+		<add npc="34352" x="82338" y="148500" z="-3448" heading="7894" /> <!-- Dancing Cat -->
+		<add npc="34352" x="82596" y="148742" z="-3448" heading="40662" /> <!-- Dancing Cat -->
+		<add npc="34351" x="82471" y="148776" z="-3448" heading="32470" /> <!-- Dancing Cat -->
+		<add npc="34351" x="82463" y="148466" z="-3464" heading="32470" /> <!-- Dancing Cat -->
+		<add npc="34354" x="82588" y="148492" z="-3448" heading="57046" /> <!-- Dancing Cat -->
+		<!-- Gludio_group -->
+		<add npc="33295" x="-14392" y="123234" z="-3120" heading="65366" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="-14269" y="123107" z="-3120" heading="65366" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-14542" y="123236" z="-3120" heading="16214" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-14237" y="123231" z="-3120" heading="40790" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-14265" y="123357" z="-3120" heading="40790" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-14519" y="123111" z="-3128" heading="8022" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-14395" y="123079" z="-3120" heading="65366" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-14389" y="123389" z="-3120" heading="65366" /> <!-- Dancing Cat -->
+		<add npc="34354" x="-14515" y="123361" z="-3120" heading="24406" /> <!-- Dancing Cat -->
+		<!-- Goddard_group -->
+		<add npc="33295" x="147734" y="-56375" z="-2776" heading="143" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="147861" y="-56498" z="-2776" heading="143" /> <!-- Dancing Cat -->
+		<add npc="34353" x="147584" y="-56377" z="-2776" heading="16527" /> <!-- Dancing Cat -->
+		<add npc="34353" x="147889" y="-56373" z="-2776" heading="41103" /> <!-- Dancing Cat -->
+		<add npc="34352" x="147857" y="-56248" z="-2776" heading="41103" /> <!-- Dancing Cat -->
+		<add npc="34352" x="147611" y="-56502" z="-2776" heading="8335" /> <!-- Dancing Cat -->
+		<add npc="34351" x="147736" y="-56530" z="-2776" heading="143" /> <!-- Dancing Cat -->
+		<add npc="34351" x="147732" y="-56220" z="-2776" heading="143" /> <!-- Dancing Cat -->
+		<add npc="34354" x="147607" y="-56252" z="-2776" heading="24719" /> <!-- Dancing Cat -->
+		<!-- Dion_group -->
+		<add npc="33295" x="16738" y="144341" z="-2992" heading="62" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="16864" y="144217" z="-3000" heading="62" /> <!-- Dancing Cat -->
+		<add npc="34353" x="16588" y="144340" z="-2984" heading="16446" /> <!-- Dancing Cat -->
+		<add npc="34353" x="16893" y="144342" z="-3000" heading="41022" /> <!-- Dancing Cat -->
+		<add npc="34352" x="16862" y="144467" z="-3000" heading="41022" /> <!-- Dancing Cat -->
+		<add npc="34352" x="16614" y="144215" z="-2976" heading="8254" /> <!-- Dancing Cat -->
+		<add npc="34351" x="16739" y="144186" z="-2984" heading="62" /> <!-- Dancing Cat -->
+		<add npc="34351" x="16737" y="144496" z="-3000" heading="62" /> <!-- Dancing Cat -->
+		<add npc="34354" x="16612" y="144465" z="-3000" heading="24638" /> <!-- Dancing Cat -->
+		<!-- Rune_group -->
+		<add npc="33295" x="43276" y="-47554" z="-800" heading="0" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="43401" y="-47679" z="-800" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34353" x="43126" y="-47554" z="-800" heading="16384" /> <!-- Dancing Cat -->
+		<add npc="34353" x="43431" y="-47554" z="-800" heading="40960" /> <!-- Dancing Cat -->
+		<add npc="34352" x="43401" y="-47429" z="-800" heading="40960" /> <!-- Dancing Cat -->
+		<add npc="34352" x="43151" y="-47679" z="-800" heading="8192" /> <!-- Dancing Cat -->
+		<add npc="34351" x="43276" y="-47709" z="-800" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34351" x="43276" y="-47399" z="-800" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34354" x="43151" y="-47429" z="-800" heading="24576" /> <!-- Dancing Cat -->
+		<!-- Heine_group -->
+		<add npc="33295" x="111369" y="219060" z="-3536" heading="393" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="111499" y="218940" z="-3536" heading="393" /> <!-- Dancing Cat -->
+		<add npc="34353" x="111219" y="219054" z="-3536" heading="16777" /> <!-- Dancing Cat -->
+		<add npc="34353" x="111524" y="219066" z="-3536" heading="41353" /> <!-- Dancing Cat -->
+		<add npc="34352" x="111489" y="219190" z="-3544" heading="41353" /> <!-- Dancing Cat -->
+		<add npc="34352" x="111249" y="218930" z="-3536" heading="8585" /> <!-- Dancing Cat -->
+		<add npc="34351" x="111375" y="218905" z="-3536" heading="393" /> <!-- Dancing Cat -->
+		<add npc="34351" x="111363" y="219215" z="-3544" heading="393" /> <!-- Dancing Cat -->
+		<add npc="34354" x="111239" y="219180" z="-3544" heading="24969" /> <!-- Dancing Cat -->
+		<!-- Shuttgart_group -->
+		<add npc="33295" x="87363" y="-142335" z="-1344" heading="575" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="87495" y="-142453" z="-1344" heading="575" /> <!-- Dancing Cat -->
+		<add npc="34353" x="87213" y="-142343" z="-1344" heading="16959" /> <!-- Dancing Cat -->
+		<add npc="34353" x="87518" y="-142326" z="-1344" heading="41535" /> <!-- Dancing Cat -->
+		<add npc="34352" x="87481" y="-142203" z="-1344" heading="41535" /> <!-- Dancing Cat -->
+		<add npc="34352" x="87245" y="-142467" z="-1344" heading="8767" /> <!-- Dancing Cat -->
+		<add npc="34351" x="87372" y="-142490" z="-1344" heading="575" /> <!-- Dancing Cat -->
+		<add npc="34351" x="87354" y="-142180" z="-1344" heading="575" /> <!-- Dancing Cat -->
+		<add npc="34354" x="87231" y="-142217" z="-1344" heading="25151" /> <!-- Dancing Cat -->
+		<!-- Aden_group -->
+		<add npc="33295" x="147457" y="28160" z="-2272" heading="65398" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="147580" y="28033" z="-2272" heading="65398" /> <!-- Dancing Cat -->
+		<add npc="34353" x="147307" y="28162" z="-2272" heading="16246" /> <!-- Dancing Cat -->
+		<add npc="34353" x="147612" y="28158" z="-2272" heading="40822" /> <!-- Dancing Cat -->
+		<add npc="34352" x="147584" y="28283" z="-2272" heading="40822" /> <!-- Dancing Cat -->
+		<add npc="34352" x="147330" y="28037" z="-2272" heading="8054" /> <!-- Dancing Cat -->
+		<add npc="34351" x="147455" y="28005" z="-2272" heading="65398" /> <!-- Dancing Cat -->
+		<add npc="34351" x="147459" y="28315" z="-2272" heading="65398" /> <!-- Dancing Cat -->
+		<add npc="34354" x="147334" y="28287" z="-2272" heading="24438" /> <!-- Dancing Cat -->
+		<!-- Ancient_City_Arcan_group -->
+		<add npc="33295" x="207300" y="87744" z="-1104" heading="162" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="207427" y="87621" z="-1104" heading="162" /> <!-- Dancing Cat -->
+		<add npc="34353" x="207150" y="87742" z="-1104" heading="16546" /> <!-- Dancing Cat -->
+		<add npc="34353" x="207455" y="87746" z="-1104" heading="41122" /> <!-- Dancing Cat -->
+		<add npc="34352" x="207423" y="87871" z="-1120" heading="41122" /> <!-- Dancing Cat -->
+		<add npc="34352" x="207177" y="87617" z="-1104" heading="8354" /> <!-- Dancing Cat -->
+		<add npc="34351" x="207302" y="87589" z="-1104" heading="162" /> <!-- Dancing Cat -->
+		<add npc="34351" x="207298" y="87899" z="-1120" heading="162" /> <!-- Dancing Cat -->
+		<add npc="34354" x="207173" y="87867" z="-1120" heading="24738" /> <!-- Dancing Cat -->
+		<!-- Talking_Island_group -->
+		<add npc="33295" x="-114373" y="255556" z="-1512" heading="0" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="-114248" y="255431" z="-1512" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-114523" y="255556" z="-1512" heading="16384" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-114218" y="255556" z="-1512" heading="40960" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-114248" y="255681" z="-1512" heading="40960" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-114498" y="255431" z="-1512" heading="8192" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-114373" y="255401" z="-1512" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-114373" y="255711" z="-1512" heading="0" /> <!-- Dancing Cat -->
+		<add npc="34354" x="-114498" y="255681" z="-1512" heading="24576" /> <!-- Dancing Cat -->
+		<!-- Oren_group -->
+		<add npc="33295" x="82275" y="54796" z="-1520" heading="65271" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="82397" y="54668" z="-1520" heading="65271" /> <!-- Dancing Cat -->
+		<add npc="34353" x="82125" y="54800" z="-1520" heading="16119" /> <!-- Dancing Cat -->
+		<add npc="34353" x="82430" y="54792" z="-1520" heading="40695" /> <!-- Dancing Cat -->
+		<add npc="34352" x="82403" y="54918" z="-1520" heading="40695" /> <!-- Dancing Cat -->
+		<add npc="34352" x="82147" y="54674" z="-1520" heading="7927" /> <!-- Dancing Cat -->
+		<add npc="34351" x="82271" y="54641" z="-1520" heading="65271" /> <!-- Dancing Cat -->
+		<add npc="34351" x="82279" y="54951" z="-1520" heading="65271" /> <!-- Dancing Cat -->
+		<add npc="34354" x="82153" y="54924" z="-1520" heading="24311" /> <!-- Dancing Cat -->
+		<!-- Faeron_group -->
+		<add npc="34587" x="-78728" y="248969" z="-3296" heading="55621" /> <!-- Lineage II Birthday -->
+		<add npc="34354" x="-78839" y="248884" z="-3288" heading="55621" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-78737" y="248870" z="-3288" heading="55621" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-78627" y="249060" z="-3288" heading="55621" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-78648" y="248952" z="-3288" heading="55621" /> <!-- Dancing Cat -->
+		<!-- Hunter_Village_group -->
+		<add npc="34587" x="117308" y="76600" z="-2704" heading="40722" /> <!-- Lineage II Birthday -->
+		<add npc="34354" x="117208" y="76698" z="-2688" heading="40722" /> <!-- Dancing Cat -->
+		<add npc="34353" x="117209" y="76595" z="-2696" heading="40722" /> <!-- Dancing Cat -->
+		<add npc="34351" x="117412" y="76513" z="-2688" heading="40722" /> <!-- Dancing Cat -->
+		<add npc="34352" x="117303" y="76519" z="-2696" heading="40722" /> <!-- Dancing Cat -->
+		<!-- Gludin_group -->
+		<add npc="33295" x="-80750" y="149994" z="-3040" heading="16383" /> <!-- Large Light Sphere -->
+		<add npc="34354" x="-80675" y="150019" z="-3040" heading="40959" /> <!-- Dancing Cat -->
+		<add npc="34353" x="-80830" y="149964" z="-3040" heading="65535" /> <!-- Dancing Cat -->
+		<add npc="34352" x="-80790" y="150064" z="-3040" heading="52793" /> <!-- Dancing Cat -->
+		<add npc="34351" x="-80720" y="149919" z="-3040" heading="16383" /> <!-- Dancing Cat -->
+	</spawnlist>
+	<messages>
+		<add type="onEnd" text="Dancing Party: Event end!" />
+		<add type="onEnter" text="Dancing Party: Event ongoing!" />
+	</messages>
+</event>
