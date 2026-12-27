@@ -71,7 +71,7 @@ public class RequestPartyMatchList extends ClientPacket
 		if (_roomid > 0)
 		{
 			final PartyMatchRoom room = PartyMatchRoomList.getInstance().getRoom(_roomid);
-			if (room != null)
+			if ((room != null) && (_membersmax > 0) && (_minLevel <= _maxLevel))
 			{
 				// PacketLogger.info("PartyMatchRoom #" + room.getId() + " changed by " + player.getName());
 				room.setMaxMembers(_membersmax);
