@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
 
@@ -33,13 +37,14 @@ import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopItemInfo;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * Handles the client request to craft an item from a recipe shop.<br>
  * This packet triggers the creation of an item based on the selected recipe.<br>
  * It validates the player's actions and updates the game world accordingly.
- * @author Nik
+ * @author Nik, JankisLT
  */
 public class RequestRecipeShopMakeItem extends ClientPacket
 {
@@ -135,14 +140,12 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 		}
 		
 		final Long manufactureRecipeCost = recipeBook.getShopItems().get(_recipeId);
-		if (manufactureRecipeCost == null)
-		{
-			return;
-		}
 		
 		// Check if the price is the same as requested price.
-		if (_manufacturePrice != manufactureRecipeCost)
+		if ((manufactureRecipeCost == null) || (_manufacturePrice != manufactureRecipeCost))
 		{
+			player.sendPacket(SystemMessageId.THE_OWNER_OF_THE_PRIVATE_WORKSHOP_HAS_CHANGED_THE_PRICE_FOR_CREATING_THIS_ITEM_PLEASE_CHECK_THE_NEW_PRICE_BEFORE_TRYING_AGAIN);
+			player.sendPacket(new RecipeShopSellList(player, manufacturer));
 			return;
 		}
 		

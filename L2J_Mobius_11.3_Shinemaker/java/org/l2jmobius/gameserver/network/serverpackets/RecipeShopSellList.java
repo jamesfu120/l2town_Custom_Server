@@ -20,11 +20,11 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 
@@ -36,6 +36,7 @@ public class RecipeShopSellList extends ServerPacket
 {
 	private final Player _buyer;
 	private final Player _manufacturer;
+	private final Map<Integer, Long> _items;
 	
 	/**
 	 * Creates a new {@code RecipeShopSellList} packet.<br>
@@ -47,6 +48,27 @@ public class RecipeShopSellList extends ServerPacket
 	{
 		_buyer = buyer;
 		_manufacturer = manufacturer;
+		_items = manufacturer.getRecipeBook().getShopItems();
+		buyer.addScript(new ShownWorkshop(manufacturer.getObjectId(), _items));
+	}
+	
+	/**
+	 * Checks if the workshop still offers a recipe at the price the buyer saw in the last list.
+	 * @param buyer The {@code Player} who is purchasing the item.
+	 * @param manufacturer The {@code Player} who owns the workshop.
+	 * @param recipeId The unique identifier for the recipe.
+	 * @return {@code true} if the price is the same, {@code false} if it changed or the recipe is not offered.
+	 */
+	public static boolean isShownPrice(Player buyer, Player manufacturer, int recipeId)
+	{
+		final ShownWorkshop shown = buyer.getScript(ShownWorkshop.class);
+		if ((shown == null) || (shown.manufacturerId() != manufacturer.getObjectId()))
+		{
+			return false;
+		}
+		
+		final Long shownPrice = shown.items().get(recipeId);
+		return (shownPrice != null) && shownPrice.equals(manufacturer.getRecipeBook().getShopItems().get(recipeId));
 	}
 	
 	@Override
@@ -57,20 +79,21 @@ public class RecipeShopSellList extends ServerPacket
 		buffer.writeInt((int) _manufacturer.getCurrentMp()); // Creator's MP
 		buffer.writeInt(_manufacturer.getMaxMp()); // Creator's MP
 		buffer.writeLong(_buyer.getAdena()); // Buyer Adena
-		final RecipeBook recipeBook = _manufacturer.getRecipeBook();
-		if (!recipeBook.hasShop())
+		buffer.writeInt(_items.size());
+		for (Entry<Integer, Long> item : _items.entrySet())
 		{
-			buffer.writeInt(0);
+			buffer.writeInt(item.getKey());
+			buffer.writeInt(0); // CanCreate?
+			buffer.writeLong(item.getValue());
 		}
-		else
-		{
-			buffer.writeInt(recipeBook.getShopItems().size());
-			for (Entry<Integer, Long> item : recipeBook.getShopItems().entrySet())
-			{
-				buffer.writeInt(item.getKey());
-				buffer.writeInt(0); // CanCreate?
-				buffer.writeLong(item.getValue());
-			}
-		}
+	}
+	
+	/**
+	 * The last workshop list a buyer saw, a craft is refused when its price changed since.
+	 * @param manufacturerId the object id of the workshop owner
+	 * @param items the offered recipes with their prices
+	 */
+	private record ShownWorkshop(int manufacturerId, Map<Integer, Long> items)
+	{
 	}
 }

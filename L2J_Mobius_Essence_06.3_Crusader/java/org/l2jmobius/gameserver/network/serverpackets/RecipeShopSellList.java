@@ -20,9 +20,11 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.holders.player.RecipeBook;
 import org.l2jmobius.gameserver.entity.item.recipe.ManufactureItem;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -39,6 +41,7 @@ public class RecipeShopSellList extends ServerPacket
 	private final Player _manufacturer;
 	private final double _craftRate;
 	private final double _craftCritical;
+	private final List<ManufactureItem> _items;
 	
 	/**
 	 * Creates a new {@code RecipeShopSellList} packet.<br>
@@ -52,6 +55,35 @@ public class RecipeShopSellList extends ServerPacket
 		_manufacturer = manufacturer;
 		_craftRate = _manufacturer.getStat().getValue(Stat.CRAFT_RATE, 0);
 		_craftCritical = _manufacturer.getStat().getValue(Stat.CRAFTING_CRITICAL, 0);
+		_items = new ArrayList<>(manufacturer.getRecipeBook().getShopItems().values());
+		buyer.addScript(new ShownWorkshop(manufacturer.getObjectId(), _items));
+	}
+	
+	/**
+	 * Checks if the workshop still offers a recipe at the price the buyer saw in the last list.
+	 * @param buyer The {@code Player} who is purchasing the item.
+	 * @param manufacturer The {@code Player} who owns the workshop.
+	 * @param recipeId The unique identifier for the recipe.
+	 * @return {@code true} if the price is the same, {@code false} if it changed or the recipe is not offered.
+	 */
+	public static boolean isShownPrice(Player buyer, Player manufacturer, int recipeId)
+	{
+		final ShownWorkshop shown = buyer.getScript(ShownWorkshop.class);
+		final ManufactureItem offered = manufacturer.getRecipeBook().getShopItems().get(recipeId);
+		if ((shown == null) || (offered == null) || (shown.manufacturerId() != manufacturer.getObjectId()))
+		{
+			return false;
+		}
+		
+		for (ManufactureItem item : shown.items())
+		{
+			if (item.getRecipeId() == recipeId)
+			{
+				return item.getCost() == offered.getCost();
+			}
+		}
+		
+		return false;
 	}
 	
 	@Override
@@ -62,23 +94,24 @@ public class RecipeShopSellList extends ServerPacket
 		buffer.writeInt((int) _manufacturer.getCurrentMp()); // Creator's MP
 		buffer.writeInt(_manufacturer.getMaxMp()); // Creator's MP
 		buffer.writeLong(_buyer.getAdena()); // Buyer Adena
-		final RecipeBook recipeBook = _manufacturer.getRecipeBook();
-		if (!recipeBook.hasShop())
+		buffer.writeInt(_items.size());
+		for (ManufactureItem item : _items)
 		{
-			buffer.writeInt(0);
+			buffer.writeInt(item.getRecipeId());
+			buffer.writeInt(0); // CanCreate?
+			buffer.writeLong(item.getCost());
+			buffer.writeDouble(Math.min(_craftRate, 100.0));
+			buffer.writeByte(_craftCritical > 0);
+			buffer.writeDouble(Math.min(_craftCritical, 100.0));
 		}
-		else
-		{
-			buffer.writeInt(recipeBook.getShopItems().size());
-			for (ManufactureItem item : recipeBook.getShopItems().values())
-			{
-				buffer.writeInt(item.getRecipeId());
-				buffer.writeInt(0); // CanCreate?
-				buffer.writeLong(item.getCost());
-				buffer.writeDouble(Math.min(_craftRate, 100.0));
-				buffer.writeByte(_craftCritical > 0);
-				buffer.writeDouble(Math.min(_craftCritical, 100.0));
-			}
-		}
+	}
+	
+	/**
+	 * The last workshop list a buyer saw, a craft is refused when its price changed since.
+	 * @param manufacturerId the object id of the workshop owner
+	 * @param items the offered recipes with their prices
+	 */
+	private record ShownWorkshop(int manufacturerId, List<ManufactureItem> items)
+	{
 	}
 }

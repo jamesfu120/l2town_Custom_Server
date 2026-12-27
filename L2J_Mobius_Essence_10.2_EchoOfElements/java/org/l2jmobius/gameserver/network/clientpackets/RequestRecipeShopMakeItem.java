@@ -24,6 +24,8 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.managers.RecipeManager;
+import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
@@ -91,6 +93,14 @@ public class RequestRecipeShopMakeItem extends ClientPacket
 		
 		if (LocationUtil.checkIfInRange(150, player, manufacturer, true))
 		{
+			// A workshop reopened with another price charged the new one to a customer who still had the old window.
+			if (!RecipeShopSellList.isShownPrice(player, manufacturer, _recipeId))
+			{
+				player.sendPacket(SystemMessageId.THE_OWNER_OF_THE_PRIVATE_WORKSHOP_HAS_CHANGED_THE_PRICE_FOR_CREATING_THIS_ITEM_PLEASE_CHECK_THE_NEW_PRICE_BEFORE_TRYING_AGAIN);
+				player.sendPacket(new RecipeShopSellList(player, manufacturer));
+				return;
+			}
+			
 			RecipeManager.getInstance().requestManufactureItem(manufacturer, _recipeId, player);
 		}
 	}
