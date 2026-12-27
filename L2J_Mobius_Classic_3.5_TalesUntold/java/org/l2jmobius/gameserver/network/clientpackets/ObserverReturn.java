@@ -44,7 +44,11 @@ public class ObserverReturn extends ClientPacket
 		}
 		
 		final ObserverMode observerMode = player.getObserverMode();
-		if (observerMode.isActive())
+		if (observerMode.isActive() && (player.getOlympiadGameId() != -1))
+		{
+			observerMode.leaveOlympiad();
+		}
+		else if (observerMode.isActive())
 		{
 			observerMode.leave();
 			// player.teleToLocation(activeChar.getObsX(), activeChar.getObsY(), activeChar.getObsZ());
