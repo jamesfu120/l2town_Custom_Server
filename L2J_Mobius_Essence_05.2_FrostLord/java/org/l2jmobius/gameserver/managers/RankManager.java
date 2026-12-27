@@ -63,8 +63,9 @@ public class RankManager
 	private static final String SELECT_PETS = "SELECT characters.charId, pets.exp, characters.char_name, pets.level as petLevel, characters.race as char_race, characters.level as char_level, characters.clanId, pet_evolves.index, pet_evolves.level as evolveLevel, pets.item_obj_id, item_id FROM characters, items, pets, pet_evolves WHERE pets.ownerId = characters.charId AND pet_evolves.itemObjId = items.object_id AND pet_evolves.itemObjId = pets.item_obj_id AND (" + CURRENT_TIME + " - cast(characters.lastAccess as signed) < " + TIME_LIMIT + ") AND characters.accesslevel = 0 AND pets.level > 39 ORDER BY pets.exp DESC, characters.onlinetime DESC LIMIT " + PLAYER_LIMIT;
 	private static final String SELECT_CLANS = "SELECT characters.level, characters.char_name, clan_data.clan_id, clan_data.clan_level, clan_data.clan_name, clan_data.reputation_score, clan_data.exp FROM characters, clan_data WHERE characters.charId = clan_data.leader_id AND characters.clanid = clan_data.clan_id AND dissolving_expiry_time = 0 AND characters.accesslevel = 0 ORDER BY exp DESC LIMIT " + PLAYER_LIMIT;
 	
-	private static final String GET_CURRENT_CYCLE_DATA = "SELECT characters.char_name, characters.level, characters.base_class, characters.clanid, olympiad_nobles.charId, olympiad_nobles.olympiad_points, olympiad_nobles.competitions_won, olympiad_nobles.competitions_lost FROM characters, olympiad_nobles WHERE characters.charId = olympiad_nobles.charId ORDER BY olympiad_nobles.olympiad_points DESC LIMIT " + PLAYER_LIMIT;
-	private static final String GET_HEROES = "SELECT characters.charId, characters.char_name, characters.race, characters.sex, characters.base_class, characters.level, characters.clanid, olympiad_nobles_eom.competitions_won, olympiad_nobles_eom.competitions_lost, olympiad_nobles_eom.olympiad_points, heroes.legend_count, heroes.count FROM heroes, characters, olympiad_nobles_eom WHERE characters.charId = heroes.charId AND characters.charId = olympiad_nobles_eom.charId AND heroes.played = 1 AND characters.accesslevel = 0 ORDER BY olympiad_nobles_eom.olympiad_points DESC, characters.base_class ASC LIMIT " + RankManager.PLAYER_LIMIT;
+	private static final String GET_CURRENT_CYCLE_DATA = "SELECT characters.char_name, characters.level, characters.base_class, characters.clanid, olympiad_nobles.charId, olympiad_nobles.olympiad_points, olympiad_nobles.competitions_won, olympiad_nobles.competitions_lost FROM characters, olympiad_nobles WHERE characters.charId = olympiad_nobles.charId ORDER BY olympiad_nobles.olympiad_points DESC, olympiad_nobles.competitions_won DESC LIMIT " + PLAYER_LIMIT;
+	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT characters.char_name, characters.level, olympiad_nobles_eom.class_id AS base_class, characters.clanid, olympiad_nobles_eom.charId, olympiad_nobles_eom.olympiad_points, olympiad_nobles_eom.competitions_won, olympiad_nobles_eom.competitions_lost FROM characters, olympiad_nobles_eom WHERE characters.charId = olympiad_nobles_eom.charId ORDER BY olympiad_nobles_eom.olympiad_points DESC, olympiad_nobles_eom.competitions_won DESC LIMIT " + PLAYER_LIMIT;
+	private static final String GET_HEROES = "SELECT characters.charId, characters.char_name, characters.race, characters.sex, characters.base_class, characters.level, characters.clanid, olympiad_nobles_eom.competitions_won, olympiad_nobles_eom.competitions_lost, olympiad_nobles_eom.olympiad_points, heroes.legend_count, heroes.count FROM heroes, characters, olympiad_nobles_eom WHERE characters.charId = heroes.charId AND characters.charId = olympiad_nobles_eom.charId AND heroes.played = 1 AND characters.accesslevel = 0 ORDER BY olympiad_nobles_eom.olympiad_points DESC, olympiad_nobles_eom.competitions_won DESC, characters.base_class ASC LIMIT " + RankManager.PLAYER_LIMIT;
 	private static final String GET_CHARACTERS_BY_CLASS = "SELECT charId FROM characters WHERE (" + CURRENT_TIME + " - cast(lastAccess as signed) < " + TIME_LIMIT + ") AND accesslevel = 0 AND level > 39 AND characters.base_class = ? ORDER BY exp DESC, onlinetime DESC LIMIT " + PLAYER_LIMIT;
 	
 	// Rebuilt into new collections and swapped in; the previous ones become the snapshot and are never modified again.
@@ -72,6 +73,7 @@ public class RankManager
 	private volatile Map<Integer, StatSet> _snapshotList = new ConcurrentHashMap<>();
 	private volatile Map<Integer, StatSet> _mainOlyList = new ConcurrentHashMap<>();
 	private volatile Map<Integer, StatSet> _snapshotOlyList = new ConcurrentHashMap<>();
+	private volatile Map<Integer, StatSet> _previousOlyList = new ConcurrentHashMap<>();
 	private volatile List<HeroInfo> _snapshotHeroList = new ArrayList<>();
 	private volatile Map<Integer, StatSet> _mainPvpList = new ConcurrentHashMap<>();
 	private volatile Map<Integer, StatSet> _snapshotPvpList = new ConcurrentHashMap<>();
@@ -93,6 +95,7 @@ public class RankManager
 		public boolean isMale;
 		public int baseClass;
 		public int level;
+		public int heroCount;
 		public int legendCount;
 		public int competitionsWon;
 		public int competitionsLost;
@@ -100,7 +103,7 @@ public class RankManager
 		public int clanLevel;
 		public boolean isTopHero;
 		
-		HeroInfo(String charName, String clanName, int serverId, int race, boolean isMale, int baseClass, int level, int legendCount, int competitionsWon, int competitionsLost, int olympiadPoints, int clanLevel, boolean isTopHero)
+		HeroInfo(String charName, String clanName, int serverId, int race, boolean isMale, int baseClass, int level, int heroCount, int legendCount, int competitionsWon, int competitionsLost, int olympiadPoints, int clanLevel, boolean isTopHero)
 		{
 			this.charName = charName;
 			this.clanName = clanName;
@@ -109,6 +112,7 @@ public class RankManager
 			this.isMale = isMale;
 			this.baseClass = baseClass;
 			this.level = level;
+			this.heroCount = heroCount;
 			this.legendCount = legendCount;
 			this.competitionsWon = competitionsWon;
 			this.competitionsLost = competitionsLost;
@@ -136,7 +140,8 @@ public class RankManager
 	{
 		// The snapshot aliased the main map that was then cleared (no rank change ever showed) and the lists stayed empty while reloading.
 		final Map<Integer, StatSet> mainList = new ConcurrentHashMap<>();
-		final Map<Integer, StatSet> mainOlyList = new ConcurrentHashMap<>();
+		final Map<Integer, StatSet> mainOlyList = loadOlympiadRanks(GET_CURRENT_CYCLE_DATA);
+		final Map<Integer, StatSet> previousOlyList = loadOlympiadRanks(GET_PREVIOUS_CYCLE_DATA);
 		final List<HeroInfo> mainHeroList = new ArrayList<>();
 		final Map<Integer, StatSet> mainPvpList = new ConcurrentHashMap<>();
 		final Map<Integer, StatSet> mainPetList = new ConcurrentHashMap<>();
@@ -183,63 +188,6 @@ public class RankManager
 			LOGGER.log(Level.WARNING, "Could not load chars total rank data: " + this + " - " + e.getMessage(), e);
 		}
 		
-		// Load olympiad data.
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement statement = con.prepareStatement(GET_CURRENT_CYCLE_DATA))
-		{
-			try (ResultSet result = statement.executeQuery())
-			{
-				int i = 1;
-				while (result.next())
-				{
-					final StatSet stats = new StatSet();
-					final int charId = result.getInt("charId");
-					stats.set("charId", charId);
-					stats.set("name", result.getString("char_name"));
-					
-					final Clan clan = ClanTable.getInstance().getClan(result.getInt("clanid"));
-					if (clan != null)
-					{
-						stats.set("clanName", clan.getName());
-						stats.set("clanLevel", clan.getLevel());
-					}
-					else
-					{
-						stats.set("clanName", "");
-						stats.set("clanLevel", 0);
-					}
-					
-					stats.set("level", result.getInt("level"));
-					final int classId = result.getInt("base_class");
-					stats.set("classId", classId);
-					stats.set("competitions_won", result.getInt("competitions_won"));
-					stats.set("competitions_lost", result.getInt("competitions_lost"));
-					stats.set("olympiad_points", result.getInt("olympiad_points"));
-					
-					if (Hero.getInstance().getCompleteHeroes().containsKey(charId))
-					{
-						final StatSet heroStats = Hero.getInstance().getCompleteHeroes().get(charId);
-						stats.set("count", heroStats.getInt("count", 0));
-						stats.set("legend_count", heroStats.getInt("legend_count", 0));
-					}
-					else
-					{
-						stats.set("count", 0);
-						stats.set("legend_count", 0);
-					}
-					
-					loadClassRank(charId, classId, stats);
-					
-					mainOlyList.put(i, stats);
-					i++;
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.log(Level.WARNING, "Could not load olympiad total rank data: " + this + " - " + e.getMessage(), e);
-		}
-		
 		if (!Hero.getInstance().getHeroes().isEmpty())
 		{
 			try (Connection con = DatabaseFactory.getConnection();
@@ -256,13 +204,14 @@ public class RankManager
 					final boolean isMale = result.getInt("sex") != 1;
 					final int baseClass = result.getInt("base_class");
 					final int level = result.getInt("level");
+					final int heroCount = result.getInt("count");
 					final int legendCount = result.getInt("legend_count");
 					final int competitionsWon = result.getInt("competitions_won");
 					final int competitionsLost = result.getInt("competitions_lost");
 					final int olympiadPoints = result.getInt("olympiad_points");
 					final int clanLevel = (clanId > 0) ? ClanTable.getInstance().getClan(clanId).getLevel() : 0;
 					final boolean isTopHero = isFirstHero;
-					mainHeroList.add(new HeroInfo(charName, clanName, ServerConfig.SERVER_ID, race, isMale, baseClass, level, legendCount, competitionsWon, competitionsLost, olympiadPoints, clanLevel, isTopHero));
+					mainHeroList.add(new HeroInfo(charName, clanName, ServerConfig.SERVER_ID, race, isMale, baseClass, level, heroCount, legendCount, competitionsWon, competitionsLost, olympiadPoints, clanLevel, isTopHero));
 					isFirstHero = false;
 				}
 			}
@@ -386,6 +335,7 @@ public class RankManager
 		_mainList = mainList;
 		_snapshotOlyList = _mainOlyList;
 		_mainOlyList = mainOlyList;
+		_previousOlyList = previousOlyList;
 		_snapshotHeroList = mainHeroList; // Shown as the current heroes and has no rank change; an old list would be empty after a restart.
 		_snapshotPvpList = _mainPvpList;
 		_mainPvpList = mainPvpList;
@@ -396,6 +346,70 @@ public class RankManager
 		
 		_globalConsultingRankCache.clear();
 		_raceConsultingRankCache.clear();
+	}
+	
+	/**
+	 * Loads the Olympiad participants of one season, ordered by their place.
+	 * @param query the query selecting the season
+	 * @return a {@code Map} where the key is the place, starting from 1, and the value is the {@code StatSet} of the participant
+	 */
+	private Map<Integer, StatSet> loadOlympiadRanks(String query)
+	{
+		final Map<Integer, StatSet> olyList = new ConcurrentHashMap<>();
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement(query))
+		{
+			try (ResultSet result = statement.executeQuery())
+			{
+				int i = 1;
+				while (result.next())
+				{
+					final StatSet stats = new StatSet();
+					final int charId = result.getInt("charId");
+					stats.set("charId", charId);
+					stats.set("name", result.getString("char_name"));
+					
+					final Clan clan = ClanTable.getInstance().getClan(result.getInt("clanid"));
+					if (clan != null)
+					{
+						stats.set("clanName", clan.getName());
+						stats.set("clanLevel", clan.getLevel());
+					}
+					else
+					{
+						stats.set("clanName", "");
+						stats.set("clanLevel", 0);
+					}
+					
+					stats.set("level", result.getInt("level"));
+					stats.set("classId", result.getInt("base_class"));
+					stats.set("competitions_won", result.getInt("competitions_won"));
+					stats.set("competitions_lost", result.getInt("competitions_lost"));
+					stats.set("olympiad_points", result.getInt("olympiad_points"));
+					
+					if (Hero.getInstance().getCompleteHeroes().containsKey(charId))
+					{
+						final StatSet heroStats = Hero.getInstance().getCompleteHeroes().get(charId);
+						stats.set("count", heroStats.getInt("count", 0));
+						stats.set("legend_count", heroStats.getInt("legend_count", 0));
+					}
+					else
+					{
+						stats.set("count", 0);
+						stats.set("legend_count", 0);
+					}
+					
+					olyList.put(i, stats);
+					i++;
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.log(Level.WARNING, "Could not load olympiad total rank data: " + this + " - " + e.getMessage(), e);
+		}
+		
+		return olyList;
 	}
 	
 	/**
@@ -514,6 +528,15 @@ public class RankManager
 	public Map<Integer, StatSet> getSnapshotOlyList()
 	{
 		return _snapshotOlyList;
+	}
+	
+	/**
+	 * Retrieves the final Olympiad ranking of the previous season.
+	 * @return a {@code Map} where the key is the place, starting from 1, and the value is the {@code StatSet} of the participant
+	 */
+	public Map<Integer, StatSet> getPreviousOlyList()
+	{
+		return _previousOlyList;
 	}
 	
 	/**

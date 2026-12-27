@@ -25,7 +25,6 @@ import java.util.Collection;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.managers.RankManager.HeroInfo;
-import org.l2jmobius.gameserver.mechanics.olympiad.Hero;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
@@ -58,36 +57,30 @@ public class ExOlympiadHeroAndLegendInfo extends ServerPacket
 			return;
 		}
 		
-		boolean wroteCount = false;
+		// The first hero is the legend, the others follow as a list with one size in front of it.
 		for (HeroInfo hero : _heroes)
 		{
 			if (hero.isTopHero)
 			{
-				buffer.writeByte(1); // ?? shows 78 on JP
-				buffer.writeByte(1); // ?? shows 0 on JP
-			}
-			else if (!wroteCount)
-			{
-				wroteCount = true;
-				buffer.writeInt(Hero.getInstance().getHeroes().size() - 1);
+				buffer.writeShort(257); // Maximum size of the legend info, the client only checks that it is not exceeded.
 			}
 			
 			buffer.writeSizedString(hero.charName);
 			buffer.writeSizedString(hero.clanName);
 			buffer.writeInt(hero.serverId);
 			buffer.writeInt(hero.race);
-			buffer.writeInt(hero.isMale ? 1 : 0);
+			buffer.writeInt(hero.isMale ? 0 : 1); // nSex, above 0 is female
 			buffer.writeInt(hero.baseClass);
 			buffer.writeInt(hero.level);
-			buffer.writeInt(hero.legendCount);
+			buffer.writeInt(hero.isTopHero ? hero.legendCount : hero.heroCount);
 			buffer.writeInt(hero.competitionsWon);
 			buffer.writeInt(hero.competitionsLost);
 			buffer.writeInt(hero.olympiadPoints);
 			buffer.writeInt(hero.clanLevel);
 			
-			if (!hero.isTopHero)
+			if (hero.isTopHero)
 			{
-				buffer.writeInt(_heroes.size() - 1); // Write the number of additional heroes.
+				buffer.writeInt(_heroes.size() - 1); // Number of the other heroes.
 			}
 		}
 	}

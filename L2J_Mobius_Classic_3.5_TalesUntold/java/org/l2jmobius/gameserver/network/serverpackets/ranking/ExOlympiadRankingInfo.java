@@ -24,14 +24,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.config.ServerConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
-import org.l2jmobius.gameserver.entity.actor.enums.player.RankingOlympiadCategory;
-import org.l2jmobius.gameserver.entity.actor.enums.player.RankingOlympiadScope;
 import org.l2jmobius.gameserver.managers.RankManager;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
@@ -48,7 +44,7 @@ public class ExOlympiadRankingInfo extends ServerPacket
 	private final Player _player;
 	private final int _tabId;
 	private final int _rankingType;
-	private final int _unk;
+	private final int _currentSeason;
 	private final int _classId;
 	private final int _serverId;
 	private final Map<Integer, StatSet> _playerList;
@@ -57,151 +53,113 @@ public class ExOlympiadRankingInfo extends ServerPacket
 	/**
 	 * Creates a new {@code ExOlympiadRankingInfo} packet.<br>
 	 * This constructor initializes the ranking data for a specific player.<br>
-	 * It retrieves the current ranking lists from the {@code RankManager}.
+	 * It retrieves the ranking lists of the requested season from the {@code RankManager}.
 	 * @param player The {@code Player} object associated with this ranking info.
-	 * @param tabId The identifier for the ranking tab.
-	 * @param rankingType The type of ranking to display.
-	 * @param unk An unknown value used for packet compatibility.
+	 * @param tabId The ranking tab: 0 server, 1 class, 2 class on one selected server.
+	 * @param rankingType The type of ranking to display: 0 the best players, 1 the places around the player.
+	 * @param currentSeason 0 for the previous season, otherwise the current one.
 	 * @param classId The unique identifier for the character class.
 	 * @param serverId The unique identifier for the server.
 	 */
-	public ExOlympiadRankingInfo(Player player, int tabId, int rankingType, int unk, int classId, int serverId)
+	public ExOlympiadRankingInfo(Player player, int tabId, int rankingType, int currentSeason, int classId, int serverId)
 	{
 		_player = player;
 		_tabId = tabId;
 		_rankingType = rankingType;
-		_unk = unk;
+		_currentSeason = currentSeason;
 		_classId = classId;
 		_serverId = serverId;
-		_playerList = RankManager.getInstance().getOlyRankList();
-		_snapshotList = RankManager.getInstance().getSnapshotOlyList();
+		
+		final RankManager rankManager = RankManager.getInstance();
+		_playerList = currentSeason == 0 ? rankManager.getPreviousOlyList() : rankManager.getOlyRankList();
+		_snapshotList = currentSeason == 0 ? _playerList : rankManager.getSnapshotOlyList(); // A finished season has no rank changes.
 	}
 	
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_OLYMPIAD_RANKING_INFO.writeId(this, buffer);
-		buffer.writeByte(_tabId); // Tab id
-		buffer.writeByte(_rankingType); // ranking type
-		buffer.writeByte(_unk); // unk, shows 1 all time
+		buffer.writeByte(_tabId); // cRankingType
+		buffer.writeByte(_rankingType); // cRankingScope
+		buffer.writeByte(_currentSeason); // bCurrentSeason
 		buffer.writeInt(_classId); // class id (default 148) or caller class id for personal rank
 		buffer.writeInt(_serverId); // 0 - all servers, server id - for caller server
-		buffer.writeInt(933); // unk, 933 all time
-		if (!_playerList.isEmpty())
+		
+		// Another server selected in tab 2 has no players here.
+		final boolean otherServer = (_tabId == 2) && (_serverId != 0) && (_serverId != ServerConfig.SERVER_ID);
+		final List<StatSet> list = otherServer ? Collections.emptyList() : getRanking(_playerList);
+		buffer.writeInt(list.size()); // nTotalUser, the client divides each rank by it
+		
+		int fromIndex = 0;
+		int toIndex = Math.min(list.size(), _tabId == 0 ? 100 : 50);
+		if (_rankingType != 0)
 		{
-			final RankingOlympiadCategory category = RankingOlympiadCategory.values()[_tabId];
-			writeFilteredRankingData(category, category.getScopeByGroup(_rankingType), PlayerClass.getPlayerClass(_classId), buffer);
+			final int playerRank = getRank(list, _player.getObjectId());
+			fromIndex = Math.max(0, playerRank - 11);
+			toIndex = playerRank == 0 ? 0 : Math.min(list.size(), playerRank + 9);
+		}
+		
+		// The size is written for an empty list too, or the client drops the packet.
+		buffer.writeInt(toIndex - fromIndex);
+		
+		final List<StatSet> snapshot = getRanking(_snapshotList);
+		for (int index = fromIndex; index < toIndex; index++)
+		{
+			final StatSet player = list.get(index);
+			final int rank = index + 1;
+			final int previousRank = getRank(snapshot, player.getInt("charId"));
+			buffer.writeSizedString(player.getString("name")); // name
+			buffer.writeSizedString(player.getString("clanName")); // clan name
+			buffer.writeInt(rank); // rank
+			buffer.writeInt(previousRank == 0 ? rank : previousRank); // previous rank
+			buffer.writeInt(ServerConfig.SERVER_ID); // server id
+			buffer.writeInt(player.getInt("level")); // level
+			buffer.writeInt(player.getInt("classId")); // class id
+			buffer.writeInt(player.getInt("clanLevel")); // clan level
+			buffer.writeInt(player.getInt("competitions_won")); // win count
+			buffer.writeInt(player.getInt("competitions_lost")); // lose count
+			buffer.writeInt(player.getInt("olympiad_points")); // points
+			buffer.writeInt(player.getInt("count")); // hero count
+			buffer.writeInt(player.getInt("legend_count")); // legend count
 		}
 	}
 	
 	/**
-	 * Writes the filtered ranking data to the provided buffer.<br>
-	 * This method handles data for different categories and scopes.<br>
-	 * It filters players based on their class if required.
-	 * @param category The category of the ranking to write.
-	 * @param scope The scope of the ranking to write.
-	 * @param playerClass The specific class used for filtering when applicable.
-	 * @param buffer The buffer where the data will be written.
+	 * Gets the participants of the requested tab in ranking order, so the rank within the tab is the index plus one.
+	 * @param ranks The participants of the season by their place on the server.
+	 * @return The ordered {@code List} of participants, only those of the requested class in the class tabs.
 	 */
-	private void writeFilteredRankingData(RankingOlympiadCategory category, RankingOlympiadScope scope, PlayerClass playerClass, WriteBuffer buffer)
+	private List<StatSet> getRanking(Map<Integer, StatSet> ranks)
 	{
-		switch (category)
+		final List<StatSet> ranking = new ArrayList<>();
+		for (int place = 1; place <= ranks.size(); place++)
 		{
-			case SERVER:
+			final StatSet participant = ranks.get(place);
+			if ((_tabId == 0) || (participant.getInt("classId") == _classId))
 			{
-				writeScopeData(scope, new ArrayList<>(_playerList.entrySet()), new ArrayList<>(_snapshotList.entrySet()), buffer);
-				break;
-			}
-			case CLASS:
-			{
-				final int playerClassId = playerClass.getId();
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClassId).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == playerClassId).toList(), buffer);
-				break;
-			}
-		}
-	}
-	
-	/**
-	 * Writes the ranking data to the provided buffer based on the specified scope.<br>
-	 * It filters and sorts the player list according to the {@code RankingOlympiadScope}.<br>
-	 * The method also handles snapshot rank logic if available.
-	 * @param scope The scope used to determine which players to include in the output.
-	 * @param list The full list of ranking entries.
-	 * @param snapshot A list of historical ranking snapshots.
-	 * @param buffer The buffer where the serialized data will be written.
-	 */
-	private void writeScopeData(RankingOlympiadScope scope, List<Entry<Integer, StatSet>> list, List<Entry<Integer, StatSet>> snapshot, WriteBuffer buffer)
-	{
-		Entry<Integer, StatSet> playerData = list.stream().filter(it -> it.getValue().getInt("charId", 0) == _player.getObjectId()).findFirst().orElse(null);
-		final int indexOf = list.indexOf(playerData);
-		final List<Entry<Integer, StatSet>> limited;
-		switch (scope)
-		{
-			case TOP_100:
-			{
-				limited = list.stream().limit(100).toList();
-				break;
-			}
-			case ALL:
-			{
-				limited = list;
-				break;
-			}
-			case TOP_50:
-			{
-				limited = list.stream().limit(50).toList();
-				break;
-			}
-			case SELF:
-			{
-				limited = playerData == null ? Collections.emptyList() : list.subList(Math.max(0, indexOf - 10), Math.min(list.size(), indexOf + 10));
-				break;
-			}
-			default:
-			{
-				limited = Collections.emptyList();
-				break;
+				ranking.add(participant);
 			}
 		}
 		
-		buffer.writeInt(limited.size());
-		int rank = 1;
-		for (Entry<Integer, StatSet> data : limited.stream().sorted(Entry.comparingByKey()).toList())
+		return ranking;
+	}
+	
+	/**
+	 * Gets the rank of a character in an ordered list.
+	 * @param list The ordered list of participants.
+	 * @param charId The object id of the character.
+	 * @return The rank starting from 1, or 0 if the character is not in the list.
+	 */
+	private static int getRank(List<StatSet> list, int charId)
+	{
+		for (int index = 0; index < list.size(); index++)
 		{
-			int curRank = rank++;
-			final StatSet player = data.getValue();
-			buffer.writeSizedString(player.getString("name")); // Name.
-			buffer.writeSizedString(player.getString("clanName")); // Clan name.
-			buffer.writeInt(scope == RankingOlympiadScope.SELF ? data.getKey() : curRank); // Rank.
-			// A player missing from the snapshot wrote no field and shifted the packet; the previous rank only counted matches, so it was always 1.
-			boolean found = false;
-			int snapshotRank = 0;
-			for (Entry<Integer, StatSet> ssData : snapshot.stream().sorted(Entry.comparingByKey()).toList())
+			if (list.get(index).getInt("charId") == charId)
 			{
-				snapshotRank++;
-				final StatSet snapshotData = ssData.getValue();
-				if (player.getInt("charId") == snapshotData.getInt("charId"))
-				{
-					buffer.writeInt(scope == RankingOlympiadScope.SELF ? ssData.getKey() : snapshotRank); // Previous rank.
-					found = true;
-					break;
-				}
+				return index + 1;
 			}
-			
-			if (!found)
-			{
-				buffer.writeInt(scope == RankingOlympiadScope.SELF ? data.getKey() : curRank);
-			}
-			
-			buffer.writeInt(ServerConfig.SERVER_ID); // Server id.
-			buffer.writeInt(player.getInt("level")); // Level.
-			buffer.writeInt(player.getInt("classId")); // Class id.
-			buffer.writeInt(player.getInt("clanLevel")); // Clan level.
-			buffer.writeInt(player.getInt("competitions_won")); // Win count.
-			buffer.writeInt(player.getInt("competitions_lost")); // Lose count.
-			buffer.writeInt(player.getInt("olympiad_points")); // Points.
-			buffer.writeInt(player.getInt("legend_count")); // Legend count.
-			buffer.writeInt(player.getInt("count")); // Hero count.
 		}
+		
+		return 0;
 	}
 }

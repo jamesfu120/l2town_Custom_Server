@@ -148,7 +148,7 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 		
 		buffer.writeInt(year); // Year
 		buffer.writeInt(month); // Month
-		buffer.writeInt(Math.max(Olympiad.getInstance().getCurrentCycle() - 1, 0)); // cycle ?
+		buffer.writeInt(Olympiad.getInstance().getCurrentCycle()); // nSeason, the same number as in the Olympiad record.
 		buffer.writeInt(currentPlace); // Place on current cycle ?
 		buffer.writeInt(currentWins); // Wins
 		buffer.writeInt(currentLoses); // Loses
