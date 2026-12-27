@@ -133,12 +133,13 @@ public class RequestBRBuyProduct extends ClientPacket
 			if (item.getAccountDailyLimit() > 0)
 			{
 				final String dailyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId();
-				player.getAccountVariables().set(dailyCountKey, player.getAccountVariables().getInt(dailyCountKey, 0) + (item.getCount() * _count));
+				player.getAccountVariables().set(dailyCountKey, player.getAccountVariables().getInt(dailyCountKey, 0) + _count);
 			}
-			else if (item.getAccountBuyLimit() > 0)
+			
+			if (item.getAccountBuyLimit() > 0)
 			{
 				final String buyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId();
-				player.getAccountVariables().set(buyCountKey, player.getAccountVariables().getInt(buyCountKey, 0) + (item.getCount() * _count));
+				player.getAccountVariables().set(buyCountKey, player.getAccountVariables().getInt(buyCountKey, 0) + _count);
 			}
 			
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.SUCCESS));
