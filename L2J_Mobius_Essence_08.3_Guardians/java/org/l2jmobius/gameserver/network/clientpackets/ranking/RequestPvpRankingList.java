@@ -54,6 +54,6 @@ public class RequestPvpRankingList extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExPvpRankingList(player, _season, _tabId, _type, _race, player.getBaseClass()));
+		player.sendPacket(new ExPvpRankingList(player, _season, _tabId, _type, _race));
 	}
 }

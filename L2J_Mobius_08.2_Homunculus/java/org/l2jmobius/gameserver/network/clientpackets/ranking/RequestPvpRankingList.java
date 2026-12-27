@@ -35,7 +35,6 @@ public class RequestPvpRankingList extends ClientPacket
 	private int _tabId;
 	private int _type;
 	private int _race;
-	private int _class;
 	
 	@Override
 	protected void readImpl()
@@ -44,7 +43,6 @@ public class RequestPvpRankingList extends ClientPacket
 		_tabId = readByte();
 		_type = readByte();
 		_race = readInt();
-		_class = readInt();
 	}
 	
 	@Override
@@ -56,6 +54,6 @@ public class RequestPvpRankingList extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExPvpRankingList(player, _season, _tabId, _type, _race, _class));
+		player.sendPacket(new ExPvpRankingList(player, _season, _tabId, _type, _race));
 	}
 }
