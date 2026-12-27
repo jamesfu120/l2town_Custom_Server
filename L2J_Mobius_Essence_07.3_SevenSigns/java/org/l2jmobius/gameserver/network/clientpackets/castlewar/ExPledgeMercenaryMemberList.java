@@ -20,6 +20,7 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.castlewar;
 
+import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryPledgeMemberList;
@@ -45,6 +46,12 @@ public class ExPledgeMercenaryMemberList extends ClientPacket
 	{
 		final Player player = getPlayer();
 		if (player == null)
+		{
+			return;
+		}
+		
+		// The clan can be dissolved while the siege window is still open.
+		if (ClanTable.getInstance().getClan(_pledgeId) == null)
 		{
 			return;
 		}
