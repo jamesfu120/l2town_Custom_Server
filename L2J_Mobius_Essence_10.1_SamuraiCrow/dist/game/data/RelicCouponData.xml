@@ -297,9 +297,9 @@
 	<!-- Gacha Coupons - 1 Time -->
 	<coupon itemId="100814" summonCount="1"> <!-- Doll Summon Coupon (Common - Superior) - 1 time (Sealed) -->
 		<chanceGroups>
-			<chanceGroups grade="COMMON" chance="50" />
-			<chanceGroups grade="ENHANCED" chance="30" />
-			<chanceGroups grade="SUPERIOR" chance="20" />
+			<group grade="COMMON" chance="50" />
+			<group grade="ENHANCED" chance="30" />
+			<group grade="SUPERIOR" chance="20" />
 		</chanceGroups>
 		<disabledDolls>
 			<disabled id="121" /> <!-- Common Vulcan Doll -->
@@ -543,7 +543,7 @@
 			<disabled id="117" /> <!-- Rare Ferion Doll -->
 		</disabledDolls>
 	</coupon>
-	<coupon itemId="101318" summonCount="1"> <!-- Doll Summon Coupon (Enhanced - Superior) - 1 time (Sealed) -->
+	<coupon itemId="101319" summonCount="1"> <!-- Doll Summon Coupon (Enhanced - Superior) - 1 time (Sealed) -->
 		<chanceGroups>
 			<group grade="ENHANCED" chance="70" />
 			<group grade="SUPERIOR" chance="30" />
@@ -1235,7 +1235,7 @@
 			<disabled id="116" /> <!-- Superior Ferion Doll -->
 		</disabledDolls>
 	</coupon>
-	<coupon itemId="103668" summonCount="1"> <!-- Legendary Doll Summon Coupon - Special February Pass (Time Limited) -->
+	<coupon itemId="103676" summonCount="1"> <!-- Legendary Doll Summon Coupon - Special February Pass (Time Limited) -->
 		<chanceGroups>
 			<group grade="LEGENDARY" chance="100" />
 		</chanceGroups>
@@ -1510,7 +1510,7 @@
 			<group grade="MYTHIC" chance="100" />
 		</chanceGroups>
 	</coupon>
-	<coupon itemId="105528" summonCount="1"> <!-- Doll Summon Coupon (Heroic - Legendary) - 1-time (Time Limited) -->
+	<coupon itemId="105533" summonCount="1"> <!-- Doll Summon Coupon (Heroic - Legendary) - 1-time (Time Limited) -->
 		<chanceGroups>
 			<group grade="HEROIC" chance="80" />
 			<group grade="LEGENDARY" chance="20" />
@@ -1790,6 +1790,7 @@
 			<chanceRoll dollId="50" chance="25" /> <!-- Enhanced Queen Ant Doll -->
 			<chanceRoll dollId="56" chance="25" /> <!-- Enhanced Orfen Doll -->
 			<chanceRoll dollId="62" chance="25" /> <!-- Enhanced Core Doll -->
+			<chanceRoll dollId="68" chance="25" /> <!-- Enhanced Zaken Doll -->
 			<chanceRoll dollId="74" chance="25" /> <!-- Enhanced Frintezza Doll -->
 			<chanceRoll dollId="80" chance="25" /> <!-- Enhanced Baium Doll -->
 			<chanceRoll dollId="86" chance="25" /> <!-- Enhanced Antharas Doll -->

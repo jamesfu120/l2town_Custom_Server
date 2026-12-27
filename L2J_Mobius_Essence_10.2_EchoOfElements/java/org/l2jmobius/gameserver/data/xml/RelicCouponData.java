@@ -51,6 +51,9 @@ public class RelicCouponData implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(RelicCouponData.class.getName());
 	
+	// The client shows 8 decimals, this is 100%.
+	private static final long FULL_CHANCE = 10_000_000_000L;
+	
 	private static final Map<Integer, RelicCouponHolder> RELIC_COUPONS = new HashMap<>();
 	private static final Map<Integer, LinkedHashMap<Integer, Long>> CACHED_CHANCES = new LinkedHashMap<>();
 	
@@ -195,26 +198,9 @@ public class RelicCouponData implements IXmlReader
 			return couponRelicId;
 		}
 		
-		final Map<RelicGrade, Integer> grades = new HashMap<>();
-		grades.putAll(coupon.getCouponRelicGrades());
-		final int MAX_ATTEMPTS = 1000;
-		int curAttempt = 0;
-		if (!grades.isEmpty())
+		final RelicGrade rolledGrade = rollByChance(coupon.getCouponRelicGrades());
+		if (rolledGrade != null)
 		{
-			RelicGrade rolledGrade = null;
-			while (rolledGrade == null)
-			{
-				curAttempt++;
-				for (Entry<RelicGrade, Integer> entry : grades.entrySet())
-				{
-					if ((Math.max(1, entry.getValue()) < Rnd.get(100)) || (curAttempt > MAX_ATTEMPTS))
-					{
-						rolledGrade = entry.getKey();
-						break;
-					}
-				}
-			}
-			
 			final List<RelicDataHolder> relicsByGrade = new ArrayList<>();
 			relicsByGrade.addAll(RelicData.getInstance().getRelicsByGrade(rolledGrade).stream().filter(r -> !coupon.getDisabledIds().contains(r.getRelicId())).toList());
 			final long totalWeight = relicsByGrade.stream().mapToLong(RelicDataHolder::getSummonChance).sum();
@@ -236,25 +222,51 @@ public class RelicCouponData implements IXmlReader
 			}
 		}
 		
-		if (!coupon.getChanceRolls().isEmpty())
+		final Integer rolledRelicId = rollByChance(coupon.getChanceRolls());
+		return rolledRelicId != null ? rolledRelicId : 0;
+	}
+	
+	/**
+	 * Selects one key, each being as likely as its share of the sum of all chances.
+	 * @param <T> The type of the keys.
+	 * @param chances The chance of each key, the sum does not have to be 100.
+	 * @return The selected key, or {@code null} if there is nothing to select.
+	 */
+	private <T> T rollByChance(Map<T, Integer> chances)
+	{
+		final int totalChance = sumChances(chances);
+		if (totalChance <= 0)
 		{
-			curAttempt = 0;
-			final Map<Integer, Integer> chanceRolls = new HashMap<>();
-			chanceRolls.putAll(chanceRolls);
-			while (true)
+			return null;
+		}
+		
+		int random = Rnd.get(totalChance);
+		for (Entry<T, Integer> entry : chances.entrySet())
+		{
+			random -= entry.getValue();
+			if (random < 0)
 			{
-				curAttempt++;
-				for (Entry<Integer, Integer> entry : chanceRolls.entrySet())
-				{
-					if ((entry.getValue() < Rnd.get(100)) || (curAttempt > MAX_ATTEMPTS))
-					{
-						return entry.getKey();
-					}
-				}
+				return entry.getKey();
 			}
 		}
 		
-		return 0;
+		return null;
+	}
+	
+	/**
+	 * Calculates the sum of all chances.
+	 * @param chances The chance of each key.
+	 * @return The sum of the chances.
+	 */
+	private int sumChances(Map<?, Integer> chances)
+	{
+		int totalChance = 0;
+		for (int chance : chances.values())
+		{
+			totalChance += chance;
+		}
+		
+		return totalChance;
 	}
 	
 	/**
@@ -271,36 +283,36 @@ public class RelicCouponData implements IXmlReader
 			final int holderRelicId = holder.getRelicId();
 			if (holderRelicId != 0)
 			{
-				results.put(holderRelicId, 10_000_000_000L);
+				results.put(holderRelicId, FULL_CHANCE);
 			}
 			
-			final Map<RelicGrade, Integer> grades = new HashMap<>();
-			grades.putAll(holder.getCouponRelicGrades());
-			if (!grades.isEmpty())
+			// Same odds as the roll: the share of the grade, then the summon chance of the relic within that grade.
+			final Map<RelicGrade, Integer> grades = holder.getCouponRelicGrades();
+			final double totalGradeChance = sumChances(grades);
+			for (Entry<RelicGrade, Integer> entry : grades.entrySet())
 			{
-				final Map<Integer, Integer> tempResults = new HashMap<>();
-				for (Entry<RelicGrade, Integer> entry : grades.entrySet())
+				final List<RelicDataHolder> relics = new ArrayList<>();
+				double totalWeight = 0;
+				for (RelicDataHolder relic : RelicData.getInstance().getRelicsByGrade(entry.getKey()))
 				{
-					for (RelicDataHolder rh : RelicData.getInstance().getRelicsByGrade(entry.getKey()).stream().filter(r -> !holder.getDisabledIds().contains(r.getRelicId())).toList())
+					if ((relic.getSummonChance() > 0) && !holder.getDisabledIds().contains(relic.getRelicId()))
 					{
-						tempResults.put(rh.getRelicId(), entry.getValue());
+						relics.add(relic);
+						totalWeight += relic.getSummonChance();
 					}
 				}
 				
-				for (Entry<Integer, Integer> entry : tempResults.entrySet())
+				for (RelicDataHolder relic : relics)
 				{
-					results.put(entry.getKey(), (entry.getValue() * 100_000_000L) / tempResults.size());
+					results.put(relic.getRelicId(), Math.round(FULL_CHANCE * (entry.getValue() / totalGradeChance) * (relic.getSummonChance() / totalWeight)));
 				}
 			}
 			
-			if (!holder.getChanceRolls().isEmpty())
+			final Map<Integer, Integer> chanceRolls = holder.getChanceRolls();
+			final double totalRollChance = sumChances(chanceRolls);
+			for (Entry<Integer, Integer> entry : chanceRolls.entrySet())
 			{
-				final Map<Integer, Integer> chanceRolls = new HashMap<>();
-				chanceRolls.putAll(chanceRolls);
-				for (Entry<Integer, Integer> entry : chanceRolls.entrySet())
-				{
-					results.put(entry.getKey(), entry.getValue() * 10_000_000L);
-				}
+				results.put(entry.getKey(), Math.round(FULL_CHANCE * (entry.getValue() / totalRollChance)));
 			}
 			
 			LinkedHashMap<Integer, Long> sortedRelics = results.entrySet().stream().sorted(Map.Entry.<Integer, Long> comparingByValue(Comparator.reverseOrder())).collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (e1, _) -> e1, LinkedHashMap::new));
