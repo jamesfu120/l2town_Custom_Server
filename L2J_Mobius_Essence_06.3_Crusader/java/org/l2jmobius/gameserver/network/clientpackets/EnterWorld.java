@@ -154,6 +154,7 @@ import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExBloodyCoinCoun
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameUILauncher;
 import org.l2jmobius.gameserver.network.serverpackets.magiclamp.ExMagicLampExpInfoUI;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadInfo;
+import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchMakingResult;
 import org.l2jmobius.gameserver.network.serverpackets.pledgedonation.ExPledgeContributionList;
 import org.l2jmobius.gameserver.network.serverpackets.randomcraft.ExCraftInfo;
 import org.l2jmobius.gameserver.network.serverpackets.settings.ExItemAnnounceSetting;
@@ -697,6 +698,8 @@ public class EnterWorld extends ClientPacket
 		{
 			player.sendPacket(new ExOlympiadInfo(0, 0));
 		}
+		
+		player.sendPacket(new ExOlympiadMatchMakingResult(1, 0)); // The client keeps the registration of the previous character.
 		
 		player.broadcastUserInfo();
 		

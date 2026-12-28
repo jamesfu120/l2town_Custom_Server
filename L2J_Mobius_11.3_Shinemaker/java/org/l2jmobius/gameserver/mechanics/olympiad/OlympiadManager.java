@@ -31,11 +31,13 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.gameserver.config.OlympiadConfig;
 import org.l2jmobius.gameserver.config.custom.DualboxCheckConfig;
 import org.l2jmobius.gameserver.data.enums.CategoryType;
+import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.AntiFeedManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchMakingResult;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
@@ -120,9 +122,32 @@ public class OlympiadManager
 	 */
 	protected void clearRegistered()
 	{
+		// Whoever is still in the queue would see the registration animation again on the next day.
+		stopRegistrationAnimation(_nonClassBasedRegisters);
+		for (Set<Integer> queue : _classBasedRegisters.values())
+		{
+			stopRegistrationAnimation(queue);
+		}
+		
 		_nonClassBasedRegisters.clear();
 		_classBasedRegisters.clear();
 		AntiFeedManager.getInstance().clear(AntiFeedManager.OLYMPIAD_ID);
+	}
+	
+	/**
+	 * Stops the registration animation of the players in a queue.
+	 * @param queue the object ids of the players
+	 */
+	private static void stopRegistrationAnimation(Set<Integer> queue)
+	{
+		for (Integer objectId : queue)
+		{
+			final Player player = World.getPlayer(objectId);
+			if (player != null)
+			{
+				player.sendPacket(new ExOlympiadMatchMakingResult(1, 0));
+			}
+		}
 	}
 	
 	/**

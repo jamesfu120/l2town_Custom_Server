@@ -165,6 +165,7 @@ import org.l2jmobius.gameserver.network.serverpackets.huntpass.HuntPassSimpleInf
 import org.l2jmobius.gameserver.network.serverpackets.limitshop.ExBloodyCoinCount;
 import org.l2jmobius.gameserver.network.serverpackets.mablegame.ExMableGameUILauncher;
 import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadInfo;
+import org.l2jmobius.gameserver.network.serverpackets.olympiad.ExOlympiadMatchMakingResult;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionInfo;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsExchangeList;
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
@@ -758,6 +759,8 @@ public class EnterWorld extends ClientPacket
 		{
 			player.sendPacket(new ExOlympiadInfo(0));
 		}
+		
+		player.sendPacket(new ExOlympiadMatchMakingResult(1, 0)); // The client keeps the registration of the previous character.
 		
 		// Send packet if Conquest is opened.
 		player.sendPacket(new ExDethroneSeasonInfo(ConquestConfig.CONQUEST_SYSTEM_ENABLED && (GlobalVariablesManager.getInstance().getBoolean("CONQUEST_AVAILABLE", false))));
