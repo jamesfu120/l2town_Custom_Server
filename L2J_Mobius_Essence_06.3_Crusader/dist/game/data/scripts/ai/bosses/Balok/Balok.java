@@ -925,8 +925,7 @@ public class Balok extends Script
 	/**
 	 * Handles the logic when a player logs into the game.<br>
 	 * It checks if an event is currently in progress.<br>
-	 * If active, it sends a HUD packet to the {@code Player}.<br>
-	 * It also broadcasts boss information to all online players.
+	 * If active, it sends the HUD and boss information packets to the {@code Player}.
 	 * @param event The {@code OnPlayerLogin} event containing player data.
 	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
@@ -945,7 +944,7 @@ public class Balok extends Script
 		}
 		
 		player.sendPacket(new BalrogWarHud(_status, _stage));
-		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
+		player.sendPacket(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
 	/**

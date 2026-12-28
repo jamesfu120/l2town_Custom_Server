@@ -69,7 +69,7 @@ public class ExBalrogWarGetReward extends ClientPacket
 		}
 		
 		player.addItem(ItemProcessType.REWARD, reward, count, player, true);
-		player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, -1);
+		player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, 2); // Reward received.
 		player.sendPacket(new BalrogWarGetReward(true));
 	}
 }
