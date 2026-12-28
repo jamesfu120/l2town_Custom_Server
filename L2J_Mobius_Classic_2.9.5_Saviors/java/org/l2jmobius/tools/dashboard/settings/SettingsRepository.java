@@ -52,6 +52,7 @@ public final class SettingsRepository
 		ControlCenterSettings.ALERT_DISK_FREE_PERCENT,
 		ControlCenterSettings.SERVICE_SHUTDOWN_TIMEOUT_SECONDS,
 		ControlCenterSettings.SERVICE_AUTO_START_LOGIN,
+		ControlCenterSettings.STARTUP_ERROR_NOTIFICATIONS,
 		ControlCenterSettings.SERVICE_JAVA_PATH,
 		ControlCenterSettings.MANAGEMENT_CONTROL_TOKEN,
 		ControlCenterSettings.LOGIN_PORT,
@@ -160,6 +161,7 @@ public final class SettingsRepository
 		appendSection(text, "SERVICE CONTROL");
 		appendSetting(text, values, ControlCenterSettings.SERVICE_SHUTDOWN_TIMEOUT_SECONDS, "Maximum time to wait for a managed service to stop gracefully.", "Seconds. Valid range: 5-300. Default: 30.");
 		appendSetting(text, values, ControlCenterSettings.SERVICE_AUTO_START_LOGIN, "Start Login Server automatically when Game Server requires it.", "Values: true / false. Default: true.");
+		appendSetting(text, values, ControlCenterSettings.STARTUP_ERROR_NOTIFICATIONS, "Show a desktop notification when a server logs errors or warnings while starting.", "Values: true / false. Default: true.");
 		appendComment(text, "Optional full path to the Java executable used to launch managed services.");
 		appendComment(text, "Leave empty to use JAVA_HOME or the Java runtime running the Control Center.");
 		appendProperty(text, ControlCenterSettings.SERVICE_JAVA_PATH, values.getProperty(ControlCenterSettings.SERVICE_JAVA_PATH, ""));
@@ -321,6 +323,7 @@ public final class SettingsRepository
 		values.setProperty(ControlCenterSettings.ALERT_DISK_FREE_PERCENT, "10");
 		values.setProperty(ControlCenterSettings.SERVICE_SHUTDOWN_TIMEOUT_SECONDS, "30");
 		values.setProperty(ControlCenterSettings.SERVICE_AUTO_START_LOGIN, "true");
+		values.setProperty(ControlCenterSettings.STARTUP_ERROR_NOTIFICATIONS, "true");
 		values.setProperty(ControlCenterSettings.SERVICE_JAVA_PATH, "");
 		values.setProperty(ControlCenterSettings.MANAGEMENT_CONTROL_TOKEN, "");
 		values.setProperty(ControlCenterSettings.LOGIN_PORT, "2106");

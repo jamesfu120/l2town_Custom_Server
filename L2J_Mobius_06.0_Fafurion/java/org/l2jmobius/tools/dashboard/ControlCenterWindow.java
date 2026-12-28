@@ -66,6 +66,9 @@ public final class ControlCenterWindow extends JFrame
 		_lifecycle.setCloseGuard(workspace::prepareForClose);
 		setContentPane(workspace);
 		workspace.open("dashboard");
+		final Runnable openLogs = () -> workspace.open("logs");
+		_login.addObserver(new StartupErrorNotifier(settings, this, "Login Server", openLogs));
+		_game.addObserver(new StartupErrorNotifier(settings, this, "Game Server", openLogs));
 	}
 	
 	private void applyFrameSettings()

@@ -58,11 +58,40 @@ public final class GeneralPreferencesPanel extends JPanel
 		final JPanel cards = DashboardUiFactory.panel(new GridBagLayout());
 		place(cards, preferenceCard("Dashboard configuration", "Open the local Dashboard.ini configuration file.", "Open configuration", GlyphIcon.Kind.SETTINGS, this::openConfiguration), 0);
 		place(cards, preferenceCard("Window position", "Forget the saved position and size for the next dashboard launch.", "Reset window", GlyphIcon.Kind.RESTART, this::resetWindow), 1);
-		place(cards, preferenceCard("About", "Product information, author, managed services, metrics, and observability.", "Show information", GlyphIcon.Kind.INFO, this::showAbout), 2);
+		place(cards, preferenceCard("Startup notifications", "Show a desktop notification when a server logs errors or warnings while starting.", startupNotificationsButton()), 2);
+		place(cards, preferenceCard("About", "Product information, author, managed services, metrics, and observability.", "Show information", GlyphIcon.Kind.INFO, this::showAbout), 3);
 		add(cards, BorderLayout.CENTER);
 	}
 	
 	private SurfacePanel preferenceCard(String heading, String description, String actionText, GlyphIcon.Kind icon, Runnable action)
+	{
+		final DashboardActionButton button = new DashboardActionButton(actionText, ControlCenterIcons.create(icon, 14, ControlCenterTheme.TEXT_BRIGHT), ControlCenterTheme.ACCENT, false);
+		button.addActionListener(event -> action.run());
+		return preferenceCard(heading, description, button);
+	}
+	
+	private DashboardActionButton startupNotificationsButton()
+	{
+		final DashboardActionButton button = new DashboardActionButton(_settings.isStartupErrorNotificationsEnabled() ? "Enabled" : "Disabled", ControlCenterIcons.create(GlyphIcon.Kind.INFO, 14, ControlCenterTheme.TEXT_BRIGHT), ControlCenterTheme.ACCENT, false);
+		button.addActionListener(event ->
+		{
+			try
+			{
+				final boolean enabled = !_settings.isStartupErrorNotificationsEnabled();
+				_settings.set(ControlCenterSettings.STARTUP_ERROR_NOTIFICATIONS, enabled);
+				button.setText(enabled ? "Enabled" : "Disabled");
+				SettingsRepository.save(_settings);
+			}
+			catch (Exception e)
+			{
+				showError("Preferences", e);
+			}
+		});
+		
+		return button;
+	}
+	
+	private SurfacePanel preferenceCard(String heading, String description, DashboardActionButton button)
 	{
 		final SurfacePanel card = new SurfacePanel(12, ControlCenterTheme.SURFACE, ControlCenterTheme.BORDER);
 		card.setLayout(new GridBagLayout());
@@ -74,8 +103,6 @@ public final class GeneralPreferencesPanel extends JPanel
 		text.anchor = GridBagConstraints.WEST;
 		text.insets = new Insets(12, 14, 12, 10);
 		card.add(DashboardUiFactory.title(heading, description), text);
-		final DashboardActionButton button = new DashboardActionButton(actionText, ControlCenterIcons.create(icon, 14, ControlCenterTheme.TEXT_BRIGHT), ControlCenterTheme.ACCENT, false);
-		button.addActionListener(event -> action.run());
 		final GridBagConstraints buttonConstraints = new GridBagConstraints();
 		buttonConstraints.gridx = 1;
 		buttonConstraints.gridy = 0;
@@ -94,9 +121,9 @@ public final class GeneralPreferencesPanel extends JPanel
 		constraints.anchor = GridBagConstraints.NORTH;
 		constraints.insets = new Insets(row == 0 ? 0 : 4, 0, 4, 0);
 		parent.add(card, constraints);
-		if (row == 2)
+		if (row == 3)
 		{
-			constraints.gridy = 3;
+			constraints.gridy = 4;
 			constraints.weighty = 1;
 			constraints.fill = GridBagConstraints.BOTH;
 			parent.add(new JPanel(), constraints);

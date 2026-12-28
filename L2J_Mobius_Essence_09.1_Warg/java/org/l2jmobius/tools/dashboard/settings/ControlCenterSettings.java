@@ -42,6 +42,7 @@ public final class ControlCenterSettings
 	public static final String ALERT_DISK_FREE_PERCENT = "AlertDiskFreePercent";
 	public static final String SERVICE_SHUTDOWN_TIMEOUT_SECONDS = "ServiceShutdownTimeoutSeconds";
 	public static final String SERVICE_AUTO_START_LOGIN = "ServiceAutoStartLogin";
+	public static final String STARTUP_ERROR_NOTIFICATIONS = "StartupErrorNotifications";
 	public static final String SERVICE_JAVA_PATH = "ServiceJavaPath";
 	public static final String MANAGEMENT_CONTROL_TOKEN = "ManagementControlToken";
 	public static final String LOGIN_PORT = "LoginPort";
@@ -124,6 +125,11 @@ public final class ControlCenterSettings
 	public boolean isLoginAutoStartEnabled()
 	{
 		return Boolean.parseBoolean(_values.getProperty(SERVICE_AUTO_START_LOGIN, "true"));
+	}
+	
+	public boolean isStartupErrorNotificationsEnabled()
+	{
+		return Boolean.parseBoolean(_values.getProperty(STARTUP_ERROR_NOTIFICATIONS, "true"));
 	}
 	
 	public String getJavaExecutableOverride()

@@ -24,6 +24,7 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.logging.Formatter;
+import java.util.logging.Level;
 import java.util.logging.LogRecord;
 
 import org.l2jmobius.commons.util.StringUtil;
@@ -35,6 +36,7 @@ import org.l2jmobius.commons.util.TraceUtil;
 public class ConsoleLogFormatter extends Formatter
 {
 	private static final DateTimeFormatter _dateFormat = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss");
+	private static final boolean DASHBOARD = System.getenv("L2J_DASHBOARD_TOKEN") != null;
 	
 	/**
 	 * Formats a log record for console output, prefixing a timestamp and appending the stack trace when an exception is present.
@@ -45,7 +47,16 @@ public class ConsoleLogFormatter extends Formatter
 	public String format(LogRecord record)
 	{
 		final StringBuilder output = new StringBuilder(128);
-		StringUtil.append(output, "[", _dateFormat.format(Instant.ofEpochMilli(record.getMillis()).atZone(ZoneId.systemDefault())), "] " + record.getMessage(), System.lineSeparator());
+		StringUtil.append(output, "[", _dateFormat.format(Instant.ofEpochMilli(record.getMillis()).atZone(ZoneId.systemDefault())), "] ");
+		
+		// The Dashboard sorts console lines by their level.
+		final Level level = record.getLevel();
+		if (DASHBOARD && (level.intValue() >= Level.WARNING.intValue()))
+		{
+			StringUtil.append(output, "[", level.getName(), "] ");
+		}
+		
+		StringUtil.append(output, record.getMessage(), System.lineSeparator());
 		
 		if (record.getThrown() != null)
 		{
