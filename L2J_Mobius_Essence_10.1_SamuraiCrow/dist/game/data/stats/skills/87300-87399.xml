@@ -847,6 +847,14 @@
 		</mpConsume>
 		<reuseDelay>20000</reuseDelay>
 		<reuseDelayGroup>87309</reuseDelayGroup>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="TriggerSkillByDualRange">
 				<closeSkill>87421</closeSkill> <!-- Clone Dance -->
@@ -2178,6 +2186,12 @@
 		<mpConsume>100</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+				</weaponType>
+			</condition>
 			<condition name="OpBlink">
 				<direction>BACK</direction>
 				<range>500</range>
@@ -2348,6 +2362,14 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>200</mpConsume>
 		<reuseDelay>180000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>DAGGER</item>
+					<item>DUALDAGGER</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="CallSkill" fromLevel="2" toLevel="2">
 				<skillId>87475</skillId> <!-- Time Distortion -->
