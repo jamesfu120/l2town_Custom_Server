@@ -89,6 +89,7 @@ public class SevenSignsDungeons extends Script
 	private static final SpawnTemplate WITCHES_SPAWNS = SpawnData.getInstance().getSpawnByName("CatacombOfTheWitch");
 	
 	private static boolean _active = false;
+	private static boolean _announced = false; // The HUD is shown from the announcement, 5 minutes before the dungeons open.
 	
 	/**
 	 * Private constructor for the {@code SevenSignsDungeons} class.<br>
@@ -196,6 +197,7 @@ public class SevenSignsDungeons extends Script
 			case "DISABLE_DUNGEONS":
 			{
 				_active = false;
+				_announced = false;
 				
 				World.broadcastToAllOnlinePlayers(new PopupEventHud(PopupEventHud.CATACOMBS, false));
 				
@@ -266,6 +268,7 @@ public class SevenSignsDungeons extends Script
 	 */
 	private void announce()
 	{
+		_announced = true;
 		World.broadcastToAllOnlinePlayers(new PopupEventHud(PopupEventHud.CATACOMBS, true));
 		World.broadcastToAllOnlinePlayers(new ExShowScreenMessage(NpcStringId.IN_5_MINUTES_MONSTERS_WILL_APPEAR_IN_A_SEVEN_SIGNS_DUNGEON_YOU_HAVE_30_MINUTES_TO_KILL_THEM, ExShowScreenMessage.TOP_CENTER, 10000, true));
 		startScriptTimer("ANNOUNCE_TELEPORT", 16000);
@@ -292,14 +295,14 @@ public class SevenSignsDungeons extends Script
 	
 	/**
 	 * Handles logic when a player logs into the game.<br>
-	 * This method checks if the script is active and sends a popup hud to the player.
+	 * This method checks if the event is announced and sends a popup hud to the player.
 	 * @param event The {@code OnPlayerLogin} event containing the player data.
 	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
 	{
-		if (!_active)
+		if (!_announced)
 		{
 			return;
 		}
