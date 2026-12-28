@@ -49,7 +49,6 @@ import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.mechanics.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.mechanics.script.Script;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.NpcStringId;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.MailType;
@@ -809,14 +808,14 @@ public class Balok extends Script
 	}
 	
 	/**
-	 * Ends the current battle and distributes rewards.<br>
+	 * Ends the current battle and sets the reward players can claim.<br>
 	 * Updates all boss statuses to a finished state.<br>
 	 * Clears active mobs and broadcasts the final results to players.<br>
 	 * Schedules the top ranking reward distribution after 40 minutes.
 	 */
 	public void finishAndReward()
 	{
-		// Only a running battle can end, a second call would give the rewards again.
+		// Only a running battle can end, a second call would pick another reward.
 		if (_status != 2)
 		{
 			return;
@@ -869,16 +868,6 @@ public class Balok extends Script
 		
 		interBossesStatus();
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
-		for (Player player : World.getPlayers())
-		{
-			if (BattleWithBalokManager.getInstance().getMonsterPoints(player) < 1000)
-			{
-				continue;
-			}
-			
-			player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, 1);
-		}
-		
 		// Forty minutes before the top ranking rewards.
 		startScriptTimer("TOP_RANKING_REWARD_FINISH", 2400000);
 	}

@@ -23,7 +23,6 @@ package org.l2jmobius.gameserver.network.serverpackets.balok;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.managers.BattleWithBalokManager;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
@@ -39,13 +38,13 @@ public class BalrogWarShowUI extends ServerPacket
 	private final int _personalPoints;
 	private final long _globalPoints;
 	private final int _rank;
-	private final int _active;
 	private final int _reward;
+	private final int _rewardCount;
+	private final int _rewardState;
 	
 	/**
 	 * Initializes the UI data for a player participating in the Balrog War.<br>
-	 * This constructor fetches points, ranks, and rewards from {@code BattleWithBalokManager}.<br>
-	 * It also retrieves specific variables from the {@code Player} object.
+	 * This constructor fetches points, ranks and rewards from {@code BattleWithBalokManager}.
 	 * @param player The {@code Player} who will receive this UI update.
 	 */
 	public BalrogWarShowUI(Player player)
@@ -55,9 +54,8 @@ public class BalrogWarShowUI extends ServerPacket
 		_globalPoints = BattleWithBalokManager.getInstance().getGlobalPoints();
 		_rank = _personalPoints < 1 ? 0 : BattleWithBalokManager.getInstance().getPlayerRank(_player);
 		_reward = BattleWithBalokManager.getInstance().getReward();
-		
-		// The reward of an older battle cannot be claimed.
-		_active = (_reward > 0) && (_personalPoints >= 1000) ? _player.getVariables().getInt(PlayerVariables.BALOK_AVAILABLE_REWARD, 0) : 0;
+		_rewardCount = BattleWithBalokManager.getInstance().getRewardCount();
+		_rewardState = BattleWithBalokManager.getInstance().getRewardState(_player);
 	}
 	
 	@Override
@@ -67,8 +65,8 @@ public class BalrogWarShowUI extends ServerPacket
 		buffer.writeInt(_rank); // Personal rank.
 		buffer.writeInt(_personalPoints); // Personal points.
 		buffer.writeLong(_globalPoints); // total points of players.
-		buffer.writeInt(_active); // Activated reward or not.
+		buffer.writeInt(_rewardState); // 0: None, 1: Can be claimed, 2: Received.
 		buffer.writeInt(_reward); // Reward item id.
-		buffer.writeLong(1); // Unknown.
+		buffer.writeLong(_rewardCount); // Reward item amount.
 	}
 }

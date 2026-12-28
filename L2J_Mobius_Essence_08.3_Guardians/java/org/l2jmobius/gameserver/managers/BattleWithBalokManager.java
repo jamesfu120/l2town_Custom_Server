@@ -24,6 +24,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
 
@@ -38,6 +39,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 public class BattleWithBalokManager
 {
 	private final Map<Integer, Integer> _playerPoints = new ConcurrentHashMap<>();
+	private final Set<Integer> _rewardedPlayers = ConcurrentHashMap.newKeySet();
 	private boolean _inBattle = false;
 	private int _reward = 0;
 	private int _globalPoints = 0;
@@ -111,9 +113,9 @@ public class BattleWithBalokManager
 	}
 	
 	/**
-	 * Retrieves the current reward amount.<br>
-	 * This value is used to determine what players receive after a battle.
-	 * @return The current {@code int} reward value.
+	 * Retrieves the item id of the reward.<br>
+	 * It is {@code 0} until the battle ends.
+	 * @return The item id of the reward.
 	 */
 	public int getReward()
 	{
@@ -121,9 +123,44 @@ public class BattleWithBalokManager
 	}
 	
 	/**
-	 * Sets the reward amount for the battle.<br>
-	 * This updates the internal {@code _reward} variable.
-	 * @param value The new reward value to set.
+	 * Retrieves how many reward items each player receives.<br>
+	 * A battle that ended before stage 4 gives 30 consolation items.
+	 * @return The amount of the reward item.
+	 */
+	public int getRewardCount()
+	{
+		return _globalStage < 4 ? 30 : 1;
+	}
+	
+	/**
+	 * Retrieves the reward state of a player, as the client shows it.<br>
+	 * The reward is set when the battle ends and needs 1000 points.
+	 * @param player The {@code Player} object to check.
+	 * @return {@code 0} without a reward, {@code 1} when it can be claimed or {@code 2} when it was received.
+	 */
+	public int getRewardState(Player player)
+	{
+		if ((_reward <= 0) || (getMonsterPoints(player) < 1000))
+		{
+			return 0;
+		}
+		
+		return _rewardedPlayers.contains(player.getObjectId()) ? 2 : 1;
+	}
+	
+	/**
+	 * Marks the reward of a player as received.
+	 * @param player The {@code Player} who claims the reward.
+	 * @return {@code true} if the player can receive it now, {@code false} otherwise.
+	 */
+	public boolean claimReward(Player player)
+	{
+		return (getRewardState(player) == 1) && _rewardedPlayers.add(player.getObjectId());
+	}
+	
+	/**
+	 * Sets the item id of the reward.
+	 * @param value The item id of the reward.
 	 */
 	public void setReward(int value)
 	{
@@ -151,6 +188,7 @@ public class BattleWithBalokManager
 		if (!value)
 		{
 			_playerPoints.clear();
+			_rewardedPlayers.clear();
 			_globalPoints = 0;
 			_reward = 0;
 		}

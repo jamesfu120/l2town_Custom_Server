@@ -23,7 +23,6 @@ package org.l2jmobius.gameserver.network.clientpackets.balok;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.BattleWithBalokManager;
-import org.l2jmobius.gameserver.mechanics.variables.PlayerVariables;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarGetReward;
 
@@ -48,28 +47,13 @@ public class ExBalrogWarGetReward extends ClientPacket
 			return;
 		}
 		
-		final int availableReward = player.getVariables().getInt(PlayerVariables.BALOK_AVAILABLE_REWARD, 0);
-		if (availableReward != 1)
+		final BattleWithBalokManager manager = BattleWithBalokManager.getInstance();
+		if (!manager.claimReward(player))
 		{
 			return;
 		}
 		
-		// An unclaimed reward of an older battle must not turn into the reward of the current one, or into item 0.
-		final int reward = BattleWithBalokManager.getInstance().getReward();
-		if ((reward <= 0) || (BattleWithBalokManager.getInstance().getMonsterPoints(player) < 1000))
-		{
-			return;
-		}
-		
-		int count = 1;
-		final int globalStage = BattleWithBalokManager.getInstance().getGlobalStage();
-		if (globalStage < 4)
-		{
-			count = 30; // sayha potion sealed
-		}
-		
-		player.addItem(ItemProcessType.REWARD, reward, count, player, true);
-		player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, 2); // Reward received.
+		player.addItem(ItemProcessType.REWARD, manager.getReward(), manager.getRewardCount(), player, true);
 		player.sendPacket(new BalrogWarGetReward(true));
 	}
 }
