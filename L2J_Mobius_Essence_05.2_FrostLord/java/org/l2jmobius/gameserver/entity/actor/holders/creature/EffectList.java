@@ -20,12 +20,15 @@
  */
 package org.l2jmobius.gameserver.entity.actor.holders.creature;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,6 +37,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.threads.ThreadPool;
@@ -71,6 +75,8 @@ public class EffectList
 	private final Queue<BuffInfo> _actives = new ConcurrentLinkedQueue<>();
 	/** List containing all passives for this effect list. They bypass most of the actions and they are not included in most operations. */
 	private final Set<BuffInfo> _passives = ConcurrentHashMap.newKeySet();
+	/** Starts and exits of passives that have to run in order, by skill ID. Its lock also covers the changes of the passive list. */
+	private final Map<Integer, Queue<Runnable>> _passiveTasks = new HashMap<>();
 	/** List containing all options for this effect list. They bypass most of the actions and they are not included in most operations. */
 	private final Set<BuffInfo> _options = ConcurrentHashMap.newKeySet();
 	/** Map containing the all stacked effect in progress for each {@code AbnormalType}. */
@@ -942,10 +948,21 @@ public class EffectList
 	 */
 	private void removePassive(BuffInfo info, SkillFinishType type)
 	{
-		if (!_passives.isEmpty())
+		final int skillId = info.getSkill().getId();
+		final boolean idle;
+		synchronized (_passiveTasks)
 		{
-			_passives.remove(info);
-			info.stopAllEffects(type);
+			if (!_passives.remove(info))
+			{
+				return;
+			}
+			
+			idle = queuePassiveTask(skillId, () -> info.stopAllEffects(type));
+		}
+		
+		if (idle)
+		{
+			runPassiveTasks(skillId);
 		}
 	}
 	
@@ -1149,6 +1166,58 @@ public class EffectList
 	}
 	
 	/**
+	 * Queues the start or the exit of a passive, called under the same lock as its list change so both keep the same order.
+	 * @param skillId The skill ID of the passive.
+	 * @param task The start or the exit.
+	 * @return {@code true} when no thread runs the tasks of this skill ID yet, so the caller has to.
+	 */
+	private boolean queuePassiveTask(int skillId, Runnable task)
+	{
+		final Queue<Runnable> waiting = _passiveTasks.get(skillId);
+		if (waiting != null)
+		{
+			waiting.add(task);
+			return false;
+		}
+		
+		final Queue<Runnable> tasks = new ArrayDeque<>(1);
+		tasks.add(task);
+		_passiveTasks.put(skillId, tasks);
+		return true;
+	}
+	
+	/**
+	 * Runs the queued starts and exits of a passive, one at a time and without a lock, so they never overlap.
+	 * @param skillId The skill ID of the passive.
+	 */
+	private void runPassiveTasks(int skillId)
+	{
+		while (true)
+		{
+			final Runnable task;
+			synchronized (_passiveTasks)
+			{
+				task = _passiveTasks.get(skillId).poll();
+				if (task == null)
+				{
+					_passiveTasks.remove(skillId);
+					return;
+				}
+			}
+			
+			try
+			{
+				task.run();
+			}
+			catch (Throwable e)
+			{
+				// Errors too, the skill ID would stay blocked.
+				LOGGER.log(Level.WARNING, "Could not start or end passive " + skillId + " of " + _owner + ".", e);
+			}
+		}
+	}
+	
+	/**
 	 * Adds a passive effect to the creature.<br>
 	 * This method removes any existing passive with the same skill ID before adding the new one.<br>
 	 * It also initializes the effects for the provided {@code BuffInfo}.
@@ -1164,20 +1233,30 @@ public class EffectList
 			LOGGER.warning("Passive " + skill + " with abnormal type: " + skill.getAbnormalType() + "!");
 		}
 		
-		// Remove previous passives of this id.
-		for (BuffInfo b : _passives)
+		final int skillId = skill.getId();
+		boolean idle = false;
+		synchronized (_passiveTasks)
 		{
-			if ((b != null) && (b.getSkill().getId() == skill.getId()))
+			// Remove previous passives of this id.
+			for (BuffInfo b : _passives)
 			{
-				b.setInUse(false);
-				_passives.remove(b);
+				if ((b != null) && (b.getSkill().getId() == skillId))
+				{
+					_passives.remove(b);
+					
+					// It sends a packet, which must not happen under this lock.
+					idle |= queuePassiveTask(skillId, () -> b.setInUse(false));
+				}
 			}
+			
+			_passives.add(info);
+			idle |= queuePassiveTask(skillId, info::initializeEffects);
 		}
 		
-		_passives.add(info);
-		
-		// Initialize effects.
-		info.initializeEffects();
+		if (idle)
+		{
+			runPassiveTasks(skillId);
+		}
 	}
 	
 	/**
