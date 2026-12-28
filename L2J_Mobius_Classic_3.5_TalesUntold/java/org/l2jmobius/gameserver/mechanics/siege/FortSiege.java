@@ -481,7 +481,7 @@ public class FortSiege extends ListenersContainer implements Siegable
 	 */
 	private void announceEndToPlayers(OnFortSiegeFinish event)
 	{
-		World.broadcastToAllOnlinePlayers(new OrcFortressSiegeInfoHUD(event.getSiege().getFort().getResidenceId(), 0, 0, 0));
+		World.broadcastToAllOnlinePlayers(new OrcFortressSiegeInfoHUD(event.getSiege().getFort().getResidenceId(), 2, 0, 0)); // 0 is "waiting" and leaves the fortress window open.
 	}
 	
 	/**
