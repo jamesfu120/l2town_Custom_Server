@@ -22,8 +22,11 @@ package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.clan.Clan;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.AskJoinPledge;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * This packet is sent by the client to request joining a clan by its name.<br>
@@ -60,6 +63,14 @@ public class RequestClanAskJoinByName extends ClientPacket
 		final Player invitedPlayer = World.getPlayer(_playerName);
 		if (!clan.checkClanJoinCondition(player, invitedPlayer, _pledgeType))
 		{
+			return;
+		}
+		
+		if (BlockList.isBlocked(invitedPlayer, player))
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.S1_HAS_PLACED_YOU_ON_HIS_HER_IGNORE_LIST);
+			sm.addString(invitedPlayer.getName());
+			player.sendPacket(sm);
 			return;
 		}
 		
