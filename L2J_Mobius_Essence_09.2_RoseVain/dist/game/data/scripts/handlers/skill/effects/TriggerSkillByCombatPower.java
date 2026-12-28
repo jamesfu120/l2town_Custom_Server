@@ -24,9 +24,12 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
+import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
+import org.l2jmobius.gameserver.mechanics.skill.TriggerCastInfo;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.util.StatSet;
 
@@ -113,7 +116,45 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 		// effected.getEffectList().stopSkillEffects(SkillFinishType.SILENT, _skillId);
 		// }
 		
-		ThreadPool.execute(() -> SkillCaster.triggerCast(effected, effected, SkillData.getInstance().getSkill(_skillId, _skillLevel, _skillSubLevel)));
+		final EffectList effectList = effected.getEffectList();
+		ThreadPool.execute(() ->
+		{
+			// One cast at a time per target, two parallel ones could both add the triggered skill.
+			synchronized (effectList)
+			{
+				// The owner of this effect can end while the cast waits, and its exit already stopped the triggered skill.
+				if (hasEnded(effected, skill))
+				{
+					return;
+				}
+				
+				// Cast here and not through the trigger queue, which could run it on another thread after the check below.
+				SkillCaster.triggerCast(new TriggerCastInfo(effected, effected, SkillData.getInstance().getSkill(_skillId, _skillLevel, _skillSubLevel), null, true));
+				
+				// It can also end during the cast.
+				if (hasEnded(effected, skill))
+				{
+					effectList.stopSkillEffects(SkillFinishType.REMOVED, _skillId);
+				}
+			}
+		});
+	}
+	
+	/**
+	 * Checks whether the skill this effect belongs to already ended on its target, another level of it counts as ended.
+	 * @param effected The creature the effect works on.
+	 * @param skill The skill the effect belongs to, {@code null} for an item option.
+	 * @return {@code true} when the skill ended.
+	 */
+	private static boolean hasEnded(Creature effected, Skill skill)
+	{
+		if (skill == null)
+		{
+			return false;
+		}
+		
+		final BuffInfo info = effected.getEffectList().getBuffInfoBySkillId(skill.getId());
+		return (info == null) || (info.getSkill() != skill);
 	}
 	
 	/**
