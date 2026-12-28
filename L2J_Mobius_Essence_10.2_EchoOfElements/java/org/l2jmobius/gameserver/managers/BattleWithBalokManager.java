@@ -106,7 +106,8 @@ public class BattleWithBalokManager
 	 */
 	public int getMonsterPoints(Player player)
 	{
-		return _playerPoints.computeIfAbsent(player.getObjectId(), _ -> 0);
+		// Storing the 0 would put players who never fought into the ranking and its reward mail.
+		return _playerPoints.getOrDefault(player.getObjectId(), 0);
 	}
 	
 	/**
@@ -141,12 +142,18 @@ public class BattleWithBalokManager
 	
 	/**
 	 * Updates the current battle status.<br>
-	 * Sets whether a battle is currently active.
+	 * Setting it to {@code false} also clears the points and the reward of the previous battle.
 	 * @param value The new status to set. Use {@code true} for active or {@code false} for inactive.
 	 */
 	public void setInBattle(boolean value)
 	{
 		_inBattle = value;
+		if (!value)
+		{
+			_playerPoints.clear();
+			_globalPoints = 0;
+			_reward = 0;
+		}
 	}
 	
 	/**

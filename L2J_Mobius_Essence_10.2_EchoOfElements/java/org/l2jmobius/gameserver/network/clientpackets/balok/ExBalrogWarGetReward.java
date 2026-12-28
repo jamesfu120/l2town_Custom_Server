@@ -54,6 +54,13 @@ public class ExBalrogWarGetReward extends ClientPacket
 			return;
 		}
 		
+		// An unclaimed reward of an older battle must not turn into the reward of the current one, or into item 0.
+		final int reward = BattleWithBalokManager.getInstance().getReward();
+		if ((reward <= 0) || (BattleWithBalokManager.getInstance().getMonsterPoints(player) < 1000))
+		{
+			return;
+		}
+		
 		int count = 1;
 		final int globalStage = BattleWithBalokManager.getInstance().getGlobalStage();
 		if (globalStage < 4)
@@ -61,7 +68,6 @@ public class ExBalrogWarGetReward extends ClientPacket
 			count = 30; // sayha potion sealed
 		}
 		
-		final int reward = BattleWithBalokManager.getInstance().getReward();
 		player.addItem(ItemProcessType.REWARD, reward, count, player, true);
 		player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, -1);
 		player.sendPacket(new BalrogWarGetReward(true));

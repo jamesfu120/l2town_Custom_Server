@@ -219,6 +219,25 @@ public class Balok extends Script
 	 */
 	private void startEvent()
 	{
+		// The event repeats daily, the state of the previous battle would skip or block the stages of this one.
+		_stage = 0;
+		_globalPoints = 0;
+		_midbossDefeatCount = 0;
+		_kesmaStatus = 1;
+		_praisStatus = 1;
+		_viraStatus = 1;
+		_heederStatus = 0;
+		_hearakStatus = 0;
+		_finalBalokType = 1;
+		_finalBalokStatus = 1;
+		_balokKilled = false;
+		_firstWaveKilled = false;
+		_secondWaveKilled = false;
+		_midBossFirstSpawn = false;
+		_midBossSecondSpawn = false;
+		_firstKillBalokId = 0;
+		
+		BattleWithBalokManager.getInstance().setInBattle(false);
 		GlobalVariablesManager.getInstance().set(GlobalVariablesManager.BALOK_REMAIN_TIME, System.currentTimeMillis() + PREPARATION_TIME);
 		BattleWithBalokManager.getInstance().setGlobalStatus(_globalPoints);
 		BattleWithBalokManager.getInstance().setGlobalStage(_stage);
@@ -343,7 +362,6 @@ public class Balok extends Script
 			_stage = 4;
 		}
 		
-		BOSS_SPAWNED.clear();
 		setSecondWaveKilled(true);
 		BattleWithBalokManager.getInstance().setGlobalStage(_stage);
 		World.broadcastToAllOnlinePlayers(new BalrogWarHud(_status, _stage));
@@ -435,7 +453,7 @@ public class Balok extends Script
 		setFinalBalokStatus(1);
 		World.broadcastToAllOnlinePlayers(new BalrogWarHud(_status, _stage));
 		World.broadcastToAllOnlinePlayers(new SystemMessage(SystemMessageId.QUEEN_ISTINA_IS_HERE));
-		addSpawn(LORD_BALOK, BALOK_LOC, false);
+		BOSS_SPAWNED.add(addSpawn(LORD_BALOK, BALOK_LOC, false)); // Otherwise it stays after the battle.
 		World.broadcastToAllOnlinePlayers(new BalrogWarBossInfo(_finalBalokType, _finalBalokStatus, _kesmaStatus, _praisStatus, _viraStatus, _hearakStatus, _heederStatus));
 	}
 	
@@ -798,7 +816,14 @@ public class Balok extends Script
 	 */
 	public void finishAndReward()
 	{
-		_status = 3;
+		// Only a running battle can end, a second call would give the rewards again.
+		if (_status != 2)
+		{
+			return;
+		}
+		
+		setStatus(3);
+		cancelScriptTimer("FINISH_AND_REWARD");
 		rewardType();
 		GlobalVariablesManager.getInstance().set(GlobalVariablesManager.BALOK_REMAIN_TIME, System.currentTimeMillis() + REWARD_TIME);
 		NORMAL_BATTLE_MOBS.get().getGroups().forEach(SpawnGroup::despawnAll);
@@ -848,13 +873,11 @@ public class Balok extends Script
 		{
 			if (BattleWithBalokManager.getInstance().getMonsterPoints(player) < 1000)
 			{
-				return;
+				continue;
 			}
 			
 			player.getVariables().set(PlayerVariables.BALOK_AVAILABLE_REWARD, 1);
 		}
-		
-		cancelScriptTimer("FINISH_AND_REWARD");
 		
 		// Forty minutes before the top ranking rewards.
 		startScriptTimer("TOP_RANKING_REWARD_FINISH", 2400000);
@@ -891,6 +914,11 @@ public class Balok extends Script
 	private void topRankingRewardFinish()
 	{
 		sendRankingReward();
+		
+		// State 4 closes the HUD. Players logging in later no longer get the HUD of the finished battle.
+		setStatus(4);
+		setInProgress(false);
+		World.broadcastToAllOnlinePlayers(new BalrogWarHud(_status, _stage));
 		GlobalVariablesManager.getInstance().remove(GlobalVariablesManager.BALOK_REMAIN_TIME);
 	}
 	

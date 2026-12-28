@@ -54,8 +54,10 @@ public class BalrogWarShowUI extends ServerPacket
 		_personalPoints = BattleWithBalokManager.getInstance().getMonsterPoints(_player);
 		_globalPoints = BattleWithBalokManager.getInstance().getGlobalPoints();
 		_rank = _personalPoints < 1 ? 0 : BattleWithBalokManager.getInstance().getPlayerRank(_player);
-		_active = _player.getVariables().getInt(PlayerVariables.BALOK_AVAILABLE_REWARD, 0);
 		_reward = BattleWithBalokManager.getInstance().getReward();
+		
+		// The reward of an older battle cannot be claimed.
+		_active = (_reward > 0) && (_personalPoints >= 1000) ? _player.getVariables().getInt(PlayerVariables.BALOK_AVAILABLE_REWARD, 0) : 0;
 	}
 	
 	@Override
