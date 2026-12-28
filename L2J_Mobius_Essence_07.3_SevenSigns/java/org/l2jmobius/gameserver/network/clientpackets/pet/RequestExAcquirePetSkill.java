@@ -20,13 +20,12 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.pet;
 
-import java.util.Optional;
-
 import org.l2jmobius.gameserver.data.xml.PetAcquireList;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.holders.PetSkillAcquireHolder;
@@ -69,32 +68,43 @@ public class RequestExAcquirePetSkill extends ClientPacket
 			return;
 		}
 		
-		final Optional<PetSkillAcquireHolder> reqItem = PetAcquireList.getInstance().getSkills(pet.getPetData().getType()).stream().filter(it -> (it.getSkillId() == skillId) && (it.getSkillLevel() == skillLevel)).findFirst();
 		// Pet level, evolution and the previous skill level were checked by the client only.
 		final Skill knownSkill = pet.getKnownSkill(skillId);
 		final int knownLevel = knownSkill == null ? 0 : knownSkill.getLevel();
-		if (!reqItem.isPresent() || (pet.getLevel() < reqItem.get().getReqLvl()) || (pet.getEvolveLevel() < reqItem.get().getEvolve()) || (knownLevel >= skillLevel) || (knownLevel < (skillLevel - 1)))
+		PetSkillAcquireHolder reqSkill = null;
+		boolean skipsLevel = false;
+		for (PetSkillAcquireHolder holder : PetAcquireList.getInstance().getSkills(pet.getPetData().getType()))
+		{
+			if (holder.getSkillId() != skillId)
+			{
+				continue;
+			}
+			
+			// A level that is not in the list is no requirement: some skills start there from level 2, and nothing gives level 1.
+			final int listedLevel = holder.getSkillLevel();
+			if (listedLevel == skillLevel)
+			{
+				reqSkill = holder;
+			}
+			else if ((listedLevel > knownLevel) && (listedLevel < skillLevel))
+			{
+				skipsLevel = true;
+			}
+		}
+		
+		if ((reqSkill == null) || skipsLevel || (knownLevel >= skillLevel) || (pet.getLevel() < reqSkill.getReqLvl()) || (pet.getEvolveLevel() < reqSkill.getEvolve()))
 		{
 			return;
 		}
 		
-		if (reqItem.isPresent())
+		final ItemHolder item = reqSkill.getItem();
+		if ((item != null) && !player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), item.getCount(), null, true))
 		{
-			final PetSkillAcquireHolder holder = reqItem.get();
-			if (holder.getItem() != null)
-			{
-				if (player.destroyItemByItemId(ItemProcessType.FEE, holder.getItem().getId(), holder.getItem().getCount(), null, true))
-				{
-					pet.addSkill(skill);
-					pet.storePetSkills(skillId, skillLevel);
-					player.sendPacket(new ExPetSkillList(false, pet));
-				}
-			}
-			else
-			{
-				pet.addSkill(skill);
-				player.sendPacket(new ExPetSkillList(false, pet));
-			}
+			return;
 		}
+		
+		pet.addSkill(skill);
+		pet.storePetSkills(skillId, skillLevel);
+		player.sendPacket(new ExPetSkillList(false, pet));
 	}
 }

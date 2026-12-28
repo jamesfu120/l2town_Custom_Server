@@ -21,7 +21,6 @@
 package org.l2jmobius.gameserver.network.clientpackets.pet;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.l2jmobius.gameserver.data.xml.PetAcquireList;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -74,35 +73,67 @@ public class RequestExAcquirePetSkill extends ClientPacket
 			return;
 		}
 		
-		final Optional<PetSkillAcquireHolder> reqSkill = PetAcquireList.getInstance().getSkills(pet.getPetData().getType()).stream().filter(it -> (it.getSkillId() == skillId) && (it.getSkillLevel() == skillLevel)).findFirst();
 		// Pet level, evolution and the previous skill level were checked by the client only.
 		final Skill knownSkill = pet.getKnownSkill(skillId);
 		final int knownLevel = knownSkill == null ? 0 : knownSkill.getLevel();
-		if (!reqSkill.isPresent() || (pet.getLevel() < reqSkill.get().getReqLvl()) || (pet.getEvolveLevel() < reqSkill.get().getEvolve()) || (knownLevel >= skillLevel) || (knownLevel < (skillLevel - 1)))
+		PetSkillAcquireHolder reqSkill = null;
+		boolean skipsLevel = false;
+		for (PetSkillAcquireHolder holder : PetAcquireList.getInstance().getSkills(pet.getPetData().getType()))
+		{
+			if (holder.getSkillId() != skillId)
+			{
+				continue;
+			}
+			
+			// A level that is not in the list is no requirement: some skills start there from level 2, and nothing gives level 1.
+			final int listedLevel = holder.getSkillLevel();
+			if (listedLevel == skillLevel)
+			{
+				reqSkill = holder;
+			}
+			else if ((listedLevel > knownLevel) && (listedLevel < skillLevel))
+			{
+				skipsLevel = true;
+			}
+		}
+		
+		if ((reqSkill == null) || skipsLevel || (knownLevel >= skillLevel) || (pet.getLevel() < reqSkill.getReqLvl()) || (pet.getEvolveLevel() < reqSkill.getEvolve()))
 		{
 			player.sendPacket(new ExAcquirePetSkillResult(skillId, skillLevel, false));
 			return;
 		}
 		
-		// Every required item is needed: the old loop learned the skill after destroying the first one it could.
-		final List<ItemHolder> requiredItems = reqSkill.get().getItems();
+		// Two items are the sealed and the normal version of one item: the client adds their counts and shows the amount of the last.
+		final List<ItemHolder> requiredItems = reqSkill.getItems();
+		long remaining = requiredItems.isEmpty() ? 0 : requiredItems.getLast().getCount();
+		long available = 0;
 		for (ItemHolder item : requiredItems)
 		{
-			if (player.getInventory().getInventoryItemCount(item.getId(), -1) < item.getCount())
-			{
-				player.sendPacket(SystemMessageId.NOT_ENOUGH_ITEMS_TO_LEARN_THE_SKILL);
-				player.sendPacket(new ExAcquirePetSkillResult(skillId, skillLevel, false));
-				return;
-			}
+			available += player.getInventory().getInventoryItemCount(item.getId(), -1);
+		}
+		
+		if (available < remaining)
+		{
+			player.sendPacket(SystemMessageId.NOT_ENOUGH_ITEMS_TO_LEARN_THE_SKILL);
+			player.sendPacket(new ExAcquirePetSkillResult(skillId, skillLevel, false));
+			return;
 		}
 		
 		for (ItemHolder item : requiredItems)
 		{
-			if (!player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), item.getCount(), null, true))
+			final long count = Math.min(remaining, player.getInventory().getInventoryItemCount(item.getId(), -1));
+			if (count <= 0)
+			{
+				continue;
+			}
+			
+			if (!player.destroyItemByItemId(ItemProcessType.FEE, item.getId(), count, null, true))
 			{
 				player.sendPacket(new ExAcquirePetSkillResult(skillId, skillLevel, false));
 				return;
 			}
+			
+			remaining -= count;
 		}
 		
 		pet.addSkill(skill);
