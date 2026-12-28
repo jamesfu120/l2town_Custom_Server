@@ -41,6 +41,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
+import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
@@ -58,6 +59,9 @@ public class LeonasDungeonManager
 	private static final String DELETE_DUNGEON_RANKING = "DELETE FROM leonas_dungeon_ranking WHERE charId=?";
 	private static final String DELETE_ALL_DUNGEON_RANKING = "DELETE FROM leonas_dungeon_ranking";
 	
+	private static final String NEXT_RESET_VARIABLE = "LEONAS_DUNGEON_NEXT_RESET";
+	private static final int MISSED_RESET_DELAY = 60000; // 1 minute
+	
 	private final ConcurrentHashMap<Integer, AtomicInteger> _playerPoints = new ConcurrentHashMap<>();
 	private final List<Integer> _rewardedPlayers = new ArrayList<>();
 	
@@ -69,14 +73,23 @@ public class LeonasDungeonManager
 	public LeonasDungeonManager()
 	{
 		restoreDungeonRankingFromDatabase();
-		scheduleMondayReset();
+		
+		// A reset missed while the server was down runs now, otherwise the old week would continue until the next Monday.
+		final long nextReset = GlobalVariablesManager.getInstance().getLong(NEXT_RESET_VARIABLE, 0);
+		if ((nextReset > 0) && (nextReset <= System.currentTimeMillis()))
+		{
+			ThreadPool.schedule(this::resetRanking, MISSED_RESET_DELAY);
+		}
+		else
+		{
+			scheduleMondayReset();
+		}
 	}
 	
 	/**
 	 * Schedules the weekly reset for the Leona Dungeon ranking.<br>
 	 * This method calculates the time until the next Monday at midnight.<br>
-	 * It uses {@code ThreadPool} to execute the reward and cleanup tasks.<br>
-	 * The task then calls itself recursively to schedule the following week.
+	 * It uses {@code ThreadPool} to execute the reward and cleanup tasks.
 	 */
 	private void scheduleMondayReset()
 	{
@@ -92,14 +105,27 @@ public class LeonasDungeonManager
 			calendar.add(Calendar.WEEK_OF_MONTH, 1);
 		}
 		
-		final long calendarTime = calendar.getTimeInMillis();
-		ThreadPool.schedule(() ->
+		// Stored at once, after a crash an outdated value would trigger the reset in the middle of the week.
+		final long nextReset = calendar.getTimeInMillis();
+		final GlobalVariablesManager variables = GlobalVariablesManager.getInstance();
+		if (variables.getLong(NEXT_RESET_VARIABLE, 0) != nextReset)
 		{
-			LeonasDungeonManager.getInstance().rewardTopPlayersOnMonday();
-			LeonasDungeonManager.getInstance().deleteAllDungeonRankingData();
-			LOGGER.info(getClass().getSimpleName() + ": Leona Dungeon reset");
-			scheduleMondayReset();
-		}, calendarTime - System.currentTimeMillis());
+			variables.set(NEXT_RESET_VARIABLE, nextReset);
+			variables.storeMe();
+		}
+		
+		ThreadPool.schedule(this::resetRanking, nextReset - System.currentTimeMillis());
+	}
+	
+	/**
+	 * Rewards the top players, clears the ranking and schedules the following week.
+	 */
+	private void resetRanking()
+	{
+		rewardTopPlayersOnMonday();
+		deleteAllDungeonRankingData();
+		LOGGER.info(getClass().getSimpleName() + ": Leona Dungeon reset");
+		scheduleMondayReset();
 	}
 	
 	/**
