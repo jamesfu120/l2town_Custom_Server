@@ -217,7 +217,7 @@ public class CellPathFinding extends PathFinding
 	/**
 	 * Finds a world-coordinate path between two points, applying post-filtering when enabled.<br>
 	 * The search starts with the smallest buffer that fits the distance and expands to larger buffers while no path is found.<br>
-	 * When the target cannot be reached, the largest attempt settles for a path to the reachable point closest to the target.
+	 * When the target cannot be reached, the largest attempt settles for a path to the best reachable point near the target.
 	 * @param x The start X coordinate.
 	 * @param y The start Y coordinate.
 	 * @param z The start Z coordinate.
@@ -257,7 +257,7 @@ public class CellPathFinding extends PathFinding
 			final int limit = (largest - 64) / 2;
 			gtx = gx + (((gtx - gx) * limit) / delta);
 			gty = gy + (((gty - gy) * limit) / delta);
-			gtz = gz;
+			gtz = geoEngine.getHeight(GeoEngine.getWorldX(gtx), GeoEngine.getWorldY(gty), gz + (((gtz - gz) * limit) / delta));
 		}
 		
 		// Try the smallest fitting buffer first, expanding to larger buffers while no path is found.

@@ -38,6 +38,7 @@ public class NodeBuffer
 	private static final int COST_SCALE = 1000;
 	private static final int Z_TOLERANCE = 64;
 	private static final int Z_STEP_LIMIT = 16;
+	private static final int PARTIAL_DETOUR_LIMIT = 3;
 	
 	private static final byte FLAG_TOUCHED = 0x1;
 	private static final byte FLAG_OPEN = 0x2;
@@ -59,6 +60,7 @@ public class NodeBuffer
 	// Cell state (indexed by cellIdx).
 	private final int[] _parent;
 	private final int[] _gCost;
+	private final int[] _walked;
 	private final int[] _hCost;
 	private final int[] _fCost;
 	private final byte[] _flags;
@@ -92,6 +94,7 @@ public class NodeBuffer
 		_maxIterations = Math.max(MAX_ITERATIONS, _capacity / 4);
 		_parent = new int[_capacity];
 		_gCost = new int[_capacity];
+		_walked = new int[_capacity];
 		_hCost = new int[_capacity];
 		_fCost = new int[_capacity];
 		_flags = new byte[_capacity];
@@ -127,7 +130,7 @@ public class NodeBuffer
 	 * @param tx The target X coordinate.
 	 * @param ty The target Y coordinate.
 	 * @param tz The target Z coordinate.
-	 * @param partial {@code true} to return a path to the reachable point closest to the target when the target itself cannot be reached.
+	 * @param partial {@code true} to return a path to the best reachable point near the target when the target itself cannot be reached.
 	 * @param blockers The doors and fences inside the search window, or {@code null} when there are none.
 	 * @return The path as a {@code List} of {@code GeoLocation}, or {@code null} if none is found.
 	 */
@@ -148,11 +151,12 @@ public class NodeBuffer
 		
 		touch(startIdx, x, y, z);
 		_gCost[startIdx] = 0;
+		_walked[startIdx] = 0;
 		_fCost[startIdx] = _hCost[startIdx];
 		heapPush(startIdx);
 		
 		int bestIdx = startIdx;
-		int bestH = _hCost[startIdx];
+		int bestCost = computePartialCost(startIdx);
 		
 		for (int count = 0; count < _maxIterations; count++)
 		{
@@ -174,9 +178,16 @@ public class NodeBuffer
 				return constructPath(currIdx);
 			}
 			
-			if (_hCost[currIdx] < bestH)
+			final int parentIdx = _parent[currIdx];
+			if (parentIdx != -1)
 			{
-				bestH = _hCost[currIdx];
+				_walked[currIdx] = _walked[parentIdx] + ((idxToX(parentIdx) != currX) && (idxToY(parentIdx) != currY) ? _wDiagonal : _wLow);
+			}
+			
+			final int partialCost = computePartialCost(currIdx);
+			if (partialCost < bestCost)
+			{
+				bestCost = partialCost;
 				bestIdx = currIdx;
 			}
 			
@@ -311,6 +322,18 @@ public class NodeBuffer
 		final int maxD = Math.max(dx, dy);
 		final int minD = Math.min(dx, dy);
 		return (maxD * _hStraight) + (minD * _hDiagonalExcess);
+	}
+	
+	/**
+	 * Rates a visited cell as the end of a partial path, the lowest cost is the best end.<br>
+	 * The height difference counts as distance, so a roof above the target is not next to it.<br>
+	 * The walked distance counts as well, so a partial path is never longer than {@code PARTIAL_DETOUR_LIMIT} times the distance it gains.
+	 * @param idx The flat cell index.
+	 * @return The cost of ending a partial path at the cell.
+	 */
+	private int computePartialCost(int idx)
+	{
+		return _walked[idx] + (PARTIAL_DETOUR_LIMIT * (_hCost[idx] + ((Math.abs(_z[idx] - _targetZ) * _hStraight) / 16)));
 	}
 	
 	/**
