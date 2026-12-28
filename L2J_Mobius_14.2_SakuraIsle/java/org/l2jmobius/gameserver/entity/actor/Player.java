@@ -16824,7 +16824,7 @@ public class Player extends Playable
 	 */
 	public void addReplacedSkill(int originalId, int replacementId)
 	{
-		getSkillReplacementList().registerReplacement(originalId, replacementId, -1, SkillReplacementList.DEFAULT_PRIORITY);
+		getSkillReplacementList().registerReplacement(originalId, replacementId, -1, SkillReplacementList.DEFAULT_PRIORITY, 0);
 	}
 	
 	/**

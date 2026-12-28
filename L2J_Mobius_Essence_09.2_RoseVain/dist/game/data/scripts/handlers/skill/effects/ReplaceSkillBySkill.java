@@ -103,7 +103,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		registerRule(effected);
+		registerRule(effected, skill);
 	}
 	
 	/**
@@ -114,7 +114,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
-		registerRule(effected);
+		registerRule(effected, skill);
 	}
 	
 	/**
@@ -129,7 +129,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 		final SkillReplacementList manager = effected.asPlayable().getSkillReplacementListIfPresent();
 		if (manager != null)
 		{
-			manager.unregisterReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority);
+			manager.unregisterReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority, skill == null ? 0 : skill.getId());
 		}
 	}
 	
@@ -137,9 +137,10 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	 * Registers this effect's rule on the playable that received it.<br>
 	 * One effect instance is shared by every playable using the skill, so nothing about the rule is kept here.
 	 * @param effected The creature receiving the effect.
+	 * @param skill The skill the effect belongs to, {@code null} for an item option.
 	 */
-	private void registerRule(Creature effected)
+	private void registerRule(Creature effected, Skill skill)
 	{
-		effected.asPlayable().getSkillReplacementList().registerReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority);
+		effected.asPlayable().getSkillReplacementList().registerReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority, skill == null ? 0 : skill.getId());
 	}
 }
