@@ -22,6 +22,7 @@ package org.l2jmobius.gameserver.network.clientpackets.balok;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.managers.BattleWithBalokManager;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.balok.BalrogWarGetReward;
@@ -47,13 +48,13 @@ public class ExBalrogWarGetReward extends ClientPacket
 			return;
 		}
 		
-		final BattleWithBalokManager manager = BattleWithBalokManager.getInstance();
-		if (!manager.claimReward(player))
+		final ItemHolder reward = BattleWithBalokManager.getInstance().claimReward(player);
+		if (reward == null)
 		{
 			return;
 		}
 		
-		player.addItem(ItemProcessType.REWARD, manager.getReward(), manager.getRewardCount(), player, true);
+		player.addItem(ItemProcessType.REWARD, reward, player, true);
 		player.sendPacket(new BalrogWarGetReward(true));
 	}
 }

@@ -688,8 +688,14 @@ public class Balok extends Script
 	 * @param isSummon Indicates whether the kill was from a summoned entity.
 	 */
 	@Override
-	public void onKill(Npc npc, Player player, boolean isSummon)
+	public synchronized void onKill(Npc npc, Player player, boolean isSummon)
 	{
+		// A kill handled after the end would still change the stage and the reward, or spawn the final boss.
+		if (_status != 2)
+		{
+			return;
+		}
+		
 		final int npcId = npc.getId();
 		if (NORMAL_MOBS.contains(npcId))
 		{
@@ -813,7 +819,7 @@ public class Balok extends Script
 	 * Clears active mobs and broadcasts the final results to players.<br>
 	 * Schedules the top ranking reward distribution after 40 minutes.
 	 */
-	public void finishAndReward()
+	public synchronized void finishAndReward()
 	{
 		// Only a running battle can end, a second call would pick another reward.
 		if (_status != 2)

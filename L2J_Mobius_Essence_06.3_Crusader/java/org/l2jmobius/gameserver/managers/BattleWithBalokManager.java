@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 
 import org.l2jmobius.gameserver.config.GrandBossConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 
 /**
  * Manages the logic and state for battles involving the Balok boss.<br>
@@ -149,13 +150,20 @@ public class BattleWithBalokManager
 	}
 	
 	/**
-	 * Marks the reward of a player as received.
+	 * Marks the reward of a player as received.<br>
+	 * Synchronized with the reset, a claim at that moment could be paid twice.
 	 * @param player The {@code Player} who claims the reward.
-	 * @return {@code true} if the player can receive it now, {@code false} otherwise.
+	 * @return The reward to give, or {@code null} if there is nothing to claim.
 	 */
-	public boolean claimReward(Player player)
+	public synchronized ItemHolder claimReward(Player player)
 	{
-		return (getRewardState(player) == 1) && _rewardedPlayers.add(player.getObjectId());
+		if (getRewardState(player) != 1)
+		{
+			return null;
+		}
+		
+		_rewardedPlayers.add(player.getObjectId());
+		return new ItemHolder(_reward, getRewardCount());
 	}
 	
 	/**
@@ -182,7 +190,7 @@ public class BattleWithBalokManager
 	 * Setting it to {@code false} also clears the points and the reward of the previous battle.
 	 * @param value The new status to set. Use {@code true} for active or {@code false} for inactive.
 	 */
-	public void setInBattle(boolean value)
+	public synchronized void setInBattle(boolean value)
 	{
 		_inBattle = value;
 		if (!value)
