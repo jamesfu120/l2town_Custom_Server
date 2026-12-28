@@ -1265,8 +1265,16 @@ public class CreatureStat
 			
 			_recalculateStatsTask = ThreadPool.schedule(() ->
 			{
-				pumpStats();
-				_recalculateStatsTask = null;
+				synchronized (_broadcast)
+				{
+					// Cleared before the pump, so a change made while it runs schedules another one.
+					synchronized (this)
+					{
+						_recalculateStatsTask = null;
+					}
+					
+					pumpStats();
+				}
 			}, 50);
 		}
 	}
@@ -1276,18 +1284,22 @@ public class CreatureStat
 	 */
 	public void runPendingRecalculation()
 	{
-		synchronized (this)
+		// The same lock the pump holds, so one that already runs ends first.
+		synchronized (_broadcast)
 		{
-			if (_recalculateStatsTask == null)
+			synchronized (this)
 			{
-				return;
+				if (_recalculateStatsTask == null)
+				{
+					return;
+				}
+				
+				_recalculateStatsTask.cancel(false);
+				_recalculateStatsTask = null;
 			}
 			
-			_recalculateStatsTask.cancel(false);
-			_recalculateStatsTask = null;
+			pumpStats();
 		}
-		
-		pumpStats();
 	}
 	
 	/**
