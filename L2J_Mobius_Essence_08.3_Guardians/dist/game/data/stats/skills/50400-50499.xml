@@ -6306,6 +6306,7 @@
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicCriticalRate>-5</magicCriticalRate>
+		<trait>PARALYZE</trait>
 		<effects>
 			<effect name="BlockActions" />
 		</effects>
