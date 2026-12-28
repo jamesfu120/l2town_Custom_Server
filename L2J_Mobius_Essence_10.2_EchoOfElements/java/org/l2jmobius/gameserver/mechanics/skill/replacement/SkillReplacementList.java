@@ -51,6 +51,9 @@ public class SkillReplacementList
 	/** Identifies a rule and breaks ties between equal priorities. */
 	private final AtomicLong _activationSequence = new AtomicLong();
 	
+	/** Moves after every rule change, so a result resolved while the rules changed is never reused. */
+	private final AtomicLong _version = new AtomicLong();
+	
 	/**
 	 * Creates a manager for the specified owner.
 	 * @param owner The playable whose replacements are held here.
@@ -69,7 +72,7 @@ public class SkillReplacementList
 	 * @param effectSkillId The ID of the skill whose effect registers the rule, or {@code 0} when there is none.
 	 * @return The registered rule, used later to remove exactly this one, or {@code null} when either ID is invalid.
 	 */
-	public SkillReplacementHolder registerReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
+	public synchronized SkillReplacementHolder registerReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
 	{
 		if ((existingSkillId <= 0) || (replacementSkillId <= 0))
 		{
@@ -86,7 +89,7 @@ public class SkillReplacementList
 		final long activationOrder = _activationSequence.incrementAndGet();
 		final SkillReplacementHolder rule = new SkillReplacementHolder(existingSkillId, replacementSkillId, replacementSkillLevel, priority, effectSkillId, activationOrder);
 		_rules.computeIfAbsent(existingSkillId, key -> new ConcurrentHashMap<>()).put(activationOrder, rule);
-		_resolvedSkills.clear();
+		_version.incrementAndGet();
 		return rule;
 	}
 	
@@ -94,7 +97,7 @@ public class SkillReplacementList
 	 * Removes exactly the given rule, exposing whichever rule of the same source comes next.
 	 * @param rule The rule that {@code registerReplacement} returned.
 	 */
-	public void unregisterReplacement(SkillReplacementHolder rule)
+	public synchronized void unregisterReplacement(SkillReplacementHolder rule)
 	{
 		if (rule == null)
 		{
@@ -113,7 +116,7 @@ public class SkillReplacementList
 			_rules.remove(existingSkillId, sourceRules);
 		}
 		
-		_resolvedSkills.clear();
+		_version.incrementAndGet();
 	}
 	
 	/**
@@ -124,7 +127,7 @@ public class SkillReplacementList
 	 * @param priority The precedence among rules that share the same source.
 	 * @param effectSkillId The ID of the skill whose effect registered the rule, or {@code 0} when there is none.
 	 */
-	public void unregisterReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
+	public synchronized void unregisterReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
 	{
 		unregisterReplacement(findRule(existingSkillId, replacementSkillId, replacementSkillLevel, priority, effectSkillId));
 	}
@@ -162,11 +165,11 @@ public class SkillReplacementList
 	 * This serves the callers that never held a rule, where an effect removes the single rule it registered.
 	 * @param existingSkillId The source skill ID to clear.
 	 */
-	public void unregisterReplacements(int existingSkillId)
+	public synchronized void unregisterReplacements(int existingSkillId)
 	{
 		if (_rules.remove(existingSkillId) != null)
 		{
-			_resolvedSkills.clear();
+			_version.incrementAndGet();
 		}
 	}
 	
@@ -251,8 +254,10 @@ public class SkillReplacementList
 			return skill;
 		}
 		
+		// Read before the rules, so a change that lands meanwhile leaves the stored result with an old version.
+		final long version = _version.get();
 		final ResolvedSkill cachedSkill = _resolvedSkills.get(skillId);
-		if ((cachedSkill != null) && cachedSkill.matches(skill))
+		if ((cachedSkill != null) && cachedSkill.matches(skill, version))
 		{
 			return cachedSkill.skill();
 		}
@@ -288,7 +293,7 @@ public class SkillReplacementList
 			currentSubLevel = nextSkill.getSubLevel();
 		}
 		
-		_resolvedSkills.put(skillId, new ResolvedSkill(skill.getLevel(), skill.getSubLevel(), currentSkill));
+		_resolvedSkills.put(skillId, new ResolvedSkill(skill.getLevel(), skill.getSubLevel(), version, currentSkill));
 		return currentSkill;
 	}
 	
@@ -400,20 +405,22 @@ public class SkillReplacementList
 	}
 	
 	/**
-	 * A resolved skill, valid only while its source keeps the level it was resolved for.
+	 * A resolved skill, valid only while its source keeps the level it was resolved for and the rules stay the same.
 	 * @param level The level the source skill had when this was resolved.
 	 * @param subLevel The sub level the source skill had when this was resolved.
+	 * @param version The version the rules had when this was resolved.
 	 * @param skill The skill the source resolved to.
 	 */
-	private record ResolvedSkill(int level, int subLevel, Skill skill)
+	private record ResolvedSkill(int level, int subLevel, long version, Skill skill)
 	{
 		/**
 		 * @param sourceSkill The skill to compare against.
-		 * @return {@code true} when the source still carries the level this was resolved for.
+		 * @param currentVersion The version the rules have now.
+		 * @return {@code true} when the source still carries the level this was resolved for and no rule changed since.
 		 */
-		boolean matches(Skill sourceSkill)
+		boolean matches(Skill sourceSkill, long currentVersion)
 		{
-			return (level == sourceSkill.getLevel()) && (subLevel == sourceSkill.getSubLevel());
+			return (version == currentVersion) && (level == sourceSkill.getLevel()) && (subLevel == sourceSkill.getSubLevel());
 		}
 	}
 }
