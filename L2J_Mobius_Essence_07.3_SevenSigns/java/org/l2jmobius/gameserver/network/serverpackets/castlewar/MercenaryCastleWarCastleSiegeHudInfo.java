@@ -65,9 +65,12 @@ public class MercenaryCastleWarCastleSiegeHudInfo extends ServerPacket
 		}
 		else
 		{
+			// State 2 removes the castle from the HUD, its siege is over and the next one is more than a day away.
+			final long remainingTime = _castle.getSiegeDate().getTimeInMillis() - System.currentTimeMillis();
+			final boolean ended = (remainingTime <= 0) || (remainingTime > 86400000);
+			buffer.writeInt(ended ? 2 : 0);
 			buffer.writeInt(0);
-			buffer.writeInt(0);
-			buffer.writeInt((int) ((_castle.getSiegeDate().getTimeInMillis() - System.currentTimeMillis()) / 1000));
+			buffer.writeInt(ended ? 0 : (int) (remainingTime / 1000));
 		}
 	}
 }

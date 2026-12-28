@@ -73,6 +73,7 @@ import org.l2jmobius.gameserver.network.serverpackets.PlaySound;
 import org.l2jmobius.gameserver.network.serverpackets.RelationChanged;
 import org.l2jmobius.gameserver.network.serverpackets.SiegeInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.network.serverpackets.castlewar.MercenaryCastleWarCastleSiegeHudInfo;
 
 /**
  * Manages the core logic and lifecycle of siege events within the game world.<br>
@@ -382,6 +383,10 @@ public class Siege implements Siegable
 			_isInProgress = false; // Flag so that siege instance can be started.
 			updatePlayerSiegeStateFlags(true);
 			saveCastleSiege(); // Save castle specific data.
+			
+			// Otherwise a siege won early stays "in progress" on the HUD. Sent after the next date is set, the packet reads it.
+			World.broadcastToAllOnlinePlayers(new MercenaryCastleWarCastleSiegeHudInfo(residenceId));
+			
 			clearSiegeClan(); // Clear siege clan from db.
 			removeTowers(); // Remove all towers from this castle.
 			SiegeGuardManager.getInstance().unspawnSiegeGuard(getCastle()); // Remove all spawned siege guard from this castle.
