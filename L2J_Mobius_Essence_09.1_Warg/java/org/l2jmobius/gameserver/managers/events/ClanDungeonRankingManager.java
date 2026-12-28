@@ -41,6 +41,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
+import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 
@@ -61,6 +62,8 @@ public class ClanDungeonRankingManager
 	private static final String DELETE_ALL_DUNGEON_RANKING = "DELETE FROM clan_dungeon_ranking";
 	
 	private static final int CLAN_DUNGEON_RANKING_REWARD = 99886;
+	private static final String NEXT_RESET_VARIABLE = "CLAN_DUNGEON_NEXT_RESET";
+	private static final int MISSED_RESET_DELAY = 60000; // 1 minute
 	
 	private final ConcurrentHashMap<Integer, AtomicInteger> _playerPoints = new ConcurrentHashMap<>();
 	
@@ -74,7 +77,17 @@ public class ClanDungeonRankingManager
 	public ClanDungeonRankingManager()
 	{
 		restoreDungeonRankingFromDatabase();
-		scheduleMondayReset();
+		
+		// A reset missed while the server was down runs now, otherwise the old week would continue until the next Monday.
+		final long nextReset = GlobalVariablesManager.getInstance().getLong(NEXT_RESET_VARIABLE, 0);
+		if ((nextReset > 0) && (nextReset <= System.currentTimeMillis()))
+		{
+			ThreadPool.schedule(new MondayResetTask(), MISSED_RESET_DELAY);
+		}
+		else
+		{
+			scheduleMondayReset();
+		}
 	}
 	
 	/**
@@ -96,7 +109,16 @@ public class ClanDungeonRankingManager
 			calendar.add(Calendar.WEEK_OF_MONTH, 1);
 		}
 		
-		ThreadPool.schedule(new MondayResetTask(), calendar.getTimeInMillis() - System.currentTimeMillis());
+		// Stored at once, after a crash an outdated value would trigger the reset in the middle of the week.
+		final long nextReset = calendar.getTimeInMillis();
+		final GlobalVariablesManager variables = GlobalVariablesManager.getInstance();
+		if (variables.getLong(NEXT_RESET_VARIABLE, 0) != nextReset)
+		{
+			variables.set(NEXT_RESET_VARIABLE, nextReset);
+			variables.storeMe();
+		}
+		
+		ThreadPool.schedule(new MondayResetTask(), nextReset - System.currentTimeMillis());
 	}
 	
 	/**
