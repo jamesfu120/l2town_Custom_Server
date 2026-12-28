@@ -146,7 +146,8 @@ public class PlayerStatus extends PlayableStatus
 			return;
 		}
 		
-		if (player.hasAbnormalType(AbnormalType.BLAZING_BEAST) && (player.getBeastPoints() == 0))
+		// Pa'agrio's Power Veil never expires by itself and outlives Blazing Beast, so it is checked on its own.
+		if (player.isVanguard() && (player.getBeastPoints() == 0) && (player.hasAbnormalType(AbnormalType.BLAZING_BEAST) || player.hasAbnormalType(AbnormalType.PAAGRIO_GRACE)))
 		{
 			player.getEffectList().stopEffects(AbnormalType.BLAZING_BEAST);
 			player.getEffectList().stopEffects(AbnormalType.PAAGRIO_GRACE);
