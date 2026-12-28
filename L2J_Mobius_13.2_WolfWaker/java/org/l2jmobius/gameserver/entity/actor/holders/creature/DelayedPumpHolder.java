@@ -20,9 +20,8 @@
  */
 package org.l2jmobius.gameserver.entity.actor.holders.creature;
 
-import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
-import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 
 /**
  * This class acts as a data holder for the {@code DelayedPump} effect.<br>
@@ -32,21 +31,18 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 public class DelayedPumpHolder
 {
 	private final AbstractEffect _effect;
-	private final Creature _effected;
-	private final Skill _skill;
+	private final BuffInfo _info;
 	
 	/**
 	 * Creates a new instance of {@code DelayedPumpHolder}.<br>
-	 * This constructor initializes the holder with an effect, a target creature, and a skill.
+	 * This constructor initializes the holder with an effect and the {@code BuffInfo} it belongs to.
 	 * @param effect The {@code AbstractEffect} to be applied.
-	 * @param effected The {@code Creature} that is receiving the effect.
-	 * @param skill The {@code Skill} associated with this action.
+	 * @param info The {@code BuffInfo} the effect belongs to.
 	 */
-	public DelayedPumpHolder(AbstractEffect effect, Creature effected, Skill skill)
+	public DelayedPumpHolder(AbstractEffect effect, BuffInfo info)
 	{
 		_effect = effect;
-		_effected = effected;
-		_skill = skill;
+		_info = info;
 	}
 	
 	/**
@@ -60,21 +56,10 @@ public class DelayedPumpHolder
 	}
 	
 	/**
-	 * Retrieves the {@code Creature} that is currently affected by this holder.<br>
-	 * This method returns the target of the effect.
-	 * @return the {@code Creature} being affected
+	 * @return The {@code BuffInfo} the effect belongs to.
 	 */
-	public Creature getEffected()
+	public BuffInfo getInfo()
 	{
-		return _effected;
-	}
-	
-	/**
-	 * Retrieves the {@code Skill} associated with this holder.
-	 * @return the {@code Skill} object.
-	 */
-	public Skill getSkill()
-	{
-		return _skill;
+		return _info;
 	}
 }

@@ -1404,17 +1404,26 @@ public class CreatureStat
 				{
 					if (info.isInUse() && info.getSkill().checkConditions(SkillConditionScope.PASSIVE, _creature, _creature.getTarget()))
 					{
-						for (AbstractEffect effect : info.getEffects())
+						// A passive that ends meanwhile is pumped before its effects exit or not at all.
+						synchronized (info)
 						{
-							if (effect.canStart(info.getEffector(), info.getEffected(), info.getSkill()) && effect.canPump(info.getEffector(), info.getEffected(), info.getSkill()))
+							if (!info.isInUse())
 							{
-								if (effect.delayPump())
+								continue;
+							}
+							
+							for (AbstractEffect effect : info.getEffects())
+							{
+								if (effect.canStart(info.getEffector(), info.getEffected(), info.getSkill()) && effect.canPump(info.getEffector(), info.getEffected(), info.getSkill()))
 								{
-									delayedPumps.add(new DelayedPumpHolder(effect, info.getEffected(), info.getSkill()));
-								}
-								else
-								{
-									effect.pump(info.getEffected(), info.getSkill());
+									if (effect.delayPump())
+									{
+										delayedPumps.add(new DelayedPumpHolder(effect, info));
+									}
+									else
+									{
+										effect.pump(info.getEffected(), info.getSkill());
+									}
 								}
 							}
 						}
@@ -1431,7 +1440,7 @@ public class CreatureStat
 							{
 								if (effect.delayPump())
 								{
-									delayedPumps.add(new DelayedPumpHolder(effect, info.getEffected(), info.getSkill()));
+									delayedPumps.add(new DelayedPumpHolder(effect, info));
 								}
 								else
 								{
@@ -1452,7 +1461,7 @@ public class CreatureStat
 							{
 								if (effect.delayPump())
 								{
-									delayedPumps.add(new DelayedPumpHolder(effect, info.getEffected(), info.getSkill()));
+									delayedPumps.add(new DelayedPumpHolder(effect, info));
 								}
 								else
 								{
@@ -1468,7 +1477,14 @@ public class CreatureStat
 				{
 					for (DelayedPumpHolder holder : delayedPumps)
 					{
-						holder.getEffect().pump(holder.getEffected(), holder.getSkill());
+						final BuffInfo info = holder.getInfo();
+						synchronized (info)
+						{
+							if (info.isInUse())
+							{
+								holder.getEffect().pump(info.getEffected(), info.getSkill());
+							}
+						}
 					}
 				}
 				

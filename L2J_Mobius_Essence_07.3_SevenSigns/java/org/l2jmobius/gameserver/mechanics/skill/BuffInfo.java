@@ -322,6 +322,16 @@ public class BuffInfo
 	{
 		setFinishType(type);
 		
+		// Cleared under the lock the stat pump takes, so an ended passive is never pumped again.
+		// Passives only, the hidden buff count still reads the flag of a stopped buff.
+		if ((_skill != null) && _skill.isPassive())
+		{
+			synchronized (this)
+			{
+				_isInUse = false;
+			}
+		}
+		
 		// Remove this buff info from BuffFinishTask.
 		_effected.removeBuffInfoTime(this);
 		finishEffects();
