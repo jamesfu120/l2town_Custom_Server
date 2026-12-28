@@ -1494,23 +1494,13 @@
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicLevel>1</magicLevel>
 		<effects>
-			<effect name="TriggerSkillByDamageDealt">
+			<effect name="TriggerSkillByDamageReceived">
 				<attackerType>Creature</attackerType>
 				<minDamage>1</minDamage>
 				<chance>100</chance>
 				<targetType>SELF</targetType>
 				<skillId>47858</skillId> <!-- BP Decrease -->
 				<skillLevel>1</skillLevel>
-				<isCritical>true</isCritical>
-			</effect>
-			<effect name="TriggerSkillByDamageDealt">
-				<attackerType>Creature</attackerType>
-				<minDamage>1</minDamage>
-				<chance>100</chance>
-				<targetType>SELF</targetType>
-				<skillId>47858</skillId> <!-- BP Decrease -->
-				<skillLevel>1</skillLevel>
-				<isCritical>false</isCritical>
 			</effect>
 		</effects>
 	</skill>
