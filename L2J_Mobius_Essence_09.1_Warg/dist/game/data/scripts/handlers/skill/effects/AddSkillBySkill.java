@@ -80,7 +80,13 @@ public class AddSkillBySkill extends AbstractEffect
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
+		// Every pump gets here, adding a known skill again would request another pump forever.
 		final Player player = effected.asPlayer();
+		if (player.getSkillLevel(_addedSkill.getSkillId()) == _addedSkill.getSkillLevel())
+		{
+			return;
+		}
+		
 		player.addSkill(_addedSkill.getSkill(), false);
 		
 		ThreadPool.schedule(() ->
