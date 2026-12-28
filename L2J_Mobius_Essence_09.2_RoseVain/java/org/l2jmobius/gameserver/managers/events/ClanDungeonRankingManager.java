@@ -27,6 +27,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -128,7 +129,7 @@ public class ClanDungeonRankingManager
 	 */
 	public Map<Integer, Integer> getTopPlayers(int count)
 	{
-		return _playerPoints.entrySet().stream().sorted(Entry.comparingByValue(Comparator.comparingInt(AtomicInteger::get).reversed())).limit(count).collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue().get()));
+		return _playerPoints.entrySet().stream().sorted(Entry.<Integer, AtomicInteger> comparingByValue(Comparator.comparingInt(AtomicInteger::get).reversed()).thenComparing(Entry.comparingByKey())).limit(count).collect(Collectors.toMap(Entry::getKey, entry -> entry.getValue().get(), (e1, e2) -> e1, LinkedHashMap::new));
 	}
 	
 	/**

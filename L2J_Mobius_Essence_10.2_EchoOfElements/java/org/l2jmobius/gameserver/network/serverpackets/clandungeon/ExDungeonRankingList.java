@@ -20,13 +20,14 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets.clandungeon;
 
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map.Entry;
-import java.util.concurrent.ConcurrentHashMap;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.managers.events.ClanDungeonRankingManager;
 import org.l2jmobius.gameserver.network.GameClient;
@@ -40,7 +41,11 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
  */
 public class ExDungeonRankingList extends ServerPacket
 {
-	private final Map<Integer, Integer> _rankingData;
+	private static final int TOP_LIMIT = 150;
+	private static final int SCOPE_MY_RANKING = 1;
+	private static final int MY_RANKING_RANGE = 10;
+	
+	private final List<Entry<Integer, Integer>> _rankingData = new ArrayList<>();
 	private final int _currentSeason;
 	private final int _rankingscope;
 	private final int _rankingId;
@@ -48,8 +53,8 @@ public class ExDungeonRankingList extends ServerPacket
 	/**
 	 * Creates a new {@code ExDungeonRankingList} packet.<br>
 	 * This constructor initializes the ranking data based on the provided parameters.
-	 * @param season The current season number.
-	 * @param scope The scope of the rankings.
+	 * @param season {@code 1} for the current week, {@code 0} for the previous one.
+	 * @param scope {@code 0} for the top players, {@code 1} for the players ranked around the receiver.
 	 * @param rankingid The unique identifier for the ranking.
 	 */
 	public ExDungeonRankingList(int season, int scope, int rankingid)
@@ -57,21 +62,44 @@ public class ExDungeonRankingList extends ServerPacket
 		_currentSeason = season;
 		_rankingscope = scope;
 		_rankingId = rankingid;
-		_rankingData = new ConcurrentHashMap<>(ClanDungeonRankingManager.getInstance().getTopPlayers(100));
+		
+		// The previous week is not stored, so its list is empty instead of repeating the current one.
+		if (season != 0)
+		{
+			final int limit = scope == SCOPE_MY_RANKING ? Integer.MAX_VALUE : TOP_LIMIT;
+			_rankingData.addAll(ClanDungeonRankingManager.getInstance().getTopPlayers(limit).entrySet());
+		}
 	}
 	
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
+		int start = 0;
+		int end = _rankingData.size();
+		if (_rankingscope == SCOPE_MY_RANKING)
+		{
+			final int index = getRankingIndex(client.getPlayer());
+			if (index < 0)
+			{
+				end = 0;
+			}
+			else
+			{
+				start = Math.max(0, index - MY_RANKING_RANGE);
+				end = Math.min(end, index + MY_RANKING_RANGE);
+			}
+		}
+		
 		ServerPackets.EX_INZONE_RANKING_LIST.writeId(this, buffer);
 		buffer.writeInt(_rankingId);
 		buffer.writeByte(_rankingscope);
 		buffer.writeByte(_currentSeason);
-		buffer.writeInt(_rankingData.size());
+		buffer.writeInt(end - start);
 		
-		int rank = 1;
-		for (Entry<Integer, Integer> entry : _rankingData.entrySet())
+		for (int i = start; i < end; i++)
 		{
+			final Entry<Integer, Integer> entry = _rankingData.get(i);
+			final int rank = i + 1;
 			final int playerObjectId = entry.getKey();
 			final int score = entry.getValue();
 			final String playerName = PlayerInfoTable.getInstance().getNameById(playerObjectId);
@@ -82,8 +110,8 @@ public class ExDungeonRankingList extends ServerPacket
 			final Clan clan = ClanTable.getInstance().getClan(pledgeClan);
 			
 			buffer.writeSizedString(playerName);
-			buffer.writeInt(playerClass);
 			buffer.writeInt(race);
+			buffer.writeInt(playerClass);
 			buffer.writeInt(level);
 			
 			if (clan != null)
@@ -99,9 +127,31 @@ public class ExDungeonRankingList extends ServerPacket
 			
 			buffer.writeLong(score);
 			buffer.writeInt(rank);
-			buffer.writeInt(0);
-			
-			rank++;
+			buffer.writeInt(rank); // Previous rank is not stored, 0 would mark everyone as new.
 		}
+	}
+	
+	/**
+	 * Finds the position of a player in the ranking.
+	 * @param player The {@code Player} to look for, can be {@code null}.
+	 * @return The zero based position, or {@code -1} if the player is not ranked.
+	 */
+	private int getRankingIndex(Player player)
+	{
+		if (player == null)
+		{
+			return -1;
+		}
+		
+		final int objectId = player.getObjectId();
+		for (int i = 0; i < _rankingData.size(); i++)
+		{
+			if (_rankingData.get(i).getKey() == objectId)
+			{
+				return i;
+			}
+		}
+		
+		return -1;
 	}
 }
