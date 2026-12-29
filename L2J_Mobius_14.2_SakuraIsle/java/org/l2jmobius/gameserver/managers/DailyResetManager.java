@@ -194,6 +194,7 @@ public class DailyResetManager
 		resetTrainingCamp();
 		resetWorldChatPoints();
 		checkWeekSwap();
+		PetitionManager.getInstance().clearCompletedPetitions(); // They count towards the daily limit.
 		
 		// Trigger daily reset event.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_DAILY_RESET))
