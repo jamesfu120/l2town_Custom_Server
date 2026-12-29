@@ -26,6 +26,7 @@ import java.sql.PreparedStatement;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Friends;
+import org.l2jmobius.gameserver.entity.actor.request.FriendRequest;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -57,12 +58,20 @@ public class RequestAnswerFriendInvite extends ClientPacket
 			return;
 		}
 		
+		// Trade and duel requests use the active requester as well, only a friend invitation can be answered here.
 		final Player requestor = player.getActiveRequester();
-		if (requestor == null)
+		final FriendRequest request = player.getRequest(FriendRequest.class);
+		if ((requestor == null) || (request == null) || (request.getPlayer() != requestor))
 		{
 			return;
 		}
 		
+		// Cleared before the checks below, so neither player stays busy.
+		request.cancelTimeout();
+		player.removeRequest(FriendRequest.class);
+		player.setActiveRequester(null);
+		requestor.onTransactionResponse();
+
 		if (player == requestor)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_ADD_YOURSELF_TO_YOUR_OWN_FRIEND_LIST);
@@ -133,8 +142,6 @@ public class RequestAnswerFriendInvite extends ClientPacket
 		{
 			requestor.sendPacket(new SystemMessage(SystemMessageId.YOU_HAVE_FAILED_TO_ADD_A_FRIEND_TO_YOUR_FRIENDS_LIST));
 		}
-		
-		player.setActiveRequester(null);
-		requestor.onTransactionResponse();
+
 	}
 }
