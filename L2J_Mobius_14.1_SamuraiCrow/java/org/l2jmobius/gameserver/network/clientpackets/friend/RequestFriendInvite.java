@@ -26,11 +26,16 @@ import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.holders.player.BlockList;
 import org.l2jmobius.gameserver.entity.actor.holders.player.ClientSettings;
+import org.l2jmobius.gameserver.entity.actor.request.FriendRequest;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 import org.l2jmobius.gameserver.network.serverpackets.friend.FriendAddRequest;
 
+/**
+ * Handles the client request to send a friend invitation to another player.<br>
+ * This packet initiates the process of adding a new user to the {@code BlockList}.
+ */
 public class RequestFriendInvite extends ClientPacket
 {
 	private String _name;
@@ -41,6 +46,12 @@ public class RequestFriendInvite extends ClientPacket
 		_name = readString();
 	}
 	
+	/**
+	 * Sends a failure message to the player.<br>
+	 * This method is called when a friend request is denied.<br>
+	 * It also completes the current transaction for the {@code Player}.
+	 * @param player The {@code Player} who attempted to add a friend.
+	 */
 	private void scheduleDeny(Player player)
 	{
 		if (player != null)
@@ -133,6 +144,13 @@ public class RequestFriendInvite extends ClientPacket
 			return;
 		}
 		
+		// Friend list is full.
+		if (player.getFriendList().size() >= 128)
+		{
+			player.sendPacket(SystemMessageId.YOU_CAN_ONLY_ENTER_UP_128_NAMES_IN_YOUR_FRIENDS_LIST);
+			return;
+		}
+		
 		// Target is busy.
 		if (friend.isProcessingRequest())
 		{
@@ -151,12 +169,24 @@ public class RequestFriendInvite extends ClientPacket
 		
 		// Friend request sent.
 		player.onTransactionRequest(friend);
+		final FriendRequest request = new FriendRequest(player, friend);
+		request.scheduleTimeout(Player.REQUEST_TIMEOUT * 1000);
+		friend.removeRequest(FriendRequest.class);
+		friend.addRequest(request);
 		friend.sendPacket(new FriendAddRequest(player.getName()));
 		sm = new SystemMessage(SystemMessageId.YOU_VE_REQUESTED_C1_TO_BE_ON_YOUR_FRIENDS_LIST);
 		sm.addString(_name);
 		player.sendPacket(sm);
 	}
 	
+	/**
+	 * Checks if a friend invitation is blocked by the target's privacy settings.<br>
+	 * It verifies if the requestor belongs to the same clan as the target.<br>
+	 * This allows friends from the same clan to bypass certain restrictions.
+	 * @param target The {@code Player} receiving the invitation.
+	 * @param requestor The {@code Player} sending the invitation.
+	 * @return {@code true} if the invitation is restricted, {@code false} otherwise.
+	 */
 	private boolean checkInviteByIgnoredSettings(Player target, Player requestor)
 	{
 		final ClientSettings targetClientSettings = target.getClientSettings();
