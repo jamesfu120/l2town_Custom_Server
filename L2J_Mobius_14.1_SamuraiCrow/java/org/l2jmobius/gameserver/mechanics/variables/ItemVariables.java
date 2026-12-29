@@ -58,6 +58,7 @@ public class ItemVariables extends AbstractVariables
 	public static final String VISUAL_APPEARANCE_STONE_ID = "visualAppearanceStoneId";
 	public static final String VISUAL_APPEARANCE_LIFE_TIME = "visualAppearanceLifetime";
 	public static final String TRANSMOG_ID = "transmogId";
+	public static final String DAMAGED = "DAMAGED";
 	
 	// Private variables.
 	private final AtomicBoolean _scheduledSave = new AtomicBoolean(false);
