@@ -20,6 +20,7 @@
  */
 package org.l2jmobius.gameserver.network.clientpackets.augmentation;
 
+import org.l2jmobius.gameserver.data.xml.AugmentationData;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
@@ -52,7 +53,7 @@ public class RequestVariationProbList extends ClientPacket
 		}
 		
 		final Item targetItem = player.getInventory().getItemByItemId(_targetItemId);
-		if (targetItem == null)
+		if ((targetItem == null) || !AugmentationData.getInstance().hasAugmentation(_refineryId))
 		{
 			return;
 		}

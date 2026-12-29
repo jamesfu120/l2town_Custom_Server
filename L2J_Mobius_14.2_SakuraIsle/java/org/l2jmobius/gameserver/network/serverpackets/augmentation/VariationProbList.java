@@ -20,7 +20,9 @@
  */
 package org.l2jmobius.gameserver.network.serverpackets.augmentation;
 
+import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -61,39 +63,46 @@ public class VariationProbList extends ServerPacket
 		_targetItem = targetItem;
 		
 		final Augmentation augmentation = AugmentationData.getInstance().getAugmentation(_refineryId, targetItem);
-		final OptionDataGroup group1 = augmentation.getOptionDataGroup()[0];
-		if (group1 != null)
+		final OptionDataGroup[] groups = augmentation.getOptionDataGroup();
+		addOptions(_options1, groups[0]);
+		addOptions(_options2, groups[1]);
+		addOptions(_options3, groups[2]);
+	}
+	
+	/**
+	 * Adds the options of a group with their real chance: the category is rolled first, then the option within it.<br>
+	 * Categories of other items are never rolled, so they are skipped and the rest share the full chance.
+	 * @param options The map to fill with the options and their chance in percent.
+	 * @param group The {@code OptionDataGroup} to read, it can be {@code null}.
+	 */
+	private void addOptions(Map<Options, Double> options, OptionDataGroup group)
+	{
+		if (group == null)
 		{
-			for (OptionDataCategory category : group1.getCategories())
+			return;
+		}
+		
+		final List<OptionDataCategory> categories = new ArrayList<>();
+		double totalChance = 0;
+		for (OptionDataCategory category : group.getCategories())
+		{
+			if (category.getItemIds().isEmpty() || category.getItemIds().contains(_targetItem.getId()))
 			{
-				for (Entry<Options, Double> entry : category.getOptions().entrySet())
-				{
-					_options1.put(entry.getKey(), entry.getValue());
-				}
+				categories.add(category);
+				totalChance += category.getChance();
 			}
 		}
 		
-		final OptionDataGroup group2 = augmentation.getOptionDataGroup()[1];
-		if (group2 != null)
+		for (OptionDataCategory category : categories)
 		{
-			for (OptionDataCategory category : group2.getCategories())
+			if (category.isEmptyCategory())
 			{
-				for (Entry<Options, Double> entry : category.getOptions().entrySet())
-				{
-					_options2.put(entry.getKey(), entry.getValue());
-				}
+				continue;
 			}
-		}
-		
-		final OptionDataGroup group3 = augmentation.getOptionDataGroup()[2];
-		if (group3 != null)
-		{
-			for (OptionDataCategory category : group3.getCategories())
+			
+			for (Entry<Options, Double> entry : category.getOptions().entrySet())
 			{
-				for (Entry<Options, Double> entry : category.getOptions().entrySet())
-				{
-					_options3.put(entry.getKey(), entry.getValue());
-				}
+				options.merge(entry.getKey(), (entry.getValue() * category.getChance()) / totalChance, Double::sum);
 			}
 		}
 	}
