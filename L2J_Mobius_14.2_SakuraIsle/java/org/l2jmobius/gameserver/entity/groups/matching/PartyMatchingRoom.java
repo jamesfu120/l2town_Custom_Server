@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE
  */
 package org.l2jmobius.gameserver.entity.groups.matching;
 
@@ -20,6 +24,7 @@ import java.util.Set;
 
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.groups.Party;
+import org.l2jmobius.gameserver.entity.groups.PartyDistributionType;
 import org.l2jmobius.gameserver.managers.MatchingRoomManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.UserInfoType;
@@ -31,7 +36,7 @@ import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 /**
  * Represents a specific room where players can gather to form a {@code Party}.<br>
  * It manages the logic for grouping players together during the matchmaking process.
- * @author Sdw
+ * @author Sdw, JankisLT
  */
 public class PartyMatchingRoom extends MatchingRoom
 {
@@ -49,7 +54,25 @@ public class PartyMatchingRoom extends MatchingRoom
 	{
 		super(title, loot, minLevel, maxLevel, maxmem, leader);
 	}
-	
+	/**
+	 * Changes the loot type and shows it to the members outside the leader's party.<br>
+	 * The leader and the party receive {@code ExSetPartyLooting}, which updates their room window without losing its chat.
+	 * @param type The new {@code PartyDistributionType}.
+	 */
+	public void changeLootType(PartyDistributionType type)
+	{
+		setLootType(type.getId());
+		
+		final PartyRoomInfo packet = new PartyRoomInfo(this);
+		for (Player member : getMembers())
+		{
+			if (getMemberType(member) == MatchingMemberType.WAITING_PLAYER)
+			{
+				member.sendPacket(packet);
+			}
+		}
+	}
+
 	/**
 	 * This method is called when a new room is created.<br>
 	 * It handles the initial actions for the player who started the room.<br>
