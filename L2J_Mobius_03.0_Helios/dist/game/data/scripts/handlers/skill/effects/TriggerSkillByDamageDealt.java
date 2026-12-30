@@ -168,7 +168,7 @@ public class TriggerSkillByDamageDealt extends AbstractEffect
 			return;
 		}
 		
-		if ((event.getDamage() < _minDamage) || (Rnd.get(100) > _chance) || !attacker.getInstanceType().isType(_attackerType))
+		if ((event.getDamage() < _minDamage) || (Rnd.get(100) >= _chance) || !attacker.getInstanceType().isType(_attackerType))
 		{
 			return;
 		}

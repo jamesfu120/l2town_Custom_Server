@@ -79,7 +79,7 @@ public class CallSkillByKill extends AbstractEffect
 			return;
 		}
 		
-		if (Rnd.get(100) > _chance)
+		if (Rnd.get(100) >= _chance)
 		{
 			return;
 		}

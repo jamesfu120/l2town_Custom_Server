@@ -123,7 +123,7 @@ public class CallSkill extends AbstractEffect
 			return;
 		}
 		
-		if ((_chance < 100) && (Rnd.get(100) > _chance))
+		if ((_chance < 100) && (Rnd.get(100) >= _chance))
 		{
 			return;
 		}
