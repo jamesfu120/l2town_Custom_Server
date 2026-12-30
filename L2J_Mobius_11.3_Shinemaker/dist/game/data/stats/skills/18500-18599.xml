@@ -1357,7 +1357,7 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>100</amount>
-				<mode>DIFF</mode>
+				<mode>PER</mode>
 			</effect>
 			<effect name="CriticalDamage">
 				<amount>35</amount>
