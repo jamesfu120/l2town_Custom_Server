@@ -81,6 +81,7 @@ public class AssistOwnerAttack extends AbstractEffect
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
+		effected.removeListenerIf(EventType.ON_CREATURE_ATTACK, listener -> listener.getOwner() == this);
 	}
 	
 	/**

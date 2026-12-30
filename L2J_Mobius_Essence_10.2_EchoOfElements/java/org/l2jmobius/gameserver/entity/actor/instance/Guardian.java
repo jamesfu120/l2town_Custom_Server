@@ -61,6 +61,8 @@ public class Guardian extends Attackable
 		super(template);
 		
 		setSummoner(owner);
+		// The template flag is not applied by Npc, area attacks killed guardians that are marked as undying.
+		setUndying(template.isUndying());
 		if (isClone)
 		{
 			setCloneObjId(owner.getObjectId());
@@ -275,6 +277,52 @@ public class Guardian extends Attackable
 		}
 		
 		return super.isAutoAttackable(attacker);
+	}
+	
+	/**
+	 * Adds hate only for creatures the summoner may attack without forcing it.<br>
+	 * An area skill of an unflagged player hits the guardian of a flagged summoner without flagging that player.
+	 * @param creature The {@code Creature} that dealt the damage.
+	 * @param damage The amount of damage dealt to this entity.
+	 * @param aggroValue The amount of hate to add.
+	 */
+	@Override
+	public void addDamageHate(Creature creature, long damage, long aggroValue)
+	{
+		if (canFight(creature))
+		{
+			super.addDamageHate(creature, damage, aggroValue);
+		}
+	}
+	
+	/**
+	 * Attacks the target unless the summoner would have to force the attack, for example after its PvP flag ended.<br>
+	 * It returns to the summoner instead.
+	 * @param target The {@code Creature} to be attacked.
+	 */
+	@Override
+	public void doAutoAttack(Creature target)
+	{
+		if (!canFight(target))
+		{
+			stopHating(target);
+			followSummoner(true);
+			return;
+		}
+		
+		super.doAutoAttack(target);
+	}
+	
+	/**
+	 * Checks if the summoner may attack the player behind the creature without forcing it. Other creatures are not restricted.
+	 * @param creature The {@code Creature} to check, a summon counts as its owner.
+	 * @return {@code true} if the guardian may fight the creature, {@code false} otherwise.
+	 */
+	private boolean canFight(Creature creature)
+	{
+		final Creature summoner = getSummoner();
+		final Player player = creature == null ? null : creature.asPlayer();
+		return (player == null) || (summoner == null) || player.isAutoAttackable(summoner);
 	}
 	
 	/**

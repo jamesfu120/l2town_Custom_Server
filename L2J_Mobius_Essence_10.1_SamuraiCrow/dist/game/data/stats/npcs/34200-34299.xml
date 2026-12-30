@@ -123,7 +123,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" talkable="false" hasSummoner="true" />
+		<status attackable="true" undying="false" talkable="false" hasSummoner="true" />
 		<shots soul="1000" shotChance="100" />
 		<skillList>
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -174,7 +174,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" talkable="false" hasSummoner="true" />
+		<status attackable="true" undying="false" talkable="false" hasSummoner="true" />
 		<shots soul="1000" shotChance="100" />
 		<skillList>
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
@@ -225,7 +225,7 @@
 			</attribute>
 			<abnormalResist physical="10" magical="10" />
 		</stats>
-		<status attackable="true" talkable="false" hasSummoner="true" />
+		<status attackable="true" undying="false" talkable="false" hasSummoner="true" />
 		<shots soul="1000" shotChance="100" />
 		<skillList>
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
