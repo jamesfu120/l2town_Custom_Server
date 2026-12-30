@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
@@ -23,6 +27,7 @@ import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.FlyType;
+import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.serverpackets.FlyToLocation;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.util.LocationUtil;
@@ -31,7 +36,7 @@ import org.l2jmobius.gameserver.util.StatSet;
 /**
  * Handles the {@code Blink} warp effect where an actor disappears and reappears at a nearby location.<br>
  * It uses {@code flyRadius} for distance and {@code flyCourse} for direction, with collision detection enabled if geodata is active.
- * @author DrHouse
+ * @author DrHouse, JankisLT
  */
 public class Blink extends AbstractEffect
 {
@@ -88,6 +93,7 @@ public class Blink extends AbstractEffect
 	/**
 	 * Executes the instant blink effect for a specific creature.<br>
 	 * This method calculates the destination based on heading and radius.<br>
+	 * A ground skill of a player goes to the selected point instead, at most as far as the radius.<br>
 	 * It then moves the target to the valid location and updates its state.
 	 * @param effector The creature performing the action.
 	 * @param effected The creature receiving the effect.
@@ -97,18 +103,27 @@ public class Blink extends AbstractEffect
 	@Override
 	public void instant(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		final double angle = LocationUtil.convertHeadingToDegree(effected.getHeading());
-		final double radian = Math.toRadians(angle);
-		final double course = Math.toRadians(_flyCourse);
-		final int x1 = (int) (Math.cos(Math.PI + radian + course) * _flyRadius);
-		final int y1 = (int) (Math.sin(Math.PI + radian + course) * _flyRadius);
-		
 		final int effectedX = effected.getX();
 		final int effectedY = effected.getY();
 		final int z = effected.getZ();
 		
-		final int x = effectedX + x1;
-		final int y = effectedY + y1;
+		int x = effectedX;
+		int y = effectedY;
+		final Location point = (skill.getTargetType() == TargetType.GROUND) && effected.isPlayer() ? effected.asPlayer().getCurrentSkillWorldPosition() : null;
+		if (point != null)
+		{
+			final double distance = effected.calculateDistance2D(point);
+			final double ratio = distance > _flyRadius ? _flyRadius / distance : 1;
+			x += (int) ((point.getX() - effectedX) * ratio);
+			y += (int) ((point.getY() - effectedY) * ratio);
+		}
+		else
+		{
+			final double radian = Math.toRadians(LocationUtil.convertHeadingToDegree(effected.getHeading()));
+			final double course = Math.toRadians(_flyCourse);
+			x += (int) (Math.cos(Math.PI + radian + course) * _flyRadius);
+			y += (int) (Math.sin(Math.PI + radian + course) * _flyRadius);
+		}
 		
 		final Location destination = GeoEngine.getInstance().getValidLocation(effectedX, effectedY, z, x, y, z, effected.getInstanceWorld());
 		
