@@ -1,20 +1,26 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets;
+
+import java.util.Arrays;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.config.PlayerConfig;
@@ -25,7 +31,9 @@ import org.l2jmobius.gameserver.network.holders.MailMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
 
 /**
- * @author Migi, DS
+ * Handles the client request to delete a sent post.<br>
+ * This packet is used to remove a message from the user's outgoing mail history.
+ * @author Migi, DS, JankisLT
  */
 public class RequestDeleteSentPost extends ClientPacket
 {
@@ -64,11 +72,14 @@ public class RequestDeleteSentPost extends ClientPacket
 		// return;
 		// }
 		
+		int deletedCount = 0;
+		final int[] deletedIds = new int[_msgIds.length];
 		for (int msgId : _msgIds)
 		{
 			final MailMessage msg = MailManager.getInstance().getMessage(msgId);
 			if (msg == null)
 			{
+				deletedIds[deletedCount++] = msgId;
 				continue;
 			}
 			
@@ -78,14 +89,19 @@ public class RequestDeleteSentPost extends ClientPacket
 				return;
 			}
 			
-			if (msg.hasAttachments() || msg.isDeletedBySender())
+			// Skip only this mail: returning here left the mails deleted before it on the list of the client.
+			if (msg.hasAttachments())
 			{
-				return;
+				continue;
 			}
 			
 			msg.setDeletedBySender();
+			deletedIds[deletedCount++] = msgId;
 		}
 		
-		player.sendPacket(new ExChangePostState(false, _msgIds, MailMessage.DELETED));
+		if (deletedCount > 0)
+		{
+			player.sendPacket(new ExChangePostState(false, Arrays.copyOf(deletedIds, deletedCount), MailMessage.DELETED));
+		}
 	}
 }
