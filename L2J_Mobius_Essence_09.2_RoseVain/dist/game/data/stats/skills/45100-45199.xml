@@ -4780,17 +4780,29 @@
 		<effects>
 			<effect name="HealOverTime">
 				<power>
-					<value level="1">15</value> <!-- 50 -->
-					<value level="2">46</value> <!-- 520 -->
-					<value level="3">46</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="4">46</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">36</value>
+					<value level="2">55</value>
+					<value level="3">85</value>
+					<value level="4">140</value>
 				</power>
 				<ticks>
-					<value level="1">5</value>
-					<value level="2">17</value>
-					<value level="3">17</value> <!-- FIXME: AUTO GENERATED LEVEL -->
-					<value level="4">17</value> <!-- FIXME: AUTO GENERATED LEVEL -->
+					<value level="1">15</value>
+					<value level="2">15</value>
+					<value level="3">13</value>
+					<value level="4">11</value>
 				</ticks>
+			</effect>
+			<effect name="MaxHp" fromLevel="4" toLevel="4">
+				<amount>200</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalAttack" fromLevel="4" toLevel="4">
+				<amount>200</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalAttack" fromLevel="4" toLevel="4">
+				<amount>200</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

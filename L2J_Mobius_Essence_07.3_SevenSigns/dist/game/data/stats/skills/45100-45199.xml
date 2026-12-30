@@ -4887,13 +4887,10 @@
 		<effects>
 			<effect name="HealOverTime">
 				<power>
-					<value level="1">15</value> <!-- 50 -->
-					<value level="2">46</value> <!-- 520 -->
+					<value level="1">36</value>
+					<value level="2">55</value>
 				</power>
-				<ticks>
-					<value level="1">5</value>
-					<value level="2">17</value>
-				</ticks>
+				<ticks>15</ticks>
 			</effect>
 		</effects>
 	</skill>

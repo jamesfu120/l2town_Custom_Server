@@ -1721,6 +1721,7 @@
 			<value level="6">40</value>
 		</mpConsume>
 		<reuseDelay>5000</reuseDelay>
+		<staticHitTime>true</staticHitTime>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>

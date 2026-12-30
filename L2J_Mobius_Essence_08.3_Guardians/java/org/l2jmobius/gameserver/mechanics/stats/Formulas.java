@@ -645,6 +645,11 @@ public class Formulas
 	 */
 	public static double calcSkillTimeFactor(Creature creature, Skill skill)
 	{
+		if (skill.isStaticHitTime())
+		{
+			return 1.0d;
+		}
+		
 		final int magicType = skill.getMagicType();
 		if (skill.getOperateType().isChanneling() || (magicType == 2) || (magicType == 4) || (magicType == 21))
 		{

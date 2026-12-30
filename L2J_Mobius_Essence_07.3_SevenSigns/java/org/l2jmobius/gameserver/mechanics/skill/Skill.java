@@ -93,6 +93,7 @@ public class Skill
 	private final int _magic;
 	private final TraitType _traitType;
 	private final boolean _staticReuse;
+	private final boolean _staticHitTime;
 	/** MP consumption. */
 	private final int _mpConsume;
 	/** Initial MP consumption. */
@@ -242,6 +243,7 @@ public class Skill
 		_magic = set.getInt("isMagic", 0);
 		_traitType = set.getEnum("trait", TraitType.class, TraitType.NONE);
 		_staticReuse = set.getBoolean("staticReuse", false);
+		_staticHitTime = set.getBoolean("staticHitTime", false);
 		_mpConsume = set.getInt("mpConsume", 0);
 		_mpInitialConsume = set.getInt("mpInitialConsume", 0);
 		_mpPerChanneling = set.getInt("mpPerChanneling", _mpConsume);
@@ -884,6 +886,15 @@ public class Skill
 	public boolean isStaticReuse()
 	{
 		return _staticReuse;
+	}
+	
+	/**
+	 * Checks if attack and casting speed leave the hit time of this skill unchanged.
+	 * @return {@code true} if the hit time is fixed, {@code false} otherwise.
+	 */
+	public boolean isStaticHitTime()
+	{
+		return _staticHitTime;
 	}
 	
 	/**

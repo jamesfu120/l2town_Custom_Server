@@ -2694,6 +2694,7 @@
 										</xs:sequence>
 									</xs:complexType>
 								</xs:element>
+								<xs:element name="staticHitTime" type="xs:boolean" />
 								<xs:element name="staticReuse">
 									<xs:complexType mixed="true">
 										<xs:sequence minOccurs="0">
