@@ -46,6 +46,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.SubclassInfoType;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportWhereType;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.TimeStamp;
 import org.l2jmobius.gameserver.entity.actor.holders.player.Couple;
 import org.l2jmobius.gameserver.entity.clan.Clan;
 import org.l2jmobius.gameserver.entity.instancezone.Instance;
@@ -103,6 +104,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ExShowScreenMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowUsm;
 import org.l2jmobius.gameserver.network.serverpackets.ExSubjobInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExUnReadMailCount;
+import org.l2jmobius.gameserver.network.serverpackets.ExUseSharedGroupItem;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoEquipSlot;
 import org.l2jmobius.gameserver.network.serverpackets.ExUserInfoInvenWeight;
 import org.l2jmobius.gameserver.network.serverpackets.ExVitalityEffectInfo;
@@ -519,6 +521,18 @@ public class EnterWorld extends ClientPacket
 		player.onPlayerEnter();
 		
 		player.sendPacket(new SkillCoolTime(player));
+		
+		// The reuse of items is restored before the player has a client, so it is sent here.
+		for (TimeStamp timeStamp : player.getItemReuseTimeStamps().values())
+		{
+			final int group = timeStamp.getSharedReuseGroup();
+			final long remainingTime = timeStamp.getRemaining();
+			if ((group > 0) && (remainingTime > 0))
+			{
+				player.sendPacket(new ExUseSharedGroupItem(timeStamp.getItemId(), group, remainingTime, (int) timeStamp.getReuse()));
+			}
+		}
+		
 		player.sendPacket(new ExVoteSystemInfo(player));
 		for (Item item : player.getInventory().getItems())
 		{

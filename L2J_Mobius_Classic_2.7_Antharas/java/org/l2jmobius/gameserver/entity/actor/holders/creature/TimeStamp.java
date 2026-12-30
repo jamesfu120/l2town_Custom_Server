@@ -20,6 +20,7 @@
  */
 package org.l2jmobius.gameserver.entity.actor.holders.creature;
 
+import org.l2jmobius.gameserver.entity.item.ItemTemplate;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
@@ -72,6 +73,22 @@ public class TimeStamp
 		_reuse = reuse;
 		_stamp = systime > 0 ? systime : reuse != 0 ? System.currentTimeMillis() + reuse : 0;
 		_group = item.getSharedReuseGroup();
+	}
+	
+	/**
+	 * Creates a reuse timestamp for an item that the player does not have any more. It still counts for the shared reuse group.
+	 * @param template The {@code ItemTemplate} to track.
+	 * @param reuse The reuse delay.
+	 * @param systime The stamp time.
+	 */
+	public TimeStamp(ItemTemplate template, long reuse, long systime)
+	{
+		_id1 = template.getId();
+		_id2 = 0;
+		_id3 = 0;
+		_reuse = reuse;
+		_stamp = systime;
+		_group = template.getSharedReuseGroup();
 	}
 	
 	/**

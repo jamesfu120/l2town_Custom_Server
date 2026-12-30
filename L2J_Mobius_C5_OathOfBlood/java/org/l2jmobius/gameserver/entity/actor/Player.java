@@ -289,7 +289,6 @@ import org.l2jmobius.gameserver.network.serverpackets.ExFishingStart;
 import org.l2jmobius.gameserver.network.serverpackets.ExOlympiadUserInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExSetCompassZoneCode;
 import org.l2jmobius.gameserver.network.serverpackets.ExStorageMaxCount;
-import org.l2jmobius.gameserver.network.serverpackets.ExUseSharedGroupItem;
 import org.l2jmobius.gameserver.network.serverpackets.GetOnVehicle;
 import org.l2jmobius.gameserver.network.serverpackets.HennaInfo;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
@@ -8868,41 +8867,38 @@ public class Player extends Playable
 			ps.setInt(1, objectId);
 			try (ResultSet rs = ps.executeQuery())
 			{
-				int itemId;
-				long reuseDelay;
-				long systime;
-				boolean isInInventory;
-				long remainingTime;
 				final long currentTime = System.currentTimeMillis();
 				while (rs.next())
 				{
-					itemId = rs.getInt("itemId");
-					reuseDelay = rs.getLong("reuseDelay");
-					systime = rs.getLong("systime");
-					isInInventory = true;
+					final int itemId = rs.getInt("itemId");
+					final long reuseDelay = rs.getLong("reuseDelay");
+					final long systime = rs.getLong("systime");
+					if ((systime - currentTime) <= 10)
+					{
+						continue;
+					}
 					
 					// Using item Id
 					Item item = _inventory.getItemByItemId(itemId);
 					if (item == null)
 					{
 						item = getWarehouse().getItemByItemId(itemId);
-						isInInventory = false;
 					}
 					
-					if ((item != null) && (item.getId() == itemId) && (item.getReuseDelay() > 0))
+					if (item != null)
 					{
-						remainingTime = systime - currentTime;
-						if (remainingTime > 10)
+						if (item.getReuseDelay() > 0)
 						{
 							addTimeStampItem(item, reuseDelay, systime);
-							if (isInInventory && item.isEtcItem())
-							{
-								final int group = item.getSharedReuseGroup();
-								if (group > 0)
-								{
-									sendPacket(new ExUseSharedGroupItem(itemId, group, (int) remainingTime, (int) reuseDelay));
-								}
-							}
+						}
+					}
+					else // The item is used up, the other items of its group still have to wait.
+					{
+						final ItemTemplate template = ItemData.getInstance().getTemplate(itemId);
+						if ((template != null) && (template.getSharedReuseGroup() > 0))
+						{
+							// Item ids never collide with object ids.
+							getItemReuseTimeStamps().put(itemId, new TimeStamp(template, reuseDelay, systime));
 						}
 					}
 				}
