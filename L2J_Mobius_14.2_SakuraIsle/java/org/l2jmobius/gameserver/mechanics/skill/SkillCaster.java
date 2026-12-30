@@ -66,6 +66,7 @@ import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillFinishCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnNpcSkillSee;
@@ -228,6 +229,13 @@ public class SkillCaster implements Runnable
 		if ((castRange > 0) && !LocationUtil.checkIfInRange(castRange + (int) caster.getStat().getValue(Stat.MAGIC_ATTACK_RANGE, 0), caster, target, false))
 		{
 			return null;
+		}
+		
+		// Notify that the cast starts, all use conditions passed.
+		final EventDispatcher eventDispatcher = EventDispatcher.getInstance();
+		if (eventDispatcher.hasListener(EventType.ON_CREATURE_SKILL_CAST, caster))
+		{
+			eventDispatcher.notifyEvent(new OnCreatureSkillCast(caster, skill, target), caster);
 		}
 		
 		// Schedule a thread that will execute 500ms before casting time is over (for animation issues and retail handling).

@@ -34,6 +34,7 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureHpChange;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureKilled;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSee;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillFinishCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleport;
@@ -192,6 +193,7 @@ public enum EventType
 	ON_CREATURE_KILLED(OnCreatureKilled.class, void.class, TerminateReturn.class),
 	ON_CREATURE_SEE(OnCreatureSee.class, void.class),
 	ON_CREATURE_SKILL_USE(OnCreatureSkillUse.class, void.class, TerminateReturn.class),
+	ON_CREATURE_SKILL_CAST(OnCreatureSkillCast.class, void.class),
 	ON_CREATURE_SKILL_FINISH_CAST(OnCreatureSkillFinishCast.class, void.class),
 	ON_CREATURE_TELEPORT(OnCreatureTeleport.class, void.class, LocationReturn.class),
 	ON_CREATURE_TELEPORTED(OnCreatureTeleported.class, void.class),

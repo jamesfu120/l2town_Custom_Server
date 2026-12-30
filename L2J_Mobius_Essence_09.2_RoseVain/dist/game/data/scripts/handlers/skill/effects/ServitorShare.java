@@ -25,7 +25,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.Guardian;
 import org.l2jmobius.gameserver.entity.actor.stat.CreatureStat;
 import org.l2jmobius.gameserver.entity.actor.stat.PlayerStat;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
@@ -74,16 +76,16 @@ public class ServitorShare extends AbstractEffect
 	
 	/**
 	 * Checks if the {@code effected} creature is eligible to receive a stat boost.<br>
-	 * This method returns {@code true} only if the target is a summon.
+	 * This method returns {@code true} only if the target is a summon or a guardian.
 	 * @param effector The creature performing the action.
 	 * @param effected The creature receiving the effect.
 	 * @param skill The skill being used to apply the effect.
-	 * @return {@code true} if the target is a summon, {@code false} otherwise.
+	 * @return {@code true} if the target is a summon or a guardian, {@code false} otherwise.
 	 */
 	@Override
 	public boolean canPump(Creature effector, Creature effected, Skill skill)
 	{
-		return effected.isSummon();
+		return effected.isSummon() || (effected instanceof Guardian);
 	}
 	
 	/**
@@ -107,7 +109,10 @@ public class ServitorShare extends AbstractEffect
 		for (Entry<Stat, Float> entry : _sharedStats.entrySet())
 		{
 			final Stat stat = entry.getKey();
-			effectedStat.mergeAdd(stat, playerStat.getValue(stat) * entry.getValue());
+			final double shared = playerStat.getValue(stat) * entry.getValue();
+			
+			// MCritRateFinalizer multiplies added values by 10, but the rate of the player is already multiplied.
+			effectedStat.mergeAdd(stat, stat == Stat.MAGIC_CRITICAL_RATE ? shared / 10 : shared);
 		}
 	}
 	
@@ -115,7 +120,7 @@ public class ServitorShare extends AbstractEffect
 	 * This method is called when the effect expires.<br>
 	 * It updates the stats of the affected creature and its servitors.<br>
 	 * If the target is a summon, it recalculates its own stats.<br>
-	 * If the target is a player, it also refreshes all their servitors.
+	 * If the target is a player, it also refreshes all their servitors and guardians.
 	 * @param effector The {@code Creature} that cast the skill.
 	 * @param effected The {@code Creature} receiving the effect.
 	 * @param skill The {@code Skill} used to apply the effect.
@@ -136,5 +141,12 @@ public class ServitorShare extends AbstractEffect
 		}
 		
 		player.getServitors().values().forEach(s -> s.getStat().recalculateStats(true));
+		for (Npc npc : player.getSummonedNpcs())
+		{
+			if (npc instanceof Guardian)
+			{
+				npc.getStat().recalculateStats(true);
+			}
+		}
 	}
 }

@@ -31,6 +31,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Team;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.network.SystemMessageId;
@@ -95,6 +96,12 @@ public class Guardian extends Attackable
 			followSummoner(true);
 			for (BuffInfo info : summoner.getEffectList().getBuffs())
 			{
+				// CreatureStat already applies the ABILITY_CHANGE effects of the owner, a copy would count them twice.
+				if (info.isAbnormalType(AbnormalType.ABILITY_CHANGE))
+				{
+					continue;
+				}
+				
 				final Skill skill = info.getSkill();
 				if ((skill != null) && !isAffectedBySkill(skill.getId()) && !skill.hasNegativeEffect() && skill.isContinuous())
 				{

@@ -30,8 +30,8 @@ import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
+import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillCast;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillFinishCast;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
 import org.l2jmobius.gameserver.mechanics.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
@@ -101,11 +101,12 @@ public class AssistOwnerCast extends AbstractEffect
 		
 		if (_onFinishCast)
 		{
-			effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast event) -> onSkillUseEvent(event), this));
+			effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_FINISH_CAST, (OnCreatureSkillFinishCast event) -> onSkillCastEvent(event), this));
 		}
 		else
 		{
-			effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_USE, (OnCreatureSkillUse event) -> onSkillUseEvent(event), this));
+			// ON_CREATURE_SKILL_USE also runs for condition checks and refused casts.
+			effected.addListener(new ConsumerEventListener(effected, EventType.ON_CREATURE_SKILL_CAST, (OnCreatureSkillCast event) -> onSkillCastEvent(event), this));
 		}
 	}
 	
@@ -126,7 +127,7 @@ public class AssistOwnerCast extends AbstractEffect
 		}
 		else
 		{
-			effected.removeListenerIf(EventType.ON_CREATURE_SKILL_USE, listener -> listener.getOwner() == this);
+			effected.removeListenerIf(EventType.ON_CREATURE_SKILL_CAST, listener -> listener.getOwner() == this);
 		}
 	}
 	
@@ -179,11 +180,19 @@ public class AssistOwnerCast extends AbstractEffect
 			{
 				ThreadPool.schedule(() ->
 				{
+					// The summon or the target can die or despawn during the delay.
+					if (summon.isDisabled() || !summon.isSpawned() || !target.isSpawned() || target.asCreature().isDead())
+					{
+						return;
+					}
+					
 					if (skill.hasNegativeEffect())
 					{
 						summon.getAI().setIntentionAttack(target);
 					}
 					
+					// A guardian without an attack target selects its owner every second.
+					summon.setTarget(target);
 					summon.doCast(skill);
 				}, (1250 * i) + 50); // Delay between skills.
 			}
@@ -208,7 +217,7 @@ public class AssistOwnerCast extends AbstractEffect
 	 * If all conditions are met, it triggers {@code handleSkillUseEvent}.
 	 * @param event The {@code OnCreatureSkillFinishCast} event containing caster and target data.
 	 */
-	private void onSkillUseEvent(OnCreatureSkillFinishCast event)
+	private void onSkillCastEvent(OnCreatureSkillFinishCast event)
 	{
 		final Creature caster = event.getCaster();
 		if (((caster.getSummonedNpcCount() == 0) && (caster.getServitors() == null)) || (_castSkillId != event.getSkill().getId()) || !caster.isPlayer())
@@ -226,13 +235,13 @@ public class AssistOwnerCast extends AbstractEffect
 	}
 	
 	/**
-	 * Handles the logic when a creature uses a skill.<br>
+	 * Handles the logic when a creature starts casting a skill.<br>
 	 * This method checks if the caster is a player with active summons.<br>
 	 * It also verifies that the skill ID matches and the target is valid.<br>
 	 * If all conditions are met, it triggers {@code handleSkillUseEvent}.
-	 * @param event The {@code OnCreatureSkillUse} event containing the skill details.
+	 * @param event The {@code OnCreatureSkillCast} event containing the skill details.
 	 */
-	private void onSkillUseEvent(OnCreatureSkillUse event)
+	private void onSkillCastEvent(OnCreatureSkillCast event)
 	{
 		final Creature caster = event.getCaster();
 		if (((caster.getSummonedNpcCount() == 0) && (caster.getServitors() == null)) || (_castSkillId != event.getSkill().getId()) || !caster.isPlayer())
@@ -240,7 +249,7 @@ public class AssistOwnerCast extends AbstractEffect
 			return;
 		}
 		
-		final WorldObject target = caster.getTarget();
+		final WorldObject target = event.getTarget();
 		if ((target == null) || !target.isCreature())
 		{
 			return;

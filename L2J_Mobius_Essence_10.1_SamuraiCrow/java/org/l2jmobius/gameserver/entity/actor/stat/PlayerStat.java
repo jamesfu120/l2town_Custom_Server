@@ -31,10 +31,12 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
 import org.l2jmobius.gameserver.data.sql.PlayerInfoTable;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
+import org.l2jmobius.gameserver.entity.actor.Npc;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.Summon;
 import org.l2jmobius.gameserver.entity.actor.enums.player.ElementalSpiritType;
 import org.l2jmobius.gameserver.entity.actor.holders.player.SubClassHolder;
+import org.l2jmobius.gameserver.entity.actor.instance.Guardian;
 import org.l2jmobius.gameserver.entity.actor.instance.Pet;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -1183,9 +1185,16 @@ public class PlayerStat extends PlayableStat
 			player.sendStorageMaxCount();
 		}
 		
-		if (player.hasAbnormalType(AbnormalType.ABILITY_CHANGE) && player.hasServitors())
+		if (player.hasAbnormalType(AbnormalType.ABILITY_CHANGE))
 		{
 			player.getServitors().values().forEach(servitor -> servitor.getStat().recalculateStats(broadcast));
+			for (Npc npc : player.getSummonedNpcs())
+			{
+				if (npc instanceof Guardian)
+				{
+					npc.getStat().recalculateStats(broadcast);
+				}
+			}
 		}
 	}
 }

@@ -3082,6 +3082,8 @@
 															<xs:element name="rangeDistance" type="xs:unsignedShort" />
 															<xs:element name="summonOnTarget" type="xs:boolean" />
 															<xs:element name="skillDelay" type="xs:unsignedShort" />
+															<xs:element name="MAGIC_CRITICAL_DAMAGE" type="xs:unsignedByte" />
+															<xs:element name="MAGIC_CRITICAL_RATE" type="xs:unsignedByte" />
 														</xs:choice>
 													</xs:sequence>
 													<xs:attribute name="name" type="xs:string" use="required" />
