@@ -36,6 +36,7 @@ import org.l2jmobius.gameserver.util.StatSet;
 /**
  * This class handles the "Damage Over Time" (DoT) effect implementation.<br>
  * It triggers a specific skill action at defined time intervals during the effect's duration.
+ * @author Mobius
  */
 public class CallSkillOnActionTime extends AbstractEffect
 {
@@ -55,8 +56,8 @@ public class CallSkillOnActionTime extends AbstractEffect
 	
 	/**
 	 * Handles the logic when this effect begins.<br>
-	 * It checks if the skill is a synergy skill.<br>
-	 * If it is not, it stops and blocks the corresponding abnormal type on the target.
+	 * It stops and blocks the abnormal type of the called skill on the owner.<br>
+	 * A debuff is for the enemies, blocking it would make the owner immune to every skill of that type.
 	 * @param effector The creature that triggered the effect.
 	 * @param effected The creature receiving the effect.
 	 * @param skill The {@code Skill} being executed.
@@ -65,15 +66,20 @@ public class CallSkillOnActionTime extends AbstractEffect
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		final AbnormalType abnormalType = _skill.getSkill().getAbnormalType();
+		final Skill calledSkill = _skill.getSkill();
+		if (calledSkill.isDebuff())
+		{
+			return;
+		}
+		
+		final AbnormalType abnormalType = calledSkill.getAbnormalType();
 		effected.getEffectList().stopEffects(Collections.singleton(abnormalType));
 		effected.getEffectList().addBlockedAbnormalTypes(Collections.singleton(abnormalType));
 	}
 	
 	/**
 	 * Handles the logic when an effect finishes.<br>
-	 * It removes blocked abnormal types from the {@code effected} creature.<br>
-	 * This only occurs if the skill is not a synergy skill.
+	 * It removes the abnormal type blocked on start, nothing if the called skill is a debuff.
 	 * @param effector The creature that cast the effect.
 	 * @param effected The creature that was affected by the effect.
 	 * @param skill The skill used to trigger this effect.
@@ -81,13 +87,17 @@ public class CallSkillOnActionTime extends AbstractEffect
 	@Override
 	public void onExit(Creature effector, Creature effected, Skill skill)
 	{
-		effected.getEffectList().removeBlockedAbnormalTypes(Collections.singleton(_skill.getSkill().getAbnormalType()));
+		final Skill calledSkill = _skill.getSkill();
+		if (!calledSkill.isDebuff())
+		{
+			effected.getEffectList().removeBlockedAbnormalTypes(Collections.singleton(calledSkill.getAbnormalType()));
+		}
 	}
 	
 	/**
 	 * This method handles the logic for skills triggered over time.<br>
 	 * It checks if the {@code effector} is alive before proceeding.<br>
-	 * If a valid skill exists, it applies effects or triggers casts on nearby targets.
+	 * A synergy skill is applied to the owner and cast on every target around, any other skill is cast once, on the nearest valid target.
 	 * @param effector The creature performing the action.
 	 * @param effected The creature receiving the effect.
 	 * @param skill The primary skill being executed.
@@ -105,12 +115,25 @@ public class CallSkillOnActionTime extends AbstractEffect
 		final Skill triggerSkill = _skill.getSkill();
 		if (triggerSkill != null)
 		{
-			if (triggerSkill.isSynergySkill())
+			if (!triggerSkill.isSynergySkill())
 			{
-				triggerSkill.applyEffects(effector, effector);
+				// The skill spreads to the others by itself, a cast on each of them would hit every target several times.
+				final Creature nearest = World.getNearestVisibleObjectInRange(effector, Creature.class, triggerSkill.getAffectRange(), creature -> triggerSkill.getTarget(effector, creature, false, false, false) != null);
+				if (nearest != null)
+				{
+					// A skill on the caster itself resolves to the caster.
+					final WorldObject target = triggerSkill.getTarget(effector, nearest, false, false, false);
+					if ((target != null) && target.isCreature())
+					{
+						SkillCaster.triggerCast(effector, target.asCreature(), triggerSkill);
+					}
+				}
+				
+				return skill.isToggle();
 			}
 			
-			World.forEachVisibleObjectInRange(effector, Creature.class, _skill.getSkill().getAffectRange(), c ->
+			triggerSkill.applyEffects(effector, effector);
+			World.forEachVisibleObjectInRange(effector, Creature.class, triggerSkill.getAffectRange(), c ->
 			{
 				final WorldObject target = triggerSkill.getTarget(effector, c, false, false, false);
 				if ((target != null) && target.isCreature())
