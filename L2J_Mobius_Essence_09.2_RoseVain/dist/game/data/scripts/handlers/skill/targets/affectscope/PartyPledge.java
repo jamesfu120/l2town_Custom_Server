@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.targets.affectscope;
 
@@ -25,6 +29,7 @@ import org.l2jmobius.gameserver.entity.WorldObject;
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Playable;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.actor.instance.Guardian;
 import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.handler.AffectObjectHandler;
 import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
@@ -35,7 +40,7 @@ import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 /**
  * This class handles the effect scope for party and clan members.<br>
  * It determines which entities are affected based on group membership.
- * @author Nik
+ * @author Nik, JankisLT
  */
 public class PartyPledge implements IAffectScopeHandler
 {
@@ -54,10 +59,12 @@ public class PartyPledge implements IAffectScopeHandler
 		final IAffectObjectHandler affectObject = AffectObjectHandler.getInstance().getHandler(skill.getAffectObject());
 		final int affectRange = skill.getAffectRange();
 		final int affectLimit = skill.getAffectLimit();
-		if (target.isPlayable())
+		
+		// Guardians are not playable, they act for the player that summoned them.
+		final boolean targetPlayable = target.isPlayable();
+		final Player player = targetPlayable || (target instanceof Guardian) ? target.asPlayer() : null;
+		if (player != null)
 		{
-			final Playable playable = target.asPlayable();
-			final Player player = playable.asPlayer();
 			final Party party = player.getParty();
 			final int clanId = player.getClanId();
 			
@@ -91,13 +98,13 @@ public class PartyPledge implements IAffectScopeHandler
 			};
 			
 			// Add object of origin since it is skipped in the forEachVisibleObjectInRange method.
-			if (filter.test(playable))
+			if (targetPlayable && filter.test(target.asPlayable()))
 			{
-				action.accept(playable);
+				action.accept(target);
 			}
 			
 			// Check and add targets.
-			World.forEachVisibleObjectInRange(playable, Playable.class, affectRange, c ->
+			World.forEachVisibleObjectInRange(target, Playable.class, affectRange, c ->
 			{
 				if (filter.test(c))
 				{
