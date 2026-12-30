@@ -251,6 +251,7 @@ public enum Stat
 	// VULNERABILITIES
 	DAMAGE_ZONE_VULN("damageZoneVuln"),
 	RESIST_DISPEL_BUFF("cancelVuln"), // Resistance for cancel type skills
+	DEBUFF_TIME("debuffTime"), // Multiplies the duration of received debuffs
 	RESIST_ABNORMAL_DEBUFF("debuffVuln"),
 	
 	// RESISTANCES
@@ -284,6 +285,7 @@ public enum Stat
 	REFLECT_DEBUFF_RATE("reflectDebuffrate"),
 	VENGEANCE_SKILL_MAGIC_DAMAGE("vengeanceMdam"),
 	VENGEANCE_SKILL_PHYSICAL_DAMAGE("vengeancePdam"),
+	MAGIC_COUNTERATTACK_DAMAGE("magicCounterattackDam"), // Multiplies the damage received from a magic counterattack
 	ABSORB_DAMAGE_PERCENT("absorbDam"),
 	ABSORB_DAMAGE_CHANCE("absorbDamChance", new VampiricChanceFinalizer()),
 	ABSORB_DAMAGE_DEFENCE("absorbDamDefence"),

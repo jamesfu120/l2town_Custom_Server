@@ -719,6 +719,13 @@
 																	</xs:sequence>
 																</xs:complexType>
 															</xs:element>
+															<xs:element name="armorType">
+																<xs:complexType>
+																	<xs:sequence>
+																		<xs:element name="item" type="xs:string" />
+																	</xs:sequence>
+																</xs:complexType>
+															</xs:element>
 															<xs:element name="less">
 																<xs:complexType>
 																	<xs:sequence>
@@ -2420,6 +2427,7 @@
 															</xs:element>
 															<xs:element name="isSummonSpawn" type="xs:boolean" />
 															<xs:element name="randomOffset" type="xs:unsignedByte" />
+															<xs:element name="abnormalModifier" type="xs:decimal" />
 															<xs:element name="debuffModifier">
 																<xs:complexType mixed="true">
 																	<xs:sequence minOccurs="0">

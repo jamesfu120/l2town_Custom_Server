@@ -49,7 +49,7 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 	/**
 	 * Initializes the effect using values from a {@code StatSet}.<br>
 	 * It sets the skill ID, levels, and combat power range.<br>
-	 * The {@code min} value must be a positive number.
+	 * The {@code min} value must not be negative.
 	 * @param params The {@code StatSet} containing all required configuration values.
 	 */
 	public TriggerSkillByCombatPower(StatSet params)
@@ -60,9 +60,9 @@ public class TriggerSkillByCombatPower extends AbstractEffect
 		_min = params.getInt("min", 1);
 		_max = params.getInt("max", 9999999);
 		
-		if (_min < 1)
+		if (_min < 0)
 		{
-			throw new IllegalArgumentException(getClass().getSimpleName() + " minimum should be a positive number.");
+			throw new IllegalArgumentException(getClass().getSimpleName() + " minimum should not be negative.");
 		}
 	}
 	

@@ -6191,7 +6191,7 @@ public abstract class Creature extends WorldObject
 				// Shield Deflect Magic: Reflect all damage on caster.
 				if (skill.isMagic() && (target.getStat().getValue(Stat.VENGEANCE_SKILL_MAGIC_DAMAGE, 0) > Rnd.get(100)))
 				{
-					reduceCurrentHp(damage, target, skill, isDOT, directlyToHp, critical, true);
+					reduceCurrentHp(damage * getStat().getValue(Stat.MAGIC_COUNTERATTACK_DAMAGE, 1), target, skill, isDOT, directlyToHp, critical, true);
 					return;
 				}
 			}

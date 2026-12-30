@@ -277,25 +277,25 @@
 			<effect name="MagicalDamage">
 				<power>
 					<value level="1">119</value>
-					<value level="2">122</value>
-					<value level="3">125</value>
-					<value level="4">129</value>
-					<value level="5">133</value>
-					<value level="6">137</value>
-					<value level="7">141</value>
-					<value level="8">145</value>
-					<value level="9">149</value>
-					<value level="10">153</value>
-					<value level="11">157</value>
-					<value level="12">162</value>
-					<value level="13">167</value>
-					<value level="14">172</value>
-					<value level="15">177</value>
-					<value level="16">182</value>
-					<value level="17">187</value>
-					<value level="18">192</value>
-					<value level="19">198</value>
-					<value level="20">204</value>
+					<value level="2">121</value>
+					<value level="3">124</value>
+					<value level="4">128</value>
+					<value level="5">131</value>
+					<value level="6">135</value>
+					<value level="7">139</value>
+					<value level="8">142</value>
+					<value level="9">146</value>
+					<value level="10">150</value>
+					<value level="11">153</value>
+					<value level="12">158</value>
+					<value level="13">162</value>
+					<value level="14">167</value>
+					<value level="15">171</value>
+					<value level="16">176</value>
+					<value level="17">180</value>
+					<value level="18">185</value>
+					<value level="19">190</value>
+					<value level="20">196</value>
 				</power>
 			</effect>
 		</effects>
@@ -2835,6 +2835,7 @@
 			<effect name="TriggerSkillByCombatPower">
 				<skillId>88256</skillId> <!-- Unicorn's Friendship -->
 				<skillLevel>1</skillLevel>
+				<min>0</min>
 				<max>499</max>
 			</effect>
 		</effects>
@@ -3838,6 +3839,14 @@
 		<targetType>SELF</targetType>
 		<abnormalTime>10</abnormalTime>
 		<affectScope>SINGLE</affectScope>
+		<effects>
+			<effect name="MagicCounterattackDamage">
+				<amount>
+					<value level="1">-30</value>
+					<value level="2">-50</value>
+				</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="88271" toLevel="3" name="Unicorn's Kick">
 		<!-- Makes a magic attack. -->
@@ -4365,6 +4374,13 @@
 					<item>BLUNT</item>
 				</weaponType>
 			</condition>
+			<condition name="OpHaveSummonedNpc">
+				<npcId>17000,17001,17002</npcId> <!-- Elemental Unicorn -->
+			</condition>
+			<condition name="OpCheckSkill">
+				<skillId>88248</skillId> <!-- Fairy Rainbow -->
+				<affectType>CASTER</affectType>
+			</condition>
 		</conditions>
 		<selfEffects>
 			<effect name="CallSkill">
@@ -4380,6 +4396,8 @@
 			<effect name="MagicalDamage">
 				<power>350</power>
 				<repeatCount>3</repeatCount>
+				<abnormalType>ROOT_PHYSICALLY;ROOT_MAGICALLY</abnormalType>
+				<abnormalModifier>1.1</abnormalModifier>
 			</effect>
 			<effect name="CallSkill">
 				<skillId>88286</skillId> <!-- Rainbow Dispersion -->
@@ -4418,6 +4436,14 @@
 					<item>BLUNT</item>
 				</weaponType>
 			</condition>
+			<condition name="OpHaveSummonedNpc">
+				<npcId>17000,17001,17002</npcId> <!-- Elemental Unicorn -->
+			</condition>
+			<condition name="OpSkill">
+				<skillId>88248</skillId> <!-- Fairy Rainbow: Master -->
+				<skillLevel>2</skillLevel>
+				<hasLearned>true</hasLearned>
+			</condition>
 		</conditions>
 		<selfEffects>
 			<effect name="CallSkill">
@@ -4433,6 +4459,8 @@
 			<effect name="MagicalDamage">
 				<power>470</power>
 				<repeatCount>3</repeatCount>
+				<abnormalType>ROOT_PHYSICALLY;ROOT_MAGICALLY</abnormalType>
+				<abnormalModifier>1.1</abnormalModifier>
 			</effect>
 			<effect name="CallSkill">
 				<skillId>88286</skillId> <!-- Rainbow Dispersion -->
@@ -4489,14 +4517,12 @@
 					<value level="2">-20</value>
 				</ANOMALY>
 			</effect>
-			<!-- <effect name="AbnormalTimeChange">
+			<effect name="DebuffTime">
 				<amount>
 					<value level="1">10</value>
 					<value level="2">20</value>
 				</amount>
-				<mode>PER</mode>
-				<slot>DEBUFF</slot>
-			</effect> -->
+			</effect>
 		</effects>
 	</skill>
 	<skill id="88287" toLevel="2" name="Dreams Come True">
@@ -4552,14 +4578,12 @@
 					<value level="2">20</value>
 				</ANOMALY>
 			</effect>
-			<!-- <effect name="AbnormalTimeChange">
+			<effect name="DebuffTime">
 				<amount>
 					<value level="1">-10</value>
 					<value level="2">-20</value>
 				</amount>
-				<mode>PER</mode>
-				<slot>DEBUFF</slot>
-			</effect> -->
+			</effect>
 		</effects>
 	</skill>
 	<skill id="88288" toLevel="1" name="Rainbow Roots">

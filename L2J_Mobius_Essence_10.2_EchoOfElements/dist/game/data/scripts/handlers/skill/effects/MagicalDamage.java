@@ -171,7 +171,8 @@ public class MagicalDamage extends AbstractEffect
 		
 		for (int i = 0; i < _repeatCount; i++)
 		{
-			if ((i > 0) && (_chanceToRepeat > 0) && (Rnd.get(100) >= _chanceToRepeat))
+			// The previous hit can kill the target, or the caster through reflected damage.
+			if ((i > 0) && (effected.isDead() || effector.isAlikeDead() || ((_chanceToRepeat > 0) && (Rnd.get(100) >= _chanceToRepeat))))
 			{
 				break;
 			}

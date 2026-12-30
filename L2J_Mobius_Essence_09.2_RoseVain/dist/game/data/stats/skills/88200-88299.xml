@@ -97,6 +97,13 @@
 		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
 		<reuseDelayGroup>88201</reuseDelayGroup>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="TriggerSkillByTripleRange">
 				<closeSkill>
@@ -252,25 +259,25 @@
 			<effect name="MagicalDamage">
 				<power>
 					<value level="1">119</value>
-					<value level="2">122</value>
-					<value level="3">125</value>
-					<value level="4">129</value>
-					<value level="5">133</value>
-					<value level="6">137</value>
-					<value level="7">141</value>
-					<value level="8">145</value>
-					<value level="9">149</value>
-					<value level="10">153</value>
-					<value level="11">157</value>
-					<value level="12">162</value>
-					<value level="13">167</value>
-					<value level="14">172</value>
-					<value level="15">177</value>
-					<value level="16">182</value>
-					<value level="17">187</value>
-					<value level="18">192</value>
-					<value level="19">198</value>
-					<value level="20">204</value>
+					<value level="2">121</value>
+					<value level="3">124</value>
+					<value level="4">128</value>
+					<value level="5">131</value>
+					<value level="6">135</value>
+					<value level="7">139</value>
+					<value level="8">142</value>
+					<value level="9">146</value>
+					<value level="10">150</value>
+					<value level="11">153</value>
+					<value level="12">158</value>
+					<value level="13">162</value>
+					<value level="14">167</value>
+					<value level="15">171</value>
+					<value level="16">176</value>
+					<value level="17">180</value>
+					<value level="18">185</value>
+					<value level="19">190</value>
+					<value level="20">196</value>
 				</power>
 			</effect>
 		</effects>
@@ -395,6 +402,13 @@
 			<value level="20">12</value>
 		</mpInitialConsume>
 		<reuseDelay>8000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="TriggerSkillByTripleRange">
 				<closeSkill>
@@ -415,7 +429,7 @@
 		<icon>icon.s_elemental_vortex</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>5-0</affectLimit>
+		<affectLimit>3-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -471,26 +485,26 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">104</value>
-					<value level="2">107</value>
-					<value level="3">109</value>
-					<value level="4">112</value>
-					<value level="5">116</value>
-					<value level="6">119</value>
-					<value level="7">122</value>
-					<value level="8">125</value>
-					<value level="9">128</value>
-					<value level="10">132</value>
-					<value level="11">135</value>
-					<value level="12">139</value>
-					<value level="13">143</value>
-					<value level="14">147</value>
-					<value level="15">155</value>
-					<value level="16">159</value>
-					<value level="17">163</value>
+					<value level="1">108</value>
+					<value level="2">111</value>
+					<value level="3">113</value>
+					<value level="4">116</value>
+					<value level="5">120</value>
+					<value level="6">123</value>
+					<value level="7">126</value>
+					<value level="8">129</value>
+					<value level="9">132</value>
+					<value level="10">136</value>
+					<value level="11">140</value>
+					<value level="12">144</value>
+					<value level="13">148</value>
+					<value level="14">152</value>
+					<value level="15">156</value>
+					<value level="16">160</value>
+					<value level="17">164</value>
 					<value level="18">168</value>
-					<value level="19">172</value>
-					<value level="20">175</value>
+					<value level="19">174</value>
+					<value level="20">178</value>
 				</power>
 			</effect>
 			<effect name="CallSkill">
@@ -524,7 +538,7 @@
 		<icon>icon.s_elemental_vortex</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>5-0</affectLimit>
+		<affectLimit>3-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -580,26 +594,26 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">95</value>
-					<value level="2">98</value>
-					<value level="3">100</value>
-					<value level="4">103</value>
-					<value level="5">107</value>
-					<value level="6">110</value>
-					<value level="7">113</value>
-					<value level="8">116</value>
-					<value level="9">119</value>
-					<value level="10">123</value>
-					<value level="11">126</value>
-					<value level="12">130</value>
+					<value level="1">98</value>
+					<value level="2">101</value>
+					<value level="3">103</value>
+					<value level="4">106</value>
+					<value level="5">110</value>
+					<value level="6">113</value>
+					<value level="7">115</value>
+					<value level="8">118</value>
+					<value level="9">121</value>
+					<value level="10">124</value>
+					<value level="11">127</value>
+					<value level="12">131</value>
 					<value level="13">134</value>
-					<value level="14">138</value>
-					<value level="15">146</value>
-					<value level="16">150</value>
-					<value level="17">154</value>
-					<value level="18">159</value>
-					<value level="19">163</value>
-					<value level="20">166</value>
+					<value level="14">139</value>
+					<value level="15">143</value>
+					<value level="16">146</value>
+					<value level="17">150</value>
+					<value level="18">154</value>
+					<value level="19">158</value>
+					<value level="20">162</value>
 				</power>
 			</effect>
 			<effect name="CallSkill">
@@ -652,7 +666,7 @@
 		<!-- Level 20: <<font color="00FF00">Changing/ Suppression skill</font>>. Casts a magic spell that slows enemies down. <font color="FFBB00">Range < 400</font>. Deals M. damage to the target and nearby enemies. Power 172. <font color="FFBB00">Range 400+</font>. Deals M. damage to the target and nearby enemies. Power 157. Applies <font color="FFBB00">Elemental Break Lv. 1</font>. <font color="FFBB00">Elemental Break Lv. 1</font>. Duration: 5 sec. Anomaly:. - Atk. Spd./ Casting Spd. -23%. - P./ M. Atk. -23%. PvP: Attacks up to 2 targets. PvE: Attacks up to 2 targets. -->
 		<icon>icon.s_elemental_shackle</icon>
 		<operateType>A1</operateType>
-		<targetType>TARGET</targetType>
+		<targetType>ENEMY</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>700</castRange>
 		<effectPoint>
@@ -727,6 +741,13 @@
 			<value level="20">12</value>
 		</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="TriggerSkillByTripleRange">
 				<closeSkill>
@@ -747,7 +768,7 @@
 		<icon>icon.s_elemental_shackle</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>5-0</affectLimit>
+		<affectLimit>2-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -803,26 +824,26 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">78</value>
-					<value level="2">81</value>
-					<value level="3">83</value>
-					<value level="4">86</value>
-					<value level="5">89</value>
-					<value level="6">91</value>
-					<value level="7">94</value>
-					<value level="8">97</value>
-					<value level="9">99</value>
-					<value level="10">102</value>
-					<value level="11">105</value>
-					<value level="12">107</value>
-					<value level="13">110</value>
-					<value level="14">113</value>
-					<value level="15">115</value>
-					<value level="16">118</value>
-					<value level="17">121</value>
-					<value level="18">124</value>
-					<value level="19">126</value>
-					<value level="20">129</value>
+					<value level="1">104</value>
+					<value level="2">106</value>
+					<value level="3">109</value>
+					<value level="4">112</value>
+					<value level="5">115</value>
+					<value level="6">118</value>
+					<value level="7">122</value>
+					<value level="8">125</value>
+					<value level="9">128</value>
+					<value level="10">131</value>
+					<value level="11">134</value>
+					<value level="12">138</value>
+					<value level="13">142</value>
+					<value level="14">146</value>
+					<value level="15">150</value>
+					<value level="16">154</value>
+					<value level="17">158</value>
+					<value level="18">162</value>
+					<value level="19">167</value>
+					<value level="20">172</value>
 				</power>
 			</effect>
 			<effect name="CallSkill">
@@ -1076,25 +1097,25 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">195</value>
-					<value level="2">198</value>
-					<value level="3">201</value>
-					<value level="4">205</value>
-					<value level="5">209</value>
-					<value level="6">213</value>
-					<value level="7">217</value>
-					<value level="8">221</value>
-					<value level="9">225</value>
-					<value level="10">229</value>
-					<value level="11">233</value>
-					<value level="12">238</value>
-					<value level="13">243</value>
-					<value level="14">248</value>
-					<value level="15">253</value>
-					<value level="16">258</value>
-					<value level="17">263</value>
-					<value level="18">268</value>
-					<value level="19">274</value>
+					<value level="1">169</value>
+					<value level="2">173</value>
+					<value level="3">177</value>
+					<value level="4">182</value>
+					<value level="5">188</value>
+					<value level="6">193</value>
+					<value level="7">198</value>
+					<value level="8">203</value>
+					<value level="9">208</value>
+					<value level="10">214</value>
+					<value level="11">219</value>
+					<value level="12">225</value>
+					<value level="13">232</value>
+					<value level="14">238</value>
+					<value level="15">245</value>
+					<value level="16">251</value>
+					<value level="17">258</value>
+					<value level="18">264</value>
+					<value level="19">272</value>
 					<value level="20">280</value>
 				</power>
 				<repeatCount>2</repeatCount>
@@ -1158,25 +1179,25 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">170</value>
-					<value level="2">173</value>
-					<value level="3">176</value>
-					<value level="4">180</value>
-					<value level="5">184</value>
-					<value level="6">188</value>
-					<value level="7">192</value>
-					<value level="8">196</value>
-					<value level="9">200</value>
-					<value level="10">204</value>
-					<value level="11">208</value>
-					<value level="12">213</value>
-					<value level="13">218</value>
-					<value level="14">223</value>
-					<value level="15">228</value>
-					<value level="16">233</value>
-					<value level="17">238</value>
-					<value level="18">243</value>
-					<value level="19">249</value>
+					<value level="1">154</value>
+					<value level="2">158</value>
+					<value level="3">161</value>
+					<value level="4">166</value>
+					<value level="5">171</value>
+					<value level="6">176</value>
+					<value level="7">180</value>
+					<value level="8">185</value>
+					<value level="9">190</value>
+					<value level="10">195</value>
+					<value level="11">200</value>
+					<value level="12">205</value>
+					<value level="13">211</value>
+					<value level="14">217</value>
+					<value level="15">223</value>
+					<value level="16">229</value>
+					<value level="17">235</value>
+					<value level="18">240</value>
+					<value level="19">248</value>
 					<value level="20">255</value>
 				</power>
 				<repeatCount>2</repeatCount>
@@ -1308,115 +1329,7 @@
 		<icon>icon.s_elemental_vortex_expert</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>8-0</affectLimit>
-		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>400</affectRange>
-		<affectScope>RANGE</affectScope>
-		<castRange>700</castRange>
-		<effectPoint>
-			<value level="1">-1520</value>
-			<value level="2">-1540</value>
-			<value level="3">-1560</value>
-			<value level="4">-1580</value>
-			<value level="5">-1600</value>
-			<value level="6">-1620</value>
-			<value level="7">-1640</value>
-			<value level="8">-1660</value>
-			<value level="9">-1680</value>
-			<value level="10">-1700</value>
-			<value level="11">-1720</value>
-			<value level="12">-1740</value>
-			<value level="13">-1760</value>
-			<value level="14">-1780</value>
-			<value level="15">-1800</value>
-			<value level="16">-1820</value>
-			<value level="17">-1840</value>
-			<value level="18">-1860</value>
-			<value level="19">-1880</value>
-			<value level="20">-1900</value>
-		</effectPoint>
-		<hitTime>3500</hitTime>
-		<isMagic>1</isMagic> <!-- Magic Skill -->
-		<mpConsume>
-			<value level="1">103</value>
-			<value level="2">104</value>
-			<value level="3">105</value>
-			<value level="4">106</value>
-			<value level="5">107</value>
-			<value level="6">108</value>
-			<value level="7">109</value>
-			<value level="8">110</value>
-			<value level="9">112</value>
-			<value level="10">113</value>
-			<value level="11">114</value>
-			<value level="12">115</value>
-			<value level="13">117</value>
-			<value level="14">118</value>
-			<value level="15">119</value>
-			<value level="16">120</value>
-			<value level="17">122</value>
-			<value level="18">123</value>
-			<value level="19">124</value>
-			<value level="20">125</value>
-		</mpConsume>
-		<reuseDelay>5000</reuseDelay>
-		<effects>
-			<effect name="MagicalDamage">
-				<power>
-					<value level="1">119</value>
-					<value level="2">122</value>
-					<value level="3">124</value>
-					<value level="4">127</value>
-					<value level="5">131</value>
-					<value level="6">134</value>
-					<value level="7">137</value>
-					<value level="8">140</value>
-					<value level="9">143</value>
-					<value level="10">147</value>
-					<value level="11">150</value>
-					<value level="12">154</value>
-					<value level="13">158</value>
-					<value level="14">162</value>
-					<value level="15">170</value>
-					<value level="16">174</value>
-					<value level="17">178</value>
-					<value level="18">183</value>
-					<value level="19">187</value>
-					<value level="20">190</value>
-				</power>
-			</effect>
-			<effect name="CallSkill">
-				<skillId>88266</skillId> <!-- Elemental Wound Lv. 2 -->
-				<skillLevel>
-					<value level="1">1</value>
-					<value level="2">2</value>
-					<value level="3">3</value>
-					<value level="4">4</value>
-					<value level="5">5</value>
-					<value level="6">6</value>
-					<value level="7">7</value>
-					<value level="8">8</value>
-					<value level="9">9</value>
-					<value level="10">10</value>
-					<value level="11">11</value>
-					<value level="12">12</value>
-					<value level="13">13</value>
-					<value level="14">14</value>
-					<value level="15">15</value>
-					<value level="16">16</value>
-					<value level="17">17</value>
-					<value level="18">18</value>
-					<value level="19">19</value>
-					<value level="20">20</value>
-				</skillLevel>
-			</effect>
-		</effects>
-	</skill>
-	<skill id="88216" toLevel="20" name="Elemental Vortex">
-		<icon>icon.s_elemental_vortex_expert</icon>
-		<operateType>A1</operateType>
-		<targetType>ENEMY</targetType>
-		<affectLimit>8-0</affectLimit>
+		<affectLimit>5-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -1472,26 +1385,135 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">102</value>
-					<value level="2">105</value>
-					<value level="3">107</value>
-					<value level="4">110</value>
-					<value level="5">114</value>
-					<value level="6">117</value>
-					<value level="7">120</value>
-					<value level="8">123</value>
-					<value level="9">126</value>
-					<value level="10">130</value>
-					<value level="11">133</value>
-					<value level="12">137</value>
-					<value level="13">141</value>
-					<value level="14">145</value>
-					<value level="15">153</value>
-					<value level="16">157</value>
-					<value level="17">161</value>
-					<value level="18">166</value>
-					<value level="19">170</value>
-					<value level="20">173</value>
+					<value level="1">118</value>
+					<value level="2">121</value>
+					<value level="3">124</value>
+					<value level="4">127</value>
+					<value level="5">132</value>
+					<value level="6">135</value>
+					<value level="7">139</value>
+					<value level="8">142</value>
+					<value level="9">146</value>
+					<value level="10">150</value>
+					<value level="11">153</value>
+					<value level="12">158</value>
+					<value level="13">162</value>
+					<value level="14">167</value>
+					<value level="15">172</value>
+					<value level="16">176</value>
+					<value level="17">181</value>
+					<value level="18">185</value>
+					<value level="19">190</value>
+					<value level="20">196</value>
+				</power>
+			</effect>
+			<effect name="CallSkill">
+				<skillId>88266</skillId> <!-- Elemental Wound Lv. 2 -->
+				<skillLevel>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+					<value level="4">4</value>
+					<value level="5">5</value>
+					<value level="6">6</value>
+					<value level="7">7</value>
+					<value level="8">8</value>
+					<value level="9">9</value>
+					<value level="10">10</value>
+					<value level="11">11</value>
+					<value level="12">12</value>
+					<value level="13">13</value>
+					<value level="14">14</value>
+					<value level="15">15</value>
+					<value level="16">16</value>
+					<value level="17">17</value>
+					<value level="18">18</value>
+					<value level="19">19</value>
+					<value level="20">20</value>
+				</skillLevel>
+			</effect>
+		</effects>
+	</skill>
+	<skill id="88216" toLevel="20" name="Elemental Vortex">
+		<icon>icon.s_elemental_vortex_expert</icon>
+		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectLimit>5-0</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>400</affectRange>
+		<affectScope>RANGE</affectScope>
+		<castRange>700</castRange>
+		<effectPoint>
+			<value level="1">-1520</value>
+			<value level="2">-1540</value>
+			<value level="3">-1560</value>
+			<value level="4">-1580</value>
+			<value level="5">-1600</value>
+			<value level="6">-1620</value>
+			<value level="7">-1640</value>
+			<value level="8">-1660</value>
+			<value level="9">-1680</value>
+			<value level="10">-1700</value>
+			<value level="11">-1720</value>
+			<value level="12">-1740</value>
+			<value level="13">-1760</value>
+			<value level="14">-1780</value>
+			<value level="15">-1800</value>
+			<value level="16">-1820</value>
+			<value level="17">-1840</value>
+			<value level="18">-1860</value>
+			<value level="19">-1880</value>
+			<value level="20">-1900</value>
+		</effectPoint>
+		<hitTime>3500</hitTime>
+		<isMagic>1</isMagic> <!-- Magic Skill -->
+		<magicCriticalRate>5</magicCriticalRate>
+		<mpConsume>
+			<value level="1">103</value>
+			<value level="2">104</value>
+			<value level="3">105</value>
+			<value level="4">106</value>
+			<value level="5">107</value>
+			<value level="6">108</value>
+			<value level="7">109</value>
+			<value level="8">110</value>
+			<value level="9">112</value>
+			<value level="10">113</value>
+			<value level="11">114</value>
+			<value level="12">115</value>
+			<value level="13">117</value>
+			<value level="14">118</value>
+			<value level="15">119</value>
+			<value level="16">120</value>
+			<value level="17">122</value>
+			<value level="18">123</value>
+			<value level="19">124</value>
+			<value level="20">125</value>
+		</mpConsume>
+		<reuseDelay>5000</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>
+					<value level="1">108</value>
+					<value level="2">111</value>
+					<value level="3">113</value>
+					<value level="4">116</value>
+					<value level="5">120</value>
+					<value level="6">123</value>
+					<value level="7">126</value>
+					<value level="8">130</value>
+					<value level="9">133</value>
+					<value level="10">137</value>
+					<value level="11">140</value>
+					<value level="12">144</value>
+					<value level="13">148</value>
+					<value level="14">152</value>
+					<value level="15">156</value>
+					<value level="16">160</value>
+					<value level="17">165</value>
+					<value level="18">168</value>
+					<value level="19">174</value>
+					<value level="20">179</value>
 				</power>
 			</effect>
 			<effect name="CallSkill">
@@ -1646,7 +1668,7 @@
 		<icon>icon.s_elemental_shackle_expert</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>8-0</affectLimit>
+		<affectLimit>3-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -1702,26 +1724,26 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">86</value>
-					<value level="2">89</value>
-					<value level="3">92</value>
-					<value level="4">95</value>
-					<value level="5">98</value>
-					<value level="6">101</value>
-					<value level="7">104</value>
-					<value level="8">107</value>
-					<value level="9">110</value>
-					<value level="10">113</value>
-					<value level="11">116</value>
-					<value level="12">119</value>
-					<value level="13">122</value>
-					<value level="14">125</value>
-					<value level="15">128</value>
-					<value level="16">131</value>
-					<value level="17">134</value>
-					<value level="18">137</value>
-					<value level="19">140</value>
-					<value level="20">142</value>
+					<value level="1">135</value>
+					<value level="2">138</value>
+					<value level="3">142</value>
+					<value level="4">146</value>
+					<value level="5">150</value>
+					<value level="6">154</value>
+					<value level="7">158</value>
+					<value level="8">162</value>
+					<value level="9">166</value>
+					<value level="10">171</value>
+					<value level="11">175</value>
+					<value level="12">180</value>
+					<value level="13">186</value>
+					<value level="14">190</value>
+					<value level="15">196</value>
+					<value level="16">201</value>
+					<value level="17">206</value>
+					<value level="18">211</value>
+					<value level="19">218</value>
+					<value level="20">224</value>
 				</power>
 				<repeatCount>2</repeatCount>
 			</effect>
@@ -1802,6 +1824,11 @@
 	<skill id="88222" toLevel="20" name="Elemental Shackles">
 		<icon>icon.s_elemental_shackle</icon>
 		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectLimit>2-0</affectLimit>
+		<affectObject>NOT_FRIEND</affectObject>
+		<affectRange>400</affectRange>
+		<affectScope>RANGE</affectScope>
 		<castRange>700</castRange>
 		<effectPoint>
 			<value level="1">-1520</value>
@@ -1851,30 +1878,29 @@
 			<value level="20">92</value>
 		</mpConsume>
 		<reuseDelay>10000</reuseDelay>
-		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">63</value>
-					<value level="2">65</value>
-					<value level="3">67</value>
-					<value level="4">69</value>
-					<value level="5">71</value>
-					<value level="6">73</value>
-					<value level="7">75</value>
-					<value level="8">77</value>
-					<value level="9">79</value>
-					<value level="10">81</value>
-					<value level="11">83</value>
-					<value level="12">85</value>
-					<value level="13">87</value>
-					<value level="14">89</value>
-					<value level="15">91</value>
-					<value level="16">93</value>
-					<value level="17">95</value>
-					<value level="18">97</value>
-					<value level="19">99</value>
-					<value level="20">104</value>
+					<value level="1">95</value>
+					<value level="2">97</value>
+					<value level="3">99</value>
+					<value level="4">102</value>
+					<value level="5">105</value>
+					<value level="6">108</value>
+					<value level="7">111</value>
+					<value level="8">114</value>
+					<value level="9">117</value>
+					<value level="10">120</value>
+					<value level="11">122</value>
+					<value level="12">126</value>
+					<value level="13">130</value>
+					<value level="14">134</value>
+					<value level="15">137</value>
+					<value level="16">141</value>
+					<value level="17">144</value>
+					<value level="18">148</value>
+					<value level="19">152</value>
+					<value level="20">157</value>
 				</power>
 			</effect>
 			<effect name="CallSkill">
@@ -1886,7 +1912,7 @@
 	<skill id="88226" toLevel="20" name="Elemental Break Lv. 1">
 		<!-- <Suppression skill>. Uses magic to slow the target down and weaken them. Atk. Spd. -23%. Casting Spd. -23%. P. Atk. -23%. M. Atk. -23% -->
 		<icon>icon.s_elemental_break</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
 		<abnormalTime>5</abnormalTime>
 		<affectScope>SINGLE</affectScope>
@@ -2062,7 +2088,7 @@
 		<icon>icon.s_elemental_shackle_expert</icon>
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
-		<affectLimit>8-0</affectLimit>
+		<affectLimit>3-0</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>RANGE</affectScope>
@@ -2118,26 +2144,26 @@
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
-					<value level="1">69</value>
-					<value level="2">71</value>
-					<value level="3">73</value>
-					<value level="4">75</value>
-					<value level="5">77</value>
-					<value level="6">79</value>
-					<value level="7">81</value>
-					<value level="8">83</value>
-					<value level="9">85</value>
-					<value level="10">87</value>
-					<value level="11">89</value>
-					<value level="12">91</value>
-					<value level="13">93</value>
-					<value level="14">95</value>
-					<value level="15">97</value>
-					<value level="16">99</value>
-					<value level="17">101</value>
-					<value level="18">103</value>
-					<value level="19">105</value>
-					<value level="20">114</value>
+					<value level="1">123</value>
+					<value level="2">126</value>
+					<value level="3">129</value>
+					<value level="4">133</value>
+					<value level="5">137</value>
+					<value level="6">141</value>
+					<value level="7">144</value>
+					<value level="8">148</value>
+					<value level="9">152</value>
+					<value level="10">156</value>
+					<value level="11">160</value>
+					<value level="12">164</value>
+					<value level="13">169</value>
+					<value level="14">174</value>
+					<value level="15">178</value>
+					<value level="16">183</value>
+					<value level="17">188</value>
+					<value level="18">192</value>
+					<value level="19">198</value>
+					<value level="20">204</value>
 				</power>
 				<repeatCount>2</repeatCount>
 			</effect>
@@ -2259,7 +2285,7 @@
 	<skill id="88236" toLevel="20" name="Elemental Break Lv. 2">
 		<!-- <Suppression skill>. Uses magic to slow the target down and weaken them. Atk. Spd. -30%. Casting Spd. -30%. P. Atk. -30%. M. Atk. -30% -->
 		<icon>icon.s_elemental_break</icon>
-		<operateType>A1</operateType>
+		<operateType>A2</operateType>
 		<targetType>ENEMY</targetType>
 		<abnormalTime>5</abnormalTime>
 		<affectScope>SINGLE</affectScope>
@@ -2483,6 +2509,10 @@
 				<amount>10</amount>
 				<mode>DIFF</mode>
 			</effect>
+			<effect name="TriggerSkillByKill">
+				<skillId>88255</skillId> <!-- Elemental Mana Recovery -->
+				<skillLevel>1</skillLevel>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="88244" toLevel="1" name="Living Heart">
@@ -2595,13 +2625,13 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="PveMagicalSkillDamageBonus">
-				<amount>5</amount>
+				<amount>12</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="TriggerSkillByCombatPower">
 				<skillId>88256</skillId> <!-- Unicorn's Friendship -->
 				<skillLevel>1</skillLevel>
-				<min>1</min>
+				<min>0</min>
 				<max>499</max>
 			</effect>
 			<effect name="TriggerSkillByCombatPower">
@@ -2790,6 +2820,13 @@
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<reuseDelayGroup>88251</reuseDelayGroup>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="Reuse">
 				<amount>-10</amount>
@@ -2802,6 +2839,10 @@
 			</effect>
 			<effect name="ReduceCancel">
 				<amount>-100</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MpRegen">
+				<amount>10</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
@@ -2846,7 +2887,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="MagicCriticalRate">
-				<amount>10</amount>
+				<amount>5</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="PveMagicalSkillDefenceBonus">
@@ -2867,6 +2908,10 @@
 			<effect name="PvpPhysicalSkillDefenceBonus">
 				<amount>10</amount>
 			</effect>
+			<effect name="MpRegen">
+				<amount>15</amount>
+				<mode>DIFF</mode>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="88253" toLevel="1" name="Elemental Nurture">
@@ -2886,8 +2931,13 @@
 		<mpInitialConsume>10</mpInitialConsume>
 		<reuseDelay>0</reuseDelay>
 		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
 			<condition name="OpHaveSummonedNpc">
-				<npcId>17001,17002,17003</npcId> <!-- Elemental Unicorn -->
+				<npcId>17000,17001,17002</npcId> <!-- Elemental Unicorn -->
 			</condition>
 		</conditions>
 		<effects>
@@ -2912,7 +2962,13 @@
 		<mpConsume>135</mpConsume>
 		<mpInitialConsume>15</mpInitialConsume>
 		<reuseDelay>180000</reuseDelay>
+		<staticReuse>true</staticReuse>
 		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
 			<condition name="EquipArmor">
 				<armorType>
 					<item>LIGHT</item>
@@ -2929,7 +2985,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>20</amount>
+				<amount>-20</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
@@ -2994,12 +3050,18 @@
 	<skill id="88255" toLevel="1" name="Elemental Mana Recovery">
 		<icon>icon.skill19169</icon>
 		<operateType>A1</operateType>
-		<targetType>ENEMY</targetType>
+		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>-1</castRange>
 		<hitTime>0</hitTime>
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>3000</reuseDelay>
+		<effects>
+			<effect name="Mp">
+				<amount>30</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="88256" toLevel="1" name="Unicorn's Friendship">
 		<!-- Combat power: 0-499. Combat stats transfer +10% -->
@@ -3620,6 +3682,14 @@
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
 		<reuseDelay>0</reuseDelay>
+		<effects>
+			<effect name="MagicCounterattackDamage">
+				<amount>
+					<value level="1">-30</value>
+					<value level="2">-50</value>
+				</amount>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="88271" toLevel="3" name="Unicorn's Kick">
 		<!-- Makes a magic attack. -->
@@ -3910,6 +3980,13 @@
 			<value level="20">15</value>
 		</mpInitialConsume>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>BLUNT</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>
@@ -4134,11 +4211,20 @@
 					<item>BLUNT</item>
 				</weaponType>
 			</condition>
+			<condition name="OpHaveSummonedNpc">
+				<npcId>17000,17001,17002</npcId> <!-- Elemental Unicorn -->
+			</condition>
+			<condition name="OpCheckSkill">
+				<skillId>88248</skillId> <!-- Fairy Rainbow -->
+				<affectType>CASTER</affectType>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="MagicalDamage">
 				<power>350</power>
 				<repeatCount>3</repeatCount>
+				<abnormalType>ROOT_PHYSICALLY;ROOT_MAGICALLY</abnormalType>
+				<abnormalModifier>1.1</abnormalModifier>
 			</effect>
 			<effect name="CallSkill">
 				<skillId>88286</skillId> <!-- Rainbow Dispersion -->
@@ -4146,10 +4232,6 @@
 			</effect>
 			<effect name="CallSkill">
 				<skillId>88288</skillId> <!-- Rainbow Roots -->
-				<skillLevel>1</skillLevel>
-			</effect>
-			<effect name="CallSkill">
-				<skillId>88289</skillId> <!-- Rainbow Limit -->
 				<skillLevel>1</skillLevel>
 			</effect>
 		</effects>
@@ -4189,11 +4271,21 @@
 					<item>BLUNT</item>
 				</weaponType>
 			</condition>
+			<condition name="OpHaveSummonedNpc">
+				<npcId>17000,17001,17002</npcId> <!-- Elemental Unicorn -->
+			</condition>
+			<condition name="OpSkill">
+				<skillId>88248</skillId> <!-- Fairy Rainbow: Master -->
+				<skillLevel>2</skillLevel>
+				<hasLearned>true</hasLearned>
+			</condition>
 		</conditions>
 		<effects>
 			<effect name="MagicalDamage">
-				<power>480</power>
+				<power>470</power>
 				<repeatCount>3</repeatCount>
+				<abnormalType>ROOT_PHYSICALLY;ROOT_MAGICALLY</abnormalType>
+				<abnormalModifier>1.1</abnormalModifier>
 			</effect>
 			<effect name="CallSkill">
 				<skillId>88286</skillId> <!-- Rainbow Dispersion -->
@@ -4234,10 +4326,7 @@
 		</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalVisualEffect>H_P_RAINBOW_SYNDROME_AVE</abnormalVisualEffect>
-		<affectLimit>5-8</affectLimit>
-		<affectObject>NOT_FRIEND</affectObject>
-		<affectRange>1200</affectRange>
-		<affectScope>RANGE</affectScope>
+		<affectScope>SINGLE</affectScope>
 		<castRange>1200</castRange>
 		<effectPoint>-990</effectPoint>
 		<effectRange>1200</effectRange>
@@ -4246,8 +4335,8 @@
 		<effects>
 			<effect name="ResistAbnormalByCategory">
 				<amount>
-					<value level="1">-10</value>
-					<value level="2">-20</value>
+					<value level="1">10</value>
+					<value level="2">20</value>
 				</amount>
 				<slot>DEBUFF</slot>
 			</effect>
@@ -4257,13 +4346,11 @@
 					<value level="2">-20</value>
 				</ANOMALY>
 			</effect>
-			<effect name="AbnormalTimeChange">
-				<slot>DISARM;PARALYZE;ROOT_MAGICALLY;SILENCE;SLEEP;STUN;TURN_FLEE;TURN_STONE</slot>
+			<effect name="DebuffTime">
 				<amount>
 					<value level="1">10</value>
 					<value level="2">20</value>
 				</amount>
-				<mode>DEBUFF</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -4279,7 +4366,7 @@
 		</abnormalLevel>
 		<abnormalTime>10</abnormalTime>
 		<abnormalVisualEffect>H_P_RAINBOW_SYNDROME_AVE</abnormalVisualEffect>
-		<affectLimit>5-8</affectLimit>
+		<affectLimit>8-0</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>1200</affectRange>
 		<affectScope>PARTY_PLEDGE</affectScope>
@@ -4294,8 +4381,8 @@
 			</effect>
 			<effect name="ResistAbnormalByCategory">
 				<amount>
-					<value level="1">10</value>
-					<value level="2">20</value>
+					<value level="1">-10</value>
+					<value level="2">-20</value>
 				</amount>
 				<slot>DEBUFF</slot>
 			</effect>
@@ -4319,13 +4406,11 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="AbnormalTimeChange">
-				<slot>DISARM;PARALYZE;ROOT_MAGICALLY;SILENCE;SLEEP;STUN;TURN_FLEE;TURN_STONE</slot>
+			<effect name="DebuffTime">
 				<amount>
 					<value level="1">-10</value>
 					<value level="2">-20</value>
 				</amount>
-				<mode>DEBUFF</mode>
 			</effect>
 		</effects>
 	</skill>

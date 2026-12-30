@@ -53,7 +53,7 @@ public class OpHaveSummonedNpcSkillCondition implements ISkillCondition
 	
 	/**
 	 * Checks if the caster has a specific summoned {@code Npc}.<br>
-	 * This method verifies if any of the caster's active summons match the required ID.
+	 * This method verifies if any of the caster's spawned and living summons match the required ID.
 	 * @param caster The {@code Creature} attempting to use the skill.
 	 * @param skill The {@code Skill} being cast.
 	 * @param target The {@code WorldObject} targeted by the skill.
@@ -64,7 +64,7 @@ public class OpHaveSummonedNpcSkillCondition implements ISkillCondition
 	{
 		for (Npc npc : caster.getSummonedNpcs())
 		{
-			if (_npcIds.contains(npc.getId()))
+			if (npc.isSpawned() && !npc.isDead() && _npcIds.contains(npc.getId()))
 			{
 				return true;
 			}

@@ -1483,6 +1483,12 @@ public class Formulas
 				{
 					time += addedAbnormalTime;
 				}
+				
+				// DebuffTime effect.
+				if (skill.isDebuff())
+				{
+					time = (int) Math.round(time * target.getStat().getValue(Stat.DEBUFF_TIME, 1));
+				}
 			}
 			
 			// If the skill is a mastery skill, the effect will last twice the default time.

@@ -153,6 +153,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("DamOverTimePercent", DamOverTimePercent::new);
 		EffectHandler.getInstance().registerHandler("DeathLink", DeathLink::new);
 		EffectHandler.getInstance().registerHandler("DebuffBlock", DebuffBlock::new);
+		EffectHandler.getInstance().registerHandler("DebuffTime", DebuffTime::new);
 		EffectHandler.getInstance().registerHandler("DefenceAttribute", DefenceAttribute::new);
 		EffectHandler.getInstance().registerHandler("DefenceCriticalDamage", DefenceCriticalDamage::new);
 		EffectHandler.getInstance().registerHandler("DefenceCriticalRate", DefenceCriticalRate::new);
@@ -273,6 +274,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("MagicalSkillPower", MagicalSkillPower::new);
 		EffectHandler.getInstance().registerHandler("MagicalSoulDamage", MagicalSoulDamage::new);
 		EffectHandler.getInstance().registerHandler("MagicalSuccessResistance", MagicalSuccessResistance::new);
+		EffectHandler.getInstance().registerHandler("MagicCounterattackDamage", MagicCounterattackDamage::new);
 		EffectHandler.getInstance().registerHandler("MagicCriticalDamage", MagicCriticalDamage::new);
 		EffectHandler.getInstance().registerHandler("MagicCriticalRate", MagicCriticalRate::new);
 		EffectHandler.getInstance().registerHandler("MagicCriticalRateByCriticalRate", MagicCriticalRateByCriticalRate::new);
