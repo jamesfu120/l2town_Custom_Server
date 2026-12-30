@@ -158,7 +158,7 @@ public class ExRequestClassChange extends ClientPacket
 					player.addSkill(SkillData.getInstance().getSkill(skill.getSkillId(), skill.getSkillLevel()), true);
 				}
 				
-				if (!PlayerConfig.DISABLE_TUTORIAL && !player.getVariables().getBoolean(AWAKE_POWER_REWARDED_VAR, false))
+				if (!player.getVariables().getBoolean(AWAKE_POWER_REWARDED_VAR, false))
 				{
 					player.addItem(ItemProcessType.REWARD, VITALITY_MAINTAINING_RUNE, 1, player, true);
 					player.addItem(ItemProcessType.REWARD, CHAOS_POMANDER, 2, player, true);
