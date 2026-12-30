@@ -201,12 +201,15 @@ public abstract class Summon extends Playable
 	
 	/**
 	 * Restores the summon's current health and mana.<br>
-	 * This method schedules a task to set these values to their maximum amounts.<br>
-	 * It provides a small delay to allow for stat recalculations.
+	 * This method fills them at once and again after a small delay.<br>
+	 * The second fill covers stats that arrive with the delayed recalculation.
 	 */
 	@Override
 	public void fullRestore()
 	{
+		// Without this the summon spawns with 0 HP until the task below runs and any hit kills it.
+		super.fullRestore();
+		
 		ThreadPool.schedule(() ->
 		{
 			setCurrentHp(getMaxHp());
