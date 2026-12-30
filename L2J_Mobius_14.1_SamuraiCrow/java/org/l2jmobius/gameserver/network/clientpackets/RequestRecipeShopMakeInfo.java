@@ -27,6 +27,7 @@ import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PrivateStoreType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopItemInfo;
+import org.l2jmobius.gameserver.network.serverpackets.RecipeShopSellList;
 
 /**
  * @version $Revision: 1.1.2.1.2.2 $ $Date: 2005/03/27 15:29:30 $
@@ -65,6 +66,14 @@ public class RequestRecipeShopMakeInfo extends ClientPacket
 			return;
 		}
 		
+		// A recipe removed or offered at another price behind the open list went unnoticed.
+		if (!RecipeShopSellList.isShownPrice(player, manufacturer, _recipeId))
+		{
+			player.sendPacket(SystemMessageId.THE_OWNER_OF_THE_PRIVATE_WORKSHOP_HAS_CHANGED_THE_PRICE_FOR_CREATING_THIS_ITEM_PLEASE_CHECK_THE_NEW_PRICE_BEFORE_TRYING_AGAIN);
+			player.sendPacket(new RecipeShopSellList(player, manufacturer));
+			return;
+		}
+
 		final Long manufactureRecipeCost = manufacturer.getManufactureItems().get(_recipeId);
 		if (manufactureRecipeCost == null)
 		{
