@@ -68,8 +68,15 @@ public class Ground implements ITargetTypeHandler
 				final int x = worldPosition.getX();
 				final int y = worldPosition.getY();
 				final int z = worldPosition.getZ();
-				if (dontMove && !creature.isInsideRadius2D(x, y, z, creature.getMagicalAttackRange(skill) + creature.getTemplate().getCollisionRadius()))
+				
+				// A skill without cast range never walks to the point, so there is no distance to refuse.
+				if (dontMove && (skill.getCastRange() > 0) && !creature.isInsideRadius2D(x, y, z, creature.getMagicalAttackRange(skill) + creature.getTemplate().getCollisionRadius()))
 				{
+					if (sendMessage)
+					{
+						creature.sendPacket(SystemMessageId.THE_DISTANCE_IS_TOO_FAR_AND_SO_THE_CASTING_HAS_BEEN_STOPPED);
+					}
+					
 					return null;
 				}
 				
