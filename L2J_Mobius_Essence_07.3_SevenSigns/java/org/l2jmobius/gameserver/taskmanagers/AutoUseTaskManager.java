@@ -322,6 +322,13 @@ public class AutoUseTaskManager
 							}
 						}
 						
+						// The active buff has the id of the replacement, so check and cast that one.
+						final SkillReplacementList buffReplacements = pet != null ? null : player.getSkillReplacementListIfPresent();
+						if (buffReplacements != null)
+						{
+							skill = buffReplacements.resolveSkill(skill);
+						}
+						
 						// Buff use check.
 						final WorldObject target = player.getTarget();
 						if (!canCastBuff(player, target, skill))
