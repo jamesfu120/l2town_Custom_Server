@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.mechanics.events.holders.actor.creature;
 
@@ -25,21 +29,28 @@ import org.l2jmobius.gameserver.mechanics.skill.Skill;
 /**
  * This event is triggered instantly when a {@code Creature} finishes casting a {@code Skill}.<br>
  * It provides a hook to execute logic immediately after the skill completion.
- * @author Nik
+ * @author Nik, JankisLT
  */
 public class OnCreatureSkillFinishCast implements IBaseEvent
 {
-	private Creature _caster;
-	private WorldObject _target;
-	private Skill _skill;
-	private boolean _simultaneously;
+	private final Creature _caster;
+	private final WorldObject _target;
+	private final Skill _skill;
+	private final boolean _simultaneously;
 	
 	/**
-	 * Creates a new instance of the {@code OnCreatureSkillFinishCast} event.<br>
-	 * This event is triggered when a creature finishes casting a skill.
+	 * Creates the event for one dispatch.
+	 * @param caster The {@code Creature} that cast the skill.
+	 * @param target The target of the skill.
+	 * @param skill The {@code Skill} that was cast.
+	 * @param simultaneously {@code true} if the skill is cast without action.
 	 */
-	public OnCreatureSkillFinishCast()
+	public OnCreatureSkillFinishCast(Creature caster, WorldObject target, Skill skill, boolean simultaneously)
 	{
+		_caster = caster;
+		_target = target;
+		_skill = skill;
+		_simultaneously = simultaneously;
 	}
 	
 	/**
@@ -53,16 +64,6 @@ public class OnCreatureSkillFinishCast implements IBaseEvent
 	}
 	
 	/**
-	 * Sets the {@code Creature} that performed the skill.<br>
-	 * This method updates the internal {@code _caster} field.
-	 * @param caster The {@code Creature} instance to set as the caster.
-	 */
-	public synchronized void setCaster(Creature caster)
-	{
-		_caster = caster;
-	}
-	
-	/**
 	 * Retrieves the target of this skill event.<br>
 	 * Returns the {@code WorldObject} that was affected by the skill.
 	 * @return the {@code WorldObject} target or {@code null} if no target exists.
@@ -70,16 +71,6 @@ public class OnCreatureSkillFinishCast implements IBaseEvent
 	public WorldObject getTarget()
 	{
 		return _target;
-	}
-	
-	/**
-	 * Sets the {@code WorldObject} that is being targeted by this event.<br>
-	 * This method updates the internal target reference.
-	 * @param target The {@code WorldObject} to set as the target.
-	 */
-	public synchronized void setTarget(WorldObject target)
-	{
-		_target = target;
 	}
 	
 	/**
@@ -93,16 +84,6 @@ public class OnCreatureSkillFinishCast implements IBaseEvent
 	}
 	
 	/**
-	 * Sets the {@code Skill} associated with this event.<br>
-	 * This method updates the internal {@code _skill} field.
-	 * @param skill The {@code Skill} to be assigned.
-	 */
-	public synchronized void setSkill(Skill skill)
-	{
-		_skill = skill;
-	}
-	
-	/**
 	 * Checks if the skill was executed simultaneously.<br>
 	 * This indicates whether the event happens at the same time as other actions.
 	 * @return {@code true} if the action is simultaneous, {@code false} otherwise.
@@ -110,16 +91,6 @@ public class OnCreatureSkillFinishCast implements IBaseEvent
 	public boolean isSimultaneously()
 	{
 		return _simultaneously;
-	}
-	
-	/**
-	 * Sets whether the event occurs simultaneously.<br>
-	 * This updates the {@code _simultaneously} field.
-	 * @param simultaneously The value to set for simultaneous execution.
-	 */
-	public synchronized void setSimultaneously(boolean simultaneously)
-	{
-		_simultaneously = simultaneously;
 	}
 	
 	/**

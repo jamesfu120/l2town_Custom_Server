@@ -118,8 +118,6 @@ import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatu
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureDeath;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureKilled;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSee;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillFinishCast;
-import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureSkillUse;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleport;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.creature.OnCreatureTeleported;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.npc.OnAttackableFactionCall;
@@ -294,9 +292,6 @@ public abstract class Creature extends WorldObject
 	
 	/** A list containing the dropped items of this fake player. */
 	private final List<Item> _fakePlayerDrops = new CopyOnWriteArrayList<>();
-	
-	public OnCreatureSkillFinishCast onCreatureSkillFinishCast = null;
-	public OnCreatureSkillUse onCreatureSkillUse = null;
 	
 	/**
 	 * Creates a new {@code Creature} instance using the provided template.<br>
@@ -663,9 +658,6 @@ public abstract class Creature extends WorldObject
 			
 			// Enable AI.
 			_disabledAI = false;
-			
-			onCreatureSkillFinishCast = null;
-			onCreatureSkillUse = null;
 		}
 	}
 	

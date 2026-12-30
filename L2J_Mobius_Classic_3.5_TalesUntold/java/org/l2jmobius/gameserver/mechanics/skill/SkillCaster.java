@@ -619,16 +619,7 @@ public class SkillCaster implements Runnable
 		// Notify skill is casted.
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_SKILL_FINISH_CAST, caster))
 		{
-			if (caster.onCreatureSkillFinishCast == null)
-			{
-				caster.onCreatureSkillFinishCast = new OnCreatureSkillFinishCast();
-			}
-			
-			caster.onCreatureSkillFinishCast.setCaster(caster);
-			caster.onCreatureSkillFinishCast.setTarget(target);
-			caster.onCreatureSkillFinishCast.setSkill(_skill);
-			caster.onCreatureSkillFinishCast.setSimultaneously(_skill.isWithoutAction());
-			EventDispatcher.getInstance().notifyEvent(caster.onCreatureSkillFinishCast, caster);
+			EventDispatcher.getInstance().notifyEvent(new OnCreatureSkillFinishCast(caster, target, _skill, _skill.isWithoutAction()), caster);
 		}
 		
 		// Call the skill's effects and AI interraction and stuff.
@@ -1207,16 +1198,7 @@ public class SkillCaster implements Runnable
 				// Notify skill is casted.
 				if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_SKILL_FINISH_CAST, creature))
 				{
-					if (creature.onCreatureSkillFinishCast == null)
-					{
-						creature.onCreatureSkillFinishCast = new OnCreatureSkillFinishCast();
-					}
-					
-					creature.onCreatureSkillFinishCast.setCaster(creature);
-					creature.onCreatureSkillFinishCast.setTarget(target);
-					creature.onCreatureSkillFinishCast.setSkill(skill);
-					creature.onCreatureSkillFinishCast.setSimultaneously(skill.isWithoutAction());
-					EventDispatcher.getInstance().notifyEvent(creature.onCreatureSkillFinishCast, creature);
+					EventDispatcher.getInstance().notifyEvent(new OnCreatureSkillFinishCast(creature, target, skill, skill.isWithoutAction()), creature);
 				}
 			}
 		}
@@ -1356,15 +1338,7 @@ public class SkillCaster implements Runnable
 		
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_CREATURE_SKILL_USE, caster))
 		{
-			if (caster.onCreatureSkillUse == null)
-			{
-				caster.onCreatureSkillUse = new OnCreatureSkillUse();
-			}
-			
-			caster.onCreatureSkillUse.setCaster(caster);
-			caster.onCreatureSkillUse.setSkill(skill);
-			caster.onCreatureSkillUse.setSimultaneously(skill.isWithoutAction());
-			final TerminateReturn term = EventDispatcher.getInstance().notifyEvent(caster.onCreatureSkillUse, caster, TerminateReturn.class);
+			final TerminateReturn term = EventDispatcher.getInstance().notifyEvent(new OnCreatureSkillUse(caster, skill, skill.isWithoutAction()), caster, TerminateReturn.class);
 			if ((term != null) && term.terminate())
 			{
 				caster.sendPacket(ActionFailed.STATIC_PACKET);
