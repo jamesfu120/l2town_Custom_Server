@@ -27,7 +27,7 @@ import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.config.HuntPassConfig;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.StatSet;

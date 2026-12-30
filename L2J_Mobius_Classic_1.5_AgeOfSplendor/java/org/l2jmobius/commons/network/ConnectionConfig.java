@@ -24,10 +24,10 @@ import java.net.SocketAddress;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.network.pool.BufferPool;
 import org.l2jmobius.commons.network.pool.ResourcePool;
 import org.l2jmobius.commons.network.protection.ProtectionConfig;
-import org.l2jmobius.commons.util.ConfigReader;
 
 /**
  * Configures and initializes connection parameters for the network layer.<br>

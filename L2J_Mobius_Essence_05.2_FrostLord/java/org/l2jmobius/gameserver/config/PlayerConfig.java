@@ -28,7 +28,7 @@ import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.data.holders.ResurrectByPaymentHolder;
 import org.l2jmobius.gameserver.entity.actor.enums.player.IllegalActionPunishmentType;

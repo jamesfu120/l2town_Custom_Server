@@ -34,7 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.jar.JarFile;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.tools.dashboard.runtime.JavaRuntimeResolver;
 import org.l2jmobius.tools.dashboard.settings.ControlCenterSettings;
 

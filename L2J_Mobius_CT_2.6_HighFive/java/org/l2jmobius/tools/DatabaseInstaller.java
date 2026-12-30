@@ -66,12 +66,12 @@ import javax.swing.text.Style;
 import javax.swing.text.StyleConstants;
 import javax.swing.text.StyledDocument;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.ui.DarkTheme;
 import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
 import org.l2jmobius.commons.ui.WindowSize;
-import org.l2jmobius.commons.util.ConfigReader;
 
 /**
  * Provides a graphical user interface for installing and configuring the database.<br>

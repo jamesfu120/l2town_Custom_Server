@@ -31,7 +31,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.data.holders.SilverLibraGuildHolder;
 import org.l2jmobius.gameserver.data.holders.SilverLibraGuildHolder.SilverLibraRewardProduct;
 

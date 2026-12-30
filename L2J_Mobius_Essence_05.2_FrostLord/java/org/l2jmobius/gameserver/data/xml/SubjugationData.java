@@ -30,7 +30,7 @@ import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.data.holders.SubjugationHolder;
 import org.l2jmobius.gameserver.util.StatSet;
 

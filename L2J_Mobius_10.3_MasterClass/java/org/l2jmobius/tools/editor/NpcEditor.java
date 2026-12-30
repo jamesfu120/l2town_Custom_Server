@@ -32,11 +32,11 @@ import java.util.List;
 import javax.swing.ImageIcon;
 import javax.swing.SwingUtilities;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.ui.DarkTheme;
 import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
 import org.l2jmobius.commons.ui.WindowSize;
-import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.tools.editor.npc.ui.NpcEditorFrame;
 
 /**

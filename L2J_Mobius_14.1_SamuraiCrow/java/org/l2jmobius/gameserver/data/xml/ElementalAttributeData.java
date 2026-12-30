@@ -26,8 +26,8 @@ import java.util.Map;
 
 import org.w3c.dom.Document;
 
-import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.commons.util.Rnd;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.config.AttributeSystemConfig;
 import org.l2jmobius.gameserver.data.holders.ElementalItemHolder;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.AttributeType;

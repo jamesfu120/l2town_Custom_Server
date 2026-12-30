@@ -59,11 +59,11 @@ import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import javax.swing.text.Document;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.ui.DarkTheme;
 import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.LineLimitListener;
 import org.l2jmobius.commons.ui.WindowSize;
-import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.tools.map.BspModel;
 import org.l2jmobius.tools.map.GeoLos;
 import org.l2jmobius.tools.map.GeoVerifier;

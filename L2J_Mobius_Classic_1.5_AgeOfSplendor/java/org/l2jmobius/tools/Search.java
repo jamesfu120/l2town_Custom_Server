@@ -78,12 +78,12 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableRowSorter;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.ui.DarkTheme;
 import org.l2jmobius.commons.ui.LightTheme;
 import org.l2jmobius.commons.ui.SplashScreen;
 import org.l2jmobius.commons.ui.WindowSize;
-import org.l2jmobius.commons.util.ConfigReader;
 
 /**
  * A search tool that finds specific patterns within files inside a directory.<br>

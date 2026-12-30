@@ -29,7 +29,7 @@ import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.config.custom.MultilingualSupportConfig;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.util.StatSet;
@@ -37,7 +37,7 @@ import org.l2jmobius.gameserver.util.StatSet;
 /**
  * This class handles the loading and storage of localized messages from XML files.<br>
  * It allows the server to display text in different languages based on configuration.<br>
- * {@code SendMessageLocalisationData} implements {@link org.l2jmobius.commons.util.IXmlReader} to parse these data files.
+ * {@code SendMessageLocalisationData} implements {@link org.l2jmobius.commons.xml.IXmlReader} to parse these data files.
  * @author Mobius
  */
 public class SendMessageLocalisationData implements IXmlReader

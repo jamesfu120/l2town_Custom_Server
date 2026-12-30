@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.gameserver.entity.item.holders.ItemHolder;
 import org.l2jmobius.gameserver.util.ItemHolderParser;
 

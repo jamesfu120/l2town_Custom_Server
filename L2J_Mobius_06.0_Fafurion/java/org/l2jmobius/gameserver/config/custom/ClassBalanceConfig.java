@@ -22,7 +22,7 @@ package org.l2jmobius.gameserver.config.custom;
 
 import java.util.Arrays;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
 import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 

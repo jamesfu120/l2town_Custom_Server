@@ -23,7 +23,7 @@ package org.l2jmobius.gameserver.config.custom;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 
 /**

@@ -23,7 +23,7 @@ package org.l2jmobius.gameserver.config;
 import java.util.HashSet;
 import java.util.Set;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
  * This class loads all development-related configurations.<br>

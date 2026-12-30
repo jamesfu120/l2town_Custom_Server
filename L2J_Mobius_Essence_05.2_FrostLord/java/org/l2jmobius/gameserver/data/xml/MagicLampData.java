@@ -26,7 +26,7 @@ import java.util.List;
 
 import org.w3c.dom.Document;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.config.MagicLampConfig;
 import org.l2jmobius.gameserver.data.holders.GreaterMagicLampHolder;
 import org.l2jmobius.gameserver.data.holders.MagicLampDataHolder;

@@ -20,8 +20,6 @@
  */
 package org.l2jmobius.commons.config;
 
-import org.l2jmobius.commons.util.ConfigReader;
-
 /**
  * This class is responsible for loading all database-related configurations.<br>
  * It provides access to settings required to connect to and manage the database.

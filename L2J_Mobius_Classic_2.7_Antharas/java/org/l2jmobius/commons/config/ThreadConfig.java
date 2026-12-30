@@ -20,8 +20,6 @@
  */
 package org.l2jmobius.commons.config;
 
-import org.l2jmobius.commons.util.ConfigReader;
-
 /**
  * This class loads all the threadpool related configurations.<br>
  * It provides access to settings used for managing various execution threads in the system.

@@ -32,7 +32,7 @@ import java.util.logging.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 import org.l2jmobius.gameserver.entity.actor.enums.player.TeleportType;
 import org.l2jmobius.gameserver.entity.teleporter.TeleportHolder;
 import org.l2jmobius.gameserver.util.StatSet;

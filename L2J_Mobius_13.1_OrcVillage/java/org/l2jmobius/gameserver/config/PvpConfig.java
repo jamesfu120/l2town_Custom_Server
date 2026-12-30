@@ -22,7 +22,7 @@ package org.l2jmobius.gameserver.config;
 
 import java.util.Arrays;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
  * This class handles the loading of all PvP-related configuration settings.<br>

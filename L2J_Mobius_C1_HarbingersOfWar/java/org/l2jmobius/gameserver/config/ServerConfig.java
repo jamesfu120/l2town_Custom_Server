@@ -51,9 +51,9 @@ import org.w3c.dom.Document;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.util.ConfigReader;
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.util.StringUtil;
+import org.l2jmobius.commons.xml.IXmlReader;
 
 /**
  * This class is responsible for loading all server-related configurations.<br>

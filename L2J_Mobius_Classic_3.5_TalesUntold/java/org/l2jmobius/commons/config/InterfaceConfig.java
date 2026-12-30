@@ -22,8 +22,6 @@ package org.l2jmobius.commons.config;
 
 import java.awt.GraphicsEnvironment;
 
-import org.l2jmobius.commons.util.ConfigReader;
-
 /**
  * This class handles the loading of all configuration settings related to interfaces.<br>
  * It provides a centralized way to access these values throughout the application.

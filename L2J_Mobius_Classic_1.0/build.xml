@@ -129,9 +129,9 @@
 			<fileset dir="${build.bin}">
 				<include name="org/l2jmobius/tools/dashboard/**" />
 				<include name="org/l2jmobius/tools/dashboard/database/**" />
+				<include name="org/l2jmobius/commons/config/ConfigReader**" />
 				<include name="org/l2jmobius/commons/time/TimeUtil**" />
 				<include name="org/l2jmobius/commons/ui/**" />
-				<include name="org/l2jmobius/commons/util/ConfigReader**" />
 				<include name="org/l2jmobius/tools/editor/drop/**" />
 				<include name="org/l2jmobius/tools/editor/**" />
 				<include name="org/l2jmobius/tools/editor/npc/**" />
@@ -156,11 +156,11 @@
 		</jar>
 		<jar destfile="${build.dist.databaseinstaller}/DatabaseInstaller.jar" level="9">
 			<fileset dir="${build.bin}">
+				<include name="**/commons/config/ConfigReader**" />
 				<include name="**/commons/config/DatabaseConfig**" />
 				<include name="**/commons/config/InterfaceConfig**" />
 				<include name="**/commons/database/DatabaseFactory**" />
 				<include name="**/commons/ui/**" />
-				<include name="**/commons/util/ConfigReader**" />
 				<include name="**/tools/DatabaseInstaller**" />
 			</fileset>
 			<manifest>

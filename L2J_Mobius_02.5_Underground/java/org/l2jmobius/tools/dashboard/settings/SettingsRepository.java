@@ -32,10 +32,10 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.TreeSet;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
- * Loads the local Control Center configuration through {@link org.l2jmobius.commons.util.ConfigReader}, migrates legacy settings, and atomically saves Dashboard.ini. <br>
+ * Loads the local Control Center configuration through {@link org.l2jmobius.commons.config.ConfigReader}, migrates legacy settings, and atomically saves Dashboard.ini. <br>
  * @author BazookaRpm
  */
 public final class SettingsRepository

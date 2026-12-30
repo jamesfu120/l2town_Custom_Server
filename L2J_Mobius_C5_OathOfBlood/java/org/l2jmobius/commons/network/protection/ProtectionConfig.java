@@ -20,7 +20,7 @@
  */
 package org.l2jmobius.commons.network.protection;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
  * Holds the connection protection settings shared by the game and login servers.

@@ -24,7 +24,7 @@ import java.util.Arrays;
 import java.util.StringTokenizer;
 import java.util.logging.Logger;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
  * This class handles the loading of all configuration data related to illusory equipment.<br>

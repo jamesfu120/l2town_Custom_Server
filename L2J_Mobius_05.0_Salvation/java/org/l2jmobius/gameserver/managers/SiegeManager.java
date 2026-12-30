@@ -32,8 +32,8 @@ import java.util.StringTokenizer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.l2jmobius.commons.config.ConfigReader;
 import org.l2jmobius.commons.database.DatabaseFactory;
-import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.WorldObject;

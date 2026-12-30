@@ -30,7 +30,7 @@ import java.util.logging.Logger;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
-import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.xml.IXmlReader;
 
 /**
  * This class handles the parsing and storage of secondary authentication data from XML files.<br>

@@ -20,7 +20,7 @@
  */
 package org.l2jmobius.gameserver.config.custom;
 
-import org.l2jmobius.commons.util.ConfigReader;
+import org.l2jmobius.commons.config.ConfigReader;
 
 /**
  * This class loads all the custom Hellbound status related configurations.<br>
