@@ -3115,6 +3115,7 @@
 					<item>BLUNT</item>
 				</weaponType>
 			</condition>
+			<condition name="OpHavePet" />
 		</conditions>
 		<effects>
 			<effect name="ExpModifyPet">
