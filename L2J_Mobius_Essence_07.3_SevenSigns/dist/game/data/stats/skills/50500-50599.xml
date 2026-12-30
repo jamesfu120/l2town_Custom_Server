@@ -401,6 +401,7 @@
 		<targetType>PET</targetType>
 		<abnormalTime>3600</abnormalTime>
 		<affectScope>SINGLE</affectScope>
+		<deleteAbnormalOnLeave>true</deleteAbnormalOnLeave>
 		<isMagic>4</isMagic>
 		<reuseDelay>10000</reuseDelay>
 		<effects>

@@ -591,6 +591,24 @@ public class AutoUseTaskManager
 				}
 			}
 			
+			// Pet check, the buff is on the pet and not on the player.
+			if (skill.getTargetType() == TargetType.PET)
+			{
+				final Pet pet = player.getPet();
+				if ((pet == null) || pet.isDead())
+				{
+					return false;
+				}
+				
+				final BuffInfo petInfo = pet.getEffectList().getBuffInfoBySkillId(skill.getId());
+				if ((petInfo != null) && (petInfo.getTime() > REUSE_MARGIN_TIME) && (petInfo.getSkill().getLevel() >= skill.getLevel()))
+				{
+					return false;
+				}
+				
+				return canUseMagic(player, pet, skill);
+			}
+			
 			if ((target != null) && target.isCreature() && target.asCreature().isAlikeDead() && (skill.getTargetType() != TargetType.SELF) && (skill.getTargetType() != TargetType.NPC_BODY) && (skill.getTargetType() != TargetType.PC_BODY))
 			{
 				return false;

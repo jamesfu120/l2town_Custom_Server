@@ -898,6 +898,7 @@
 		<abnormalTime>60</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<canBeDispelled>false</canBeDispelled>
+		<deleteAbnormalOnLeave>true</deleteAbnormalOnLeave>
 		<effectPoint>0</effectPoint>
 		<isMagic>0</isMagic>
 		<effects>

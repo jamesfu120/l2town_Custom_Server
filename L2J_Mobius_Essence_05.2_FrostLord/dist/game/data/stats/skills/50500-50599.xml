@@ -398,12 +398,13 @@
 		<!-- Level 3: When used, for 60 min.:. Pet's XP +30%. Removed when your pet is dead or recalled. -->
 		<icon>icon.alliance_cloak_pvp04</icon>
 		<operateType>A2</operateType>
-		<targetType>SELF</targetType>
+		<targetType>PET</targetType>
 		<abnormalTime>3600</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<coolTime>10000</coolTime>
+		<deleteAbnormalOnLeave>true</deleteAbnormalOnLeave>
 		<effects>
-			<effect name="ExpModify">
+			<effect name="ExpModifyPet">
 				<amount>
 					<value level="1">10</value>
 					<value level="2">20</value>
