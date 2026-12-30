@@ -137,7 +137,7 @@ public class Q10302_TrainingBeginsNow extends Quest
 					final QuestState nextQuestState = player.getQuestState(Q10303_StrengthOfSpirit.class.getSimpleName());
 					if (nextQuestState == null)
 					{
-						player.sendPacket(new ExQuestDialog(10403, QuestDialogType.ACCEPT));
+						player.sendPacket(new ExQuestDialog(10303, QuestDialogType.ACCEPT));
 					}
 				}
 				break;
