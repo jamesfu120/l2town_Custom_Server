@@ -21,7 +21,14 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import static org.l2jmobius.gameserver.entity.itemcontainer.Inventory.ADENA_ID;
+import static org.l2jmobius.gameserver.entity.itemcontainer.Inventory.MAX_ADENA;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.gameserver.config.GeneralConfig;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
@@ -32,7 +39,9 @@ import org.l2jmobius.gameserver.entity.itemcontainer.ItemContainer;
 import org.l2jmobius.gameserver.managers.ItemManager;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
+import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.SystemMessageId;
+import org.l2jmobius.gameserver.network.enums.MailType;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangePostState;
 import org.l2jmobius.gameserver.network.serverpackets.ExShowReceivedPostList;
@@ -115,6 +124,20 @@ public class RequestPostAttachment extends ClientPacket
 			return;
 		}
 		
+		// The other side or the expiration could take the items at the same moment.
+		synchronized (msg)
+		{
+			receiveAttachments(player, msg);
+		}
+	}
+	
+	/**
+	 * Pays the requested adena and moves the attachments to the receiver.
+	 * @param player The {@code Player} who sent the request.
+	 * @param msg The locked {@code MailMessage}.
+	 */
+	private void receiveAttachments(Player player, MailMessage msg)
+	{
 		final int objectId = player.getObjectId();
 		if (msg.getReceiverId() != objectId)
 		{
@@ -135,6 +158,7 @@ public class RequestPostAttachment extends ClientPacket
 		
 		long weight = 0; // Long: count x weight overflowed int and passed the check.
 		long slots = 0;
+		long attachedAdena = 0;
 		for (Item item : attachments.getItems())
 		{
 			if (item == null)
@@ -162,6 +186,11 @@ public class RequestPostAttachment extends ClientPacket
 			}
 			
 			weight += item.getCount() * item.getTemplate().getWeight();
+			if (item.getId() == ADENA_ID)
+			{
+				attachedAdena += item.getCount();
+			}
+			
 			if (!item.isStackable())
 			{
 				slots += item.getCount();
@@ -187,6 +216,14 @@ public class RequestPostAttachment extends ClientPacket
 		}
 		
 		final long adena = msg.getReqAdena();
+		
+		// Adena above the limit was lost.
+		if ((attachedAdena > 0) && ((player.getAdena() - adena) > (MAX_ADENA - attachedAdena)))
+		{
+			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_YOUR_OUT_OF_POCKET_ADENA_LIMIT);
+			return;
+		}
+		
 		if ((adena > 0) && !player.reduceAdena(ItemProcessType.FEE, adena, null, true))
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_RECEIVE_BECAUSE_YOU_DON_T_HAVE_ENOUGH_ADENA);
@@ -202,17 +239,12 @@ public class RequestPostAttachment extends ClientPacket
 				continue;
 			}
 			
-			if (item.getOwnerId() != msg.getSenderId())
-			{
-				PunishmentManager.handleIllegalPlayerAction(player, player + " tried to get items with owner != sender !", GeneralConfig.DEFAULT_PUNISH);
-				return;
-			}
-			
 			final long count = item.getCount();
 			final Item newItem = attachments.transferItem(ItemProcessType.TRANSFER, item.getObjectId(), item.getCount(), player.getInventory(), player, null);
 			if (newItem == null)
 			{
-				return;
+				// Already paid, the sender must still get the adena.
+				continue;
 			}
 			
 			if (newItem.isStackable() && (newItem.getCount() > count))
@@ -242,7 +274,14 @@ public class RequestPostAttachment extends ClientPacket
 		final Player sender = World.getPlayer(msg.getSenderId());
 		if (adena > 0)
 		{
-			if (sender != null)
+			if ((sender != null ? sender.getAdena() : getStoredAdena(msg.getSenderId())) > (MAX_ADENA - adena))
+			{
+				// The sender cannot hold the payment, the part above the limit was lost.
+				final MailMessage payment = new MailMessage(msg.getSenderId(), "Payment", player.getName() + " paid for your mail.", MailType.NEWS_INFORMER);
+				payment.createAttachments().addItem(ItemProcessType.TRANSFER, ADENA_ID, adena, player, null);
+				MailManager.getInstance().sendMessage(payment);
+			}
+			else if (sender != null)
 			{
 				sender.addAdena(ItemProcessType.TRANSFER, adena, player, false);
 				sm = new SystemMessage(SystemMessageId.S2_COMPLETED_THE_PAYMENT_AND_YOU_RECEIVE_S1_ADENA);
@@ -269,5 +308,30 @@ public class RequestPostAttachment extends ClientPacket
 		player.sendPacket(new ExChangePostState(true, _msgId, MailMessage.READED));
 		player.sendPacket(SystemMessageId.THE_ITEM_IS_RECEIVED);
 		player.sendPacket(new ExShowReceivedPostList(objectId));
+	}
+	
+	/**
+	 * Reads the adena an offline player has in the inventory.
+	 * @param objectId The object id of the player.
+	 * @return The amount of adena, or the highest possible one when it could not be read.
+	 */
+	private static long getStoredAdena(int objectId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement("SELECT SUM(count) FROM items WHERE owner_id=? AND item_id=? AND loc=?"))
+		{
+			statement.setInt(1, objectId);
+			statement.setInt(2, ADENA_ID);
+			statement.setString(3, ItemLocation.INVENTORY.name());
+			try (ResultSet rset = statement.executeQuery())
+			{
+				return rset.next() ? rset.getLong(1) : 0;
+			}
+		}
+		catch (SQLException e)
+		{
+			PacketLogger.warning("RequestPostAttachment: Could not read adena of " + objectId + ": " + e.getMessage());
+			return MAX_ADENA;
+		}
 	}
 }

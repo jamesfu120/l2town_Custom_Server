@@ -77,6 +77,20 @@ public class RequestRejectPostAttachment extends ClientPacket
 			return;
 		}
 		
+		// The other side or the expiration could take the items at the same moment.
+		synchronized (msg)
+		{
+			rejectMessage(player, msg);
+		}
+	}
+	
+	/**
+	 * Sends the attachments back to the sender.
+	 * @param player The {@code Player} who sent the request.
+	 * @param msg The locked {@code MailMessage}.
+	 */
+	private void rejectMessage(Player player, MailMessage msg)
+	{
 		if (msg.getReceiverId() != player.getObjectId())
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, player + " tried to reject not own attachment!", GeneralConfig.DEFAULT_PUNISH);

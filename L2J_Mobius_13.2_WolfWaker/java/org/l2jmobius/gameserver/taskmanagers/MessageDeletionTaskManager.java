@@ -86,47 +86,59 @@ public class MessageDeletionTaskManager implements Runnable
 							continue;
 						}
 						
-						if (message.hasAttachments())
+						// The receiver could pay for the items while they are returned.
+						synchronized (message)
 						{
-							final Player sender = World.getPlayer(message.getSenderId());
-							final Player receiver = World.getPlayer(message.getReceiverId());
-							if (sender != null)
+							// Cancelled while waiting for the lock, its id is already released.
+							if (MailManager.getInstance().getMessage(messageId) != message)
 							{
-								message.getAttachments().returnToWh(sender.getWarehouse());
-								sender.sendPacket(SystemMessageId.THE_MAIL_WAS_RETURNED_DUE_TO_THE_EXCEEDED_WAITING_TIME);
+								iterator.remove();
+								continue;
 							}
-							else if (message.getSenderId() == -1) // Action House / Custom Mail
+							
+							if (message.hasAttachments())
 							{
+								final Player sender = World.getPlayer(message.getSenderId());
+								final Player receiver = World.getPlayer(message.getReceiverId());
+								if (sender != null)
+								{
+									message.getAttachments().returnToWh(sender.getWarehouse());
+									sender.sendPacket(SystemMessageId.THE_MAIL_WAS_RETURNED_DUE_TO_THE_EXCEEDED_WAITING_TIME);
+								}
+								else if (message.getSenderId() == -1) // Action House / Custom Mail
+								{
+									if (receiver != null)
+									{
+										message.getAttachments().returnToWh(receiver.getWarehouse());
+									}
+									else // Offline receiver, the items kept their old owner and were lost with the message.
+									{
+										final Mail attachments = message.getAttachments();
+										for (Item item : attachments.getItems())
+										{
+											item.setOwnerId(message.getReceiverId());
+										}
+										
+										attachments.returnToWh(null);
+									}
+								}
+								else
+								{
+									message.getAttachments().returnToWh(null);
+								}
+								
+								message.getAttachments().deleteMe();
+								message.removeAttachments();
+								
 								if (receiver != null)
 								{
-									message.getAttachments().returnToWh(receiver.getWarehouse());
-								}
-								else // Offline receiver, the items kept their old owner and were lost with the message.
-								{
-									final Mail attachments = message.getAttachments();
-									for (Item item : attachments.getItems())
-									{
-										item.setOwnerId(message.getReceiverId());
-									}
-									
-									attachments.returnToWh(null);
+									receiver.sendPacket(new SystemMessage(SystemMessageId.THE_MAIL_WAS_RETURNED_DUE_TO_THE_EXCEEDED_WAITING_TIME));
 								}
 							}
-							else
-							{
-								message.getAttachments().returnToWh(null);
-							}
 							
-							message.getAttachments().deleteMe();
-							message.removeAttachments();
-							
-							if (receiver != null)
-							{
-								receiver.sendPacket(new SystemMessage(SystemMessageId.THE_MAIL_WAS_RETURNED_DUE_TO_THE_EXCEEDED_WAITING_TIME));
-							}
+							MailManager.getInstance().deleteMessageInDb(messageId);
 						}
 						
-						MailManager.getInstance().deleteMessageInDb(messageId);
 						iterator.remove();
 					}
 				}

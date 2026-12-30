@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.config.GeneralConfig;
+import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.enums.ItemLocation;
@@ -71,6 +72,20 @@ public class RequestCancelPostAttachment extends ClientPacket
 			return;
 		}
 		
+		// The other side or the expiration could take the items at the same moment.
+		synchronized (msg)
+		{
+			cancelMessage(player, msg);
+		}
+	}
+	
+	/**
+	 * Returns the attachments to the sender and deletes the message.
+	 * @param player The {@code Player} who sent the request.
+	 * @param msg The locked {@code MailMessage}.
+	 */
+	private void cancelMessage(Player player, MailMessage msg)
+	{
 		final int objectId = player.getObjectId();
 		if (msg.getSenderId() != objectId)
 		{
@@ -117,6 +132,7 @@ public class RequestCancelPostAttachment extends ClientPacket
 		
 		long weight = 0; // Long, the count multiplied by the weight overflowed int and passed the check.
 		long slots = 0;
+		long attachedAdena = 0;
 		for (Item item : attachments.getItems())
 		{
 			if (item == null)
@@ -143,6 +159,11 @@ public class RequestCancelPostAttachment extends ClientPacket
 			}
 			
 			weight += item.getCount() * item.getTemplate().getWeight();
+			if (item.getId() == Inventory.ADENA_ID)
+			{
+				attachedAdena += item.getCount();
+			}
+			
 			if (!item.isStackable())
 			{
 				slots += item.getCount();
@@ -162,6 +183,13 @@ public class RequestCancelPostAttachment extends ClientPacket
 		if (!player.getInventory().validateWeight(weight))
 		{
 			player.sendPacket(SystemMessageId.YOU_COULD_NOT_CANCEL_RECEIPT_BECAUSE_YOUR_INVENTORY_IS_FULL);
+			return;
+		}
+		
+		// Adena above the limit was lost.
+		if ((attachedAdena > 0) && (player.getAdena() > (Inventory.MAX_ADENA - attachedAdena)))
+		{
+			player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_YOUR_OUT_OF_POCKET_ADENA_LIMIT);
 			return;
 		}
 		
