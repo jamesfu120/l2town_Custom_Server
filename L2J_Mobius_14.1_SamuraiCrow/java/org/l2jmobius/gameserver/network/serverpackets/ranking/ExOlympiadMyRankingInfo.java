@@ -45,16 +45,23 @@ import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * This packet sends the personal ranking information of a player to their client.<br>
+ * It contains details regarding the player's current standing in the {@code Olympiad} rankings.
  * @author NviX, dontknowdontcare, Mobius
  */
 public class ExOlympiadMyRankingInfo extends ServerPacket
 {
 	// TODO: Move query and store data at RankManager.
 	private static final String GET_CURRENT_CYCLE_DATA = "SELECT charId, olympiad_points, competitions_won, competitions_lost, competitions_drawn FROM olympiad_nobles WHERE class_id = ? ORDER BY olympiad_points DESC, competitions_won DESC LIMIT " + RankManager.PLAYER_LIMIT;
-	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT charId, olympiad_points, competitions_won, competitions_lost, competitions_drawn FROM olympiad_nobles_eom WHERE class_id = ? ORDER BY olympiad_points DESC, competitions_won DESC LIMIT " + RankManager.PLAYER_LIMIT;
+	private static final String GET_PREVIOUS_CYCLE_DATA = "SELECT charId, olympiad_points, competitions_won, competitions_lost FROM olympiad_nobles_eom WHERE class_id = ? ORDER BY olympiad_points DESC, competitions_won DESC LIMIT " + RankManager.PLAYER_LIMIT;
 	
 	private final Player _player;
 	
+	/**
+	 * Creates a new {@code ExOlympiadMyRankingInfo} packet for a specific player.<br>
+	 * This constructor initializes the internal player reference used to fetch ranking data.
+	 * @param player The {@code Player} object associated with this ranking information.
+	 */
 	public ExOlympiadMyRankingInfo(Player player)
 	{
 		_player = player;
@@ -76,6 +83,7 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 		int currentPlace = 0;
 		int currentWins = 0;
 		int currentLoses = 0;
+		int currentDrawn = 0;
 		int currentPoints = 0;
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(GET_CURRENT_CYCLE_DATA))
@@ -91,6 +99,7 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 						currentPlace = i;
 						currentWins = rset.getInt("competitions_won");
 						currentLoses = rset.getInt("competitions_lost");
+						currentDrawn = rset.getInt("competitions_drawn");
 						currentPoints = rset.getInt("olympiad_points");
 					}
 					
@@ -106,7 +115,6 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 		int previousPlace = 0;
 		int previousWins = 0;
 		int previousLoses = 0;
-		int previousDrawn = 0;
 		int previousPoints = 0;
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement statement = con.prepareStatement(GET_PREVIOUS_CYCLE_DATA))
@@ -122,7 +130,6 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 						previousPlace = i;
 						previousWins = rset.getInt("competitions_won");
 						previousLoses = rset.getInt("competitions_lost");
-						previousDrawn = rset.getInt("competitions_drawn");
 						previousPoints = rset.getInt("olympiad_points");
 					}
 					
@@ -137,25 +144,26 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 		
 		int heroCount = 0;
 		int legendCount = 0;
-		if (Hero.getInstance().getCompleteHeroes().containsKey(_player.getObjectId()))
+		final int objectId = _player.getObjectId();
+		if (Hero.getInstance().getCompleteHeroes().containsKey(objectId))
 		{
-			final StatSet hero = Hero.getInstance().getCompleteHeroes().get(_player.getObjectId());
+			final StatSet hero = Hero.getInstance().getCompleteHeroes().get(objectId);
 			heroCount = hero.getInt("count", 0);
 			legendCount = hero.getInt("legend_count", 0);
 		}
 		
 		buffer.writeInt(year); // Year
 		buffer.writeInt(month); // Month
-		buffer.writeInt(Math.min(Olympiad.getInstance().getCurrentCycle() - 1, 0)); // cycle ?
+		buffer.writeInt(Olympiad.getInstance().getCurrentCycle()); // nSeason, the same number as in the Olympiad record.
 		buffer.writeInt(currentPlace); // Place on current cycle ?
 		buffer.writeInt(currentWins); // Wins
 		buffer.writeInt(currentLoses); // Loses
+		buffer.writeInt(currentDrawn); // nDrawCount
+		buffer.writeInt(OlympiadConfig.OLYMPIAD_MIN_MATCHES); // nElectionMatchCount
 		buffer.writeInt(currentPoints); // Points
 		buffer.writeInt(previousPlace); // Place on previous cycle
-		buffer.writeInt(previousWins); // win count & lose count previous cycle? lol
-		buffer.writeInt(previousLoses); // ??
-		buffer.writeInt(previousDrawn); // DrawCount (474)
-		buffer.writeInt(OlympiadConfig.OLYMPIAD_MIN_MATCHES); // ElectionMatchCount (474)
+		buffer.writeInt(previousWins); // nPrevWinCount
+		buffer.writeInt(previousLoses); // nPrevLoseCount
 		buffer.writeInt(previousPoints); // Points on previous cycle
 		buffer.writeInt(heroCount); // Hero counts
 		buffer.writeInt(legendCount); // Legend counts
@@ -175,8 +183,9 @@ public class ExOlympiadMyRankingInfo extends ServerPacket
 				break;
 			}
 			
-			buffer.writeShort(fight.getOpponentName().length() + 1);
-			buffer.writeString(fight.getOpponentName());
+			final String opponentName = fight.getOpponentName();
+			buffer.writeShort(opponentName.length() + 1);
+			buffer.writeString(opponentName);
 			buffer.writeByte(fight.getWinner());
 			buffer.writeInt(fight.getOpponentLevel());
 			buffer.writeInt(fight.getOpponentClassId());

@@ -25,13 +25,15 @@ import org.l2jmobius.gameserver.network.clientpackets.ClientPacket;
 import org.l2jmobius.gameserver.network.serverpackets.ranking.ExOlympiadRankingInfo;
 
 /**
+ * This packet is sent by the client to request information about the Olympiad rankings.<br>
+ * It allows the server to identify which ranking data needs to be retrieved and sent back to the player.
  * @author NviX
  */
 public class RequestOlympiadRankingInfo extends ClientPacket
 {
 	private int _tabId;
 	private int _rankingType;
-	private int _unk;
+	private int _currentSeason;
 	private int _classId;
 	private int _serverId;
 	
@@ -40,7 +42,7 @@ public class RequestOlympiadRankingInfo extends ClientPacket
 	{
 		_tabId = readByte();
 		_rankingType = readByte();
-		_unk = readByte();
+		_currentSeason = readByte();
 		_classId = readInt();
 		_serverId = readInt();
 	}
@@ -54,6 +56,6 @@ public class RequestOlympiadRankingInfo extends ClientPacket
 			return;
 		}
 		
-		player.sendPacket(new ExOlympiadRankingInfo(player, _tabId, _rankingType, _unk, _classId, _serverId));
+		player.sendPacket(new ExOlympiadRankingInfo(player, _tabId, _rankingType, _currentSeason, _classId, _serverId));
 	}
 }
