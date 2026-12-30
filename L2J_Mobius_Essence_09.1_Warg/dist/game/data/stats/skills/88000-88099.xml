@@ -356,9 +356,14 @@
 				<skillId>88029</skillId> <!-- Paralysis -->
 				<skillLevel>1</skillLevel>
 			</effect>
-			<effect name="CallSkill">
-				<skillId>88030</skillId> <!-- Paralysis -->
-				<skillLevel>1</skillLevel>
+			<effect name="SkillRangeLimit">
+				<amount>100</amount>
+			</effect>
+			<effect name="PhysicalAttackRangeLimit">
+				<amount>40</amount>
+			</effect>
+			<effect name="AdditionalPotionHpPer">
+				<amount>-50</amount>
 			</effect>
 		</effects>
 	</skill>
@@ -886,10 +891,10 @@
 		<activateRate>50</activateRate>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
-		<castRange>600</castRange>
-		<effectPoint>-800</effectPoint>
+		<castRange>-1</castRange>
+		<effectPoint>-6650</effectPoint>
 		<effectRange>1400</effectRange>
-		<hitTime>-1</hitTime>
+		<hitTime>0</hitTime>
 		<isDebuff>true</isDebuff>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
@@ -920,7 +925,7 @@
 		<abnormalTime>2</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<effectPoint>-850</effectPoint>
+		<effectPoint>-1000</effectPoint>
 		<isDebuff>true</isDebuff>
 		<isMagic>2</isMagic> <!-- Static Skill -->
 		<isTriggeredSkill>true</isTriggeredSkill>

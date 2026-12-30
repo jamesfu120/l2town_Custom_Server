@@ -338,7 +338,9 @@ public class CreatureStat
 			final int range = skill.getCastRange();
 			if (range > 0)
 			{
-				return range + (int) getValue(Stat.MAGIC_ATTACK_RANGE, 0);
+				final int bonusRange = range + (int) getValue(Stat.MAGIC_ATTACK_RANGE, 0);
+				final int limit = (int) getValue(Stat.SKILL_RANGE_LIMIT, 0);
+				return limit > 0 ? Math.min(bonusRange, limit) : bonusRange;
 			}
 			
 			return range;
@@ -596,7 +598,9 @@ public class CreatureStat
 	 */
 	public int getPhysicalAttackRange()
 	{
-		return (int) getValue(Stat.PHYSICAL_ATTACK_RANGE);
+		final int range = (int) getValue(Stat.PHYSICAL_ATTACK_RANGE);
+		final int limit = (int) getValue(Stat.PHYSICAL_ATTACK_RANGE_LIMIT, 0);
+		return limit > 0 ? Math.min(range, limit) : range;
 	}
 	
 	/**

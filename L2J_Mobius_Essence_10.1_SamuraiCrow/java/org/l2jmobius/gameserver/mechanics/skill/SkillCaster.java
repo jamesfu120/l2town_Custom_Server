@@ -226,8 +226,7 @@ public class SkillCaster implements Runnable
 			return null;
 		}
 		
-		final int castRange = skill.getCastRange();
-		if ((castRange > 0) && !LocationUtil.checkIfInRange(castRange + (int) caster.getStat().getValue(Stat.MAGIC_ATTACK_RANGE, 0), caster, target, false))
+		if ((skill.getCastRange() > 0) && !LocationUtil.checkIfInRange(caster.getMagicalAttackRange(skill), caster, target, false))
 		{
 			return null;
 		}

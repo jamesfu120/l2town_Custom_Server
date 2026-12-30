@@ -316,6 +316,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("PhysicalAbnormalResist", PhysicalAbnormalResist::new);
 		EffectHandler.getInstance().registerHandler("PhysicalAttack", PhysicalAttack::new);
 		EffectHandler.getInstance().registerHandler("PhysicalAttackRange", PhysicalAttackRange::new);
+		EffectHandler.getInstance().registerHandler("PhysicalAttackRangeLimit", PhysicalAttackRangeLimit::new);
 		EffectHandler.getInstance().registerHandler("PhysicalAttackSpeed", PhysicalAttackSpeed::new);
 		EffectHandler.getInstance().registerHandler("PhysicalDamage", PhysicalDamage::new);
 		EffectHandler.getInstance().registerHandler("PhysicalDamageByTargets", PhysicalDamageByTargets::new);
@@ -405,6 +406,7 @@ public class EffectMasterHandler
 		EffectHandler.getInstance().registerHandler("SkillMastery", SkillMastery::new);
 		EffectHandler.getInstance().registerHandler("SkillMasteryRate", SkillMasteryRate::new);
 		EffectHandler.getInstance().registerHandler("SkillPowerAdd", SkillPowerAdd::new);
+		EffectHandler.getInstance().registerHandler("SkillRangeLimit", SkillRangeLimit::new);
 		EffectHandler.getInstance().registerHandler("SkillTurning", SkillTurning::new);
 		EffectHandler.getInstance().registerHandler("SkillTurningOverTime", SkillTurningOverTime::new);
 		EffectHandler.getInstance().registerHandler("SoulBlow", SoulBlow::new);

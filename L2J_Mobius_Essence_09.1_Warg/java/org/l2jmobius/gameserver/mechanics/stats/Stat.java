@@ -215,6 +215,8 @@ public enum Stat
 	ACCURACY_BONUS("accBonus"),
 	PHYSICAL_ATTACK_RANGE("pAtkRange", new PRangeFinalizer()),
 	MAGIC_ATTACK_RANGE("mAtkRange"),
+	PHYSICAL_ATTACK_RANGE_LIMIT("pAtkRangeLimit", Stat::defaultValue, Math::min, MathUtil::mul, 0, 1),
+	SKILL_RANGE_LIMIT("skillRangeLimit", Stat::defaultValue, Math::min, MathUtil::mul, 0, 1),
 	ATTACK_COUNT_MAX("atkCountMax"),
 	PHYSICAL_POLEARM_TARGET_SINGLE("polearmSingleTarget"),
 	WEAPON_ATTACK_ANGLE_BONUS("weaponAttackAngleBonus"),
