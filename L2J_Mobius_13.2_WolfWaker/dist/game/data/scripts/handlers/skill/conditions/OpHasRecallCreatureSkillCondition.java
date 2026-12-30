@@ -44,7 +44,7 @@ public class OpHasRecallCreatureSkillCondition implements ISkillCondition
 	
 	/**
 	 * Checks if the {@code caster} is allowed to use a specific skill.<br>
-	 * This condition verifies that the {@code caster} is a player and has a recall creature assigned.
+	 * The {@code caster} must be a player whose recall creature is spawned, alive and in the same instance.
 	 * @param caster The entity attempting to cast the skill.
 	 * @param skill The skill being attempted.
 	 * @param target The object targeted by the skill.
@@ -53,6 +53,12 @@ public class OpHasRecallCreatureSkillCondition implements ISkillCondition
 	@Override
 	public boolean canUse(Creature caster, Skill skill, WorldObject target)
 	{
-		return caster.isPlayer() && (caster.asPlayer().getRecallCreature() != null);
+		if (!caster.isPlayer())
+		{
+			return false;
+		}
+		
+		final Creature recallCreature = caster.asPlayer().getRecallCreature();
+		return (recallCreature != null) && recallCreature.isSpawned() && !recallCreature.isDead() && (recallCreature.getInstanceWorld() == caster.getInstanceWorld());
 	}
 }

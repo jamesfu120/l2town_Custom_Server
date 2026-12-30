@@ -107,7 +107,7 @@ public class TeleportToSummon extends AbstractEffect
 		final Creature spawnedCreature = effected.asPlayer().getRecallCreature();
 		if (spawnedCreature != null)
 		{
-			teleportToSummon(effector, effected, spawnedCreature);
+			teleportToSummon(effector, spawnedCreature);
 		}
 		else
 		{
@@ -118,13 +118,13 @@ public class TeleportToSummon extends AbstractEffect
 				{
 					if ((servitor != null) && (_summonId == servitor.getId()) && !servitor.isDisabled())
 					{
-						teleportToSummon(effector, effected, servitor);
+						teleportToSummon(effector, servitor);
 					}
 				}
 			}
 			else
 			{
-				teleportToSummon(effector, effected, summon);
+				teleportToSummon(effector, summon);
 			}
 		}
 	}
@@ -132,12 +132,11 @@ public class TeleportToSummon extends AbstractEffect
 	/**
 	 * Teleports the {@code effector} to a location near the {@code summon}.<br>
 	 * The teleport only occurs if the distance is within the allowed limit.<br>
-	 * It also updates the position of the {@code effected} creature.
+	 * It also updates the zones of the {@code effector}.
 	 * @param effector The creature that will be moved.
-	 * @param effected The creature whose zone validation will be updated.
 	 * @param summon The target creature used to determine the destination coordinates.
 	 */
-	public void teleportToSummon(Creature effector, Creature effected, Creature summon)
+	public void teleportToSummon(Creature effector, Creature summon)
 	{
 		if ((_maxDistance > 0) && (effector.calculateDistance2D(summon) >= _maxDistance))
 		{
@@ -167,6 +166,6 @@ public class TeleportToSummon extends AbstractEffect
 		effector.abortCast();
 		effector.setXYZ(loc);
 		effector.broadcastPacket(new ValidateLocation(effector));
-		effected.revalidateZone(true);
+		effector.revalidateZone(true);
 	}
 }

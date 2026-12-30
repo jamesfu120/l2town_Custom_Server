@@ -326,6 +326,13 @@ public abstract class AbstractOlympiadGame
 				
 				player.getServitors().values().forEach(s ->
 				{
+					// The summoning of an Elemental Globe is cancelled on entering the Olympiad.
+					if (s == player.getRecallCreature())
+					{
+						s.unSummon(player);
+						return;
+					}
+					
 					s.stopAllEffectsExceptThoseThatLastThroughDeath();
 					s.getEffectList().stopEffects(info -> info.getSkill().isBlockedInOlympiad(), true, true);
 					s.abortAttack();

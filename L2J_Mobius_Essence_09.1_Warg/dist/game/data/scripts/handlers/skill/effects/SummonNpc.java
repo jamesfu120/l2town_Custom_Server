@@ -38,8 +38,11 @@ import org.l2jmobius.gameserver.entity.actor.instance.Decoy;
 import org.l2jmobius.gameserver.entity.actor.instance.EffectPoint;
 import org.l2jmobius.gameserver.entity.actor.instance.Servitor;
 import org.l2jmobius.gameserver.entity.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.entity.groups.Party;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.spawns.Spawn;
+import org.l2jmobius.gameserver.handler.AffectObjectHandler;
+import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
@@ -62,6 +65,7 @@ public class SummonNpc extends AbstractEffect
 	private final boolean _randomOffset;
 	private final boolean _isSummonSpawn;
 	private final boolean _singleInstance; // Only one instance of this NPC is allowed.
+	private final int _replacedNpcId; // Another NPC that counts as the same one for singleInstance.
 	private final boolean _isAggressive;
 	private final boolean _summonOnTarget;
 	private final int _skillDelay;
@@ -81,6 +85,7 @@ public class SummonNpc extends AbstractEffect
 		_randomOffset = params.getBoolean("randomOffset", false);
 		_isSummonSpawn = params.getBoolean("isSummonSpawn", false);
 		_singleInstance = params.getBoolean("singleInstance", false);
+		_replacedNpcId = params.getInt("replacedNpcId", _npcId);
 		_isAggressive = params.getBoolean("aggressive", true); // Used by Decoy.
 		_summonOnTarget = params.getBoolean("summonOnTarget", false); // Used for Effect point on RANGE skills.
 		_skillDelay = params.getInt("skillDelay", 3000);
@@ -134,7 +139,8 @@ public class SummonNpc extends AbstractEffect
 			return;
 		}
 		
-		if (!effected.isPlayer() || effected.isAlikeDead())
+		// With summonOnTarget the target only marks the place, it can be a monster too.
+		if ((!effected.isPlayer() && !_summonOnTarget) || effected.isAlikeDead())
 		{
 			return;
 		}
@@ -194,7 +200,7 @@ public class SummonNpc extends AbstractEffect
 		{
 			for (Npc npc : player.getSummonedNpcs())
 			{
-				if (npc.getId() == _npcId)
+				if ((npc.getId() == _npcId) || (npc.getId() == _replacedNpcId))
 				{
 					npc.deleteMe();
 				}
@@ -204,7 +210,7 @@ public class SummonNpc extends AbstractEffect
 			{
 				for (Summon s : player.getServitors().values())
 				{
-					if (s.getId() == _npcId)
+					if ((s.getId() == _npcId) || (s.getId() == _replacedNpcId))
 					{
 						s.unSummon(player);
 					}
@@ -224,7 +230,7 @@ public class SummonNpc extends AbstractEffect
 				player.setRecallCreature(servitor);
 				servitor.setTitle(player.getName());
 				
-				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(servitor);
+				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(servitor, player);
 				servitor.spawnMe(x, y, z);
 				
 				if (_despawnDelay > 0)
@@ -236,8 +242,7 @@ public class SummonNpc extends AbstractEffect
 							skillTask.cancel(false);
 						}
 						
-						player.setRecallCreature(null);
-						servitor.unSummon(player);
+						servitor.unSummon(player); // Clears the recall creature, unless a newer one took its place.
 					}, _despawnDelay);
 				}
 				
@@ -257,7 +262,7 @@ public class SummonNpc extends AbstractEffect
 			case "EffectPoint":
 			{
 				final EffectPoint effectPoint = new EffectPoint(npcTemplate, player);
-				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(effectPoint);
+				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(effectPoint, player);
 				
 				effectPoint.fullRestore();
 				effectPoint.setInvul(true);
@@ -277,7 +282,10 @@ public class SummonNpc extends AbstractEffect
 							skillTask.cancel(false);
 						}
 						
-						player.setRecallCreature(null);
+						if (player.getRecallCreature() == effectPoint)
+						{
+							player.setRecallCreature(null);
+						}
 					}, despawnTime);
 					effectPoint.scheduleDespawn(despawnTime);
 				}
@@ -290,7 +298,10 @@ public class SummonNpc extends AbstractEffect
 							skillTask.cancel(false);
 						}
 						
-						player.setRecallCreature(null);
+						if (player.getRecallCreature() == effectPoint)
+						{
+							player.setRecallCreature(null);
+						}
 					}, _despawnDelay);
 					effectPoint.scheduleDespawn(_despawnDelay);
 				}
@@ -314,12 +325,11 @@ public class SummonNpc extends AbstractEffect
 				spawn.stopRespawn();
 				
 				final Npc npc = spawn.doSpawn(_isSummonSpawn);
-				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(npc);
+				final ScheduledFuture<?> skillTask = _skills.isEmpty() ? null : skillTask(npc, player);
 				
 				player.addSummonedNpc(npc);
 				
 				// npc.setSummoner(player);
-				player.setRecallCreature(npc);
 				
 				final String templateName = npcTemplate.getName();
 				npc.setName(templateName);
@@ -331,8 +341,11 @@ public class SummonNpc extends AbstractEffect
 						ThreadPool.schedule(() -> skillTask.cancel(false), _despawnDelay);
 					}
 					
-					player.setRecallCreature(null);
 					npc.scheduleDespawn(_despawnDelay);
+				}
+				else
+				{
+					player.setRecallCreature(npc);
 				}
 				
 				npc.broadcastInfo();
@@ -343,14 +356,14 @@ public class SummonNpc extends AbstractEffect
 	
 	/**
 	 * Schedules a recurring task to apply skills to nearby players.<br>
-	 * This method checks for visible {@code Player} objects within a range of 300.<br>
-	 * It broadcasts and applies effects based on the creature's skill holders.
+	 * Every run applies each skill of the effect once.
 	 * @param creature The {@code Creature} that will trigger the skill effects.
+	 * @param owner The player who summoned it.
 	 * @return A {@code ScheduledFuture} representing the periodic task.
 	 */
-	private ScheduledFuture<?> skillTask(Creature creature)
+	private ScheduledFuture<?> skillTask(Creature creature, Player owner)
 	{
-		return ThreadPool.scheduleAtFixedRate(() -> World.forEachVisibleObjectInRange(creature, Player.class, 300, nearby ->
+		return ThreadPool.scheduleAtFixedRate(() ->
 		{
 			if (!creature.isSpawned())
 			{
@@ -359,14 +372,54 @@ public class SummonNpc extends AbstractEffect
 			
 			for (SkillHolder holder : _skills)
 			{
-				final BuffInfo info = nearby.getEffectList().getBuffInfoBySkillId(holder.getSkillId());
-				if ((info == null) || (info.getTime() < (holder.getSkill().getAbnormalTime() - 60)))
-				{
-					nearby.broadcastSkillPacket(new MagicSkillUse(creature, nearby, holder.getSkillId(), holder.getSkillLevel(), 0, 0), nearby);
-					holder.getSkill().applyEffects(creature, nearby);
-				}
+				applySkill(creature, owner, holder.getSkill());
+			}
+		}, 1000, _skillDelay);
+	}
+	
+	/**
+	 * Applies a skill of the summoned creature to the players around it, as far as its affect object, range and limit allow.<br>
+	 * The owner and its party come first for a buff and last for a debuff.
+	 * @param creature The summoned creature.
+	 * @param owner The player who summoned it.
+	 * @param skill The skill to apply.
+	 */
+	private static void applySkill(Creature creature, Player owner, Skill skill)
+	{
+		final Party party = owner.getParty();
+		final IAffectObjectHandler affectObject = AffectObjectHandler.getInstance().getHandler(skill.getAffectObject());
+		final List<Player> targets = new ArrayList<>();
+		final List<Player> strangers = new ArrayList<>();
+		World.forEachVisibleObjectInRange(creature, Player.class, skill.getAffectRange(), nearby ->
+		{
+			if (nearby.isDead() || ((affectObject != null) && !affectObject.checkAffectedObject(owner, nearby)))
+			{
+				return;
 			}
 			
-		}), 1000, _skillDelay);
+			if ((nearby == owner) || ((party != null) && (nearby.getParty() == party)))
+			{
+				targets.add(nearby);
+			}
+			else
+			{
+				strangers.add(nearby);
+			}
+		});
+		targets.addAll(skill.isDebuff() ? 0 : targets.size(), strangers);
+		
+		final int affectLimit = skill.getAffectLimit();
+		final int count = affectLimit > 0 ? Math.min(affectLimit, targets.size()) : targets.size();
+		final int skillId = skill.getId();
+		for (int i = 0; i < count; i++)
+		{
+			final Player target = targets.get(i);
+			final BuffInfo info = target.getEffectList().getBuffInfoBySkillId(skillId);
+			if ((info == null) || (info.getTime() < (skill.getAbnormalTime() - 60)))
+			{
+				target.broadcastSkillPacket(new MagicSkillUse(creature, target, skillId, skill.getLevel(), 0, 0), target);
+				skill.applyEffects(creature, target);
+			}
+		}
 	}
 }

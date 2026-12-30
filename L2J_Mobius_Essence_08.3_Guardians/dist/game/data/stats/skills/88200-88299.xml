@@ -797,7 +797,7 @@
 		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>900</castRange>
-		<effectPoint>500</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>1000</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
@@ -818,8 +818,9 @@
 			<effect name="SummonNpc">
 				<npcId>17003</npcId> <!-- Elemental Globe -->
 				<npcCount>1</npcCount>
-				<despawnDelay>20000</despawnDelay>
+				<despawnDelay>15000</despawnDelay>
 				<singleInstance>true</singleInstance>
+				<replacedNpcId>17004</replacedNpcId> <!-- Elemental Globe -->
 				<aggressive>false</aggressive>
 				<summonOnTarget>true</summonOnTarget>
 				<skillDelay>5000</skillDelay>
@@ -1654,7 +1655,7 @@
 		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>900</castRange>
-		<effectPoint>500</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>1000</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic>
@@ -1677,6 +1678,7 @@
 				<npcCount>1</npcCount>
 				<despawnDelay>20000</despawnDelay>
 				<singleInstance>true</singleInstance>
+				<replacedNpcId>17003</replacedNpcId> <!-- Elemental Globe -->
 				<aggressive>false</aggressive>
 				<summonOnTarget>true</summonOnTarget>
 				<skillDelay>5000</skillDelay>
@@ -1842,21 +1844,16 @@
 		<affectLimit>10-0</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>300</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
-		<effectPoint>1</effectPoint>
+		<affectScope>POINT_BLANK</affectScope>
+		<effectPoint>0</effectPoint>
 		<effectRange>400</effectRange>
-		<reuseDelay>3000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="HpCpHeal">
 				<power>1000</power>
 			</effect>
 			<effect name="ManaHeal">
 				<power>200</power>
-			</effect>
-			<effect name="DispelByCategory">
-				<slot>DEBUFF</slot>
-				<rate>30</rate>
-				<max>10</max>
 			</effect>
 		</effects>
 	</skill>
@@ -2220,10 +2217,10 @@
 		<affectLimit>10-0</affectLimit>
 		<affectObject>FRIEND</affectObject>
 		<affectRange>300</affectRange>
-		<affectScope>PARTY_PLEDGE</affectScope>
-		<effectPoint>1</effectPoint>
+		<affectScope>POINT_BLANK</affectScope>
+		<effectPoint>0</effectPoint>
 		<effectRange>400</effectRange>
-		<reuseDelay>3000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="HpCpHeal">
 				<power>2000</power>
@@ -2231,10 +2228,10 @@
 			<effect name="ManaHeal">
 				<power>300</power>
 			</effect>
-			<effect name="DispelByCategory">
-				<slot>DEBUFF</slot>
-				<rate>45</rate>
-				<max>10</max>
+			<effect name="CallSkill">
+				<skillId>88240</skillId> <!-- Elemental Cleanse -->
+				<skillLevel>1</skillLevel>
+				<chance>30</chance>
 			</effect>
 		</effects>
 	</skill>
@@ -2255,14 +2252,21 @@
 		<!-- Adds the dispel effect. -->
 		<icon>icon.skill1409</icon>
 		<operateType>A1</operateType>
-		<targetType>ENEMY</targetType>
+		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>700</castRange>
-		<effectPoint>1301</effectPoint>
-		<hitTime>4000</hitTime>
+		<effectPoint>1</effectPoint>
+		<hitTime>0</hitTime> <!-- Client 4 sec. and reuse 8 sec.: the globe calls it per player, they would share both. -->
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicCriticalRate>5</magicCriticalRate>
-		<reuseDelay>8000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
+		<effects>
+			<effect name="DispelByCategory">
+				<slot>DEBUFF</slot>
+				<rate>100</rate>
+				<max>1</max>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="88241" toLevel="1" name="Elemental Mastery">
 		<!-- <Base effect>. Suppression Atk. Rate +5%. Hold Atk. Rate +5%. <font color="00FF00">When using light armor:</font>. M. Atk. +300. Max HP +800. Max MP +800 -->
@@ -3900,7 +3904,7 @@
 		<targetType>RECALL_CREATURE</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>700</castRange>
-		<effectPoint>1200</effectPoint>
+		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
@@ -3911,7 +3915,10 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<mpConsume>90</mpConsume>
 		<mpInitialConsume>10</mpInitialConsume>
-		<reuseDelay>12000</reuseDelay>
+		<reuseDelay>
+			<value level="1">20000</value>
+			<value level="2">12000</value>
+		</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
 				<weaponType>

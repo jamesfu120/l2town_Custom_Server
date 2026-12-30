@@ -594,7 +594,11 @@ public class Servitor extends Summon implements Runnable
 			SummonInfoTable.getInstance().removeServitor(owner, getObjectId());
 		}
 		
-		owner.setRecallCreature(null);
+		// Another servitor may be the recall creature.
+		if (owner.getRecallCreature() == this)
+		{
+			owner.setRecallCreature(null);
+		}
 	}
 	
 	/**

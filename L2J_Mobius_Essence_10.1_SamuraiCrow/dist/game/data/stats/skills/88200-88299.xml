@@ -915,11 +915,11 @@
 		<!-- <<font color="00FF00">Summon skill</font>>. Summons the <font color="5599ff">Elemental Globe</font> that unleashes magic energy at the target's location. Summon cast time: 15 sec. The <font color="5599ff">Elemental Globe</font> pulses with energy recovering your allies' HP/ MP over time. On summoning, recovers 20% HP and 5% MP to the caster. Max number of recovering targets: 10. Only 1 <font color="5599ff">Elemental Globe</font> can be summoned at a time. -->
 		<icon>icon.s_elemental_sphere</icon>
 		<operateType>A1</operateType>
-		<targetType>TARGET_OR_SELF</targetType>
+		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
 		<castRange>900</castRange>
-		<effectPoint>500</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>1200</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -947,8 +947,9 @@
 			<effect name="SummonNpc">
 				<npcId>17003</npcId> <!-- Elemental Globe -->
 				<npcCount>1</npcCount>
-				<despawnDelay>16000</despawnDelay>
+				<despawnDelay>15000</despawnDelay>
 				<singleInstance>true</singleInstance>
+				<replacedNpcId>17004</replacedNpcId> <!-- Elemental Globe -->
 				<aggressive>false</aggressive>
 				<summonOnTarget>true</summonOnTarget>
 				<skillDelay>4500</skillDelay>
@@ -1874,11 +1875,11 @@
 		<!-- <<font color="00FF00">Summon skill</font>>. <font color="FFFF00">Fairy Rainbow effect</font>. - Increases the skill's duration. - Increases recovery rate. - Removes anomalies/ debuffs with a certain chance. Summons the <font color="5599ff">Elemental Globe</font> that unleashes magic energy at the target's location. Summon cast time: 20 sec. The <font color="5599ff">Elemental Globe</font> pulses with energy recovering your allies' HP/ MP over time. With a 30% chance, removes an anomaly/ debuff. On summoning, recovers 40% HP and 10% MP to the caster. Max number of recovering targets: 10. Only 1 <font color="5599ff">Elemental Globe</font> can be summoned at a time. -->
 		<icon>icon.s_elemental_sphere_expert</icon>
 		<operateType>A1</operateType>
-		<targetType>TARGET_OR_SELF</targetType>
+		<targetType>TARGET</targetType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
 		<castRange>900</castRange>
-		<effectPoint>500</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>1200</effectRange>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -1906,8 +1907,9 @@
 			<effect name="SummonNpc">
 				<npcId>17004</npcId> <!-- Elemental Globe -->
 				<npcCount>1</npcCount>
-				<despawnDelay>16000</despawnDelay>
+				<despawnDelay>20000</despawnDelay>
 				<singleInstance>true</singleInstance>
+				<replacedNpcId>17003</replacedNpcId> <!-- Elemental Globe -->
 				<aggressive>false</aggressive>
 				<summonOnTarget>true</summonOnTarget>
 				<skillDelay>4500</skillDelay>
@@ -2114,9 +2116,9 @@
 		<affectObject>FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
-		<effectPoint>1</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>600</effectRange>
-		<reuseDelay>3000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="Hp">
 				<amount>3500</amount>
@@ -2517,9 +2519,9 @@
 		<affectObject>FRIEND</affectObject>
 		<affectRange>400</affectRange>
 		<affectScope>POINT_BLANK</affectScope>
-		<effectPoint>1</effectPoint>
+		<effectPoint>0</effectPoint>
 		<effectRange>600</effectRange>
-		<reuseDelay>3000</reuseDelay>
+		<reuseDelay>0</reuseDelay>
 		<effects>
 			<effect name="Hp">
 				<amount>7000</amount>
@@ -2560,7 +2562,7 @@
 			<effect name="DispelByCategory">
 				<slot>DEBUFF</slot>
 				<rate>100</rate>
-				<max>10</max>
+				<max>1</max>
 			</effect>
 		</effects>
 	</skill>
@@ -4275,7 +4277,7 @@
 		<targetType>RECALL_CREATURE</targetType>
 		<affectScope>SINGLE</affectScope>
 		<castRange>700</castRange>
-		<effectPoint>900</effectPoint>
+		<effectPoint>500</effectPoint>
 		<hitTime>1000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
@@ -4285,7 +4287,10 @@
 		<itemConsumeId>3031</itemConsumeId> <!-- Spirit Ore -->
 		<mpConsume>90</mpConsume>
 		<mpInitialConsume>10</mpInitialConsume>
-		<reuseDelay>12000</reuseDelay>
+		<reuseDelay>
+			<value level="1">20000</value>
+			<value level="2">12000</value>
+		</reuseDelay>
 		<conditions>
 			<condition name="Op2hWeapon">
 				<weaponType>

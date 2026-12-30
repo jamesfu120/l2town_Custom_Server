@@ -2341,6 +2341,7 @@
 															<xs:element name="skillId3" type="xs:unsignedInt" />
 															<xs:element name="skillId2" type="xs:unsignedInt" />
 															<xs:element name="singleInstance" type="xs:boolean" />
+															<xs:element name="replacedNpcId" type="xs:positiveInteger" />
 															<xs:element name="party">
 																<xs:complexType>
 																	<xs:sequence>
