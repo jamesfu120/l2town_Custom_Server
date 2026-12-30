@@ -28,6 +28,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
+import org.l2jmobius.gameserver.entity.item.instance.Item;
+import org.l2jmobius.gameserver.entity.itemcontainer.Mail;
 import org.l2jmobius.gameserver.managers.MailManager;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.holders.MailMessage;
@@ -91,6 +93,16 @@ public class MessageDeletionTaskManager implements Runnable
 							if (receiver != null)
 							{
 								message.getAttachments().returnToWh(receiver.getWarehouse());
+							}
+							else // Offline receiver, the items kept their old owner and were lost with the message.
+							{
+								final Mail attachments = message.getAttachments();
+								for (Item item : attachments.getItems())
+								{
+									item.setOwnerId(message.getReceiverId());
+								}
+								
+								attachments.returnToWh(null);
 							}
 						}
 						else
