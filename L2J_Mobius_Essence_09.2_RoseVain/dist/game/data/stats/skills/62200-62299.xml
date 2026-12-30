@@ -1069,10 +1069,10 @@
 			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>
-					<value level="8">10</value>
-					<value level="9">20</value>
-					<value level="10">30</value>
-					<value level="11">50</value>
+					<value level="8">1</value>
+					<value level="9">2</value>
+					<value level="10">3</value>
+					<value level="11">5</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>

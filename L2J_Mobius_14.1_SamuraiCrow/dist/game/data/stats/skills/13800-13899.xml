@@ -1579,8 +1579,8 @@
 			<effect name="MagicCriticalRate">
 				<amount>
 					<value fromLevel="1" toLevel="5">0</value>
-					<value level="6">30</value>
-					<value level="7">60</value>
+					<value level="6">3</value>
+					<value level="7">3</value>
 					<value fromLevel="8" toLevel="13">100</value>
 				</amount>
 				<mode>DIFF</mode>
