@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.clientpackets.primeshop;
 
@@ -35,7 +39,9 @@ import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRBuyProduct;
 import org.l2jmobius.gameserver.network.serverpackets.primeshop.ExBRGamePoint;
 
 /**
- * @author Gnacik, UnAfraid
+ * Handles the client request to purchase a product from the Prime Shop.<br>
+ * It validates the transaction and sends the appropriate {@code ExBRBuyProduct} response.
+ * @author Gnacik, UnAfraid, JankisLT
  */
 public class RequestBRBuyProduct extends ClientPacket
 {
@@ -71,7 +77,7 @@ public class RequestBRBuyProduct extends ClientPacket
 		final PrimeShopGroup item = PrimeShopData.getInstance().getItem(_brId);
 		if (validatePlayer(item, _count, player))
 		{
-			final int price = item.getPrice() * _count;
+			final long price = (long) item.getPrice() * _count;
 			if (price < 1)
 			{
 				player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
@@ -97,14 +103,15 @@ public class RequestBRBuyProduct extends ClientPacket
 			}
 			else if (paymentId == 0)
 			{
-				if (player.getPrimePoints() < price)
+				final int primePoints = player.getPrimePoints();
+				if (primePoints < price)
 				{
 					player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.LACK_OF_POINT));
 					player.removeRequest(PrimeShopRequest.class);
 					return;
 				}
 				
-				player.setPrimePoints(player.getPrimePoints() - price);
+				player.setPrimePoints((int) (primePoints - price));
 			}
 			
 			for (PrimeShopItem subItem : item.getItems())
@@ -115,11 +122,14 @@ public class RequestBRBuyProduct extends ClientPacket
 			// Update account variables.
 			if (item.getAccountDailyLimit() > 0)
 			{
-				player.getAccountVariables().set(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId(), player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId(), 0) + (item.getCount() * _count));
+				final String dailyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_DAILY_COUNT + item.getBrId();
+				player.getAccountVariables().set(dailyCountKey, player.getAccountVariables().getInt(dailyCountKey, 0) + _count);
 			}
-			else if (item.getAccountBuyLimit() > 0)
+			
+			if (item.getAccountBuyLimit() > 0)
 			{
-				player.getAccountVariables().set(AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId(), player.getAccountVariables().getInt(AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId(), 0) + (item.getCount() * _count));
+				final String buyCountKey = AccountVariables.PRIME_SHOP_PRODUCT_COUNT + item.getBrId();
+				player.getAccountVariables().set(buyCountKey, player.getAccountVariables().getInt(buyCountKey, 0) + _count);
 			}
 			
 			player.sendPacket(new ExBRBuyProduct(ExBrProductReplyType.SUCCESS));
@@ -130,10 +140,13 @@ public class RequestBRBuyProduct extends ClientPacket
 	}
 	
 	/**
-	 * @param item
-	 * @param count
-	 * @param player
-	 * @return
+	 * Checks if a player is allowed to purchase a specific item group.<br>
+	 * This method verifies level requirements, birthday limits, sale dates, and inventory capacity.<br>
+	 * It also checks daily and total account purchase limits for the product.
+	 * @param item The {@code PrimeShopGroup} being purchased.
+	 * @param count The amount of items requested by the player.
+	 * @param player The {@code Player} attempting to make the purchase.
+	 * @return {@code true} if all conditions are met, otherwise {@code false}.
 	 */
 	private static boolean validatePlayer(PrimeShopGroup item, int count, Player player)
 	{
@@ -197,10 +210,11 @@ public class RequestBRBuyProduct extends ClientPacket
 		}
 		
 		final int weight = item.getWeight() * count;
-		final long slots = item.getCount() * count;
+		final long itemCount = item.getCount();
+		final long slots = itemCount * count;
 		if (player.getInventory().validateWeight(weight))
 		{
-			if (item.getCount() == 1)
+			if (itemCount == 1)
 			{
 				if (!player.getInventory().validateCapacity(slots))
 				{
@@ -223,6 +237,13 @@ public class RequestBRBuyProduct extends ClientPacket
 		return true;
 	}
 	
+	/**
+	 * Determines the correct payment identifier for a given item group.<br>
+	 * It checks the {@code PaymentType} of the {@code PrimeShopGroup}.<br>
+	 * The result depends on whether the item uses points, adena, or hero coins.
+	 * @param item The {@code PrimeShopGroup} to check.
+	 * @return The integer ID for the payment type, or -1 if unknown.
+	 */
 	private static int validatePaymentId(PrimeShopGroup item)
 	{
 		switch (item.getPaymentType())
@@ -239,8 +260,10 @@ public class RequestBRBuyProduct extends ClientPacket
 			{
 				return HERO_COINS;
 			}
+			default:
+			{
+				return -1;
+			}
 		}
-		
-		return -1;
 	}
 }
