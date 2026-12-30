@@ -427,6 +427,9 @@ public class SkillCaster implements Runnable
 			
 			// Show the gauge bar for casting.
 			caster.sendPacket(new SetupGauge(caster.getObjectId(), SetupGauge.BLUE, displayedCastTime));
+			
+			// The cast ends an open point selection on the client.
+			caster.asPlayer().closeGroundSelection(false);
 		}
 		
 		// Consume reagent item.
@@ -992,6 +995,11 @@ public class SkillCaster implements Runnable
 		{
 			caster.broadcastPacket(new MagicSkillCanceled(caster.getObjectId())); // Broadcast packet to stop animations client-side.
 			caster.sendPacket(ActionFailed.get(_castingType)); // Send an "action failed" packet to the caster.
+			if (caster.isPlayer())
+			{
+				// The cancel packet ends an open point selection as well.
+				caster.asPlayer().closeGroundSelection(false);
+			}
 		}
 		
 		// If there is a queued skill, launch it and wipe the queue.

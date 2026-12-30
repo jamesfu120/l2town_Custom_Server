@@ -48,6 +48,9 @@ public class RequestTargetCanceld extends ClientPacket
 			return;
 		}
 		
+		// ESC also cancels the point selection of a ground skill.
+		player.closeGroundSelection(true);
+		
 		if (player.isLockedTarget())
 		{
 			player.sendPacket(SystemMessageId.FAILED_TO_REMOVE_ENMITY);

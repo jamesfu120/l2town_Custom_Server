@@ -62,6 +62,9 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 			return;
 		}
 		
+		// The point is chosen.
+		player.closeGroundSelection(false);
+		
 		// The point selection is opened with the ID of the replacement skill and the client sends it back, so the known skill behind it has to be found.
 		final SkillReplacementList replacementList = player.getSkillReplacementListIfPresent();
 		if ((replacementList != null) && (player.getKnownSkill(_skillId) == null))

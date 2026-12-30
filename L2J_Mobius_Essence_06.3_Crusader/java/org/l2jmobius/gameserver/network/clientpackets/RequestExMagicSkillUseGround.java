@@ -61,6 +61,9 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 			return;
 		}
 		
+		// The point is chosen.
+		player.closeGroundSelection(false);
+		
 		// Get the level of the used skill.
 		final int level = player.getSkillLevel(_skillId);
 		if (level <= 0)

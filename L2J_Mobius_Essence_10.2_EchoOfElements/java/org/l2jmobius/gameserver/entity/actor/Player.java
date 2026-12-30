@@ -403,6 +403,7 @@ import org.l2jmobius.gameserver.network.serverpackets.GetOnVehicle;
 import org.l2jmobius.gameserver.network.serverpackets.HennaInfo;
 import org.l2jmobius.gameserver.network.serverpackets.InventoryUpdate;
 import org.l2jmobius.gameserver.network.serverpackets.ItemList;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillCanceled;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 import org.l2jmobius.gameserver.network.serverpackets.MyTargetSelected;
 import org.l2jmobius.gameserver.network.serverpackets.NicknameChanged;
@@ -827,6 +828,12 @@ public class Player extends Playable
 	
 	// WorldPosition used by TARGET_SIGNET_GROUND
 	private Location _currentSkillWorldPosition;
+	
+	// Point selection of a ground skill that is open on the client.
+	private static final int GROUND_SELECTION_TIME = 5000;
+	private final Object _groundSelectionLock = new Object();
+	private ScheduledFuture<?> _groundSelectionTask;
+	private int _groundSelectionSkillId;
 	
 	private AccessLevel _accessLevel;
 	
@@ -5109,6 +5116,57 @@ public class Player extends Playable
 	public void setCurrentSkillWorldPosition(Location worldPosition)
 	{
 		_currentSkillWorldPosition = worldPosition;
+	}
+	
+	/**
+	 * Opens the point selection of a ground skill on the client, it is cancelled when no point is chosen in 5 seconds.<br>
+	 * Pressing the skill again while it is open sends nothing, each packet starts the selection over.
+	 * @param skill The ground {@code Skill} that needs a point.
+	 */
+	private void openGroundSelection(Skill skill)
+	{
+		final int skillId = skill.getId();
+		synchronized (_groundSelectionLock)
+		{
+			if ((_groundSelectionTask != null) && (_groundSelectionSkillId == skillId))
+			{
+				return;
+			}
+			
+			closeGroundSelection(false);
+			_groundSelectionSkillId = skillId;
+			_groundSelectionTask = ThreadPool.schedule(() -> closeGroundSelection(true), GROUND_SELECTION_TIME);
+			sendPacket(new MagicSkillUse(this, this, skill.getDisplayId(), skill.getDisplayLevel(), 0, 0, skill.getReuseDelayGroup(), -1, SkillCastingType.NORMAL, true));
+		}
+	}
+	
+	/**
+	 * Ends the point selection of a ground skill, does nothing when none is open.
+	 * @param cancel {@code true} to cancel it on the client as well, tried again later during a cast since the packet stops its animation.
+	 */
+	public void closeGroundSelection(boolean cancel)
+	{
+		synchronized (_groundSelectionLock)
+		{
+			if (_groundSelectionTask == null)
+			{
+				return;
+			}
+			
+			_groundSelectionTask.cancel(false);
+			if (cancel && isCastingNow())
+			{
+				_groundSelectionTask = ThreadPool.schedule(() -> closeGroundSelection(true), GROUND_SELECTION_TIME);
+				return;
+			}
+			
+			_groundSelectionTask = null;
+			if (cancel)
+			{
+				sendPacket(new MagicSkillCanceled(getObjectId()));
+				sendPacket(ActionFailed.get(SkillCastingType.NORMAL));
+			}
+		}
 	}
 	
 	/**
@@ -10656,7 +10714,7 @@ public class Player extends Playable
 				}
 				else if (usedSkill.checkCondition(this, target, true))
 				{
-					sendPacket(new MagicSkillUse(this, this, usedSkill.getDisplayId(), usedSkill.getDisplayLevel(), 0, 0, usedSkill.getReuseDelayGroup(), -1, SkillCastingType.NORMAL, true));
+					openGroundSelection(usedSkill);
 				}
 			}
 			
