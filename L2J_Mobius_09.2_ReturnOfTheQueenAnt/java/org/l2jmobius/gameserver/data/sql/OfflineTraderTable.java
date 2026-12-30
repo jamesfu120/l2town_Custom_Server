@@ -563,7 +563,7 @@ public class OfflineTraderTable
 			}
 			case MANUFACTURE:
 			{
-				canSetShop = OfflineTradeConfig.OFFLINE_TRADE_ENABLE;
+				canSetShop = OfflineTradeConfig.OFFLINE_CRAFT_ENABLE;
 				break;
 			}
 			default:
