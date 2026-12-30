@@ -103,6 +103,7 @@ public class SkillCaster implements Runnable
 	private final Item _item;
 	private final SkillCastingType _castingType;
 	private final boolean _shiftPressed;
+	private final Location _worldPosition;
 	private int _hitTime;
 	private int _cancelTime;
 	private int _coolTime;
@@ -135,6 +136,7 @@ public class SkillCaster implements Runnable
 		_item = item;
 		_castingType = castingType;
 		_shiftPressed = shiftPressed;
+		_worldPosition = caster.isPlayer() && (skill.getTargetType() == TargetType.GROUND) ? caster.asPlayer().getCurrentSkillWorldPosition() : null;
 		
 		calcSkillTiming(caster, skill, castTime);
 	}
@@ -499,6 +501,7 @@ public class SkillCaster implements Runnable
 		}
 		
 		// Gather list of affected targets by this skill.
+		restoreWorldPosition();
 		_targets = _skill.getTargetsAffected(caster, target);
 		
 		// Finish flying by setting the target location after picking targets. Packet is sent before MagicSkillLaunched.
@@ -514,6 +517,17 @@ public class SkillCaster implements Runnable
 		}
 		
 		return true;
+	}
+	
+	/**
+	 * Gives the player back the point this cast was started with, another request may have replaced it meanwhile.
+	 */
+	private void restoreWorldPosition()
+	{
+		if (_worldPosition != null)
+		{
+			_caster.asPlayer().setCurrentSkillWorldPosition(_worldPosition);
+		}
 	}
 	
 	/**
@@ -608,6 +622,7 @@ public class SkillCaster implements Runnable
 		}
 		
 		// Call the skill's effects and AI interraction and stuff.
+		restoreWorldPosition();
 		callSkill(caster, target, _targets, _skill, _item);
 		
 		// Start attack stance.
@@ -950,6 +965,11 @@ public class SkillCaster implements Runnable
 				ThreadPool.execute(() ->
 				{
 					currPlayer.setQueuedSkill(null, null, false, false);
+					if (queuedSkill.getSkill().getTargetType() == TargetType.GROUND)
+					{
+						currPlayer.setCurrentSkillWorldPosition(queuedSkill.getWorldPosition());
+					}
+					
 					currPlayer.useMagic(queuedSkill.getSkill(), queuedSkill.getItem(), queuedSkill.isCtrlPressed(), queuedSkill.isShiftPressed());
 				});
 				

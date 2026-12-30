@@ -21,6 +21,7 @@ import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.World;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
@@ -61,6 +62,17 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 			return;
 		}
 		
+		// The point selection is opened with the ID of the replacement skill and the client sends it back, so the known skill behind it has to be found.
+		final SkillReplacementList replacementList = player.getSkillReplacementListIfPresent();
+		if ((replacementList != null) && (player.getKnownSkill(_skillId) == null))
+		{
+			final Skill knownSkill = replacementList.findKnownSkillByResolvedId(_skillId);
+			if (knownSkill != null)
+			{
+				_skillId = knownSkill.getId();
+			}
+		}
+		
 		// Get the level of the used skill.
 		final int level = player.getSkillLevel(_skillId);
 		if (level <= 0)
@@ -75,12 +87,18 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 		// Check the validity of the skill.
 		if (skill != null)
 		{
+			final Location previousPosition = player.getCurrentSkillWorldPosition();
 			player.setCurrentSkillWorldPosition(new Location(_x, _y, _z));
 			
 			// Normally magicskilluse packet turns char client side but for these skills, it doesn't (even with correct target).
 			player.setHeading(LocationUtil.calculateHeadingFrom(player.getX(), player.getY(), _x, _y));
 			World.broadcastToVisiblePlayers(player, new ValidateLocation(player));
-			player.useMagic(skill, null, _ctrlPressed, _shiftPressed);
+			
+			// A refused point must not be used by the next cast, one still walking or channelling needs its own back. A queued skill keeps a copy.
+			if (!player.useMagic(skill, null, _ctrlPressed, _shiftPressed))
+			{
+				player.setCurrentSkillWorldPosition(previousPosition);
+			}
 		}
 		else
 		{

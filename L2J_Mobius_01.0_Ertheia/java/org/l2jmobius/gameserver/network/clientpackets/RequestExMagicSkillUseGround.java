@@ -75,12 +75,18 @@ public class RequestExMagicSkillUseGround extends ClientPacket
 		// Check the validity of the skill.
 		if (skill != null)
 		{
+			final Location previousPosition = player.getCurrentSkillWorldPosition();
 			player.setCurrentSkillWorldPosition(new Location(_x, _y, _z));
 			
 			// Normally magicskilluse packet turns char client side but for these skills, it doesn't (even with correct target).
 			player.setHeading(LocationUtil.calculateHeadingFrom(player.getX(), player.getY(), _x, _y));
 			World.broadcastToVisiblePlayers(player, new ValidateLocation(player));
-			player.useMagic(skill, null, _ctrlPressed, _shiftPressed);
+			
+			// A refused point must not be used by the next cast, one still walking or channelling needs its own back. A queued skill keeps a copy.
+			if (!player.useMagic(skill, null, _ctrlPressed, _shiftPressed))
+			{
+				player.setCurrentSkillWorldPosition(previousPosition);
+			}
 		}
 		else
 		{

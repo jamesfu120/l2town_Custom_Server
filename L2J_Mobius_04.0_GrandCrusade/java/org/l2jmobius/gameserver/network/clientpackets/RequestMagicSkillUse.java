@@ -21,10 +21,12 @@
 package org.l2jmobius.gameserver.network.clientpackets;
 
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.transform.Transform;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 
@@ -100,7 +102,21 @@ public class RequestMagicSkillUse extends ClientPacket
 			return;
 		}
 		
+		// The skill button selects a new point, one left from an unfinished cast would be used without asking.
+		final boolean isGround = skill.getTargetType() == TargetType.GROUND;
+		final Location previousPosition = player.getCurrentSkillWorldPosition();
+		if (isGround)
+		{
+			player.setCurrentSkillWorldPosition(null);
+		}
+		
 		player.onActionRequest();
 		player.useMagic(skill, null, _ctrlPressed, _shiftPressed);
+		
+		// A cast still walking to its point or channelling on it needs it back.
+		if (isGround)
+		{
+			player.setCurrentSkillWorldPosition(previousPosition);
+		}
 	}
 }

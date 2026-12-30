@@ -14097,7 +14097,7 @@ public class Player extends Playable
 			return;
 		}
 		
-		_currentSkill = new SkillUseHolder(currentSkill, null, ctrlPressed, shiftPressed);
+		_currentSkill = new SkillUseHolder(currentSkill, null, ctrlPressed, shiftPressed, null);
 	}
 	
 	/**
@@ -14125,7 +14125,7 @@ public class Player extends Playable
 			return;
 		}
 		
-		_currentPetSkill = new SkillUseHolder(currentSkill, null, ctrlPressed, shiftPressed);
+		_currentPetSkill = new SkillUseHolder(currentSkill, null, ctrlPressed, shiftPressed, null);
 	}
 	
 	/**
@@ -14155,7 +14155,8 @@ public class Player extends Playable
 			return;
 		}
 		
-		_queuedSkill = new SkillUseHolder(queuedSkill, item, ctrlPressed, shiftPressed);
+		// The selected point is cleared by the cast that runs before the queued one.
+		_queuedSkill = new SkillUseHolder(queuedSkill, item, ctrlPressed, shiftPressed, queuedSkill.getTargetType() == TargetType.GROUND ? _currentSkillWorldPosition : null);
 	}
 	
 	/**

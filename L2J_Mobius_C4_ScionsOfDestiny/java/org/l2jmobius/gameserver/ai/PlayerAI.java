@@ -520,6 +520,11 @@ public class PlayerAI extends PlayableAI
 				}
 				
 				// Use queued skill.
+				if (queuedSkill.getSkill().getTargetType() == TargetType.GROUND)
+				{
+					player.setCurrentSkillWorldPosition(queuedSkill.getWorldPosition());
+				}
+				
 				player.useMagic(queuedSkill.getSkill(), queuedSkill.getItem(), queuedSkill.isCtrlPressed(), queuedSkill.isShiftPressed());
 				return;
 			}

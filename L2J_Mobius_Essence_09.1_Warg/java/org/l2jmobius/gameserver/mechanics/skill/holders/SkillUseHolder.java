@@ -16,6 +16,7 @@
  */
 package org.l2jmobius.gameserver.mechanics.skill.holders;
 
+import org.l2jmobius.gameserver.entity.Location;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 
@@ -29,6 +30,7 @@ public class SkillUseHolder extends SkillHolder
 	private final Item _item;
 	private final boolean _ctrlPressed;
 	private final boolean _shiftPressed;
+	private final Location _worldPosition;
 	
 	/**
 	 * Creates a new {@code SkillUseHolder} instance.<br>
@@ -37,13 +39,15 @@ public class SkillUseHolder extends SkillHolder
 	 * @param item The {@code Item} required for this action.
 	 * @param ctrlPressed Whether the {@code Ctrl} key is held down.
 	 * @param shiftPressed Whether the {@code Shift} key is held down.
+	 * @param worldPosition The point a ground skill is aimed at, or {@code null}.
 	 */
-	public SkillUseHolder(Skill skill, Item item, boolean ctrlPressed, boolean shiftPressed)
+	public SkillUseHolder(Skill skill, Item item, boolean ctrlPressed, boolean shiftPressed, Location worldPosition)
 	{
 		super(skill);
 		_item = item;
 		_ctrlPressed = ctrlPressed;
 		_shiftPressed = shiftPressed;
+		_worldPosition = worldPosition;
 	}
 	
 	/**
@@ -74,5 +78,14 @@ public class SkillUseHolder extends SkillHolder
 	public boolean isShiftPressed()
 	{
 		return _shiftPressed;
+	}
+	
+	/**
+	 * Returns the point the skill was aimed at.
+	 * @return The {@code Location}, or {@code null} when it is not a ground skill.
+	 */
+	public Location getWorldPosition()
+	{
+		return _worldPosition;
 	}
 }
