@@ -223,7 +223,7 @@ public class CharacterInfoHolder
 			_baseClassId = 231;
 		}
 		// Warg
-		if ((baseClassId >= 255) && (baseClassId <= 259))
+		else if ((baseClassId >= 255) && (baseClassId <= 259))
 		{
 			_baseClassId = 255;
 		}
