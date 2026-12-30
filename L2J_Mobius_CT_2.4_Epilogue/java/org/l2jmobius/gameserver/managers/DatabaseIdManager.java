@@ -75,6 +75,7 @@ public class DatabaseIdManager
 		"DELETE FROM olympiad_nobles WHERE olympiad_nobles.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM olympiad_nobles_eom WHERE olympiad_nobles_eom.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM pets WHERE pets.item_obj_id NOT IN (SELECT object_id FROM items)",
+		"DELETE FROM character_pet_skills_save WHERE character_pet_skills_save.petObjItemId NOT IN (SELECT object_id FROM items)",
 		"DELETE FROM seven_signs WHERE seven_signs.charId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM merchant_lease WHERE merchant_lease.player_id NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM character_recommends WHERE character_recommends.charId NOT IN (SELECT charId FROM characters)",

@@ -58,6 +58,13 @@ public class ItemManager
 	private static final Logger LOGGER = Logger.getLogger(ItemManager.class.getName());
 	private static final Logger LOGGER_ITEMS = Logger.getLogger("item");
 	
+	// Every table that keeps pet data by the object id of the control item, the id is used again.
+	private static final String[] DELETE_PET_DATA =
+	{
+		"DELETE FROM pets WHERE item_obj_id=?",
+		"DELETE FROM character_pet_skills_save WHERE petObjItemId=?"
+	};
+	
 	/**
 	 * Private constructor for the {@code ItemManager} class.<br>
 	 * This prevents other classes from creating new instances of this manager.
@@ -224,12 +231,17 @@ public class ItemManager
 			// If it's a pet control item, delete the pet as well.
 			if (itemTemplate.isPetItem())
 			{
-				try (Connection con = DatabaseFactory.getConnection();
-					PreparedStatement statement = con.prepareStatement("DELETE FROM pets WHERE item_obj_id=?"))
+				try (Connection con = DatabaseFactory.getConnection())
 				{
 					// Delete the pet in database.
-					statement.setInt(1, objectId);
-					statement.execute();
+					for (String query : DELETE_PET_DATA)
+					{
+						try (PreparedStatement statement = con.prepareStatement(query))
+						{
+							statement.setInt(1, objectId);
+							statement.execute();
+						}
+					}
 				}
 				catch (Exception e)
 				{

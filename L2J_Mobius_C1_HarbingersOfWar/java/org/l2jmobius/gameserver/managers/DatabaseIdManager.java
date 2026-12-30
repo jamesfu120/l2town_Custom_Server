@@ -67,6 +67,7 @@ public class DatabaseIdManager
 		"DELETE FROM items WHERE items.owner_id = -1 AND loc LIKE 'MAIL' AND loc_data NOT IN (SELECT messageId FROM messages WHERE senderId = -1)",
 		"DELETE FROM item_auction_bid WHERE item_auction_bid.playerObjId NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM pets WHERE pets.item_obj_id NOT IN (SELECT object_id FROM items)",
+		"DELETE FROM character_pet_skills_save WHERE character_pet_skills_save.petObjItemId NOT IN (SELECT object_id FROM items)",
 		"DELETE FROM merchant_lease WHERE merchant_lease.player_id NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM clan_data WHERE clan_data.leader_id NOT IN (SELECT charId FROM characters)",
 		"DELETE FROM clan_data WHERE clan_data.clan_id NOT IN (SELECT clanid FROM characters)",
