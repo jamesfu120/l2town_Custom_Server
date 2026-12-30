@@ -53,7 +53,7 @@ import org.l2jmobius.gameserver.entity.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.entity.itemcontainer.Inventory;
 import org.l2jmobius.gameserver.managers.CastleManager;
-import org.l2jmobius.gameserver.managers.RankManager;
+import org.l2jmobius.gameserver.managers.GlobalVariablesManager;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
 import org.l2jmobius.gameserver.mechanics.events.EventType;
 import org.l2jmobius.gameserver.mechanics.events.holders.actor.player.OnPlayerTakeHero;
@@ -79,6 +79,7 @@ public class Hero
 	
 	private static final String GET_HEROES = "SELECT heroes.charId, characters.char_name, heroes.class_id, heroes.count, heroes.legend_count, heroes.played, heroes.claimed FROM heroes, characters WHERE characters.charId = heroes.charId AND heroes.played = 1";
 	private static final String GET_ALL_HEROES = "SELECT heroes.charId, characters.char_name, heroes.class_id, heroes.count, heroes.legend_count, heroes.played, heroes.claimed FROM heroes, characters WHERE characters.charId = heroes.charId";
+	private static final String GET_LEGEND = "SELECT charId FROM olympiad_nobles_eom WHERE competitions_done >= " + OlympiadConfig.OLYMPIAD_MIN_MATCHES + " ORDER BY olympiad_points DESC, competitions_won DESC, class_id ASC, (competitions_won / competitions_done) DESC LIMIT 1";
 	private static final String UPDATE_ALL = "UPDATE heroes SET played = 0";
 	private static final String INSERT_HERO = "INSERT INTO heroes (charId, class_id, count, legend_count, played, claimed) VALUES (?,?,?,?,?,?)";
 	private static final String UPDATE_HERO = "UPDATE heroes SET class_id = ?, count = ?, legend_count = ?, played = ?, claimed = ? WHERE charId = ?";
@@ -104,6 +105,10 @@ public class Hero
 	public static final int ACTION_RAID_KILLED = 1;
 	public static final int ACTION_HERO_GAINED = 2;
 	public static final int ACTION_CASTLE_TAKEN = 3;
+	
+	private static final int LEGEND_REPUTATION = 100000;
+	
+	private volatile int _legendId;
 	
 	/**
 	 * Initializes the {@code Hero} object.<br>
@@ -137,7 +142,9 @@ public class Hero
 			ResultSet rset = s1.executeQuery(GET_HEROES);
 			PreparedStatement ps = con.prepareStatement(GET_CLAN_ALLY);
 			Statement s2 = con.createStatement();
-			ResultSet rset2 = s2.executeQuery(GET_ALL_HEROES))
+			ResultSet rset2 = s2.executeQuery(GET_ALL_HEROES);
+			Statement s3 = con.createStatement();
+			ResultSet rset3 = s3.executeQuery(GET_LEGEND))
 		{
 			while (rset.next())
 			{
@@ -168,6 +175,15 @@ public class Hero
 				hero.set(CLAIMED, Boolean.parseBoolean(rset2.getString(CLAIMED)));
 				processHeros(ps, charId, hero);
 				COMPLETE_HEROS.put(charId, hero);
+			}
+			
+			if (GlobalVariablesManager.getInstance().hasVariable(GlobalVariablesManager.OLYMPIAD_LEGEND_ID))
+			{
+				_legendId = GlobalVariablesManager.getInstance().getInt(GlobalVariablesManager.OLYMPIAD_LEGEND_ID);
+			}
+			else if (rset3.next()) // The legend was not saved before.
+			{
+				setLegendId(rset3.getInt("charId"));
 			}
 		}
 		catch (SQLException e)
@@ -719,6 +735,7 @@ public class Hero
 	public synchronized void computeNewHeroes(List<StatSet> newHeroes)
 	{
 		updateHeroes(true);
+		setLegendId(0);
 		
 		for (Integer objectId : HEROES.keySet())
 		{
@@ -729,10 +746,6 @@ public class Hero
 			}
 			
 			player.setHero(false);
-			if (player.isLegend())
-			{
-				player.setLegend(false);
-			}
 			
 			for (int i = 0; i < Inventory.PAPERDOLL_TOTALSLOTS; i++)
 			{
@@ -771,19 +784,19 @@ public class Hero
 		
 		for (StatSet hero : newHeroes)
 		{
-			final int legendId = RankManager.getInstance().getOlyRankList().get(1).getInt("charId", 0);
+			final int legend = hero.getInt(LEGEND_COUNT, 0); // Set by the Olympiad, the rank list is up to 30 minutes old and can be empty.
 			final int charId = hero.getInt(Olympiad.CHAR_ID);
+			if (legend > 0)
+			{
+				setLegendId(charId);
+			}
+			
 			final StatSet oldHero = COMPLETE_HEROS.get(charId);
 			if (oldHero != null)
 			{
 				final int count = oldHero.getInt(COUNT);
 				oldHero.set(COUNT, count + 1);
-				if (charId == legendId)
-				{
-					final int legendCount = oldHero.getInt(LEGEND_COUNT);
-					oldHero.set(LEGEND_COUNT, legendCount + 1);
-				}
-				
+				oldHero.set(LEGEND_COUNT, oldHero.getInt(LEGEND_COUNT) + legend);
 				oldHero.set(PLAYED, 1);
 				oldHero.set(CLAIMED, false);
 				HEROES.put(charId, oldHero);
@@ -794,11 +807,7 @@ public class Hero
 				newHero.set(Olympiad.CHAR_NAME, hero.getString(Olympiad.CHAR_NAME));
 				newHero.set(Olympiad.CLASS_ID, hero.getInt(Olympiad.CLASS_ID));
 				newHero.set(COUNT, 1);
-				if (charId == legendId)
-				{
-					newHero.set(LEGEND_COUNT, 1);
-				}
-				
+				newHero.set(LEGEND_COUNT, legend);
 				newHero.set(PLAYED, 1);
 				newHero.set(CLAIMED, false);
 				HEROES.put(charId, newHero);
@@ -1083,6 +1092,36 @@ public class Hero
 	}
 	
 	/**
+	 * Retrieves the best player of the last finished Olympiad season.
+	 * @return The object id of the player, or {@code 0} if there is none.
+	 */
+	public int getLegendId()
+	{
+		return _legendId;
+	}
+	
+	/**
+	 * Saves the best player of the last finished Olympiad season, so the legend stays the same after a restart.
+	 * @param objectId The object id of the player, or {@code 0} if there is none.
+	 */
+	private void setLegendId(int objectId)
+	{
+		_legendId = objectId;
+		GlobalVariablesManager.getInstance().set(GlobalVariablesManager.OLYMPIAD_LEGEND_ID, objectId);
+		GlobalVariablesManager.getInstance().storeMe();
+	}
+	
+	/**
+	 * Checks if a player is the legend of the last finished Olympiad season and has claimed the hero status.
+	 * @param objectId The object id of the player.
+	 * @return {@code true} if the player is the legend, {@code false} otherwise.
+	 */
+	public boolean isLegend(int objectId)
+	{
+		return (objectId == _legendId) && isHero(objectId);
+	}
+	
+	/**
 	 * Marks a {@code Player} as a hero.<br>
 	 * This method updates the player status and grants clan reputation points if applicable.<br>
 	 * It also triggers animations and reloads relevant hero data.
@@ -1112,23 +1151,13 @@ public class Hero
 		
 		player.setHero(true);
 		
-		final StatSet legendRank = RankManager.getInstance().getOlyRankList().get(1);
-		if (legendRank != null)
+		if ((objectId == _legendId) && (clan != null) && (clan.getLevel() >= 5))
 		{
-			final int legendId = legendRank.getInt("charId", 0);
-			if (objectId == legendId)
-			{
-				player.setLegend(true);
-				player.getVariables().set(ALLY_NAME, false);
-				if ((clan != null) && (clan.getLevel() >= 5))
-				{
-					clan.addReputationScore(100000);
-					final SystemMessage sm = new SystemMessage(SystemMessageId.CLAN_MEMBER_C1_HAS_BECOME_THE_HERO_CLAN_REPUTATION_POINTS_S2);
-					sm.addString(PlayerInfoTable.getInstance().getNameById(objectId));
-					sm.addInt(FeatureConfig.HERO_POINTS);
-					clan.broadcastToOnlineMembers(sm);
-				}
-			}
+			clan.addReputationScore(LEGEND_REPUTATION);
+			final SystemMessage sm = new SystemMessage(SystemMessageId.CLAN_MEMBER_C1_HAS_BECOME_THE_HERO_CLAN_REPUTATION_POINTS_S2);
+			sm.addString(PlayerInfoTable.getInstance().getNameById(objectId));
+			sm.addInt(LEGEND_REPUTATION);
+			clan.broadcastToOnlineMembers(sm);
 		}
 		
 		player.broadcastPacket(new SocialAction(objectId, 20016)); // Hero Animation
