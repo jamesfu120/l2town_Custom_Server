@@ -4643,7 +4643,7 @@
 		</effects>
 	</skill>
 	<skill id="31481" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. Transforms into a running wolf (form 701) for 1 hour. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 185) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -4656,7 +4656,7 @@
 		<effects>
 			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>701</transformationId>
+				<transformationId>185</transformationId>
 			</effect>
 			<effect name="Speed">
 				<amount>50</amount>
@@ -4665,7 +4665,7 @@
 		</effects>
 	</skill>
 	<skill id="31482" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. Transforms into a running wolf (form 702) for 1 hour. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 186) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -4677,7 +4677,7 @@
 		<effects>
 			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>702</transformationId>
+				<transformationId>186</transformationId>
 			</effect>
 			<effect name="Speed">
 				<amount>50</amount>
@@ -4686,7 +4686,7 @@
 		</effects>
 	</skill>
 	<skill id="31483" toLevel="1" name="Wolf Sprint">
-		<!-- Get ready for a wild race. Transforms into a running wolf (form 703) for 1 hour. -->
+		<!-- Get ready for a wild race. Transforms into a running wolf (form 187) for 1 hour. -->
 		<icon>icon.s_werewolf_evolving_potential</icon>
 		<operateType>A2</operateType>
 		<targetType>SELF</targetType>
@@ -4698,7 +4698,7 @@
 		<effects>
 			<effect name="TargetCancel" />
 			<effect name="Transformation">
-				<transformationId>703</transformationId>
+				<transformationId>187</transformationId>
 			</effect>
 			<effect name="Speed">
 				<amount>50</amount>
