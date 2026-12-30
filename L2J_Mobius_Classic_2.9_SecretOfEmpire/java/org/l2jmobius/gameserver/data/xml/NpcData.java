@@ -274,7 +274,7 @@ public class NpcData implements IXmlReader
 											case "abnormalresist":
 											{
 												set.set("physicalAbnormalResist", parseDouble(attrs, "physical"));
-												set.set("magicAbnormalResist", parseDouble(attrs, "magic"));
+												set.set("magicAbnormalResist", parseDouble(attrs, "magical"));
 												break;
 											}
 											case "attribute":
