@@ -55,6 +55,18 @@ public class ExRequestClassChange extends ClientPacket
 	private static final int AWAKE_POWER_EVIS = 40268;
 	private static final int AWAKE_POWER_SAYHA = 40269;
 	private static final int AWAKE_POWER_SHINE = 82967;
+	private static final int EXALTED_CUTTER = 81157;
+	private static final int EXALTED_SLASHER = 81158;
+	private static final int EXALTED_AVENGER = 81159;
+	private static final int EXALTED_FIGHTER = 81160;
+	private static final int EXALTED_STORMER = 81161;
+	private static final int EXALTED_THROWER = 81162;
+	private static final int EXALTED_GUARDIAN = 81163;
+	private static final int EXALTED_BUSTER = 81164;
+	private static final int EXALTED_CASTER = 81165;
+	private static final int EXALTED_RETRIBUTER = 81166;
+	private static final int EXALTED_DUAL_SWORDS = 81167;
+	private static final int EXALTED_DUAL_DAGGERS = 81168;
 	private static final Map<CategoryType, Integer> AWAKE_POWER = new EnumMap<>(CategoryType.class);
 	static
 	{
@@ -147,6 +159,7 @@ public class ExRequestClassChange extends ClientPacket
 				{
 					player.addItem(ItemProcessType.REWARD, VITALITY_MAINTAINING_RUNE, 1, player, true);
 					player.addItem(ItemProcessType.REWARD, CHAOS_POMANDER, 2, player, true);
+					giveExaltedWeapon(player);
 					if (player.isInCategory(CategoryType.SHINE_MAKER_ALL_CLASS))
 					{
 						player.getVariables().set(AWAKE_POWER_REWARDED_VAR, true);
@@ -197,6 +210,108 @@ public class ExRequestClassChange extends ClientPacket
 					|| (player.isInCategory(CategoryType.FOURTH_CLASS_GROUP) && (playerLevel >= 85))))
 			{
 				player.sendPacket(ExClassChangeSetAlarm.STATIC_PACKET);
+			}
+		}
+	}
+	
+	/**
+	 * Gives the Exalted weapon of the awakened class.
+	 * @param player The awakened player.
+	 */
+	private void giveExaltedWeapon(Player player)
+	{
+		switch (player.getPlayerClass())
+		{
+			case SIGEL_PHOENIX_KNIGHT:
+			case SIGEL_HELL_KNIGHT:
+			case SIGEL_EVA_TEMPLAR:
+			case SIGEL_SHILLIEN_TEMPLAR:
+			case SIGEL_DEATH_KNIGHT:
+			case ISS_SWORD_MUSE:
+			case ISS_DOMINATOR:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_CUTTER, 1, player, true);
+				break;
+			}
+			case TYRR_TITAN:
+			case TYRR_DOOMBRINGER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_SLASHER, 1, player, true);
+				break;
+			}
+			case TYRR_MAESTRO:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_AVENGER, 1, player, true);
+				break;
+			}
+			case TYRR_GRAND_KHAVATARI:
+			case EVISCERATOR:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_FIGHTER, 1, player, true);
+				break;
+			}
+			case TYRR_DREADNOUGHT:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_STORMER, 1, player, true);
+				break;
+			}
+			case YUL_SAGITTARIUS:
+			case YUL_MOONLIGHT_SENTINEL:
+			case YUL_GHOST_SENTINEL:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_THROWER, 1, player, true);
+				break;
+			}
+			case YUL_TRICKSTER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_GUARDIAN, 1, player, true);
+				break;
+			}
+			case FEOH_ARCHMAGE:
+			case FEOH_SOULTAKER:
+			case FEOH_MYSTIC_MUSE:
+			case FEOH_STORM_SCREAMER:
+			case FEOH_SOUL_HOUND:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_BUSTER, 1, player, true);
+				break;
+			}
+			case AEORE_CARDINAL:
+			case AEORE_EVA_SAINT:
+			case AEORE_SHILLIEN_SAINT:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_CASTER, 1, player, true);
+				break;
+			}
+			case WYNN_ARCANA_LORD:
+			case WYNN_ELEMENTAL_MASTER:
+			case WYNN_SPECTRAL_MASTER:
+			case SAYHA_SEER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_RETRIBUTER, 1, player, true);
+				break;
+			}
+			case TYRR_DUELIST:
+			case ISS_HIEROPHANT:
+			case ISS_SPECTRAL_DANCER:
+			case ISS_DOOMCRYER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_DUAL_SWORDS, 1, player, true);
+				break;
+			}
+			case OTHELL_ADVENTURER:
+			case OTHELL_WIND_RIDER:
+			case OTHELL_GHOST_HUNTER:
+			case OTHELL_FORTUNE_SEEKER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_DUAL_DAGGERS, 1, player, true);
+				break;
+			}
+			case SHINE_MAKER:
+			{
+				player.addItem(ItemProcessType.REWARD, EXALTED_SLASHER, 1, player, true);
+				player.addItem(ItemProcessType.REWARD, EXALTED_THROWER, 1, player, true);
+				break;
 			}
 		}
 	}
