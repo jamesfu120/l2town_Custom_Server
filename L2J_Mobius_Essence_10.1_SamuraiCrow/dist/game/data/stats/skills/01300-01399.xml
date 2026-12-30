@@ -1904,7 +1904,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -1982,18 +1982,45 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
 				<ANOMALY>40</ANOMALY>
 			</effect>
-			<effect name="VampiricAttack">
-				<amount>
-					<value level="1">0</value>
-					<value level="2">2</value>
-				</amount>
-				<chance>3</chance>
+			<effect name="PhysicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2">
+				<amount>400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost" fromLevel="2" toLevel="2">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost" fromLevel="2" toLevel="2">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="VampiricAttack" fromLevel="2" toLevel="2">
+				<amount>2</amount>
+				<chance>80</chance>
 			</effect>
 		</effects>
 	</skill>
@@ -2008,7 +2035,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -2090,23 +2117,51 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
 				<ANOMALY>40</ANOMALY>
 			</effect>
 			<effect name="MagicMpCost">
-				<amount>-5</amount>
+				<amount>
+					<value level="1">-5</value>
+					<value level="2">-25</value>
+				</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost">
+				<amount>
+					<value level="1">-5</value>
+					<value level="2">-25</value>
+				</amount>
 				<mode>PER</mode>
 				<magicType>1</magicType>
 			</effect>
-			<effect name="VampiricAttack">
-				<amount>
-					<value level="1">0</value>
-					<value level="2">2</value>
-				</amount>
-				<chance>3</chance>
+			<effect name="PhysicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2">
+				<amount>400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="VampiricAttack" fromLevel="2" toLevel="2">
+				<amount>2</amount>
+				<chance>80</chance>
 			</effect>
 		</effects>
 	</skill>
@@ -2121,7 +2176,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -2174,6 +2229,10 @@
 				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="Speed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>5</amount>
 				<mode>DIFF</mode>
@@ -2199,18 +2258,45 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
 				<ANOMALY>40</ANOMALY>
 			</effect>
-			<effect name="VampiricAttack">
-				<amount>
-					<value level="1">0</value>
-					<value level="2">2</value>
-				</amount>
-				<chance>3</chance>
+			<effect name="PhysicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="MagicalAttack" fromLevel="2" toLevel="2">
+				<amount>300</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2">
+				<amount>400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicalSkillPower" fromLevel="2" toLevel="2">
+				<amount>3</amount>
+				<mode>PER</mode>
+			</effect>
+			<effect name="MagicMpCost" fromLevel="2" toLevel="2">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>0</magicType>
+			</effect>
+			<effect name="MagicMpCost" fromLevel="2" toLevel="2">
+				<amount>-20</amount>
+				<mode>PER</mode>
+				<magicType>1</magicType>
+			</effect>
+			<effect name="VampiricAttack" fromLevel="2" toLevel="2">
+				<amount>2</amount>
+				<chance>80</chance>
 			</effect>
 		</effects>
 	</skill>

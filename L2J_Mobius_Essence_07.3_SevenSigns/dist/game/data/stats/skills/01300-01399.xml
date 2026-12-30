@@ -1901,7 +1901,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -1979,7 +1979,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
@@ -2005,7 +2005,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -2087,7 +2087,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">
@@ -2118,7 +2118,7 @@
 		<abnormalType>MULTI_BUFF</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>700</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
@@ -2171,6 +2171,10 @@
 				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="Speed">
+				<amount>10</amount>
+				<mode>PER</mode>
+			</effect>
 			<effect name="MagicCriticalRate">
 				<amount>5</amount>
 				<mode>DIFF</mode>
@@ -2196,7 +2200,7 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">
-				<amount>40</amount>
+				<amount>-40</amount>
 				<slot>DEBUFF</slot>
 			</effect>
 			<effect name="DefenceTrait">

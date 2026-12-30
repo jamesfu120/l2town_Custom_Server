@@ -452,6 +452,7 @@
 		<abnormalTime>1200</abnormalTime>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
+		<coolTime>500</coolTime>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<magicLevel>
@@ -571,6 +572,7 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
 		<castRange>700</castRange>
+		<coolTime>500</coolTime>
 		<effectPoint>-500</effectPoint>
 		<effectRange>1200</effectRange>
 		<hitTime>6000</hitTime>

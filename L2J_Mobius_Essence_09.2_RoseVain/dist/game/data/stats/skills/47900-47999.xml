@@ -761,6 +761,57 @@
 					<value level="4">10</value>
 				</DAGGER>
 			</effect>
+			<effect name="DefenceTrait" fromLevel="2" toLevel="4" fromSubLevel="1001" toSubLevel="1001"> <!-- Added to the base dagger resistance -->
+				<DAGGER>1</DAGGER>
+				<DUALDAGGER>1</DUALDAGGER>
+				<SWORD>1</SWORD>
+				<ANCIENTSWORD>1</ANCIENTSWORD>
+				<RAPIER>1</RAPIER>
+				<DUAL>1</DUAL>
+				<BLUNT>1</BLUNT>
+				<DUALBLUNT>1</DUALBLUNT>
+				<FIST>1</FIST>
+				<DUALFIST>1</DUALFIST>
+				<POLE>1</POLE>
+				<BOW>1</BOW>
+				<CROSSBOW>1</CROSSBOW>
+				<TWOHANDCROSSBOW>1</TWOHANDCROSSBOW>
+				<PISTOLS>1</PISTOLS>
+			</effect>
+			<effect name="DefenceTrait" fromLevel="2" toLevel="4" fromSubLevel="1002" toSubLevel="1002">
+				<DAGGER>2</DAGGER>
+				<DUALDAGGER>2</DUALDAGGER>
+				<SWORD>2</SWORD>
+				<ANCIENTSWORD>2</ANCIENTSWORD>
+				<RAPIER>2</RAPIER>
+				<DUAL>2</DUAL>
+				<BLUNT>2</BLUNT>
+				<DUALBLUNT>2</DUALBLUNT>
+				<FIST>2</FIST>
+				<DUALFIST>2</DUALFIST>
+				<POLE>2</POLE>
+				<BOW>2</BOW>
+				<CROSSBOW>2</CROSSBOW>
+				<TWOHANDCROSSBOW>2</TWOHANDCROSSBOW>
+				<PISTOLS>2</PISTOLS>
+			</effect>
+			<effect name="DefenceTrait" fromLevel="2" toLevel="4" fromSubLevel="1003" toSubLevel="1003">
+				<DAGGER>3</DAGGER>
+				<DUALDAGGER>3</DUALDAGGER>
+				<SWORD>3</SWORD>
+				<ANCIENTSWORD>3</ANCIENTSWORD>
+				<RAPIER>3</RAPIER>
+				<DUAL>3</DUAL>
+				<BLUNT>3</BLUNT>
+				<DUALBLUNT>3</DUALBLUNT>
+				<FIST>3</FIST>
+				<DUALFIST>3</DUALFIST>
+				<POLE>3</POLE>
+				<BOW>3</BOW>
+				<CROSSBOW>3</CROSSBOW>
+				<TWOHANDCROSSBOW>3</TWOHANDCROSSBOW>
+				<PISTOLS>3</PISTOLS>
+			</effect>
 			<effect name="SummonCubic">
 				<cubicId>28</cubicId>
 				<cubicLvl>
@@ -773,7 +824,12 @@
 			<effect name="TriggerSkillByMagicType">
 				<magicTypes>1</magicTypes>
 				<chance>100</chance>
-				<skillId>47915</skillId> <!-- Phantom Attack -->
+				<skillId>
+					<value fromLevel="1" toLevel="4">47915</value> <!-- Phantom Attack -->
+					<value fromLevel="2" toLevel="4" fromSubLevel="1001" toSubLevel="1001">1047915</value>
+					<value fromLevel="2" toLevel="4" fromSubLevel="1002" toSubLevel="1002">2047915</value>
+					<value fromLevel="2" toLevel="4" fromSubLevel="1003" toSubLevel="1003">3047915</value>
+				</skillId>
 				<skillLevel>
 					<value level="1">1</value>
 					<value level="2">2</value>
@@ -869,6 +925,7 @@
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>MAGIC</basicProperty>
 		<castRange>700</castRange>
+		<coolTime>500</coolTime>
 		<effectPoint>-500</effectPoint>
 		<effectRange>1200</effectRange>
 		<hitTime>6000</hitTime>
@@ -895,7 +952,7 @@
 			<value level="4">22</value>
 			<value level="5">24</value>
 		</mpInitialConsume>
-		<reuseDelay>15000</reuseDelay>
+		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicalDamageRange">
 				<power>

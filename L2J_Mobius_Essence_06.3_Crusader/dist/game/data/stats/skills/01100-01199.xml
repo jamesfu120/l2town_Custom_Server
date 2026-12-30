@@ -678,7 +678,7 @@
 		<operateType>A1</operateType>
 		<targetType>SUMMON</targetType>
 		<affectScope>SINGLE</affectScope>
-		<castRange>400</castRange>
+		<castRange>600</castRange>
 		<effectPoint>
 			<value level="1">113</value>
 			<value level="2">121</value>
@@ -1754,7 +1754,7 @@
 		<abnormalType>PA_UP</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<basicProperty>NONE</basicProperty>
-		<castRange>400</castRange>
+		<castRange>600</castRange>
 		<effectRange>900</effectRange>
 		<hitTime>4000</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->

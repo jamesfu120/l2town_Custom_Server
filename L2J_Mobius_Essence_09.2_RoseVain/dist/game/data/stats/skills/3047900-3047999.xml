@@ -41,7 +41,33 @@
 	<skill id="3047915" toLevel="4" name="Phantom Attack">
 		<icon>icon.skill0000</icon>
 		<operateType>A1</operateType>
+		<targetType>ENEMY</targetType>
+		<affectScope>SINGLE</affectScope>
 		<effectPoint>-500</effectPoint>
+		<hitCancelTime>0</hitCancelTime>
+		<magicCriticalRate>-5</magicCriticalRate>
+		<magicLevel>
+			<value level="1">76</value>
+			<value level="2">85</value>
+			<value level="3">88</value>
+			<value level="4">91</value>
+		</magicLevel>
+		<reuseDelay> <!-- Triggers cannot pass a sublevel, so these are the enchanted values. -->
+			<value level="1">15000</value>
+			<value level="2">5000</value>
+			<value level="3">5000</value>
+			<value level="4">4000</value>
+		</reuseDelay>
+		<effects>
+			<effect name="MagicalDamage">
+				<power>
+					<value level="1">245</value>
+					<value level="2">262</value>
+					<value level="3">279</value>
+					<value level="4">304</value>
+				</power>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="3047937" toLevel="4" name="Sword Spirit Lv. 1">
 		<!-- Level 1 - SubLevel 1003: Sword Spirit charge has reached Lv. 1. Use basic attacks and attack skills. to charge Sword Spirit to the next level. -->
