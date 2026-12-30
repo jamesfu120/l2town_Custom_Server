@@ -167,7 +167,7 @@ public class AutoUseTaskManager
 						}
 						
 						final int reuseDelay = item.getReuseDelay();
-						if ((reuseDelay <= 0) || (player.getItemRemainingReuseTime(item.getObjectId()) <= 0))
+						if ((reuseDelay <= 0) || ((player.getItemRemainingReuseTime(item.getObjectId()) <= 0) && (player.getReuseDelayOnGroup(item.getSharedReuseGroup()) <= 0)))
 						{
 							final IItemHandler handler = ItemHandler.getInstance().getHandler(item.getEtcItem());
 							if ((handler != null) && handler.onItemUse(player, item, false))
@@ -200,7 +200,7 @@ public class AutoUseTaskManager
 						else
 						{
 							final int reuseDelay = item.getReuseDelay();
-							if ((reuseDelay <= 0) || (player.getItemRemainingReuseTime(item.getObjectId()) <= 0))
+							if ((reuseDelay <= 0) || ((player.getItemRemainingReuseTime(item.getObjectId()) <= 0) && (player.getReuseDelayOnGroup(item.getSharedReuseGroup()) <= 0)))
 							{
 								final EtcItem etcItem = item.getEtcItem();
 								final IItemHandler handler = ItemHandler.getInstance().getHandler(etcItem);
