@@ -401,15 +401,15 @@ public class MonsterRaceManager
 	{
 		_speeds = new int[8][20];
 		
-		int total = 0;
-		int winnerDistance = 0;
-		int secondDistance = 0;
+		double totalTime = 0;
+		double winnerTime = Double.MAX_VALUE;
+		double secondTime = Double.MAX_VALUE;
 		
 		// For each lane.
 		for (int i = 0; i < 8; i++)
 		{
 			// Reset value upon new lane.
-			total = 0;
+			totalTime = 0;
 			
 			// Test the 20 segments.
 			for (int j = 0; j < 20; j++)
@@ -423,33 +423,33 @@ public class MonsterRaceManager
 					_speeds[i][j] = Rnd.get(60) + 65;
 				}
 				
-				// Feed actual total to current lane total.
-				total += _speeds[i][j];
+				// All segments have the same length, a slow one costs more time than a fast one saves.
+				totalTime += 1.0 / _speeds[i][j];
 			}
 			
-			// The current total for this line is superior or equals to previous winner, it means we got a new winner and the old winner becomes second.
-			if (total >= winnerDistance)
+			// This lane needs less time than the previous winner, it means we got a new winner and the old winner becomes second.
+			if (totalTime < winnerTime)
 			{
 				// Old winner becomes second.
 				_secondPlace = _firstPlace;
 				
-				// Old winner distance is the second.
-				secondDistance = winnerDistance;
+				// Old winner time is the second.
+				secondTime = winnerTime;
 				
 				// Find the good index.
 				_firstPlace = i;
 				
 				// Set the new limit to bypass winner position.
-				winnerDistance = total;
+				winnerTime = totalTime;
 			}
-			// The total wasn't enough to.
-			else if (total >= secondDistance)
+			// Slower than the winner, but faster than the previous second.
+			else if (totalTime < secondTime)
 			{
 				// Find the good index.
 				_secondPlace = i;
 				
 				// Set the new limit to bypass second position.
-				secondDistance = total;
+				secondTime = totalTime;
 			}
 		}
 	}
