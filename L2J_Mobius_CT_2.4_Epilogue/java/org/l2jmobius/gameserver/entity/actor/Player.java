@@ -8590,6 +8590,9 @@ public class Player extends Playable
 		final long exp = getStat().getBaseExp();
 		final int level = getStat().getBaseLevel();
 		final long sp = getStat().getBaseSp();
+		// A passenger of a ship is saved where it lets passengers off, the ship is gone at the next login.
+		final Vehicle vehicle = _vehicle;
+		final Location savedLocation = (vehicle != null) && (vehicle.isBoat() || vehicle.isAirShip()) ? vehicle.getOustLoc() : (_observerMode.isActive() ? _lastLoc : getLocation());
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(UPDATE_CHARACTER))
 		{
@@ -8605,9 +8608,9 @@ public class Player extends Playable
 			ps.setInt(10, _appearance.getHairColor());
 			ps.setInt(11, _appearance.isFemale() ? 1 : 0);
 			ps.setInt(12, getHeading());
-			ps.setInt(13, _observerMode.isActive() ? _lastLoc.getX() : getX());
-			ps.setInt(14, _observerMode.isActive() ? _lastLoc.getY() : getY());
-			ps.setInt(15, _observerMode.isActive() ? _lastLoc.getZ() : getZ());
+			ps.setInt(13, savedLocation.getX());
+			ps.setInt(14, savedLocation.getY());
+			ps.setInt(15, savedLocation.getZ());
 			ps.setLong(16, exp);
 			ps.setLong(17, _expBeforeDeath);
 			ps.setLong(18, sp);
