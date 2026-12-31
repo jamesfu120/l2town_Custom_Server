@@ -852,15 +852,10 @@
 		<operateType>A1</operateType>
 		<targetType>ENEMY</targetType>
 		<affectLimit>
-			<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1001">5-3</value>
-			<value fromLevel="1" toLevel="6" fromSubLevel="1002" toSubLevel="1002">5-6</value>
-			<value fromLevel="1" toLevel="6" fromSubLevel="1003" toSubLevel="1003">5-10</value>
-			<value level="1">5-0</value>
-			<value level="2">5-0</value>
-			<value level="3">5-0</value>
-			<value level="4">5-0</value>
-			<value level="5">5-0</value>
-			<value level="6">5-0</value>
+			<value fromLevel="1" toLevel="6">5-0</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1001">7-0</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1002" toSubLevel="1002">10-0</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1003" toSubLevel="1003">14-0</value>
 		</affectLimit>
 		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>200</affectRange>
@@ -878,7 +873,12 @@
 		</effectPoint>
 		<effectRange>400</effectRange>
 		<fanRange>0;0;200;180</fanRange>
-		<hitTime>4000</hitTime>
+		<hitTime>
+			<value fromLevel="1" toLevel="6">4000</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1001">3000</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1002" toSubLevel="1002">2000</value>
+			<value fromLevel="1" toLevel="6" fromSubLevel="1003" toSubLevel="1003">1000</value>
+		</hitTime>
 		<itemConsumeCount>
 			<value fromLevel="1" toLevel="6">0</value>
 			<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1001">3</value>
@@ -923,33 +923,34 @@
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">3960</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">6035</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">8298</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">10562</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">4563</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1003">6202</value>
 					<value level="2">4067</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">6198</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">8523</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">10847</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">4687</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1003">6371</value>
 					<value level="3">4175</value>
-					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">6363</value>
-					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1002">8479</value>
-					<value fromLevel="3" toLevel="3" fromSubLevel="1003" toSubLevel="1003">11136</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1001">4812</value>
+					<value fromLevel="3" toLevel="3" fromSubLevel="1002" toSubLevel="1003">6540</value>
 					<value level="4">4282</value>
-					<value fromLevel="4" toLevel="4" fromSubLevel="1001" toSubLevel="1001">6526</value>
-					<value fromLevel="4" toLevel="4" fromSubLevel="1002" toSubLevel="1002">8974</value>
-					<value fromLevel="4" toLevel="4" fromSubLevel="1003" toSubLevel="1003">11421</value>
+					<value fromLevel="4" toLevel="4" fromSubLevel="1001" toSubLevel="1001">4935</value>
+					<value fromLevel="4" toLevel="4" fromSubLevel="1002" toSubLevel="1003">6708</value>
 					<value level="5">4391</value>
-					<value fromLevel="5" toLevel="5" fromSubLevel="1001" toSubLevel="1001">6691</value>
-					<value fromLevel="5" toLevel="5" fromSubLevel="1002" toSubLevel="1002">9200</value>
-					<value fromLevel="5" toLevel="5" fromSubLevel="1003" toSubLevel="1003">11710</value>
+					<value fromLevel="5" toLevel="5" fromSubLevel="1001" toSubLevel="1001">5060</value>
+					<value fromLevel="5" toLevel="5" fromSubLevel="1002" toSubLevel="1003">6877</value>
 					<value level="6">4499</value>
-					<value fromLevel="6" toLevel="6" fromSubLevel="1001" toSubLevel="1001">6856</value>
-					<value fromLevel="6" toLevel="6" fromSubLevel="1002" toSubLevel="1002">9427</value>
-					<value fromLevel="6" toLevel="6" fromSubLevel="1003" toSubLevel="1003">11988</value>
+					<value fromLevel="6" toLevel="6" fromSubLevel="1001" toSubLevel="1001">5185</value>
+					<value fromLevel="6" toLevel="6" fromSubLevel="1002" toSubLevel="1003">7047</value>
 				</power>
+				<repeatCount>
+					<value fromLevel="1" toLevel="6">1</value>
+					<value fromLevel="1" toLevel="6" fromSubLevel="1003" toSubLevel="1003">2</value>
+				</repeatCount>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
 				<criticalChance>15</criticalChance>
-				<pDefMod>0.95</pDefMod>
+				<pDefMod>
+					<value fromLevel="1" toLevel="6">0.95</value>
+					<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1003">0.9</value>
+				</pDefMod>
 			</effect>
 			<effect name="CallSkill">
 				<skillId>
@@ -966,6 +967,11 @@
 					<value level="5">5</value>
 					<value level="6">6</value>
 				</skillLevel>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="6" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="6" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="6" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 			</effect>
 		</effects>
 	</skill>
