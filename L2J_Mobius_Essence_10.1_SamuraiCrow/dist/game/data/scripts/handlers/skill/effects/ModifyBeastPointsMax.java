@@ -20,18 +20,15 @@
  */
 package handlers.skill.effects;
 
-import org.l2jmobius.gameserver.entity.actor.Creature;
-import org.l2jmobius.gameserver.entity.actor.Player;
-import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
- * This class handles the modification of a creature's maximum beast points.<br>
- * It applies changes to the {@code Stat.BEAST_POINTS} stat for affected entities.
+ * This class handles the modification of a creature's maximum beast points, in points (DIFF) or in percent (PER).<br>
+ * The new maximum is applied when the stat recalculation ends, a value from the middle of it would cut the current points.
  * @author Mobius
  */
-public class ModifyBeastPointsMax extends AbstractStatAddEffect
+public class ModifyBeastPointsMax extends AbstractStatEffect
 {
 	/**
 	 * This constructor initializes the effect with specific stat modifications.<br>
@@ -42,31 +39,5 @@ public class ModifyBeastPointsMax extends AbstractStatAddEffect
 	public ModifyBeastPointsMax(StatSet params)
 	{
 		super(params, Stat.BEAST_POINTS_ADD);
-	}
-	
-	/**
-	 * Applies a beast point increase to the target creature.<br>
-	 * This method updates the player's maximum beast points and current values.<br>
-	 * It checks if the {@code effected} entity is a valid {@code Player}.
-	 * @param effected The {@code Creature} receiving the effect.
-	 * @param skill The {@code Skill} that triggered this effect.
-	 */
-	@Override
-	public void pump(Creature effected, Skill skill)
-	{
-		if (effected == null)
-		{
-			return;
-		}
-		
-		final Player player = effected.asPlayer();
-		if (player == null)
-		{
-			return;
-		}
-		
-		player.getStat().mergeAdd(Stat.BEAST_POINTS_ADD, _amount);
-		player.calculateMaxBeastPoints();
-		player.setBeastPoints(player.getBeastPoints());
 	}
 }

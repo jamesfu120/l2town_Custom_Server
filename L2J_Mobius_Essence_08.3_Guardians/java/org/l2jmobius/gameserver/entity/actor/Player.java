@@ -803,6 +803,7 @@ public class Player extends Playable
 	private int _maxDeathPoints = 0;
 	
 	// Beast points
+	private final Object _beastPointsLock = new Object();
 	private int _beastPoints = 0;
 	private int _maxBeastPoints = 1000;
 	
@@ -13120,6 +13121,10 @@ public class Player extends Playable
 		
 		// Stop decay task.
 		DecayTaskManager.getInstance().cancel(this);
+		
+		// Death stopped the regeneration, revived with full HP, MP and CP nothing else would start it.
+		getStatus().updateBeastPointRegeneration();
+		
 		if (PlayerConfig.DISCONNECT_AFTER_DEATH)
 		{
 			sendPacket(new ExFieldDieLimitTime(0));
@@ -15201,7 +15206,7 @@ public class Player extends Playable
 	/**
 	 * Calculates the maximum beast points for the player.<br>
 	 * This method determines the base value based on class level and CON stat.<br>
-	 * It then adds any additional beast points from the {@code Stat} object.
+	 * It then applies the percent and point bonuses from the {@code Stat} object.
 	 */
 	public void calculateMaxBeastPoints()
 	{
@@ -15223,7 +15228,7 @@ public class Player extends Playable
 			}
 		}
 		
-		_maxBeastPoints = (int) (baseValue + getStat().getValue(Stat.BEAST_POINTS_ADD, 0));
+		_maxBeastPoints = (int) getStat().getValue(Stat.BEAST_POINTS_ADD, baseValue);
 	}
 	
 	/**
@@ -15255,6 +15260,37 @@ public class Player extends Playable
 	}
 	
 	/**
+	 * Calculates the beast points recovered at each regeneration tick.<br>
+	 * Retail recovers 5 before the second class, about 10 at level 40, 61 with CON 60 and 67 with CON 67 at the third class.
+	 * @return The recovered beast points.
+	 */
+	public int getBeastPointRegeneration()
+	{
+		final int classLevel = getPlayerClass().level();
+		if (classLevel < 2)
+		{
+			return 5;
+		}
+		
+		return (int) ((classLevel > 2 ? 26 : 5.5) * BaseStat.CON.calcBonus(this));
+	}
+	
+	/**
+	 * Adds to the current beast points in one step, regeneration and hits change them from different threads.<br>
+	 * An amount of 0 only cuts the points to the maximum.
+	 * @param amount The points to add, negative to subtract.
+	 * @return The resulting beast points.
+	 */
+	public int modifyBeastPoints(int amount)
+	{
+		synchronized (_beastPointsLock)
+		{
+			setBeastPoints(_beastPoints + amount);
+			return _beastPoints;
+		}
+	}
+	
+	/**
 	 * Sets the current beast points for the player.<br>
 	 * The value is clamped between 0 and {@code _maxBeastPoints}.<br>
 	 * This method also sends a status update packet to the client.
@@ -15263,13 +15299,18 @@ public class Player extends Playable
 	public void setBeastPoints(int value)
 	{
 		// Set current points.
-		_beastPoints = Math.min(_maxBeastPoints, Math.max(0, value));
+		synchronized (_beastPointsLock)
+		{
+			_beastPoints = Math.min(_maxBeastPoints, Math.max(0, value));
+		}
 		
 		// Send StatusUpdate.
 		final StatusUpdate su = new StatusUpdate(this);
 		computeStatusUpdate(su, StatusUpdateType.MAX_BP);
 		computeStatusUpdate(su, StatusUpdateType.CUR_BP);
 		sendPacket(su);
+		
+		getStatus().updateBeastPointRegeneration();
 	}
 	
 	/**

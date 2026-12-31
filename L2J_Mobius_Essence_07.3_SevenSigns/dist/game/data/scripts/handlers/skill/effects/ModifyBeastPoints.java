@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
+import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.util.StatSet;
 
@@ -80,6 +81,13 @@ public class ModifyBeastPoints extends AbstractEffect
 			return;
 		}
 		
-		player.setBeastPoints(player.getBeastPoints() + _amount);
+		final int beastPoints = player.modifyBeastPoints(_amount);
+		
+		// Blazing Beast and Pa'agrio's Power Veil end at once when BP reaches 0, not at the next hit.
+		if ((_amount < 0) && (beastPoints == 0))
+		{
+			player.getEffectList().stopEffects(AbnormalType.BLAZING_BEAST);
+			player.getEffectList().stopEffects(AbnormalType.PAAGRIO_GRACE);
+		}
 	}
 }

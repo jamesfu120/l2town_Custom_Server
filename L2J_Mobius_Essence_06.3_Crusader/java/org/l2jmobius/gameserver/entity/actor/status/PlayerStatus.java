@@ -52,6 +52,8 @@ import org.l2jmobius.gameserver.util.LocationUtil;
  */
 public class PlayerStatus extends PlayableStatus
 {
+	private static final byte REGEN_FLAG_BP = 8;
+	
 	private double _currentCp = 0; // Current CP of the Player
 	
 	/**
@@ -488,6 +490,33 @@ public class PlayerStatus extends PlayableStatus
 	}
 	
 	/**
+	 * Keeps the regeneration task running while beast points are missing, even when HP, MP and CP are full.<br>
+	 * The points are read under the lock, so of two threads the last one always sees the final value.
+	 */
+	public synchronized void updateBeastPointRegeneration()
+	{
+		final Player player = getActiveChar();
+		if (player.isDead())
+		{
+			return;
+		}
+		
+		if (player.isVanguard() && (player.getBeastPoints() < player.getMaxBeastPoints()))
+		{
+			_flagsRegenActive |= REGEN_FLAG_BP;
+			startHpMpRegeneration();
+		}
+		else
+		{
+			_flagsRegenActive &= ~REGEN_FLAG_BP;
+			if (_flagsRegenActive == 0)
+			{
+				stopHpMpRegeneration();
+			}
+		}
+	}
+	
+	/**
 	 * Updates the current status of the player based on regeneration rates.<br>
 	 * This method checks if {@code CP}, {@code HP}, and {@code MP} are below their maximum recoverable limits.<br>
 	 * It adds the appropriate regeneration values to each stat if they are not full.<br>
@@ -497,6 +526,18 @@ public class PlayerStatus extends PlayableStatus
 	protected void doRegeneration()
 	{
 		final Player player = getActiveChar();
+		
+		// Before the others: when they fill up the task stops, unless beast points are still missing.
+		if (player.isVanguard() && !player.isDead() && (player.getBeastPoints() < player.getMaxBeastPoints()))
+		{
+			player.modifyBeastPoints(player.getBeastPointRegeneration());
+		}
+		else if ((_flagsRegenActive & REGEN_FLAG_BP) != 0)
+		{
+			// The class changed to one without beast points.
+			updateBeastPointRegeneration();
+		}
+		
 		final PlayerStat stat = player.getStat();
 		
 		// Modify the current CP of the Creature and broadcast Server->Client packet StatusUpdate.

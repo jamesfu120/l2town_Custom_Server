@@ -10210,7 +10210,13 @@
 				<mode>PER</mode>
 			</effect>
 			<effect name="ModifyBeastPointsMax">
-				<amount>850</amount>
+				<amount>
+					<value level="1">850</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1500</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">3000</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">4500</value>
+				</amount>
+				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>

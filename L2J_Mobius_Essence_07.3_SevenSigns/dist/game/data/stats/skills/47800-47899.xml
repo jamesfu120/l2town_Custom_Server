@@ -1744,6 +1744,10 @@
 				<amount>30</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="ModifyBeastPointsMax">
+				<amount>100</amount>
+				<mode>PER</mode>
+			</effect>
 			<effect name="PhysicalAttack">
 				<amount>30</amount>
 				<mode>PER</mode>

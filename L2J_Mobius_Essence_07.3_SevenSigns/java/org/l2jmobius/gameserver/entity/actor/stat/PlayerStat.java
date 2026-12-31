@@ -1183,6 +1183,17 @@ public class PlayerStat extends PlayableStat
 			player.sendStorageMaxCount();
 		}
 		
+		// Max BP depends on CON and on skills, so it is set only when all of them are counted.
+		if (player.isVanguard())
+		{
+			final int maxBeastPoints = player.getMaxBeastPoints();
+			player.calculateMaxBeastPoints();
+			if ((player.isSpawned() || player.isTeleporting()) && (player.getMaxBeastPoints() != maxBeastPoints))
+			{
+				player.modifyBeastPoints(0);
+			}
+		}
+		
 		if (player.hasAbnormalType(AbnormalType.ABILITY_CHANGE) && player.hasServitors())
 		{
 			player.getServitors().values().forEach(servitor -> servitor.getStat().recalculateStats(broadcast));

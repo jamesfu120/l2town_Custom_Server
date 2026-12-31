@@ -3665,7 +3665,6 @@ public abstract class Creature extends WorldObject
 					case STAT_MEN:
 					{
 						player.calculateStatIncreaseSkills();
-						player.calculateMaxBeastPoints();
 						info.addComponentType(UserInfoType.BASE_STATS);
 						updateWeight = true;
 						break;
@@ -5231,13 +5230,6 @@ public abstract class Creature extends WorldObject
 				if (target.isAttackable() || target.isPlayable())
 				{
 					player.setDeathPoints(player.getDeathPoints() + 2);
-				}
-			}
-			else if (player.isVanguard())
-			{
-				if (target.isAttackable() || target.isPlayable())
-				{
-					player.setBeastPoints(player.getBeastPoints() + 5);
 				}
 			}
 			else if (player.isAssassin() && (player.getPlayerClass().level() > 2) && target.isDead())
