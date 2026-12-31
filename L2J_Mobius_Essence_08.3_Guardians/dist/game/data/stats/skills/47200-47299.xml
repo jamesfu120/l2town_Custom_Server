@@ -2646,7 +2646,12 @@
 		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
+		<abnormalTime>
+			<value fromLevel="1" toLevel="3">10</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">11</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">12</value>
+			<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">13</value>
+		</abnormalTime>
 		<abnormalType>ROOT_MAGICALLY</abnormalType>
 		<abnormalVisualEffect>H_R_NEMESIS</abnormalVisualEffect>
 		<activateRate>80</activateRate>
@@ -2688,8 +2693,19 @@
 		<reuseDelay>60000</reuseDelay>
 		<trait>ANOMALY</trait>
 		<effects>
+			<effect name="MagicalDamage" fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">
+				<power>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">100</value>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">120</value>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">140</value>
+				</power>
+			</effect>
 			<effect name="HealEffect">
-				<amount>-70</amount>
+				<amount>
+					<value fromLevel="1" toLevel="1">-70</value>
+					<value fromLevel="2" toLevel="2">-72</value>
+					<value fromLevel="3" toLevel="3">-75</value>
+				</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="CallSkill" fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1003">
@@ -2698,7 +2714,16 @@
 					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1003">2047255</value>
 					<value fromLevel="3" toLevel="3" fromSubLevel="1001" toSubLevel="1003">3047255</value>
 				</skillId>
-				<skillLevel>1</skillLevel>
+				<skillLevel>
+					<value level="1">1</value>
+					<value level="2">2</value>
+					<value level="3">3</value>
+				</skillLevel>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="3" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 			</effect>
 		</effects>
 	</skill>

@@ -341,25 +341,48 @@
 		<operateType>A2</operateType>
 		<targetType>ENEMY_ONLY</targetType>
 		<abnormalLevel>1</abnormalLevel>
-		<abnormalTime>10</abnormalTime>
-		<abnormalType>ROOT_MAGICALLY</abnormalType>
-		<abnormalVisualEffect>ROOT</abnormalVisualEffect>
+		<abnormalTime>
+			<value fromLevel="1" toLevel="2">10</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">11</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">12</value>
+			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">13</value>
+		</abnormalTime>
 		<effectPoint>-549</effectPoint>
+		<isDebuff>true</isDebuff>
 		<effects>
-			<effect name="PhysicalAttack">
+			<effect name="PhysicalAttack" fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1003">
 				<amount>
-					<value level="1">-200</value>
-					<value level="2">-400</value>
-				</amount>
-				<mode>DIFF</mode>
-			</effect>
-			<effect name="PhysicalDefence" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1003">
-				<amount>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">-200</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-200</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-400</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-600</value>
 				</amount>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>
+		<pvpEffects>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">
+				<amount>-200</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">
+				<amount>-400</amount>
+				<mode>DIFF</mode>
+			</effect>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">
+				<amount>-600</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</pvpEffects>
+		<pveEffects>
+			<effect name="PhysicalDefence" fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1003">
+				<amount>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">-20</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">-25</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">-30</value>
+				</amount>
+				<mode>PER</mode>
+			</effect>
+		</pveEffects>
 	</skill>
 	<skill id="2047264" toLevel="4" name="Sacred Power Lv. 1">
 		<!-- Level 1 - SubLevel 1002: The effect is determined by M. Def. <M. Def. is less than 1500>. - M. Atk. <font color="C270F6">+145. <Enchant effect>. Increases M. Atk.</font> -->
