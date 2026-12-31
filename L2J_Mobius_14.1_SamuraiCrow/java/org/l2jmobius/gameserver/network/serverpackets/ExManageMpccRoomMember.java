@@ -1,18 +1,22 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package org.l2jmobius.gameserver.network.serverpackets;
 
@@ -26,7 +30,9 @@ import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.enums.ExManagePartyRoomMemberType;
 
 /**
- * @author Gnacik
+ * Handles the management of members within a Multi-Player Command Channel (MPCC) room.<br>
+ * This packet is used to update or modify member statuses and roles in a matching room.
+ * @author Gnacik, JankisLT
  */
 public class ExManageMpccRoomMember extends ServerPacket
 {
@@ -34,6 +40,13 @@ public class ExManageMpccRoomMember extends ServerPacket
 	private final MatchingMemberType _memberType;
 	private final ExManagePartyRoomMemberType _type;
 	
+	/**
+	 * Creates a packet to manage members in a matching room.<br>
+	 * This method initializes the data for updating member status.
+	 * @param player The {@code Player} who is performing the action.
+	 * @param room The {@code CommandChannelMatchingRoom} where the action occurs.
+	 * @param mode The {@code ExManagePartyRoomMemberType} defining the type of management operation.
+	 */
 	public ExManageMpccRoomMember(Player player, CommandChannelMatchingRoom room, ExManagePartyRoomMemberType mode)
 	{
 		_player = player;
@@ -44,7 +57,7 @@ public class ExManageMpccRoomMember extends ServerPacket
 	@Override
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
-		ServerPackets.EX_MANAGE_PARTY_ROOM_MEMBER.writeId(this, buffer);
+		ServerPackets.EX_MANAGE_MPCC_ROOM_MEMBER.writeId(this, buffer);
 		buffer.writeInt(_type.ordinal());
 		buffer.writeInt(_player.getObjectId());
 		buffer.writeString(_player.getName());

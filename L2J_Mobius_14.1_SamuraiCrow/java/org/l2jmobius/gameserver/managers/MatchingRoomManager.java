@@ -142,8 +142,8 @@ public class MatchingRoomManager
 		{
 			for (MatchingRoom room : rooms.values())
 			{
-				if ((room.getLocation() == location) //
-					&& ((room.getMinLevel() <= level) && (room.getMaxLevel() >= level)))
+				if (((location < 0) || (room.getLocation() == location)) //
+					&& ((level < 0) || ((room.getMinLevel() <= level) && (room.getMaxLevel() >= level))))
 				{
 					result.add(room);
 				}
