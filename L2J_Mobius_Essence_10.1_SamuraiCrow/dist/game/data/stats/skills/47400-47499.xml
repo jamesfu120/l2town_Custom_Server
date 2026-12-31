@@ -204,6 +204,7 @@
 					<value level="2">2</value>
 					<value level="3">3</value>
 				</skillLevel>
+				<skillSubLevel>1001</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1002" toSubLevel="1002">
 				<skillId>2047402</skillId> <!-- Chain Arrest -->
@@ -212,6 +213,7 @@
 					<value level="2">2</value>
 					<value level="3">3</value>
 				</skillLevel>
+				<skillSubLevel>1002</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1003" toSubLevel="1003">
 				<skillId>3047402</skillId> <!-- Chain Arrest -->
@@ -220,6 +222,7 @@
 					<value level="2">2</value>
 					<value level="3">3</value>
 				</skillLevel>
+				<skillSubLevel>1003</skillSubLevel>
 			</effect>
 		</effects>
 	</skill>
@@ -289,16 +292,14 @@
 			<value level="2">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value fromLevel="1" toLevel="1">170</value>
-			<value fromLevel="2" toLevel="2">108</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">180</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">180</value>
+			<value level="1">170</value>
+			<value level="2">180</value>
 		</mpConsume>
 		<reuseDelay>
 			<value fromLevel="1" toLevel="2">30000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">27000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">24000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">21000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">25000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">20000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">15000</value>
 		</reuseDelay>
 		<conditions>
 			<condition name="EquipWeapon">
@@ -311,16 +312,19 @@
 			<effect name="PhysicalDamage">
 				<power>
 					<value level="1">12800</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">11230</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">11557</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">11993</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">13800</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">14800</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">16800</value>
 					<value level="2">13300</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">11898</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">12244</value>
-					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">12706</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">14500</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1002" toSubLevel="1002">15000</value>
+					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">17000</value>
 				</power>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
-				<pDefMod>0.9</pDefMod>
+				<pDefMod>
+					<value fromLevel="1" toLevel="2">0.9</value>
+					<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1003">0.85</value>
+				</pDefMod>
 				<criticalChance>15</criticalChance>
 			</effect>
 			<effect name="CallSkill">
@@ -336,6 +340,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1001</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1002" toSubLevel="1002">
 				<skillId>2047405</skillId> <!-- Not used - Flame Arrow -->
@@ -343,6 +348,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1002</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1003" toSubLevel="1003">
 				<skillId>3047405</skillId> <!-- Not used - Flame Arrow -->
@@ -350,6 +356,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1003</skillSubLevel>
 			</effect>
 		</effects>
 	</skill>
@@ -432,16 +439,14 @@
 			<value level="2">89</value>
 		</magicLevel>
 		<mpConsume>
-			<value fromLevel="1" toLevel="1">170</value>
-			<value fromLevel="2" toLevel="2">108</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1001" toSubLevel="1001">180</value>
-			<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">180</value>
+			<value level="1">170</value>
+			<value level="2">180</value>
 		</mpConsume>
 		<reuseDelay>
 			<value fromLevel="1" toLevel="2">30000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">27000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">24000</value>
-			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">21000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1001" toSubLevel="1001">25000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1002">20000</value>
+			<value fromLevel="1" toLevel="2" fromSubLevel="1003" toSubLevel="1003">15000</value>
 		</reuseDelay>
 		<trait>SUPPRESSION</trait>
 		<conditions>
@@ -464,7 +469,10 @@
 					<value fromLevel="2" toLevel="2" fromSubLevel="1003" toSubLevel="1003">17000</value>
 				</power>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
-				<pDefMod>0.9</pDefMod>
+				<pDefMod>
+					<value fromLevel="1" toLevel="2">0.9</value>
+					<value fromLevel="1" toLevel="2" fromSubLevel="1002" toSubLevel="1003">0.85</value>
+				</pDefMod>
 				<criticalChance>15</criticalChance>
 			</effect>
 			<effect name="CallSkill">
@@ -480,6 +488,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1001</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1002" toSubLevel="1002">
 				<skillId>2047406</skillId> <!-- Not used - Arrow Shower -->
@@ -487,6 +496,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1002</skillSubLevel>
 			</effect>
 			<effect name="CallSkill" fromSubLevel="1003" toSubLevel="1003">
 				<skillId>3047406</skillId> <!-- Not used - Arrow Shower -->
@@ -494,6 +504,7 @@
 					<value level="1">1</value>
 					<value level="2">2</value>
 				</skillLevel>
+				<skillSubLevel>1003</skillSubLevel>
 			</effect>
 		</effects>
 	</skill>
