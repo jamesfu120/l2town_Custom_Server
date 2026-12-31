@@ -31,7 +31,6 @@ import java.util.Set;
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.enums.creature.Race;
-import org.l2jmobius.gameserver.entity.actor.enums.player.PlayerClass;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingCategory;
 import org.l2jmobius.gameserver.entity.actor.enums.player.RankingScope;
 import org.l2jmobius.gameserver.entity.clan.Clan;
@@ -49,12 +48,20 @@ import org.l2jmobius.gameserver.util.StatSet;
  */
 public class ExPvpRankingList extends ServerPacket
 {
+	// The tabs of the client window in their order, it has no class tab.
+	private static final RankingCategory[] TABS =
+	{
+		RankingCategory.SERVER,
+		RankingCategory.RACE,
+		RankingCategory.CLAN,
+		RankingCategory.FRIEND
+	};
+	
 	private final Player _player;
 	private final int _season;
 	private final int _tabId;
 	private final int _type;
 	private final int _race;
-	private final int _class;
 	private final Map<Integer, StatSet> _playerList;
 	private final Map<Integer, StatSet> _snapshotList;
 	
@@ -66,16 +73,14 @@ public class ExPvpRankingList extends ServerPacket
 	 * @param tabId The identifier for the UI tab.
 	 * @param type The category type of the ranking.
 	 * @param race The specific character race filter.
-	 * @param baseclass The specific base class filter.
 	 */
-	public ExPvpRankingList(Player player, int season, int tabId, int type, int race, int baseclass)
+	public ExPvpRankingList(Player player, int season, int tabId, int type, int race)
 	{
 		_player = player;
 		_season = season;
 		_tabId = tabId;
 		_type = type;
 		_race = race;
-		_class = baseclass;
 		_playerList = RankManager.getInstance().getPvpRankList();
 		_snapshotList = RankManager.getInstance().getSnapshotPvpRankList();
 	}
@@ -91,7 +96,7 @@ public class ExPvpRankingList extends ServerPacket
 		if (!_playerList.isEmpty() && (_type != 255) && (_race != 255))
 		{
 			// Group and race come from the client; an out-of-range one threw here.
-			final RankingCategory category = (_tabId >= 0) && (_tabId < RankingCategory.values().length) ? RankingCategory.values()[_tabId] : null;
+			final RankingCategory category = (_tabId >= 0) && (_tabId < TABS.length) ? TABS[_tabId] : null;
 			final RankingScope scope = category == null ? null : category.getScopeByGroup(_type);
 			if ((scope == null) || (_race < 0) || (_race >= Race.values().length))
 			{
@@ -99,7 +104,7 @@ public class ExPvpRankingList extends ServerPacket
 				return;
 			}
 			
-			writeFilteredRankingData(category, scope, Race.values()[_race], PlayerClass.getPlayerClass(_class), buffer);
+			writeFilteredRankingData(category, scope, Race.values()[_race], buffer);
 		}
 		else
 		{
@@ -109,15 +114,14 @@ public class ExPvpRankingList extends ServerPacket
 	
 	/**
 	 * Writes the ranking data to the {@code WriteBuffer} based on specific filters.<br>
-	 * This method handles different categories like server, race, clan, friend, and class.<br>
+	 * This method handles different categories like server, race, clan and friend.<br>
 	 * It selects the correct subset of players before writing the final data.
 	 * @param category The type of ranking category to filter by.
 	 * @param scope The scope of the ranking data to include.
 	 * @param race The specific {@code Race} to filter for when using the RACE category.
-	 * @param baseclass The specific {@code PlayerClass} to filter for when using the CLASS category.
 	 * @param buffer The {@code WriteBuffer} used to store the outgoing data.
 	 */
-	private void writeFilteredRankingData(RankingCategory category, RankingScope scope, Race race, PlayerClass baseclass, WriteBuffer buffer)
+	private void writeFilteredRankingData(RankingCategory category, RankingScope scope, Race race, WriteBuffer buffer)
 	{
 		switch (category)
 		{
@@ -128,7 +132,9 @@ public class ExPvpRankingList extends ServerPacket
 			}
 			case RACE:
 			{
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("race") == race.ordinal()).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("race") == race.ordinal()).toList(), buffer);
+				// Around the player the client hides its race list but still sends the race selected there before.
+				final int raceId = scope == RankingScope.SELF ? _player.getRace().ordinal() : race.ordinal();
+				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("race") == raceId).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("race") == raceId).toList(), buffer);
 				break;
 			}
 			case CLAN:
@@ -141,12 +147,6 @@ public class ExPvpRankingList extends ServerPacket
 			{
 				final Set<Integer> friendList = _player.getFriends().getIds();
 				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("charId"))).toList(), _snapshotList.entrySet().stream().filter(it -> friendList.contains(it.getValue().getInt("charId"))).toList(), buffer);
-				break;
-			}
-			case CLASS:
-			{
-				final int baseclassId = baseclass.getId();
-				writeScopeData(scope, _playerList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclassId).toList(), _snapshotList.entrySet().stream().filter(it -> it.getValue().getInt("classId") == baseclassId).toList(), buffer);
 				break;
 			}
 		}
@@ -164,6 +164,7 @@ public class ExPvpRankingList extends ServerPacket
 	{
 		Entry<Integer, StatSet> playerData = list.stream().filter(it -> it.getValue().getInt("charId", 0) == _player.getObjectId()).findFirst().orElse(null);
 		final int indexOf = list.indexOf(playerData);
+		int rank = 1;
 		final List<Entry<Integer, StatSet>> limited;
 		switch (scope)
 		{
@@ -184,7 +185,9 @@ public class ExPvpRankingList extends ServerPacket
 			}
 			case SELF:
 			{
-				limited = playerData == null ? Collections.emptyList() : list.subList(Math.max(0, indexOf - 10), Math.min(list.size(), indexOf + 10));
+				final int start = Math.max(0, indexOf - 10);
+				limited = playerData == null ? Collections.emptyList() : list.subList(start, Math.min(list.size(), indexOf + 10));
+				rank = start + 1; // The place in this list, the key is the place on the server.
 				break;
 			}
 			default:
@@ -194,21 +197,19 @@ public class ExPvpRankingList extends ServerPacket
 			}
 		}
 		
-		// The client reads nRank, nPrevRank: the previous rank is the position in the snapshot of the same filter (its key in SELF), 0 = new.
+		// The client reads nRank, nPrevRank: the previous rank is the position in the snapshot of the same filter, 0 = new.
 		// It got the snapshot rank and the EXP race rank, and a player missing from the snapshot wrote nothing and shifted the packet.
 		final Map<Integer, Integer> previousRanks = new HashMap<>();
 		int position = 0;
 		for (Entry<Integer, StatSet> ssData : snapshot.stream().sorted(Entry.comparingByKey()).toList())
 		{
 			position++;
-			previousRanks.put(ssData.getValue().getInt("charId"), scope == RankingScope.SELF ? ssData.getKey() : position);
+			previousRanks.put(ssData.getValue().getInt("charId"), position);
 		}
 		
 		buffer.writeInt(limited.size());
-		int rank = 1;
 		for (Entry<Integer, StatSet> data : limited.stream().sorted(Entry.comparingByKey()).toList())
 		{
-			int curRank = rank++;
 			final StatSet player = data.getValue();
 			buffer.writeSizedString(player.getString("name"));
 			buffer.writeSizedString(player.getString("clanName"));
@@ -216,7 +217,7 @@ public class ExPvpRankingList extends ServerPacket
 			buffer.writeInt(player.getInt("race"));
 			buffer.writeInt(player.getInt("classId"));
 			buffer.writeLong(player.getInt("points")); // PvP points
-			buffer.writeInt(scope == RankingScope.SELF ? data.getKey() : curRank); // rank
+			buffer.writeInt(rank++); // rank
 			buffer.writeInt(previousRanks.getOrDefault(player.getInt("charId"), 0)); // previous rank
 			buffer.writeInt(player.getInt("kills"));
 			buffer.writeInt(player.getInt("deaths"));

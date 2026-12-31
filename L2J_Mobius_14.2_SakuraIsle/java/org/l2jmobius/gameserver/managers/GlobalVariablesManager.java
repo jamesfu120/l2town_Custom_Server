@@ -56,6 +56,7 @@ public class GlobalVariablesManager extends AbstractVariables
 	public static final String COC_TRUE_HERO_REWARDED = "COC_TRUE_HERO_REWARDED";
 	public static final String BATHIN_ALIVE = "BATHIN_ALIVE";
 	public static final String VIRTUAL_ITEM_EVENT_START = "VIRTUAL_ITEM_EVENT_START";
+	public static final String OLYMPIAD_LEGEND_ID = "OLYMPIAD_LEGEND_ID";
 	
 	/**
 	 * Initializes a new instance of the {@code GlobalVariablesManager}.<br>
