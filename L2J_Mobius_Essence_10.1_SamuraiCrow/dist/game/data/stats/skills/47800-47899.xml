@@ -1501,6 +1501,7 @@
 		<abnormalType>PAAGRIO_GRACE</abnormalType>
 		<affectScope>SINGLE</affectScope>
 		<canBeDispelled>false</canBeDispelled>
+		<canCastWhileDisabled>true</canCastWhileDisabled>
 		<isTriggeredSkill>true</isTriggeredSkill>
 		<magicLevel>1</magicLevel>
 		<effects>
@@ -1519,6 +1520,8 @@
 		<operateType>A1</operateType>
 		<targetType>SELF</targetType>
 		<affectScope>SINGLE</affectScope>
+		<canCastWhileDisabled>true</canCastWhileDisabled>
+		<isTriggeredSkill>true</isTriggeredSkill>
 		<effects>
 			<effect name="ModifyBeastPoints">
 				<amount>-100</amount>

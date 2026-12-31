@@ -2099,7 +2099,8 @@ public abstract class Creature extends WorldObject
 			return true;
 		}
 		
-		if (isAffected(EffectFlag.CONDITIONAL_BLOCK_ACTIONS) && !isBlockedActionsAllowedSkill(skill))
+		// A triggered skill that may run while disabled is not an action of the creature, a stun does not stop it.
+		if (isAffected(EffectFlag.CONDITIONAL_BLOCK_ACTIONS) && !isBlockedActionsAllowedSkill(skill) && !(skill.isTriggeredSkill() && skill.canCastWhileDisabled()))
 		{
 			return true;
 		}
