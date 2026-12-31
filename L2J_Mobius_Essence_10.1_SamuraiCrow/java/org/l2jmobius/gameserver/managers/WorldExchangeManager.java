@@ -385,7 +385,7 @@ public class WorldExchangeManager implements IXmlReader
 			bidCount += bids.size();
 		}
 		
-		if (bidCount >= 10)
+		if (bidCount >= player.getWorldExchangeLimit())
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.NO_SLOTS_AVAILABLE));
 			player.sendPacket(WorldExchangeRegisterItem.FAIL);

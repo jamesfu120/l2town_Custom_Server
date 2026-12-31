@@ -73,6 +73,7 @@ import org.l2jmobius.gameserver.config.PlayerConfig;
 import org.l2jmobius.gameserver.config.PrisonConfig;
 import org.l2jmobius.gameserver.config.PvpConfig;
 import org.l2jmobius.gameserver.config.RatesConfig;
+import org.l2jmobius.gameserver.config.WorldExchangeConfig;
 import org.l2jmobius.gameserver.config.custom.FactionSystemConfig;
 import org.l2jmobius.gameserver.config.custom.FakePlayersConfig;
 import org.l2jmobius.gameserver.config.custom.FreeMountsConfig;
@@ -284,6 +285,7 @@ import org.l2jmobius.gameserver.managers.RevengeHistoryManager;
 import org.l2jmobius.gameserver.managers.ScriptManager;
 import org.l2jmobius.gameserver.managers.SellBuffsManager;
 import org.l2jmobius.gameserver.managers.SiegeManager;
+import org.l2jmobius.gameserver.managers.WorldExchangeManager;
 import org.l2jmobius.gameserver.managers.ZoneManager;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
@@ -460,6 +462,7 @@ import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsCollectionI
 import org.l2jmobius.gameserver.network.serverpackets.relics.ExRelicsList;
 import org.l2jmobius.gameserver.network.serverpackets.surveillance.ExUserWatcherTargetStatus;
 import org.l2jmobius.gameserver.network.serverpackets.vip.ReceiveVipInfo;
+import org.l2jmobius.gameserver.network.serverpackets.worldexchange.WorldExchangeInfo;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.AutoPlayTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.AutoUseTaskManager;
@@ -12304,6 +12307,11 @@ public class Player extends Playable
 			_storageCountTask = ThreadPool.schedule(() ->
 			{
 				sendPacket(new ExStorageMaxCount(this));
+				if (WorldExchangeConfig.ENABLE_WORLD_EXCHANGE)
+				{
+					sendPacket(new WorldExchangeInfo(this, WorldExchangeManager.WORLD_EXCHANGE_TYPE_LCOIN));
+				}
+				
 				_storageCountTask = null;
 			}, 300);
 		}
@@ -14804,6 +14812,16 @@ public class Player extends Playable
 		
 		pblim += (int) getStat().getValue(Stat.TRADE_BUY, 0);
 		return pblim;
+	}
+	
+	/**
+	 * Retrieves the maximum number of items the player can have registered in the World Exchange.
+	 * @param weType The type of the world exchange, only the L-Coin one is expanded.
+	 * @return The base of 10 slots, as in the client, plus the {@code WORLD_TRADE} bonus.
+	 */
+	public int getWorldExchangeLimit(int weType)
+	{
+		return 10 + (weType == WorldExchangeManager.WORLD_EXCHANGE_TYPE_LCOIN ? (int) getStat().getValue(Stat.WORLD_TRADE, 0) : 0);
 	}
 	
 	/**

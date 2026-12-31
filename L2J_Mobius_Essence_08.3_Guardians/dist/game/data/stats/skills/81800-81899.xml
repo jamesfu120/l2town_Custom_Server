@@ -283,12 +283,11 @@
 	</skill>
 	<skill id="81828" toLevel="1" name="World Trade Slot">
 		<icon>icon.skill0000</icon>
-		<operateType>A1</operateType>
+		<operateType>P</operateType>
 		<effects>
 			<effect name="EnlargeSlot">
 				<amount>1</amount>
-				<type>TRADE_BUY</type>
-				<type>TRADE_SELL</type>
+				<type>WORLD_TRADE</type>
 				<mode>DIFF</mode>
 			</effect>
 		</effects>

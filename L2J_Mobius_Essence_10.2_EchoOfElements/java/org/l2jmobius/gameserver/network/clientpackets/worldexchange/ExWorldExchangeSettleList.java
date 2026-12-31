@@ -62,7 +62,7 @@ public class ExWorldExchangeSettleList extends ClientPacket
 		
 		player.sendPacket(new ExAdenaInvenCount(player));
 		player.sendPacket(new ExBloodyCoinCount(player));
-		player.sendPacket(new WorldExchangeInfo(_weType));
+		player.sendPacket(new WorldExchangeInfo(player, _weType));
 		player.sendPacket(new WorldExchangeItemList(Collections.emptyList(), null, 0, _weType));
 		player.sendPacket(new WorldExchangeSettleList(player, _weType));
 	}

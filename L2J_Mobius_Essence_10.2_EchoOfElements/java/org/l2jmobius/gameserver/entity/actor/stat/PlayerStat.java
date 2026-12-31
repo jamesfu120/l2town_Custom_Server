@@ -81,13 +81,14 @@ public class PlayerStat extends PlayableStat
 	
 	private static final int FANCY_FISHING_ROD_SKILL = 21484;
 	
-	// Stats behind the limits ExStorageMaxCount carries.
+	// Stats behind the limits ExStorageMaxCount and WorldExchangeInfo carry.
 	private static final Stat[] STORAGE_STATS =
 	{
 		Stat.INVENTORY_NORMAL,
 		Stat.STORAGE_PRIVATE,
 		Stat.TRADE_SELL,
 		Stat.TRADE_BUY,
+		Stat.WORLD_TRADE,
 		Stat.RECIPE_DWARVEN,
 		Stat.RECIPE_COMMON
 	};
@@ -1168,7 +1169,7 @@ public class PlayerStat extends PlayableStat
 		
 		final Player player = getActiveChar();
 		
-		// Storage limits reach the client only through ExStorageMaxCount, so send it whenever a slot bonus was gained or lost.
+		// Storage limits reach the client only through sendStorageMaxCount, so call it whenever a slot bonus was gained or lost.
 		boolean storageChanged = false;
 		for (int i = 0; i < STORAGE_STATS.length; i++)
 		{

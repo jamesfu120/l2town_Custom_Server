@@ -74,6 +74,11 @@ public class EnlargeSlot extends AbstractEffect
 				stat = Stat.TRADE_SELL;
 				break;
 			}
+			case WORLD_TRADE:
+			{
+				stat = Stat.WORLD_TRADE;
+				break;
+			}
 			case RECIPE_DWARVEN:
 			{
 				stat = Stat.RECIPE_DWARVEN;

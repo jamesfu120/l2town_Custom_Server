@@ -302,6 +302,7 @@ public enum Stat
 	STORAGE_PRIVATE("whLimit"),
 	TRADE_SELL("PrivateSellLimit"),
 	TRADE_BUY("PrivateBuyLimit"),
+	WORLD_TRADE("WorldTradeLimit"),
 	RECIPE_DWARVEN("DwarfRecipeLimit"),
 	RECIPE_COMMON("CommonRecipeLimit"),
 	

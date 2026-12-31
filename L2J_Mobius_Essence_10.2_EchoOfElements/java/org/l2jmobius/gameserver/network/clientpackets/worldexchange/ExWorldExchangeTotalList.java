@@ -63,7 +63,7 @@ public class ExWorldExchangeTotalList extends ClientPacket
 		
 		player.sendPacket(new ExAdenaInvenCount(player));
 		player.sendPacket(new ExBloodyCoinCount(player));
-		player.sendPacket(new WorldExchangeInfo(_weType));
+		player.sendPacket(new WorldExchangeInfo(player, _weType));
 		player.sendPacket(new WorldExchangeTotalList(_weType, itemIds));
 	}
 }

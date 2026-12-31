@@ -21,6 +21,7 @@
 package org.l2jmobius.gameserver.network.serverpackets.worldexchange;
 
 import org.l2jmobius.commons.network.buffer.WriteBuffer;
+import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.network.GameClient;
 import org.l2jmobius.gameserver.network.ServerPackets;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
@@ -37,13 +38,14 @@ public class WorldExchangeInfo extends ServerPacket
 	
 	/**
 	 * Creates a new {@code WorldExchangeInfo} object.<br>
-	 * This constructor initializes the exchange type and sets the maximum slots to {@code 9999}.
+	 * This constructor initializes the exchange type and sets the maximum slots to the limit of the player.
+	 * @param player The {@code Player} whose slot limit is sent.
 	 * @param weType The type of the world exchange.
 	 */
-	public WorldExchangeInfo(int weType)
+	public WorldExchangeInfo(Player player, int weType)
 	{
 		_weType = weType;
-		_maxSlot = 9999;
+		_maxSlot = player.getWorldExchangeLimit(weType);
 	}
 	
 	@Override

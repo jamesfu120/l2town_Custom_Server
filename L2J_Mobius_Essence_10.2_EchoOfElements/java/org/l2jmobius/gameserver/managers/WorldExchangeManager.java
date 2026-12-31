@@ -84,7 +84,7 @@ public class WorldExchangeManager implements IXmlReader
 	private static final String INSERT_WORLD_EXCHANGE = "REPLACE INTO world_exchange_items (`world_exchange_id`, `item_object_id`, `item_status`, `category_id`, `price`, `we_type`, `old_owner_id`, `start_time`, `end_time`) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
 	private static final String CHECK_WORLD_EXCHANGE_TYPE = "SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'world_exchange_items' AND COLUMN_NAME = 'we_type'";
 	private static final String ADD_WORLD_EXCHANGE_TYPE = "ALTER TABLE `world_exchange_items` ADD COLUMN `we_type` TINYINT NOT NULL DEFAULT 0 AFTER `price`"; // Protocol 557.
-	private static final int WORLD_EXCHANGE_TYPE_LCOIN = 0;
+	public static final int WORLD_EXCHANGE_TYPE_LCOIN = 0;
 	
 	private final Map<Long, WorldExchangeHolder> _itemBids = new ConcurrentHashMap<>();
 	private final Map<Integer, WorldExchangeItemSubType> _itemCategories = new ConcurrentHashMap<>();
@@ -441,13 +441,21 @@ public class WorldExchangeManager implements IXmlReader
 		
 		final int objectId = player.getObjectId();
 		final Map<WorldExchangeItemStatusType, List<WorldExchangeHolder>> playerBids = getPlayerBids(objectId);
+		final boolean lcoinExchange = isLcoinExchangeType(weType);
 		int bidCount = 0;
 		for (List<WorldExchangeHolder> bids : playerBids.values())
 		{
-			bidCount += bids.size();
+			for (WorldExchangeHolder bid : bids)
+			{
+				// Each exchange has its own slots, any type that is not L-Coin is the adena one.
+				if (isLcoinExchangeType(bid.getWorldExchangeType()) == lcoinExchange)
+				{
+					bidCount++;
+				}
+			}
 		}
 		
-		if (bidCount >= 10)
+		if (bidCount >= player.getWorldExchangeLimit(weType))
 		{
 			player.sendPacket(new SystemMessage(SystemMessageId.NO_SLOTS_AVAILABLE));
 			player.sendPacket(WorldExchangeRegisterItem.FAIL);
@@ -520,7 +528,7 @@ public class WorldExchangeManager implements IXmlReader
 		player.getInventory().reduceAdena(ItemProcessType.FEE, feePrice, player, null);
 		final long endTime = calculateDate(WorldExchangeConfig.WORLD_EXCHANGE_ITEM_SELL_PERIOD);
 		_itemBids.put(freeId, new WorldExchangeHolder(freeId, itemInstance, new ItemInfo(itemInstance), priceForEach, weType, objectId, WorldExchangeItemStatusType.WORLD_EXCHANGE_REGISTERED, category, System.currentTimeMillis(), endTime, true));
-		player.sendPacket(new WorldExchangeInfo(weType));
+		player.sendPacket(new WorldExchangeInfo(player, weType));
 		player.sendPacket(new WorldExchangeRegisterItem(itemObjectId, amount, 1, weType));
 		if (!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE)
 		{
@@ -653,7 +661,7 @@ public class WorldExchangeManager implements IXmlReader
 		final Item itemInstance = worldExchangeItem.getItemInstance();
 		player.sendPacket(new WorldExchangeSettleRecvResult(itemInstance.getObjectId(), itemInstance.getCount(), 1, weType));
 		player.getInventory().addItem(ItemProcessType.TRANSFER, worldExchangeItem.getItemInstance(), player, player);
-		player.sendPacket(new WorldExchangeInfo(weType));
+		player.sendPacket(new WorldExchangeInfo(player, weType));
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
 		worldExchangeItem.setHasChanges(true);
 		_itemBids.replace(worldExchangeId, worldExchangeItem);
@@ -734,7 +742,7 @@ public class WorldExchangeManager implements IXmlReader
 		final long fee = Math.max(1, Math.round((worldExchangeItem.getPrice() * WorldExchangeConfig.WORLD_EXCHANGE_LCOIN_TAX * 100) / 100));
 		final long returnPrice = worldExchangeItem.getPrice() - Math.min(fee, (WorldExchangeConfig.WORLD_EXCHANGE_MAX_LCOIN_TAX != -1 ? WorldExchangeConfig.WORLD_EXCHANGE_MAX_LCOIN_TAX : Long.MAX_VALUE)); // floating-point accuracy workaround :D
 		player.getInventory().addItem(ItemProcessType.FEE, getExchangeCurrencyId(worldExchangeItem.getWorldExchangeType()), (returnPrice), player, null);
-		player.sendPacket(new WorldExchangeInfo(weType));
+		player.sendPacket(new WorldExchangeInfo(player, weType));
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
 		item.setItemLocation(ItemLocation.VOID);
 		item.updateDatabase(!WorldExchangeConfig.WORLD_EXCHANGE_LAZY_UPDATE);
@@ -813,7 +821,7 @@ public class WorldExchangeManager implements IXmlReader
 		final Item itemInstance = worldExchangeItem.getItemInstance();
 		player.sendPacket(new WorldExchangeSettleRecvResult(itemInstance.getObjectId(), itemInstance.getCount(), 1, weType));
 		player.getInventory().addItem(ItemProcessType.TRANSFER, itemInstance, player, null);
-		player.sendPacket(new WorldExchangeInfo(weType));
+		player.sendPacket(new WorldExchangeInfo(player, weType));
 		worldExchangeItem.setStoreType(WorldExchangeItemStatusType.WORLD_EXCHANGE_NONE);
 		worldExchangeItem.setHasChanges(true);
 		_itemBids.replace(worldExchangeId, worldExchangeItem);
@@ -889,7 +897,7 @@ public class WorldExchangeManager implements IXmlReader
 		}
 		
 		player.getInventory().destroyItem(ItemProcessType.BUY, currency, price, player, null);
-		player.sendPacket(new WorldExchangeInfo(weType));
+		player.sendPacket(new WorldExchangeInfo(player, weType));
 		final Item newItem = createItem(worldExchangeItem.getItemInstance(), player);
 		final long destroyTime = calculateDate(WorldExchangeConfig.WORLD_EXCHANGE_PAYMENT_TAKE_PERIOD);
 		WorldExchangeHolder newHolder = new WorldExchangeHolder(worldExchangeId, newItem, new ItemInfo(newItem), price, worldExchangeType, worldExchangeItem.getOldOwnerId(), WorldExchangeItemStatusType.WORLD_EXCHANGE_SOLD, worldExchangeItem.getCategory(), worldExchangeItem.getStartTime(), destroyTime, true);
