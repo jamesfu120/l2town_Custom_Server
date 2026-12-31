@@ -1065,7 +1065,7 @@
 			<value level="2">2</value>
 			<value level="3">3</value>
 		</abnormalLevel>
-		<abnormalTime>2400</abnormalTime>
+		<abnormalTime>1200</abnormalTime>
 		<abnormalType>SPEED_UP</abnormalType>
 		<affectRange>1000</affectRange>
 		<affectScope>SINGLE</affectScope>
@@ -1256,7 +1256,7 @@
 				<amount>
 					<value level="1">-20</value>
 					<value level="2">-15</value>
-					<value level="3">-15</value>
+					<value level="3">-10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1264,7 +1264,7 @@
 				<amount>
 					<value level="1">-20</value>
 					<value level="2">-15</value>
-					<value level="3">-15</value>
+					<value level="3">-10</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1288,7 +1288,7 @@
 				<amount>
 					<value level="1">5</value>
 					<value level="2">8</value>
-					<value level="3">8</value>
+					<value level="3">9</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
@@ -1296,7 +1296,7 @@
 				<amount>
 					<value level="1">5</value>
 					<value level="2">8</value>
-					<value level="3">8</value>
+					<value level="3">9</value>
 				</amount>
 				<mode>PER</mode>
 			</effect>
