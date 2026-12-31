@@ -801,13 +801,18 @@
 			</condition>
 		</conditions>
 		<effects>
+			<effect name="PhysicalDamage" fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1003">
+				<power>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">8000</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">10000</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">12000</value>
+				</power>
+				<ignoreShieldDefence>true</ignoreShieldDefence>
+				<pDefMod>0.9</pDefMod>
+				<criticalChance>15</criticalChance>
+			</effect>
 			<effect name="CallSkill">
-				<skillId>
-					<value level="1">47812</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1047812</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047812</value>
-					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047812</value>
-				</skillId> <!-- Giant's Stomp -->
+				<skillId>47812</skillId> <!-- Giant's Stomp -->
 				<skillLevel>1</skillLevel>
 			</effect>
 		</effects>
@@ -944,11 +949,13 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
+		</effects>
+		<endEffects>
 			<effect name="CallSkill" fromLevel="2" toLevel="2">
 				<skillId>47814</skillId> <!-- Wild Growl - Hold -->
 				<skillLevel>1</skillLevel>
 			</effect>
-		</effects>
+		</endEffects>
 	</skill>
 	<skill id="47821" toLevel="1" name="Wild Assault">
 		<!-- <<font color="FF8000">Dash skill</font>>. Dashes to the specified point. Activate the skill, select your destination within the skill area, and double-click it to move there. Upon arriving, the skill deals an AoE attack. Deals 150% of damage from your P. Atk. To cancel the skill, press ESC. The skill is cancelled automatically if the destination is not chosen in 5 sec. <<font color="FF8000">Blazing Beast effect</font>>. While the buff is active, the skill can be used without cooldown. -->
@@ -1631,24 +1638,24 @@
 				<amount>
 					<value level="1">10</value>
 					<value level="2">30</value>
-					<value level="3">45</value>
-					<value level="4">65</value>
-					<value level="5">85</value>
-					<value level="6">110</value>
-					<value level="7">130</value>
-					<value level="8">145</value>
-					<value level="9">155</value>
-					<value level="10">165</value>
-					<value level="11">175</value>
-					<value level="12">185</value>
-					<value level="13">195</value>
-					<value level="14">205</value>
-					<value level="15">220</value>
+					<value level="3">40</value>
+					<value level="4">50</value>
+					<value level="5">60</value>
+					<value level="6">70</value>
+					<value level="7">80</value>
+					<value level="8">90</value>
+					<value level="9">100</value>
+					<value level="10">110</value>
+					<value level="11">120</value>
+					<value level="12">130</value>
+					<value level="13">140</value>
+					<value level="14">145</value>
+					<value level="15">150</value>
 				</amount>
 				<mode>DIFF</mode>
-				<weaponType>
-					<item>POLE</item>
-				</weaponType>
+				<armorType>
+					<item>HEAVY</item>
+				</armorType>
 			</effect>
 			<effect name="AreaOfEffectDamageDefence" fromLevel="12" toLevel="15">
 				<amount>
@@ -1712,14 +1719,13 @@
 				<amount>15</amount>
 				<mode>PER</mode>
 			</effect>
-			<effect name="TriggerSkillBySkillDamage">
-				<attackSkillId>47806</attackSkillId> <!-- Shadow Scratch -->
-				<attackerType>Creature</attackerType>
-				<minDamage>100</minDamage>
-				<chance>30</chance>
-				<targetType>ENEMY</targetType>
-				<skillId>47809</skillId> <!-- Shadow Scratch -->
-				<skillLevel>1</skillLevel>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47805</existingSkillId> <!-- Wild Scratch -->
+				<replacementSkillId>47806</replacementSkillId> <!-- Shadow Scratch -->
+			</effect>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47807</existingSkillId> <!-- Wild Charge -->
+				<replacementSkillId>47808</replacementSkillId> <!-- Spectral Charge -->
 			</effect>
 		</effects>
 	</skill>
@@ -1729,6 +1735,10 @@
 		<operateType>P</operateType>
 		<magicLevel>76</magicLevel>
 		<effects>
+			<effect name="ReplaceSkillBySkill">
+				<existingSkillId>47831</existingSkillId> <!-- Blazing Fury -->
+				<replacementSkillId>47832</replacementSkillId> <!-- Blazing Fury: Evolution -->
+			</effect>
 			<effect name="MaxHp">
 				<amount>30</amount>
 				<mode>PER</mode>
@@ -2048,6 +2058,7 @@
 					<value level="12">10546</value>
 				</power>
 				<ignoreShieldDefence>true</ignoreShieldDefence>
+				<pDefMod>0.85</pDefMod>
 				<criticalChance>15</criticalChance>
 				<overHit>true</overHit>
 			</effect>
@@ -2134,6 +2145,13 @@
 			<value level="15">80</value>
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
+		<conditions>
+			<condition name="EquipWeapon">
+				<weaponType>
+					<item>POLE</item>
+				</weaponType>
+			</condition>
+		</conditions>
 		<effects>
 			<effect name="PhysicalDamage">
 				<power>
@@ -2153,7 +2171,8 @@
 					<value level="14">12514</value>
 					<value level="15">12889</value>
 				</power>
-				<pDefMod>0.90</pDefMod>
+				<ignoreShieldDefence>true</ignoreShieldDefence>
+				<pDefMod>0.8</pDefMod>
 				<criticalChance>15</criticalChance>
 			</effect>
 		</effects>
