@@ -1,25 +1,28 @@
 /*
- * This file is part of the L2J Mobius project.
+ * Copyright (c) 2013 L2jMobius
  * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
  * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
+ * The above copyright notice and this permission notice shall be
+ * included in all copies or substantial portions of the Software.
  * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+ * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+ * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.skill.effects;
 
 import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
-import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.enums.StatModifierType;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
@@ -30,7 +33,7 @@ import org.l2jmobius.gameserver.util.StatSet;
 /**
  * This class handles effects that modify the {@code hp} of a creature.<br>
  * It is primarily used for implementing items like potions or applying static damage.
- * @author Nik
+ * @author Nik, JankisLT
  */
 public class Hp extends AbstractEffect
 {
@@ -79,10 +82,8 @@ public class Hp extends AbstractEffect
 		int basicAmount = _amount;
 		if ((item != null) && (item.isPotion() || item.isElixir()))
 		{
-			basicAmount += effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
-			
-			// Create an effect if more mastery skills are added to Classic Potion Mastery.
-			basicAmount *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
+			// Potion Mastery raises the percent, some debuffs lower it or the flat bonus, but a potion never deals damage.
+			basicAmount = (int) Math.max(0, (basicAmount * Math.max(0, 1 + (effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP_PER, 0) / 100))) + effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0));
 		}
 		
 		double amount = 0;

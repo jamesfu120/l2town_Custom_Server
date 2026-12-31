@@ -24,7 +24,6 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.item.instance.Item;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
-import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
 import org.l2jmobius.gameserver.network.serverpackets.ExRegenMax;
@@ -92,16 +91,7 @@ public class HealOverTime extends AbstractEffect
 			}
 		}
 		
-		double power = _power;
-		if ((item != null) && (item.isPotion() || item.isElixir()))
-		{
-			power += effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0) / getTicks();
-			
-			// Create an effect if more mastery skills are added to Classic Potion Mastery.
-			power *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
-		}
-		
-		hp += power * getTicksMultiplier();
+		hp += getPotionPower(effected, item) * getTicksMultiplier();
 		if (_power > 0)
 		{
 			hp = Math.min(hp, maxhp);
@@ -131,17 +121,24 @@ public class HealOverTime extends AbstractEffect
 		if (effected.isPlayer() && (getTicks() > 0) && (skill.getAbnormalType() == AbnormalType.HP_RECOVER))
 		{
 			final int ticks = getTicks();
-			double power = _power;
-			if ((item != null) && (item.isPotion() || item.isElixir()))
-			{
-				final double bonus = effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
-				if (bonus > 0)
-				{
-					power += bonus / ticks;
-				}
-			}
-			
-			effected.sendPacket(new ExRegenMax(skill.getAbnormalTime(), ticks, power));
+			effected.sendPacket(new ExRegenMax(skill.getAbnormalTime(), ticks, getPotionPower(effected, item)));
 		}
+	}
+	
+	/**
+	 * Calculates the power of one tick with the potion bonuses.<br>
+	 * Potion Mastery raises the percent, some debuffs lower it or the flat bonus, but a potion never deals damage.
+	 * @param effected The creature receiving the effect.
+	 * @param item The {@code Item} used, may be {@code null}.
+	 * @return The power of one tick, unchanged for anything but a potion or elixir.
+	 */
+	private double getPotionPower(Creature effected, Item item)
+	{
+		if ((item == null) || (!item.isPotion() && !item.isElixir()))
+		{
+			return _power;
+		}
+		
+		return Math.max(0, (_power * Math.max(0, 1 + (effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP_PER, 0) / 100))) + (effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0) / getTicks()));
 	}
 }

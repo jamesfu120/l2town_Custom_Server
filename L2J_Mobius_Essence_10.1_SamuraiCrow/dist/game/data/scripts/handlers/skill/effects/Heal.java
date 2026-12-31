@@ -28,7 +28,6 @@ import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
-import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
@@ -110,10 +109,8 @@ public class Heal extends AbstractEffect
 		double amount = _power;
 		if ((item != null) && (item.isPotion() || item.isElixir()))
 		{
-			amount += effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0);
-			
-			// Create an effect if more mastery skills are added to Classic Potion Mastery.
-			amount *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
+			// Potion Mastery raises the percent, some debuffs lower it or the flat bonus, but a potion never deals damage.
+			amount = Math.max(0, (amount * Math.max(0, 1 + (effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP_PER, 0) / 100))) + effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP, 0));
 		}
 		
 		double staticShotBonus = 0;

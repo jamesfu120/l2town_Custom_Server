@@ -28,7 +28,6 @@ import org.l2jmobius.gameserver.entity.item.type.CrystalType;
 import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.effects.EffectFlag;
 import org.l2jmobius.gameserver.mechanics.effects.EffectType;
-import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
 import org.l2jmobius.gameserver.mechanics.stats.Stat;
@@ -175,9 +174,6 @@ public class HpCpHeal extends AbstractEffect
 			
 			additionalHpPer = ((effected.getStat().getValue(Stat.ADDITIONAL_POTION_HP_PER, 0) / 100) + 1);
 			additionalCpPer = ((effected.getStat().getValue(Stat.ADDITIONAL_POTION_CP_PER, 0) / 100) + 1);
-			
-			// Create an effect if more mastery skills are added to Classic Potion Mastery.
-			amount *= 1 + (effected.getAffectedSkillLevel(CommonSkill.POTION_MASTERY.getId()) / 100);
 		}
 		
 		final long maxRecoverableHp = effected.getMaxRecoverableHp();
@@ -185,6 +181,9 @@ public class HpCpHeal extends AbstractEffect
 		final double healAmount = Math.max(Math.min(amount * (isPotion ? additionalHpPer : 1), maxRecoverableHp - currentHp), 0);
 		if (healAmount != 0)
 		{
+			// Some debuffs lower the flat bonus below 0, but a potion never deals damage.
+			additionalHp = Math.max(additionalHp, -healAmount);
+			
 			final double newHp = healAmount + currentHp;
 			if ((newHp + additionalHp) > maxRecoverableHp)
 			{
