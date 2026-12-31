@@ -7493,7 +7493,11 @@
 		<affectScope>PARTY</affectScope>
 		<effectPoint>560</effectPoint>
 		<hitCancelTime>6</hitCancelTime>
-		<hitTime>7000</hitTime>
+		<hitTime>
+			<value level="1">7000</value>
+			<value level="2">7000</value>
+			<value level="3">4000</value>
+		</hitTime>
 		<isMagic>1</isMagic> <!-- Magic Skill -->
 		<itemConsumeCount>
 			<value level="1">0</value>
@@ -7519,11 +7523,10 @@
 		</mpInitialConsume>
 		<reuseDelay>900000</reuseDelay>
 		<conditions>
-			<condition name="RemainMpPer">
+			<condition name="RemainMpPer" fromLevel="1" toLevel="2">
 				<amount>
 					<value level="1">25</value>
 					<value level="2">30</value>
-					<value level="3">0</value>
 				</amount>
 				<percentType>LESS</percentType>
 				<affectType>CASTER</affectType>

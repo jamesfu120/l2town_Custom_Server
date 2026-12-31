@@ -1729,16 +1729,8 @@
 			<value level="2">40</value>
 			<value level="3">76</value>
 		</magicLevel>
-		<mpConsume>
-			<value level="1">0</value>
-			<value level="2">0</value>
-			<value level="3">46</value>
-		</mpConsume>
-		<mpInitialConsume>
-			<value level="1">0</value>
-			<value level="2">0</value>
-			<value level="3">12</value>
-		</mpInitialConsume>
+		<mpConsume>0</mpConsume>
+		<mpInitialConsume>0</mpInitialConsume>
 		<reuseDelay>10000</reuseDelay>
 		<effects>
 			<effect name="MagicCriticalRate">

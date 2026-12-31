@@ -4588,12 +4588,13 @@
 		</mpConsume>
 		<reuseDelay>1000</reuseDelay>
 		<effects>
-			<effect name="DispelBySlot">
-				<dispel>
-					<value level="1">POISON,3;BLEEDING,3;DOT_MP,3;DOT_ATTR,3</value>
-					<value level="2">POISON,7;BLEEDING,7;DOT_MP,7;DOT_ATTR,7</value>
-					<value level="3">POISON,9;BLEEDING,9;DOT_MP,9;DOT_ATTR,9</value>
-				</dispel>
+			<effect name="DispelBySlotProbability">
+				<dispel>POISON;BLEEDING;DOT_MP;DOT_ATTR</dispel>
+				<rate>
+					<value level="1">50</value>
+					<value level="2">70</value>
+					<value level="3">100</value>
+				</rate>
 			</effect>
 		</effects>
 	</skill>
