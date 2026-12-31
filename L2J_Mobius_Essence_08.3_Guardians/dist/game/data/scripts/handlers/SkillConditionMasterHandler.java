@@ -168,6 +168,7 @@ public class SkillConditionMasterHandler
 		SkillConditionHandler.getInstance().registerHandler("TargetMyParty", TargetMyPartySkillCondition::new);
 		SkillConditionHandler.getInstance().registerHandler("TargetMyPledge", TargetMyPledgeSkillCondition::new);
 		SkillConditionHandler.getInstance().registerHandler("TargetNotAffectedBySkill", TargetNotAffectedBySkillSkillCondition::new);
+		SkillConditionHandler.getInstance().registerHandler("TargetNotStartingPvpFlag", TargetNotStartingPvpFlagSkillCondition::new);
 		SkillConditionHandler.getInstance().registerHandler("TargetRace", TargetRaceSkillCondition::new);
 	}
 }

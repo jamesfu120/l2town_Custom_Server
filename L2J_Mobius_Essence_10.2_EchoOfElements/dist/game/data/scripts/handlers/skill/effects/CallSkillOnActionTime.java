@@ -32,6 +32,7 @@ import org.l2jmobius.gameserver.mechanics.effects.AbstractEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AbnormalType;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
+import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillHolder;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.util.StatSet;
@@ -121,9 +122,9 @@ public class CallSkillOnActionTime extends AbstractEffect
 			if (!triggerSkill.isSynergySkill())
 			{
 				// The skill spreads to the others by itself, a cast on each of them would hit every target several times.
-				// The player did not choose the main target, so it must pass the affect object check as well. A skill on the caster itself is not checked.
+				// The player did not choose the main target, so it must pass the affect object check and the target conditions as well. A skill on the caster itself has no affect object check.
 				final IAffectObjectHandler affectObject = (triggerSkill.getTargetType() == TargetType.SELF) ? null : AffectObjectHandler.getInstance().getHandler(triggerSkill.getAffectObject());
-				final Creature nearest = World.getNearestVisibleObjectInRange(effector, Creature.class, triggerSkill.getAffectRange(), creature -> ((affectObject == null) || affectObject.checkAffectedObject(effector, creature)) && (triggerSkill.getTarget(effector, creature, false, false, false) != null));
+				final Creature nearest = World.getNearestVisibleObjectInRange(effector, Creature.class, triggerSkill.getAffectRange(), creature -> ((affectObject == null) || affectObject.checkAffectedObject(effector, creature)) && triggerSkill.checkConditions(SkillConditionScope.TARGET, effector, creature) && (triggerSkill.getTarget(effector, creature, false, false, false) != null));
 				if (nearest != null)
 				{
 					// A skill on the caster itself resolves to the caster.

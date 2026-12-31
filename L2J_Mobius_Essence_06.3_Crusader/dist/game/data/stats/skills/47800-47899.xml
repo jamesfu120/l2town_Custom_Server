@@ -1258,7 +1258,7 @@
 		<abnormalVisualEffect>DOT_BLEEDING</abnormalVisualEffect>
 		<activateRate>80</activateRate>
 		<affectLimit>5-10</affectLimit>
-		<affectObject>NOT_FRIEND_NO_FLAG</affectObject>
+		<affectObject>NOT_FRIEND</affectObject>
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<attributeType>FIRE</attributeType>
@@ -1276,6 +1276,10 @@
 		<magicLevel>-1</magicLevel>
 		<reuseDelay>0</reuseDelay>
 		<trait>INFECTION</trait>
+		<withoutAction>true</withoutAction>
+		<targetConditions>
+			<condition name="TargetNotStartingPvpFlag" />
+		</targetConditions>
 		<effects>
 			<effect name="DamOverTime">
 				<power>50</power>

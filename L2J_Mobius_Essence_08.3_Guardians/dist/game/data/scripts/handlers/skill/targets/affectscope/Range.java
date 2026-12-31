@@ -29,6 +29,7 @@ import org.l2jmobius.gameserver.handler.AffectObjectHandler;
 import org.l2jmobius.gameserver.handler.IAffectObjectHandler;
 import org.l2jmobius.gameserver.handler.IAffectScopeHandler;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
+import org.l2jmobius.gameserver.mechanics.skill.SkillConditionScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 
@@ -76,6 +77,12 @@ public class Range implements IAffectScopeHandler
 			}
 			
 			if ((c != target) && (affectObject != null) && !affectObject.checkAffectedObject(creature, c))
+			{
+				return false;
+			}
+			
+			// The main target passed the target conditions when the cast started.
+			if ((c != target) && !skill.checkConditions(SkillConditionScope.TARGET, creature, c))
 			{
 				return false;
 			}
