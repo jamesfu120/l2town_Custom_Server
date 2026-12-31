@@ -295,10 +295,10 @@
 	</skill>
 	<skill id="81829" toLevel="1" name="Warehouse Slots">
 		<icon>icon.skill0000</icon>
-		<operateType>A1</operateType>
+		<operateType>P</operateType>
 		<effects>
 			<effect name="EnlargeSlot">
-				<amount>1</amount>
+				<amount>6</amount>
 				<type>STORAGE_PRIVATE</type>
 				<mode>DIFF</mode>
 			</effect>
