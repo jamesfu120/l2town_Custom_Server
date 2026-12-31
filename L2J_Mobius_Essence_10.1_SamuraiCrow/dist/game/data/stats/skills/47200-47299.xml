@@ -267,6 +267,11 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047230</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047230</value>
 				</skillId>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 				<skillLevel>1</skillLevel>
 				<min>1</min>
 				<max>14999</max>
@@ -279,6 +284,11 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047212</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047212</value>
 				</skillId>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 				<skillLevel>1</skillLevel>
 				<min>15000</min>
 				<max>39999</max>
@@ -291,6 +301,11 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047213</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047213</value>
 				</skillId>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 				<skillLevel>1</skillLevel>
 				<min>40000</min>
 				<max>79999</max>
@@ -303,6 +318,11 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047214</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047214</value>
 				</skillId>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 				<skillLevel>1</skillLevel>
 				<min>80000</min>
 				<max>99999</max>
@@ -315,13 +335,14 @@
 					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">2047215</value>
 					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">3047215</value>
 				</skillId>
+				<skillSubLevel>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1001" toSubLevel="1001">1001</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1002" toSubLevel="1002">1002</value>
+					<value fromLevel="1" toLevel="1" fromSubLevel="1003" toSubLevel="1003">1003</value>
+				</skillSubLevel>
 				<skillLevel>1</skillLevel>
 				<min>100000</min>
 				<max>999999</max>
-			</effect>
-			<effect name="MaxHp">
-				<amount>5000</amount>
-				<mode>DIFF</mode>
 			</effect>
 		</effects>
 	</skill>
@@ -400,7 +421,7 @@
 				<mode>DIFF</mode>
 			</effect>
 			<effect name="PhysicalSkillPower">
-				<amount>2</amount>
+				<amount>3</amount>
 				<mode>PER</mode>
 			</effect>
 			<effect name="ResistAbnormalByCategory">

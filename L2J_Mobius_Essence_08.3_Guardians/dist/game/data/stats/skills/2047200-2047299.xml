@@ -108,6 +108,10 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="ResistAbnormalByCategory">
+				<amount>-7</amount>
+				<slot>DEBUFF</slot>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="2047214" toLevel="1" name="Life Gain Lv. 4">
@@ -147,6 +151,10 @@
 				</amount>
 				<mode>PER</mode>
 			</effect>
+			<effect name="ResistAbnormalByCategory">
+				<amount>-12</amount>
+				<slot>DEBUFF</slot>
+			</effect>
 		</effects>
 	</skill>
 	<skill id="2047215" toLevel="1" name="Life Gain Lv. 5">
@@ -174,6 +182,12 @@
 		<magicCriticalRate>5</magicCriticalRate>
 		<magicLevel>40</magicLevel>
 		<stayAfterDeath>true</stayAfterDeath>
+		<effects>
+			<effect name="PhysicalAttack">
+				<amount>30</amount>
+				<mode>DIFF</mode>
+			</effect>
+		</effects>
 	</skill>
 	<skill id="2047230" toLevel="1" name="Life Gain Lv. 1">
 		<!-- Level 1 - SubLevel 1002: The effect is determined by Max HP. <Max HP is less than 15,000>. - P. Atk. <font color="C270F6">+30</font>. <font color="C270F6"><Enchant effect>. Increases P. Atk.</font> -->
