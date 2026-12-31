@@ -78,6 +78,7 @@ import org.l2jmobius.gameserver.mechanics.skill.enums.FlyType;
 import org.l2jmobius.gameserver.mechanics.skill.enums.NextActionType;
 import org.l2jmobius.gameserver.mechanics.skill.enums.SoulType;
 import org.l2jmobius.gameserver.mechanics.skill.holders.SkillUseHolder;
+import org.l2jmobius.gameserver.mechanics.skill.targets.AffectObject;
 import org.l2jmobius.gameserver.mechanics.skill.targets.AffectScope;
 import org.l2jmobius.gameserver.mechanics.skill.targets.TargetType;
 import org.l2jmobius.gameserver.mechanics.stats.Formulas;
@@ -1266,8 +1267,9 @@ public class SkillCaster implements Runnable
 				
 				// Update pvpflag, as callSkill does for normal casts.
 				// Damage counts even with effectPoint 0, as an auto-attack hit does.
+				// A NOT_FRIEND_NO_FLAG skill is cast by the server, it would keep the flag of its owner alive after the fight.
 				final Player player = creature.asPlayer();
-				if ((player != null) && (skill.hasNegativeEffect() || skill.hasEffectType(EffectType.PHYSICAL_ATTACK, EffectType.MAGICAL_ATTACK)))
+				if ((player != null) && (skill.getAffectObject() != AffectObject.NOT_FRIEND_NO_FLAG) && (skill.hasNegativeEffect() || skill.hasEffectType(EffectType.PHYSICAL_ATTACK, EffectType.MAGICAL_ATTACK)))
 				{
 					for (WorldObject obj : targets)
 					{

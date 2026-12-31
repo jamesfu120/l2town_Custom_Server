@@ -1303,7 +1303,7 @@
 		<abnormalVisualEffect>DOT_FIRE;DOT_FIRE_AREA</abnormalVisualEffect>
 		<activateRate>80</activateRate>
 		<affectLimit>5-10</affectLimit>
-		<affectObject>NOT_FRIEND</affectObject>
+		<affectObject>NOT_FRIEND_NO_FLAG</affectObject>
 		<affectRange>300</affectRange>
 		<affectScope>RANGE</affectScope>
 		<attributeType>FIRE</attributeType>

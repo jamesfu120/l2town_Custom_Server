@@ -326,6 +326,7 @@ import handlers.skill.targets.affectobject.FriendPc;
 import handlers.skill.targets.affectobject.HiddenPlace;
 import handlers.skill.targets.affectobject.Invisible;
 import handlers.skill.targets.affectobject.NotFriend;
+import handlers.skill.targets.affectobject.NotFriendNoFlag;
 import handlers.skill.targets.affectobject.NotFriendPc;
 import handlers.skill.targets.affectobject.ObjectDeadNpcBody;
 import handlers.skill.targets.affectobject.UndeadRealEnemy;
@@ -667,6 +668,7 @@ public class MasterHandler
 			HiddenPlace.class,
 			Invisible.class,
 			NotFriend.class,
+			NotFriendNoFlag.class,
 			NotFriendPc.class,
 			ObjectDeadNpcBody.class,
 			UndeadRealEnemy.class,

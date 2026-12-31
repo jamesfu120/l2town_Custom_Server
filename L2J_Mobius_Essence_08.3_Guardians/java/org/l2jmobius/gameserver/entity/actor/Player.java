@@ -7144,37 +7144,47 @@ public class Player extends Playable
 	}
 	
 	/**
-	 * Updates the {@code PvP} status for a specific creature.<br>
-	 * This method checks if the target is eligible for {@code PvP} based on zone, faction, and duel status.<br>
-	 * If valid, it sets the expiration time and starts the {@code PvP} flag if it is currently inactive.
-	 * @param target The {@code Creature} to update.
+	 * Checks if a hostile action against the target flags this player for {@code PvP}.<br>
+	 * PK players and targets in the same faction war, duel or {@code PvP} zone do not count.
+	 * @param target The {@code Creature} attacked.
+	 * @return {@code true} if the action flags this player, {@code false} otherwise.
 	 */
-	public void updatePvPStatus(Creature target)
+	public boolean isFlaggedByAttacking(Creature target)
 	{
 		final Player targetPlayer = target.asPlayer();
 		if (targetPlayer == null)
 		{
-			return;
+			return false;
 		}
 		
 		if (this == targetPlayer)
 		{
-			return;
+			return false;
 		}
 		
 		if (FactionSystemConfig.FACTION_SYSTEM_ENABLED && target.isPlayer() && ((isGood() && targetPlayer.isEvil()) || (isEvil() && targetPlayer.isGood())))
 		{
-			return;
+			return false;
 		}
 		
 		if (_isInDuel && (targetPlayer.getDuelId() == getDuelId()))
 		{
-			return;
+			return false;
 		}
 		
-		if ((!isInsideZone(ZoneId.PVP) || !target.isInsideZone(ZoneId.PVP)) && (targetPlayer.getReputation() >= 0))
+		return (!isInsideZone(ZoneId.PVP) || !target.isInsideZone(ZoneId.PVP)) && (targetPlayer.getReputation() >= 0);
+	}
+
+	/**
+	 * Updates the {@code PvP} status for a specific creature.<br>
+	 * If the attack flags this player, it sets the expiration time and starts the {@code PvP} flag if it is currently inactive.
+	 * @param target The {@code Creature} to update.
+	 */
+	public void updatePvPStatus(Creature target)
+	{
+		if (isFlaggedByAttacking(target))
 		{
-			if (checkIfPvP(targetPlayer))
+			if (checkIfPvP(target.asPlayer()))
 			{
 				setPvpFlagLasts(System.currentTimeMillis() + PvpConfig.PVP_PVP_TIME);
 			}
