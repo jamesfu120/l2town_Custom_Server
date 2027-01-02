@@ -417,6 +417,7 @@ import org.l2jmobius.gameserver.network.serverpackets.Ride;
 import org.l2jmobius.gameserver.network.serverpackets.ServerPacket;
 import org.l2jmobius.gameserver.network.serverpackets.SetupGauge;
 import org.l2jmobius.gameserver.network.serverpackets.ShortcutInit;
+import org.l2jmobius.gameserver.network.serverpackets.ShortcutRegister;
 import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 import org.l2jmobius.gameserver.network.serverpackets.SkillList;
 import org.l2jmobius.gameserver.network.serverpackets.Snoop;
@@ -3557,6 +3558,24 @@ public class Player extends Playable
     {
         return _skillReplacementList;
     }
+     
+	 public SkillReplacementList getSkillReplacementListIfPresent()
+    {
+	    return _skillReplacementList;
+    }
+     /**
+ * Sends the saved skill shortcuts back out, undoing the final IDs a visual transform put on the bar.
+ */
+public void restoreSkillShortcuts()
+{
+	for (Shortcut shortcut : getAllShortcuts())
+	{
+		if (shortcut.getType() == ShortcutType.SKILL)
+		{
+			sendPacket(new ShortcutRegister(shortcut, this));
+		}
+	}
+}
 
 	/**
 	 * @return the PlayerFreight object of the Player.

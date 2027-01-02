@@ -25,6 +25,7 @@ import org.l2jmobius.gameserver.entity.actor.Creature;
 import org.l2jmobius.gameserver.entity.actor.Player;
 import org.l2jmobius.gameserver.entity.actor.appearance.PlayerAppearance;
 import org.l2jmobius.gameserver.entity.actor.enums.player.Sex;
+import org.l2jmobius.gameserver.entity.actor.holders.creature.EffectList;
 import org.l2jmobius.gameserver.entity.item.type.WeaponType;
 import org.l2jmobius.gameserver.entity.itemcontainer.InventoryBlockType;
 import org.l2jmobius.gameserver.mechanics.events.EventDispatcher;
@@ -41,6 +42,8 @@ import org.l2jmobius.gameserver.network.serverpackets.SkillCoolTime;
 import org.l2jmobius.gameserver.util.StatSet;
 
 /**
+ * Represents the transformation state of an actor in the game world.<br>
+ * It handles data related to shape-shifting, including visual changes and status effects. This class is used by {@code Creature} and {@code Player} entities to manage their current form.
  * @author UnAfraid
  */
 public class Transform
@@ -58,6 +61,12 @@ public class Transform
 	private TransformTemplate _maleTemplate;
 	private TransformTemplate _femaleTemplate;
 	
+	/**
+	 * Creates a new {@code Transform} instance using the provided data.<br>
+	 * This constructor initializes all internal fields from a {@code StatSet}.<br>
+	 * It sets values for IDs, types, and various boolean flags.
+	 * @param set The {@code StatSet} containing the configuration data.
+	 */
 	public Transform(StatSet set)
 	{
 		_id = set.getInt("id");
@@ -72,46 +81,74 @@ public class Transform
 	}
 	
 	/**
-	 * Gets the transformation ID.
-	 * @return the transformation ID
+	 * Retrieves the unique identifier for this {@code Transform}.
+	 * @return The internal ID of the transform.
 	 */
 	public int getId()
 	{
 		return _id;
 	}
 	
+	/**
+	 * Retrieves the unique display identifier for this {@code Transform}.<br>
+	 * This ID is used to distinguish between different visual forms.
+	 * @return The integer value of the display ID.
+	 */
 	public int getDisplayId()
 	{
 		return _displayId;
 	}
 	
+	/**
+	 * Retrieves the type of this transform.
+	 * @return the {@code TransformType} associated with this transform.
+	 */
 	public TransformType getType()
 	{
 		return _type;
 	}
 	
+	/**
+	 * Checks if the transform allows swimming.
+	 * @return {@code true} if swimming is enabled, {@code false} otherwise.
+	 */
 	public boolean canSwim()
 	{
-		return _canSwim;
+		return isVisualOnly() || _canSwim;
 	}
 	
+	/**
+	 * Checks if the transform allows attacking.
+	 * @return {@code true} if attacking is enabled, {@code false} otherwise.
+	 */
 	public boolean canAttack()
 	{
-		return _canAttack;
+		return isVisualOnly() || _canAttack;
 	}
 	
+	/**
+	 * Checks if this transform is purely visual.<br>
+	 * Returns {@code true} if the transform does not affect gameplay mechanics.<br>
+	 * Returns {@code false} if it has functional effects.
+	 * @return {@code true} if visual, {@code false} otherwise.
+	 */
 	public boolean isVisual()
 	{
 		return _isVisual;
 	}
 	
+	/**
+	 * Retrieves the height at which this transform spawns.
+	 * @return the spawn height as an {@code int}.
+	 */
 	public int getSpawnHeight()
 	{
 		return _spawnHeight;
 	}
 	
 	/**
-	 * @return name that's going to be set to the player while is transformed with current transformation
+	 * Retrieves the name of the {@code Transform}.
+	 * @return The name as a {@code String}.
 	 */
 	public String getName()
 	{
@@ -119,13 +156,21 @@ public class Transform
 	}
 	
 	/**
-	 * @return title that's going to be set to the player while is transformed with current transformation
+	 * Retrieves the title of the {@code Transform}.
+	 * @return The title as a {@code String}.
 	 */
 	public String getTitle()
 	{
 		return _title;
 	}
 	
+	/**
+	 * Retrieves the correct {@code TransformTemplate} based on the gender of the creature.<br>
+	 * It checks if the {@code Creature} is a player or an NPC to determine the sex.<br>
+	 * If no valid template is found, it returns {@code null}.
+	 * @param creature The {@code Creature} used to determine the required template.
+	 * @return The appropriate {@code TransformTemplate} for the creature's gender, or {@code null}.
+	 */
 	public TransformTemplate getTemplate(Creature creature)
 	{
 		if (creature.isPlayer())
@@ -140,6 +185,12 @@ public class Transform
 		return null;
 	}
 	
+	/**
+	 * Sets the appearance template for a specific gender.<br>
+	 * This method assigns the provided {@code TransformTemplate} to either the male or female slot.
+	 * @param male Set to {@code true} to assign the template to the male slot, or {@code false} for the female slot.
+	 * @param template The {@code TransformTemplate} to be assigned.
+	 */
 	public void setTemplate(boolean male, TransformTemplate template)
 	{
 		if (male)
@@ -153,15 +204,28 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is mode change, {@code false} otherwise
+	 * Checks if the transform is a stance.<br>
+	 * This returns {@code true} if the type is {@code MODE_CHANGE}.
+	 * @return {@code true} if it is a stance, {@code false} otherwise.
 	 */
 	public boolean isStance()
 	{
-		return _type == TransformType.MODE_CHANGE;
+		return (_type == TransformType.MODE_CHANGE) || isVisualOnly();
 	}
 	
 	/**
-	 * @return {@code true} if transform type is combat, {@code false} otherwise
+	 * Checks whether this transform changes nothing but appearance.<br>
+	 * Such a transform leaves the stats, the skills and the action list of the creature alone.
+	 * @return {@code true} when the transform is visual only.
+	 */
+	public boolean isVisualOnly()
+	{
+		return _type == TransformType.VISUAL_ONLY;
+	}
+	
+	/**
+	 * Checks if the transform is of a combat type.
+	 * @return {@code true} if the type is {@code TransformType.COMBAT}, {@code false} otherwise.
 	 */
 	public boolean isCombat()
 	{
@@ -169,7 +233,8 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is non combat, {@code false} otherwise
+	 * Checks if the transform type is set to non-combat.
+	 * @return {@code true} if the type is {@code TransformType.NON_COMBAT}, {@code false} otherwise.
 	 */
 	public boolean isNonCombat()
 	{
@@ -177,7 +242,8 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is flying, {@code false} otherwise
+	 * Checks if the transform type is set to flying.
+	 * @return {@code true} if the transform is a flying type, {@code false} otherwise.
 	 */
 	public boolean isFlying()
 	{
@@ -185,7 +251,8 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is cursed, {@code false} otherwise
+	 * Checks if the transform type is cursed.
+	 * @return {@code true} if the transform is a cursed type, {@code false} otherwise.
 	 */
 	public boolean isCursed()
 	{
@@ -193,7 +260,9 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is raiding, {@code false} otherwise
+	 * Checks if the current transform is in riding mode.<br>
+	 * This method compares the {@code _type} field against {@code TransformType#RIDING_MODE}.
+	 * @return {@code true} if the transform is a riding type, {@code false} otherwise.
 	 */
 	public boolean isRiding()
 	{
@@ -201,7 +270,9 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform type is pure stat, {@code false} otherwise
+	 * Checks if the transform type is set to pure statistics.<br>
+	 * This determines if the transformation provides only stat bonuses.
+	 * @return {@code true} if the type is {@code PURE_STAT}, {@code false} otherwise.
 	 */
 	public boolean isPureStats()
 	{
@@ -209,15 +280,30 @@ public class Transform
 	}
 	
 	/**
-	 * @return {@code true} if transform uses equipped weapon stats, {@code false} otherwise
+	 * Checks if the current transform allows for weapon statistics.<br>
+	 * This is true if the {@code TransformType} is either {@code COMBAT} or {@code MODE_CHANGE}.
+	 * @return {@code true} if weapon stats can be used, {@code false} otherwise.
 	 */
 	public boolean canUseWeaponStats()
 	{
-		return (_type == TransformType.COMBAT) || (_type == TransformType.MODE_CHANGE);
+		return (_type == TransformType.COMBAT) || (_type == TransformType.MODE_CHANGE) || isVisualOnly();
 	}
 	
+	/**
+	 * Retrieves the collision height for a specific {@code Creature}.<br>
+	 * It checks the transform template associated with the creature.<br>
+	 * If no specific height is defined in the template, it returns the provided default value.
+	 * @param creature The {@code Creature} to check for a transform template.
+	 * @param defaultCollisionHeight The height to return if no template value exists.
+	 * @return The collision height as a {@code float}.
+	 */
 	public float getCollisionHeight(Creature creature, float defaultCollisionHeight)
 	{
+		if (isVisualOnly())
+		{
+			return defaultCollisionHeight;
+		}
+		
 		final TransformTemplate template = getTemplate(creature);
 		if ((template != null) && (template.getCollisionHeight() != null))
 		{
@@ -227,8 +313,21 @@ public class Transform
 		return defaultCollisionHeight;
 	}
 	
+	/**
+	 * Retrieves the collision radius for a specific {@code Creature}.<br>
+	 * It checks the associated {@code TransformTemplate} for a defined value.<br>
+	 * If no value is found in the template, it returns the provided default.
+	 * @param creature The {@code Creature} to check for a transform.
+	 * @param defaultCollisionRadius The radius to return if no specific value exists.
+	 * @return The collision radius as a {@code float}.
+	 */
 	public float getCollisionRadius(Creature creature, float defaultCollisionRadius)
 	{
+		if (isVisualOnly())
+		{
+			return defaultCollisionRadius;
+		}
+		
 		final TransformTemplate template = getTemplate(creature);
 		if ((template != null) && (template.getCollisionRadius() != null))
 		{
@@ -238,10 +337,17 @@ public class Transform
 		return defaultCollisionRadius;
 	}
 	
+	/**
+	 * Handles the logic for transforming a {@code Creature}.<br>
+	 * It cancels current actions and updates the creature's state.<br>
+	 * If the creature is a {@code Player}, it handles skills, appearance, and inventory blocks.
+	 * @param creature The {@code Creature} to transform.
+	 * @param addSkills Whether to grant new skills during transformation.
+	 */
 	public void onTransform(Creature creature, boolean addSkills)
 	{
 		// Abort attacking and casting.
-		if (_type != TransformType.MODE_CHANGE) // Wargs should continue attack when transformed.
+		if ((_type != TransformType.MODE_CHANGE) && !isVisualOnly()) // Wargs and visual transforms should continue what they were doing.
 		{
 			creature.abortAttack();
 			creature.abortCast();
@@ -249,7 +355,7 @@ public class Transform
 		
 		// Get off the strider or something else if character is mounted.
 		final Player player = creature.asPlayer();
-		if (creature.isPlayer() && player.isMounted())
+		if (creature.isPlayer() && player.isMounted() && !isVisualOnly())
 		{
 			player.dismount();
 		}
@@ -264,7 +370,10 @@ public class Transform
 			}
 			
 			// Get player a bit higher so he doesn't drops underground after transformation happens.
-			creature.setXYZ(creature.getX(), creature.getY(), (int) (creature.getZ() + getCollisionHeight(creature, 0)));
+			if (!isVisualOnly())
+			{
+				creature.setXYZ(creature.getX(), creature.getY(), (int) (creature.getZ() + getCollisionHeight(creature, 0)));
+			}
 			if (creature.isPlayer())
 			{
 				final PlayerAppearance appearance = player.getAppearance();
@@ -278,7 +387,7 @@ public class Transform
 					appearance.setVisibleTitle(_title);
 				}
 				
-				if (addSkills)
+				if (addSkills && !isVisualOnly())
 				{
 					// Add common skills.
 					for (SkillHolder h : template.getSkills())
@@ -307,11 +416,12 @@ public class Transform
 				}
 				
 				// Set inventory blocks if needed.
-				if (!template.getAdditionalItems().isEmpty())
+				final List<AdditionalItemHolder> additionalItems = isVisualOnly() ? List.of() : template.getAdditionalItems();
+				if (!additionalItems.isEmpty())
 				{
 					final List<Integer> allowed = new ArrayList<>();
 					final List<Integer> notAllowed = new ArrayList<>();
-					for (AdditionalItemHolder holder : template.getAdditionalItems())
+					for (AdditionalItemHolder holder : additionalItems)
 					{
 						if (holder.isAllowedToUse())
 						{
@@ -335,24 +445,28 @@ public class Transform
 				}
 				
 				// Send basic action list.
-				if (template.hasBasicActionList())
+				if (!isVisualOnly() && template.hasBasicActionList())
 				{
 					player.sendPacket(new ExBasicActionList(template.getBasicActionList()));
 				}
 				
-				if (_type != TransformType.MODE_CHANGE)
+				if ((_type != TransformType.MODE_CHANGE) && !isVisualOnly())
 				{
 					player.getEffectList().stopAllToggles();
 				}
 				
-				// if (player.hasTransformSkills() || (_type == TransformType.MODE_CHANGE))
-				// {
-				ThreadPool.schedule(() ->
+				if (isVisualOnly())
 				{
 					player.sendSkillList();
-					player.sendPacket(new SkillCoolTime(player));
-				}, 1000);
-				// }
+				}
+				else
+				{
+					ThreadPool.schedule(() ->
+					{
+						player.sendSkillList();
+						player.sendPacket(new SkillCoolTime(player));
+					}, 1000);
+				}
 				
 				player.broadcastUserInfo();
 				
@@ -373,11 +487,20 @@ public class Transform
 		}
 	}
 	
+	/**
+	 * Handles the logic when a {@code Creature} reverts from a transformation.<br>
+	 * This method stops active attacks and casting for the creature.<br>
+	 * It also removes transformation-specific effects, skills, and visual titles if applicable.
+	 * @param creature The {@code Creature} that is undergoing untransformation.
+	 */
 	public void onUntransform(Creature creature)
 	{
 		// Abort attacking and casting.
-		creature.abortAttack();
-		creature.abortCast();
+		if (!isVisualOnly())
+		{
+			creature.abortAttack();
+			creature.abortCast();
+		}
 		
 		final TransformTemplate template = getTemplate(creature);
 		if (template != null)
@@ -402,33 +525,49 @@ public class Transform
 					appearance.setVisibleTitle(null);
 				}
 				
-				// Remove transformation skills.
-				player.removeAllTransformSkills();
+				if (isVisualOnly())
+				{
+					// The shortcuts carry final IDs while transformed, so the saved ones go back out.
+					player.restoreSkillShortcuts();
+					player.sendSkillList();
+				}
+				else
+				{
+					// Remove transformation skills.
+					player.removeAllTransformSkills();
+				}
 				
 				// Remove inventory blocks if needed.
-				if (!template.getAdditionalItems().isEmpty())
+				if (!isVisualOnly() && !template.getAdditionalItems().isEmpty())
 				{
 					player.getInventory().unblock();
 				}
 				
-				player.sendPacket(ExBasicActionList.STATIC_PACKET);
-				
-				if (!player.getEffectList().stopEffects(AbnormalType.TRANSFORM))
+				if (!isVisualOnly())
 				{
-					player.getEffectList().stopEffects(AbnormalType.CHANGEBODY);
+					player.sendPacket(ExBasicActionList.STATIC_PACKET);
 				}
 				
-				// if (player.hasTransformSkills() || (_type == TransformType.MODE_CHANGE))
-				// {
-				ThreadPool.schedule(() ->
+				final EffectList effectList = player.getEffectList();
+				if (!isVisualOnly() && !effectList.stopEffects(AbnormalType.TRANSFORM))
 				{
-					player.sendSkillList();
-					player.sendPacket(new SkillCoolTime(player));
-				}, 1000);
-				// }
+					effectList.stopEffects(AbnormalType.CHANGEBODY);
+				}
+				
+				if (!isVisualOnly())
+				{
+					ThreadPool.schedule(() ->
+					{
+						player.sendSkillList();
+						player.sendPacket(new SkillCoolTime(player));
+					}, 1000);
+				}
 				
 				player.broadcastUserInfo();
-				player.sendPacket(new ExUserInfoEquipSlot(player));
+				if (!isVisualOnly())
+				{
+					player.sendPacket(new ExUserInfoEquipSlot(player));
+				}
 				
 				// Notify to scripts
 				if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_TRANSFORM, player))
@@ -443,8 +582,19 @@ public class Transform
 		}
 	}
 	
+	/**
+	 * This method handles skill updates when a {@code Player} levels up.<br>
+	 * It checks the transform template for additional skills.<br>
+	 * New skills are added if the player meets the required level requirements.
+	 * @param player The {@code Player} who leveled up.
+	 */
 	public void onLevelUp(Player player)
 	{
+		if (isVisualOnly())
+		{
+			return;
+		}
+		
 		// Add skills depending on level.
 		final TransformTemplate template = getTemplate(player);
 		if ((template != null) && !template.getAdditionalSkills().isEmpty())
@@ -459,8 +609,21 @@ public class Transform
 		}
 	}
 	
+	/**
+	 * Retrieves the base attack type for a specific creature.<br>
+	 * It checks the transform template associated with the {@code Creature}.<br>
+	 * If no valid weapon type is found in the template, it returns the provided default.
+	 * @param creature The {@code Creature} to check for its transform data.
+	 * @param defaultAttackType The {@code WeaponType} to return if no specific type is defined.
+	 * @return The {@code WeaponType} of the base attack or the {@code defaultAttackType}.
+	 */
 	public WeaponType getBaseAttackType(Creature creature, WeaponType defaultAttackType)
 	{
+		if (isVisualOnly())
+		{
+			return defaultAttackType;
+		}
+		
 		final TransformTemplate template = getTemplate(creature);
 		if (template != null)
 		{
@@ -474,8 +637,22 @@ public class Transform
 		return defaultAttackType;
 	}
 	
+	/**
+	 * Retrieves a specific stat value for a given {@code Creature}.<br>
+	 * It checks the transform template and level-specific data.<br>
+	 * If no data is found, it returns the provided default value.
+	 * @param creature The {@code Creature} to check stats for.
+	 * @param stat The {@code Stat} type to retrieve.
+	 * @param defaultValue The value to return if the stat is not found.
+	 * @return The calculated stat value or the {@code defaultValue}.
+	 */
 	public double getStats(Creature creature, Stat stat, double defaultValue)
 	{
+		if (isVisualOnly())
+		{
+			return defaultValue;
+		}
+		
 		double val = defaultValue;
 		final TransformTemplate template = getTemplate(creature);
 		if (template != null)
@@ -491,19 +668,41 @@ public class Transform
 		return val;
 	}
 	
+	/**
+	 * Retrieves the defense value for a specific equipment slot.<br>
+	 * It checks if a {@code TransformTemplate} exists for the player.<br>
+	 * If a template is found, it returns the modified defense value.<br>
+	 * Otherwise, it returns the default base defense from the player's template.
+	 * @param player The {@code Player} instance to check.
+	 * @param slot The equipment slot index.
+	 * @return The calculated defense value for the given slot.
+	 */
 	public int getBaseDefBySlot(Player player, int slot)
 	{
 		final int defaultValue = player.getTemplate().getBaseDefBySlot(slot);
+		if (isVisualOnly())
+		{
+			return defaultValue;
+		}
+		
 		final TransformTemplate template = getTemplate(player);
 		return template == null ? defaultValue : template.getDefense(slot, defaultValue);
 	}
 	
 	/**
-	 * @param creature
-	 * @return {@code -1} if this transformation doesn't alter levelmod, otherwise a new levelmod will be returned.
+	 * Calculates the level modifier for a specific creature.<br>
+	 * This method retrieves the modifier from the transform template based on the creature's current level.<br>
+	 * It returns 1.0 if no specific data is found.
+	 * @param creature The {@code Creature} to check for modifiers.
+	 * @return The level modifier as a {@code double}.
 	 */
 	public double getLevelMod(Creature creature)
 	{
+		if (isVisualOnly())
+		{
+			return 1;
+		}
+		
 		double val = 1;
 		final TransformTemplate template = getTemplate(creature);
 		if (template != null)
