@@ -181,8 +181,8 @@ public class SkillReplacementList
 		
 		int currentSkillId = skillId;
 		
-		// A chain visits each source at most once, so needing more steps than there are sources means it loops.
-		for (int step = _rules.size(); step > 0; step--)
+		// A chain visits each source at most once and one more step finds its end, so needing more steps means it loops.
+		for (int step = _rules.size(); step >= 0; step--)
 		{
 			final SkillReplacementHolder rule = getWinningRule(currentSkillId);
 			if (rule == null)
