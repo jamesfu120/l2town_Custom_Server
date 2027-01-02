@@ -398,7 +398,7 @@ public class OlyManager extends Script implements IBypassHandler
 				
 				player.sendPacket(new ExOlympiadMatchList());
 			}
-			else if (player.isTeleporting() || ((!player.getObserverMode().isActive() || (player.getOlympiadGameId() == -1)) && (!player.isInsideZone(ZoneId.PEACE) || player.isInInstance() || player.isInTimedHuntingZone()))) // A spectator can change the arena.
+			else if (player.isTeleporting() || ((!player.inObserverMode() || (player.getOlympiadGameId() == -1)) && !player.isInsideZone(ZoneId.PEACE)))
 			{
 				player.sendPacket(SystemMessageId.OLYMPIAD_CAN_BE_WATCHES_IN_PEACE_ZONE_ONLY);
 				return false;
@@ -432,7 +432,7 @@ public class OlyManager extends Script implements IBypassHandler
 					}
 					
 					final Location loc = spectatorSpawns.get(getRandom(spectatorSpawns.size()));
-					player.getObserverMode().enterOlympiad(loc, arenaId);
+					player.enterOlympiadObserverMode(loc, arenaId);
 				}
 			}
 			
