@@ -99,7 +99,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	@Override
 	public void onStart(Creature effector, Creature effected, Skill skill, Item item)
 	{
-		registerRule(effected);
+		registerRule(effected, skill);
 	}
 	
 	/**
@@ -110,7 +110,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	@Override
 	public void pump(Creature effected, Skill skill)
 	{
-		registerRule(effected);
+		registerRule(effected, skill);
 	}
 	
 	/**
@@ -125,7 +125,7 @@ public class ReplaceSkillBySkill extends AbstractEffect
 		final SkillReplacementList manager = effected.asPlayer().getSkillReplacementListIfPresent();
 		if (manager != null)
 		{
-			manager.unregisterReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority);
+			manager.unregisterReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority, skill == null ? 0 : skill.getId());
 		}
 	}
 	
@@ -136,6 +136,6 @@ public class ReplaceSkillBySkill extends AbstractEffect
 	 */
 	private void registerRule(Creature effected)
 	{
-		effected.asPlayer().getSkillReplacementList().registerReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority);
+		effected.asPlayer().getSkillReplacementList().registerReplacement(_existingSkillId, _replacementSkillId, _replacementSkillLevel, _replacementSkillPriority, skill == null ? 0 : skill.getId());
 	}
 }

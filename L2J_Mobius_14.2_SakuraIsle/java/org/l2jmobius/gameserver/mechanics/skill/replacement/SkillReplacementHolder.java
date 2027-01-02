@@ -31,6 +31,7 @@ public class SkillReplacementHolder
 	private final int _replacementSkillId;
 	private final int _replacementSkillLevel;
 	private final int _priority;
+	private final int _effectSkillId;
 	private final long _activationOrder;
 	
 	/**
@@ -39,14 +40,16 @@ public class SkillReplacementHolder
 	 * @param replacementSkillId The target skill ID.
 	 * @param replacementSkillLevel The fixed target level, or {@code -1} to inherit the resolved level.
 	 * @param priority The precedence among rules that share the same source.
+	 * @param effectSkillId The ID of the skill whose effect registers the rule, or {@code 0} when there is none.
 	 * @param activationOrder The registration order, breaking ties between equal priorities.
 	 */
-	public SkillReplacementHolder(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, long activationOrder)
+	public SkillReplacementHolder(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId, long activationOrder)
 	{
 		_existingSkillId = existingSkillId;
 		_replacementSkillId = replacementSkillId;
 		_replacementSkillLevel = replacementSkillLevel;
 		_priority = priority;
+		_effectSkillId = effectSkillId;
 		_activationOrder = activationOrder;
 	}
 	
@@ -82,6 +85,14 @@ public class SkillReplacementHolder
 		return _priority;
 	}
 	
+	/**
+	 * @return The ID of the skill whose effect registered this rule, or {@code 0} when there is none.
+	 */
+	public int getEffectSkillId()
+	{
+		return _effectSkillId;
+	}
+
 	/**
 	 * @return The registration order of this rule.
 	 */
