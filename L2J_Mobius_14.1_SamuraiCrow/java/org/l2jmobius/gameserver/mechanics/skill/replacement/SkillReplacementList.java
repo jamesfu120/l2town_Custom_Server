@@ -66,24 +66,25 @@ public class SkillReplacementList
 	 * @param replacementSkillId The target skill ID.
 	 * @param replacementSkillLevel The fixed target level, or {@code -1} to inherit the resolved level.
 	 * @param priority The precedence among rules that share the same source.
+	 * @param effectSkillId The ID of the skill whose effect registers the rule, or {@code 0} when there is none.
 	 * @return The registered rule, used later to remove exactly this one, or {@code null} when either ID is invalid.
 	 */
-	public SkillReplacementHolder registerReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority)
+	public SkillReplacementHolder registerReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
 	{
 		if ((existingSkillId <= 0) || (replacementSkillId <= 0))
 		{
 			return null;
 		}
 		
-		// One effect instance serves every playable, so a rule is identified by its values rather than by who registered it.
-		final SkillReplacementHolder existingRule = findRule(existingSkillId, replacementSkillId, replacementSkillLevel, priority);
+		// One effect instance serves every playable, so a rule is identified by its values and by the skill that grants it.
+		final SkillReplacementHolder existingRule = findRule(existingSkillId, replacementSkillId, replacementSkillLevel, priority, effectSkillId);
 		if (existingRule != null)
 		{
 			return existingRule;
 		}
 		
 		final long activationOrder = _activationSequence.incrementAndGet();
-		final SkillReplacementHolder rule = new SkillReplacementHolder(existingSkillId, replacementSkillId, replacementSkillLevel, priority, activationOrder);
+		final SkillReplacementHolder rule = new SkillReplacementHolder(existingSkillId, replacementSkillId, replacementSkillLevel, priority, effectSkillId, activationOrder);
 		_rules.computeIfAbsent(existingSkillId, key -> new ConcurrentHashMap<>()).put(activationOrder, rule);
 		_resolvedSkills.clear();
 		return rule;
@@ -116,15 +117,16 @@ public class SkillReplacementList
 	}
 	
 	/**
-	 * Removes the rule carrying these values, which is how an effect shared by every playable removes its own.
+	 * Removes the rule one skill registered and leaves an equal rule of another skill in place.
 	 * @param existingSkillId The source skill ID.
 	 * @param replacementSkillId The target skill ID.
 	 * @param replacementSkillLevel The fixed target level, or {@code -1} when the resolved level is inherited.
 	 * @param priority The precedence among rules that share the same source.
+	 * @param effectSkillId The ID of the skill whose effect registered the rule, or {@code 0} when there is none.
 	 */
-	public void unregisterReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority)
+	public void unregisterReplacement(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
 	{
-		unregisterReplacement(findRule(existingSkillId, replacementSkillId, replacementSkillLevel, priority));
+		unregisterReplacement(findRule(existingSkillId, replacementSkillId, replacementSkillLevel, priority, effectSkillId));
 	}
 	
 	/**
@@ -133,9 +135,10 @@ public class SkillReplacementList
 	 * @param replacementSkillId The target skill ID.
 	 * @param replacementSkillLevel The fixed target level, or {@code -1} when the resolved level is inherited.
 	 * @param priority The precedence among rules that share the same source.
+	 * @param effectSkillId The ID of the skill whose effect registered the rule, or {@code 0} when there is none.
 	 * @return The matching rule, or {@code null} when the source has none like it.
 	 */
-	private SkillReplacementHolder findRule(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority)
+	private SkillReplacementHolder findRule(int existingSkillId, int replacementSkillId, int replacementSkillLevel, int priority, int effectSkillId)
 	{
 		final Map<Long, SkillReplacementHolder> sourceRules = _rules.get(existingSkillId);
 		if (sourceRules == null)
@@ -145,7 +148,7 @@ public class SkillReplacementList
 		
 		for (SkillReplacementHolder rule : sourceRules.values())
 		{
-			if ((rule.getReplacementSkillId() == replacementSkillId) && (rule.getReplacementSkillLevel() == replacementSkillLevel) && (rule.getPriority() == priority))
+			if ((rule.getReplacementSkillId() == replacementSkillId) && (rule.getReplacementSkillLevel() == replacementSkillLevel) && (rule.getPriority() == priority) && (rule.getEffectSkillId() == effectSkillId))
 			{
 				return rule;
 			}

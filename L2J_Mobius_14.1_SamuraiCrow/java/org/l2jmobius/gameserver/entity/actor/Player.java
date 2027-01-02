@@ -323,6 +323,7 @@ import org.l2jmobius.gameserver.mechanics.skill.AbnormalVisualEffect;
 import org.l2jmobius.gameserver.mechanics.skill.AmmunitionSkillList;
 import org.l2jmobius.gameserver.mechanics.skill.BuffInfo;
 import org.l2jmobius.gameserver.mechanics.skill.CommonSkill;
+import org.l2jmobius.gameserver.mechanics.skill.replacement.SkillReplacementList;
 import org.l2jmobius.gameserver.mechanics.skill.Skill;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCaster;
 import org.l2jmobius.gameserver.mechanics.skill.SkillCastingType;
@@ -711,6 +712,7 @@ public class Player extends Playable
 	private final PlayerInventory _inventory = new PlayerInventory(this);
 	private final PlayerFreight _freight = new PlayerFreight(this);
 	private final PlayerWarehouse _warehouse = new PlayerWarehouse(this);
+	private final SkillReplacementList _skillReplacementList = new SkillReplacementList(this);
 	private PlayerRefund _refund;
 	private PrivateStoreType _privateStoreType = PrivateStoreType.NONE;
 	private TradeList _activeTradeList;
@@ -3551,6 +3553,11 @@ public class Player extends Playable
 		return _warehouse;
 	}
 	
+	public SkillReplacementList getSkillReplacementList()
+    {
+        return _skillReplacementList;
+    }
+
 	/**
 	 * @return the PlayerFreight object of the Player.
 	 */
@@ -15331,8 +15338,7 @@ public class Player extends Playable
 	 */
 	public void addReplacedSkill(int originalId, int replacementId)
 	{
-		_replacedSkills.put(originalId, replacementId);
-		_originalSkills.put(replacementId, originalId);
+		getSkillReplacementList().registerReplacement(originalId, replacementId, -1, SkillReplacementList.DEFAULT_PRIORITY, 0);
 		
 		final Skill knownSkill = getKnownSkill(originalId);
 		if (knownSkill == null)
