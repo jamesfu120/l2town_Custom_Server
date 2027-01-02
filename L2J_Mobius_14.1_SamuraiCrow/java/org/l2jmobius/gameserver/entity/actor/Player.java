@@ -10942,14 +10942,13 @@ public class Player extends Playable
 		return _hero;
 	}
 	
+	/**
+	 * Checks if the player has the legend status.
+	 * @return {@code true} if the player is the legend of the last finished Olympiad season, {@code false} otherwise.
+	 */
 	public boolean isLegend()
 	{
-		return getVariables().getBoolean(PlayerVariables.IS_LEGEND, false);
-	}
-	
-	public void setLegend(boolean legend)
-	{
-		getVariables().set(PlayerVariables.IS_LEGEND, legend);
+        return Hero.getInstance().isLegend(getObjectId());
 	}
 	
 	public boolean isInDuel()

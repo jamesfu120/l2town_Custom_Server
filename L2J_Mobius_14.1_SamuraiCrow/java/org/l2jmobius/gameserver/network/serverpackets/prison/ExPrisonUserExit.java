@@ -34,6 +34,6 @@ public class ExPrisonUserExit extends ServerPacket
 	public void writeImpl(GameClient client, WriteBuffer buffer)
 	{
 		ServerPackets.EX_PRISON_USER_EXIT.writeId(this, buffer);
-		buffer.writeInt(0);
+		buffer.writeByte(0);
 	}
 }
